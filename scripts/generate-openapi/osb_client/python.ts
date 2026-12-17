@@ -218,7 +218,14 @@ function pythonMethodDoc(
 }
 
 function emitPythonOptions(dir: string, contract: Contract): void {
-  const refs = new Set<string>();
+  const refs = new Set<string>([
+    'BakedValueOneOf',
+    'BakedValueOneOf1',
+    'CommandValueOneOf',
+    'CommandValueOneOf1',
+    'CommandValueOneOf2',
+    'ParameterValue',
+  ]);
   for (const option of contract.options.values()) {
     for (const property of option.properties) {
       for (const ref of property.refs) refs.add(ref);
@@ -270,6 +277,48 @@ class StoryboardOptions(GeneratorContextOptions):
   const mapping = renames ? `_FIELD_NAMES: Dict[str, str] = {\n${renames}\n}\n\n` : '';
   const keyExpression = fieldNames.size ? '_FIELD_NAMES.get(key, key)' : 'key';
   const normalizeHelpers = `
+
+def normalize_command_kind(kind: Any) -> CommandRequestKind:
+    \"\"\"Coerce a command kind string or enum into CommandRequestKind.\"\"\"
+    if isinstance(kind, CommandRequestKind):
+        return kind
+    return CommandRequestKind(kind)
+
+def normalize_command_value(value: Any) -> Optional[CommandValue]:
+    \"\"\"Coerce a scalar, vector, color, wire mapping or CommandValue into CommandValue.\"\"\"
+    if value is None or isinstance(value, CommandValue):
+        return value
+    if isinstance(value, BakedValueOneOf):
+        return CommandValue(value)
+    if isinstance(value, BakedValueOneOf1):
+        return CommandValue(value)
+    if isinstance(value, CommandValueOneOf):
+        return CommandValue(value)
+    if isinstance(value, CommandValueOneOf1):
+        return CommandValue(value)
+    if isinstance(value, CommandValueOneOf2):
+        return CommandValue(value)
+    if isinstance(value, (bool,)):
+        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+    if isinstance(value, (int, float)):
+        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+    if isinstance(value, Vector2):
+        return CommandValue(BakedValueOneOf1(kind="vector2", value=value))
+    if isinstance(value, Color4):
+        return CommandValue(CommandValueOneOf(kind="color", value=value))
+    if isinstance(value, dict):
+        if "kind" in value:
+            return CommandValue.from_dict(value)
+        if "x" in value and "y" in value:
+            return CommandValue(BakedValueOneOf1(kind="vector2", value=Vector2(**value)))
+        if all(channel in value for channel in ("r", "g", "b", "a")):
+            return CommandValue(CommandValueOneOf(kind="color", value=Color4(**value)))
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        return CommandValue(
+            BakedValueOneOf1(kind="vector2", value=Vector2(x=value[0], y=value[1]))
+        )
+    raise TypeError(f"Unsupported command value: {value!r}")
+
 def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
     \"\"\"Normalize a named, cubic-bezier model, or control-point array command easing.\"\"\"
     def as_cubic(value: Any) -> CubicBezierEasing:
@@ -712,7 +761,7 @@ function emitPython(contract: Contract): void {
       ...(isRuntime ? ['from osbtk.api_client import ApiClient'] : []),
       ...(optionNames.size || hasCommand
         ? [
-            `from osbtk.client.options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
+            `from osbtk.client.options import ${(hasCommand ? [...optionNames, 'normalize_command_easing', 'normalize_command_kind', 'normalize_command_value'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
           ]
         : []),
       constantsText
@@ -767,7 +816,7 @@ function emitPython(contract: Contract): void {
           const info = osbClientResultInfo(tag, op);
           const commandPrelude =
             op.name === 'command' && option
-              ? `        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)\n`
+              ? `        options.kind = normalize_command_kind(options.kind)\n        options.start = normalize_command_value(options.start)\n        options.end = normalize_command_value(options.end)\n        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)\n`
               : '';
           if (info.kind === 'groupClient' || info.kind === 'groupObject') {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_group_client(handle.layer)`;

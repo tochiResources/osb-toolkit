@@ -17,8 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List, Optional
+from osbtk.models.color.color_space import ColorSpace
+from osbtk.models.core.vector4 import Vector4
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,8 +32,8 @@ class ColorFromSpaceRequest(BaseModel):
     """
     Convert an (x, y, z, w) tuple from the chosen color space back to a color.
     """ # noqa: E501
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
-    value: List[Union[StrictFloat, StrictInt]] = Field(description="The color components in the source space.")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
+    value: Vector4 = Field(description="The color components in the source space.")
     __properties: ClassVar[List[str]] = ["space", "value"]
 
     model_config = ConfigDict(
@@ -44,7 +46,7 @@ class ColorFromSpaceRequest(BaseModel):
 
     def __init__(
         self,
-        value: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        value: Vector4 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -83,6 +85,9 @@ class ColorFromSpaceRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of value
+        if self.value:
+            _dict['value'] = self.value.to_dict()
         # set to None if space (nullable) is None
         # and model_fields_set contains the field
         if self.space is None and "space" in self.model_fields_set:
@@ -101,7 +106,7 @@ class ColorFromSpaceRequest(BaseModel):
 
         _obj = cls.model_validate({
             "space": obj.get("space"),
-            "value": obj.get("value")
+            "value": Vector4.from_dict(obj["value"]) if obj.get("value") is not None else None
         })
         return _obj
 

@@ -148,8 +148,8 @@ Collapse commands to a single constant span using the chosen flatten mode.
 ```ts
 static flattenCommands(commands: StoryboardCommand[]): StoryboardCommand[]
 static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): StoryboardCommand[]
-static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): StoryboardCommand[]
-static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): StoryboardCommand[]
+static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: FlattenMode | null): StoryboardCommand[]
+static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: FlattenMode | null, value: number | null): StoryboardCommand[]
 static flattenCommands(options: CommandFlattenCommandsOptions): StoryboardCommand[]
 ```
 
@@ -161,7 +161,7 @@ Collapse commands to a single constant span using the chosen flatten mode.
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
 | `kind` | `StoryboardCommandKind | null` | no | A command kind filter. |
-| `mode` | `string | null` | no | The flatten mode. |
+| `mode` | `FlattenMode | null` | no | The flatten mode. |
 | `value` | `number | null` | no | The constant value when `mode` is `value`. |
 
 ### `mapCommands`

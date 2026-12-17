@@ -1,4 +1,4 @@
-// Core concepts: version, easing, origin vectors, bounds and raw math.
+// Core concepts: version, easing, origin vectors, bounds and typed math.
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
@@ -40,13 +40,19 @@ public static class Core
                 Origin = originVector,
             }
         );
-        MathResult math = tochiRes.osbTK.Client.Core.Core.Math(
-            new MathOptions
-            {
-                Name = "vec2.add",
-                Args = [new Vector2(1, 2), new Vector2(3, 4)],
-            }
-        );
+        var math = new
+        {
+            Clamp = tochiRes.osbTK.Client.Core.Math.Clamp(5, 0, 1),
+            Lerp = tochiRes.osbTK.Client.Core.Math.Lerp(0, 10, 0.25),
+            Vec2Add = tochiRes.osbTK.Client.Core.Math.Vec2Add(new Vector2(1, 2), new Vector2(3, 4)),
+            MatrixIdentity = tochiRes.osbTK.Client.Core.Math.MatrixIdentity(),
+            ColorLerp = tochiRes.osbTK.Client.Core.Math.ColorLerp(
+                new Color4(a: 1, b: 0, g: 0, r: 1),
+                new Color4(a: 1, b: 1, g: 0, r: 0),
+                0.5
+            ),
+            Pi = tochiRes.osbTK.Client.Core.Math.PI,
+        };
 
         ExampleHelpers.Print(
             new { version, eased, customEased, originVector, inBounds, math }

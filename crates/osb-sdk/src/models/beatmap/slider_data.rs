@@ -17,9 +17,9 @@ pub struct SliderData {
     /// The control points.
     #[serde(rename = "controlPoints")]
     pub control_points: Vec<models::Vector2>,
-    /// The curve type (`linear`, `bezier`, `catmull` or `perfect`).
+    /// The curve type.
     #[serde(rename = "curveType")]
-    pub curve_type: String,
+    pub curve_type: models::SliderCurveType,
     /// The pixel length.
     #[serde(rename = "pixelLength")]
     pub pixel_length: f64,
@@ -44,7 +44,7 @@ impl SliderData {
     /// The geometry a slider needs to be written back to `.osu`.
     pub fn new(
         control_points: Vec<models::Vector2>,
-        curve_type: String,
+        curve_type: models::SliderCurveType,
         pixel_length: f64,
         repeat_count: i32,
         repeats: i32,

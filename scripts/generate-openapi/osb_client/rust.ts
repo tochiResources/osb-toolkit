@@ -470,8 +470,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '            "endTime": options.end_time,',
         '            "easing": options.easing,',
         '        });',
-        '        if let Some(start) = options.start { request["start"] = start; }',
-        '        if let Some(end) = options.end { request["end"] = end; }',
+        '        if let Some(start) = options.start { request["start"] = json!(start); }',
+        '        if let Some(end) = options.end { request["end"] = json!(end); }',
         '        if let Some(parameter) = options.parameter { request["parameter"] = json!(parameter); }',
         '        if let Some(cubic_bezier) = options.cubic_bezier { request["cubicBezier"] = json!(cubic_bezier); }',
         '        let _: models::OkResult = self.sb.exec(request)?;',
@@ -580,8 +580,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '            "endTime": options.end_time,',
         '            "easing": options.easing,',
         '        });',
-        '        if let Some(start) = options.start { request["start"] = start; }',
-        '        if let Some(end) = options.end { request["end"] = end; }',
+        '        if let Some(start) = options.start { request["start"] = json!(start); }',
+        '        if let Some(end) = options.end { request["end"] = json!(end); }',
         '        if let Some(parameter) = options.parameter { request["parameter"] = json!(parameter); }',
         '        let _: models::OkResult = self.sb.exec(request)?;',
         '        Ok(())',
@@ -825,7 +825,7 @@ impl Generator {
     /// Creates a generator runtime with the given options or storyboard resolution.
     pub fn new(options: impl Into<GeneratorOptions>) -> Self {
         let options = options.into();
-        crate::client::set_filesystem(options.context.filesystem.as_deref());
+        crate::client::set_filesystem(options.context.filesystem);
         let width = options.context.width.unwrap_or(640.0);
         let height = options.context.height.unwrap_or(480.0);
         Generator {
@@ -986,6 +986,20 @@ function rustConstantValue(constant: TagConstant): { type: string; value: string
       type: 'models::Box2',
       value: `models::Box2 {\n        max: models::Vector2 { x: ${rustNumber(max.x)}, y: ${rustNumber(max.y)} },\n        min: models::Vector2 { x: ${rustNumber(min.x)}, y: ${rustNumber(min.y)} },\n    }`,
     };
+  }
+  if (constant.kind === 'number') {
+    switch (constant.name) {
+      case 'E':
+        return { type: 'f64', value: 'std::f64::consts::E' };
+      case 'PI':
+        return { type: 'f64', value: 'std::f64::consts::PI' };
+      case 'PI_OVER_2':
+        return { type: 'f64', value: 'std::f64::consts::FRAC_PI_2' };
+      case 'TWO_PI':
+        return { type: 'f64', value: 'std::f64::consts::TAU' };
+      default:
+        break;
+    }
   }
   return { type: 'f64', value: rustNumber(constant.value) };
 }

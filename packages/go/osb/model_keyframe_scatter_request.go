@@ -22,9 +22,9 @@ type KeyframeScatterRequest struct {
 	// The point count.
 	Count NullableInt32 `json:"count,omitempty"`
 	// The maximum corner.
-	Max []float64 `json:"max,omitempty"`
+	Max NullableVector4 `json:"max,omitempty"`
 	// The minimum corner.
-	Min []float64 `json:"min,omitempty"`
+	Min NullableVector4 `json:"min,omitempty"`
 	// The deterministic randomization seed.
 	Seed NullableInt64 `json:"seed,omitempty"`
 	// The scatter spread.
@@ -92,69 +92,89 @@ func (o *KeyframeScatterRequest) UnsetCount() {
 }
 
 // GetMax returns the Max field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *KeyframeScatterRequest) GetMax() []float64 {
-	if o == nil {
-		var ret []float64
+func (o *KeyframeScatterRequest) GetMax() Vector4 {
+	if o == nil || IsNil(o.Max.Get()) {
+		var ret Vector4
 		return ret
 	}
-	return o.Max
+	return *o.Max.Get()
 }
 
 // GetMaxOk returns a tuple with the Max field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *KeyframeScatterRequest) GetMaxOk() ([]float64, bool) {
-	if o == nil || IsNil(o.Max) {
+func (o *KeyframeScatterRequest) GetMaxOk() (*Vector4, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Max, true
+	return o.Max.Get(), o.Max.IsSet()
 }
 
 // HasMax returns a boolean if a field has been set.
 func (o *KeyframeScatterRequest) HasMax() bool {
-	if o != nil && !IsNil(o.Max) {
+	if o != nil && o.Max.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMax gets a reference to the given []float64 and assigns it to the Max field.
-func (o *KeyframeScatterRequest) SetMax(v []float64) {
-	o.Max = v
+// SetMax gets a reference to the given NullableVector4 and assigns it to the Max field.
+func (o *KeyframeScatterRequest) SetMax(v Vector4) {
+	o.Max.Set(&v)
+}
+
+// SetMaxNil sets the value for Max to be an explicit nil
+func (o *KeyframeScatterRequest) SetMaxNil() {
+	o.Max.Set(nil)
+}
+
+// UnsetMax ensures that no value is present for Max, not even an explicit nil
+func (o *KeyframeScatterRequest) UnsetMax() {
+	o.Max.Unset()
 }
 
 // GetMin returns the Min field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *KeyframeScatterRequest) GetMin() []float64 {
-	if o == nil {
-		var ret []float64
+func (o *KeyframeScatterRequest) GetMin() Vector4 {
+	if o == nil || IsNil(o.Min.Get()) {
+		var ret Vector4
 		return ret
 	}
-	return o.Min
+	return *o.Min.Get()
 }
 
 // GetMinOk returns a tuple with the Min field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *KeyframeScatterRequest) GetMinOk() ([]float64, bool) {
-	if o == nil || IsNil(o.Min) {
+func (o *KeyframeScatterRequest) GetMinOk() (*Vector4, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Min, true
+	return o.Min.Get(), o.Min.IsSet()
 }
 
 // HasMin returns a boolean if a field has been set.
 func (o *KeyframeScatterRequest) HasMin() bool {
-	if o != nil && !IsNil(o.Min) {
+	if o != nil && o.Min.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMin gets a reference to the given []float64 and assigns it to the Min field.
-func (o *KeyframeScatterRequest) SetMin(v []float64) {
-	o.Min = v
+// SetMin gets a reference to the given NullableVector4 and assigns it to the Min field.
+func (o *KeyframeScatterRequest) SetMin(v Vector4) {
+	o.Min.Set(&v)
+}
+
+// SetMinNil sets the value for Min to be an explicit nil
+func (o *KeyframeScatterRequest) SetMinNil() {
+	o.Min.Set(nil)
+}
+
+// UnsetMin ensures that no value is present for Min, not even an explicit nil
+func (o *KeyframeScatterRequest) UnsetMin() {
+	o.Min.Unset()
 }
 
 // GetSeed returns the Seed field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -256,11 +276,11 @@ func (o KeyframeScatterRequest) ToMap() (map[string]interface{}, error) {
 	if o.Count.IsSet() {
 		toSerialize["count"] = o.Count.Get()
 	}
-	if o.Max != nil {
-		toSerialize["max"] = o.Max
+	if o.Max.IsSet() {
+		toSerialize["max"] = o.Max.Get()
 	}
-	if o.Min != nil {
-		toSerialize["min"] = o.Min
+	if o.Min.IsSet() {
+		toSerialize["min"] = o.Min.Get()
 	}
 	if o.Seed.IsSet() {
 		toSerialize["seed"] = o.Seed.Get()

@@ -30,61 +30,61 @@ public:
     static Json apply(const ColorApplyOptions& options);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value);
 
     /// Apply a named color operation to a single color.
-    static Json apply(sdk::Color4 color, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value, std::optional<double> weight);
+    static Json apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value, std::optional<double> weight);
 
     /// Apply a named color operation to every keyframe in a color channel.
     static Json apply_channel(const ColorApplyChannelOptions& options);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value);
 
     /// Apply a named color operation to every keyframe in a color channel.
-    static Json apply_channel(Channel2d channel, std::string op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<std::string> space, std::optional<double> value, std::optional<double> weight);
+    static Json apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value, std::optional<double> weight);
 
     /// Dispatch a raw color helper by name.
     static Json call(const HelperOptions& options);
@@ -135,10 +135,10 @@ public:
     static Json from_space(const ColorFromSpaceOptions& options);
 
     /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<double>, T>, int> = 0> static Json from_space(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int> = 0> static Json from_space(T&& value);
 
     /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-    static Json from_space(std::vector<double> value, std::optional<std::string> space);
+    static Json from_space(sdk::Vector4 value, std::optional<sdk::ColorSpace> space);
 
     /// Sample a multi-stop gradient at a normalized time in the chosen color space.
     static Json gradient(const ColorGradientOptions& options);
@@ -150,7 +150,7 @@ public:
     static Json gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat);
 
     /// Sample a multi-stop gradient at a normalized time in the chosen color space.
-    static Json gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat, std::optional<std::string> space);
+    static Json gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat, std::optional<sdk::ColorSpace> space);
 
     /// Build a color keyframe channel by sampling a gradient across a time range.
     static Json gradient_channel(const ColorGradientChannelOptions& options);
@@ -168,10 +168,10 @@ public:
     static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat);
 
     /// Build a color keyframe channel by sampling a gradient across a time range.
-    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<std::string> space);
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<sdk::ColorSpace> space);
 
     /// Build a color keyframe channel by sampling a gradient across a time range.
-    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<std::string> space, std::optional<double> start);
+    static Json gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<sdk::ColorSpace> space, std::optional<double> start);
 
     /// Drop HSL saturation to zero while preserving lightness and alpha.
     static Json grayscale(const ColorGrayscaleOptions& options);
@@ -198,28 +198,28 @@ public:
     static Json mix(sdk::Color4 color, sdk::Color4 other);
 
     /// Blend two colors using a weighted mix that accounts for alpha.
-    static Json mix(sdk::Color4 color, sdk::Color4 other, std::optional<std::string> space);
+    static Json mix(sdk::Color4 color, sdk::Color4 other, std::optional<sdk::ColorSpace> space);
 
     /// Blend two colors using a weighted mix that accounts for alpha.
-    static Json mix(sdk::Color4 color, sdk::Color4 other, std::optional<std::string> space, std::optional<double> weight);
+    static Json mix(sdk::Color4 color, sdk::Color4 other, std::optional<sdk::ColorSpace> space, std::optional<double> weight);
 
     /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
     static Json offset(const ColorOffsetOptions& options);
 
     /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-    static Json offset(sdk::Color4 color, std::vector<double> delta);
+    static Json offset(sdk::Color4 color, sdk::Vector4 delta);
 
     /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-    static Json offset(sdk::Color4 color, std::vector<double> delta, std::optional<std::string> space);
+    static Json offset(sdk::Color4 color, sdk::Vector4 delta, std::optional<sdk::ColorSpace> space);
 
     /// Offset every keyframe in a color channel by a per-component delta.
     static Json offset_channel(const ColorOffsetChannelOptions& options);
 
     /// Offset every keyframe in a color channel by a per-component delta.
-    static Json offset_channel(Channel2d channel, std::vector<double> delta);
+    static Json offset_channel(Channel2d channel, sdk::Vector4 delta);
 
     /// Offset every keyframe in a color channel by a per-component delta.
-    static Json offset_channel(Channel2d channel, std::vector<double> delta, std::optional<std::string> space);
+    static Json offset_channel(Channel2d channel, sdk::Vector4 delta, std::optional<sdk::ColorSpace> space);
 
     /// Increase a color's alpha channel by the given amount.
     static Json opacify(const ColorOpacifyOptions& options);
@@ -234,16 +234,16 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json randomize(T&& value);
 
     /// Jitter a color's components within seeded per-component ranges in the chosen space.
-    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max);
+    static Json randomize(sdk::Color4 color, std::optional<sdk::Vector4> max);
 
     /// Jitter a color's components within seeded per-component ranges in the chosen space.
-    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min);
+    static Json randomize(sdk::Color4 color, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min);
 
     /// Jitter a color's components within seeded per-component ranges in the chosen space.
-    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed);
+    static Json randomize(sdk::Color4 color, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed);
 
     /// Jitter a color's components within seeded per-component ranges in the chosen space.
-    static Json randomize(sdk::Color4 color, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<std::string> space);
+    static Json randomize(sdk::Color4 color, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<sdk::ColorSpace> space);
 
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
     static Json randomize_channel(const ColorRandomizeChannelOptions& options);
@@ -252,16 +252,16 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int> = 0> static Json randomize_channel(T&& value);
 
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
-    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max);
+    static Json randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max);
 
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
-    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min);
+    static Json randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min);
 
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
-    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed);
+    static Json randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed);
 
     /// Jitter every keyframe of a color channel within seeded per-component ranges.
-    static Json randomize_channel(Channel2d channel, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<std::string> space);
+    static Json randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<sdk::ColorSpace> space);
 
     /// Rotate a color's HSL hue by the given angle in degrees.
     static Json rotate_hue(const ColorRotateHueOptions& options);
@@ -279,19 +279,19 @@ public:
     static Json scale(const ColorScaleOptions& options);
 
     /// Multiply a color's components by a per-component factor in the chosen color space.
-    static Json scale(sdk::Color4 color, std::vector<double> factor);
+    static Json scale(sdk::Color4 color, sdk::Vector4 factor);
 
     /// Multiply a color's components by a per-component factor in the chosen color space.
-    static Json scale(sdk::Color4 color, std::vector<double> factor, std::optional<std::string> space);
+    static Json scale(sdk::Color4 color, sdk::Vector4 factor, std::optional<sdk::ColorSpace> space);
 
     /// Multiply every keyframe of a color channel by a per-component factor.
     static Json scale_channel(const ColorScaleChannelOptions& options);
 
     /// Multiply every keyframe of a color channel by a per-component factor.
-    static Json scale_channel(Channel2d channel, std::vector<double> factor);
+    static Json scale_channel(Channel2d channel, sdk::Vector4 factor);
 
     /// Multiply every keyframe of a color channel by a per-component factor.
-    static Json scale_channel(Channel2d channel, std::vector<double> factor, std::optional<std::string> space);
+    static Json scale_channel(Channel2d channel, sdk::Vector4 factor, std::optional<sdk::ColorSpace> space);
 
     /// Replace one component of a color in the chosen color space.
     static Json set_component(const ColorSetComponentOptions& options);
@@ -300,7 +300,7 @@ public:
     static Json set_component(sdk::Color4 color, int component, double value);
 
     /// Replace one component of a color in the chosen color space.
-    static Json set_component(sdk::Color4 color, int component, double value, std::optional<std::string> space);
+    static Json set_component(sdk::Color4 color, int component, double value, std::optional<sdk::ColorSpace> space);
 
     /// Mix a color toward black by the given weight.
     static Json shade(const ColorShadeOptions& options);
@@ -309,10 +309,10 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json shade(T&& value);
 
     /// Mix a color toward black by the given weight.
-    static Json shade(sdk::Color4 color, std::optional<std::string> space);
+    static Json shade(sdk::Color4 color, std::optional<sdk::ColorSpace> space);
 
     /// Mix a color toward black by the given weight.
-    static Json shade(sdk::Color4 color, std::optional<std::string> space, std::optional<double> weight);
+    static Json shade(sdk::Color4 color, std::optional<sdk::ColorSpace> space, std::optional<double> weight);
 
     /// Mix a color toward white by the given weight.
     static Json tint(const ColorTintOptions& options);
@@ -321,10 +321,10 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json tint(T&& value);
 
     /// Mix a color toward white by the given weight.
-    static Json tint(sdk::Color4 color, std::optional<std::string> space);
+    static Json tint(sdk::Color4 color, std::optional<sdk::ColorSpace> space);
 
     /// Mix a color toward white by the given weight.
-    static Json tint(sdk::Color4 color, std::optional<std::string> space, std::optional<double> weight);
+    static Json tint(sdk::Color4 color, std::optional<sdk::ColorSpace> space, std::optional<double> weight);
 
     /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
     static Json to_space(const ColorToSpaceOptions& options);
@@ -333,7 +333,7 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json to_space(T&& value);
 
     /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
-    static Json to_space(sdk::Color4 color, std::optional<std::string> space);
+    static Json to_space(sdk::Color4 color, std::optional<sdk::ColorSpace> space);
 
     /// Decrease a color's alpha channel by the given amount.
     static Json transparentize(const ColorTransparentizeOptions& options);

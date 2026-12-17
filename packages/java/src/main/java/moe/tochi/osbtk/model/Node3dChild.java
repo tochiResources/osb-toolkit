@@ -30,6 +30,7 @@ import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Keyframe4;
+import moe.tochi.osbtk.model.LegacyAxis;
 import moe.tochi.osbtk.model.MeshFace;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dKind;

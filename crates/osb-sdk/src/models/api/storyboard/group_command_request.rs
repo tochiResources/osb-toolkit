@@ -25,23 +25,20 @@ pub struct GroupCommandRequest {
     /// The easing function.
     #[serde(rename = "easing")]
     pub easing: models::Easing,
-    /// The end value (scalar, point or color).
-    #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
-    pub end: Option<serde_json::Value>,
-    /// The command end time in milliseconds.
-    #[serde(rename = "endTime")]
-    pub end_time: f64,
-    /// A typed end value (preferred over the legacy raw `end` field).
+    /// The typed end value (scalar, point, color or parameter).
     #[serde(
-        rename = "endValue",
+        rename = "end",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub end_value: Option<Option<Box<models::CommandValue>>>,
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+    pub end: Option<Option<Box<models::CommandValue>>>,
+    /// The command end time in milliseconds.
+    #[serde(rename = "endTime")]
+    pub end_time: f64,
+    /// The command kind.
     #[serde(rename = "kind")]
-    pub kind: String,
+    pub kind: models::CommandRequestKind,
     /// The group handle.
     #[serde(rename = "layer")]
     pub layer: i32,
@@ -53,20 +50,17 @@ pub struct GroupCommandRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub parameter: Option<Option<models::ParameterType>>,
-    /// The start value (scalar, point or color).
-    #[serde(rename = "start", skip_serializing_if = "Option::is_none")]
-    pub start: Option<serde_json::Value>,
-    /// The command start time in milliseconds.
-    #[serde(rename = "startTime")]
-    pub start_time: f64,
-    /// A typed start value (preferred over the legacy raw `start` field).
+    /// The typed start value (scalar, point, color or parameter).
     #[serde(
-        rename = "startValue",
+        rename = "start",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub start_value: Option<Option<Box<models::CommandValue>>>,
+    pub start: Option<Option<Box<models::CommandValue>>>,
+    /// The command start time in milliseconds.
+    #[serde(rename = "startTime")]
+    pub start_time: f64,
 }
 
 impl GroupCommandRequest {
@@ -74,7 +68,7 @@ impl GroupCommandRequest {
     pub fn new(
         easing: models::Easing,
         end_time: f64,
-        kind: String,
+        kind: models::CommandRequestKind,
         layer: i32,
         start_time: f64,
     ) -> GroupCommandRequest {
@@ -83,13 +77,11 @@ impl GroupCommandRequest {
             easing,
             end: None,
             end_time,
-            end_value: None,
             kind,
             layer,
             parameter: None,
             start: None,
             start_time,
-            start_value: None,
         }
     }
 }

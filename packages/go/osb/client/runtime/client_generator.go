@@ -53,7 +53,7 @@ func NewGenerator(optionsOrWidth any, height ...float64) (*Generator, error) {
 	}
 	filesystem := "native"
 	if options.Filesystem != nil {
-		filesystem = *options.Filesystem
+		filesystem = string(*options.Filesystem)
 	}
 	osb.SetFilesystemContext(filesystem)
 	session, err := osb.NewRuntimeSession(options.Configuration, width, heightValue)

@@ -25,6 +25,7 @@ import moe.tochi.osbtk.client.CommandSetEasingOptions;
 import moe.tochi.osbtk.client.CommandShiftCommandsOptions;
 import moe.tochi.osbtk.client.CommandSplitCommandsOptions;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import shared.Examples;
@@ -87,7 +88,7 @@ public final class Command {
                                                 .build()),
                         "flatten",
                                 moe.tochi.osbtk.client.core.Command.flattenCommands(
-                                        CommandFlattenCommandsOptions.builder().commands(commands).mode("mean").build()),
+                                        CommandFlattenCommandsOptions.builder().commands(commands).mode(FlattenMode.MEAN).build()),
                         "map",
                                 moe.tochi.osbtk.client.core.Command.mapCommands(
                                         CommandMapCommandsOptions.builder().commands(commands)

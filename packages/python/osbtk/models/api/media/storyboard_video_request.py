@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.media.pixel_format import PixelFormat
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,7 +38,7 @@ class StoryboardVideoRequest(BaseModel):
     fps: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The frame rate (default `60`).")
     height: Annotated[int, Field(strict=True, ge=0)] = Field(description="The output height in pixels.")
     output: StrictStr = Field(description="The output video path.")
-    pixel_format: Optional[StrictStr] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
+    pixel_format: Optional[PixelFormat] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
     resolution_x: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield width (default `640`).", alias="resolutionX")
     resolution_y: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard playfield height (default `480`).", alias="resolutionY")
     resource_dir: StrictStr = Field(description="The directory textures are resolved against.", alias="resourceDir")

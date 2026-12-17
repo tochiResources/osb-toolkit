@@ -36,6 +36,8 @@ import moe.tochi.osbtk.model.BakeOptions;
 import moe.tochi.osbtk.model.BakedStoryboard;
 import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.CommandRequest;
+import moe.tochi.osbtk.model.CommandRequestKind;
+import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
 import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
@@ -232,12 +234,12 @@ class OsbTKSdkCoreTest {
                             .createSprite("sb/dot.png", OsbOrigin.CENTRE);
             sprite.command(
                     CommandOptions.builder()
-                            .kind("move")
+                            .kind(CommandRequestKind.MOVE)
                             .startTime(0.0)
                             .endTime(1000.0)
                             .easing(Easing.NONE)
-                            .start(Map.of("x", 0.0, "y", 0.0))
-                            .end(Map.of("x", 100.0, "y", 0.0))
+                            .start(CommandValue.vector2(new Vector2().x(0.0).y(0.0)))
+                            .end(CommandValue.vector2(new Vector2().x(100.0).y(0.0)))
                             .build());
             sprite.flipH(0.0, 1000.0);
             sprite.flipV(0.0, 1000.0);
@@ -264,12 +266,12 @@ class OsbTKSdkCoreTest {
 
             sprite.command(
                     CommandOptions.builder()
-                            .kind("move")
+                            .kind(CommandRequestKind.MOVE)
                             .startTime(0.0)
                             .endTime(1000.0)
                             .easing(Easing.NONE)
-                            .start(Map.of("x", 0.0, "y", 0.0))
-                            .end(Map.of("x", 100.0, "y", 0.0))
+                            .start(CommandValue.vector2(new Vector2().x(0.0).y(0.0)))
+                            .end(CommandValue.vector2(new Vector2().x(100.0).y(0.0)))
                             .build());
             SpriteState state = sprite.stateAt(SpriteTimeOptions.builder().time(500.0).build());
             assertEquals(50.0, state.getPosition().getX(), 0.1);

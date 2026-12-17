@@ -32,11 +32,11 @@ type ColorApplyChannelRequest struct {
 	// The hue rotation in degrees.
 	Degrees NullableFloat64 `json:"degrees,omitempty"`
 	// The named color operation.
-	Op string `json:"op"`
+	Op ColorApplyOp `json:"op"`
 	// The second color for `mix`.
 	Other NullableColor4 `json:"other,omitempty"`
 	// The color space.
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 	// The numeric component operand applied to each channel keyframe.
 	Value NullableFloat64 `json:"value,omitempty"`
 	// The mixing weight.
@@ -49,7 +49,7 @@ type _ColorApplyChannelRequest ColorApplyChannelRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorApplyChannelRequest(channel Channel2d, op string) *ColorApplyChannelRequest {
+func NewColorApplyChannelRequest(channel Channel2d, op ColorApplyOp) *ColorApplyChannelRequest {
 	this := ColorApplyChannelRequest{}
 	this.Channel = channel
 	this.Op = op
@@ -261,9 +261,9 @@ func (o *ColorApplyChannelRequest) UnsetDegrees() {
 }
 
 // GetOp returns the Op field value
-func (o *ColorApplyChannelRequest) GetOp() string {
+func (o *ColorApplyChannelRequest) GetOp() ColorApplyOp {
 	if o == nil {
-		var ret string
+		var ret ColorApplyOp
 		return ret
 	}
 
@@ -272,7 +272,7 @@ func (o *ColorApplyChannelRequest) GetOp() string {
 
 // GetOpOk returns a tuple with the Op field value
 // and a boolean to check if the value has been set.
-func (o *ColorApplyChannelRequest) GetOpOk() (*string, bool) {
+func (o *ColorApplyChannelRequest) GetOpOk() (*ColorApplyOp, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -280,7 +280,7 @@ func (o *ColorApplyChannelRequest) GetOpOk() (*string, bool) {
 }
 
 // SetOp sets field value
-func (o *ColorApplyChannelRequest) SetOp(v string) {
+func (o *ColorApplyChannelRequest) SetOp(v ColorApplyOp) {
 	o.Op = v
 }
 
@@ -328,9 +328,9 @@ func (o *ColorApplyChannelRequest) UnsetOther() {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorApplyChannelRequest) GetSpace() string {
+func (o *ColorApplyChannelRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -339,7 +339,7 @@ func (o *ColorApplyChannelRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorApplyChannelRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorApplyChannelRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -355,8 +355,8 @@ func (o *ColorApplyChannelRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorApplyChannelRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorApplyChannelRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

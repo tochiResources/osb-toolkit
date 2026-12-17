@@ -6,8 +6,8 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **channel** | [**Channel2d**](Channel2d.md) | The color keyframe channel. | [default to null] |
-| **factor** | **List** | The per-component factor. | [default to null] |
-| **space** | **String** | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
+| **factor** | [**Vector4**](Vector4.md) | The per-component factor. | [default to null] |
+| **space** | [**ColorSpace**](ColorSpace.md) | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
 
 
 

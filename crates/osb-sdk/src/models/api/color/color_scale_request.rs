@@ -19,7 +19,7 @@ pub struct ColorScaleRequest {
     pub color: Box<models::Color4>,
     /// The per-component factor.
     #[serde(rename = "factor")]
-    pub factor: Vec<f64>,
+    pub factor: Box<models::Vector4>,
     /// The color space (default `rgb`).
     #[serde(
         rename = "space",
@@ -27,15 +27,15 @@ pub struct ColorScaleRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
 }
 
 impl ColorScaleRequest {
     /// Multiply a color's components by a per-component factor in the chosen color space.
-    pub fn new(color: models::Color4, factor: Vec<f64>) -> ColorScaleRequest {
+    pub fn new(color: models::Color4, factor: models::Vector4) -> ColorScaleRequest {
         ColorScaleRequest {
             color: Box::new(color),
-            factor,
+            factor: Box::new(factor),
             space: None,
         }
     }

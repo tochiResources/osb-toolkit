@@ -43,6 +43,13 @@ namespace tochiRes.osbTK.Model
         public Easing Easing { get; set; }
 
         /// <summary>
+        /// The command kind.
+        /// </summary>
+        /// <value>The command kind.</value>
+        [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
+        public CommandRequestKind Kind { get; set; }
+
+        /// <summary>
         /// The parameter kind for a &#x60;parameter&#x60; command.
         /// </summary>
         /// <value>The parameter kind for a &#x60;parameter&#x60; command.</value>
@@ -58,33 +65,24 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing..</param>
         /// <param name="easing">The easing function. (required).</param>
-        /// <param name="end">The end value (scalar, point or color)..</param>
+        /// <param name="end">The typed end value (scalar, point, color or parameter)..</param>
         /// <param name="endTime">The command end time in milliseconds. (required).</param>
-        /// <param name="endValue">A typed end value (preferred over the legacy raw &#x60;end&#x60; field)..</param>
-        /// <param name="kind">The command kind (&#x60;move&#x60;, &#x60;moveX&#x60;, &#x60;moveY&#x60;, &#x60;scale&#x60;, &#x60;scaleVec&#x60;, &#x60;rotate&#x60;, &#x60;fade&#x60;, &#x60;color&#x60;, &#x60;colorHsb&#x60;, &#x60;anchor&#x60;, &#x60;parameter&#x60;, &#x60;flipH&#x60;, &#x60;flipV&#x60;, &#x60;additive&#x60;). (required).</param>
+        /// <param name="kind">The command kind. (required).</param>
         /// <param name="layer">The group handle. (required).</param>
         /// <param name="varParameter">The parameter kind for a &#x60;parameter&#x60; command..</param>
-        /// <param name="start">The start value (scalar, point or color)..</param>
+        /// <param name="start">The typed start value (scalar, point, color or parameter)..</param>
         /// <param name="startTime">The command start time in milliseconds. (required).</param>
-        /// <param name="startValue">A typed start value (preferred over the legacy raw &#x60;start&#x60; field)..</param>
-        public GroupCommandRequest(CubicBezierEasing cubicBezier = default, Easing easing = default, Object end = default, double endTime = default, CommandValue endValue = default, string kind = default, int layer = default, ParameterType? varParameter = default, Object start = default, double startTime = default, CommandValue startValue = default)
+        public GroupCommandRequest(CubicBezierEasing cubicBezier = default, Easing easing = default, CommandValue end = default, double endTime = default, CommandRequestKind kind = default, int layer = default, ParameterType? varParameter = default, CommandValue start = default, double startTime = default)
         {
             this.Easing = easing;
             this.EndTime = endTime;
-            // to ensure "kind" is required (not null)
-            if (kind == null)
-            {
-                throw new ArgumentNullException("kind is a required property for GroupCommandRequest and cannot be null");
-            }
             this.Kind = kind;
             this.Layer = layer;
             this.StartTime = startTime;
             this.CubicBezier = cubicBezier;
             this.End = end;
-            this.EndValue = endValue;
             this.Parameter = varParameter;
             this.Start = start;
-            this.StartValue = startValue;
         }
 
         /// <summary>
@@ -95,7 +93,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="Kind">The Kind value.</param>
         /// <param name="Layer">The Layer value.</param>
         /// <param name="StartTime">The StartTime value.</param>
-        public GroupCommandRequest(Easing Easing, double EndTime, string Kind, int Layer, double StartTime)
+        public GroupCommandRequest(Easing Easing, double EndTime, CommandRequestKind Kind, int Layer, double StartTime)
         {
             this.Easing = Easing;
             this.EndTime = EndTime;
@@ -112,11 +110,11 @@ namespace tochiRes.osbTK.Model
         public CubicBezierEasing CubicBezier { get; set; }
 
         /// <summary>
-        /// The end value (scalar, point or color).
+        /// The typed end value (scalar, point, color or parameter).
         /// </summary>
-        /// <value>The end value (scalar, point or color).</value>
-        [DataMember(Name = "end", EmitDefaultValue = false)]
-        public Object End { get; set; }
+        /// <value>The typed end value (scalar, point, color or parameter).</value>
+        [DataMember(Name = "end", EmitDefaultValue = true)]
+        public CommandValue End { get; set; }
 
         /// <summary>
         /// The command end time in milliseconds.
@@ -126,20 +124,6 @@ namespace tochiRes.osbTK.Model
         public double EndTime { get; set; }
 
         /// <summary>
-        /// A typed end value (preferred over the legacy raw &#x60;end&#x60; field).
-        /// </summary>
-        /// <value>A typed end value (preferred over the legacy raw &#x60;end&#x60; field).</value>
-        [DataMember(Name = "endValue", EmitDefaultValue = true)]
-        public CommandValue EndValue { get; set; }
-
-        /// <summary>
-        /// The command kind (&#x60;move&#x60;, &#x60;moveX&#x60;, &#x60;moveY&#x60;, &#x60;scale&#x60;, &#x60;scaleVec&#x60;, &#x60;rotate&#x60;, &#x60;fade&#x60;, &#x60;color&#x60;, &#x60;colorHsb&#x60;, &#x60;anchor&#x60;, &#x60;parameter&#x60;, &#x60;flipH&#x60;, &#x60;flipV&#x60;, &#x60;additive&#x60;).
-        /// </summary>
-        /// <value>The command kind (&#x60;move&#x60;, &#x60;moveX&#x60;, &#x60;moveY&#x60;, &#x60;scale&#x60;, &#x60;scaleVec&#x60;, &#x60;rotate&#x60;, &#x60;fade&#x60;, &#x60;color&#x60;, &#x60;colorHsb&#x60;, &#x60;anchor&#x60;, &#x60;parameter&#x60;, &#x60;flipH&#x60;, &#x60;flipV&#x60;, &#x60;additive&#x60;).</value>
-        [DataMember(Name = "kind", IsRequired = true, EmitDefaultValue = true)]
-        public string Kind { get; set; }
-
-        /// <summary>
         /// The group handle.
         /// </summary>
         /// <value>The group handle.</value>
@@ -147,11 +131,11 @@ namespace tochiRes.osbTK.Model
         public int Layer { get; set; }
 
         /// <summary>
-        /// The start value (scalar, point or color).
+        /// The typed start value (scalar, point, color or parameter).
         /// </summary>
-        /// <value>The start value (scalar, point or color).</value>
-        [DataMember(Name = "start", EmitDefaultValue = false)]
-        public Object Start { get; set; }
+        /// <value>The typed start value (scalar, point, color or parameter).</value>
+        [DataMember(Name = "start", EmitDefaultValue = true)]
+        public CommandValue Start { get; set; }
 
         /// <summary>
         /// The command start time in milliseconds.
@@ -159,13 +143,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The command start time in milliseconds.</value>
         [DataMember(Name = "startTime", IsRequired = true, EmitDefaultValue = true)]
         public double StartTime { get; set; }
-
-        /// <summary>
-        /// A typed start value (preferred over the legacy raw &#x60;start&#x60; field).
-        /// </summary>
-        /// <value>A typed start value (preferred over the legacy raw &#x60;start&#x60; field).</value>
-        [DataMember(Name = "startValue", EmitDefaultValue = true)]
-        public CommandValue StartValue { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -179,13 +156,11 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Easing: ").Append(Easing).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
-            sb.Append("  EndValue: ").Append(EndValue).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  Parameter: ").Append(Parameter).Append("\n");
             sb.Append("  Start: ").Append(Start).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
-            sb.Append("  StartValue: ").Append(StartValue).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

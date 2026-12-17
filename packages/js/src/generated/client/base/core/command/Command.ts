@@ -1,6 +1,7 @@
 import type { Configuration } from '../../../../runtime';
 import { CommandAPI } from '../../../../api/command/CommandAPI';
 import type { Easing } from '../../../../models/easing/Easing';
+import type { FlattenMode } from '../../../../models/keyframe/FlattenMode';
 import type { StoryboardCommand } from '../../../../models/command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
 import type { CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions } from '../../../options';
@@ -358,7 +359,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): Promise<StoryboardCommand[]>;
+    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: FlattenMode | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -369,7 +370,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<StoryboardCommand[]>;
+    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: FlattenMode | null, value: number | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -385,7 +386,7 @@ export abstract class Command {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    static async flattenCommands(optionsOrCommands?: CommandFlattenCommandsOptions | StoryboardCommand[], kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<StoryboardCommand[]> {
+    static async flattenCommands(optionsOrCommands?: CommandFlattenCommandsOptions | StoryboardCommand[], kind?: StoryboardCommandKind | null, mode?: FlattenMode | null, value?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandFlattenCommandsOptions = isCommandFlattenCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, kind: kind, mode: mode, value: value } as CommandFlattenCommandsOptions);

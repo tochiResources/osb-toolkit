@@ -1,11 +1,14 @@
 import type { Configuration } from '../../../../runtime';
 import { KeyframeAPI } from '../../../../api/keyframe/KeyframeAPI';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
+import type { ChannelAxis } from '../../../../models/keyframe/ChannelAxis';
 import type { Easing } from '../../../../models/easing/Easing';
+import type { FlattenMode } from '../../../../models/keyframe/FlattenMode';
 import type { KeyframeTransformValue } from '../../../../models/keyframe/KeyframeTransformValue';
 import type { StoryboardCommand } from '../../../../models/command/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
 import type { Vector3 } from '../../../../models/core/Vector3';
+import type { Vector4 } from '../../../../models/core/Vector4';
 import type { HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions } from '../../../options';
 import { isHelperOptions, isKeyframeAlignKeyframesOptions, isKeyframeEaseKeyframesOptions, isKeyframeFlattenOptions, isKeyframeLoopKeyframesOptions, isKeyframeMergeKeyframesOptions, isKeyframeMirrorOptions, isKeyframeOffsetKeyframesOptions, isKeyframePulseOptions, isKeyframeRandomizeOptions, isKeyframeRepeatKeyframesOptions, isKeyframeResampleKeyframesOptions, isKeyframeReverseKeyframesOptions, isKeyframeScaleKeyframesOptions, isKeyframeScatterOptions, isKeyframeSimplifyKeyframesOptions, isKeyframeSmoothKeyframesOptions, isKeyframeStaggerOptions } from '../../../options';
 
@@ -238,7 +241,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: string | null): Promise<KeyframeTransformValue>;
+    static async flatten(axis: ChannelAxis | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -247,7 +250,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: string | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static async flatten(axis: ChannelAxis | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -257,7 +260,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
+    static async flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -268,7 +271,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
+    static async flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -280,7 +283,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null): Promise<KeyframeTransformValue>;
+    static async flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: FlattenMode | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -293,7 +296,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<KeyframeTransformValue>;
+    static async flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: FlattenMode | null, value: number | null): Promise<KeyframeTransformValue>;
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      *
@@ -309,7 +312,7 @@ export abstract class Keyframe {
      *
      * @returns The flattened keyframe channel or command list
      */
-    static async flatten(optionsOrAxis?: KeyframeFlattenOptions | string | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<KeyframeTransformValue> {
+    static async flatten(optionsOrAxis?: KeyframeFlattenOptions | ChannelAxis | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, mode?: FlattenMode | null, value?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeFlattenOptions = isKeyframeFlattenOptions(optionsOrAxis)
             ? optionsOrAxis
             : ({ axis: optionsOrAxis, channel: channel, commands: commands, kind: kind, mode: mode, value: value } as KeyframeFlattenOptions);
@@ -506,7 +509,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: string | null): Promise<KeyframeTransformValue>;
+    static async mirror(axis: ChannelAxis | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -515,7 +518,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: string | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static async mirror(axis: ChannelAxis | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -525,7 +528,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
+    static async mirror(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -536,7 +539,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
+    static async mirror(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -548,7 +551,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): Promise<KeyframeTransformValue>;
+    static async mirror(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): Promise<KeyframeTransformValue>;
     /**
      * Reflect keyframe values about a pivot value.
      *
@@ -564,7 +567,7 @@ export abstract class Keyframe {
      *
      * @returns The mirrored keyframe channel or command list
      */
-    static async mirror(optionsOrAxis?: KeyframeMirrorOptions | string | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, pivot?: number | null): Promise<KeyframeTransformValue> {
+    static async mirror(optionsOrAxis?: KeyframeMirrorOptions | ChannelAxis | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, pivot?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeMirrorOptions = isKeyframeMirrorOptions(optionsOrAxis)
             ? optionsOrAxis
             : ({ axis: optionsOrAxis, channel: channel, commands: commands, kind: kind, pivot: pivot } as KeyframeMirrorOptions);
@@ -753,7 +756,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -762,7 +765,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -772,7 +775,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -783,7 +786,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -795,7 +798,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -808,7 +811,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -822,7 +825,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -837,7 +840,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): Promise<KeyframeTransformValue>;
+    static async randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): Promise<KeyframeTransformValue>;
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      *
@@ -853,7 +856,7 @@ export abstract class Keyframe {
      *
      * @returns The randomized keyframe channel or command list
      */
-    static async randomize(optionsOrAxis?: KeyframeRandomizeOptions | string | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, max?: number | null, min?: number | null, seed?: number | null, step?: number | null): Promise<KeyframeTransformValue> {
+    static async randomize(optionsOrAxis?: KeyframeRandomizeOptions | ChannelAxis | null, channel?: Channel2d | null, commands?: StoryboardCommand[] | null, kind?: StoryboardCommandKind | null, max?: number | null, min?: number | null, seed?: number | null, step?: number | null): Promise<KeyframeTransformValue> {
         const options: KeyframeRandomizeOptions = isKeyframeRandomizeOptions(optionsOrAxis)
             ? optionsOrAxis
             : ({ axis: optionsOrAxis, channel: channel, commands: commands, kind: kind, max: max, min: min, seed: seed, step: step } as KeyframeRandomizeOptions);
@@ -1203,7 +1206,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(count: number | null, max: number[] | null): Promise<Vector3[]>;
+    static async scatter(count: number | null, max: Vector4 | null): Promise<Vector3[]>;
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -1213,7 +1216,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(count: number | null, max: number[] | null, min: number[] | null): Promise<Vector3[]>;
+    static async scatter(count: number | null, max: Vector4 | null, min: Vector4 | null): Promise<Vector3[]>;
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -1224,7 +1227,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null): Promise<Vector3[]>;
+    static async scatter(count: number | null, max: Vector4 | null, min: Vector4 | null, seed: number | null): Promise<Vector3[]>;
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -1236,7 +1239,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null, spread: number | null): Promise<Vector3[]>;
+    static async scatter(count: number | null, max: Vector4 | null, min: Vector4 | null, seed: number | null, spread: number | null): Promise<Vector3[]>;
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      *
@@ -1252,7 +1255,7 @@ export abstract class Keyframe {
      *
      * @returns The seeded scattered 3D points
      */
-    static async scatter(optionsOrCount?: KeyframeScatterOptions | number | null, max?: number[] | null, min?: number[] | null, seed?: number | null, spread?: number | null): Promise<Vector3[]> {
+    static async scatter(optionsOrCount?: KeyframeScatterOptions | number | null, max?: Vector4 | null, min?: Vector4 | null, seed?: number | null, spread?: number | null): Promise<Vector3[]> {
         const options: KeyframeScatterOptions = isKeyframeScatterOptions(optionsOrCount)
             ? optionsOrCount
             : ({ count: optionsOrCount, max: max, min: min, seed: seed, spread: spread } as KeyframeScatterOptions);

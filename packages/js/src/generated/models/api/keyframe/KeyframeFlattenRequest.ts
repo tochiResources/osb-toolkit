@@ -34,6 +34,20 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { ChannelAxis } from '../../keyframe/ChannelAxis';
+import {
+    ChannelAxisFromJSON,
+    ChannelAxisFromJSONTyped,
+    ChannelAxisToJSON,
+    ChannelAxisToJSONTyped,
+} from '../../keyframe/ChannelAxis';
+import type { FlattenMode } from '../../keyframe/FlattenMode';
+import {
+    FlattenModeFromJSON,
+    FlattenModeFromJSONTyped,
+    FlattenModeToJSON,
+    FlattenModeToJSONTyped,
+} from '../../keyframe/FlattenMode';
 
 /**
  * Collapse a keyframe channel to a constant value using the chosen mode.
@@ -44,7 +58,7 @@ export interface KeyframeFlattenRequest {
     /**
      * The channel axis.
      */
-    axis?: string | null;
+    axis?: ChannelAxis | null;
     /**
      * The keyframe channel to transform.
      */
@@ -60,7 +74,7 @@ export interface KeyframeFlattenRequest {
     /**
      * The flatten mode.
      */
-    mode?: string | null;
+    mode?: FlattenMode | null;
     /**
      * The constant value when `mode` is `value`.
      */
@@ -92,11 +106,11 @@ export function KeyframeFlattenRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : json['axis'],
+        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromJSON(json['axis']),
         'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
         'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : json['mode'],
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : FlattenModeFromJSON(json['mode']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
     };
 }
@@ -118,11 +132,11 @@ export function KeyframeFlattenRequestToJSONTyped(value?: KeyframeFlattenRequest
 
     return {
         
-        'axis': value['axis'],
+        'axis': ChannelAxisToJSON(value['axis']),
         'channel': Channel2dToJSON(value['channel']),
         'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
         'kind': StoryboardCommandKindToJSON(value['kind']),
-        'mode': value['mode'],
+        'mode': FlattenModeToJSON(value['mode']),
         'value': value['value'],
     };
 }

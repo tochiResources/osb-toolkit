@@ -31,11 +31,11 @@ struct ColorApplyChannelOptions {
     /// The hue rotation in degrees.
     std::optional<double> degrees;
     /// The named color operation.
-    std::string op = "";
+    sdk::ColorApplyOp op = {};
     /// The second color for `mix`.
     std::optional<sdk::Color4> other;
     /// The color space.
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The numeric component operand applied to each channel keyframe.
     std::optional<double> value;
     /// The mixing weight.
@@ -55,11 +55,11 @@ struct ColorApplyOptions {
     /// The hue rotation in degrees.
     std::optional<double> degrees;
     /// The named color operation.
-    std::string op = "";
+    sdk::ColorApplyOp op = {};
     /// The second color for `mix`.
     std::optional<sdk::Color4> other;
     /// The color space.
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The numeric component operand for the color operation.
     std::optional<double> value;
     /// The mixing weight.
@@ -115,9 +115,9 @@ struct ColorFadeOutOptions {
 /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 struct ColorFromSpaceOptions {
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The color components in the source space.
-    std::vector<double> value = {};
+    sdk::Vector4 value = {};
 };
 
 /// Build a color keyframe channel by sampling a gradient across a time range.
@@ -129,7 +129,7 @@ struct ColorGradientChannelOptions {
     /// Whether the gradient repeats.
     std::optional<bool> repeat;
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The range start.
     std::optional<double> start;
     /// The gradient stops.
@@ -141,7 +141,7 @@ struct ColorGradientOptions {
     /// Whether the gradient repeats.
     std::optional<bool> repeat;
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The gradient stops.
     std::vector<ColorStop> stops = {};
     /// The sample time.
@@ -175,7 +175,7 @@ struct ColorMixOptions {
     /// The second color.
     sdk::Color4 other = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The mixing weight (default `0.5`).
     std::optional<double> weight;
 };
@@ -185,9 +185,9 @@ struct ColorOffsetChannelOptions {
     /// The color keyframe channel.
     Channel2d channel = {};
     /// The per-component delta.
-    std::vector<double> delta = {};
+    sdk::Vector4 delta = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
@@ -195,9 +195,9 @@ struct ColorOffsetOptions {
     /// The input color.
     sdk::Color4 color = {};
     /// The per-component delta.
-    std::vector<double> delta = {};
+    sdk::Vector4 delta = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Increase a color's alpha channel by the given amount.
@@ -213,13 +213,13 @@ struct ColorRandomizeChannelOptions {
     /// The color keyframe channel.
     Channel2d channel = {};
     /// The maximum component offset.
-    std::optional<std::vector<double>> max;
+    std::optional<sdk::Vector4> max;
     /// The minimum component offset.
-    std::optional<std::vector<double>> min;
+    std::optional<sdk::Vector4> min;
     /// The deterministic randomization seed.
     std::optional<int> seed;
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Jitter a color's components within seeded per-component ranges in the chosen space.
@@ -227,13 +227,13 @@ struct ColorRandomizeOptions {
     /// The input color.
     sdk::Color4 color = {};
     /// The maximum component offset.
-    std::optional<std::vector<double>> max;
+    std::optional<sdk::Vector4> max;
     /// The minimum component offset.
-    std::optional<std::vector<double>> min;
+    std::optional<sdk::Vector4> min;
     /// The deterministic randomization seed.
     std::optional<int> seed;
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Rotate a color's HSL hue by the given angle in degrees.
@@ -257,9 +257,9 @@ struct ColorScaleChannelOptions {
     /// The color keyframe channel.
     Channel2d channel = {};
     /// The per-component factor.
-    std::vector<double> factor = {};
+    sdk::Vector4 factor = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Multiply a color's components by a per-component factor in the chosen color space.
@@ -267,9 +267,9 @@ struct ColorScaleOptions {
     /// The input color.
     sdk::Color4 color = {};
     /// The per-component factor.
-    std::vector<double> factor = {};
+    sdk::Vector4 factor = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Replace one component of a color in the chosen color space.
@@ -279,7 +279,7 @@ struct ColorSetComponentOptions {
     /// The component index.
     int component = 0;
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The new component value.
     double value = 0.0;
 };
@@ -289,7 +289,7 @@ struct ColorShadeOptions {
     /// The input color.
     sdk::Color4 color = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The shade weight (default `0.5`).
     std::optional<double> weight;
 };
@@ -299,7 +299,7 @@ struct ColorTintOptions {
     /// The input color.
     sdk::Color4 color = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
     /// The tint weight (default `0.5`).
     std::optional<double> weight;
 };
@@ -309,7 +309,7 @@ struct ColorToSpaceOptions {
     /// The input color.
     sdk::Color4 color = {};
     /// The color space (default `rgb`).
-    std::optional<std::string> space;
+    std::optional<sdk::ColorSpace> space;
 };
 
 /// Decrease a color's alpha channel by the given amount.

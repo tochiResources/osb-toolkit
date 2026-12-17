@@ -106,30 +106,6 @@ public abstract class Core
     public static bool InScreenBounds(InScreenBoundsOptions options) => Api.InScreenBounds(new Model.InScreenBoundsRequest(options.Origin, options.Position, options.Rotation, options.Size)).Value;
 
     /// <summary>
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    /// </summary>
-    /// <param name="Name">The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.</param>
-    /// <returns>The stateless math result</returns>
-    public static Model.MathResult Math(string Name) =>
-        Math(new MathOptions { Name = Name });
-
-    /// <summary>
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    /// </summary>
-    /// <param name="Name">The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.</param>
-    /// <param name="Args">The positional arguments (numbers, vectors, matrices, quaternions, ...).</param>
-    /// <returns>The stateless math result</returns>
-    public static Model.MathResult Math(string Name, List<object> Args) =>
-        Math(new MathOptions { Name = Name, Args = Args });
-
-    /// <summary>
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    /// </summary>
-    /// <param name="options">A stateless math operation: a function name plus its positional arguments.</param>
-    /// <returns>The stateless math result</returns>
-    public static Model.MathResult Math(MathOptions options) => Api.Math(new Model.MathRequest(options.Args, options.Name));
-
-    /// <summary>
     /// Return the native osbTK engine version string.
     /// </summary>
     /// <returns>The runtime version</returns>

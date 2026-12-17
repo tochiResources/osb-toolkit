@@ -28,6 +28,7 @@ const cppOsbClientTags = [
   'Keyframe',
   'Timeline',
   'Color',
+  'Math',
   'Command',
   'Origin',
   'Easing',
@@ -490,7 +491,7 @@ const typedOrder: Record<string, string[]> = {
 };
 
 /** Models the hand-written C++ SDK already provides. */
-const sdkModels = new Set(['Vector2', 'Vector3', 'Vector4', 'Color4']);
+const sdkModels = new Set(['Vector2', 'Vector3', 'Vector4', 'Color4', 'CommandValue']);
 
 /** C++ keywords that cannot be used as method/field identifiers. */
 const CPC_RESERVED = new Set([
@@ -617,7 +618,24 @@ function cppModelName(name: string): string {
 }
 
 /** Enums the hand-written C++ SDK already provides together with `to_string`. */
-const sdkEnums = new Set(['OsbOrigin', 'OsbLoopType', 'OsbLayer', 'CurveKind', 'BooleanOperation']);
+const sdkEnums = new Set([
+  'OsbOrigin',
+  'OsbLoopType',
+  'OsbLayer',
+  'CurveKind',
+  'BooleanOperation',
+  'ColorSpace',
+  'ColorApplyOp',
+  'ColorName',
+  'CommandRequestKind',
+  'FlattenMode',
+  'ChannelAxis',
+  'FilesystemContext',
+  'SliderCurveType',
+  'LegacyAxis',
+  'VideoCodec',
+  'PixelFormat',
+]);
 
 type TypedKind = 'string' | 'int' | 'double' | 'bool' | 'enum' | 'model' | 'vector' | 'raw';
 
@@ -756,7 +774,11 @@ function encodeValue(value: TypedType, expression: string): string {
     case 'enum':
       return `sdk::detail::quote(sdk::to_string(${expression}))`;
     case 'model':
-      return value.model === 'Vector2' ? `detail::vec(${expression})` : `json(${expression})`;
+      return value.model === 'Vector2'
+        ? `detail::vec(${expression})`
+        : value.model === 'CommandValue'
+          ? `sdk::command_value_json(${expression})`
+          : `json(${expression})`;
     case 'vector':
       return `json(${expression})`;
     case 'raw':
@@ -1384,37 +1406,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
       return 'sb_->exec("Layer.moveToTop", "{\\"layer\\":" + std::to_string(handle_) + "}");';
     case 'Layer.reverseDepth':
       return 'sb_->exec("Layer.reverseDepth", "{\\"layer\\":" + std::to_string(handle_) + ",\\"value\\":" + (options.value ? "true" : "false") + "}");';
-    case 'Group.command':
-      return [
-        'std::string body = "{\\"kind\\":" + sdk::detail::quote(options.kind)',
-        '    + ",\\"layer\\":" + std::to_string(handle_)',
-        '    + ",\\"startTime\\":" + sdk::detail::number(options.start_time)',
-        '    + ",\\"endTime\\":" + sdk::detail::number(options.end_time)',
-        '    + ",\\"easing\\":" + sdk::detail::quote(options.easing);',
-        'if (options.cubic_bezier) body += ",\\"cubicBezier\\":" + sdk::cubic_bezier_json(*options.cubic_bezier);',
-        'if (!options.start_json.empty()) body += ",\\"start\\":" + options.start_json;',
-        'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
-        'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
-        'body += "}";',
-        'sb_->exec("Group.command", body);',
-      ].join('\n');
     case 'Group.discardSprite':
       return 'return sb_->exec("Group.discardSprite", "{\\"layer\\":" + std::to_string(handle_) + ",\\"sprite\\":" + std::to_string(sprite) + "}").at("value").boolean();';
-    case 'Sprite.command':
-      return [
-        'std::string body = "{\\"kind\\":" + sdk::detail::quote(options.kind)',
-        '    + ",\\"layer\\":" + std::to_string(layer_)',
-        '    + ",\\"sprite\\":" + std::to_string(sprite_)',
-        '    + ",\\"startTime\\":" + sdk::detail::number(options.start_time)',
-        '    + ",\\"endTime\\":" + sdk::detail::number(options.end_time)',
-        '    + ",\\"easing\\":" + sdk::detail::quote(options.easing);',
-        'if (options.cubic_bezier) body += ",\\"cubicBezier\\":" + sdk::cubic_bezier_json(*options.cubic_bezier);',
-        'if (!options.start_json.empty()) body += ",\\"start\\":" + options.start_json;',
-        'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
-        'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
-        'body += "}";',
-        'sb_->exec("Sprite.command", body);',
-      ].join('\n');
     case 'Sprite.endGroup':
       return 'sb_->exec("Sprite.endGroup", "{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}");';
     case 'Sprite.info':
@@ -1985,7 +1978,7 @@ inline ${tag}::~${tag}() = default;`;
               library,
               std::make_shared<detail::RuntimeBridge>(
                   options.configuration != nullptr ? *options.configuration : library,
-                  options.filesystem.value_or("native"),
+                  options.filesystem ? sdk::to_string(*options.filesystem) : "native",
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}
     /// Creates a generator client using options carrying its configuration library.
@@ -1994,7 +1987,7 @@ inline ${tag}::~${tag}() = default;`;
               detail::require_library(options.configuration),
               std::make_shared<detail::RuntimeBridge>(
                   detail::require_library(options.configuration),
-                  options.filesystem.value_or("native"),
+                  options.filesystem ? sdk::to_string(*options.filesystem) : "native",
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}`;
       break;
@@ -2394,7 +2387,11 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
     converted.width = options.width;
     converted.height = options.height;
     converted.dispose = options.dispose;
-    converted.filesystem = options.filesystem;
+    converted.filesystem = options.filesystem.empty()
+        ? std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Native)
+        : options.filesystem == "memory"
+            ? std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Memory)
+            : std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Native);
     return create_storyboard(library, converted, std::forward<Callback>(callback));
 }
 

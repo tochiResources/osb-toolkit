@@ -26,9 +26,9 @@ func SetFilesystemContext(value string) {
 	filesystemContext.Unlock()
 }
 
-// FilesystemContext returns the global filesystem context attached to bridge
+// CurrentFilesystemContext returns the global filesystem context attached to bridge
 // requests.
-func FilesystemContext() string {
+func CurrentFilesystemContext() string {
 	filesystemContext.RLock()
 	defer filesystemContext.RUnlock()
 	return filesystemContext.value
@@ -61,7 +61,7 @@ func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Respons
 	}
 	body["op"] = path.Base(request.URL.Path)
 	if _, ok := body["filesystem"]; !ok {
-		body["filesystem"] = FilesystemContext()
+		body["filesystem"] = CurrentFilesystemContext()
 	}
 	encoded, err := json.Marshal(body)
 	if err != nil {

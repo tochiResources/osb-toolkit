@@ -19,6 +19,17 @@ protected:
 };
 inline Core::~Core() = default;
 
+/// The abstract stateless osb_client `Math` client. Call its static methods directly; it cannot be initialized explicitly.
+class Math : public detail::MathBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Math() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Math::~Math() = default;
+
 /// The abstract stateless osb_client `Origin` client. Call its static methods directly; it cannot be initialized explicitly.
 class Origin : public detail::OriginBase {
 public:

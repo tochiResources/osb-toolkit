@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.ColorStop;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -73,7 +74,7 @@ public class ColorGradientChannelRequest {
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
-  private String space;
+  private ColorSpace space;
 
   public static final String SERIALIZED_NAME_START = "start";
   @SerializedName(SERIALIZED_NAME_START)
@@ -155,7 +156,7 @@ public class ColorGradientChannelRequest {
   }
 
 
-  public ColorGradientChannelRequest space(@javax.annotation.Nullable String space) {
+  public ColorGradientChannelRequest space(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
     return this;
   }
@@ -165,11 +166,11 @@ public class ColorGradientChannelRequest {
    * @return space
    */
   @javax.annotation.Nullable
-  public String getSpace() {
+  public ColorSpace getSpace() {
     return space;
   }
 
-  public void setSpace(@javax.annotation.Nullable String space) {
+  public void setSpace(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
   }
 
@@ -316,8 +317,9 @@ public class ColorGradientChannelRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) && !jsonObj.get("space").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("space").toString()));
+      // validate the optional field `space`
+      if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
+        ColorSpace.validateJsonElement(jsonObj.get("space"));
       }
       if (jsonObj.get("stops") != null) {
         if (!jsonObj.get("stops").isJsonArray()) {

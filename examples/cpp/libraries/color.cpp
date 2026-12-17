@@ -24,7 +24,7 @@ int main() {
         const auto apply = examples::attempt("Color.apply", [&] {
             osbtk::osb_client::ColorApplyOptions call;
             call.color = base;
-            call.op = "lighten";
+            call.op = osbtk::sdk::ColorApplyOp::Lighten;
             call.amount = 0.2;
             return osbtk::osb_client::Color::apply(call);
         });
@@ -37,7 +37,7 @@ int main() {
         const auto apply_channel = examples::attempt("Color.applyChannel", [&] {
             osbtk::osb_client::ColorApplyChannelOptions call;
             call.channel = channel;
-            call.op = "lighten";
+            call.op = osbtk::sdk::ColorApplyOp::Lighten;
             call.amount = 0.2;
             return osbtk::osb_client::Color::apply_channel(call);
         });
@@ -68,14 +68,14 @@ int main() {
         examples::print_field("fadeOut", osbtk::osb_client::Color::fade_out(fade_out));
 
         osbtk::osb_client::ColorFromSpaceOptions from_space;
-        from_space.value = {1.0, 0.0, 0.0, 1.0};
-        from_space.space = "rgb";
+        from_space.value = osbtk::sdk::Vector4{1.0, 0.0, 0.0, 1.0};
+        from_space.space = osbtk::sdk::ColorSpace::Rgb;
         examples::print_field("fromSpace", osbtk::osb_client::Color::from_space(from_space));
 
         osbtk::osb_client::ColorGradientOptions gradient;
         gradient.stops = stops;
         gradient.t = 0.5;
-        gradient.space = "rgb";
+        gradient.space = osbtk::sdk::ColorSpace::Rgb;
         examples::print_field("gradient", osbtk::osb_client::Color::gradient(gradient));
 
         osbtk::osb_client::ColorGradientChannelOptions gradient_channel;
@@ -102,14 +102,14 @@ int main() {
 
         osbtk::osb_client::ColorOffsetOptions offset;
         offset.color = base;
-        offset.space = "rgb";
-        offset.delta = {0.1, 0.0, 0.0, 0.0};
+        offset.space = osbtk::sdk::ColorSpace::Rgb;
+        offset.delta = osbtk::sdk::Vector4{0.1, 0.0, 0.0, 0.0};
         examples::print_field("offset", osbtk::osb_client::Color::offset(offset));
 
         osbtk::osb_client::ColorOffsetChannelOptions offset_channel;
         offset_channel.channel = channel;
-        offset_channel.space = "rgb";
-        offset_channel.delta = {0.1, 0.0, 0.0, 0.0};
+        offset_channel.space = osbtk::sdk::ColorSpace::Rgb;
+        offset_channel.delta = osbtk::sdk::Vector4{0.1, 0.0, 0.0, 0.0};
         examples::print_field("offsetChannel", osbtk::osb_client::Color::offset_channel(offset_channel));
 
         osbtk::osb_client::ColorOpacifyOptions opacify{0.2, base};
@@ -118,15 +118,15 @@ int main() {
         osbtk::osb_client::ColorRandomizeOptions randomize;
         randomize.color = base;
         randomize.seed = 1;
-        randomize.min = {0.0, 0.0, 0.0, 0.0};
-        randomize.max = {1.0, 1.0, 1.0, 1.0};
+        randomize.min = osbtk::sdk::Vector4{0.0, 0.0, 0.0, 0.0};
+        randomize.max = osbtk::sdk::Vector4{1.0, 1.0, 1.0, 1.0};
         examples::print_field("randomize", osbtk::osb_client::Color::randomize(randomize));
 
         osbtk::osb_client::ColorRandomizeChannelOptions randomize_channel;
         randomize_channel.channel = channel;
         randomize_channel.seed = 1;
-        randomize_channel.min = {0.0, 0.0, 0.0, 0.0};
-        randomize_channel.max = {1.0, 1.0, 1.0, 1.0};
+        randomize_channel.min = osbtk::sdk::Vector4{0.0, 0.0, 0.0, 0.0};
+        randomize_channel.max = osbtk::sdk::Vector4{1.0, 1.0, 1.0, 1.0};
         examples::print_field(
             "randomizeChannel", osbtk::osb_client::Color::randomize_channel(randomize_channel));
 
@@ -140,14 +140,14 @@ int main() {
 
         osbtk::osb_client::ColorScaleOptions scale;
         scale.color = base;
-        scale.space = "rgb";
-        scale.factor = {1.1, 1.0, 1.0, 1.0};
+        scale.space = osbtk::sdk::ColorSpace::Rgb;
+        scale.factor = osbtk::sdk::Vector4{1.1, 1.0, 1.0, 1.0};
         examples::print_field("scale", osbtk::osb_client::Color::scale(scale));
 
         osbtk::osb_client::ColorScaleChannelOptions scale_channel;
         scale_channel.channel = channel;
-        scale_channel.space = "rgb";
-        scale_channel.factor = {1.1, 1.0, 1.0, 1.0};
+        scale_channel.space = osbtk::sdk::ColorSpace::Rgb;
+        scale_channel.factor = osbtk::sdk::Vector4{1.1, 1.0, 1.0, 1.0};
         examples::print_field("scaleChannel", osbtk::osb_client::Color::scale_channel(scale_channel));
 
         osbtk::osb_client::ColorSetComponentOptions set_component;
@@ -167,7 +167,7 @@ int main() {
 
         osbtk::osb_client::ColorToSpaceOptions to_space;
         to_space.color = base;
-        to_space.space = "hsl";
+        to_space.space = osbtk::sdk::ColorSpace::Hsl;
         examples::print_field("toSpace", osbtk::osb_client::Color::to_space(to_space));
 
         osbtk::osb_client::ColorTransparentizeOptions transparentize{0.2, base};

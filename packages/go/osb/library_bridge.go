@@ -17,7 +17,7 @@ func callBridge(request map[string]any) ([]byte, error) {
 		return nil, err
 	}
 	if _, ok := request["filesystem"]; !ok {
-		request["filesystem"] = FilesystemContext()
+		request["filesystem"] = CurrentFilesystemContext()
 	}
 	encoded, err := json.Marshal(request)
 	if err != nil {

@@ -7,7 +7,7 @@
 
 namespace osbtk::osb_client {
 
-inline std::string request_json(const MathOptions& value) {
+inline std::string request_json(const MathAbsOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -15,8 +15,1338 @@ inline std::string request_json(const MathOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.args) add("args", json(*value.args));
-    add("name", sdk::detail::quote(value.name));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathAcosOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathAsinOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathAtan2Options& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("x", sdk::detail::number(value.x));
+    add("y", sdk::detail::number(value.y));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathAtanOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathBoxCenterOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathBoxContainsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("point", detail::vec(value.point));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathBoxFromCenterSizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("center", detail::vec(value.center));
+    add("size", detail::vec(value.size));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathBoxSizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathCeilOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathClamp01Options& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathClampOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("max", sdk::detail::number(value.max));
+    add("min", sdk::detail::number(value.min));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorFromHsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("alpha", sdk::detail::number(value.alpha));
+    add("brightness", sdk::detail::number(value.brightness));
+    add("hue", sdk::detail::number(value.hue));
+    add("saturation", sdk::detail::number(value.saturation));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorFromHslOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("hsl", json(value.hsl));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorLerpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorMultiplyRgbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("factor", sdk::detail::number(value.factor));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorNamedOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(sdk::to_string(value.name)));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorToHslOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathColorToRgba8Options& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathCosOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathDegreesOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("radians", sdk::detail::number(value.radians));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathExpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathFloorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathHypotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", sdk::detail::number(value.a));
+    add("b", sdk::detail::number(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathLerpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", sdk::detail::number(value.a));
+    add("b", sdk::detail::number(value.b));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathLog10Options& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathLog2Options& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathLogOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMapRangeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("inMax", sdk::detail::number(value.in_max));
+    add("inMin", sdk::detail::number(value.in_min));
+    add("outMax", sdk::detail::number(value.out_max));
+    add("outMin", sdk::detail::number(value.out_min));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixDeterminantOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixFromEulerOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("x", sdk::detail::number(value.x));
+    add("y", sdk::detail::number(value.y));
+    add("z", sdk::detail::number(value.z));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixFromQuaternionOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("quaternion", json(value.quaternion));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixLookAtOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("eye", json(value.eye));
+    add("target", json(value.target));
+    add("up", json(value.up));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixMultiplyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixOrthographicOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("bottom", sdk::detail::number(value.bottom));
+    add("far", sdk::detail::number(value.far));
+    add("left", sdk::detail::number(value.left));
+    add("near", sdk::detail::number(value.near));
+    add("right", sdk::detail::number(value.right));
+    add("top", sdk::detail::number(value.top));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixPerspectiveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("aspect", sdk::detail::number(value.aspect));
+    add("far", sdk::detail::number(value.far));
+    add("fovY", sdk::detail::number(value.fov_y));
+    add("near", sdk::detail::number(value.near));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixRotationXOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("angle", sdk::detail::number(value.angle));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixRotationYOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("angle", sdk::detail::number(value.angle));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixRotationZOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("angle", sdk::detail::number(value.angle));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixScaleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scale", json(value.scale));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixTransformPointOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("matrix", json(value.matrix));
+    add("point", json(value.point));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixTransformVectorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("matrix", json(value.matrix));
+    add("vector", json(value.vector));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixTranslationOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("translation", json(value.translation));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMatrixTransposeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMaxOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", sdk::detail::number(value.a));
+    add("b", sdk::detail::number(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathMinOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", sdk::detail::number(value.a));
+    add("b", sdk::detail::number(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathPowOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", sdk::detail::number(value.a));
+    add("b", sdk::detail::number(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionConjugateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("quaternion", json(value.quaternion));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionDotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionFromAxisAngleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("angle", sdk::detail::number(value.angle));
+    add("axis", json(value.axis));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionFromEulerOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("x", sdk::detail::number(value.x));
+    add("y", sdk::detail::number(value.y));
+    add("z", sdk::detail::number(value.z));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionLengthOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("quaternion", json(value.quaternion));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionMultiplyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionNormalizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("quaternion", json(value.quaternion));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionRotateVectorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("quaternion", json(value.quaternion));
+    add("vector", json(value.vector));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionSlerpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathQuaternionToMatrixOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("quaternion", json(value.quaternion));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathRadiansOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("degrees", sdk::detail::number(value.degrees));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathRoundOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathRoundToOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("digits", std::to_string(value.digits));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathSignOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathSinOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathSmoothstepOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("edge0", sdk::detail::number(value.edge0));
+    add("edge1", sdk::detail::number(value.edge1));
+    add("x", sdk::detail::number(value.x));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathSqrtOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathTanOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathTruncOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2AddOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2DistanceOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2DotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2LengthOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", detail::vec(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2LengthSquaredOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", detail::vec(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2LerpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2MaxOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2MinOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2MultiplyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2NegateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", detail::vec(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2NormalizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", detail::vec(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2PerpendicularOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", detail::vec(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2ReflectOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("normal", detail::vec(value.normal));
+    add("vector", detail::vec(value.vector));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2ScaleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("factor", sdk::detail::number(value.factor));
+    add("value", detail::vec(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec2SubtractOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", detail::vec(value.a));
+    add("b", detail::vec(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3AddOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3CrossOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3DotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3LengthOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3LerpOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3MultiplyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3NegateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3NormalizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3ScaleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("factor", sdk::detail::number(value.factor));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3SubtractOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec3XyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec4AddOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec4DotOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec4LengthOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec4NormalizeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec4ScaleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("factor", sdk::detail::number(value.factor));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathVec4SubtractOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("a", json(value.a));
+    add("b", json(value.b));
     body += "}";
     return body;
 }

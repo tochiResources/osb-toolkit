@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.PixelFormat;
 import java.util.List;
 
 /**
@@ -33,7 +34,7 @@ public final class StoryboardVideoOptions {
     /**
      * The output pixel format (default `yuv420p`).
      */
-    public final String pixelFormat;
+    public final PixelFormat pixelFormat;
     /**
      * The storyboard playfield width (default `640`).
      */
@@ -198,7 +199,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat) {
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat) {
         java.util.Objects.requireNonNull(height, "height");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
@@ -222,7 +223,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX) {
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX) {
         java.util.Objects.requireNonNull(height, "height");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
@@ -246,7 +247,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY) {
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY) {
         java.util.Objects.requireNonNull(height, "height");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
@@ -270,7 +271,7 @@ public final class StoryboardVideoOptions {
     /**
      * Creates options for `StoryboardVideoOptions` with positional values.
      */
-    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY, Double start) {
+    public StoryboardVideoOptions(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY, Double start) {
         java.util.Objects.requireNonNull(height, "height");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(resourceDir, "resourceDir");
@@ -310,7 +311,7 @@ public final class StoryboardVideoOptions {
         private Double fps;
         private Integer height;
         private String output;
-        private String pixelFormat;
+        private PixelFormat pixelFormat;
         private Double resolutionX;
         private Double resolutionY;
         private String resourceDir;
@@ -369,7 +370,7 @@ public final class StoryboardVideoOptions {
         /**
          * The output pixel format (default `yuv420p`).
          */
-        public Builder pixelFormat(String value) {
+        public Builder pixelFormat(PixelFormat value) {
             this.pixelFormat = value;
             return this;
         }

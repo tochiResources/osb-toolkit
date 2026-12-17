@@ -17,6 +17,7 @@ from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.easing.easing import Easing
 from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.api.audio.fft_result import FftResult
+from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.api.storyboard.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
 from osbtk.models.api.storyboard.generator_assign_mapset_request import GeneratorAssignMapsetRequest
 from osbtk.models.api.storyboard.generator_camera2d_create_request import GeneratorCamera2dCreateRequest
@@ -552,7 +553,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -565,7 +566,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -579,7 +580,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -594,7 +595,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -610,7 +611,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -627,7 +628,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -645,7 +646,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -664,7 +665,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
@@ -684,7 +685,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str], width: Optional[float]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[FilesystemContext], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str], width: Optional[float]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:

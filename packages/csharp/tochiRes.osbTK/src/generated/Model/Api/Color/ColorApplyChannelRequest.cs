@@ -34,6 +34,20 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorApplyChannelRequest")]
     public partial class ColorApplyChannelRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The named color operation.
+        /// </summary>
+        /// <value>The named color operation.</value>
+        [DataMember(Name = "op", IsRequired = true, EmitDefaultValue = true)]
+        public ColorApplyOp Op { get; set; }
+
+        /// <summary>
+        /// The color space.
+        /// </summary>
+        /// <value>The color space.</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorApplyChannelRequest" /> class.
         /// </summary>
@@ -52,7 +66,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="space">The color space..</param>
         /// <param name="value">The numeric component operand applied to each channel keyframe..</param>
         /// <param name="weight">The mixing weight..</param>
-        public ColorApplyChannelRequest(double? alpha = default, double? amount = default, Channel2d channel = default, int? component = default, double? degrees = default, string op = default, Color4 other = default, string space = default, double? value = default, double? weight = default)
+        public ColorApplyChannelRequest(double? alpha = default, double? amount = default, Channel2d channel = default, int? component = default, double? degrees = default, ColorApplyOp op = default, Color4 other = default, ColorSpace? space = default, double? value = default, double? weight = default)
         {
             // to ensure "channel" is required (not null)
             if (channel == null)
@@ -60,11 +74,6 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("channel is a required property for ColorApplyChannelRequest and cannot be null");
             }
             this.Channel = channel;
-            // to ensure "op" is required (not null)
-            if (op == null)
-            {
-                throw new ArgumentNullException("op is a required property for ColorApplyChannelRequest and cannot be null");
-            }
             this.Op = op;
             this.Alpha = alpha;
             this.Amount = amount;
@@ -81,7 +90,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="Channel">The Channel value.</param>
         /// <param name="Op">The Op value.</param>
-        public ColorApplyChannelRequest(Channel2d Channel, string Op)
+        public ColorApplyChannelRequest(Channel2d Channel, ColorApplyOp Op)
         {
             this.Channel = Channel;
             this.Op = Op;
@@ -123,25 +132,11 @@ namespace tochiRes.osbTK.Model
         public double? Degrees { get; set; }
 
         /// <summary>
-        /// The named color operation.
-        /// </summary>
-        /// <value>The named color operation.</value>
-        [DataMember(Name = "op", IsRequired = true, EmitDefaultValue = true)]
-        public string Op { get; set; }
-
-        /// <summary>
         /// The second color for &#x60;mix&#x60;.
         /// </summary>
         /// <value>The second color for &#x60;mix&#x60;.</value>
         [DataMember(Name = "other", EmitDefaultValue = true)]
         public Color4 Other { get; set; }
-
-        /// <summary>
-        /// The color space.
-        /// </summary>
-        /// <value>The color space.</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The numeric component operand applied to each channel keyframe.

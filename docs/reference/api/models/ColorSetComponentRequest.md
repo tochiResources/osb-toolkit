@@ -7,7 +7,7 @@
 |------------ | ------------- | ------------- | -------------|
 | **color** | [**Color4**](Color4.md) | The input color. | [default to null] |
 | **component** | **Integer** | The component index. | [default to null] |
-| **space** | **String** | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
+| **space** | [**ColorSpace**](ColorSpace.md) | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
 | **value** | **Double** | The new component value. | [default to null] |
 
 

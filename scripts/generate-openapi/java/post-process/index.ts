@@ -53,6 +53,49 @@ export function addCubicBezierConstructors(modelDir: string): void {
   writeFileSync(path, text, 'utf8');
 }
 
+/** Adds typed command endpoint factories to the `CommandValue` oneOf model. */
+export function addCommandValueFactories(modelDir: string): void {
+  const path = join(modelDir, 'CommandValue.java');
+  let text: string;
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch {
+    return;
+  }
+  if (text.includes('public static CommandValue scalar(')) return;
+  const marker =
+    '  public static void validateJsonElement(JsonElement jsonElement) throws IOException {';
+  if (!text.includes(marker)) return;
+  const factories = `  /** Creates a scalar command endpoint value. */
+  public static CommandValue scalar(double value) {
+    return new CommandValue(new BakedValueOneOf().kind(BakedValueOneOf.KindEnum.SCALAR).value(value));
+  }
+
+  /** Creates a 2D vector command endpoint value. */
+  public static CommandValue vector2(Vector2 value) {
+    return new CommandValue(new BakedValueOneOf1().kind(BakedValueOneOf1.KindEnum.VECTOR2).value(value));
+  }
+
+  /** Creates a color command endpoint value. */
+  public static CommandValue color(Color4 value) {
+    return new CommandValue(new CommandValueOneOf().kind(CommandValueOneOf.KindEnum.COLOR).value(value));
+  }
+
+  /** Creates a parameter command endpoint value. */
+  public static CommandValue parameter(ParameterValue value) {
+    return new CommandValue(new CommandValueOneOf1().kind(CommandValueOneOf1.KindEnum.PARAMETER).value(value));
+  }
+
+  /** Creates an absent command endpoint value. */
+  public static CommandValue none() {
+    return new CommandValue(new CommandValueOneOf2().kind(CommandValueOneOf2.KindEnum.NONE));
+  }
+
+`;
+  text = text.replace(marker, factories + marker);
+  writeFileSync(path, text, 'utf8');
+}
+
 /** Adds required-field positional constructors to generated Java model classes. */
 export function addRequiredModelConstructors(modelDir: string): void {
   const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {

@@ -74,23 +74,6 @@ inline bool CoreBase::in_screen_bounds(sdk::Vector2 position, sdk::Vector2 size,
     return in_screen_bounds(positional_options);
 }
 
-inline Json CoreBase::math(const MathOptions& options) {
-    return detail::call(configuration(), "Core.math", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json CoreBase::math(T&& value) {
-    MathOptions positional_options;
-    positional_options.name = std::forward<T>(value);
-    return math(positional_options);
-}
-
-inline Json CoreBase::math(std::string name, std::optional<std::vector<std::string>> args) {
-    MathOptions positional_options;
-    positional_options.name = name;
-    positional_options.args = args;
-    return math(positional_options);
-}
-
 inline std::string CoreBase::version() {
     return impl().version();
 }

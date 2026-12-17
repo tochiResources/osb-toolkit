@@ -11,6 +11,7 @@ _EXPORTS = {
     "HitObjectKind": "hit_object_kind",
     "OszManifest": "osz_manifest",
     "SampleSet": "sample_set",
+    "SliderCurveType": "slider_curve_type",
     "SliderData": "slider_data",
     "TimingTick": "timing_tick",
 }

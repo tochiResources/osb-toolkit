@@ -30,6 +30,8 @@ use serde_json::Value;
 use crate::{error_json, to_json};
 
 /// Runs a JSON request (`{"op": "...", ...}`) and returns a JSON response.
+const MATH_OPERATION_PREFIX: &str = "Math.";
+
 pub fn exec(request: &str) -> String {
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,
@@ -205,8 +207,7 @@ pub fn exec(request: &str) -> String {
         "IO.removeDirAll" => io_remove_dir_all_op(&value),
         "Core.applyEasing" => crate::json::apply_easing(&value),
         "Core.easingValue" => easing_value(&value),
-        "Core.math" => crate::math_ops::math_op(&value),
-        "math" => crate::math_ops::math_op(&value),
+        op if op.starts_with(MATH_OPERATION_PREFIX) => crate::math_ops::math_op(op, &value),
         "Curve.length" => curve_length_op(&value),
         "Curve.flatten" => curve_flatten_op(&value),
         "Curve.boundingBox" => curve_bounding_box_op(&value),

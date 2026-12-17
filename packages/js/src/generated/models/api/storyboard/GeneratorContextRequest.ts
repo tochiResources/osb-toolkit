@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { FilesystemContext } from '../../core/FilesystemContext';
+import {
+    FilesystemContextFromJSON,
+    FilesystemContextFromJSONTyped,
+    FilesystemContextToJSON,
+    FilesystemContextToJSONTyped,
+} from '../../core/FilesystemContext';
+
 /**
  * Configure generator context paths and metadata.
  * @export
@@ -26,7 +34,7 @@ export interface GeneratorContextRequest {
     /**
      * The filesystem context (`native` or `memory`; default `native`).
      */
-    filesystem?: string | null;
+    filesystem?: FilesystemContext | null;
     /**
      * The storyboard height in pixels (default `480`).
      */
@@ -61,6 +69,8 @@ export interface GeneratorContextRequest {
     width?: number | null;
 }
 
+
+
 /**
  * Check if a given object implements the GeneratorContextRequest interface.
  */
@@ -85,7 +95,7 @@ export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'baseName': json['baseName'] === undefined ? undefined : json['baseName'] === null ? null : json['baseName'],
-        'filesystem': json['filesystem'] === undefined ? undefined : json['filesystem'] === null ? null : json['filesystem'],
+        'filesystem': json['filesystem'] === undefined ? undefined : json['filesystem'] === null ? null : FilesystemContextFromJSON(json['filesystem']),
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'multithreaded': json['multithreaded'] === undefined ? undefined : json['multithreaded'] === null ? null : json['multithreaded'],
@@ -115,7 +125,7 @@ export function GeneratorContextRequestToJSONTyped(value?: GeneratorContextReque
     return {
         
         'baseName': value['baseName'],
-        'filesystem': value['filesystem'],
+        'filesystem': FilesystemContextToJSON(value['filesystem']),
         'height': value['height'],
         'mapsetPath': value['mapsetPath'],
         'multithreaded': value['multithreaded'],

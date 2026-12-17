@@ -17,9 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_space import ColorSpace
+from osbtk.models.core.vector4 import Vector4
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,8 +34,8 @@ class ColorScaleRequest(BaseModel):
     Multiply a color's components by a per-component factor in the chosen color space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
-    factor: List[Union[StrictFloat, StrictInt]] = Field(description="The per-component factor.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    factor: Vector4 = Field(description="The per-component factor.")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     __properties: ClassVar[List[str]] = ["color", "factor", "space"]
 
     model_config = ConfigDict(
@@ -47,7 +49,7 @@ class ColorScaleRequest(BaseModel):
     def __init__(
         self,
         color: Color4 = _MODEL_FIELD_UNSET,
-        factor: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        factor: Vector4 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -91,6 +93,9 @@ class ColorScaleRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of color
         if self.color:
             _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of factor
+        if self.factor:
+            _dict['factor'] = self.factor.to_dict()
         # set to None if space (nullable) is None
         # and model_fields_set contains the field
         if self.space is None and "space" in self.model_fields_set:
@@ -109,7 +114,7 @@ class ColorScaleRequest(BaseModel):
 
         _obj = cls.model_validate({
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
-            "factor": obj.get("factor"),
+            "factor": Vector4.from_dict(obj["factor"]) if obj.get("factor") is not None else None,
             "space": obj.get("space")
         })
         return _obj

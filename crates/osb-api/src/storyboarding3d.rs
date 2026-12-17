@@ -6,6 +6,7 @@ use utoipa::ToSchema;
 
 use crate::enums::OsbLayer;
 use crate::math::{Color4, Vector2, Vector3};
+use crate::object3d::LegacyAxis;
 use crate::storyboard::{StoryboardLayer, StoryboardSprite};
 use crate::storyboarding2d::{Scene2d, Timeline};
 
@@ -202,7 +203,7 @@ pub struct Node3d {
     pub sprite_rotation: Vec<Keyframe1>,
     /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
     #[serde(default)]
-    pub rotation_mode: Option<String>,
+    pub rotation_mode: Option<LegacyAxis>,
     /// Animation frame paths (empty = a still sprite).
     #[serde(default)]
     pub frames: Vec<String>,

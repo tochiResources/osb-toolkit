@@ -62,3 +62,5 @@ mod color_transparentize_request;
 pub use self::color_transparentize_request::ColorTransparentizeRequest;
 mod color_with_alpha_request;
 pub use self::color_with_alpha_request::ColorWithAlphaRequest;
+mod rgba_color_result;
+pub use self::rgba_color_result::RgbaColorResult;

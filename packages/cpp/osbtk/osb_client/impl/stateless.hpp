@@ -11,6 +11,7 @@
 #include "stateless/keyframe/Keyframe.hpp"
 #include "stateless/timeline/Timeline.hpp"
 #include "stateless/color/Color.hpp"
+#include "stateless/core/Math.hpp"
 #include "stateless/command/Command.hpp"
 #include "stateless/core/Origin.hpp"
 #include "stateless/easing/Easing.hpp"

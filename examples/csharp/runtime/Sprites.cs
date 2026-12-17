@@ -26,11 +26,19 @@ public static class Sprites
                     new Vector2(320, 240)
                 );
 
-                sprite.Command("move", 0, 1000, Easing.OutQuad, new Vector2(0, 0), new Vector2(100, 0));
+                sprite.Command(new CommandOptions
+                {
+                    Kind = CommandRequestKind.Move,
+                    StartTime = 0,
+                    EndTime = 1000,
+                    Easing = Easing.OutQuad,
+                    Start = new Vector2(0, 0),
+                    End = new Vector2(100, 0),
+                });
                 sprite.Command(
                     new CommandOptions
                     {
-                        Kind = "fade",
+                        Kind = CommandRequestKind.Fade,
                         StartTime = 0,
                         EndTime = 1000,
                         Easing = Easing.None,

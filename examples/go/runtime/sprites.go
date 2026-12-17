@@ -38,73 +38,73 @@ func main() {
 				panic(err)
 			}
 		}
-		instantScalar := func(kind string, time, value float64) {
+		instantScalar := func(kind osb.CommandRequestKind, time, value float64) {
 			command(options.CommandOptions{
 				Kind: kind, StartTime: time, EndTime: time, Easing: osb.EASING_NONE,
-				StartValue: shared.Ptr(shared.ScalarCommandValue(value)),
-				EndValue:   shared.Ptr(shared.ScalarCommandValue(value)),
+				Start: shared.Ptr(shared.ScalarCommandValue(value)),
+				End:   shared.Ptr(shared.ScalarCommandValue(value)),
 			})
 		}
-		instantVector := func(kind string, time, x, y float64) {
+		instantVector := func(kind osb.CommandRequestKind, time, x, y float64) {
 			command(options.CommandOptions{
 				Kind: kind, StartTime: time, EndTime: time, Easing: osb.EASING_NONE,
-				StartValue: shared.Ptr(shared.VectorCommandValue(x, y)),
-				EndValue:   shared.Ptr(shared.VectorCommandValue(x, y)),
+				Start: shared.Ptr(shared.VectorCommandValue(x, y)),
+				End:   shared.Ptr(shared.VectorCommandValue(x, y)),
 			})
 		}
-		instantColor := func(kind string, time float64, color osb.Color4) {
+		instantColor := func(kind osb.CommandRequestKind, time float64, color osb.Color4) {
 			command(options.CommandOptions{
 				Kind: kind, StartTime: time, EndTime: time, Easing: osb.EASING_NONE,
-				StartValue: shared.Ptr(shared.ColorCommandValue(color)),
-				EndValue:   shared.Ptr(shared.ColorCommandValue(color)),
+				Start: shared.Ptr(shared.ColorCommandValue(color)),
+				End:   shared.Ptr(shared.ColorCommandValue(color)),
 			})
 		}
-		parameter := func(kind string, start, end float64, param osb.ParameterType) {
+		parameter := func(kind osb.CommandRequestKind, start, end float64, param osb.ParameterType) {
 			command(options.CommandOptions{
 				Kind: kind, StartTime: start, EndTime: end, Easing: osb.EASING_NONE,
 				Parameter:  &param,
-				StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-				EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+				Start: shared.Ptr(shared.ScalarCommandValue(1)),
+				End:   shared.Ptr(shared.ScalarCommandValue(1)),
 			})
 		}
 
 		command(options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 1000, Easing: osb.EASING_OUT_QUAD,
-			StartValue: shared.Ptr(shared.VectorCommandValue(0, 0)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(100, 0)),
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1000, Easing: osb.EASING_OUT_QUAD,
+			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
+			End:   shared.Ptr(shared.VectorCommandValue(100, 0)),
 		})
 		command(options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 1000, Easing: osb.EASING_NONE,
-			StartValue:  shared.Ptr(shared.ScalarCommandValue(0)),
-			EndValue:    shared.Ptr(shared.ScalarCommandValue(1)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 1000, Easing: osb.EASING_NONE,
+			Start:  shared.Ptr(shared.ScalarCommandValue(0)),
+			End:    shared.Ptr(shared.ScalarCommandValue(1)),
 			CubicBezier: osb.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 		})
 		command(options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 1000, Easing: osb.EASING_OUT_QUAD,
-			StartValue: shared.Ptr(shared.VectorCommandValue(0, 0)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(200, 0)),
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1000, Easing: osb.EASING_OUT_QUAD,
+			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
+			End:   shared.Ptr(shared.VectorCommandValue(200, 0)),
 		})
-		instantScalar("moveX", 0, 10)
-		instantScalar("moveY", 0, 20)
-		instantScalar("scale", 0, 1.2)
+		instantScalar(osb.COMMANDREQUESTKIND_MOVE_X, 0, 10)
+		instantScalar(osb.COMMANDREQUESTKIND_MOVE_Y, 0, 20)
+		instantScalar(osb.COMMANDREQUESTKIND_SCALE, 0, 1.2)
 		command(options.CommandOptions{
-			Kind: "scaleVec", StartTime: 0, EndTime: 1000, Easing: osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.VectorCommandValue(1, 1)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(2, 2)),
+			Kind: osb.COMMANDREQUESTKIND_SCALE_VEC, StartTime: 0, EndTime: 1000, Easing: osb.EASING_NONE,
+			Start: shared.Ptr(shared.VectorCommandValue(1, 1)),
+			End:   shared.Ptr(shared.VectorCommandValue(2, 2)),
 		})
-		instantScalar("rotate", 0, 0.5)
-		instantScalar("fade", 0, 1)
-		instantColor("color", 0, osb.Color4{R: 1, G: 1, B: 1, A: 1})
-		instantColor("colorHsb", 0, osb.Color4{R: 1, G: 0, B: 0, A: 1})
-		instantVector("anchor", 0, 10, 10)
-		parameter("parameter", 0, 500, osb.PARAMETERTYPE_ADDITIVE)
-		parameter("parameter", 0, 500, osb.PARAMETERTYPE_FLIP_HORIZONTAL)
-		parameter("parameter", 0, 500, osb.PARAMETERTYPE_FLIP_VERTICAL)
+		instantScalar(osb.COMMANDREQUESTKIND_ROTATE, 0, 0.5)
+		instantScalar(osb.COMMANDREQUESTKIND_FADE, 0, 1)
+		instantColor(osb.COMMANDREQUESTKIND_COLOR, 0, osb.Color4{R: 1, G: 1, B: 1, A: 1})
+		instantColor(osb.COMMANDREQUESTKIND_COLOR_HSB, 0, osb.Color4{R: 1, G: 0, B: 0, A: 1})
+		instantVector(osb.COMMANDREQUESTKIND_ANCHOR, 0, 10, 10)
+		parameter(osb.COMMANDREQUESTKIND_PARAMETER, 0, 500, osb.PARAMETERTYPE_ADDITIVE)
+		parameter(osb.COMMANDREQUESTKIND_PARAMETER, 0, 500, osb.PARAMETERTYPE_FLIP_HORIZONTAL)
+		parameter(osb.COMMANDREQUESTKIND_PARAMETER, 0, 500, osb.PARAMETERTYPE_FLIP_VERTICAL)
 
 		if _, err := sprite.StartLoopGroup(ctx, options.StartLoopGroupOptions{StartTime: 1000, Count: 2}); err != nil {
 			panic(err)
 		}
-		instantScalar("fade", 0, 1)
+		instantScalar(osb.COMMANDREQUESTKIND_FADE, 0, 1)
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			panic(err)
 		}
@@ -113,7 +113,7 @@ func main() {
 		}); err != nil {
 			panic(err)
 		}
-		instantScalar("fade", 0, 1)
+		instantScalar(osb.COMMANDREQUESTKIND_FADE, 0, 1)
 		if _, err := sprite.EndGroup(ctx); err != nil {
 			panic(err)
 		}
@@ -186,9 +186,9 @@ func main() {
 		}
 		anchor := stateAtZero.Anchor
 		command(options.CommandOptions{
-			Kind: "anchor", StartTime: 0, EndTime: 0, Easing: osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.VectorCommandValue(anchor.X, anchor.Y)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(anchor.X, anchor.Y)),
+			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 0, EndTime: 0, Easing: osb.EASING_NONE,
+			Start: shared.Ptr(shared.VectorCommandValue(anchor.X, anchor.Y)),
+			End:   shared.Ptr(shared.VectorCommandValue(anchor.X, anchor.Y)),
 		})
 
 		shared.Print(map[string]any{

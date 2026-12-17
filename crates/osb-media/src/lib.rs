@@ -10,7 +10,7 @@ mod video;
 
 pub use types::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
-    StoryboardVideoRequest,
+    PixelFormat, StoryboardVideoRequest, VideoCodec,
 };
 pub use video::export_storyboard_video;
 
@@ -115,8 +115,8 @@ pub fn extract_frames(request: &ExtractFramesRequest) -> Result<FrameResult, Str
     if !filters.is_empty() {
         command.args(["-vf", &filters.join(",")]);
     }
-    if let Some(pixel_format) = &request.pixel_format {
-        command.args(["-pix_fmt", pixel_format]);
+    if let Some(pixel_format) = request.pixel_format {
+        command.args(["-pix_fmt", pixel_format.as_str()]);
     }
     if let Some(count) = request.count {
         command.args(["-frames:v", &count.to_string()]);
@@ -148,8 +148,8 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
     }
     let codec = request
         .codec
-        .clone()
-        .unwrap_or_else(|| "libx264".to_string());
+        .unwrap_or(crate::types::VideoCodec::Libx264)
+        .as_str();
     let mut command = Command::new("ffmpeg");
     command.args([
         "-y",
@@ -160,9 +160,12 @@ pub fn encode_video(request: &EncodeVideoRequest) -> Result<MediaInfo, String> {
         "-i",
         &request.input_pattern,
         "-c:v",
-        &codec,
+        codec,
         "-pix_fmt",
-        request.pixel_format.as_deref().unwrap_or("yuv420p"),
+        request
+            .pixel_format
+            .map(crate::types::PixelFormat::as_str)
+            .unwrap_or("yuv420p"),
     ]);
     if let Some(crf) = request.crf {
         command.args(["-crf", &crf.to_string()]);

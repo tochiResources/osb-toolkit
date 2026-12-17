@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -14,11 +16,11 @@ public final class ColorScaleChannelOptions {
     /**
      * The per-component factor.
      */
-    public final List<Double> factor;
+    public final Vector4 factor;
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
 
     private ColorScaleChannelOptions(Builder builder) {
         this.channel = builder.channel;
@@ -29,7 +31,7 @@ public final class ColorScaleChannelOptions {
     /**
      * Creates options for `ColorScaleChannelOptions` with positional values.
      */
-    public ColorScaleChannelOptions(Channel2d channel, List<Double> factor) {
+    public ColorScaleChannelOptions(Channel2d channel, Vector4 factor) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(factor, "factor");
         this.channel = channel;
@@ -40,7 +42,7 @@ public final class ColorScaleChannelOptions {
     /**
      * Creates options for `ColorScaleChannelOptions` with positional values.
      */
-    public ColorScaleChannelOptions(Channel2d channel, List<Double> factor, String space) {
+    public ColorScaleChannelOptions(Channel2d channel, Vector4 factor, ColorSpace space) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(factor, "factor");
         this.channel = channel;
@@ -62,8 +64,8 @@ public final class ColorScaleChannelOptions {
      */
     public static final class Builder {
         private Channel2d channel;
-        private List<Double> factor;
-        private String space;
+        private Vector4 factor;
+        private ColorSpace space;
 
         /**
          * The color keyframe channel.
@@ -76,7 +78,7 @@ public final class ColorScaleChannelOptions {
         /**
          * The per-component factor.
          */
-        public Builder factor(List<Double> value) {
+        public Builder factor(Vector4 value) {
             this.factor = value;
             return this;
         }
@@ -84,7 +86,7 @@ public final class ColorScaleChannelOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

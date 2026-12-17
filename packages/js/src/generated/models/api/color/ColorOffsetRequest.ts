@@ -20,6 +20,20 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
@@ -34,12 +48,14 @@ export interface ColorOffsetRequest {
     /**
      * The per-component delta.
      */
-    delta: Array<number>;
+    delta: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorOffsetRequest interface.
@@ -67,8 +83,8 @@ export function ColorOffsetRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'color': Color4FromJSON(json['color']),
-        'delta': json['delta'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'delta': Vector4FromJSON(json['delta']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -90,8 +106,8 @@ export function ColorOffsetRequestToJSONTyped(value?: ColorOffsetRequest | null,
     return {
         
         'color': Color4ToJSON(value['color']),
-        'delta': value['delta'],
-        'space': value['space'],
+        'delta': Vector4ToJSON(value['delta']),
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

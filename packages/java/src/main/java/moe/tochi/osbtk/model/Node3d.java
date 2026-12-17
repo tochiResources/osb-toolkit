@@ -29,6 +29,7 @@ import moe.tochi.osbtk.model.Keyframe1;
 import moe.tochi.osbtk.model.Keyframe2;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Keyframe4;
+import moe.tochi.osbtk.model.LegacyAxis;
 import moe.tochi.osbtk.model.MeshFace;
 import moe.tochi.osbtk.model.Node3dKind;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -250,7 +251,7 @@ public class Node3d {
   public static final String SERIALIZED_NAME_ROTATION_MODE = "rotationMode";
   @SerializedName(SERIALIZED_NAME_ROTATION_MODE)
   @javax.annotation.Nullable
-  private String rotationMode;
+  private LegacyAxis rotationMode;
 
   public static final String SERIALIZED_NAME_ROTATION_QUATERNION = "rotationQuaternion";
   @SerializedName(SERIALIZED_NAME_ROTATION_QUATERNION)
@@ -1137,7 +1138,7 @@ public class Node3d {
   }
 
 
-  public Node3d rotationMode(@javax.annotation.Nullable String rotationMode) {
+  public Node3d rotationMode(@javax.annotation.Nullable LegacyAxis rotationMode) {
     this.rotationMode = rotationMode;
     return this;
   }
@@ -1147,11 +1148,11 @@ public class Node3d {
    * @return rotationMode
    */
   @javax.annotation.Nullable
-  public String getRotationMode() {
+  public LegacyAxis getRotationMode() {
     return rotationMode;
   }
 
-  public void setRotationMode(@javax.annotation.Nullable String rotationMode) {
+  public void setRotationMode(@javax.annotation.Nullable LegacyAxis rotationMode) {
     this.rotationMode = rotationMode;
   }
 
@@ -1985,8 +1986,9 @@ public class Node3d {
           };
         }
       }
-      if ((jsonObj.get("rotationMode") != null && !jsonObj.get("rotationMode").isJsonNull()) && !jsonObj.get("rotationMode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationMode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rotationMode").toString()));
+      // validate the optional field `rotationMode`
+      if (jsonObj.get("rotationMode") != null && !jsonObj.get("rotationMode").isJsonNull()) {
+        LegacyAxis.validateJsonElement(jsonObj.get("rotationMode"));
       }
       if (jsonObj.get("rotationQuaternion") != null && !jsonObj.get("rotationQuaternion").isJsonNull()) {
         JsonArray jsonArrayrotationQuaternion = jsonObj.getAsJsonArray("rotationQuaternion");

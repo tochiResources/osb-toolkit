@@ -196,6 +196,32 @@ pub fn constants_document() -> Value {
                 OsuPlayfield::BOTTOM_RIGHT_WIDESCREEN,
                 "The widescreen playfield bottom-right origin in storyboard pixels (747, 480)."
             )
+        },
+        "Math": {
+            "PI": number_constant(
+                osb_runtime::math::MathHelper::PI,
+                "The ratio of a circle's circumference to its diameter."
+            ),
+            "TWO_PI": number_constant(
+                osb_runtime::math::MathHelper::TWO_PI,
+                "A full turn in radians (2 * PI)."
+            ),
+            "PI_OVER_2": number_constant(
+                osb_runtime::math::MathHelper::PI_OVER_2,
+                "A right angle in radians (PI / 2)."
+            ),
+            "E": number_constant(
+                osb_runtime::math::MathHelper::E,
+                "Euler's number, the base of the natural logarithm."
+            ),
+            "DEGREES_TO_RADIANS": number_constant(
+                osb_runtime::math::MathHelper::DEGREES_TO_RADIANS,
+                "The multiplier converting degrees to radians (PI / 180)."
+            ),
+            "RADIANS_TO_DEGREES": number_constant(
+                osb_runtime::math::MathHelper::RADIANS_TO_DEGREES,
+                "The multiplier converting radians to degrees (180 / PI)."
+            )
         }
     })
 }

@@ -42,3 +42,13 @@ impl Default for Kind {
         Self::Color
     }
 }
+
+impl CommandValueOneOf {
+    /// Builds a color command value.
+    pub fn color(value: models::Color4) -> Self {
+        Self {
+            kind: Kind::Color,
+            value: Box::new(value),
+        }
+    }
+}

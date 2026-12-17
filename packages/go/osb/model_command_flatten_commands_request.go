@@ -26,7 +26,7 @@ type CommandFlattenCommandsRequest struct {
 	// A command kind filter.
 	Kind NullableStoryboardCommandKind `json:"kind,omitempty"`
 	// The flatten mode.
-	Mode NullableString `json:"mode,omitempty"`
+	Mode NullableFlattenMode `json:"mode,omitempty"`
 	// The constant value when `mode` is `value`.
 	Value NullableFloat64 `json:"value,omitempty"`
 }
@@ -119,9 +119,9 @@ func (o *CommandFlattenCommandsRequest) UnsetKind() {
 }
 
 // GetMode returns the Mode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *CommandFlattenCommandsRequest) GetMode() string {
+func (o *CommandFlattenCommandsRequest) GetMode() FlattenMode {
 	if o == nil || IsNil(o.Mode.Get()) {
-		var ret string
+		var ret FlattenMode
 		return ret
 	}
 	return *o.Mode.Get()
@@ -130,7 +130,7 @@ func (o *CommandFlattenCommandsRequest) GetMode() string {
 // GetModeOk returns a tuple with the Mode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *CommandFlattenCommandsRequest) GetModeOk() (*string, bool) {
+func (o *CommandFlattenCommandsRequest) GetModeOk() (*FlattenMode, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,8 +146,8 @@ func (o *CommandFlattenCommandsRequest) HasMode() bool {
 	return false
 }
 
-// SetMode gets a reference to the given NullableString and assigns it to the Mode field.
-func (o *CommandFlattenCommandsRequest) SetMode(v string) {
+// SetMode gets a reference to the given NullableFlattenMode and assigns it to the Mode field.
+func (o *CommandFlattenCommandsRequest) SetMode(v FlattenMode) {
 	o.Mode.Set(&v)
 }
 

@@ -9,7 +9,7 @@ use osb_runtime::mapset::{
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::HitObjectKind;
+use crate::enums::{HitObjectKind, SliderCurveType};
 use crate::math::{Color4, Vector2};
 
 /// A timing or difficulty control point.
@@ -114,8 +114,8 @@ pub struct HitObject {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct SliderData {
-    /// The curve type (`linear`, `bezier`, `catmull` or `perfect`).
-    pub curve_type: String,
+    /// The curve type.
+    pub curve_type: SliderCurveType,
     /// The control points.
     pub control_points: Vec<Vector2>,
     /// The number of slides (osu! `slides`).
@@ -140,12 +140,11 @@ impl From<&osb_runtime::mapset::HitObject> for HitObject {
         let slider = match &hit_object.kind {
             osb_runtime::mapset::HitObjectKind::Slider(path) => Some(SliderData {
                 curve_type: match path.curve_type {
-                    osb_runtime::mapset::CurveType::Linear => "linear",
-                    osb_runtime::mapset::CurveType::Bezier => "bezier",
-                    osb_runtime::mapset::CurveType::Catmull => "catmull",
-                    osb_runtime::mapset::CurveType::Perfect => "perfect",
-                }
-                .to_string(),
+                    osb_runtime::mapset::CurveType::Linear => SliderCurveType::Linear,
+                    osb_runtime::mapset::CurveType::Bezier => SliderCurveType::Bezier,
+                    osb_runtime::mapset::CurveType::Catmull => SliderCurveType::Catmull,
+                    osb_runtime::mapset::CurveType::Perfect => SliderCurveType::Perfect,
+                },
                 control_points: path
                     .control_points
                     .iter()
@@ -346,11 +345,19 @@ impl Beatmap {
                         HitObjectKind::Hold => osb_runtime::mapset::HitObjectKind::Hold,
                         HitObjectKind::Slider => match &object.slider {
                             Some(slider) => {
-                                let curve_type = match slider.curve_type.as_str() {
-                                    "bezier" => osb_runtime::mapset::CurveType::Bezier,
-                                    "catmull" => osb_runtime::mapset::CurveType::Catmull,
-                                    "perfect" => osb_runtime::mapset::CurveType::Perfect,
-                                    _ => osb_runtime::mapset::CurveType::Linear,
+                                let curve_type = match slider.curve_type {
+                                    SliderCurveType::Bezier => {
+                                        osb_runtime::mapset::CurveType::Bezier
+                                    }
+                                    SliderCurveType::Catmull => {
+                                        osb_runtime::mapset::CurveType::Catmull
+                                    }
+                                    SliderCurveType::Perfect => {
+                                        osb_runtime::mapset::CurveType::Perfect
+                                    }
+                                    SliderCurveType::Linear => {
+                                        osb_runtime::mapset::CurveType::Linear
+                                    }
                                 };
                                 osb_runtime::mapset::HitObjectKind::Slider(
                                     osb_runtime::mapset::SliderPath::new(

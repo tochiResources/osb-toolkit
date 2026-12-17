@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
@@ -19,7 +20,7 @@ public final class CommandFlattenCommandsOptions {
     /**
      * The flatten mode.
      */
-    public final String mode;
+    public final FlattenMode mode;
     /**
      * The constant value when `mode` is `value`.
      */
@@ -57,7 +58,7 @@ public final class CommandFlattenCommandsOptions {
     /**
      * Creates options for `CommandFlattenCommandsOptions` with positional values.
      */
-    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) {
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode) {
         java.util.Objects.requireNonNull(commands, "commands");
         this.commands = commands;
         this.kind = kind;
@@ -68,7 +69,7 @@ public final class CommandFlattenCommandsOptions {
     /**
      * Creates options for `CommandFlattenCommandsOptions` with positional values.
      */
-    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) {
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode, Double value) {
         java.util.Objects.requireNonNull(commands, "commands");
         this.commands = commands;
         this.kind = kind;
@@ -91,7 +92,7 @@ public final class CommandFlattenCommandsOptions {
     public static final class Builder {
         private List<StoryboardCommand> commands;
         private StoryboardCommandKind kind;
-        private String mode;
+        private FlattenMode mode;
         private Double value;
 
         /**
@@ -113,7 +114,7 @@ public final class CommandFlattenCommandsOptions {
         /**
          * The flatten mode.
          */
-        public Builder mode(String value) {
+        public Builder mode(FlattenMode value) {
             this.mode = value;
             return this;
         }

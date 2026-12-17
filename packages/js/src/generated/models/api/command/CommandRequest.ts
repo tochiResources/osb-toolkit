@@ -20,6 +20,13 @@ import {
     EasingToJSON,
     EasingToJSONTyped,
 } from '../../easing/Easing';
+import type { CommandRequestKind } from '../../command/CommandRequestKind';
+import {
+    CommandRequestKindFromJSON,
+    CommandRequestKindFromJSONTyped,
+    CommandRequestKindToJSON,
+    CommandRequestKindToJSONTyped,
+} from '../../command/CommandRequestKind';
 import type { ParameterType } from '../../command/ParameterType';
 import {
     ParameterTypeFromJSON,
@@ -43,8 +50,7 @@ import {
 } from '../../command/CommandValue';
 
 /**
- * A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
- * depending on `kind`.
+ * A sprite command with typed endpoint values.
  * @export
  * @interface CommandRequest
  */
@@ -58,23 +64,17 @@ export interface CommandRequest {
      */
     easing: Easing;
     /**
-     * The end value (scalar, point or color).
+     * The typed end value (scalar, point, color or parameter).
      */
-    end?: object;
+    end?: CommandValue | null;
     /**
      * The command end time in milliseconds.
      */
     endTime: number;
     /**
-     * A typed end value (preferred over the legacy raw `end` field).
+     * The command kind.
      */
-    endValue?: CommandValue | null;
-    /**
-     * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-     * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-     * `flipV`, `additive`).
-     */
-    kind: string;
+    kind: CommandRequestKind;
     /**
      * The layer handle.
      */
@@ -88,17 +88,13 @@ export interface CommandRequest {
      */
     sprite: number;
     /**
-     * The start value (scalar, point or color).
+     * The typed start value (scalar, point, color or parameter).
      */
-    start?: object;
+    start?: CommandValue | null;
     /**
      * The command start time in milliseconds.
      */
     startTime: number;
-    /**
-     * A typed start value (preferred over the legacy raw `start` field).
-     */
-    startValue?: CommandValue | null;
 }
 
 
@@ -134,16 +130,14 @@ export function CommandRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
         
         'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
         'easing': EasingFromJSON(json['easing']),
-        'end': json['end'] == null ? undefined : json['end'],
+        'end': json['end'] === undefined ? undefined : json['end'] === null ? null : CommandValueFromJSON(json['end']),
         'endTime': json['endTime'],
-        'endValue': json['endValue'] === undefined ? undefined : json['endValue'] === null ? null : CommandValueFromJSON(json['endValue']),
-        'kind': json['kind'],
+        'kind': CommandRequestKindFromJSON(json['kind']),
         'layer': json['layer'],
         'parameter': json['parameter'] === undefined ? undefined : json['parameter'] === null ? null : ParameterTypeFromJSON(json['parameter']),
         'sprite': json['sprite'],
-        'start': json['start'] == null ? undefined : json['start'],
+        'start': json['start'] === undefined ? undefined : json['start'] === null ? null : CommandValueFromJSON(json['start']),
         'startTime': json['startTime'],
-        'startValue': json['startValue'] === undefined ? undefined : json['startValue'] === null ? null : CommandValueFromJSON(json['startValue']),
     };
 }
 
@@ -166,16 +160,14 @@ export function CommandRequestToJSONTyped(value?: CommandRequest | null, ignoreD
         
         'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
         'easing': EasingToJSON(value['easing']),
-        'end': value['end'],
+        'end': CommandValueToJSON(value['end']),
         'endTime': value['endTime'],
-        'endValue': CommandValueToJSON(value['endValue']),
-        'kind': value['kind'],
+        'kind': CommandRequestKindToJSON(value['kind']),
         'layer': value['layer'],
         'parameter': ParameterTypeToJSON(value['parameter']),
         'sprite': value['sprite'],
-        'start': value['start'],
+        'start': CommandValueToJSON(value['start']),
         'startTime': value['startTime'],
-        'startValue': CommandValueToJSON(value['startValue']),
     };
 }
 

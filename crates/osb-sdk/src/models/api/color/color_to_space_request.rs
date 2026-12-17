@@ -24,7 +24,7 @@ pub struct ColorToSpaceRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
 }
 
 impl ColorToSpaceRequest {

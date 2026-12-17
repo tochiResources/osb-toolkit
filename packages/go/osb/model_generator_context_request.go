@@ -22,7 +22,7 @@ type GeneratorContextRequest struct {
 	// The script base identifier.
 	BaseName NullableString `json:"baseName,omitempty"`
 	// The filesystem context (`native` or `memory`; default `native`).
-	Filesystem NullableString `json:"filesystem,omitempty"`
+	Filesystem NullableFilesystemContext `json:"filesystem,omitempty"`
 	// The storyboard height in pixels (default `480`).
 	Height NullableFloat64 `json:"height,omitempty"`
 	// The mapset root directory.
@@ -102,9 +102,9 @@ func (o *GeneratorContextRequest) UnsetBaseName() {
 }
 
 // GetFilesystem returns the Filesystem field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GeneratorContextRequest) GetFilesystem() string {
+func (o *GeneratorContextRequest) GetFilesystem() FilesystemContext {
 	if o == nil || IsNil(o.Filesystem.Get()) {
-		var ret string
+		var ret FilesystemContext
 		return ret
 	}
 	return *o.Filesystem.Get()
@@ -113,7 +113,7 @@ func (o *GeneratorContextRequest) GetFilesystem() string {
 // GetFilesystemOk returns a tuple with the Filesystem field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GeneratorContextRequest) GetFilesystemOk() (*string, bool) {
+func (o *GeneratorContextRequest) GetFilesystemOk() (*FilesystemContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -129,8 +129,8 @@ func (o *GeneratorContextRequest) HasFilesystem() bool {
 	return false
 }
 
-// SetFilesystem gets a reference to the given NullableString and assigns it to the Filesystem field.
-func (o *GeneratorContextRequest) SetFilesystem(v string) {
+// SetFilesystem gets a reference to the given NullableFilesystemContext and assigns it to the Filesystem field.
+func (o *GeneratorContextRequest) SetFilesystem(v FilesystemContext) {
 	o.Filesystem.Set(&v)
 }
 

@@ -24,9 +24,9 @@ type ColorOffsetRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`
 	// The per-component delta.
-	Delta []float64 `json:"delta"`
+	Delta Vector4 `json:"delta"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 }
 
 type _ColorOffsetRequest ColorOffsetRequest
@@ -35,7 +35,7 @@ type _ColorOffsetRequest ColorOffsetRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorOffsetRequest(color Color4, delta []float64) *ColorOffsetRequest {
+func NewColorOffsetRequest(color Color4, delta Vector4) *ColorOffsetRequest {
 	this := ColorOffsetRequest{}
 	this.Color = color
 	this.Delta = delta
@@ -75,9 +75,9 @@ func (o *ColorOffsetRequest) SetColor(v Color4) {
 }
 
 // GetDelta returns the Delta field value
-func (o *ColorOffsetRequest) GetDelta() []float64 {
+func (o *ColorOffsetRequest) GetDelta() Vector4 {
 	if o == nil {
-		var ret []float64
+		var ret Vector4
 		return ret
 	}
 
@@ -86,22 +86,22 @@ func (o *ColorOffsetRequest) GetDelta() []float64 {
 
 // GetDeltaOk returns a tuple with the Delta field value
 // and a boolean to check if the value has been set.
-func (o *ColorOffsetRequest) GetDeltaOk() ([]float64, bool) {
+func (o *ColorOffsetRequest) GetDeltaOk() (*Vector4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Delta, true
+	return &o.Delta, true
 }
 
 // SetDelta sets field value
-func (o *ColorOffsetRequest) SetDelta(v []float64) {
+func (o *ColorOffsetRequest) SetDelta(v Vector4) {
 	o.Delta = v
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorOffsetRequest) GetSpace() string {
+func (o *ColorOffsetRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -110,7 +110,7 @@ func (o *ColorOffsetRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorOffsetRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorOffsetRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -126,8 +126,8 @@ func (o *ColorOffsetRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorOffsetRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorOffsetRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
 
 /**
@@ -18,7 +19,7 @@ public final class ColorMixOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The mixing weight (default `0.5`).
      */
@@ -46,7 +47,7 @@ public final class ColorMixOptions {
     /**
      * Creates options for `ColorMixOptions` with positional values.
      */
-    public ColorMixOptions(Color4 color, Color4 other, String space) {
+    public ColorMixOptions(Color4 color, Color4 other, ColorSpace space) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(other, "other");
         this.color = color;
@@ -58,7 +59,7 @@ public final class ColorMixOptions {
     /**
      * Creates options for `ColorMixOptions` with positional values.
      */
-    public ColorMixOptions(Color4 color, Color4 other, String space, Double weight) {
+    public ColorMixOptions(Color4 color, Color4 other, ColorSpace space, Double weight) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(other, "other");
         this.color = color;
@@ -82,7 +83,7 @@ public final class ColorMixOptions {
     public static final class Builder {
         private Color4 color;
         private Color4 other;
-        private String space;
+        private ColorSpace space;
         private Double weight;
 
         /**
@@ -104,7 +105,7 @@ public final class ColorMixOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

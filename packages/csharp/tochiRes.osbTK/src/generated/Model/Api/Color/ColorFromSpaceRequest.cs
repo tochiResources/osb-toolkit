@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorFromSpaceRequest")]
     public partial class ColorFromSpaceRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorFromSpaceRequest" /> class.
         /// </summary>
@@ -44,7 +51,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
         /// <param name="value">The color components in the source space. (required).</param>
-        public ColorFromSpaceRequest(string space = default, List<double> value = default)
+        public ColorFromSpaceRequest(ColorSpace? space = default, Vector4 value = default)
         {
             // to ensure "value" is required (not null)
             if (value == null)
@@ -59,24 +66,17 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of ColorFromSpaceRequest with its required fields.
         /// </summary>
         /// <param name="Value">The Value value.</param>
-        public ColorFromSpaceRequest(List<double> Value)
+        public ColorFromSpaceRequest(Vector4 Value)
         {
             this.Value = Value;
         }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The color components in the source space.
         /// </summary>
         /// <value>The color components in the source space.</value>
         [DataMember(Name = "value", IsRequired = true, EmitDefaultValue = true)]
-        public List<double> Value { get; set; }
+        public Vector4 Value { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

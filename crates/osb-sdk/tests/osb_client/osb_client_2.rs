@@ -52,15 +52,19 @@ fn drives_the_osb_client_runtime_clients() {
                 .unwrap();
             sprite
                 .command(CommandOptions {
-                    kind: "move".to_string(),
+                    kind: models::CommandRequestKind::Move,
                     start_time: 0.0,
                     end_time: 1000.0,
                     easing: models::Easing::None,
-                    start: Some(serde_json::json!({ "x": 0.0, "y": 0.0 })),
-                    end: Some(serde_json::json!({ "x": 100.0, "y": 0.0 })),
+                    start: Some(models::CommandValue::vector2(models::Vector2 {
+                        x: 0.0,
+                        y: 0.0,
+                    })),
+                    end: Some(models::CommandValue::vector2(models::Vector2 {
+                        x: 100.0,
+                        y: 0.0,
+                    })),
                     parameter: None,
-                    start_value: None,
-                    end_value: None,
                     cubic_bezier: None,
                 })
                 .unwrap();

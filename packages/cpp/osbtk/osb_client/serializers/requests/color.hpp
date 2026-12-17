@@ -34,9 +34,9 @@ inline std::string request_json(const ColorApplyChannelOptions& value) {
     add("channel", json(value.channel));
     if (value.component) add("component", std::to_string(*value.component));
     if (value.degrees) add("degrees", sdk::detail::number(*value.degrees));
-    add("op", sdk::detail::quote(value.op));
+    add("op", sdk::detail::quote(sdk::to_string(value.op)));
     if (value.other) add("other", json(*value.other));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.value) add("value", sdk::detail::number(*value.value));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
     body += "}";
@@ -56,9 +56,9 @@ inline std::string request_json(const ColorApplyOptions& value) {
     add("color", json(value.color));
     if (value.component) add("component", std::to_string(*value.component));
     if (value.degrees) add("degrees", sdk::detail::number(*value.degrees));
-    add("op", sdk::detail::quote(value.op));
+    add("op", sdk::detail::quote(sdk::to_string(value.op)));
     if (value.other) add("other", json(*value.other));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.value) add("value", sdk::detail::number(*value.value));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
     body += "}";
@@ -156,7 +156,7 @@ inline std::string request_json(const ColorFromSpaceOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     add("value", json(value.value));
     body += "}";
     return body;
@@ -173,7 +173,7 @@ inline std::string request_json(const ColorGradientChannelOptions& value) {
     if (value.count) add("count", std::to_string(*value.count));
     if (value.end) add("end", sdk::detail::number(*value.end));
     if (value.repeat) add("repeat", (*value.repeat ? "true" : "false"));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.start) add("start", sdk::detail::number(*value.start));
     add("stops", json(value.stops));
     body += "}";
@@ -189,7 +189,7 @@ inline std::string request_json(const ColorGradientOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.repeat) add("repeat", (*value.repeat ? "true" : "false"));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     add("stops", json(value.stops));
     add("t", sdk::detail::number(value.t));
     body += "}";
@@ -246,7 +246,7 @@ inline std::string request_json(const ColorMixOptions& value) {
     };
     add("color", json(value.color));
     add("other", json(value.other));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
     body += "}";
     return body;
@@ -262,7 +262,7 @@ inline std::string request_json(const ColorOffsetChannelOptions& value) {
     };
     add("channel", json(value.channel));
     add("delta", json(value.delta));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }
@@ -277,7 +277,7 @@ inline std::string request_json(const ColorOffsetOptions& value) {
     };
     add("color", json(value.color));
     add("delta", json(value.delta));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }
@@ -308,7 +308,7 @@ inline std::string request_json(const ColorRandomizeChannelOptions& value) {
     if (value.max) add("max", json(*value.max));
     if (value.min) add("min", json(*value.min));
     if (value.seed) add("seed", std::to_string(*value.seed));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }
@@ -325,7 +325,7 @@ inline std::string request_json(const ColorRandomizeOptions& value) {
     if (value.max) add("max", json(*value.max));
     if (value.min) add("min", json(*value.min));
     if (value.seed) add("seed", std::to_string(*value.seed));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }
@@ -368,7 +368,7 @@ inline std::string request_json(const ColorScaleChannelOptions& value) {
     };
     add("channel", json(value.channel));
     add("factor", json(value.factor));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }
@@ -383,7 +383,7 @@ inline std::string request_json(const ColorScaleOptions& value) {
     };
     add("color", json(value.color));
     add("factor", json(value.factor));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }
@@ -398,7 +398,7 @@ inline std::string request_json(const ColorSetComponentOptions& value) {
     };
     add("color", json(value.color));
     add("component", std::to_string(value.component));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     add("value", sdk::detail::number(value.value));
     body += "}";
     return body;
@@ -413,7 +413,7 @@ inline std::string request_json(const ColorShadeOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("color", json(value.color));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
     body += "}";
     return body;
@@ -428,7 +428,7 @@ inline std::string request_json(const ColorTintOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("color", json(value.color));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     if (value.weight) add("weight", sdk::detail::number(*value.weight));
     body += "}";
     return body;
@@ -443,7 +443,7 @@ inline std::string request_json(const ColorToSpaceOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("color", json(value.color));
-    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.space) add("space", sdk::detail::quote(sdk::to_string(*value.space)));
     body += "}";
     return body;
 }

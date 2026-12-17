@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.model.FilesystemContext;
 
 /**
  * Global options for a Generator runtime.
@@ -68,7 +69,7 @@ public final class GeneratorOptions extends GeneratorContextOptions {
          * The filesystem context (`native` or `memory`; default `native`).
          */
         @Override
-        public Builder filesystem(String value) {
+        public Builder filesystem(FilesystemContext value) {
             super.filesystem(value);
             return this;
         }

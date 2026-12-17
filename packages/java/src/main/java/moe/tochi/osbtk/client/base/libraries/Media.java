@@ -11,7 +11,9 @@ import moe.tochi.osbtk.model.ExtractFramesRequest;
 import moe.tochi.osbtk.model.FrameResult;
 import moe.tochi.osbtk.model.MediaInfo;
 import moe.tochi.osbtk.model.PathRequest;
+import moe.tochi.osbtk.model.PixelFormat;
 import moe.tochi.osbtk.model.StoryboardVideoRequest;
+import moe.tochi.osbtk.model.VideoCodec;
 import moe.tochi.osbtk.client.EncodeVideoOptions;
 import moe.tochi.osbtk.client.ExtractAudioOptions;
 import moe.tochi.osbtk.client.ExtractFramesOptions;
@@ -55,7 +57,7 @@ public abstract class Media {
      *
      * @return The encoded video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, VideoCodec codec) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).build());
     }
 
@@ -70,7 +72,7 @@ public abstract class Media {
      *
      * @return The encoded video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).build());
     }
 
@@ -86,7 +88,7 @@ public abstract class Media {
      *
      * @return The encoded video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf, String pixelFormat) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, PixelFormat pixelFormat) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).pixelFormat(pixelFormat).build());
     }
 
@@ -208,7 +210,7 @@ public abstract class Media {
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).build());
     }
 
@@ -229,7 +231,7 @@ public abstract class Media {
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).build());
     }
 
@@ -251,7 +253,7 @@ public abstract class Media {
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).build());
     }
 
@@ -274,7 +276,7 @@ public abstract class Media {
      *
      * @return The exported video's metadata
      */
-    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, PixelFormat pixelFormat, Double resolutionX, Double resolutionY, Double start) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).start(start).build());
     }
 
@@ -406,7 +408,7 @@ public abstract class Media {
      *
      * @return The extracted frame count
      */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).build());
     }
 
@@ -424,7 +426,7 @@ public abstract class Media {
      *
      * @return The extracted frame count
      */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).build());
     }
 
@@ -443,7 +445,7 @@ public abstract class Media {
      *
      * @return The extracted frame count
      */
-    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start, Integer width) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start, Integer width) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).width(width).build());
     }
 

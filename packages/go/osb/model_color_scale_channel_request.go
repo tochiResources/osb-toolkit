@@ -24,9 +24,9 @@ type ColorScaleChannelRequest struct {
 	// The color keyframe channel.
 	Channel Channel2d `json:"channel"`
 	// The per-component factor.
-	Factor []float64 `json:"factor"`
+	Factor Vector4 `json:"factor"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 }
 
 type _ColorScaleChannelRequest ColorScaleChannelRequest
@@ -35,7 +35,7 @@ type _ColorScaleChannelRequest ColorScaleChannelRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorScaleChannelRequest(channel Channel2d, factor []float64) *ColorScaleChannelRequest {
+func NewColorScaleChannelRequest(channel Channel2d, factor Vector4) *ColorScaleChannelRequest {
 	this := ColorScaleChannelRequest{}
 	this.Channel = channel
 	this.Factor = factor
@@ -75,9 +75,9 @@ func (o *ColorScaleChannelRequest) SetChannel(v Channel2d) {
 }
 
 // GetFactor returns the Factor field value
-func (o *ColorScaleChannelRequest) GetFactor() []float64 {
+func (o *ColorScaleChannelRequest) GetFactor() Vector4 {
 	if o == nil {
-		var ret []float64
+		var ret Vector4
 		return ret
 	}
 
@@ -86,22 +86,22 @@ func (o *ColorScaleChannelRequest) GetFactor() []float64 {
 
 // GetFactorOk returns a tuple with the Factor field value
 // and a boolean to check if the value has been set.
-func (o *ColorScaleChannelRequest) GetFactorOk() ([]float64, bool) {
+func (o *ColorScaleChannelRequest) GetFactorOk() (*Vector4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Factor, true
+	return &o.Factor, true
 }
 
 // SetFactor sets field value
-func (o *ColorScaleChannelRequest) SetFactor(v []float64) {
+func (o *ColorScaleChannelRequest) SetFactor(v Vector4) {
 	o.Factor = v
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorScaleChannelRequest) GetSpace() string {
+func (o *ColorScaleChannelRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -110,7 +110,7 @@ func (o *ColorScaleChannelRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorScaleChannelRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorScaleChannelRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -126,8 +126,8 @@ func (o *ColorScaleChannelRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorScaleChannelRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorScaleChannelRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

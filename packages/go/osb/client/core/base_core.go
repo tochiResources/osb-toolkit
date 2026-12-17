@@ -77,20 +77,6 @@ func (c coreBase) InScreenBounds(ctx context.Context, options osbClient.InScreen
 	return value.Value, resp, nil
 }
 
-// Math: Evaluate a scalar or vector math operation through the stateless math surface.
-//
-// ctx: The request context.
-// options: A stateless math operation: a function name plus its positional arguments.
-//
-// returns: The stateless math result
-func (c coreBase) Math(ctx context.Context, options osbClient.MathOptions) (*osb.MathResult, *http.Response, error) {
-	body := osb.NewMathRequest(options.Name)
-	if options.Args != nil {
-		body.SetArgs(options.Args)
-	}
-	return c.api().Math(ctx).MathRequest(*body).Execute()
-}
-
 // Version: Return the native osbTK engine version string.
 //
 // ctx: The request context.

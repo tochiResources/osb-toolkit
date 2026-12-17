@@ -244,7 +244,7 @@ pub struct Node3d {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub rotation_mode: Option<Option<String>>,
+    pub rotation_mode: Option<Option<models::LegacyAxis>>,
     /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
     #[serde(rename = "rotationQuaternion", skip_serializing_if = "Option::is_none")]
     pub rotation_quaternion: Option<Vec<models::Keyframe4>>,

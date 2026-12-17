@@ -9,7 +9,9 @@ from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
 from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.media.media_info import MediaInfo
 from osbtk.models.api.curve.path_request import PathRequest
+from osbtk.models.media.pixel_format import PixelFormat
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
+from osbtk.models.media.video_codec import VideoCodec
 from osbtk.client.options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -46,7 +48,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[str]) -> MediaInfo:
+    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[VideoCodec]) -> MediaInfo:
         """Encode an image sequence into a video file and return its media metadata.
 
         Args:
@@ -62,7 +64,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[str], crf: Optional[int]) -> MediaInfo:
+    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[VideoCodec], crf: Optional[int]) -> MediaInfo:
         """Encode an image sequence into a video file and return its media metadata.
 
         Args:
@@ -79,7 +81,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[str], crf: Optional[int], pixelFormat: Optional[str]) -> MediaInfo:
+    def encode_video(cls, inputPattern: str, output: str, fps: float, codec: Optional[VideoCodec], crf: Optional[int], pixelFormat: Optional[PixelFormat]) -> MediaInfo:
         """Encode an image sequence into a video file and return its media metadata.
 
         Args:
@@ -215,7 +217,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str]) -> MediaInfo:
+    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[PixelFormat]) -> MediaInfo:
         """Render storyboard text or a model into a video file and return its media metadata.
 
         Args:
@@ -237,7 +239,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float]) -> MediaInfo:
+    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[PixelFormat], resolutionX: Optional[float]) -> MediaInfo:
         """Render storyboard text or a model into a video file and return its media metadata.
 
         Args:
@@ -260,7 +262,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float], resolutionY: Optional[float]) -> MediaInfo:
+    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[PixelFormat], resolutionX: Optional[float], resolutionY: Optional[float]) -> MediaInfo:
         """Render storyboard text or a model into a video file and return its media metadata.
 
         Args:
@@ -284,7 +286,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[str], resolutionX: Optional[float], resolutionY: Optional[float], start: Optional[float]) -> MediaInfo:
+    def export_storyboard(cls, height: int, output: str, resourceDir: str, text: str, width: int, audioPath: Optional[str], crf: Optional[int], end: Optional[float], fps: Optional[float], pixelFormat: Optional[PixelFormat], resolutionX: Optional[float], resolutionY: Optional[float], start: Optional[float]) -> MediaInfo:
         """Render storyboard text or a model into a video file and return its media metadata.
 
         Args:
@@ -449,7 +451,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def extract_frames(cls, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str]) -> FrameResult:
+    def extract_frames(cls, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[PixelFormat]) -> FrameResult:
         """Extract image frames from a video file and return the frame count.
 
         Args:
@@ -468,7 +470,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def extract_frames(cls, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str], start: Optional[float]) -> FrameResult:
+    def extract_frames(cls, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[PixelFormat], start: Optional[float]) -> FrameResult:
         """Extract image frames from a video file and return the frame count.
 
         Args:
@@ -488,7 +490,7 @@ class Media(ABC):
 
     @overload
     @classmethod
-    def extract_frames(cls, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[str], start: Optional[float], width: Optional[int]) -> FrameResult:
+    def extract_frames(cls, input: str, outputDir: str, count: Optional[int], end: Optional[float], fps: Optional[float], height: Optional[int], pixelFormat: Optional[PixelFormat], start: Optional[float], width: Optional[int]) -> FrameResult:
         """Extract image frames from a video file and return the frame count.
 
         Args:

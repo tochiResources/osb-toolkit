@@ -37,6 +37,7 @@ from osbtk.client import (
     Line2d,
     Line3d,
     Loop,
+    Math,
     Media,
     Mesh2d,
     Mesh3d,
@@ -125,6 +126,7 @@ class _Client:
     optimize = Optimize
     orientation = Orientation
     loop = Loop
+    math = Math
     image = Image
     image_gen = ImageGen
     media = Media

@@ -51,7 +51,11 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
     converted.width = options.width;
     converted.height = options.height;
     converted.dispose = options.dispose;
-    converted.filesystem = options.filesystem;
+    converted.filesystem = options.filesystem.empty()
+        ? std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Native)
+        : options.filesystem == "memory"
+            ? std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Memory)
+            : std::optional<sdk::FilesystemContext>(sdk::FilesystemContext::Native);
     return create_storyboard(library, converted, std::forward<Callback>(callback));
 }
 

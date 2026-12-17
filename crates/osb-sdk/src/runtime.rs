@@ -157,7 +157,7 @@ where
     F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
     let options = options.into();
-    crate::client::set_filesystem(options.context.filesystem.as_deref());
+    crate::client::set_filesystem(options.context.filesystem);
     let width = options.context.width.unwrap_or(640.0);
     let height = options.context.height.unwrap_or(480.0);
     let mut guard = StoryboardRuntimeGuard {

@@ -20,10 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -63,12 +63,12 @@ public class ColorScaleChannelRequest {
   public static final String SERIALIZED_NAME_FACTOR = "factor";
   @SerializedName(SERIALIZED_NAME_FACTOR)
   @javax.annotation.Nonnull
-  private List<Double> factor = new ArrayList<>();
+  private Vector4 factor;
 
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
-  private String space;
+  private ColorSpace space;
 
   public ColorScaleChannelRequest() {
   }
@@ -79,7 +79,7 @@ public class ColorScaleChannelRequest {
    * @param channel the channel value
    * @param factor the factor value
    */
-  public ColorScaleChannelRequest(Channel2d channel, List<Double> factor) {
+  public ColorScaleChannelRequest(Channel2d channel, Vector4 factor) {
     this.channel = java.util.Objects.requireNonNull(channel, "channel");
     this.factor = java.util.Objects.requireNonNull(factor, "factor");
   }
@@ -103,16 +103,8 @@ public class ColorScaleChannelRequest {
   }
 
 
-  public ColorScaleChannelRequest factor(@javax.annotation.Nonnull List<Double> factor) {
+  public ColorScaleChannelRequest factor(@javax.annotation.Nonnull Vector4 factor) {
     this.factor = factor;
-    return this;
-  }
-
-  public ColorScaleChannelRequest addFactorItem(Double factorItem) {
-    if (this.factor == null) {
-      this.factor = new ArrayList<>();
-    }
-    this.factor.add(factorItem);
     return this;
   }
 
@@ -121,16 +113,16 @@ public class ColorScaleChannelRequest {
    * @return factor
    */
   @javax.annotation.Nonnull
-  public List<Double> getFactor() {
+  public Vector4 getFactor() {
     return factor;
   }
 
-  public void setFactor(@javax.annotation.Nonnull List<Double> factor) {
+  public void setFactor(@javax.annotation.Nonnull Vector4 factor) {
     this.factor = factor;
   }
 
 
-  public ColorScaleChannelRequest space(@javax.annotation.Nullable String space) {
+  public ColorScaleChannelRequest space(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
     return this;
   }
@@ -140,11 +132,11 @@ public class ColorScaleChannelRequest {
    * @return space
    */
   @javax.annotation.Nullable
-  public String getSpace() {
+  public ColorSpace getSpace() {
     return space;
   }
 
-  public void setSpace(@javax.annotation.Nullable String space) {
+  public void setSpace(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
   }
 
@@ -241,14 +233,11 @@ public class ColorScaleChannelRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `channel`
       Channel2d.validateJsonElement(jsonObj.get("channel"));
-      // ensure the required json array is present
-      if (jsonObj.get("factor") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
-      } else if (!jsonObj.get("factor").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `factor` to be an array in the JSON string but got `%s`", jsonObj.get("factor").toString()));
-      }
-      if ((jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) && !jsonObj.get("space").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("space").toString()));
+      // validate the required field `factor`
+      Vector4.validateJsonElement(jsonObj.get("factor"));
+      // validate the optional field `space`
+      if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
+        ColorSpace.validateJsonElement(jsonObj.get("space"));
       }
   }
 

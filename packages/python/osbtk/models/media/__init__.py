@@ -5,6 +5,8 @@ from importlib import import_module
 
 _EXPORTS = {
     "MediaInfo": "media_info",
+    "PixelFormat": "pixel_format",
+    "VideoCodec": "video_codec",
 }
 
 

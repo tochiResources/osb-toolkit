@@ -96,7 +96,14 @@ describe('@tochii/osb-sdk-js (core)', () => {
     try {
       const layer = await generator.getLayer('Foreground');
       const sprite = await layer.createSprite('generator/dot.png', OsbOrigin.Centre);
-      await sprite.command('move', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 0 });
+      await sprite.command(
+        'move',
+        0,
+        1000,
+        Easing.None,
+        { kind: 'vector2', value: { x: 0, y: 0 } },
+        { kind: 'vector2', value: { x: 100, y: 0 } }
+      );
       const state = await sprite.stateAt(500);
       expect(state.position.x).toBeCloseTo(50, 4);
     } finally {

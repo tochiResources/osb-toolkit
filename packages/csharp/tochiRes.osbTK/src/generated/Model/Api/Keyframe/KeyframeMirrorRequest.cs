@@ -36,6 +36,13 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
+        /// The channel axis.
+        /// </summary>
+        /// <value>The channel axis.</value>
+        [DataMember(Name = "axis", EmitDefaultValue = true)]
+        public ChannelAxis? Axis { get; set; }
+
+        /// <summary>
         /// The command kind for command-based transforms.
         /// </summary>
         /// <value>The command kind for command-based transforms.</value>
@@ -49,7 +56,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="commands">A command list to transform through its keyframe channel..</param>
         /// <param name="kind">The command kind for command-based transforms..</param>
         /// <param name="pivot">The mirror pivot value..</param>
-        public KeyframeMirrorRequest(string axis = default, Channel2d channel = default, List<StoryboardCommand> commands = default, StoryboardCommandKind? kind = default, double? pivot = default)
+        public KeyframeMirrorRequest(ChannelAxis? axis = default, Channel2d channel = default, List<StoryboardCommand> commands = default, StoryboardCommandKind? kind = default, double? pivot = default)
         {
             this.Axis = axis;
             this.Channel = channel;
@@ -57,13 +64,6 @@ namespace tochiRes.osbTK.Model
             this.Kind = kind;
             this.Pivot = pivot;
         }
-
-        /// <summary>
-        /// The channel axis.
-        /// </summary>
-        /// <value>The channel axis.</value>
-        [DataMember(Name = "axis", EmitDefaultValue = true)]
-        public string Axis { get; set; }
 
         /// <summary>
         /// The keyframe channel to transform.

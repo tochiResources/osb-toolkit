@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ExtractFramesRequest")]
     public partial class ExtractFramesRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The output pixel format (default &#x60;png&#x60; for frames).
+        /// </summary>
+        /// <value>The output pixel format (default &#x60;png&#x60; for frames).</value>
+        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
+        public PixelFormat? PixelFormat { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ExtractFramesRequest" /> class.
         /// </summary>
@@ -51,7 +58,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="pixelFormat">The output pixel format (default &#x60;png&#x60; for frames)..</param>
         /// <param name="start">The start time in seconds..</param>
         /// <param name="width">Scale frames to this width..</param>
-        public ExtractFramesRequest(int? count = default, double? end = default, double? fps = default, int? height = default, string input = default, string outputDir = default, string pixelFormat = default, double? start = default, int? width = default)
+        public ExtractFramesRequest(int? count = default, double? end = default, double? fps = default, int? height = default, string input = default, string outputDir = default, PixelFormat? pixelFormat = default, double? start = default, int? width = default)
         {
             // to ensure "input" is required (not null)
             if (input == null)
@@ -126,13 +133,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The directory to write frames into.</value>
         [DataMember(Name = "outputDir", IsRequired = true, EmitDefaultValue = true)]
         public string OutputDir { get; set; }
-
-        /// <summary>
-        /// The output pixel format (default &#x60;png&#x60; for frames).
-        /// </summary>
-        /// <value>The output pixel format (default &#x60;png&#x60; for frames).</value>
-        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
-        public string PixelFormat { get; set; }
 
         /// <summary>
         /// The start time in seconds.

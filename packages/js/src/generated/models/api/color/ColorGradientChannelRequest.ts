@@ -20,6 +20,13 @@ import {
     ColorStopToJSON,
     ColorStopToJSONTyped,
 } from '../../color/ColorStop';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 
 /**
  * Build a color keyframe channel by sampling a gradient across a time range.
@@ -42,7 +49,7 @@ export interface ColorGradientChannelRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The range start.
      */
@@ -52,6 +59,8 @@ export interface ColorGradientChannelRequest {
      */
     stops: Array<ColorStop>;
 }
+
+
 
 /**
  * Check if a given object implements the ColorGradientChannelRequest interface.
@@ -80,7 +89,7 @@ export function ColorGradientChannelRequestFromJSONTyped(json: any, ignoreDiscri
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
         'end': json['end'] === undefined ? undefined : json['end'] === null ? null : json['end'],
         'repeat': json['repeat'] === undefined ? undefined : json['repeat'] === null ? null : json['repeat'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'stops': ((json['stops'] as Array<any>).map(ColorStopFromJSON)),
     };
@@ -106,7 +115,7 @@ export function ColorGradientChannelRequestToJSONTyped(value?: ColorGradientChan
         'count': value['count'],
         'end': value['end'],
         'repeat': value['repeat'],
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
         'start': value['start'],
         'stops': ((value['stops'] as Array<any>).map(ColorStopToJSON)),
     };

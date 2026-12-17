@@ -34,6 +34,20 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "EncodeVideoRequest")]
     public partial class EncodeVideoRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The video codec (default &#x60;libx264&#x60;).
+        /// </summary>
+        /// <value>The video codec (default &#x60;libx264&#x60;).</value>
+        [DataMember(Name = "codec", EmitDefaultValue = true)]
+        public VideoCodec? Codec { get; set; }
+
+        /// <summary>
+        /// The output pixel format (default &#x60;yuv420p&#x60;).
+        /// </summary>
+        /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
+        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
+        public PixelFormat? PixelFormat { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="EncodeVideoRequest" /> class.
         /// </summary>
@@ -48,7 +62,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="inputPattern">The input filename pattern (e.g. &#x60;frames/frame_%04d.png&#x60;). (required).</param>
         /// <param name="output">The output video path. (required).</param>
         /// <param name="pixelFormat">The output pixel format (default &#x60;yuv420p&#x60;)..</param>
-        public EncodeVideoRequest(string codec = default, int? crf = default, double fps = default, string inputPattern = default, string output = default, string pixelFormat = default)
+        public EncodeVideoRequest(VideoCodec? codec = default, int? crf = default, double fps = default, string inputPattern = default, string output = default, PixelFormat? pixelFormat = default)
         {
             this.Fps = fps;
             // to ensure "inputPattern" is required (not null)
@@ -82,13 +96,6 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The video codec (default &#x60;libx264&#x60;).
-        /// </summary>
-        /// <value>The video codec (default &#x60;libx264&#x60;).</value>
-        [DataMember(Name = "codec", EmitDefaultValue = true)]
-        public string Codec { get; set; }
-
-        /// <summary>
         /// The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better).
         /// </summary>
         /// <value>The constant-rate-factor quality (&#x60;0&#x60;-&#x60;51&#x60;; lower is better).</value>
@@ -115,13 +122,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The output video path.</value>
         [DataMember(Name = "output", IsRequired = true, EmitDefaultValue = true)]
         public string Output { get; set; }
-
-        /// <summary>
-        /// The output pixel format (default &#x60;yuv420p&#x60;).
-        /// </summary>
-        /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
-        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
-        public string PixelFormat { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

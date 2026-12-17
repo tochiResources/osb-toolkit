@@ -1,4 +1,4 @@
-// Core concepts: version, easing, origin vectors, bounds and raw math.
+// Core concepts: version, easing, origin vectors, bounds and typed math.
 #include "../shared/helpers.hpp"
 
 int main() {
@@ -33,12 +33,23 @@ int main() {
         bounds.origin = origin_vector;
         examples::print_field("inBounds", osbtk::osb_client::Core::in_screen_bounds(bounds));
 
-        // The generated MathOptions stores args as strings; use the raw bridge
-        // request so the numeric/vector JSON arguments are preserved.
-        examples::print_field(
-            "math",
-            examples::raw_call(lib, "Core.math",
-                               R"({"name":"vec2.add","args":[{"x":1,"y":2},{"x":3,"y":4}]})"));
+        osbtk::osb_client::MathClampOptions clamp;
+        clamp.value = 5.0;
+        clamp.min = 0.0;
+        clamp.max = 1.0;
+        examples::print_field("clamp", osbtk::osb_client::Math::clamp(clamp));
+
+        osbtk::osb_client::MathVec2AddOptions add;
+        add.a = osbtk::sdk::Vector2{1.0, 2.0};
+        add.b = osbtk::sdk::Vector2{3.0, 4.0};
+        examples::print_field("vec2Add", osbtk::osb_client::Math::vec2_add(add));
+
+        osbtk::osb_client::MathColorLerpOptions lerp;
+        lerp.a = osbtk::sdk::Color4{1.0, 0.0, 0.0, 1.0};
+        lerp.b = osbtk::sdk::Color4{0.0, 0.0, 1.0, 1.0};
+        lerp.t = 0.5;
+        examples::print_field("colorLerp", osbtk::osb_client::Math::color_lerp(lerp));
+        examples::print_field("pi", osbtk::osb_client::Math::PI);
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;

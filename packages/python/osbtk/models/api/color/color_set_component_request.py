@@ -17,10 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_space import ColorSpace
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,7 +35,7 @@ class ColorSetComponentRequest(BaseModel):
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
     component: Annotated[int, Field(strict=True, ge=0)] = Field(description="The component index.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     value: Union[StrictFloat, StrictInt] = Field(description="The new component value.")
     __properties: ClassVar[List[str]] = ["color", "component", "space", "value"]
 

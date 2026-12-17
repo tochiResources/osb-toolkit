@@ -42,7 +42,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Op">The named color operation.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op });
 
     /// <summary>
@@ -52,7 +52,7 @@ public abstract class Color
     /// <param name="Op">The named color operation.</param>
     /// <param name="Alpha">The target alpha.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha });
 
     /// <summary>
@@ -63,7 +63,7 @@ public abstract class Color
     /// <param name="Alpha">The target alpha.</param>
     /// <param name="Amount">The operation amount.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount });
 
     /// <summary>
@@ -75,7 +75,7 @@ public abstract class Color
     /// <param name="Amount">The operation amount.</param>
     /// <param name="Component">The component index.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount, int? Component) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component });
 
     /// <summary>
@@ -88,7 +88,7 @@ public abstract class Color
     /// <param name="Component">The component index.</param>
     /// <param name="Degrees">The hue rotation in degrees.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees });
 
     /// <summary>
@@ -102,7 +102,7 @@ public abstract class Color
     /// <param name="Degrees">The hue rotation in degrees.</param>
     /// <param name="Other">The second color for `mix`.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other });
 
     /// <summary>
@@ -117,7 +117,7 @@ public abstract class Color
     /// <param name="Other">The second color for `mix`.</param>
     /// <param name="Space">The color space.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, string Space) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, Model.ColorSpace? Space) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other, Space = Space });
 
     /// <summary>
@@ -133,7 +133,7 @@ public abstract class Color
     /// <param name="Space">The color space.</param>
     /// <param name="Value">The numeric component operand for the color operation.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, string Space, double? Value) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, Model.ColorSpace? Space, double? Value) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other, Space = Space, Value = Value });
 
     /// <summary>
@@ -150,7 +150,7 @@ public abstract class Color
     /// <param name="Value">The numeric component operand for the color operation.</param>
     /// <param name="Weight">The mixing weight.</param>
     /// <returns>The color after applying the named operation</returns>
-    public static Model.Color4 Apply(Model.Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, string Space, double? Value, double? Weight) =>
+    public static Model.Color4 Apply(Model.Color4 Color, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, Model.ColorSpace? Space, double? Value, double? Weight) =>
         Apply(new ColorApplyOptions { Color = Color, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other, Space = Space, Value = Value, Weight = Weight });
 
     /// <summary>
@@ -166,7 +166,7 @@ public abstract class Color
     /// <param name="Channel">The color keyframe channel.</param>
     /// <param name="Op">The named color operation.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op });
 
     /// <summary>
@@ -176,7 +176,7 @@ public abstract class Color
     /// <param name="Op">The named color operation.</param>
     /// <param name="Alpha">The target alpha.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha });
 
     /// <summary>
@@ -187,7 +187,7 @@ public abstract class Color
     /// <param name="Alpha">The target alpha.</param>
     /// <param name="Amount">The operation amount.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount });
 
     /// <summary>
@@ -199,7 +199,7 @@ public abstract class Color
     /// <param name="Amount">The operation amount.</param>
     /// <param name="Component">The component index.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component });
 
     /// <summary>
@@ -212,7 +212,7 @@ public abstract class Color
     /// <param name="Component">The component index.</param>
     /// <param name="Degrees">The hue rotation in degrees.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees });
 
     /// <summary>
@@ -226,7 +226,7 @@ public abstract class Color
     /// <param name="Degrees">The hue rotation in degrees.</param>
     /// <param name="Other">The second color for `mix`.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other });
 
     /// <summary>
@@ -241,7 +241,7 @@ public abstract class Color
     /// <param name="Other">The second color for `mix`.</param>
     /// <param name="Space">The color space.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, string Space) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, Model.ColorSpace? Space) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other, Space = Space });
 
     /// <summary>
@@ -257,7 +257,7 @@ public abstract class Color
     /// <param name="Space">The color space.</param>
     /// <param name="Value">The numeric component operand applied to each channel keyframe.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, string Space, double? Value) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, Model.ColorSpace? Space, double? Value) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other, Space = Space, Value = Value });
 
     /// <summary>
@@ -274,7 +274,7 @@ public abstract class Color
     /// <param name="Value">The numeric component operand applied to each channel keyframe.</param>
     /// <param name="Weight">The mixing weight.</param>
     /// <returns>The color channel after applying the named operation to every keyframe</returns>
-    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, string Space, double? Value, double? Weight) =>
+    public static Model.Channel2d ApplyChannel(Model.Channel2d Channel, Model.ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Model.Color4 Other, Model.ColorSpace? Space, double? Value, double? Weight) =>
         ApplyChannel(new ColorApplyChannelOptions { Channel = Channel, Op = Op, Alpha = Alpha, Amount = Amount, Component = Component, Degrees = Degrees, Other = Other, Space = Space, Value = Value, Weight = Weight });
 
     /// <summary>
@@ -408,7 +408,7 @@ public abstract class Color
     /// </summary>
     /// <param name="Value">The color components in the source space.</param>
     /// <returns>The color converted from the requested color space</returns>
-    public static Model.Color4 FromSpace(List<double> Value) =>
+    public static Model.Color4 FromSpace(Model.Vector4 Value) =>
         FromSpace(new ColorFromSpaceOptions { Value = Value });
 
     /// <summary>
@@ -417,7 +417,7 @@ public abstract class Color
     /// <param name="Value">The color components in the source space.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color converted from the requested color space</returns>
-    public static Model.Color4 FromSpace(List<double> Value, string Space) =>
+    public static Model.Color4 FromSpace(Model.Vector4 Value, Model.ColorSpace? Space) =>
         FromSpace(new ColorFromSpaceOptions { Value = Value, Space = Space });
 
     /// <summary>
@@ -454,7 +454,7 @@ public abstract class Color
     /// <param name="Repeat">Whether the gradient repeats.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color sampled from the gradient at the requested time</returns>
-    public static Model.Color4 Gradient(List<Model.ColorStop> Stops, double T, bool? Repeat, string Space) =>
+    public static Model.Color4 Gradient(List<Model.ColorStop> Stops, double T, bool? Repeat, Model.ColorSpace? Space) =>
         Gradient(new ColorGradientOptions { Stops = Stops, T = T, Repeat = Repeat, Space = Space });
 
     /// <summary>
@@ -511,7 +511,7 @@ public abstract class Color
     /// <param name="Repeat">Whether the gradient repeats.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat, Model.ColorSpace? Space) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count, End = End, Repeat = Repeat, Space = Space });
 
     /// <summary>
@@ -524,7 +524,7 @@ public abstract class Color
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <param name="Start">The range start.</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space, double? Start) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat, Model.ColorSpace? Space, double? Start) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count, End = End, Repeat = Repeat, Space = Space, Start = Start });
 
     /// <summary>
@@ -596,7 +596,7 @@ public abstract class Color
     /// <param name="Other">The second color.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The blended color</returns>
-    public static Model.Color4 Mix(Model.Color4 Color, Model.Color4 Other, string Space) =>
+    public static Model.Color4 Mix(Model.Color4 Color, Model.Color4 Other, Model.ColorSpace? Space) =>
         Mix(new ColorMixOptions { Color = Color, Other = Other, Space = Space });
 
     /// <summary>
@@ -607,7 +607,7 @@ public abstract class Color
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <param name="Weight">The mixing weight (default `0.5`).</param>
     /// <returns>The blended color</returns>
-    public static Model.Color4 Mix(Model.Color4 Color, Model.Color4 Other, string Space, double? Weight) =>
+    public static Model.Color4 Mix(Model.Color4 Color, Model.Color4 Other, Model.ColorSpace? Space, double? Weight) =>
         Mix(new ColorMixOptions { Color = Color, Other = Other, Space = Space, Weight = Weight });
 
     /// <summary>
@@ -623,7 +623,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Delta">The per-component delta.</param>
     /// <returns>The color with the component delta applied</returns>
-    public static Model.Color4 Offset(Model.Color4 Color, List<double> Delta) =>
+    public static Model.Color4 Offset(Model.Color4 Color, Model.Vector4 Delta) =>
         Offset(new ColorOffsetOptions { Color = Color, Delta = Delta });
 
     /// <summary>
@@ -633,7 +633,7 @@ public abstract class Color
     /// <param name="Delta">The per-component delta.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color with the component delta applied</returns>
-    public static Model.Color4 Offset(Model.Color4 Color, List<double> Delta, string Space) =>
+    public static Model.Color4 Offset(Model.Color4 Color, Model.Vector4 Delta, Model.ColorSpace? Space) =>
         Offset(new ColorOffsetOptions { Color = Color, Delta = Delta, Space = Space });
 
     /// <summary>
@@ -649,7 +649,7 @@ public abstract class Color
     /// <param name="Channel">The color keyframe channel.</param>
     /// <param name="Delta">The per-component delta.</param>
     /// <returns>The color channel with the delta applied to every keyframe</returns>
-    public static Model.Channel2d OffsetChannel(Model.Channel2d Channel, List<double> Delta) =>
+    public static Model.Channel2d OffsetChannel(Model.Channel2d Channel, Model.Vector4 Delta) =>
         OffsetChannel(new ColorOffsetChannelOptions { Channel = Channel, Delta = Delta });
 
     /// <summary>
@@ -659,7 +659,7 @@ public abstract class Color
     /// <param name="Delta">The per-component delta.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color channel with the delta applied to every keyframe</returns>
-    public static Model.Channel2d OffsetChannel(Model.Channel2d Channel, List<double> Delta, string Space) =>
+    public static Model.Channel2d OffsetChannel(Model.Channel2d Channel, Model.Vector4 Delta, Model.ColorSpace? Space) =>
         OffsetChannel(new ColorOffsetChannelOptions { Channel = Channel, Delta = Delta, Space = Space });
 
     /// <summary>
@@ -699,7 +699,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Max">The maximum component offset.</param>
     /// <returns>The color with seeded jitter applied</returns>
-    public static Model.Color4 Randomize(Model.Color4 Color, List<double> Max) =>
+    public static Model.Color4 Randomize(Model.Color4 Color, Model.Vector4 Max) =>
         Randomize(new ColorRandomizeOptions { Color = Color, Max = Max });
 
     /// <summary>
@@ -709,7 +709,7 @@ public abstract class Color
     /// <param name="Max">The maximum component offset.</param>
     /// <param name="Min">The minimum component offset.</param>
     /// <returns>The color with seeded jitter applied</returns>
-    public static Model.Color4 Randomize(Model.Color4 Color, List<double> Max, List<double> Min) =>
+    public static Model.Color4 Randomize(Model.Color4 Color, Model.Vector4 Max, Model.Vector4 Min) =>
         Randomize(new ColorRandomizeOptions { Color = Color, Max = Max, Min = Min });
 
     /// <summary>
@@ -720,7 +720,7 @@ public abstract class Color
     /// <param name="Min">The minimum component offset.</param>
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <returns>The color with seeded jitter applied</returns>
-    public static Model.Color4 Randomize(Model.Color4 Color, List<double> Max, List<double> Min, int? Seed) =>
+    public static Model.Color4 Randomize(Model.Color4 Color, Model.Vector4 Max, Model.Vector4 Min, int? Seed) =>
         Randomize(new ColorRandomizeOptions { Color = Color, Max = Max, Min = Min, Seed = Seed });
 
     /// <summary>
@@ -732,7 +732,7 @@ public abstract class Color
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color with seeded jitter applied</returns>
-    public static Model.Color4 Randomize(Model.Color4 Color, List<double> Max, List<double> Min, int? Seed, string Space) =>
+    public static Model.Color4 Randomize(Model.Color4 Color, Model.Vector4 Max, Model.Vector4 Min, int? Seed, Model.ColorSpace? Space) =>
         Randomize(new ColorRandomizeOptions { Color = Color, Max = Max, Min = Min, Seed = Seed, Space = Space });
 
     /// <summary>
@@ -756,7 +756,7 @@ public abstract class Color
     /// <param name="Channel">The color keyframe channel.</param>
     /// <param name="Max">The maximum component offset.</param>
     /// <returns>The color channel with seeded jitter applied to every keyframe</returns>
-    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, List<double> Max) =>
+    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, Model.Vector4 Max) =>
         RandomizeChannel(new ColorRandomizeChannelOptions { Channel = Channel, Max = Max });
 
     /// <summary>
@@ -766,7 +766,7 @@ public abstract class Color
     /// <param name="Max">The maximum component offset.</param>
     /// <param name="Min">The minimum component offset.</param>
     /// <returns>The color channel with seeded jitter applied to every keyframe</returns>
-    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, List<double> Max, List<double> Min) =>
+    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, Model.Vector4 Max, Model.Vector4 Min) =>
         RandomizeChannel(new ColorRandomizeChannelOptions { Channel = Channel, Max = Max, Min = Min });
 
     /// <summary>
@@ -777,7 +777,7 @@ public abstract class Color
     /// <param name="Min">The minimum component offset.</param>
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <returns>The color channel with seeded jitter applied to every keyframe</returns>
-    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, List<double> Max, List<double> Min, int? Seed) =>
+    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, Model.Vector4 Max, Model.Vector4 Min, int? Seed) =>
         RandomizeChannel(new ColorRandomizeChannelOptions { Channel = Channel, Max = Max, Min = Min, Seed = Seed });
 
     /// <summary>
@@ -789,7 +789,7 @@ public abstract class Color
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color channel with seeded jitter applied to every keyframe</returns>
-    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, List<double> Max, List<double> Min, int? Seed, string Space) =>
+    public static Model.Channel2d RandomizeChannel(Model.Channel2d Channel, Model.Vector4 Max, Model.Vector4 Min, int? Seed, Model.ColorSpace? Space) =>
         RandomizeChannel(new ColorRandomizeChannelOptions { Channel = Channel, Max = Max, Min = Min, Seed = Seed, Space = Space });
 
     /// <summary>
@@ -837,7 +837,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Factor">The per-component factor.</param>
     /// <returns>The color with the component factors applied</returns>
-    public static Model.Color4 Scale(Model.Color4 Color, List<double> Factor) =>
+    public static Model.Color4 Scale(Model.Color4 Color, Model.Vector4 Factor) =>
         Scale(new ColorScaleOptions { Color = Color, Factor = Factor });
 
     /// <summary>
@@ -847,7 +847,7 @@ public abstract class Color
     /// <param name="Factor">The per-component factor.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color with the component factors applied</returns>
-    public static Model.Color4 Scale(Model.Color4 Color, List<double> Factor, string Space) =>
+    public static Model.Color4 Scale(Model.Color4 Color, Model.Vector4 Factor, Model.ColorSpace? Space) =>
         Scale(new ColorScaleOptions { Color = Color, Factor = Factor, Space = Space });
 
     /// <summary>
@@ -863,7 +863,7 @@ public abstract class Color
     /// <param name="Channel">The color keyframe channel.</param>
     /// <param name="Factor">The per-component factor.</param>
     /// <returns>The color channel with the factors applied to every keyframe</returns>
-    public static Model.Channel2d ScaleChannel(Model.Channel2d Channel, List<double> Factor) =>
+    public static Model.Channel2d ScaleChannel(Model.Channel2d Channel, Model.Vector4 Factor) =>
         ScaleChannel(new ColorScaleChannelOptions { Channel = Channel, Factor = Factor });
 
     /// <summary>
@@ -873,7 +873,7 @@ public abstract class Color
     /// <param name="Factor">The per-component factor.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color channel with the factors applied to every keyframe</returns>
-    public static Model.Channel2d ScaleChannel(Model.Channel2d Channel, List<double> Factor, string Space) =>
+    public static Model.Channel2d ScaleChannel(Model.Channel2d Channel, Model.Vector4 Factor, Model.ColorSpace? Space) =>
         ScaleChannel(new ColorScaleChannelOptions { Channel = Channel, Factor = Factor, Space = Space });
 
     /// <summary>
@@ -901,7 +901,7 @@ public abstract class Color
     /// <param name="Value">The new component value.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color with the selected component replaced</returns>
-    public static Model.Color4 SetComponent(Model.Color4 Color, int Component, double Value, string Space) =>
+    public static Model.Color4 SetComponent(Model.Color4 Color, int Component, double Value, Model.ColorSpace? Space) =>
         SetComponent(new ColorSetComponentOptions { Color = Color, Component = Component, Value = Value, Space = Space });
 
     /// <summary>
@@ -925,7 +925,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color mixed toward black</returns>
-    public static Model.Color4 Shade(Model.Color4 Color, string Space) =>
+    public static Model.Color4 Shade(Model.Color4 Color, Model.ColorSpace? Space) =>
         Shade(new ColorShadeOptions { Color = Color, Space = Space });
 
     /// <summary>
@@ -935,7 +935,7 @@ public abstract class Color
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <param name="Weight">The shade weight (default `0.5`).</param>
     /// <returns>The color mixed toward black</returns>
-    public static Model.Color4 Shade(Model.Color4 Color, string Space, double? Weight) =>
+    public static Model.Color4 Shade(Model.Color4 Color, Model.ColorSpace? Space, double? Weight) =>
         Shade(new ColorShadeOptions { Color = Color, Space = Space, Weight = Weight });
 
     /// <summary>
@@ -959,7 +959,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color mixed toward white</returns>
-    public static Model.Color4 Tint(Model.Color4 Color, string Space) =>
+    public static Model.Color4 Tint(Model.Color4 Color, Model.ColorSpace? Space) =>
         Tint(new ColorTintOptions { Color = Color, Space = Space });
 
     /// <summary>
@@ -969,7 +969,7 @@ public abstract class Color
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <param name="Weight">The tint weight (default `0.5`).</param>
     /// <returns>The color mixed toward white</returns>
-    public static Model.Color4 Tint(Model.Color4 Color, string Space, double? Weight) =>
+    public static Model.Color4 Tint(Model.Color4 Color, Model.ColorSpace? Space, double? Weight) =>
         Tint(new ColorTintOptions { Color = Color, Space = Space, Weight = Weight });
 
     /// <summary>
@@ -993,7 +993,7 @@ public abstract class Color
     /// <param name="Color">The input color.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color components in the requested color space</returns>
-    public static List<double> ToSpace(Model.Color4 Color, string Space) =>
+    public static List<double> ToSpace(Model.Color4 Color, Model.ColorSpace? Space) =>
         ToSpace(new ColorToSpaceOptions { Color = Color, Space = Space });
 
     /// <summary>

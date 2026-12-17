@@ -40,7 +40,7 @@ public partial class SdkTests
         sprite.Command(
             new CommandOptions
             {
-                Kind = "fade",
+                Kind = CommandRequestKind.Fade,
                 StartTime = 0,
                 EndTime = 1000,
                 Easing = Easing.OutQuad,

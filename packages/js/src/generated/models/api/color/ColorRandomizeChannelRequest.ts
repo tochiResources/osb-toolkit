@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -20,6 +27,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Jitter every keyframe of a color channel within seeded per-component ranges.
@@ -34,11 +48,11 @@ export interface ColorRandomizeChannelRequest {
     /**
      * The maximum component offset.
      */
-    max?: Array<number> | null;
+    max?: Vector4 | null;
     /**
      * The minimum component offset.
      */
-    min?: Array<number> | null;
+    min?: Vector4 | null;
     /**
      * The deterministic randomization seed.
      */
@@ -46,8 +60,10 @@ export interface ColorRandomizeChannelRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorRandomizeChannelRequest interface.
@@ -74,10 +90,10 @@ export function ColorRandomizeChannelRequestFromJSONTyped(json: any, ignoreDiscr
     return {
         
         'channel': Channel2dFromJSON(json['channel']),
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
+        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromJSON(json['max']),
+        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromJSON(json['min']),
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -99,10 +115,10 @@ export function ColorRandomizeChannelRequestToJSONTyped(value?: ColorRandomizeCh
     return {
         
         'channel': Channel2dToJSON(value['channel']),
-        'max': value['max'],
-        'min': value['min'],
+        'max': Vector4ToJSON(value['max']),
+        'min': Vector4ToJSON(value['min']),
         'seed': value['seed'],
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

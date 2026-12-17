@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "StoryboardVideoRequest")]
     public partial class StoryboardVideoRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The output pixel format (default &#x60;yuv420p&#x60;).
+        /// </summary>
+        /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
+        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
+        public PixelFormat? PixelFormat { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardVideoRequest" /> class.
         /// </summary>
@@ -55,7 +62,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="start">The start time in seconds..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text. (required).</param>
         /// <param name="width">The output width in pixels. (required).</param>
-        public StoryboardVideoRequest(string audioPath = default, int? crf = default, double? end = default, double? fps = default, int height = default, string output = default, string pixelFormat = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, double? start = default, string text = default, int width = default)
+        public StoryboardVideoRequest(string audioPath = default, int? crf = default, double? end = default, double? fps = default, int height = default, string output = default, PixelFormat? pixelFormat = default, double? resolutionX = default, double? resolutionY = default, string resourceDir = default, double? start = default, string text = default, int width = default)
         {
             this.Height = height;
             // to ensure "output" is required (not null)
@@ -145,13 +152,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The output video path.</value>
         [DataMember(Name = "output", IsRequired = true, EmitDefaultValue = true)]
         public string Output { get; set; }
-
-        /// <summary>
-        /// The output pixel format (default &#x60;yuv420p&#x60;).
-        /// </summary>
-        /// <value>The output pixel format (default &#x60;yuv420p&#x60;).</value>
-        [DataMember(Name = "pixelFormat", EmitDefaultValue = true)]
-        public string PixelFormat { get; set; }
 
         /// <summary>
         /// The storyboard playfield width (default &#x60;640&#x60;).

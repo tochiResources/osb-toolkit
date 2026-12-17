@@ -34,6 +34,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { ChannelAxis } from '../../keyframe/ChannelAxis';
+import {
+    ChannelAxisFromJSON,
+    ChannelAxisFromJSONTyped,
+    ChannelAxisToJSON,
+    ChannelAxisToJSONTyped,
+} from '../../keyframe/ChannelAxis';
 
 /**
  * Reflect keyframe values about a pivot value.
@@ -44,7 +51,7 @@ export interface KeyframeMirrorRequest {
     /**
      * The channel axis.
      */
-    axis?: string | null;
+    axis?: ChannelAxis | null;
     /**
      * The keyframe channel to transform.
      */
@@ -88,7 +95,7 @@ export function KeyframeMirrorRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : json['axis'],
+        'axis': json['axis'] === undefined ? undefined : json['axis'] === null ? null : ChannelAxisFromJSON(json['axis']),
         'channel': json['channel'] === undefined ? undefined : json['channel'] === null ? null : Channel2dFromJSON(json['channel']),
         'commands': json['commands'] === undefined ? undefined : json['commands'] === null ? null : ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
@@ -113,7 +120,7 @@ export function KeyframeMirrorRequestToJSONTyped(value?: KeyframeMirrorRequest |
 
     return {
         
-        'axis': value['axis'],
+        'axis': ChannelAxisToJSON(value['axis']),
         'channel': Channel2dToJSON(value['channel']),
         'commands': value['commands'] == null ? undefined : ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
         'kind': StoryboardCommandKindToJSON(value['kind']),

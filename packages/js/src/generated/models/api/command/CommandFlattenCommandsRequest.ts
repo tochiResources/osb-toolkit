@@ -27,6 +27,13 @@ import {
     StoryboardCommandToJSON,
     StoryboardCommandToJSONTyped,
 } from '../../command/StoryboardCommand';
+import type { FlattenMode } from '../../keyframe/FlattenMode';
+import {
+    FlattenModeFromJSON,
+    FlattenModeFromJSONTyped,
+    FlattenModeToJSON,
+    FlattenModeToJSONTyped,
+} from '../../keyframe/FlattenMode';
 
 /**
  * Collapse commands to a single constant span using the chosen flatten mode.
@@ -45,7 +52,7 @@ export interface CommandFlattenCommandsRequest {
     /**
      * The flatten mode.
      */
-    mode?: string | null;
+    mode?: FlattenMode | null;
     /**
      * The constant value when `mode` is `value`.
      */
@@ -80,7 +87,7 @@ export function CommandFlattenCommandsRequestFromJSONTyped(json: any, ignoreDisc
         
         'commands': ((json['commands'] as Array<any>).map(StoryboardCommandFromJSON)),
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : StoryboardCommandKindFromJSON(json['kind']),
-        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : json['mode'],
+        'mode': json['mode'] === undefined ? undefined : json['mode'] === null ? null : FlattenModeFromJSON(json['mode']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
     };
 }
@@ -104,7 +111,7 @@ export function CommandFlattenCommandsRequestToJSONTyped(value?: CommandFlattenC
         
         'commands': ((value['commands'] as Array<any>).map(StoryboardCommandToJSON)),
         'kind': StoryboardCommandKindToJSON(value['kind']),
-        'mode': value['mode'],
+        'mode': FlattenModeToJSON(value['mode']),
         'value': value['value'],
     };
 }

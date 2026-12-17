@@ -67,19 +67,19 @@ public:
     void command(const CommandOptions& options);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(std::string kind, double start_time, double end_time, std::string easing);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter, std::optional<sdk::CubicBezierEasing> cubic_bezier);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<CubicBezierEasing> cubic_bezier);
 
     /// Return command counts, costs, bounds and diagnostics for the sprite.
     Json command_stats();
@@ -385,19 +385,19 @@ public:
     void command(const GroupCommandOptions& options);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(std::string kind, double start_time, double end_time, std::string easing);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(std::string kind, double start_time, double end_time, std::string easing, std::string start, std::string end, std::string parameter, std::optional<sdk::CubicBezierEasing> cubic_bezier);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<CubicBezierEasing> cubic_bezier);
 
     /// Return command counts, costs, bounds and diagnostics for the group transform.
     Json command_stats();
@@ -769,31 +769,31 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_context(T&& value);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder);
 
     /// Update the generator context paths, name, storyboard folder and RNG seed.
-    Json configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width);
+    Json configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width);
 
     /// Return the generator context metadata, log and tracked dependencies.
     Json context_info();

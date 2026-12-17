@@ -19,6 +19,7 @@ import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.FftFrequencyRequest;
 import moe.tochi.osbtk.model.FftResult;
+import moe.tochi.osbtk.model.FilesystemContext;
 import moe.tochi.osbtk.model.GeneratorAssignDifficultyRequest;
 import moe.tochi.osbtk.model.GeneratorAssignMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorCamera2dCreateRequest;
@@ -538,7 +539,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).build());
     }
 
@@ -551,7 +552,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).build());
     }
 
@@ -565,7 +566,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).build());
     }
 
@@ -580,7 +581,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).build());
     }
 
@@ -596,7 +597,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).build());
     }
 
@@ -613,7 +614,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).build());
     }
 
@@ -631,7 +632,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).build());
     }
 
@@ -650,7 +651,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).build());
     }
 
@@ -670,7 +671,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder, Double width) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder, Double width) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).filesystem(filesystem).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).width(width).build());
     }
 

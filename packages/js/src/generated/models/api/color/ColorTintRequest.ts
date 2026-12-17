@@ -20,6 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 
 /**
  * Mix a color toward white by the given weight.
@@ -34,12 +41,14 @@ export interface ColorTintRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The tint weight (default `0.5`).
      */
     weight?: number | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorTintRequest interface.
@@ -66,7 +75,7 @@ export function ColorTintRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
         'color': Color4FromJSON(json['color']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
 }
@@ -89,7 +98,7 @@ export function ColorTintRequestToJSONTyped(value?: ColorTintRequest | null, ign
     return {
         
         'color': Color4ToJSON(value['color']),
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
         'weight': value['weight'],
     };
 }

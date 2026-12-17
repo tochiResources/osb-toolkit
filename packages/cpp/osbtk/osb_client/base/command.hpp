@@ -102,10 +102,10 @@ public:
     static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind);
 
     /// Collapse commands to a single constant span using the chosen flatten mode.
-    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode);
+    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode);
 
     /// Collapse commands to a single constant span using the chosen flatten mode.
-    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value);
+    static Json flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value);
 
     /// Map scalar command values through a scale and offset transform.
     static Json map_commands(const CommandMapCommandsOptions& options);

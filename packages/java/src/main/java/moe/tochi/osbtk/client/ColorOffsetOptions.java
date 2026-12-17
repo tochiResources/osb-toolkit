@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -14,11 +16,11 @@ public final class ColorOffsetOptions {
     /**
      * The per-component delta.
      */
-    public final List<Double> delta;
+    public final Vector4 delta;
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
 
     private ColorOffsetOptions(Builder builder) {
         this.color = builder.color;
@@ -29,7 +31,7 @@ public final class ColorOffsetOptions {
     /**
      * Creates options for `ColorOffsetOptions` with positional values.
      */
-    public ColorOffsetOptions(Color4 color, List<Double> delta) {
+    public ColorOffsetOptions(Color4 color, Vector4 delta) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(delta, "delta");
         this.color = color;
@@ -40,7 +42,7 @@ public final class ColorOffsetOptions {
     /**
      * Creates options for `ColorOffsetOptions` with positional values.
      */
-    public ColorOffsetOptions(Color4 color, List<Double> delta, String space) {
+    public ColorOffsetOptions(Color4 color, Vector4 delta, ColorSpace space) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(delta, "delta");
         this.color = color;
@@ -62,8 +64,8 @@ public final class ColorOffsetOptions {
      */
     public static final class Builder {
         private Color4 color;
-        private List<Double> delta;
-        private String space;
+        private Vector4 delta;
+        private ColorSpace space;
 
         /**
          * The input color.
@@ -76,7 +78,7 @@ public final class ColorOffsetOptions {
         /**
          * The per-component delta.
          */
-        public Builder delta(List<Double> value) {
+        public Builder delta(Vector4 value) {
             this.delta = value;
             return this;
         }
@@ -84,7 +86,7 @@ public final class ColorOffsetOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

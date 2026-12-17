@@ -29,7 +29,7 @@ pub struct KeyframeScatterRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub max: Option<Option<Vec<f64>>>,
+    pub max: Option<Option<Box<models::Vector4>>>,
     /// The minimum corner.
     #[serde(
         rename = "min",
@@ -37,7 +37,7 @@ pub struct KeyframeScatterRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub min: Option<Option<Vec<f64>>>,
+    pub min: Option<Option<Box<models::Vector4>>>,
     /// The deterministic randomization seed.
     #[serde(
         rename = "seed",

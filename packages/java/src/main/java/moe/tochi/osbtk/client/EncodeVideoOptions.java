@@ -1,5 +1,7 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.VideoCodec;
 import java.util.List;
 
 /**
@@ -9,7 +11,7 @@ public final class EncodeVideoOptions {
     /**
      * The video codec (default `libx264`).
      */
-    public final String codec;
+    public final VideoCodec codec;
     /**
      * The constant-rate-factor quality (`0`-`51`; lower is better).
      */
@@ -29,7 +31,7 @@ public final class EncodeVideoOptions {
     /**
      * The output pixel format (default `yuv420p`).
      */
-    public final String pixelFormat;
+    public final PixelFormat pixelFormat;
 
     private EncodeVideoOptions(Builder builder) {
         this.codec = builder.codec;
@@ -58,7 +60,7 @@ public final class EncodeVideoOptions {
     /**
      * Creates options for `EncodeVideoOptions` with positional values.
      */
-    public EncodeVideoOptions(String inputPattern, String output, Double fps, String codec) {
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec) {
         java.util.Objects.requireNonNull(inputPattern, "inputPattern");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(fps, "fps");
@@ -73,7 +75,7 @@ public final class EncodeVideoOptions {
     /**
      * Creates options for `EncodeVideoOptions` with positional values.
      */
-    public EncodeVideoOptions(String inputPattern, String output, Double fps, String codec, Integer crf) {
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf) {
         java.util.Objects.requireNonNull(inputPattern, "inputPattern");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(fps, "fps");
@@ -88,7 +90,7 @@ public final class EncodeVideoOptions {
     /**
      * Creates options for `EncodeVideoOptions` with positional values.
      */
-    public EncodeVideoOptions(String inputPattern, String output, Double fps, String codec, Integer crf, String pixelFormat) {
+    public EncodeVideoOptions(String inputPattern, String output, Double fps, VideoCodec codec, Integer crf, PixelFormat pixelFormat) {
         java.util.Objects.requireNonNull(inputPattern, "inputPattern");
         java.util.Objects.requireNonNull(output, "output");
         java.util.Objects.requireNonNull(fps, "fps");
@@ -113,17 +115,17 @@ public final class EncodeVideoOptions {
      * Builder for {@link EncodeVideoOptions}.
      */
     public static final class Builder {
-        private String codec;
+        private VideoCodec codec;
         private Integer crf;
         private Double fps;
         private String inputPattern;
         private String output;
-        private String pixelFormat;
+        private PixelFormat pixelFormat;
 
         /**
          * The video codec (default `libx264`).
          */
-        public Builder codec(String value) {
+        public Builder codec(VideoCodec value) {
             this.codec = value;
             return this;
         }
@@ -163,7 +165,7 @@ public final class EncodeVideoOptions {
         /**
          * The output pixel format (default `yuv420p`).
          */
-        public Builder pixelFormat(String value) {
+        public Builder pixelFormat(PixelFormat value) {
             this.pixelFormat = value;
             return this;
         }

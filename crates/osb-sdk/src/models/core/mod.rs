@@ -1,5 +1,7 @@
 mod box2;
 pub use self::box2::Box2;
+mod filesystem_context;
+pub use self::filesystem_context::FilesystemContext;
 mod matrix4;
 pub use self::matrix4::Matrix4;
 mod osb_layer;
@@ -8,6 +10,8 @@ mod osb_loop_type;
 pub use self::osb_loop_type::OsbLoopType;
 mod osb_origin;
 pub use self::osb_origin::OsbOrigin;
+mod quaternion;
+pub use self::quaternion::Quaternion;
 mod vector2;
 pub use self::vector2::Vector2;
 mod vector3;

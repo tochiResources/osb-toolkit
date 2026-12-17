@@ -70,7 +70,7 @@ impl Generator {
     /// Creates a generator from storyboard options or a resolution value.
     pub fn new(options: impl Into<crate::osb_client::GeneratorOptions>) -> Self {
         let options = options.into();
-        crate::client::set_filesystem(options.context.filesystem.as_deref());
+        crate::client::set_filesystem(options.context.filesystem);
         let width = options.context.width.unwrap_or(640.0);
         let height = options.context.height.unwrap_or(480.0);
         Generator {

@@ -38,7 +38,7 @@ func main() {
 		"flatten": shared.Call(func(o options.KeyframeFlattenOptions) (any, error) {
 			v, _, e := client.Keyframe.Flatten(ctx, o)
 			return v, e
-		}, options.KeyframeFlattenOptions{Channel: shared.Ptr(channel), Mode: shared.Ptr("mean")}),
+		}, options.KeyframeFlattenOptions{Channel: shared.Ptr(channel), Mode: shared.Ptr(osb.FLATTENMODE_MEAN)}),
 		"loop": shared.Call(func(o options.KeyframeLoopKeyframesOptions) (any, error) {
 			v, _, e := client.Keyframe.LoopKeyframes(ctx, o)
 			return v, e

@@ -21,6 +21,7 @@ from osbtk.models.api.command.command_set_easing_request import CommandSetEasing
 from osbtk.models.api.command.command_shift_commands_request import CommandShiftCommandsRequest
 from osbtk.models.api.command.command_split_commands_request import CommandSplitCommandsRequest
 from osbtk.models.easing.easing import Easing
+from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
@@ -480,7 +481,7 @@ class Command(ABC):
 
     @overload
     @classmethod
-    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[str]) -> List[StoryboardCommand]:
+    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[FlattenMode]) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
@@ -495,7 +496,7 @@ class Command(ABC):
 
     @overload
     @classmethod
-    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[str], value: Optional[float]) -> List[StoryboardCommand]:
+    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[FlattenMode], value: Optional[float]) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:

@@ -22,18 +22,19 @@ public static class Color
         ];
         Color4 rgb = ExampleHelpers.Rgb;
         Color4 blue = new(a: 1, b: 1, g: 0, r: 0);
+        static Vector4 Vec(double x, double y, double z, double w) => new(w: w, x: x, y: y, z: z);
         var results = new
         {
             adjustHue = tochiRes.osbTK.Client.Core.Color.AdjustHue(new ColorAdjustHueOptions { Color = rgb, Degrees = 120 }),
             apply = ExampleHelpers.Attempt(
                 "Color.apply",
-                () => tochiRes.osbTK.Client.Core.Color.Apply(new ColorApplyOptions { Color = rgb, Op = "lighten", Amount = 0.2 })
+                () => tochiRes.osbTK.Client.Core.Color.Apply(new ColorApplyOptions { Color = rgb, Op = ColorApplyOp.Lighten, Amount = 0.2 })
             ),
             applyChannel = ExampleHelpers.Attempt(
                 "Color.applyChannel",
                 () =>
                     tochiRes.osbTK.Client.Core.Color.ApplyChannel(
-                        new ColorApplyChannelOptions { Channel = channel, Op = "lighten", Amount = 0.2 }
+                        new ColorApplyChannelOptions { Channel = channel, Op = ColorApplyOp.Lighten, Amount = 0.2 }
                     )
             ),
             call = tochiRes.osbTK.Client.Core.Color.Call(
@@ -47,10 +48,10 @@ public static class Color
             fadeIn = tochiRes.osbTK.Client.Core.Color.FadeIn(new ColorFadeInOptions { Color = rgb, Amount = 0.2 }),
             fadeOut = tochiRes.osbTK.Client.Core.Color.FadeOut(new ColorFadeOutOptions { Color = rgb, Amount = 0.2 }),
             fromSpace = tochiRes.osbTK.Client.Core.Color.FromSpace(
-                new ColorFromSpaceOptions { Value = new List<double> { 1.0, 0, 0, 1 }, Space = "rgb" }
+                new ColorFromSpaceOptions { Value = Vec(1, 0, 0, 1), Space = ColorSpace.Rgb }
             ),
             gradient = tochiRes.osbTK.Client.Core.Color.Gradient(
-                new ColorGradientOptions { Stops = stops, T = 0.5, Space = "rgb" }
+                new ColorGradientOptions { Stops = stops, T = 0.5, Space = ColorSpace.Rgb }
             ),
             gradientChannel = tochiRes.osbTK.Client.Core.Color.GradientChannel(
                 new ColorGradientChannelOptions
@@ -66,14 +67,14 @@ public static class Color
             lighten = tochiRes.osbTK.Client.Core.Color.Lighten(new ColorLightenOptions { Color = rgb, Amount = 0.2 }),
             mix = tochiRes.osbTK.Client.Core.Color.Mix(new ColorMixOptions { Color = rgb, Other = blue, Weight = 0.5 }),
             offset = tochiRes.osbTK.Client.Core.Color.Offset(
-                new ColorOffsetOptions { Color = rgb, Space = "rgb", Delta = new List<double> { 0.1, 0.0, 0.0, 0.0 } }
+                new ColorOffsetOptions { Color = rgb, Space = ColorSpace.Rgb, Delta = Vec(0.1, 0, 0, 0) }
             ),
             offsetChannel = tochiRes.osbTK.Client.Core.Color.OffsetChannel(
                 new ColorOffsetChannelOptions
                 {
                     Channel = channel,
-                    Space = "rgb",
-                    Delta = new List<double> { 0.1, 0.0, 0.0, 0.0 },
+                    Space = ColorSpace.Rgb,
+                    Delta = Vec(0.1, 0, 0, 0),
                 }
             ),
             opacify = tochiRes.osbTK.Client.Core.Color.Opacify(new ColorOpacifyOptions { Color = rgb, Amount = 0.2 }),
@@ -82,8 +83,8 @@ public static class Color
                 {
                     Color = rgb,
                     Seed = 1,
-                    Min = new List<double> { 0.0, 0.0, 0.0, 0.0 },
-                    Max = new List<double> { 1.0, 1.0, 1.0, 1.0 },
+                    Min = Vec(0, 0, 0, 0),
+                    Max = Vec(1, 1, 1, 1),
                 }
             ),
             randomizeChannel = tochiRes.osbTK.Client.Core.Color.RandomizeChannel(
@@ -91,21 +92,21 @@ public static class Color
                 {
                     Channel = channel,
                     Seed = 1,
-                    Min = new List<double> { 0.0, 0.0, 0.0, 0.0 },
-                    Max = new List<double> { 1.0, 1.0, 1.0, 1.0 },
+                    Min = Vec(0, 0, 0, 0),
+                    Max = Vec(1, 1, 1, 1),
                 }
             ),
             rotateHue = tochiRes.osbTK.Client.Core.Color.RotateHue(new ColorRotateHueOptions { Color = rgb, Degrees = 45 }),
             saturate = tochiRes.osbTK.Client.Core.Color.Saturate(new ColorSaturateOptions { Color = rgb, Amount = 0.2 }),
             scale = tochiRes.osbTK.Client.Core.Color.Scale(
-                new ColorScaleOptions { Color = rgb, Space = "rgb", Factor = new List<double> { 1.1, 1.0, 1.0, 1.0 } }
+                new ColorScaleOptions { Color = rgb, Space = ColorSpace.Rgb, Factor = Vec(1.1, 1, 1, 1) }
             ),
             scaleChannel = tochiRes.osbTK.Client.Core.Color.ScaleChannel(
                 new ColorScaleChannelOptions
                 {
                     Channel = channel,
-                    Space = "rgb",
-                    Factor = new List<double> { 1.1, 1.0, 1.0, 1.0 },
+                    Space = ColorSpace.Rgb,
+                    Factor = Vec(1.1, 1, 1, 1),
                 }
             ),
             setComponent = tochiRes.osbTK.Client.Core.Color.SetComponent(
@@ -113,7 +114,7 @@ public static class Color
             ),
             shade = tochiRes.osbTK.Client.Core.Color.Shade(new ColorShadeOptions { Color = rgb, Weight = 0.5 }),
             tint = tochiRes.osbTK.Client.Core.Color.Tint(new ColorTintOptions { Color = rgb, Weight = 0.5 }),
-            toSpace = tochiRes.osbTK.Client.Core.Color.ToSpace(new ColorToSpaceOptions { Color = rgb, Space = "hsl" }),
+            toSpace = tochiRes.osbTK.Client.Core.Color.ToSpace(new ColorToSpaceOptions { Color = rgb, Space = ColorSpace.Hsl }),
             transparentize = tochiRes.osbTK.Client.Core.Color.Transparentize(new ColorTransparentizeOptions { Color = rgb, Amount = 0.2 }),
             withAlpha = tochiRes.osbTK.Client.Core.Color.WithAlpha(new ColorWithAlphaOptions { Color = rgb, Alpha = 0.5 }),
         };

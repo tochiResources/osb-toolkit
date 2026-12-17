@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -14,11 +16,11 @@ public final class ColorScaleOptions {
     /**
      * The per-component factor.
      */
-    public final List<Double> factor;
+    public final Vector4 factor;
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
 
     private ColorScaleOptions(Builder builder) {
         this.color = builder.color;
@@ -29,7 +31,7 @@ public final class ColorScaleOptions {
     /**
      * Creates options for `ColorScaleOptions` with positional values.
      */
-    public ColorScaleOptions(Color4 color, List<Double> factor) {
+    public ColorScaleOptions(Color4 color, Vector4 factor) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(factor, "factor");
         this.color = color;
@@ -40,7 +42,7 @@ public final class ColorScaleOptions {
     /**
      * Creates options for `ColorScaleOptions` with positional values.
      */
-    public ColorScaleOptions(Color4 color, List<Double> factor, String space) {
+    public ColorScaleOptions(Color4 color, Vector4 factor, ColorSpace space) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(factor, "factor");
         this.color = color;
@@ -62,8 +64,8 @@ public final class ColorScaleOptions {
      */
     public static final class Builder {
         private Color4 color;
-        private List<Double> factor;
-        private String space;
+        private Vector4 factor;
+        private ColorSpace space;
 
         /**
          * The input color.
@@ -76,7 +78,7 @@ public final class ColorScaleOptions {
         /**
          * The per-component factor.
          */
-        public Builder factor(List<Double> value) {
+        public Builder factor(Vector4 value) {
             this.factor = value;
             return this;
         }
@@ -84,7 +86,7 @@ public final class ColorScaleOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

@@ -1,7 +1,11 @@
+mod channel_axis;
+pub use self::channel_axis::ChannelAxis;
 mod channel_keyframe;
 pub use self::channel_keyframe::ChannelKeyframe;
 mod channel2d;
 pub use self::channel2d::Channel2d;
+mod flatten_mode;
+pub use self::flatten_mode::FlattenMode;
 mod keyframe_transform_value;
 pub use self::keyframe_transform_value::KeyframeTransformValue;
 mod keyframe1;

@@ -17,10 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_space import ColorSpace
+from osbtk.models.core.vector4 import Vector4
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -33,10 +35,10 @@ class ColorRandomizeRequest(BaseModel):
     Jitter a color's components within seeded per-component ranges in the chosen space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
-    max: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The maximum component offset.")
-    min: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The minimum component offset.")
+    max: Optional[Vector4] = Field(default=None, description="The maximum component offset.")
+    min: Optional[Vector4] = Field(default=None, description="The minimum component offset.")
     seed: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The deterministic randomization seed.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     __properties: ClassVar[List[str]] = ["color", "max", "min", "seed", "space"]
 
     model_config = ConfigDict(
@@ -91,6 +93,12 @@ class ColorRandomizeRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of color
         if self.color:
             _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of max
+        if self.max:
+            _dict['max'] = self.max.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of min
+        if self.min:
+            _dict['min'] = self.min.to_dict()
         # set to None if max (nullable) is None
         # and model_fields_set contains the field
         if self.max is None and "max" in self.model_fields_set:
@@ -124,8 +132,8 @@ class ColorRandomizeRequest(BaseModel):
 
         _obj = cls.model_validate({
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
-            "max": obj.get("max"),
-            "min": obj.get("min"),
+            "max": Vector4.from_dict(obj["max"]) if obj.get("max") is not None else None,
+            "min": Vector4.from_dict(obj["min"]) if obj.get("min") is not None else None,
             "seed": obj.get("seed"),
             "space": obj.get("space")
         })

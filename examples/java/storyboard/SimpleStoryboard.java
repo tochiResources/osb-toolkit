@@ -17,6 +17,8 @@ import moe.tochi.osbtk.client.runtime.Group;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sample;
 import moe.tochi.osbtk.client.runtime.Sprite;
+import moe.tochi.osbtk.model.CommandRequestKind;
+import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
@@ -111,12 +113,12 @@ final class SimpleStoryboard {
                         "sb/accent.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(360.0));
         accent.command(
                 CommandOptions.builder()
-                        .kind("move")
+                        .kind(CommandRequestKind.MOVE)
                         .startTime(0.0)
                         .endTime(1500.0)
                         .easing(Easing.NONE)
-                        .start(Map.of("x", 320.0, "y", 360.0))
-                        .end(Map.of("x", 320.0, "y", 300.0))
+                        .start(CommandValue.vector2(new Vector2().x(320.0).y(360.0)))
+                        .end(CommandValue.vector2(new Vector2().x(320.0).y(300.0)))
                         .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                         .build());
     }

@@ -36,13 +36,6 @@ export class Core {
   }
 
   /**
-   * Evaluate a scalar or vector math operation through the stateless math surface.
-   */
-  static math(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Core.math' });
-  }
-
-  /**
    * Return the native osbTK engine version string.
    */
   static version(request: StatelessRequest = {}): Json {

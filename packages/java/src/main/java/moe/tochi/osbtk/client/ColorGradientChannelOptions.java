@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.ColorStop;
 import java.util.List;
 
@@ -22,7 +23,7 @@ public final class ColorGradientChannelOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The range start.
      */
@@ -96,7 +97,7 @@ public final class ColorGradientChannelOptions {
     /**
      * Creates options for `ColorGradientChannelOptions` with positional values.
      */
-    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat, String space) {
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat, ColorSpace space) {
         java.util.Objects.requireNonNull(stops, "stops");
         this.count = count;
         this.end = end;
@@ -109,7 +110,7 @@ public final class ColorGradientChannelOptions {
     /**
      * Creates options for `ColorGradientChannelOptions` with positional values.
      */
-    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat, String space, Double start) {
+    public ColorGradientChannelOptions(List<ColorStop> stops, Integer count, Double end, Boolean repeat, ColorSpace space, Double start) {
         java.util.Objects.requireNonNull(stops, "stops");
         this.count = count;
         this.end = end;
@@ -135,7 +136,7 @@ public final class ColorGradientChannelOptions {
         private Integer count;
         private Double end;
         private Boolean repeat;
-        private String space;
+        private ColorSpace space;
         private Double start;
         private List<ColorStop> stops;
 
@@ -166,7 +167,7 @@ public final class ColorGradientChannelOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

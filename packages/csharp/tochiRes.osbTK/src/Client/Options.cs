@@ -503,7 +503,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// The named color operation.
     /// </summary>
-    public string Op { get; set; }
+    public ColorApplyOp Op { get; set; }
 
     /// <summary>
     /// The second color for `mix`.
@@ -513,7 +513,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// The color space.
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The numeric component operand applied to each channel keyframe.
@@ -533,7 +533,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -542,7 +542,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -552,7 +552,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -563,7 +563,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount, int? Component)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -575,7 +575,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -588,7 +588,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -602,7 +602,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, ColorSpace? Space)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -617,7 +617,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, ColorSpace? Space, double? Value)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -633,7 +633,7 @@ public sealed class ColorApplyChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyChannelOptions with positional values.
     /// </summary>
-    public ColorApplyChannelOptions(Channel2d Channel, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value, double? Weight)
+    public ColorApplyChannelOptions(Channel2d Channel, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, ColorSpace? Space, double? Value, double? Weight)
     {
         this.Channel = Channel;
         this.Op = Op;
@@ -681,7 +681,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// The named color operation.
     /// </summary>
-    public string Op { get; set; }
+    public ColorApplyOp Op { get; set; }
 
     /// <summary>
     /// The second color for `mix`.
@@ -691,7 +691,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// The color space.
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The numeric component operand for the color operation.
@@ -711,7 +711,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op)
     {
         this.Color = Color;
         this.Op = Op;
@@ -720,7 +720,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha)
     {
         this.Color = Color;
         this.Op = Op;
@@ -730,7 +730,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount)
     {
         this.Color = Color;
         this.Op = Op;
@@ -741,7 +741,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount, int? Component)
     {
         this.Color = Color;
         this.Op = Op;
@@ -753,7 +753,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees)
     {
         this.Color = Color;
         this.Op = Op;
@@ -766,7 +766,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other)
     {
         this.Color = Color;
         this.Op = Op;
@@ -780,7 +780,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, ColorSpace? Space)
     {
         this.Color = Color;
         this.Op = Op;
@@ -795,7 +795,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, ColorSpace? Space, double? Value)
     {
         this.Color = Color;
         this.Op = Op;
@@ -811,7 +811,7 @@ public sealed class ColorApplyOptions
     /// <summary>
     /// Initializes a new instance of ColorApplyOptions with positional values.
     /// </summary>
-    public ColorApplyOptions(Color4 Color, string Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, string Space, double? Value, double? Weight)
+    public ColorApplyOptions(Color4 Color, ColorApplyOp Op, double? Alpha, double? Amount, int? Component, double? Degrees, Color4 Other, ColorSpace? Space, double? Value, double? Weight)
     {
         this.Color = Color;
         this.Op = Op;
@@ -1008,12 +1008,12 @@ public sealed class ColorFromSpaceOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The color components in the source space.
     /// </summary>
-    public List<double> Value { get; set; }
+    public Vector4 Value { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorFromSpaceOptions.
@@ -1023,7 +1023,7 @@ public sealed class ColorFromSpaceOptions
     /// <summary>
     /// Initializes a new instance of ColorFromSpaceOptions with positional values.
     /// </summary>
-    public ColorFromSpaceOptions(List<double> Value)
+    public ColorFromSpaceOptions(Vector4 Value)
     {
         this.Value = Value;
     }
@@ -1031,7 +1031,7 @@ public sealed class ColorFromSpaceOptions
     /// <summary>
     /// Initializes a new instance of ColorFromSpaceOptions with positional values.
     /// </summary>
-    public ColorFromSpaceOptions(List<double> Value, string Space)
+    public ColorFromSpaceOptions(Vector4 Value, ColorSpace? Space)
     {
         this.Value = Value;
         this.Space = Space;
@@ -1061,7 +1061,7 @@ public sealed class ColorGradientChannelOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The range start.
@@ -1119,7 +1119,7 @@ public sealed class ColorGradientChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorGradientChannelOptions with positional values.
     /// </summary>
-    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space)
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat, ColorSpace? Space)
     {
         this.Stops = Stops;
         this.Count = Count;
@@ -1131,7 +1131,7 @@ public sealed class ColorGradientChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorGradientChannelOptions with positional values.
     /// </summary>
-    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space, double? Start)
+    public ColorGradientChannelOptions(List<ColorStop> Stops, int? Count, double? End, bool? Repeat, ColorSpace? Space, double? Start)
     {
         this.Stops = Stops;
         this.Count = Count;
@@ -1155,7 +1155,7 @@ public sealed class ColorGradientOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The gradient stops.
@@ -1194,7 +1194,7 @@ public sealed class ColorGradientOptions
     /// <summary>
     /// Initializes a new instance of ColorGradientOptions with positional values.
     /// </summary>
-    public ColorGradientOptions(List<ColorStop> Stops, double T, bool? Repeat, string Space)
+    public ColorGradientOptions(List<ColorStop> Stops, double T, bool? Repeat, ColorSpace? Space)
     {
         this.Stops = Stops;
         this.T = T;
@@ -1299,7 +1299,7 @@ public sealed class ColorMixOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The mixing weight (default `0.5`).
@@ -1323,7 +1323,7 @@ public sealed class ColorMixOptions
     /// <summary>
     /// Initializes a new instance of ColorMixOptions with positional values.
     /// </summary>
-    public ColorMixOptions(Color4 Color, Color4 Other, string Space)
+    public ColorMixOptions(Color4 Color, Color4 Other, ColorSpace? Space)
     {
         this.Color = Color;
         this.Other = Other;
@@ -1333,7 +1333,7 @@ public sealed class ColorMixOptions
     /// <summary>
     /// Initializes a new instance of ColorMixOptions with positional values.
     /// </summary>
-    public ColorMixOptions(Color4 Color, Color4 Other, string Space, double? Weight)
+    public ColorMixOptions(Color4 Color, Color4 Other, ColorSpace? Space, double? Weight)
     {
         this.Color = Color;
         this.Other = Other;
@@ -1355,12 +1355,12 @@ public sealed class ColorOffsetChannelOptions
     /// <summary>
     /// The per-component delta.
     /// </summary>
-    public List<double> Delta { get; set; }
+    public Vector4 Delta { get; set; }
 
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorOffsetChannelOptions.
@@ -1370,7 +1370,7 @@ public sealed class ColorOffsetChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorOffsetChannelOptions with positional values.
     /// </summary>
-    public ColorOffsetChannelOptions(Channel2d Channel, List<double> Delta)
+    public ColorOffsetChannelOptions(Channel2d Channel, Vector4 Delta)
     {
         this.Channel = Channel;
         this.Delta = Delta;
@@ -1379,7 +1379,7 @@ public sealed class ColorOffsetChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorOffsetChannelOptions with positional values.
     /// </summary>
-    public ColorOffsetChannelOptions(Channel2d Channel, List<double> Delta, string Space)
+    public ColorOffsetChannelOptions(Channel2d Channel, Vector4 Delta, ColorSpace? Space)
     {
         this.Channel = Channel;
         this.Delta = Delta;
@@ -1400,12 +1400,12 @@ public sealed class ColorOffsetOptions
     /// <summary>
     /// The per-component delta.
     /// </summary>
-    public List<double> Delta { get; set; }
+    public Vector4 Delta { get; set; }
 
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorOffsetOptions.
@@ -1415,7 +1415,7 @@ public sealed class ColorOffsetOptions
     /// <summary>
     /// Initializes a new instance of ColorOffsetOptions with positional values.
     /// </summary>
-    public ColorOffsetOptions(Color4 Color, List<double> Delta)
+    public ColorOffsetOptions(Color4 Color, Vector4 Delta)
     {
         this.Color = Color;
         this.Delta = Delta;
@@ -1424,7 +1424,7 @@ public sealed class ColorOffsetOptions
     /// <summary>
     /// Initializes a new instance of ColorOffsetOptions with positional values.
     /// </summary>
-    public ColorOffsetOptions(Color4 Color, List<double> Delta, string Space)
+    public ColorOffsetOptions(Color4 Color, Vector4 Delta, ColorSpace? Space)
     {
         this.Color = Color;
         this.Delta = Delta;
@@ -1475,12 +1475,12 @@ public sealed class ColorRandomizeChannelOptions
     /// <summary>
     /// The maximum component offset.
     /// </summary>
-    public List<double> Max { get; set; }
+    public Vector4 Max { get; set; }
 
     /// <summary>
     /// The minimum component offset.
     /// </summary>
-    public List<double> Min { get; set; }
+    public Vector4 Min { get; set; }
 
     /// <summary>
     /// The deterministic randomization seed.
@@ -1490,7 +1490,7 @@ public sealed class ColorRandomizeChannelOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorRandomizeChannelOptions.
@@ -1508,7 +1508,7 @@ public sealed class ColorRandomizeChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
     /// </summary>
-    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max)
+    public ColorRandomizeChannelOptions(Channel2d Channel, Vector4 Max)
     {
         this.Channel = Channel;
         this.Max = Max;
@@ -1517,7 +1517,7 @@ public sealed class ColorRandomizeChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
     /// </summary>
-    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max, List<double> Min)
+    public ColorRandomizeChannelOptions(Channel2d Channel, Vector4 Max, Vector4 Min)
     {
         this.Channel = Channel;
         this.Max = Max;
@@ -1527,7 +1527,7 @@ public sealed class ColorRandomizeChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
     /// </summary>
-    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max, List<double> Min, int? Seed)
+    public ColorRandomizeChannelOptions(Channel2d Channel, Vector4 Max, Vector4 Min, int? Seed)
     {
         this.Channel = Channel;
         this.Max = Max;
@@ -1538,7 +1538,7 @@ public sealed class ColorRandomizeChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeChannelOptions with positional values.
     /// </summary>
-    public ColorRandomizeChannelOptions(Channel2d Channel, List<double> Max, List<double> Min, int? Seed, string Space)
+    public ColorRandomizeChannelOptions(Channel2d Channel, Vector4 Max, Vector4 Min, int? Seed, ColorSpace? Space)
     {
         this.Channel = Channel;
         this.Max = Max;
@@ -1561,12 +1561,12 @@ public sealed class ColorRandomizeOptions
     /// <summary>
     /// The maximum component offset.
     /// </summary>
-    public List<double> Max { get; set; }
+    public Vector4 Max { get; set; }
 
     /// <summary>
     /// The minimum component offset.
     /// </summary>
-    public List<double> Min { get; set; }
+    public Vector4 Min { get; set; }
 
     /// <summary>
     /// The deterministic randomization seed.
@@ -1576,7 +1576,7 @@ public sealed class ColorRandomizeOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorRandomizeOptions.
@@ -1594,7 +1594,7 @@ public sealed class ColorRandomizeOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeOptions with positional values.
     /// </summary>
-    public ColorRandomizeOptions(Color4 Color, List<double> Max)
+    public ColorRandomizeOptions(Color4 Color, Vector4 Max)
     {
         this.Color = Color;
         this.Max = Max;
@@ -1603,7 +1603,7 @@ public sealed class ColorRandomizeOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeOptions with positional values.
     /// </summary>
-    public ColorRandomizeOptions(Color4 Color, List<double> Max, List<double> Min)
+    public ColorRandomizeOptions(Color4 Color, Vector4 Max, Vector4 Min)
     {
         this.Color = Color;
         this.Max = Max;
@@ -1613,7 +1613,7 @@ public sealed class ColorRandomizeOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeOptions with positional values.
     /// </summary>
-    public ColorRandomizeOptions(Color4 Color, List<double> Max, List<double> Min, int? Seed)
+    public ColorRandomizeOptions(Color4 Color, Vector4 Max, Vector4 Min, int? Seed)
     {
         this.Color = Color;
         this.Max = Max;
@@ -1624,7 +1624,7 @@ public sealed class ColorRandomizeOptions
     /// <summary>
     /// Initializes a new instance of ColorRandomizeOptions with positional values.
     /// </summary>
-    public ColorRandomizeOptions(Color4 Color, List<double> Max, List<double> Min, int? Seed, string Space)
+    public ColorRandomizeOptions(Color4 Color, Vector4 Max, Vector4 Min, int? Seed, ColorSpace? Space)
     {
         this.Color = Color;
         this.Max = Max;
@@ -1707,12 +1707,12 @@ public sealed class ColorScaleChannelOptions
     /// <summary>
     /// The per-component factor.
     /// </summary>
-    public List<double> Factor { get; set; }
+    public Vector4 Factor { get; set; }
 
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorScaleChannelOptions.
@@ -1722,7 +1722,7 @@ public sealed class ColorScaleChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorScaleChannelOptions with positional values.
     /// </summary>
-    public ColorScaleChannelOptions(Channel2d Channel, List<double> Factor)
+    public ColorScaleChannelOptions(Channel2d Channel, Vector4 Factor)
     {
         this.Channel = Channel;
         this.Factor = Factor;
@@ -1731,7 +1731,7 @@ public sealed class ColorScaleChannelOptions
     /// <summary>
     /// Initializes a new instance of ColorScaleChannelOptions with positional values.
     /// </summary>
-    public ColorScaleChannelOptions(Channel2d Channel, List<double> Factor, string Space)
+    public ColorScaleChannelOptions(Channel2d Channel, Vector4 Factor, ColorSpace? Space)
     {
         this.Channel = Channel;
         this.Factor = Factor;
@@ -1752,12 +1752,12 @@ public sealed class ColorScaleOptions
     /// <summary>
     /// The per-component factor.
     /// </summary>
-    public List<double> Factor { get; set; }
+    public Vector4 Factor { get; set; }
 
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorScaleOptions.
@@ -1767,7 +1767,7 @@ public sealed class ColorScaleOptions
     /// <summary>
     /// Initializes a new instance of ColorScaleOptions with positional values.
     /// </summary>
-    public ColorScaleOptions(Color4 Color, List<double> Factor)
+    public ColorScaleOptions(Color4 Color, Vector4 Factor)
     {
         this.Color = Color;
         this.Factor = Factor;
@@ -1776,7 +1776,7 @@ public sealed class ColorScaleOptions
     /// <summary>
     /// Initializes a new instance of ColorScaleOptions with positional values.
     /// </summary>
-    public ColorScaleOptions(Color4 Color, List<double> Factor, string Space)
+    public ColorScaleOptions(Color4 Color, Vector4 Factor, ColorSpace? Space)
     {
         this.Color = Color;
         this.Factor = Factor;
@@ -1802,7 +1802,7 @@ public sealed class ColorSetComponentOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The new component value.
@@ -1827,7 +1827,7 @@ public sealed class ColorSetComponentOptions
     /// <summary>
     /// Initializes a new instance of ColorSetComponentOptions with positional values.
     /// </summary>
-    public ColorSetComponentOptions(Color4 Color, int Component, double Value, string Space)
+    public ColorSetComponentOptions(Color4 Color, int Component, double Value, ColorSpace? Space)
     {
         this.Color = Color;
         this.Component = Component;
@@ -1849,7 +1849,7 @@ public sealed class ColorShadeOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The shade weight (default `0.5`).
@@ -1872,7 +1872,7 @@ public sealed class ColorShadeOptions
     /// <summary>
     /// Initializes a new instance of ColorShadeOptions with positional values.
     /// </summary>
-    public ColorShadeOptions(Color4 Color, string Space)
+    public ColorShadeOptions(Color4 Color, ColorSpace? Space)
     {
         this.Color = Color;
         this.Space = Space;
@@ -1881,7 +1881,7 @@ public sealed class ColorShadeOptions
     /// <summary>
     /// Initializes a new instance of ColorShadeOptions with positional values.
     /// </summary>
-    public ColorShadeOptions(Color4 Color, string Space, double? Weight)
+    public ColorShadeOptions(Color4 Color, ColorSpace? Space, double? Weight)
     {
         this.Color = Color;
         this.Space = Space;
@@ -1902,7 +1902,7 @@ public sealed class ColorTintOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// The tint weight (default `0.5`).
@@ -1925,7 +1925,7 @@ public sealed class ColorTintOptions
     /// <summary>
     /// Initializes a new instance of ColorTintOptions with positional values.
     /// </summary>
-    public ColorTintOptions(Color4 Color, string Space)
+    public ColorTintOptions(Color4 Color, ColorSpace? Space)
     {
         this.Color = Color;
         this.Space = Space;
@@ -1934,7 +1934,7 @@ public sealed class ColorTintOptions
     /// <summary>
     /// Initializes a new instance of ColorTintOptions with positional values.
     /// </summary>
-    public ColorTintOptions(Color4 Color, string Space, double? Weight)
+    public ColorTintOptions(Color4 Color, ColorSpace? Space, double? Weight)
     {
         this.Color = Color;
         this.Space = Space;
@@ -1955,7 +1955,7 @@ public sealed class ColorToSpaceOptions
     /// <summary>
     /// The color space (default `rgb`).
     /// </summary>
-    public string Space { get; set; }
+    public ColorSpace? Space { get; set; }
 
     /// <summary>
     /// Initializes a new instance of ColorToSpaceOptions.
@@ -1973,7 +1973,7 @@ public sealed class ColorToSpaceOptions
     /// <summary>
     /// Initializes a new instance of ColorToSpaceOptions with positional values.
     /// </summary>
-    public ColorToSpaceOptions(Color4 Color, string Space)
+    public ColorToSpaceOptions(Color4 Color, ColorSpace? Space)
     {
         this.Color = Color;
         this.Space = Space;
@@ -2391,7 +2391,7 @@ public sealed class CommandFlattenCommandsOptions
     /// <summary>
     /// The flatten mode.
     /// </summary>
-    public string Mode { get; set; }
+    public FlattenMode? Mode { get; set; }
 
     /// <summary>
     /// The constant value when `mode` is `value`.
@@ -2423,7 +2423,7 @@ public sealed class CommandFlattenCommandsOptions
     /// <summary>
     /// Initializes a new instance of CommandFlattenCommandsOptions with positional values.
     /// </summary>
-    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode)
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, FlattenMode? Mode)
     {
         this.Commands = Commands;
         this.Kind = Kind;
@@ -2433,7 +2433,7 @@ public sealed class CommandFlattenCommandsOptions
     /// <summary>
     /// Initializes a new instance of CommandFlattenCommandsOptions with positional values.
     /// </summary>
-    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode, double? Value)
+    public CommandFlattenCommandsOptions(List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, FlattenMode? Mode, double? Value)
     {
         this.Commands = Commands;
         this.Kind = Kind;
@@ -2725,8 +2725,7 @@ public sealed class CommandRemoveCommandsOptions
 }
 
 /// <summary>
-/// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
-/// depending on `kind`.
+/// A sprite command with typed endpoint values.
 /// </summary>
 public sealed class CommandOptions
 {
@@ -2741,9 +2740,9 @@ public sealed class CommandOptions
     public Easing Easing { get; set; }
 
     /// <summary>
-    /// The end value (scalar, point or color).
+    /// The typed end value (scalar, point, color or parameter).
     /// </summary>
-    public object End { get; set; }
+    public CommandValue End { get; set; }
 
     /// <summary>
     /// The command end time in milliseconds.
@@ -2751,16 +2750,9 @@ public sealed class CommandOptions
     public double EndTime { get; set; }
 
     /// <summary>
-    /// A typed end value (preferred over the legacy raw `end` field).
+    /// The command kind.
     /// </summary>
-    public CommandValue EndValue { get; set; }
-
-    /// <summary>
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-    /// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-    /// `flipV`, `additive`).
-    /// </summary>
-    public string Kind { get; set; }
+    public CommandRequestKind Kind { get; set; }
 
     /// <summary>
     /// The parameter kind for a `parameter` command.
@@ -2768,19 +2760,14 @@ public sealed class CommandOptions
     public ParameterType? Parameter { get; set; }
 
     /// <summary>
-    /// The start value (scalar, point or color).
+    /// The typed start value (scalar, point, color or parameter).
     /// </summary>
-    public object Start { get; set; }
+    public CommandValue Start { get; set; }
 
     /// <summary>
     /// The command start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
-
-    /// <summary>
-    /// A typed start value (preferred over the legacy raw `start` field).
-    /// </summary>
-    public CommandValue StartValue { get; set; }
 
     /// <summary>
     /// Initializes a new instance of CommandOptions.
@@ -2790,7 +2777,7 @@ public sealed class CommandOptions
     /// <summary>
     /// Initializes a new instance of CommandOptions with positional values.
     /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing)
+    public CommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -2801,32 +2788,19 @@ public sealed class CommandOptions
     /// <summary>
     /// Initializes a new instance of CommandOptions with positional values.
     /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start)
-    {
-        this.Kind = Kind;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-        this.Easing = Easing;
-        this.Start = Start;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of CommandOptions with positional values.
-    /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End)
+    public CommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
         this.EndTime = EndTime;
         this.Easing = Easing;
         this.Start = Start;
-        this.End = End;
     }
 
     /// <summary>
     /// Initializes a new instance of CommandOptions with positional values.
     /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter)
+    public CommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start, CommandValue End)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -2834,13 +2808,12 @@ public sealed class CommandOptions
         this.Easing = Easing;
         this.Start = Start;
         this.End = End;
-        this.Parameter = Parameter;
     }
 
     /// <summary>
     /// Initializes a new instance of CommandOptions with positional values.
     /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier)
+    public CommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start, CommandValue End, ParameterType? Parameter)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -2849,13 +2822,12 @@ public sealed class CommandOptions
         this.Start = Start;
         this.End = End;
         this.Parameter = Parameter;
-        this.CubicBezier = CubicBezier;
     }
 
     /// <summary>
     /// Initializes a new instance of CommandOptions with positional values.
     /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue)
+    public CommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start, CommandValue End, ParameterType? Parameter, CubicBezierEasing CubicBezier)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -2865,24 +2837,6 @@ public sealed class CommandOptions
         this.End = End;
         this.Parameter = Parameter;
         this.CubicBezier = CubicBezier;
-        this.EndValue = EndValue;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of CommandOptions with positional values.
-    /// </summary>
-    public CommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue, CommandValue StartValue)
-    {
-        this.Kind = Kind;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-        this.Easing = Easing;
-        this.Start = Start;
-        this.End = End;
-        this.Parameter = Parameter;
-        this.CubicBezier = CubicBezier;
-        this.EndValue = EndValue;
-        this.StartValue = StartValue;
     }
 }
 
@@ -4294,7 +4248,7 @@ public sealed class EncodeVideoOptions
     /// <summary>
     /// The video codec (default `libx264`).
     /// </summary>
-    public string Codec { get; set; }
+    public VideoCodec? Codec { get; set; }
 
     /// <summary>
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
@@ -4319,7 +4273,7 @@ public sealed class EncodeVideoOptions
     /// <summary>
     /// The output pixel format (default `yuv420p`).
     /// </summary>
-    public string PixelFormat { get; set; }
+    public PixelFormat? PixelFormat { get; set; }
 
     /// <summary>
     /// Initializes a new instance of EncodeVideoOptions.
@@ -4339,7 +4293,7 @@ public sealed class EncodeVideoOptions
     /// <summary>
     /// Initializes a new instance of EncodeVideoOptions with positional values.
     /// </summary>
-    public EncodeVideoOptions(string InputPattern, string Output, double Fps, string Codec)
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec)
     {
         this.InputPattern = InputPattern;
         this.Output = Output;
@@ -4350,7 +4304,7 @@ public sealed class EncodeVideoOptions
     /// <summary>
     /// Initializes a new instance of EncodeVideoOptions with positional values.
     /// </summary>
-    public EncodeVideoOptions(string InputPattern, string Output, double Fps, string Codec, int? Crf)
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec, int? Crf)
     {
         this.InputPattern = InputPattern;
         this.Output = Output;
@@ -4362,7 +4316,7 @@ public sealed class EncodeVideoOptions
     /// <summary>
     /// Initializes a new instance of EncodeVideoOptions with positional values.
     /// </summary>
-    public EncodeVideoOptions(string InputPattern, string Output, double Fps, string Codec, int? Crf, string PixelFormat)
+    public EncodeVideoOptions(string InputPattern, string Output, double Fps, VideoCodec? Codec, int? Crf, PixelFormat? PixelFormat)
     {
         this.InputPattern = InputPattern;
         this.Output = Output;
@@ -4541,7 +4495,7 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// The output pixel format (default `png` for frames).
     /// </summary>
-    public string PixelFormat { get; set; }
+    public PixelFormat? PixelFormat { get; set; }
 
     /// <summary>
     /// The start time in seconds.
@@ -4616,7 +4570,7 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, PixelFormat? PixelFormat)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
@@ -4630,7 +4584,7 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat, double? Start)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, PixelFormat? PixelFormat, double? Start)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
@@ -4645,7 +4599,7 @@ public sealed class ExtractFramesOptions
     /// <summary>
     /// Initializes a new instance of ExtractFramesOptions with positional values.
     /// </summary>
-    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat, double? Start, int? Width)
+    public ExtractFramesOptions(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, PixelFormat? PixelFormat, double? Start, int? Width)
     {
         this.Input = Input;
         this.OutputDir = OutputDir;
@@ -5139,7 +5093,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// The filesystem context (`native` or `memory`; default `native`).
     /// </summary>
-    public string Filesystem { get; set; }
+    public FilesystemContext? Filesystem { get; set; }
 
     /// <summary>
     /// The storyboard height in pixels (default `480`).
@@ -5197,7 +5151,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5206,7 +5160,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5216,7 +5170,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5227,7 +5181,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5239,7 +5193,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5252,7 +5206,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5266,7 +5220,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5281,7 +5235,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5297,7 +5251,7 @@ public class GeneratorContextOptions
     /// <summary>
     /// Initializes a new instance of GeneratorContextOptions with positional values.
     /// </summary>
-    public GeneratorContextOptions(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder, double? Width)
+    public GeneratorContextOptions(string BaseName, FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder, double? Width)
     {
         this.BaseName = BaseName;
         this.Filesystem = Filesystem;
@@ -5979,9 +5933,9 @@ public sealed class GroupCommandOptions
     public Easing Easing { get; set; }
 
     /// <summary>
-    /// The end value (scalar, point or color).
+    /// The typed end value (scalar, point, color or parameter).
     /// </summary>
-    public object End { get; set; }
+    public CommandValue End { get; set; }
 
     /// <summary>
     /// The command end time in milliseconds.
@@ -5989,16 +5943,9 @@ public sealed class GroupCommandOptions
     public double EndTime { get; set; }
 
     /// <summary>
-    /// A typed end value (preferred over the legacy raw `end` field).
+    /// The command kind.
     /// </summary>
-    public CommandValue EndValue { get; set; }
-
-    /// <summary>
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-    /// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-    /// `flipV`, `additive`).
-    /// </summary>
-    public string Kind { get; set; }
+    public CommandRequestKind Kind { get; set; }
 
     /// <summary>
     /// The parameter kind for a `parameter` command.
@@ -6006,19 +5953,14 @@ public sealed class GroupCommandOptions
     public ParameterType? Parameter { get; set; }
 
     /// <summary>
-    /// The start value (scalar, point or color).
+    /// The typed start value (scalar, point, color or parameter).
     /// </summary>
-    public object Start { get; set; }
+    public CommandValue Start { get; set; }
 
     /// <summary>
     /// The command start time in milliseconds.
     /// </summary>
     public double StartTime { get; set; }
-
-    /// <summary>
-    /// A typed start value (preferred over the legacy raw `start` field).
-    /// </summary>
-    public CommandValue StartValue { get; set; }
 
     /// <summary>
     /// Initializes a new instance of GroupCommandOptions.
@@ -6028,7 +5970,7 @@ public sealed class GroupCommandOptions
     /// <summary>
     /// Initializes a new instance of GroupCommandOptions with positional values.
     /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing)
+    public GroupCommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -6039,32 +5981,19 @@ public sealed class GroupCommandOptions
     /// <summary>
     /// Initializes a new instance of GroupCommandOptions with positional values.
     /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start)
-    {
-        this.Kind = Kind;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-        this.Easing = Easing;
-        this.Start = Start;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of GroupCommandOptions with positional values.
-    /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End)
+    public GroupCommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
         this.EndTime = EndTime;
         this.Easing = Easing;
         this.Start = Start;
-        this.End = End;
     }
 
     /// <summary>
     /// Initializes a new instance of GroupCommandOptions with positional values.
     /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter)
+    public GroupCommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start, CommandValue End)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -6072,13 +6001,12 @@ public sealed class GroupCommandOptions
         this.Easing = Easing;
         this.Start = Start;
         this.End = End;
-        this.Parameter = Parameter;
     }
 
     /// <summary>
     /// Initializes a new instance of GroupCommandOptions with positional values.
     /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier)
+    public GroupCommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start, CommandValue End, ParameterType? Parameter)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -6087,13 +6015,12 @@ public sealed class GroupCommandOptions
         this.Start = Start;
         this.End = End;
         this.Parameter = Parameter;
-        this.CubicBezier = CubicBezier;
     }
 
     /// <summary>
     /// Initializes a new instance of GroupCommandOptions with positional values.
     /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue)
+    public GroupCommandOptions(CommandRequestKind Kind, double StartTime, double EndTime, Easing Easing, CommandValue Start, CommandValue End, ParameterType? Parameter, CubicBezierEasing CubicBezier)
     {
         this.Kind = Kind;
         this.StartTime = StartTime;
@@ -6103,24 +6030,6 @@ public sealed class GroupCommandOptions
         this.End = End;
         this.Parameter = Parameter;
         this.CubicBezier = CubicBezier;
-        this.EndValue = EndValue;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of GroupCommandOptions with positional values.
-    /// </summary>
-    public GroupCommandOptions(string Kind, double StartTime, double EndTime, Easing Easing, object Start, object End, ParameterType? Parameter, CubicBezierEasing CubicBezier, CommandValue EndValue, CommandValue StartValue)
-    {
-        this.Kind = Kind;
-        this.StartTime = StartTime;
-        this.EndTime = EndTime;
-        this.Easing = Easing;
-        this.Start = Start;
-        this.End = End;
-        this.Parameter = Parameter;
-        this.CubicBezier = CubicBezier;
-        this.EndValue = EndValue;
-        this.StartValue = StartValue;
     }
 }
 
@@ -6741,7 +6650,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// The channel axis.
     /// </summary>
-    public string Axis { get; set; }
+    public ChannelAxis? Axis { get; set; }
 
     /// <summary>
     /// The keyframe channel to transform.
@@ -6761,7 +6670,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// The flatten mode.
     /// </summary>
-    public string Mode { get; set; }
+    public FlattenMode? Mode { get; set; }
 
     /// <summary>
     /// The constant value when `mode` is `value`.
@@ -6776,7 +6685,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// Initializes a new instance of KeyframeFlattenOptions with positional values.
     /// </summary>
-    public KeyframeFlattenOptions(string Axis)
+    public KeyframeFlattenOptions(ChannelAxis? Axis)
     {
         this.Axis = Axis;
     }
@@ -6784,7 +6693,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// Initializes a new instance of KeyframeFlattenOptions with positional values.
     /// </summary>
-    public KeyframeFlattenOptions(string Axis, Channel2d Channel)
+    public KeyframeFlattenOptions(ChannelAxis? Axis, Channel2d Channel)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -6793,7 +6702,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// Initializes a new instance of KeyframeFlattenOptions with positional values.
     /// </summary>
-    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands)
+    public KeyframeFlattenOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -6803,7 +6712,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// Initializes a new instance of KeyframeFlattenOptions with positional values.
     /// </summary>
-    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    public KeyframeFlattenOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -6814,7 +6723,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// Initializes a new instance of KeyframeFlattenOptions with positional values.
     /// </summary>
-    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode)
+    public KeyframeFlattenOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, FlattenMode? Mode)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -6826,7 +6735,7 @@ public sealed class KeyframeFlattenOptions
     /// <summary>
     /// Initializes a new instance of KeyframeFlattenOptions with positional values.
     /// </summary>
-    public KeyframeFlattenOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, string Mode, double? Value)
+    public KeyframeFlattenOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, FlattenMode? Mode, double? Value)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7054,7 +6963,7 @@ public sealed class KeyframeMirrorOptions
     /// <summary>
     /// The channel axis.
     /// </summary>
-    public string Axis { get; set; }
+    public ChannelAxis? Axis { get; set; }
 
     /// <summary>
     /// The keyframe channel to transform.
@@ -7084,7 +6993,7 @@ public sealed class KeyframeMirrorOptions
     /// <summary>
     /// Initializes a new instance of KeyframeMirrorOptions with positional values.
     /// </summary>
-    public KeyframeMirrorOptions(string Axis)
+    public KeyframeMirrorOptions(ChannelAxis? Axis)
     {
         this.Axis = Axis;
     }
@@ -7092,7 +7001,7 @@ public sealed class KeyframeMirrorOptions
     /// <summary>
     /// Initializes a new instance of KeyframeMirrorOptions with positional values.
     /// </summary>
-    public KeyframeMirrorOptions(string Axis, Channel2d Channel)
+    public KeyframeMirrorOptions(ChannelAxis? Axis, Channel2d Channel)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7101,7 +7010,7 @@ public sealed class KeyframeMirrorOptions
     /// <summary>
     /// Initializes a new instance of KeyframeMirrorOptions with positional values.
     /// </summary>
-    public KeyframeMirrorOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands)
+    public KeyframeMirrorOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7111,7 +7020,7 @@ public sealed class KeyframeMirrorOptions
     /// <summary>
     /// Initializes a new instance of KeyframeMirrorOptions with positional values.
     /// </summary>
-    public KeyframeMirrorOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    public KeyframeMirrorOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7122,7 +7031,7 @@ public sealed class KeyframeMirrorOptions
     /// <summary>
     /// Initializes a new instance of KeyframeMirrorOptions with positional values.
     /// </summary>
-    public KeyframeMirrorOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Pivot)
+    public KeyframeMirrorOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Pivot)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7330,7 +7239,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// The channel axis.
     /// </summary>
-    public string Axis { get; set; }
+    public ChannelAxis? Axis { get; set; }
 
     /// <summary>
     /// The keyframe channel to transform.
@@ -7375,7 +7284,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis)
     {
         this.Axis = Axis;
     }
@@ -7383,7 +7292,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7392,7 +7301,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7402,7 +7311,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7413,7 +7322,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7425,7 +7334,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7438,7 +7347,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7452,7 +7361,7 @@ public sealed class KeyframeRandomizeOptions
     /// <summary>
     /// Initializes a new instance of KeyframeRandomizeOptions with positional values.
     /// </summary>
-    public KeyframeRandomizeOptions(string Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed, double? Step)
+    public KeyframeRandomizeOptions(ChannelAxis? Axis, Channel2d Channel, List<StoryboardCommand> Commands, StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed, double? Step)
     {
         this.Axis = Axis;
         this.Channel = Channel;
@@ -7842,12 +7751,12 @@ public sealed class KeyframeScatterOptions
     /// <summary>
     /// The maximum corner.
     /// </summary>
-    public List<double> Max { get; set; }
+    public Vector4 Max { get; set; }
 
     /// <summary>
     /// The minimum corner.
     /// </summary>
-    public List<double> Min { get; set; }
+    public Vector4 Min { get; set; }
 
     /// <summary>
     /// The deterministic randomization seed.
@@ -7875,7 +7784,7 @@ public sealed class KeyframeScatterOptions
     /// <summary>
     /// Initializes a new instance of KeyframeScatterOptions with positional values.
     /// </summary>
-    public KeyframeScatterOptions(int? Count, List<double> Max)
+    public KeyframeScatterOptions(int? Count, Vector4 Max)
     {
         this.Count = Count;
         this.Max = Max;
@@ -7884,7 +7793,7 @@ public sealed class KeyframeScatterOptions
     /// <summary>
     /// Initializes a new instance of KeyframeScatterOptions with positional values.
     /// </summary>
-    public KeyframeScatterOptions(int? Count, List<double> Max, List<double> Min)
+    public KeyframeScatterOptions(int? Count, Vector4 Max, Vector4 Min)
     {
         this.Count = Count;
         this.Max = Max;
@@ -7894,7 +7803,7 @@ public sealed class KeyframeScatterOptions
     /// <summary>
     /// Initializes a new instance of KeyframeScatterOptions with positional values.
     /// </summary>
-    public KeyframeScatterOptions(int? Count, List<double> Max, List<double> Min, int? Seed)
+    public KeyframeScatterOptions(int? Count, Vector4 Max, Vector4 Min, int? Seed)
     {
         this.Count = Count;
         this.Max = Max;
@@ -7905,7 +7814,7 @@ public sealed class KeyframeScatterOptions
     /// <summary>
     /// Initializes a new instance of KeyframeScatterOptions with positional values.
     /// </summary>
-    public KeyframeScatterOptions(int? Count, List<double> Max, List<double> Min, int? Seed, double? Spread)
+    public KeyframeScatterOptions(int? Count, Vector4 Max, Vector4 Min, int? Seed, double? Spread)
     {
         this.Count = Count;
         this.Max = Max;
@@ -8613,40 +8522,2774 @@ public sealed class LoopDetectOptions
 }
 
 /// <summary>
-/// A stateless math operation: a function name plus its positional arguments.
+/// Return the absolute value.
 /// </summary>
-public sealed class MathOptions
+public sealed class MathAbsOptions
 {
     /// <summary>
-    /// The positional arguments (numbers, vectors, matrices, quaternions, ...).
+    /// The scalar operand.
     /// </summary>
-    public List<object> Args { get; set; }
+    public double Value { get; set; }
 
     /// <summary>
-    /// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+    /// Initializes a new instance of MathAbsOptions.
     /// </summary>
-    public string Name { get; set; }
+    public MathAbsOptions() { }
 
     /// <summary>
-    /// Initializes a new instance of MathOptions.
+    /// Initializes a new instance of MathAbsOptions with positional values.
     /// </summary>
-    public MathOptions() { }
+    public MathAbsOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the arccosine in radians.
+/// </summary>
+public sealed class MathAcosOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathOptions with positional values.
+    /// Initializes a new instance of MathAcosOptions.
     /// </summary>
-    public MathOptions(string Name)
+    public MathAcosOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathAcosOptions with positional values.
+    /// </summary>
+    public MathAcosOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the arcsine in radians.
+/// </summary>
+public sealed class MathAsinOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathAsinOptions.
+    /// </summary>
+    public MathAsinOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathAsinOptions with positional values.
+    /// </summary>
+    public MathAsinOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the four-quadrant arctangent of `y / x`.
+/// </summary>
+public sealed class MathAtan2Options
+{
+    /// <summary>
+    /// The denominator (X coordinate).
+    /// </summary>
+    public double X { get; set; }
+
+    /// <summary>
+    /// The numerator (Y coordinate).
+    /// </summary>
+    public double Y { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathAtan2Options.
+    /// </summary>
+    public MathAtan2Options() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathAtan2Options with positional values.
+    /// </summary>
+    public MathAtan2Options(double Y, double X)
+    {
+        this.Y = Y;
+        this.X = X;
+    }
+}
+
+/// <summary>
+/// Return the arctangent in radians.
+/// </summary>
+public sealed class MathAtanOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathAtanOptions.
+    /// </summary>
+    public MathAtanOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathAtanOptions with positional values.
+    /// </summary>
+    public MathAtanOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the center point of a 2D bounding box.
+/// </summary>
+public sealed class MathBoxCenterOptions
+{
+    /// <summary>
+    /// The input box.
+    /// </summary>
+    public Box2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxCenterOptions.
+    /// </summary>
+    public MathBoxCenterOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxCenterOptions with positional values.
+    /// </summary>
+    public MathBoxCenterOptions(Box2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return whether a point lies inside or on a 2D bounding box.
+/// </summary>
+public sealed class MathBoxContainsOptions
+{
+    /// <summary>
+    /// The point to test.
+    /// </summary>
+    public Vector2 Point { get; set; }
+
+    /// <summary>
+    /// The input box.
+    /// </summary>
+    public Box2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxContainsOptions.
+    /// </summary>
+    public MathBoxContainsOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxContainsOptions with positional values.
+    /// </summary>
+    public MathBoxContainsOptions(Vector2 Point, Box2 Value)
+    {
+        this.Point = Point;
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Build a 2D bounding box from its center and size.
+/// </summary>
+public sealed class MathBoxFromCenterSizeOptions
+{
+    /// <summary>
+    /// The box center.
+    /// </summary>
+    public Vector2 Center { get; set; }
+
+    /// <summary>
+    /// The box width and height.
+    /// </summary>
+    public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxFromCenterSizeOptions.
+    /// </summary>
+    public MathBoxFromCenterSizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxFromCenterSizeOptions with positional values.
+    /// </summary>
+    public MathBoxFromCenterSizeOptions(Vector2 Center, Vector2 Size)
+    {
+        this.Center = Center;
+        this.Size = Size;
+    }
+}
+
+/// <summary>
+/// Return the width and height of a 2D bounding box as a vector.
+/// </summary>
+public sealed class MathBoxSizeOptions
+{
+    /// <summary>
+    /// The input box.
+    /// </summary>
+    public Box2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxSizeOptions.
+    /// </summary>
+    public MathBoxSizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathBoxSizeOptions with positional values.
+    /// </summary>
+    public MathBoxSizeOptions(Box2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Round up to the nearest integer.
+/// </summary>
+public sealed class MathCeilOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathCeilOptions.
+    /// </summary>
+    public MathCeilOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathCeilOptions with positional values.
+    /// </summary>
+    public MathCeilOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Clamp a value to the interval `0.0..=1.0`.
+/// </summary>
+public sealed class MathClamp01Options
+{
+    /// <summary>
+    /// The value to clamp.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathClamp01Options.
+    /// </summary>
+    public MathClamp01Options() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathClamp01Options with positional values.
+    /// </summary>
+    public MathClamp01Options(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Clamp a value to the inclusive range `min..=max`.
+/// </summary>
+public sealed class MathClampOptions
+{
+    /// <summary>
+    /// The upper bound.
+    /// </summary>
+    public double Max { get; set; }
+
+    /// <summary>
+    /// The lower bound.
+    /// </summary>
+    public double Min { get; set; }
+
+    /// <summary>
+    /// The value to clamp.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathClampOptions.
+    /// </summary>
+    public MathClampOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathClampOptions with positional values.
+    /// </summary>
+    public MathClampOptions(double Value, double Min, double Max)
+    {
+        this.Value = Value;
+        this.Min = Min;
+        this.Max = Max;
+    }
+}
+
+/// <summary>
+/// Build a color from hue/saturation/brightness/alpha components.
+/// </summary>
+public sealed class MathColorFromHsbOptions
+{
+    /// <summary>
+    /// The alpha.
+    /// </summary>
+    public double Alpha { get; set; }
+
+    /// <summary>
+    /// The brightness.
+    /// </summary>
+    public double Brightness { get; set; }
+
+    /// <summary>
+    /// The hue in turns.
+    /// </summary>
+    public double Hue { get; set; }
+
+    /// <summary>
+    /// The saturation.
+    /// </summary>
+    public double Saturation { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorFromHsbOptions.
+    /// </summary>
+    public MathColorFromHsbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorFromHsbOptions with positional values.
+    /// </summary>
+    public MathColorFromHsbOptions(double Hue, double Saturation, double Brightness, double Alpha)
+    {
+        this.Hue = Hue;
+        this.Saturation = Saturation;
+        this.Brightness = Brightness;
+        this.Alpha = Alpha;
+    }
+}
+
+/// <summary>
+/// Build a color from an HSL vector `[h, s, l, a]`.
+/// </summary>
+public sealed class MathColorFromHslOptions
+{
+    /// <summary>
+    /// The hue/saturation/lightness/alpha vector.
+    /// </summary>
+    public Vector4 Hsl { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorFromHslOptions.
+    /// </summary>
+    public MathColorFromHslOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorFromHslOptions with positional values.
+    /// </summary>
+    public MathColorFromHslOptions(Vector4 Hsl)
+    {
+        this.Hsl = Hsl;
+    }
+}
+
+/// <summary>
+/// Linearly interpolate between two colors.
+/// </summary>
+public sealed class MathColorLerpOptions
+{
+    /// <summary>
+    /// The color at `t = 0`.
+    /// </summary>
+    public Color4 A { get; set; }
+
+    /// <summary>
+    /// The color at `t = 1`.
+    /// </summary>
+    public Color4 B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorLerpOptions.
+    /// </summary>
+    public MathColorLerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorLerpOptions with positional values.
+    /// </summary>
+    public MathColorLerpOptions(Color4 A, Color4 B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Multiply a color RGB channels by a factor, preserving alpha.
+/// </summary>
+public sealed class MathColorMultiplyRgbOptions
+{
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// The RGB multiplier.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorMultiplyRgbOptions.
+    /// </summary>
+    public MathColorMultiplyRgbOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorMultiplyRgbOptions with positional values.
+    /// </summary>
+    public MathColorMultiplyRgbOptions(Color4 Color, double Factor)
+    {
+        this.Color = Color;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Return a named color from the OpenTK palette.
+/// </summary>
+public sealed class MathColorNamedOptions
+{
+    /// <summary>
+    /// The palette color name.
+    /// </summary>
+    public ColorName Name { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorNamedOptions.
+    /// </summary>
+    public MathColorNamedOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorNamedOptions with positional values.
+    /// </summary>
+    public MathColorNamedOptions(ColorName Name)
     {
         this.Name = Name;
     }
+}
+
+/// <summary>
+/// Convert a color to its HSL vector `[h, s, l, a]`.
+/// </summary>
+public sealed class MathColorToHslOptions
+{
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
 
     /// <summary>
-    /// Initializes a new instance of MathOptions with positional values.
+    /// Initializes a new instance of MathColorToHslOptions.
     /// </summary>
-    public MathOptions(string Name, List<object> Args)
+    public MathColorToHslOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorToHslOptions with positional values.
+    /// </summary>
+    public MathColorToHslOptions(Color4 Color)
     {
-        this.Name = Name;
-        this.Args = Args;
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// Convert a color to 8-bit RGBA channels.
+/// </summary>
+public sealed class MathColorToRgba8Options
+{
+    /// <summary>
+    /// The input color.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorToRgba8Options.
+    /// </summary>
+    public MathColorToRgba8Options() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathColorToRgba8Options with positional values.
+    /// </summary>
+    public MathColorToRgba8Options(Color4 Color)
+    {
+        this.Color = Color;
+    }
+}
+
+/// <summary>
+/// Return the cosine of an angle in radians.
+/// </summary>
+public sealed class MathCosOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathCosOptions.
+    /// </summary>
+    public MathCosOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathCosOptions with positional values.
+    /// </summary>
+    public MathCosOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Convert radians to degrees.
+/// </summary>
+public sealed class MathDegreesOptions
+{
+    /// <summary>
+    /// The angle in radians.
+    /// </summary>
+    public double Radians { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathDegreesOptions.
+    /// </summary>
+    public MathDegreesOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathDegreesOptions with positional values.
+    /// </summary>
+    public MathDegreesOptions(double Radians)
+    {
+        this.Radians = Radians;
+    }
+}
+
+/// <summary>
+/// Return `e` raised to the value.
+/// </summary>
+public sealed class MathExpOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathExpOptions.
+    /// </summary>
+    public MathExpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathExpOptions with positional values.
+    /// </summary>
+    public MathExpOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Round down to the nearest integer.
+/// </summary>
+public sealed class MathFloorOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathFloorOptions.
+    /// </summary>
+    public MathFloorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathFloorOptions with positional values.
+    /// </summary>
+    public MathFloorOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the Euclidean distance from the origin to the point `(a, b)`.
+/// </summary>
+public sealed class MathHypotOptions
+{
+    /// <summary>
+    /// The first leg.
+    /// </summary>
+    public double A { get; set; }
+
+    /// <summary>
+    /// The second leg.
+    /// </summary>
+    public double B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathHypotOptions.
+    /// </summary>
+    public MathHypotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathHypotOptions with positional values.
+    /// </summary>
+    public MathHypotOptions(double A, double B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Linearly interpolate between two scalars by `t`.
+/// </summary>
+public sealed class MathLerpOptions
+{
+    /// <summary>
+    /// The value at `t = 0`.
+    /// </summary>
+    public double A { get; set; }
+
+    /// <summary>
+    /// The value at `t = 1`.
+    /// </summary>
+    public double B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathLerpOptions.
+    /// </summary>
+    public MathLerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathLerpOptions with positional values.
+    /// </summary>
+    public MathLerpOptions(double A, double B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Return the base-10 logarithm.
+/// </summary>
+public sealed class MathLog10Options
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathLog10Options.
+    /// </summary>
+    public MathLog10Options() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathLog10Options with positional values.
+    /// </summary>
+    public MathLog10Options(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the base-2 logarithm.
+/// </summary>
+public sealed class MathLog2Options
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathLog2Options.
+    /// </summary>
+    public MathLog2Options() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathLog2Options with positional values.
+    /// </summary>
+    public MathLog2Options(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the natural logarithm.
+/// </summary>
+public sealed class MathLogOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathLogOptions.
+    /// </summary>
+    public MathLogOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathLogOptions with positional values.
+    /// </summary>
+    public MathLogOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Remap a value from one range to another.
+/// </summary>
+public sealed class MathMapRangeOptions
+{
+    /// <summary>
+    /// The input range end.
+    /// </summary>
+    public double InMax { get; set; }
+
+    /// <summary>
+    /// The input range start.
+    /// </summary>
+    public double InMin { get; set; }
+
+    /// <summary>
+    /// The output value at `inMax`.
+    /// </summary>
+    public double OutMax { get; set; }
+
+    /// <summary>
+    /// The output value at `inMin`.
+    /// </summary>
+    public double OutMin { get; set; }
+
+    /// <summary>
+    /// The value to remap.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMapRangeOptions.
+    /// </summary>
+    public MathMapRangeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMapRangeOptions with positional values.
+    /// </summary>
+    public MathMapRangeOptions(double Value, double InMin, double InMax, double OutMin, double OutMax)
+    {
+        this.Value = Value;
+        this.InMin = InMin;
+        this.InMax = InMax;
+        this.OutMin = OutMin;
+        this.OutMax = OutMax;
+    }
+}
+
+/// <summary>
+/// Compute the determinant of a 4x4 matrix.
+/// </summary>
+public sealed class MathMatrixDeterminantOptions
+{
+    /// <summary>
+    /// The input matrix.
+    /// </summary>
+    public Matrix4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixDeterminantOptions.
+    /// </summary>
+    public MathMatrixDeterminantOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixDeterminantOptions with positional values.
+    /// </summary>
+    public MathMatrixDeterminantOptions(Matrix4 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+/// </summary>
+public sealed class MathMatrixFromEulerOptions
+{
+    /// <summary>
+    /// The X rotation in radians.
+    /// </summary>
+    public double X { get; set; }
+
+    /// <summary>
+    /// The Y rotation in radians.
+    /// </summary>
+    public double Y { get; set; }
+
+    /// <summary>
+    /// The Z rotation in radians.
+    /// </summary>
+    public double Z { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixFromEulerOptions.
+    /// </summary>
+    public MathMatrixFromEulerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixFromEulerOptions with positional values.
+    /// </summary>
+    public MathMatrixFromEulerOptions(double X, double Y, double Z)
+    {
+        this.X = X;
+        this.Y = Y;
+        this.Z = Z;
+    }
+}
+
+/// <summary>
+/// Convert a quaternion to a rotation matrix.
+/// </summary>
+public sealed class MathMatrixFromQuaternionOptions
+{
+    /// <summary>
+    /// The quaternion to convert.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixFromQuaternionOptions.
+    /// </summary>
+    public MathMatrixFromQuaternionOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixFromQuaternionOptions with positional values.
+    /// </summary>
+    public MathMatrixFromQuaternionOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Build a right-handed look-at view matrix.
+/// </summary>
+public sealed class MathMatrixLookAtOptions
+{
+    /// <summary>
+    /// The eye position.
+    /// </summary>
+    public Vector3 Eye { get; set; }
+
+    /// <summary>
+    /// The look-at target.
+    /// </summary>
+    public Vector3 Target { get; set; }
+
+    /// <summary>
+    /// The up vector.
+    /// </summary>
+    public Vector3 Up { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixLookAtOptions.
+    /// </summary>
+    public MathMatrixLookAtOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixLookAtOptions with positional values.
+    /// </summary>
+    public MathMatrixLookAtOptions(Vector3 Eye, Vector3 Target, Vector3 Up)
+    {
+        this.Eye = Eye;
+        this.Target = Target;
+        this.Up = Up;
+    }
+}
+
+/// <summary>
+/// Multiply two 4x4 matrices.
+/// </summary>
+public sealed class MathMatrixMultiplyOptions
+{
+    /// <summary>
+    /// The left matrix.
+    /// </summary>
+    public Matrix4 A { get; set; }
+
+    /// <summary>
+    /// The right matrix.
+    /// </summary>
+    public Matrix4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixMultiplyOptions.
+    /// </summary>
+    public MathMatrixMultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixMultiplyOptions with positional values.
+    /// </summary>
+    public MathMatrixMultiplyOptions(Matrix4 A, Matrix4 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Build a right-handed orthographic projection matrix.
+/// </summary>
+public sealed class MathMatrixOrthographicOptions
+{
+    /// <summary>
+    /// The bottom clip plane.
+    /// </summary>
+    public double Bottom { get; set; }
+
+    /// <summary>
+    /// The far clip distance.
+    /// </summary>
+    public double Far { get; set; }
+
+    /// <summary>
+    /// The left clip plane.
+    /// </summary>
+    public double Left { get; set; }
+
+    /// <summary>
+    /// The near clip distance.
+    /// </summary>
+    public double Near { get; set; }
+
+    /// <summary>
+    /// The right clip plane.
+    /// </summary>
+    public double Right { get; set; }
+
+    /// <summary>
+    /// The top clip plane.
+    /// </summary>
+    public double Top { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixOrthographicOptions.
+    /// </summary>
+    public MathMatrixOrthographicOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixOrthographicOptions with positional values.
+    /// </summary>
+    public MathMatrixOrthographicOptions(double Left, double Right, double Bottom, double Top, double Near, double Far)
+    {
+        this.Left = Left;
+        this.Right = Right;
+        this.Bottom = Bottom;
+        this.Top = Top;
+        this.Near = Near;
+        this.Far = Far;
+    }
+}
+
+/// <summary>
+/// Build a right-handed perspective projection matrix.
+/// </summary>
+public sealed class MathMatrixPerspectiveOptions
+{
+    /// <summary>
+    /// The aspect ratio (width / height).
+    /// </summary>
+    public double Aspect { get; set; }
+
+    /// <summary>
+    /// The far clip distance.
+    /// </summary>
+    public double Far { get; set; }
+
+    /// <summary>
+    /// The vertical field of view in radians.
+    /// </summary>
+    public double FovY { get; set; }
+
+    /// <summary>
+    /// The near clip distance.
+    /// </summary>
+    public double Near { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixPerspectiveOptions.
+    /// </summary>
+    public MathMatrixPerspectiveOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixPerspectiveOptions with positional values.
+    /// </summary>
+    public MathMatrixPerspectiveOptions(double FovY, double Aspect, double Near, double Far)
+    {
+        this.FovY = FovY;
+        this.Aspect = Aspect;
+        this.Near = Near;
+        this.Far = Far;
+    }
+}
+
+/// <summary>
+/// Build a rotation matrix around the X axis (radians).
+/// </summary>
+public sealed class MathMatrixRotationXOptions
+{
+    /// <summary>
+    /// The rotation angle in radians.
+    /// </summary>
+    public double Angle { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixRotationXOptions.
+    /// </summary>
+    public MathMatrixRotationXOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixRotationXOptions with positional values.
+    /// </summary>
+    public MathMatrixRotationXOptions(double Angle)
+    {
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a rotation matrix around the Y axis (radians).
+/// </summary>
+public sealed class MathMatrixRotationYOptions
+{
+    /// <summary>
+    /// The rotation angle in radians.
+    /// </summary>
+    public double Angle { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixRotationYOptions.
+    /// </summary>
+    public MathMatrixRotationYOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixRotationYOptions with positional values.
+    /// </summary>
+    public MathMatrixRotationYOptions(double Angle)
+    {
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a rotation matrix around the Z axis (radians).
+/// </summary>
+public sealed class MathMatrixRotationZOptions
+{
+    /// <summary>
+    /// The rotation angle in radians.
+    /// </summary>
+    public double Angle { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixRotationZOptions.
+    /// </summary>
+    public MathMatrixRotationZOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixRotationZOptions with positional values.
+    /// </summary>
+    public MathMatrixRotationZOptions(double Angle)
+    {
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a scale matrix.
+/// </summary>
+public sealed class MathMatrixScaleOptions
+{
+    /// <summary>
+    /// The per-axis scale.
+    /// </summary>
+    public Vector3 Scale { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixScaleOptions.
+    /// </summary>
+    public MathMatrixScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixScaleOptions with positional values.
+    /// </summary>
+    public MathMatrixScaleOptions(Vector3 Scale)
+    {
+        this.Scale = Scale;
+    }
+}
+
+/// <summary>
+/// Project a 3D point through a 4x4 matrix.
+/// </summary>
+public sealed class MathMatrixTransformPointOptions
+{
+    /// <summary>
+    /// The transform matrix.
+    /// </summary>
+    public Matrix4 Matrix { get; set; }
+
+    /// <summary>
+    /// The point to transform.
+    /// </summary>
+    public Vector3 Point { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTransformPointOptions.
+    /// </summary>
+    public MathMatrixTransformPointOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTransformPointOptions with positional values.
+    /// </summary>
+    public MathMatrixTransformPointOptions(Matrix4 Matrix, Vector3 Point)
+    {
+        this.Matrix = Matrix;
+        this.Point = Point;
+    }
+}
+
+/// <summary>
+/// Transform a 4D vector by a 4x4 matrix.
+/// </summary>
+public sealed class MathMatrixTransformVectorOptions
+{
+    /// <summary>
+    /// The transform matrix.
+    /// </summary>
+    public Matrix4 Matrix { get; set; }
+
+    /// <summary>
+    /// The vector to transform.
+    /// </summary>
+    public Vector4 Vector { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTransformVectorOptions.
+    /// </summary>
+    public MathMatrixTransformVectorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTransformVectorOptions with positional values.
+    /// </summary>
+    public MathMatrixTransformVectorOptions(Matrix4 Matrix, Vector4 Vector)
+    {
+        this.Matrix = Matrix;
+        this.Vector = Vector;
+    }
+}
+
+/// <summary>
+/// Build a translation matrix.
+/// </summary>
+public sealed class MathMatrixTranslationOptions
+{
+    /// <summary>
+    /// The translation vector.
+    /// </summary>
+    public Vector3 Translation { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTranslationOptions.
+    /// </summary>
+    public MathMatrixTranslationOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTranslationOptions with positional values.
+    /// </summary>
+    public MathMatrixTranslationOptions(Vector3 Translation)
+    {
+        this.Translation = Translation;
+    }
+}
+
+/// <summary>
+/// Transpose a 4x4 matrix.
+/// </summary>
+public sealed class MathMatrixTransposeOptions
+{
+    /// <summary>
+    /// The matrix to transpose.
+    /// </summary>
+    public Matrix4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTransposeOptions.
+    /// </summary>
+    public MathMatrixTransposeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMatrixTransposeOptions with positional values.
+    /// </summary>
+    public MathMatrixTransposeOptions(Matrix4 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the larger of two scalars.
+/// </summary>
+public sealed class MathMaxOptions
+{
+    /// <summary>
+    /// The first scalar operand.
+    /// </summary>
+    public double A { get; set; }
+
+    /// <summary>
+    /// The second scalar operand.
+    /// </summary>
+    public double B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMaxOptions.
+    /// </summary>
+    public MathMaxOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMaxOptions with positional values.
+    /// </summary>
+    public MathMaxOptions(double A, double B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the smaller of two scalars.
+/// </summary>
+public sealed class MathMinOptions
+{
+    /// <summary>
+    /// The first scalar operand.
+    /// </summary>
+    public double A { get; set; }
+
+    /// <summary>
+    /// The second scalar operand.
+    /// </summary>
+    public double B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathMinOptions.
+    /// </summary>
+    public MathMinOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathMinOptions with positional values.
+    /// </summary>
+    public MathMinOptions(double A, double B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Raise `a` to the power `b`.
+/// </summary>
+public sealed class MathPowOptions
+{
+    /// <summary>
+    /// The base.
+    /// </summary>
+    public double A { get; set; }
+
+    /// <summary>
+    /// The exponent.
+    /// </summary>
+    public double B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathPowOptions.
+    /// </summary>
+    public MathPowOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathPowOptions with positional values.
+    /// </summary>
+    public MathPowOptions(double A, double B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the conjugate of a quaternion.
+/// </summary>
+public sealed class MathQuaternionConjugateOptions
+{
+    /// <summary>
+    /// The input quaternion.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionConjugateOptions.
+    /// </summary>
+    public MathQuaternionConjugateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionConjugateOptions with positional values.
+    /// </summary>
+    public MathQuaternionConjugateOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two quaternions.
+/// </summary>
+public sealed class MathQuaternionDotOptions
+{
+    /// <summary>
+    /// The first quaternion.
+    /// </summary>
+    public Quaternion A { get; set; }
+
+    /// <summary>
+    /// The second quaternion.
+    /// </summary>
+    public Quaternion B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionDotOptions.
+    /// </summary>
+    public MathQuaternionDotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionDotOptions with positional values.
+    /// </summary>
+    public MathQuaternionDotOptions(Quaternion A, Quaternion B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Build a quaternion from an axis and an angle (radians).
+/// </summary>
+public sealed class MathQuaternionFromAxisAngleOptions
+{
+    /// <summary>
+    /// The rotation angle in radians.
+    /// </summary>
+    public double Angle { get; set; }
+
+    /// <summary>
+    /// The rotation axis.
+    /// </summary>
+    public Vector3 Axis { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionFromAxisAngleOptions.
+    /// </summary>
+    public MathQuaternionFromAxisAngleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionFromAxisAngleOptions with positional values.
+    /// </summary>
+    public MathQuaternionFromAxisAngleOptions(Vector3 Axis, double Angle)
+    {
+        this.Axis = Axis;
+        this.Angle = Angle;
+    }
+}
+
+/// <summary>
+/// Build a quaternion from intrinsic XYZ Euler angles (radians).
+/// </summary>
+public sealed class MathQuaternionFromEulerOptions
+{
+    /// <summary>
+    /// The X rotation in radians.
+    /// </summary>
+    public double X { get; set; }
+
+    /// <summary>
+    /// The Y rotation in radians.
+    /// </summary>
+    public double Y { get; set; }
+
+    /// <summary>
+    /// The Z rotation in radians.
+    /// </summary>
+    public double Z { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionFromEulerOptions.
+    /// </summary>
+    public MathQuaternionFromEulerOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionFromEulerOptions with positional values.
+    /// </summary>
+    public MathQuaternionFromEulerOptions(double X, double Y, double Z)
+    {
+        this.X = X;
+        this.Y = Y;
+        this.Z = Z;
+    }
+}
+
+/// <summary>
+/// Return the length of a quaternion.
+/// </summary>
+public sealed class MathQuaternionLengthOptions
+{
+    /// <summary>
+    /// The input quaternion.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionLengthOptions.
+    /// </summary>
+    public MathQuaternionLengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionLengthOptions with positional values.
+    /// </summary>
+    public MathQuaternionLengthOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Multiply two quaternions.
+/// </summary>
+public sealed class MathQuaternionMultiplyOptions
+{
+    /// <summary>
+    /// The left quaternion.
+    /// </summary>
+    public Quaternion A { get; set; }
+
+    /// <summary>
+    /// The right quaternion.
+    /// </summary>
+    public Quaternion B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionMultiplyOptions.
+    /// </summary>
+    public MathQuaternionMultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionMultiplyOptions with positional values.
+    /// </summary>
+    public MathQuaternionMultiplyOptions(Quaternion A, Quaternion B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Normalize a quaternion to unit length.
+/// </summary>
+public sealed class MathQuaternionNormalizeOptions
+{
+    /// <summary>
+    /// The quaternion to normalize.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionNormalizeOptions.
+    /// </summary>
+    public MathQuaternionNormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionNormalizeOptions with positional values.
+    /// </summary>
+    public MathQuaternionNormalizeOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Rotate a 3D vector by a quaternion.
+/// </summary>
+public sealed class MathQuaternionRotateVectorOptions
+{
+    /// <summary>
+    /// The rotation quaternion.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// The vector to rotate.
+    /// </summary>
+    public Vector3 Vector { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionRotateVectorOptions.
+    /// </summary>
+    public MathQuaternionRotateVectorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionRotateVectorOptions with positional values.
+    /// </summary>
+    public MathQuaternionRotateVectorOptions(Quaternion Quaternion, Vector3 Vector)
+    {
+        this.Quaternion = Quaternion;
+        this.Vector = Vector;
+    }
+}
+
+/// <summary>
+/// Spherically interpolate between two quaternions.
+/// </summary>
+public sealed class MathQuaternionSlerpOptions
+{
+    /// <summary>
+    /// The quaternion at `t = 0`.
+    /// </summary>
+    public Quaternion A { get; set; }
+
+    /// <summary>
+    /// The quaternion at `t = 1`.
+    /// </summary>
+    public Quaternion B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionSlerpOptions.
+    /// </summary>
+    public MathQuaternionSlerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionSlerpOptions with positional values.
+    /// </summary>
+    public MathQuaternionSlerpOptions(Quaternion A, Quaternion B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Convert a quaternion to a rotation matrix.
+/// </summary>
+public sealed class MathQuaternionToMatrixOptions
+{
+    /// <summary>
+    /// The quaternion to convert.
+    /// </summary>
+    public Quaternion Quaternion { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionToMatrixOptions.
+    /// </summary>
+    public MathQuaternionToMatrixOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathQuaternionToMatrixOptions with positional values.
+    /// </summary>
+    public MathQuaternionToMatrixOptions(Quaternion Quaternion)
+    {
+        this.Quaternion = Quaternion;
+    }
+}
+
+/// <summary>
+/// Convert degrees to radians.
+/// </summary>
+public sealed class MathRadiansOptions
+{
+    /// <summary>
+    /// The angle in degrees.
+    /// </summary>
+    public double Degrees { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathRadiansOptions.
+    /// </summary>
+    public MathRadiansOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathRadiansOptions with positional values.
+    /// </summary>
+    public MathRadiansOptions(double Degrees)
+    {
+        this.Degrees = Degrees;
+    }
+}
+
+/// <summary>
+/// Round to the nearest integer.
+/// </summary>
+public sealed class MathRoundOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathRoundOptions.
+    /// </summary>
+    public MathRoundOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathRoundOptions with positional values.
+    /// </summary>
+    public MathRoundOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Round a value to the requested number of decimal digits.
+/// </summary>
+public sealed class MathRoundToOptions
+{
+    /// <summary>
+    /// The number of decimal places.
+    /// </summary>
+    public int Digits { get; set; }
+
+    /// <summary>
+    /// The value to round.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathRoundToOptions.
+    /// </summary>
+    public MathRoundToOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathRoundToOptions with positional values.
+    /// </summary>
+    public MathRoundToOptions(double Value, int Digits)
+    {
+        this.Value = Value;
+        this.Digits = Digits;
+    }
+}
+
+/// <summary>
+/// Return the sign of a value (`-1`, `0` or `1`).
+/// </summary>
+public sealed class MathSignOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathSignOptions.
+    /// </summary>
+    public MathSignOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathSignOptions with positional values.
+    /// </summary>
+    public MathSignOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the sine of an angle in radians.
+/// </summary>
+public sealed class MathSinOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathSinOptions.
+    /// </summary>
+    public MathSinOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathSinOptions with positional values.
+    /// </summary>
+    public MathSinOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Evaluate a smooth Hermite interpolation between two edges.
+/// </summary>
+public sealed class MathSmoothstepOptions
+{
+    /// <summary>
+    /// The lower edge.
+    /// </summary>
+    public double Edge0 { get; set; }
+
+    /// <summary>
+    /// The upper edge.
+    /// </summary>
+    public double Edge1 { get; set; }
+
+    /// <summary>
+    /// The sample point.
+    /// </summary>
+    public double X { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathSmoothstepOptions.
+    /// </summary>
+    public MathSmoothstepOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathSmoothstepOptions with positional values.
+    /// </summary>
+    public MathSmoothstepOptions(double Edge0, double Edge1, double X)
+    {
+        this.Edge0 = Edge0;
+        this.Edge1 = Edge1;
+        this.X = X;
+    }
+}
+
+/// <summary>
+/// Return the square root.
+/// </summary>
+public sealed class MathSqrtOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathSqrtOptions.
+    /// </summary>
+    public MathSqrtOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathSqrtOptions with positional values.
+    /// </summary>
+    public MathSqrtOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the tangent of an angle in radians.
+/// </summary>
+public sealed class MathTanOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathTanOptions.
+    /// </summary>
+    public MathTanOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathTanOptions with positional values.
+    /// </summary>
+    public MathTanOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Truncate toward zero.
+/// </summary>
+public sealed class MathTruncOptions
+{
+    /// <summary>
+    /// The scalar operand.
+    /// </summary>
+    public double Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathTruncOptions.
+    /// </summary>
+    public MathTruncOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathTruncOptions with positional values.
+    /// </summary>
+    public MathTruncOptions(double Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Add two 2D vectors.
+/// </summary>
+public sealed class MathVec2AddOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2AddOptions.
+    /// </summary>
+    public MathVec2AddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2AddOptions with positional values.
+    /// </summary>
+    public MathVec2AddOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the distance between two 2D vectors.
+/// </summary>
+public sealed class MathVec2DistanceOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2DistanceOptions.
+    /// </summary>
+    public MathVec2DistanceOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2DistanceOptions with positional values.
+    /// </summary>
+    public MathVec2DistanceOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two 2D vectors.
+/// </summary>
+public sealed class MathVec2DotOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2DotOptions.
+    /// </summary>
+    public MathVec2DotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2DotOptions with positional values.
+    /// </summary>
+    public MathVec2DotOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the length of a 2D vector.
+/// </summary>
+public sealed class MathVec2LengthOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2LengthOptions.
+    /// </summary>
+    public MathVec2LengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2LengthOptions with positional values.
+    /// </summary>
+    public MathVec2LengthOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return the squared length of a 2D vector.
+/// </summary>
+public sealed class MathVec2LengthSquaredOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2LengthSquaredOptions.
+    /// </summary>
+    public MathVec2LengthSquaredOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2LengthSquaredOptions with positional values.
+    /// </summary>
+    public MathVec2LengthSquaredOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Linearly interpolate between two 2D vectors.
+/// </summary>
+public sealed class MathVec2LerpOptions
+{
+    /// <summary>
+    /// The vector at `t = 0`.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The vector at `t = 1`.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2LerpOptions.
+    /// </summary>
+    public MathVec2LerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2LerpOptions with positional values.
+    /// </summary>
+    public MathVec2LerpOptions(Vector2 A, Vector2 B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Return the component-wise maximum of two 2D vectors.
+/// </summary>
+public sealed class MathVec2MaxOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2MaxOptions.
+    /// </summary>
+    public MathVec2MaxOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2MaxOptions with positional values.
+    /// </summary>
+    public MathVec2MaxOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the component-wise minimum of two 2D vectors.
+/// </summary>
+public sealed class MathVec2MinOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2MinOptions.
+    /// </summary>
+    public MathVec2MinOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2MinOptions with positional values.
+    /// </summary>
+    public MathVec2MinOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Multiply two 2D vectors component-wise.
+/// </summary>
+public sealed class MathVec2MultiplyOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2MultiplyOptions.
+    /// </summary>
+    public MathVec2MultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2MultiplyOptions with positional values.
+    /// </summary>
+    public MathVec2MultiplyOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Negate a 2D vector.
+/// </summary>
+public sealed class MathVec2NegateOptions
+{
+    /// <summary>
+    /// The vector to negate.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2NegateOptions.
+    /// </summary>
+    public MathVec2NegateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2NegateOptions with positional values.
+    /// </summary>
+    public MathVec2NegateOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Normalize a 2D vector to unit length.
+/// </summary>
+public sealed class MathVec2NormalizeOptions
+{
+    /// <summary>
+    /// The vector to normalize.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2NormalizeOptions.
+    /// </summary>
+    public MathVec2NormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2NormalizeOptions with positional values.
+    /// </summary>
+    public MathVec2NormalizeOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Return a 2D vector rotated 90 degrees counter-clockwise.
+/// </summary>
+public sealed class MathVec2PerpendicularOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2PerpendicularOptions.
+    /// </summary>
+    public MathVec2PerpendicularOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2PerpendicularOptions with positional values.
+    /// </summary>
+    public MathVec2PerpendicularOptions(Vector2 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Reflect a 2D vector about a normal.
+/// </summary>
+public sealed class MathVec2ReflectOptions
+{
+    /// <summary>
+    /// The reflection normal.
+    /// </summary>
+    public Vector2 Normal { get; set; }
+
+    /// <summary>
+    /// The vector to reflect.
+    /// </summary>
+    public Vector2 Vector { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2ReflectOptions.
+    /// </summary>
+    public MathVec2ReflectOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2ReflectOptions with positional values.
+    /// </summary>
+    public MathVec2ReflectOptions(Vector2 Vector, Vector2 Normal)
+    {
+        this.Vector = Vector;
+        this.Normal = Normal;
+    }
+}
+
+/// <summary>
+/// Scale a 2D vector by a scalar.
+/// </summary>
+public sealed class MathVec2ScaleOptions
+{
+    /// <summary>
+    /// The scale factor.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// The vector to scale.
+    /// </summary>
+    public Vector2 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2ScaleOptions.
+    /// </summary>
+    public MathVec2ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2ScaleOptions with positional values.
+    /// </summary>
+    public MathVec2ScaleOptions(Vector2 Value, double Factor)
+    {
+        this.Value = Value;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Subtract two 2D vectors.
+/// </summary>
+public sealed class MathVec2SubtractOptions
+{
+    /// <summary>
+    /// The first 2D vector.
+    /// </summary>
+    public Vector2 A { get; set; }
+
+    /// <summary>
+    /// The second 2D vector.
+    /// </summary>
+    public Vector2 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2SubtractOptions.
+    /// </summary>
+    public MathVec2SubtractOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec2SubtractOptions with positional values.
+    /// </summary>
+    public MathVec2SubtractOptions(Vector2 A, Vector2 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Add two 3D vectors.
+/// </summary>
+public sealed class MathVec3AddOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3AddOptions.
+    /// </summary>
+    public MathVec3AddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3AddOptions with positional values.
+    /// </summary>
+    public MathVec3AddOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the cross product of two 3D vectors.
+/// </summary>
+public sealed class MathVec3CrossOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3CrossOptions.
+    /// </summary>
+    public MathVec3CrossOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3CrossOptions with positional values.
+    /// </summary>
+    public MathVec3CrossOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two 3D vectors.
+/// </summary>
+public sealed class MathVec3DotOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3DotOptions.
+    /// </summary>
+    public MathVec3DotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3DotOptions with positional values.
+    /// </summary>
+    public MathVec3DotOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the length of a 3D vector.
+/// </summary>
+public sealed class MathVec3LengthOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3LengthOptions.
+    /// </summary>
+    public MathVec3LengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3LengthOptions with positional values.
+    /// </summary>
+    public MathVec3LengthOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Linearly interpolate between two 3D vectors.
+/// </summary>
+public sealed class MathVec3LerpOptions
+{
+    /// <summary>
+    /// The vector at `t = 0`.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The vector at `t = 1`.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// The interpolation factor.
+    /// </summary>
+    public double T { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3LerpOptions.
+    /// </summary>
+    public MathVec3LerpOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3LerpOptions with positional values.
+    /// </summary>
+    public MathVec3LerpOptions(Vector3 A, Vector3 B, double T)
+    {
+        this.A = A;
+        this.B = B;
+        this.T = T;
+    }
+}
+
+/// <summary>
+/// Multiply two 3D vectors component-wise.
+/// </summary>
+public sealed class MathVec3MultiplyOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3MultiplyOptions.
+    /// </summary>
+    public MathVec3MultiplyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3MultiplyOptions with positional values.
+    /// </summary>
+    public MathVec3MultiplyOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Negate a 3D vector.
+/// </summary>
+public sealed class MathVec3NegateOptions
+{
+    /// <summary>
+    /// The vector to negate.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3NegateOptions.
+    /// </summary>
+    public MathVec3NegateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3NegateOptions with positional values.
+    /// </summary>
+    public MathVec3NegateOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Normalize a 3D vector to unit length.
+/// </summary>
+public sealed class MathVec3NormalizeOptions
+{
+    /// <summary>
+    /// The vector to normalize.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3NormalizeOptions.
+    /// </summary>
+    public MathVec3NormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3NormalizeOptions with positional values.
+    /// </summary>
+    public MathVec3NormalizeOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Scale a 3D vector by a scalar.
+/// </summary>
+public sealed class MathVec3ScaleOptions
+{
+    /// <summary>
+    /// The scale factor.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// The vector to scale.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3ScaleOptions.
+    /// </summary>
+    public MathVec3ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3ScaleOptions with positional values.
+    /// </summary>
+    public MathVec3ScaleOptions(Vector3 Value, double Factor)
+    {
+        this.Value = Value;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Subtract two 3D vectors.
+/// </summary>
+public sealed class MathVec3SubtractOptions
+{
+    /// <summary>
+    /// The first 3D vector.
+    /// </summary>
+    public Vector3 A { get; set; }
+
+    /// <summary>
+    /// The second 3D vector.
+    /// </summary>
+    public Vector3 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3SubtractOptions.
+    /// </summary>
+    public MathVec3SubtractOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3SubtractOptions with positional values.
+    /// </summary>
+    public MathVec3SubtractOptions(Vector3 A, Vector3 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the XY components of a 3D vector.
+/// </summary>
+public sealed class MathVec3XyOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector3 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3XyOptions.
+    /// </summary>
+    public MathVec3XyOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec3XyOptions with positional values.
+    /// </summary>
+    public MathVec3XyOptions(Vector3 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Add two 4D vectors.
+/// </summary>
+public sealed class MathVec4AddOptions
+{
+    /// <summary>
+    /// The first 4D vector.
+    /// </summary>
+    public Vector4 A { get; set; }
+
+    /// <summary>
+    /// The second 4D vector.
+    /// </summary>
+    public Vector4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4AddOptions.
+    /// </summary>
+    public MathVec4AddOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4AddOptions with positional values.
+    /// </summary>
+    public MathVec4AddOptions(Vector4 A, Vector4 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Compute the dot product of two 4D vectors.
+/// </summary>
+public sealed class MathVec4DotOptions
+{
+    /// <summary>
+    /// The first 4D vector.
+    /// </summary>
+    public Vector4 A { get; set; }
+
+    /// <summary>
+    /// The second 4D vector.
+    /// </summary>
+    public Vector4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4DotOptions.
+    /// </summary>
+    public MathVec4DotOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4DotOptions with positional values.
+    /// </summary>
+    public MathVec4DotOptions(Vector4 A, Vector4 B)
+    {
+        this.A = A;
+        this.B = B;
+    }
+}
+
+/// <summary>
+/// Return the length of a 4D vector.
+/// </summary>
+public sealed class MathVec4LengthOptions
+{
+    /// <summary>
+    /// The input vector.
+    /// </summary>
+    public Vector4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4LengthOptions.
+    /// </summary>
+    public MathVec4LengthOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4LengthOptions with positional values.
+    /// </summary>
+    public MathVec4LengthOptions(Vector4 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Normalize a 4D vector to unit length.
+/// </summary>
+public sealed class MathVec4NormalizeOptions
+{
+    /// <summary>
+    /// The vector to normalize.
+    /// </summary>
+    public Vector4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4NormalizeOptions.
+    /// </summary>
+    public MathVec4NormalizeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4NormalizeOptions with positional values.
+    /// </summary>
+    public MathVec4NormalizeOptions(Vector4 Value)
+    {
+        this.Value = Value;
+    }
+}
+
+/// <summary>
+/// Scale a 4D vector by a scalar.
+/// </summary>
+public sealed class MathVec4ScaleOptions
+{
+    /// <summary>
+    /// The scale factor.
+    /// </summary>
+    public double Factor { get; set; }
+
+    /// <summary>
+    /// The vector to scale.
+    /// </summary>
+    public Vector4 Value { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4ScaleOptions.
+    /// </summary>
+    public MathVec4ScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4ScaleOptions with positional values.
+    /// </summary>
+    public MathVec4ScaleOptions(Vector4 Value, double Factor)
+    {
+        this.Value = Value;
+        this.Factor = Factor;
+    }
+}
+
+/// <summary>
+/// Subtract two 4D vectors.
+/// </summary>
+public sealed class MathVec4SubtractOptions
+{
+    /// <summary>
+    /// The first 4D vector.
+    /// </summary>
+    public Vector4 A { get; set; }
+
+    /// <summary>
+    /// The second 4D vector.
+    /// </summary>
+    public Vector4 B { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4SubtractOptions.
+    /// </summary>
+    public MathVec4SubtractOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of MathVec4SubtractOptions with positional values.
+    /// </summary>
+    public MathVec4SubtractOptions(Vector4 A, Vector4 B)
+    {
+        this.A = A;
+        this.B = B;
     }
 }
 
@@ -11011,7 +13654,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// The output pixel format (default `yuv420p`).
     /// </summary>
-    public string PixelFormat { get; set; }
+    public PixelFormat? PixelFormat { get; set; }
 
     /// <summary>
     /// The storyboard playfield width (default `640`).
@@ -11121,7 +13764,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat)
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat)
     {
         this.Height = Height;
         this.Output = Output;
@@ -11138,7 +13781,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX)
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX)
     {
         this.Height = Height;
         this.Output = Output;
@@ -11156,7 +13799,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX, double? ResolutionY)
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY)
     {
         this.Height = Height;
         this.Output = Output;
@@ -11175,7 +13818,7 @@ public sealed class StoryboardVideoOptions
     /// <summary>
     /// Initializes a new instance of StoryboardVideoOptions with positional values.
     /// </summary>
-    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX, double? ResolutionY, double? Start)
+    public StoryboardVideoOptions(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY, double? Start)
     {
         this.Height = Height;
         this.Output = Output;

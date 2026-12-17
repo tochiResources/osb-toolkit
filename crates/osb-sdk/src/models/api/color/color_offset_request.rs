@@ -19,7 +19,7 @@ pub struct ColorOffsetRequest {
     pub color: Box<models::Color4>,
     /// The per-component delta.
     #[serde(rename = "delta")]
-    pub delta: Vec<f64>,
+    pub delta: Box<models::Vector4>,
     /// The color space (default `rgb`).
     #[serde(
         rename = "space",
@@ -27,15 +27,15 @@ pub struct ColorOffsetRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
 }
 
 impl ColorOffsetRequest {
     /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-    pub fn new(color: models::Color4, delta: Vec<f64>) -> ColorOffsetRequest {
+    pub fn new(color: models::Color4, delta: models::Vector4) -> ColorOffsetRequest {
         ColorOffsetRequest {
             color: Box::new(color),
-            delta,
+            delta: Box::new(delta),
             space: None,
         }
     }

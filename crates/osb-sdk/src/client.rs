@@ -504,9 +504,10 @@ pub(crate) fn call<T: DeserializeOwned>(mut request: Value) -> Result<T, Error> 
 }
 
 /// Selects the filesystem context from a generated context option.
-pub(crate) fn set_filesystem(filesystem: Option<&str>) {
+pub(crate) fn set_filesystem(filesystem: Option<crate::models::FilesystemContext>) {
+    let name = filesystem.map(|value| value.to_string());
     osb_core::io::set_filesystem(
-        filesystem
+        name.as_deref()
             .and_then(osb_core::io::FilesystemContext::from_name)
             .unwrap_or_default(),
     );

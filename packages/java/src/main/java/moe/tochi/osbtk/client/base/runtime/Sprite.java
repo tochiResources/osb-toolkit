@@ -8,6 +8,7 @@ import moe.tochi.osbtk.api.SpriteAPI;
 import moe.tochi.osbtk.model.Box2;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.CommandRequest;
+import moe.tochi.osbtk.model.CommandRequestKind;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
@@ -258,112 +259,77 @@ public abstract class Sprite implements AutoCloseable {
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing) throws ApiException {
+    public void command(CommandRequestKind kind, Double startTime, Double endTime, Easing easing) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
+     * @param start The typed start value (scalar, point, color or parameter).
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start) throws ApiException {
+    public void command(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
-     * @param end The end value (scalar, point or color).
+     * @param start The typed start value (scalar, point, color or parameter).
+     * @param end The typed end value (scalar, point, color or parameter).
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end) throws ApiException {
+    public void command(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start, CommandValue end) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
-     * @param end The end value (scalar, point or color).
+     * @param start The typed start value (scalar, point, color or parameter).
+     * @param end The typed end value (scalar, point, color or parameter).
      * @param parameter The parameter kind for a `parameter` command.
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter) throws ApiException {
+    public void command(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
-     * @param end The end value (scalar, point or color).
+     * @param start The typed start value (scalar, point, color or parameter).
+     * @param end The typed end value (scalar, point, color or parameter).
      * @param parameter The parameter kind for a `parameter` command.
      * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier) throws ApiException {
+    public void command(CommandRequestKind kind, Double startTime, Double endTime, Easing easing, CommandValue start, CommandValue end, ParameterType parameter, CubicBezierEasing cubicBezier) throws ApiException {
         command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
-     * @param end The end value (scalar, point or color).
-     * @param parameter The parameter kind for a `parameter` command.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
-     * @param endValue A typed end value (preferred over the legacy raw `end` field).
-     */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
-     * @param end The end value (scalar, point or color).
-     * @param parameter The parameter kind for a `parameter` command.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing.
-     * @param endValue A typed end value (preferred over the legacy raw `end` field).
-     * @param startValue A typed start value (preferred over the legacy raw `start` field).
-     */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).startValue(startValue).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+     * @param options A sprite command with typed endpoint values.
      */
     public void command(CommandOptions options) throws ApiException {
         api.command(new CommandRequest()
@@ -371,14 +337,12 @@ public abstract class Sprite implements AutoCloseable {
             .easing(options.easing)
             .end(options.end)
             .endTime(options.endTime)
-            .endValue(options.endValue)
             .kind(options.kind)
             .layer(this.layer)
             .parameter(options.parameter)
             .sprite(this.sprite)
             .start(options.start)
-            .startTime(options.startTime)
-            .startValue(options.startValue));
+            .startTime(options.startTime));
     }
 
     /**
@@ -924,7 +888,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `moveX` command using an easing and a value range. */
     public void moveX(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("moveX", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.MOVE_X, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
     }
 
     /** Adds a `moveX` command with linear easing. */
@@ -939,7 +903,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `moveX` command with a cubic-bezier easing. */
     public void moveX(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("moveX", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.MOVE_X, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
     }
 
     /** Adds a `moveX` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -949,7 +913,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `moveY` command using an easing and a value range. */
     public void moveY(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("moveY", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.MOVE_Y, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
     }
 
     /** Adds a `moveY` command with linear easing. */
@@ -964,7 +928,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `moveY` command with a cubic-bezier easing. */
     public void moveY(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("moveY", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.MOVE_Y, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
     }
 
     /** Adds a `moveY` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -974,7 +938,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `scale` command using an easing and a value range. */
     public void scale(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("scale", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.SCALE, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
     }
 
     /** Adds a `scale` command with linear easing. */
@@ -989,7 +953,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `scale` command with a cubic-bezier easing. */
     public void scale(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("scale", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.SCALE, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
     }
 
     /** Adds a `scale` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -999,7 +963,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `rotate` command using an easing and a value range. */
     public void rotate(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("rotate", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.ROTATE, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
     }
 
     /** Adds a `rotate` command with linear easing. */
@@ -1014,7 +978,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `rotate` command with a cubic-bezier easing. */
     public void rotate(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("rotate", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.ROTATE, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
     }
 
     /** Adds a `rotate` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1024,7 +988,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `fade` command using an easing and a value range. */
     public void fade(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("fade", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.FADE, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
     }
 
     /** Adds a `fade` command with linear easing. */
@@ -1039,7 +1003,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `fade` command with a cubic-bezier easing. */
     public void fade(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("fade", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.FADE, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
     }
 
     /** Adds a `fade` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1049,7 +1013,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `move` command using an easing and a vector range. */
     public void move(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("move", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.MOVE, startTime, endTime, easing, CommandValue.vector2(start), CommandValue.vector2(end));
     }
 
     /** Adds a `move` command with linear easing. */
@@ -1064,7 +1028,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `move` command with a cubic-bezier easing. */
     public void move(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("move", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.MOVE, startTime, endTime, Easing.NONE, CommandValue.vector2(start), CommandValue.vector2(end), null, easing);
     }
 
     /** Adds a `move` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1074,7 +1038,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `scaleVec` command using an easing and a vector range. */
     public void scaleVec(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("scaleVec", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.SCALE_VEC, startTime, endTime, easing, CommandValue.vector2(start), CommandValue.vector2(end));
     }
 
     /** Adds a `scaleVec` command with linear easing. */
@@ -1089,7 +1053,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `scaleVec` command with a cubic-bezier easing. */
     public void scaleVec(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("scaleVec", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.SCALE_VEC, startTime, endTime, Easing.NONE, CommandValue.vector2(start), CommandValue.vector2(end), null, easing);
     }
 
     /** Adds a `scaleVec` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1099,7 +1063,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `anchor` command using an easing and a vector range. */
     public void anchor(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("anchor", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.ANCHOR, startTime, endTime, easing, CommandValue.vector2(start), CommandValue.vector2(end));
     }
 
     /** Adds a `anchor` command with linear easing. */
@@ -1114,7 +1078,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `anchor` command with a cubic-bezier easing. */
     public void anchor(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("anchor", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.ANCHOR, startTime, endTime, Easing.NONE, CommandValue.vector2(start), CommandValue.vector2(end), null, easing);
     }
 
     /** Adds a `anchor` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1124,7 +1088,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `color` command using an easing and a color range. */
     public void color(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command("color", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.COLOR, startTime, endTime, easing, CommandValue.color(start), CommandValue.color(end));
     }
 
     /** Adds a `color` command with linear easing. */
@@ -1139,7 +1103,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `color` command with a cubic-bezier easing. */
     public void color(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command("color", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.COLOR, startTime, endTime, Easing.NONE, CommandValue.color(start), CommandValue.color(end), null, easing);
     }
 
     /** Adds a `color` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1149,7 +1113,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `colorHsb` command using an easing and a color range. */
     public void colorHsb(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command("colorHsb", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.COLOR_HSB, startTime, endTime, easing, CommandValue.color(start), CommandValue.color(end));
     }
 
     /** Adds a `colorHsb` command with linear easing. */
@@ -1164,7 +1128,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `colorHsb` command with a cubic-bezier easing. */
     public void colorHsb(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command("colorHsb", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.COLOR_HSB, startTime, endTime, Easing.NONE, CommandValue.color(start), CommandValue.color(end), null, easing);
     }
 
     /** Adds a `colorHsb` command from [x1, y1, x2, y2] cubic-bezier control points. */
@@ -1174,7 +1138,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `ADDITIVE` parameter command. */
     public void additive(Double startTime, Double endTime) throws ApiException {
-        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.ADDITIVE);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), ParameterType.ADDITIVE);
     }
 
     /** Sets the `ADDITIVE` parameter at a single time. */
@@ -1184,7 +1148,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `FLIP_HORIZONTAL` parameter command. */
     public void flipH(Double startTime, Double endTime) throws ApiException {
-        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_HORIZONTAL);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), ParameterType.FLIP_HORIZONTAL);
     }
 
     /** Sets the `FLIP_HORIZONTAL` parameter at a single time. */
@@ -1194,7 +1158,7 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `FLIP_VERTICAL` parameter command. */
     public void flipV(Double startTime, Double endTime) throws ApiException {
-        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_VERTICAL);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), ParameterType.FLIP_VERTICAL);
     }
 
     /** Sets the `FLIP_VERTICAL` parameter at a single time. */
@@ -1204,12 +1168,12 @@ public abstract class Sprite implements AutoCloseable {
 
     /** Adds a `parameter` command with an explicit parameter kind. */
     public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        command("parameter", startTime, endTime, easing, 1, 1, parameter);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, easing, CommandValue.scalar(1), CommandValue.scalar(1), parameter);
     }
 
     /** Adds a `parameter` command with a cubic-bezier easing. */
     public void parameter(CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        command("parameter", startTime, endTime, Easing.NONE, 1, 1, parameter, easing);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), parameter, easing);
     }
 
     /** Builds a cubic-bezier easing from `[x1, y1, x2, y2]` control points. */

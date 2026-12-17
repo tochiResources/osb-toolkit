@@ -50,19 +50,19 @@ func main() {
 			panic(err)
 		}
 		command(backdrop, options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 800, Easing: osb.EASING_OUT_QUAD,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 800, Easing: osb.EASING_OUT_QUAD,
+			Start: shared.Ptr(shared.ScalarCommandValue(0)),
+			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		command(backdrop, options.CommandOptions{
-			Kind: "scale", StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_SINE,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(1.05)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(1.0)),
+			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_SINE,
+			Start: shared.Ptr(shared.ScalarCommandValue(1.05)),
+			End:   shared.Ptr(shared.ScalarCommandValue(1.0)),
 		})
 		command(backdrop, options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_QUAD,
-			StartValue: shared.Ptr(shared.VectorCommandValue(320, 245)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_QUAD,
+			Start: shared.Ptr(shared.VectorCommandValue(320, 245)),
+			End:   shared.Ptr(shared.VectorCommandValue(320, 235)),
 		})
 
 		foreground, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
@@ -78,33 +78,33 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_BACK,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_BACK,
+			Start: shared.Ptr(shared.ScalarCommandValue(0)),
+			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "scaleVec", StartTime: 0, EndTime: 0, Easing: osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
+			Kind: osb.COMMANDREQUESTKIND_SCALE_VEC, StartTime: 0, EndTime: 0, Easing: osb.EASING_NONE,
+			Start: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
+			End:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "anchor", StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_QUAD,
-			StartValue: shared.Ptr(shared.VectorCommandValue(0, 0)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(12, 6)),
+			Kind: osb.COMMANDREQUESTKIND_ANCHOR, StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_QUAD,
+			Start: shared.Ptr(shared.VectorCommandValue(0, 0)),
+			End:   shared.Ptr(shared.VectorCommandValue(12, 6)),
 		})
 
 		if _, err := title.StartLoopGroup(ctx, options.StartLoopGroupOptions{StartTime: 1500, Count: 3}); err != nil {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 250, Easing: osb.EASING_OUT_QUAD,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 250, Easing: osb.EASING_OUT_QUAD,
+			Start: shared.Ptr(shared.ScalarCommandValue(1)),
+			End:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 250, EndTime: 500, Easing: osb.EASING_IN_QUAD,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(0.35)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 250, EndTime: 500, Easing: osb.EASING_IN_QUAD,
+			Start: shared.Ptr(shared.ScalarCommandValue(0.35)),
+			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		if _, err := title.EndGroup(ctx); err != nil {
 			panic(err)
@@ -116,14 +116,14 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 150, Easing: osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 0, EndTime: 150, Easing: osb.EASING_NONE,
+			Start: shared.Ptr(shared.ScalarCommandValue(1)),
+			End:   shared.Ptr(shared.ScalarCommandValue(0)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 150, EndTime: 300, Easing: osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+			Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: 150, EndTime: 300, Easing: osb.EASING_NONE,
+			Start: shared.Ptr(shared.ScalarCommandValue(0)),
+			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		if _, err := title.EndGroup(ctx); err != nil {
 			panic(err)
@@ -146,19 +146,19 @@ func main() {
 		}
 		particleRuntime := sb.Sprite(particleInfo.Layer, particleInfo.Sprite)
 		command(particleRuntime, options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 3000, Easing: osb.EASING_OUT_EXPO,
-			StartValue: shared.Ptr(shared.VectorCommandValue(160, 320)),
-			EndValue:   shared.Ptr(shared.VectorCommandValue(500, 120)),
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 3000, Easing: osb.EASING_OUT_EXPO,
+			Start: shared.Ptr(shared.VectorCommandValue(160, 320)),
+			End:   shared.Ptr(shared.VectorCommandValue(500, 120)),
 		})
 		command(particleRuntime, options.CommandOptions{
-			Kind: "scale", StartTime: 0, EndTime: 3000, Easing: osb.EASING_IN_QUAD,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
+			Kind: osb.COMMANDREQUESTKIND_SCALE, StartTime: 0, EndTime: 3000, Easing: osb.EASING_IN_QUAD,
+			Start: shared.Ptr(shared.ScalarCommandValue(1)),
+			End:   shared.Ptr(shared.ScalarCommandValue(0)),
 		})
 		command(particleRuntime, options.CommandOptions{
-			Kind: "additive", StartTime: 0, EndTime: 3000, Easing: osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+			Kind: osb.COMMANDREQUESTKIND_ADDITIVE, StartTime: 0, EndTime: 3000, Easing: osb.EASING_NONE,
+			Start: shared.Ptr(shared.ScalarCommandValue(1)),
+			End:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
 			Path: "audio/hit.wav", Time: 2500, Volume: shared.Ptr(80.0),
@@ -175,12 +175,12 @@ func main() {
 			panic(err)
 		}
 		if _, err := child.Command(ctx, options.GroupCommandOptions{
-			Kind:       "rotate",
+			Kind:       osb.COMMANDREQUESTKIND_ROTATE,
 			StartTime:  0,
 			EndTime:    1500,
 			Easing:     osb.EASING_NONE,
-			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-			EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
+			Start: shared.Ptr(shared.ScalarCommandValue(0)),
+			End:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 		}); err != nil {
 			panic(err)
 		}
@@ -202,9 +202,9 @@ func main() {
 			panic(err)
 		}
 		command(accent, options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 1500, Easing: osb.EASING_NONE,
-			StartValue:  shared.Ptr(shared.VectorCommandValue(320, 360)),
-			EndValue:    shared.Ptr(shared.VectorCommandValue(320, 300)),
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1500, Easing: osb.EASING_NONE,
+			Start:  shared.Ptr(shared.VectorCommandValue(320, 360)),
+			End:    shared.Ptr(shared.VectorCommandValue(320, 300)),
 			CubicBezier: osb.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 		})
 

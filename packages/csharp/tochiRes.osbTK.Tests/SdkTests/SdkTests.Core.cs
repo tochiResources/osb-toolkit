@@ -284,7 +284,7 @@ public partial class SdkTests
                         new(time: 100, value: new List<double> { 2, 4 }),
                     }
                 ),
-                Mode = "mean",
+                Mode = FlattenMode.Mean,
             }
         );
         Channel2d flattenedChannel = (Channel2d)flattened.ActualInstance;

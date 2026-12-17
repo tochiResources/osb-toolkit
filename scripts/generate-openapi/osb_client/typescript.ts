@@ -78,7 +78,7 @@ function tsPropertyTypeFor(
     }
   }
   if (property.name === 'filesystem') {
-    return `IOContext | 'native' | 'memory'${property.nullable ? ' | null' : ''}`;
+    return `${modelType(property.type)} | IOContext${property.nullable ? ' | null' : ''}`;
   }
   return tsPropertyType(property, modelType);
 }
@@ -593,6 +593,9 @@ function tsMethod(
   if (tag === 'Group' && op.name === 'command') {
     call = `({ layer: this.handle, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<GroupAPI['command']>[0]`;
   }
+  if (tag === 'Generator' && op.name === 'configureContext') {
+    call = `options as unknown as Parameters<GeneratorAPI['configureContext']>[0]`;
+  }
 
   const info = osbClientResultInfo(tag, op);
   if (info.kind === 'sprite') {
@@ -832,11 +835,11 @@ ${d}    async ${name}(startTime: number, endTime: number, start: number, end: nu
 ${d}    async ${name}(time: number, value: number): Promise<void>;
 ${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
         if (isCommandEasing(a)) {
-            await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+            await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: { kind: 'scalar', value: d as number }, end: { kind: 'scalar', value: e as number } });
         } else if (e !== undefined) {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b, start: { kind: 'scalar', value: c as number }, end: { kind: 'scalar', value: d as number } });
         } else {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: { kind: 'scalar', value: b as number }, end: { kind: 'scalar', value: b as number } });
         }
     }`;
   };
@@ -847,11 +850,11 @@ ${d}    async ${name}(startTime: number, endTime: number, start: ${point}, end: 
 ${d}    async ${name}(time: number, value: ${point}): Promise<void>;
 ${d}    async ${name}(a: CommandEasing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
         if (isCommandEasing(a)) {
-            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'vector2', value: d as ${point} }, end: { kind: 'vector2', value: e as ${point} } });
         } else if (e !== undefined) {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as ${point}, end: d });
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: { kind: 'vector2', value: c as ${point} }, end: { kind: 'vector2', value: d as ${point} } });
         } else {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b as ${point}, end: b as ${point} });
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: { kind: 'vector2', value: b as ${point} }, end: { kind: 'vector2', value: b as ${point} } });
         }
     }`;
   };
@@ -862,11 +865,11 @@ ${d}    async ${name}(startTime: number, endTime: number, start: ${color}, end: 
 ${d}    async ${name}(time: number, value: ${color}): Promise<void>;
 ${d}    async ${name}(a: CommandEasing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
         if (isCommandEasing(a)) {
-            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+            await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: { kind: 'color', value: d as ${color} }, end: { kind: 'color', value: e as ${color} } });
         } else if (e !== undefined) {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as ${color}, end: d });
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: { kind: 'color', value: c as ${color} }, end: { kind: 'color', value: d as ${color} } });
         } else {
-            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: b as ${color}, end: b as ${color} });
+            await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: a, start: { kind: 'color', value: b as ${color} }, end: { kind: 'color', value: b as ${color} } });
         }
     }`;
   };
@@ -881,8 +884,8 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
             easing: 'None' as Easing,
             startTime: a,
             endTime: b ?? a,
-            start: 1,
-            end: 1,
+            start: { kind: 'scalar', value: 1 },
+            end: { kind: 'scalar', value: 1 },
         });
     }`;
   };
@@ -905,7 +908,7 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
     simple(
       'async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): Promise<void>',
       'Adds a parameter command with an explicit parameter kind.',
-      "        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });"
+      "        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: { kind: 'scalar', value: 1 }, end: { kind: 'scalar', value: 1 } });"
     ),
     simple(
       `async positionAt(time: number): Promise<${point}>`,

@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorSetComponentRequest")]
     public partial class ColorSetComponentRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorSetComponentRequest" /> class.
         /// </summary>
@@ -46,7 +53,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="component">The component index. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
         /// <param name="value">The new component value. (required).</param>
-        public ColorSetComponentRequest(Color4 color = default, int component = default, string space = default, double value = default)
+        public ColorSetComponentRequest(Color4 color = default, int component = default, ColorSpace? space = default, double value = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -85,13 +92,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The component index.</value>
         [DataMember(Name = "component", IsRequired = true, EmitDefaultValue = true)]
         public int Component { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The new component value.

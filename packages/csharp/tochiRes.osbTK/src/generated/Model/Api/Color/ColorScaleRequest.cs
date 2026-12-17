@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorScaleRequest")]
     public partial class ColorScaleRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorScaleRequest" /> class.
         /// </summary>
@@ -45,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="color">The input color. (required).</param>
         /// <param name="factor">The per-component factor. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
-        public ColorScaleRequest(Color4 color = default, List<double> factor = default, string space = default)
+        public ColorScaleRequest(Color4 color = default, Vector4 factor = default, ColorSpace? space = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -67,7 +74,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="Color">The Color value.</param>
         /// <param name="Factor">The Factor value.</param>
-        public ColorScaleRequest(Color4 Color, List<double> Factor)
+        public ColorScaleRequest(Color4 Color, Vector4 Factor)
         {
             this.Color = Color;
             this.Factor = Factor;
@@ -85,14 +92,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The per-component factor.</value>
         [DataMember(Name = "factor", IsRequired = true, EmitDefaultValue = true)]
-        public List<double> Factor { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
+        public Vector4 Factor { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

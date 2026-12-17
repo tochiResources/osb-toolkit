@@ -466,10 +466,10 @@ func (c keyframeBase) Scatter(ctx context.Context, options osbClient.KeyframeSca
 		body.SetCount(*options.Count)
 	}
 	if options.Max != nil {
-		body.SetMax(options.Max)
+		body.SetMax(*options.Max)
 	}
 	if options.Min != nil {
-		body.SetMin(options.Min)
+		body.SetMin(*options.Min)
 	}
 	if options.Seed != nil {
 		body.SetSeed(*options.Seed)

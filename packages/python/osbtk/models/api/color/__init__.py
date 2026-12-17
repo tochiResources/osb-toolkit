@@ -36,6 +36,7 @@ _EXPORTS = {
     "ColorToSpaceRequest": "color_to_space_request",
     "ColorTransparentizeRequest": "color_transparentize_request",
     "ColorWithAlphaRequest": "color_with_alpha_request",
+    "RgbaColorResult": "rgba_color_result",
 }
 
 

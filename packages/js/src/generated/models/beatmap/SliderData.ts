@@ -20,6 +20,13 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from '../core/Vector2';
+import type { SliderCurveType } from './SliderCurveType';
+import {
+    SliderCurveTypeFromJSON,
+    SliderCurveTypeFromJSONTyped,
+    SliderCurveTypeToJSON,
+    SliderCurveTypeToJSONTyped,
+} from './SliderCurveType';
 
 /**
  * The geometry a slider needs to be written back to `.osu`.
@@ -32,9 +39,9 @@ export interface SliderData {
      */
     controlPoints: Array<Vector2>;
     /**
-     * The curve type (`linear`, `bezier`, `catmull` or `perfect`).
+     * The curve type.
      */
-    curveType: string;
+    curveType: SliderCurveType;
     /**
      * The pixel length.
      */
@@ -60,6 +67,8 @@ export interface SliderData {
      */
     travelDuration: number;
 }
+
+
 
 /**
  * Check if a given object implements the SliderData interface.
@@ -93,7 +102,7 @@ export function SliderDataFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     return {
         
         'controlPoints': ((json['controlPoints'] as Array<any>).map(Vector2FromJSON)),
-        'curveType': json['curveType'],
+        'curveType': SliderCurveTypeFromJSON(json['curveType']),
         'pixelLength': json['pixelLength'],
         'repeatCount': json['repeatCount'],
         'repeats': json['repeats'],
@@ -121,7 +130,7 @@ export function SliderDataToJSONTyped(value?: SliderData | null, ignoreDiscrimin
     return {
         
         'controlPoints': ((value['controlPoints'] as Array<any>).map(Vector2ToJSON)),
-        'curveType': value['curveType'],
+        'curveType': SliderCurveTypeToJSON(value['curveType']),
         'pixelLength': value['pixelLength'],
         'repeatCount': value['repeatCount'],
         'repeats': value['repeats'],

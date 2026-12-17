@@ -20,6 +20,20 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
+import type { ColorApplyOp } from '../../color/ColorApplyOp';
+import {
+    ColorApplyOpFromJSON,
+    ColorApplyOpFromJSONTyped,
+    ColorApplyOpToJSON,
+    ColorApplyOpToJSONTyped,
+} from '../../color/ColorApplyOp';
 
 /**
  * Apply a named color operation to a single color.
@@ -50,7 +64,7 @@ export interface ColorApplyRequest {
     /**
      * The named color operation.
      */
-    op: string;
+    op: ColorApplyOp;
     /**
      * The second color for `mix`.
      */
@@ -58,7 +72,7 @@ export interface ColorApplyRequest {
     /**
      * The color space.
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The numeric component operand for the color operation.
      */
@@ -68,6 +82,8 @@ export interface ColorApplyRequest {
      */
     weight?: number | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorApplyRequest interface.
@@ -99,9 +115,9 @@ export function ColorApplyRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         'color': Color4FromJSON(json['color']),
         'component': json['component'] === undefined ? undefined : json['component'] === null ? null : json['component'],
         'degrees': json['degrees'] === undefined ? undefined : json['degrees'] === null ? null : json['degrees'],
-        'op': json['op'],
+        'op': ColorApplyOpFromJSON(json['op']),
         'other': json['other'] === undefined ? undefined : json['other'] === null ? null : Color4FromJSON(json['other']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
@@ -129,9 +145,9 @@ export function ColorApplyRequestToJSONTyped(value?: ColorApplyRequest | null, i
         'color': Color4ToJSON(value['color']),
         'component': value['component'],
         'degrees': value['degrees'],
-        'op': value['op'],
+        'op': ColorApplyOpToJSON(value['op']),
         'other': Color4ToJSON(value['other']),
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
         'value': value['value'],
         'weight': value['weight'],
     };

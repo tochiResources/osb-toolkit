@@ -24,6 +24,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -60,7 +61,7 @@ public class KeyframeRandomizeRequest {
   public static final String SERIALIZED_NAME_AXIS = "axis";
   @SerializedName(SERIALIZED_NAME_AXIS)
   @javax.annotation.Nullable
-  private String axis;
+  private ChannelAxis axis;
 
   public static final String SERIALIZED_NAME_CHANNEL = "channel";
   @SerializedName(SERIALIZED_NAME_CHANNEL)
@@ -100,7 +101,7 @@ public class KeyframeRandomizeRequest {
   public KeyframeRandomizeRequest() {
   }
 
-  public KeyframeRandomizeRequest axis(@javax.annotation.Nullable String axis) {
+  public KeyframeRandomizeRequest axis(@javax.annotation.Nullable ChannelAxis axis) {
     this.axis = axis;
     return this;
   }
@@ -110,11 +111,11 @@ public class KeyframeRandomizeRequest {
    * @return axis
    */
   @javax.annotation.Nullable
-  public String getAxis() {
+  public ChannelAxis getAxis() {
     return axis;
   }
 
-  public void setAxis(@javax.annotation.Nullable String axis) {
+  public void setAxis(@javax.annotation.Nullable ChannelAxis axis) {
     this.axis = axis;
   }
 
@@ -354,8 +355,9 @@ public class KeyframeRandomizeRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("axis") != null && !jsonObj.get("axis").isJsonNull()) && !jsonObj.get("axis").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `axis` to be a primitive type in the JSON string but got `%s`", jsonObj.get("axis").toString()));
+      // validate the optional field `axis`
+      if (jsonObj.get("axis") != null && !jsonObj.get("axis").isJsonNull()) {
+        ChannelAxis.validateJsonElement(jsonObj.get("axis"));
       }
       // validate the optional field `channel`
       if (jsonObj.get("channel") != null && !jsonObj.get("channel").isJsonNull()) {

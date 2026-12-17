@@ -11,7 +11,6 @@ import {
   emitPythonClient,
   protectPythonTransport,
   defaultReadOnlyFields,
-  relaxCommandValues,
 } from './post-process';
 
 /** Generates the Python SDK (models + `*_api` modules + supporting files). */
@@ -44,7 +43,6 @@ export function generatePython(): void {
       cpSync(join(source, file), join(targets.python, file));
     }
     protectPythonTransport(join(targets.python, 'api'));
-    relaxCommandValues(join(targets.python, 'models'));
     coerceChildUnionFields(join(targets.python, 'models'));
     defaultReadOnlyFields(join(targets.python, 'models'));
     addCubicBezierConstructor(join(targets.python, 'models'));

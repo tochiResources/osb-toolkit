@@ -284,6 +284,7 @@ function emitJavaOptions(dir: string, contract: Contract): void {
       const generatedText = `package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.model.FilesystemContext;
 
 /**
  * Global options for a Generator runtime.
@@ -436,12 +437,13 @@ function javaRequest(tag: string, source: string, contract: Contract): string {
 
 /** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */
 function javaSpriteExtras(): string {
+  const kindEnum = (kind: string) => kind.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toUpperCase();
   const scalar = (
     name: string,
     kind: string
   ) => `${doc(`Adds a \`${kind}\` command using an easing and a value range.`)}
     public void ${name}(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("${kind}", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, easing, CommandValue.scalar(start), CommandValue.scalar(end));
     }
 
 ${doc(`Adds a \`${kind}\` command with linear easing.`)}
@@ -456,7 +458,7 @@ ${doc(`Sets \`${kind}\` at a single time.`)}
 
 ${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
     public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
-        command("${kind}", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, Easing.NONE, CommandValue.scalar(start), CommandValue.scalar(end), null, easing);
     }
 
 ${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
@@ -468,7 +470,7 @@ ${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control poi
     kind: string
   ) => `${doc(`Adds a \`${kind}\` command using an easing and a vector range.`)}
     public void ${name}(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("${kind}", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, easing, CommandValue.vector2(start), CommandValue.vector2(end));
     }
 
 ${doc(`Adds a \`${kind}\` command with linear easing.`)}
@@ -483,7 +485,7 @@ ${doc(`Sets \`${kind}\` at a single time.`)}
 
 ${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
     public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
-        command("${kind}", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, Easing.NONE, CommandValue.vector2(start), CommandValue.vector2(end), null, easing);
     }
 
 ${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
@@ -495,7 +497,7 @@ ${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control poi
     kind: string
   ) => `${doc(`Adds a \`${kind}\` command using an easing and a color range.`)}
     public void ${name}(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command("${kind}", startTime, endTime, easing, start, end);
+        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, easing, CommandValue.color(start), CommandValue.color(end));
     }
 
 ${doc(`Adds a \`${kind}\` command with linear easing.`)}
@@ -510,7 +512,7 @@ ${doc(`Sets \`${kind}\` at a single time.`)}
 
 ${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
     public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
-        command("${kind}", startTime, endTime, Easing.NONE, start, end, null, easing);
+        command(CommandRequestKind.${kindEnum(kind)}, startTime, endTime, Easing.NONE, CommandValue.color(start), CommandValue.color(end), null, easing);
     }
 
 ${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
@@ -522,7 +524,7 @@ ${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control poi
     parameter: string
   ) => `${doc(`Adds a \`${parameter}\` parameter command.`)}
     public void ${name}(Double startTime, Double endTime) throws ApiException {
-        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.${parameter});
+        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), ParameterType.${parameter});
     }
 
 ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
@@ -546,11 +548,11 @@ ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
     parameter('flipV', 'FLIP_VERTICAL'),
     `${doc('Adds a `parameter` command with an explicit parameter kind.')}
     public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        command("parameter", startTime, endTime, easing, 1, 1, parameter);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, easing, CommandValue.scalar(1), CommandValue.scalar(1), parameter);
     }`,
     `${doc('Adds a `parameter` command with a cubic-bezier easing.')}
     public void parameter(CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
-        command("parameter", startTime, endTime, Easing.NONE, 1, 1, parameter, easing);
+        command(CommandRequestKind.PARAMETER, startTime, endTime, Easing.NONE, CommandValue.scalar(1), CommandValue.scalar(1), parameter, easing);
     }`,
     `${doc('Builds a cubic-bezier easing from `[x1, y1, x2, y2]` control points.')}
     private static CubicBezierEasing cubicBezier(double[] points) {

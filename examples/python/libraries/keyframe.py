@@ -16,7 +16,7 @@ from shared.helpers import STATELESS
 from osbtk.api import KeyframeAPI
 from osbtk.client import Keyframe
 from osbtk.client.options import HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions
-from osbtk.models import Easing
+from osbtk.models import Easing, FlattenMode
 
 
 def main() -> None:
@@ -32,7 +32,7 @@ def main() -> None:
         "ease": keyframe.ease_keyframes(
             KeyframeEaseKeyframesOptions(channel=channel, easing=Easing.OUTQUAD)
         ),
-        "flatten": keyframe.flatten(KeyframeFlattenOptions(channel=channel, mode="mean")),
+        "flatten": keyframe.flatten(KeyframeFlattenOptions(channel=channel, mode=FlattenMode.MEAN)),
         "loop": keyframe.loop_keyframes(KeyframeLoopKeyframesOptions(channel=channel, count=2)),
         "merge": keyframe.merge_keyframes(
             KeyframeMergeKeyframesOptions(channel=channel, other=channel)

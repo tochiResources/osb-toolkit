@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.PixelFormat;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -85,7 +86,7 @@ public class StoryboardVideoRequest {
   public static final String SERIALIZED_NAME_PIXEL_FORMAT = "pixelFormat";
   @SerializedName(SERIALIZED_NAME_PIXEL_FORMAT)
   @javax.annotation.Nullable
-  private String pixelFormat;
+  private PixelFormat pixelFormat;
 
   public static final String SERIALIZED_NAME_RESOLUTION_X = "resolutionX";
   @SerializedName(SERIALIZED_NAME_RESOLUTION_X)
@@ -253,7 +254,7 @@ public class StoryboardVideoRequest {
   }
 
 
-  public StoryboardVideoRequest pixelFormat(@javax.annotation.Nullable String pixelFormat) {
+  public StoryboardVideoRequest pixelFormat(@javax.annotation.Nullable PixelFormat pixelFormat) {
     this.pixelFormat = pixelFormat;
     return this;
   }
@@ -263,11 +264,11 @@ public class StoryboardVideoRequest {
    * @return pixelFormat
    */
   @javax.annotation.Nullable
-  public String getPixelFormat() {
+  public PixelFormat getPixelFormat() {
     return pixelFormat;
   }
 
-  public void setPixelFormat(@javax.annotation.Nullable String pixelFormat) {
+  public void setPixelFormat(@javax.annotation.Nullable PixelFormat pixelFormat) {
     this.pixelFormat = pixelFormat;
   }
 
@@ -503,8 +504,9 @@ public class StoryboardVideoRequest {
       if (!jsonObj.get("output").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `output` to be a primitive type in the JSON string but got `%s`", jsonObj.get("output").toString()));
       }
-      if ((jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) && !jsonObj.get("pixelFormat").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pixelFormat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pixelFormat").toString()));
+      // validate the optional field `pixelFormat`
+      if (jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) {
+        PixelFormat.validateJsonElement(jsonObj.get("pixelFormat"));
       }
       if (!jsonObj.get("resourceDir").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `resourceDir` to be a primitive type in the JSON string but got `%s`", jsonObj.get("resourceDir").toString()));

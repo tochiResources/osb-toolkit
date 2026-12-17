@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorScaleChannelRequest")]
     public partial class ColorScaleChannelRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorScaleChannelRequest" /> class.
         /// </summary>
@@ -45,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="channel">The color keyframe channel. (required).</param>
         /// <param name="factor">The per-component factor. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
-        public ColorScaleChannelRequest(Channel2d channel = default, List<double> factor = default, string space = default)
+        public ColorScaleChannelRequest(Channel2d channel = default, Vector4 factor = default, ColorSpace? space = default)
         {
             // to ensure "channel" is required (not null)
             if (channel == null)
@@ -67,7 +74,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="Channel">The Channel value.</param>
         /// <param name="Factor">The Factor value.</param>
-        public ColorScaleChannelRequest(Channel2d Channel, List<double> Factor)
+        public ColorScaleChannelRequest(Channel2d Channel, Vector4 Factor)
         {
             this.Channel = Channel;
             this.Factor = Factor;
@@ -85,14 +92,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The per-component factor.</value>
         [DataMember(Name = "factor", IsRequired = true, EmitDefaultValue = true)]
-        public List<double> Factor { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
+        public Vector4 Factor { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

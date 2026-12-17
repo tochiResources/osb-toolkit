@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.FilesystemContext;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -60,7 +61,7 @@ public class GeneratorContextRequest {
   public static final String SERIALIZED_NAME_FILESYSTEM = "filesystem";
   @SerializedName(SERIALIZED_NAME_FILESYSTEM)
   @javax.annotation.Nullable
-  private String filesystem;
+  private FilesystemContext filesystem;
 
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
@@ -124,7 +125,7 @@ public class GeneratorContextRequest {
   }
 
 
-  public GeneratorContextRequest filesystem(@javax.annotation.Nullable String filesystem) {
+  public GeneratorContextRequest filesystem(@javax.annotation.Nullable FilesystemContext filesystem) {
     this.filesystem = filesystem;
     return this;
   }
@@ -134,11 +135,11 @@ public class GeneratorContextRequest {
    * @return filesystem
    */
   @javax.annotation.Nullable
-  public String getFilesystem() {
+  public FilesystemContext getFilesystem() {
     return filesystem;
   }
 
-  public void setFilesystem(@javax.annotation.Nullable String filesystem) {
+  public void setFilesystem(@javax.annotation.Nullable FilesystemContext filesystem) {
     this.filesystem = filesystem;
   }
 
@@ -395,8 +396,9 @@ public class GeneratorContextRequest {
       if ((jsonObj.get("baseName") != null && !jsonObj.get("baseName").isJsonNull()) && !jsonObj.get("baseName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `baseName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baseName").toString()));
       }
-      if ((jsonObj.get("filesystem") != null && !jsonObj.get("filesystem").isJsonNull()) && !jsonObj.get("filesystem").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `filesystem` to be a primitive type in the JSON string but got `%s`", jsonObj.get("filesystem").toString()));
+      // validate the optional field `filesystem`
+      if (jsonObj.get("filesystem") != null && !jsonObj.get("filesystem").isJsonNull()) {
+        FilesystemContext.validateJsonElement(jsonObj.get("filesystem"));
       }
       if ((jsonObj.get("mapsetPath") != null && !jsonObj.get("mapsetPath").isJsonNull()) && !jsonObj.get("mapsetPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetPath").toString()));

@@ -23,8 +23,8 @@ var _ MappedNullable = &SliderData{}
 type SliderData struct {
 	// The control points.
 	ControlPoints []Vector2 `json:"controlPoints"`
-	// The curve type (`linear`, `bezier`, `catmull` or `perfect`).
-	CurveType string `json:"curveType"`
+	// The curve type.
+	CurveType SliderCurveType `json:"curveType"`
 	// The pixel length.
 	PixelLength float64 `json:"pixelLength"`
 	// The number of repeats after the initial slide.
@@ -45,7 +45,7 @@ type _SliderData SliderData
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSliderData(controlPoints []Vector2, curveType string, pixelLength float64, repeatCount int32, repeats int32, tipPosition Vector2, travelCount int32, travelDuration float64) *SliderData {
+func NewSliderData(controlPoints []Vector2, curveType SliderCurveType, pixelLength float64, repeatCount int32, repeats int32, tipPosition Vector2, travelCount int32, travelDuration float64) *SliderData {
 	this := SliderData{}
 	this.ControlPoints = controlPoints
 	this.CurveType = curveType
@@ -91,9 +91,9 @@ func (o *SliderData) SetControlPoints(v []Vector2) {
 }
 
 // GetCurveType returns the CurveType field value
-func (o *SliderData) GetCurveType() string {
+func (o *SliderData) GetCurveType() SliderCurveType {
 	if o == nil {
-		var ret string
+		var ret SliderCurveType
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *SliderData) GetCurveType() string {
 
 // GetCurveTypeOk returns a tuple with the CurveType field value
 // and a boolean to check if the value has been set.
-func (o *SliderData) GetCurveTypeOk() (*string, bool) {
+func (o *SliderData) GetCurveTypeOk() (*SliderCurveType, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *SliderData) GetCurveTypeOk() (*string, bool) {
 }
 
 // SetCurveType sets field value
-func (o *SliderData) SetCurveType(v string) {
+func (o *SliderData) SetCurveType(v SliderCurveType) {
 	o.CurveType = v
 }
 

@@ -34,7 +34,7 @@ its own runnable file. Shared fixtures and host helpers live in
 
 | File                                           | What it shows                                                                            |
 | ---------------------------------------------- | ---------------------------------------------------------------------------------------- |
-| [`core.ts`](./libraries/core.ts)               | Core concepts: version, easing, origin vectors, bounds and raw math.                     |
+| [`core.ts`](./libraries/core.ts)               | Core concepts: version, easing, origin vectors, bounds and typed math.                   |
 | [`curve.ts`](./libraries/curve.ts)             | Curve library: bounding boxes, sampling, tangents, distances, fit/stroke and booleans.   |
 | [`parsing.ts`](./libraries/parsing.ts)         | Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives. |
 | [`keyframe.ts`](./libraries/keyframe.ts)       | Keyframe helper client: constructors, channel transforms and generic call.               |

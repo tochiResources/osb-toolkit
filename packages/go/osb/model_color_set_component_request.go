@@ -26,7 +26,7 @@ type ColorSetComponentRequest struct {
 	// The component index.
 	Component int32 `json:"component"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 	// The new component value.
 	Value float64 `json:"value"`
 }
@@ -102,9 +102,9 @@ func (o *ColorSetComponentRequest) SetComponent(v int32) {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorSetComponentRequest) GetSpace() string {
+func (o *ColorSetComponentRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -113,7 +113,7 @@ func (o *ColorSetComponentRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorSetComponentRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorSetComponentRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -129,8 +129,8 @@ func (o *ColorSetComponentRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorSetComponentRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorSetComponentRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

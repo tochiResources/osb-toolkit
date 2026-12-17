@@ -30,7 +30,7 @@ inline std::string json(const SliderData& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("controlPoints", json(value.control_points));
-    add("curveType", sdk::detail::quote(value.curve_type));
+    add("curveType", sdk::detail::quote(sdk::to_string(value.curve_type)));
     add("pixelLength", sdk::detail::number(value.pixel_length));
     add("repeatCount", std::to_string(value.repeat_count));
     add("repeats", std::to_string(value.repeats));

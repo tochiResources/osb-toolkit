@@ -11,7 +11,7 @@
 | **fps** | **Double** | The frame rate (default &#x60;60&#x60;). | [optional] [default to null] |
 | **height** | **Integer** | The output height in pixels. | [default to null] |
 | **output** | **String** | The output video path. | [default to null] |
-| **pixelFormat** | **String** | The output pixel format (default &#x60;yuv420p&#x60;). | [optional] [default to null] |
+| **pixelFormat** | [**PixelFormat**](PixelFormat.md) | The output pixel format (default &#x60;yuv420p&#x60;). | [optional] [default to null] |
 | **resolutionX** | **Double** | The storyboard playfield width (default &#x60;640&#x60;). | [optional] [default to null] |
 | **resolutionY** | **Double** | The storyboard playfield height (default &#x60;480&#x60;). | [optional] [default to null] |
 | **resourceDir** | **String** | The directory textures are resolved against. | [default to null] |

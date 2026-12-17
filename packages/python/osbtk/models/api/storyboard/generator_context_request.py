@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.core.filesystem_context import FilesystemContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +29,7 @@ class GeneratorContextRequest(BaseModel):
     Configure generator context paths and metadata.
     """ # noqa: E501
     base_name: Optional[StrictStr] = Field(default=None, description="The script base identifier.", alias="baseName")
-    filesystem: Optional[StrictStr] = Field(default=None, description="The filesystem context (`native` or `memory`; default `native`).")
+    filesystem: Optional[FilesystemContext] = Field(default=None, description="The filesystem context (`native` or `memory`; default `native`).")
     height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard height in pixels (default `480`).")
     mapset_path: Optional[StrictStr] = Field(default=None, description="The mapset root directory.", alias="mapsetPath")
     multithreaded: Optional[StrictBool] = Field(default=None, description="Whether the effect is marked multithreaded.")

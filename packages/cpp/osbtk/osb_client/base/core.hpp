@@ -50,15 +50,6 @@ public:
     /// Check whether a rotated sprite's bounds intersect the screen.
     static bool in_screen_bounds(sdk::Vector2 position, sdk::Vector2 size, double rotation, sdk::Vector2 origin);
 
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    static Json math(const MathOptions& options);
-
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json math(T&& value);
-
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    static Json math(std::string name, std::optional<std::vector<std::string>> args);
-
     /// Return the native osbTK engine version string.
     static std::string version();
 
@@ -69,6 +60,629 @@ protected:
     static sdk::Client impl() { return sdk::Client(configuration()); }
 };
 inline CoreBase::~CoreBase() = default;
+
+/// The abstract stateless osb_client `Math` base client.
+class MathBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~MathBase() = 0;
+
+    /// The multiplier converting degrees to radians (PI / 180).
+    static constexpr double DEGREES_TO_RADIANS = 0.017453292519943295;
+
+    /// Euler's number, the base of the natural logarithm.
+    static constexpr double E = 2.718281828459045;
+
+    /// The ratio of a circle's circumference to its diameter.
+    static constexpr double PI = 3.141592653589793;
+
+    /// A right angle in radians (PI / 2).
+    static constexpr double PI_OVER_2 = 1.5707963267948966;
+
+    /// The multiplier converting radians to degrees (180 / PI).
+    static constexpr double RADIANS_TO_DEGREES = 57.29577951308232;
+
+    /// A full turn in radians (2 * PI).
+    static constexpr double TWO_PI = 6.283185307179586;
+    /// Return the absolute value.
+    static double abs(const MathAbsOptions& options);
+
+    /// Return the absolute value.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double abs(T&& value);
+
+    /// Return the arccosine in radians.
+    static double acos(const MathAcosOptions& options);
+
+    /// Return the arccosine in radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double acos(T&& value);
+
+    /// Return the arcsine in radians.
+    static double asin(const MathAsinOptions& options);
+
+    /// Return the arcsine in radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double asin(T&& value);
+
+    /// Return the arctangent in radians.
+    static double atan(const MathAtanOptions& options);
+
+    /// Return the arctangent in radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double atan(T&& value);
+
+    /// Return the four-quadrant arctangent of `y / x`.
+    static double atan2(const MathAtan2Options& options);
+
+    /// Return the four-quadrant arctangent of `y / x`.
+    static double atan2(double y, double x);
+
+    /// Return the center point of a 2D bounding box.
+    static sdk::Vector2 box_center(const MathBoxCenterOptions& options);
+
+    /// Return the center point of a 2D bounding box.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Box2, T>, int> = 0> static sdk::Vector2 box_center(T&& value);
+
+    /// Return whether a point lies inside or on a 2D bounding box.
+    static bool box_contains(const MathBoxContainsOptions& options);
+
+    /// Return whether a point lies inside or on a 2D bounding box.
+    static bool box_contains(sdk::Vector2 point, Box2 value);
+
+    /// Build a 2D bounding box from its center and size.
+    static sdk::Box2 box_from_center_size(const MathBoxFromCenterSizeOptions& options);
+
+    /// Build a 2D bounding box from its center and size.
+    static sdk::Box2 box_from_center_size(sdk::Vector2 center, sdk::Vector2 size);
+
+    /// Return the width and height of a 2D bounding box as a vector.
+    static sdk::Vector2 box_size(const MathBoxSizeOptions& options);
+
+    /// Return the width and height of a 2D bounding box as a vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Box2, T>, int> = 0> static sdk::Vector2 box_size(T&& value);
+
+    /// Round up to the nearest integer.
+    static double ceil(const MathCeilOptions& options);
+
+    /// Round up to the nearest integer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double ceil(T&& value);
+
+    /// Clamp a value to the inclusive range `min..=max`.
+    static double clamp(const MathClampOptions& options);
+
+    /// Clamp a value to the inclusive range `min..=max`.
+    static double clamp(double value, double min, double max);
+
+    /// Clamp a value to the interval `0.0..=1.0`.
+    static double clamp01(const MathClamp01Options& options);
+
+    /// Clamp a value to the interval `0.0..=1.0`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double clamp01(T&& value);
+
+    /// Build a color from hue/saturation/brightness/alpha components.
+    static Json color_from_hsb(const MathColorFromHsbOptions& options);
+
+    /// Build a color from hue/saturation/brightness/alpha components.
+    static Json color_from_hsb(double hue, double saturation, double brightness, double alpha);
+
+    /// Build a color from an HSL vector `[h, s, l, a]`.
+    static Json color_from_hsl(const MathColorFromHslOptions& options);
+
+    /// Build a color from an HSL vector `[h, s, l, a]`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int> = 0> static Json color_from_hsl(T&& value);
+
+    /// Linearly interpolate between two colors.
+    static Json color_lerp(const MathColorLerpOptions& options);
+
+    /// Linearly interpolate between two colors.
+    static Json color_lerp(sdk::Color4 a, sdk::Color4 b, double t);
+
+    /// Multiply a color RGB channels by a factor, preserving alpha.
+    static Json color_multiply_rgb(const MathColorMultiplyRgbOptions& options);
+
+    /// Multiply a color RGB channels by a factor, preserving alpha.
+    static Json color_multiply_rgb(sdk::Color4 color, double factor);
+
+    /// Return a named color from the OpenTK palette.
+    static Json color_named(const MathColorNamedOptions& options);
+
+    /// Return a named color from the OpenTK palette.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::ColorName, T>, int> = 0> static Json color_named(T&& value);
+
+    /// Convert a color to its HSL vector `[h, s, l, a]`.
+    static Json color_to_hsl(const MathColorToHslOptions& options);
+
+    /// Convert a color to its HSL vector `[h, s, l, a]`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json color_to_hsl(T&& value);
+
+    /// Convert a color to 8-bit RGBA channels.
+    static Json color_to_rgba8(const MathColorToRgba8Options& options);
+
+    /// Convert a color to 8-bit RGBA channels.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int> = 0> static Json color_to_rgba8(T&& value);
+
+    /// Return the cosine of an angle in radians.
+    static double cos(const MathCosOptions& options);
+
+    /// Return the cosine of an angle in radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double cos(T&& value);
+
+    /// Convert radians to degrees.
+    static double degrees(const MathDegreesOptions& options);
+
+    /// Convert radians to degrees.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double degrees(T&& value);
+
+    /// Return `e` raised to the value.
+    static double exp(const MathExpOptions& options);
+
+    /// Return `e` raised to the value.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double exp(T&& value);
+
+    /// Round down to the nearest integer.
+    static double floor(const MathFloorOptions& options);
+
+    /// Round down to the nearest integer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double floor(T&& value);
+
+    /// Return the Euclidean distance from the origin to the point `(a, b)`.
+    static double hypot(const MathHypotOptions& options);
+
+    /// Return the Euclidean distance from the origin to the point `(a, b)`.
+    static double hypot(double a, double b);
+
+    /// Linearly interpolate between two scalars by `t`.
+    static double lerp(const MathLerpOptions& options);
+
+    /// Linearly interpolate between two scalars by `t`.
+    static double lerp(double a, double b, double t);
+
+    /// Return the natural logarithm.
+    static double log(const MathLogOptions& options);
+
+    /// Return the natural logarithm.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double log(T&& value);
+
+    /// Return the base-10 logarithm.
+    static double log10(const MathLog10Options& options);
+
+    /// Return the base-10 logarithm.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double log10(T&& value);
+
+    /// Return the base-2 logarithm.
+    static double log2(const MathLog2Options& options);
+
+    /// Return the base-2 logarithm.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double log2(T&& value);
+
+    /// Remap a value from one range to another.
+    static double map_range(const MathMapRangeOptions& options);
+
+    /// Remap a value from one range to another.
+    static double map_range(double value, double in_min, double in_max, double out_min, double out_max);
+
+    /// Compute the determinant of a 4x4 matrix.
+    static double matrix_determinant(const MathMatrixDeterminantOptions& options);
+
+    /// Compute the determinant of a 4x4 matrix.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Matrix4, T>, int> = 0> static double matrix_determinant(T&& value);
+
+    /// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+    static Json matrix_from_euler(const MathMatrixFromEulerOptions& options);
+
+    /// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+    static Json matrix_from_euler(double x, double y, double z);
+
+    /// Convert a quaternion to a rotation matrix.
+    static Json matrix_from_quaternion(const MathMatrixFromQuaternionOptions& options);
+
+    /// Convert a quaternion to a rotation matrix.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int> = 0> static Json matrix_from_quaternion(T&& value);
+
+    /// Return the 4x4 identity matrix.
+    static Json matrix_identity();
+
+    /// Build a right-handed look-at view matrix.
+    static Json matrix_look_at(const MathMatrixLookAtOptions& options);
+
+    /// Build a right-handed look-at view matrix.
+    static Json matrix_look_at(sdk::Vector3 eye, sdk::Vector3 target, sdk::Vector3 up);
+
+    /// Multiply two 4x4 matrices.
+    static Json matrix_multiply(const MathMatrixMultiplyOptions& options);
+
+    /// Multiply two 4x4 matrices.
+    static Json matrix_multiply(Matrix4 a, Matrix4 b);
+
+    /// Build a right-handed orthographic projection matrix.
+    static Json matrix_orthographic(const MathMatrixOrthographicOptions& options);
+
+    /// Build a right-handed orthographic projection matrix.
+    static Json matrix_orthographic(double left, double right, double bottom, double top, double near, double far);
+
+    /// Build a right-handed perspective projection matrix.
+    static Json matrix_perspective(const MathMatrixPerspectiveOptions& options);
+
+    /// Build a right-handed perspective projection matrix.
+    static Json matrix_perspective(double fov_y, double aspect, double near, double far);
+
+    /// Build a rotation matrix around the X axis (radians).
+    static Json matrix_rotation_x(const MathMatrixRotationXOptions& options);
+
+    /// Build a rotation matrix around the X axis (radians).
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static Json matrix_rotation_x(T&& value);
+
+    /// Build a rotation matrix around the Y axis (radians).
+    static Json matrix_rotation_y(const MathMatrixRotationYOptions& options);
+
+    /// Build a rotation matrix around the Y axis (radians).
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static Json matrix_rotation_y(T&& value);
+
+    /// Build a rotation matrix around the Z axis (radians).
+    static Json matrix_rotation_z(const MathMatrixRotationZOptions& options);
+
+    /// Build a rotation matrix around the Z axis (radians).
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static Json matrix_rotation_z(T&& value);
+
+    /// Build a scale matrix.
+    static Json matrix_scale(const MathMatrixScaleOptions& options);
+
+    /// Build a scale matrix.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int> = 0> static Json matrix_scale(T&& value);
+
+    /// Project a 3D point through a 4x4 matrix.
+    static Json matrix_transform_point(const MathMatrixTransformPointOptions& options);
+
+    /// Project a 3D point through a 4x4 matrix.
+    static Json matrix_transform_point(Matrix4 matrix, sdk::Vector3 point);
+
+    /// Transform a 4D vector by a 4x4 matrix.
+    static Json matrix_transform_vector(const MathMatrixTransformVectorOptions& options);
+
+    /// Transform a 4D vector by a 4x4 matrix.
+    static Json matrix_transform_vector(Matrix4 matrix, sdk::Vector4 vector);
+
+    /// Build a translation matrix.
+    static Json matrix_translation(const MathMatrixTranslationOptions& options);
+
+    /// Build a translation matrix.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int> = 0> static Json matrix_translation(T&& value);
+
+    /// Transpose a 4x4 matrix.
+    static Json matrix_transpose(const MathMatrixTransposeOptions& options);
+
+    /// Transpose a 4x4 matrix.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Matrix4, T>, int> = 0> static Json matrix_transpose(T&& value);
+
+    /// Return the larger of two scalars.
+    static double max(const MathMaxOptions& options);
+
+    /// Return the larger of two scalars.
+    static double max(double a, double b);
+
+    /// Return the smaller of two scalars.
+    static double min(const MathMinOptions& options);
+
+    /// Return the smaller of two scalars.
+    static double min(double a, double b);
+
+    /// Raise `a` to the power `b`.
+    static double pow(const MathPowOptions& options);
+
+    /// Raise `a` to the power `b`.
+    static double pow(double a, double b);
+
+    /// Return the conjugate of a quaternion.
+    static Json quaternion_conjugate(const MathQuaternionConjugateOptions& options);
+
+    /// Return the conjugate of a quaternion.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int> = 0> static Json quaternion_conjugate(T&& value);
+
+    /// Compute the dot product of two quaternions.
+    static double quaternion_dot(const MathQuaternionDotOptions& options);
+
+    /// Compute the dot product of two quaternions.
+    static double quaternion_dot(Quaternion a, Quaternion b);
+
+    /// Build a quaternion from an axis and an angle (radians).
+    static Json quaternion_from_axis_angle(const MathQuaternionFromAxisAngleOptions& options);
+
+    /// Build a quaternion from an axis and an angle (radians).
+    static Json quaternion_from_axis_angle(sdk::Vector3 axis, double angle);
+
+    /// Build a quaternion from intrinsic XYZ Euler angles (radians).
+    static Json quaternion_from_euler(const MathQuaternionFromEulerOptions& options);
+
+    /// Build a quaternion from intrinsic XYZ Euler angles (radians).
+    static Json quaternion_from_euler(double x, double y, double z);
+
+    /// Return the identity quaternion.
+    static Json quaternion_identity();
+
+    /// Return the length of a quaternion.
+    static double quaternion_length(const MathQuaternionLengthOptions& options);
+
+    /// Return the length of a quaternion.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int> = 0> static double quaternion_length(T&& value);
+
+    /// Multiply two quaternions.
+    static Json quaternion_multiply(const MathQuaternionMultiplyOptions& options);
+
+    /// Multiply two quaternions.
+    static Json quaternion_multiply(Quaternion a, Quaternion b);
+
+    /// Normalize a quaternion to unit length.
+    static Json quaternion_normalize(const MathQuaternionNormalizeOptions& options);
+
+    /// Normalize a quaternion to unit length.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int> = 0> static Json quaternion_normalize(T&& value);
+
+    /// Rotate a 3D vector by a quaternion.
+    static Json quaternion_rotate_vector(const MathQuaternionRotateVectorOptions& options);
+
+    /// Rotate a 3D vector by a quaternion.
+    static Json quaternion_rotate_vector(Quaternion quaternion, sdk::Vector3 vector);
+
+    /// Spherically interpolate between two quaternions.
+    static Json quaternion_slerp(const MathQuaternionSlerpOptions& options);
+
+    /// Spherically interpolate between two quaternions.
+    static Json quaternion_slerp(Quaternion a, Quaternion b, double t);
+
+    /// Convert a quaternion to a rotation matrix.
+    static Json quaternion_to_matrix(const MathQuaternionToMatrixOptions& options);
+
+    /// Convert a quaternion to a rotation matrix.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int> = 0> static Json quaternion_to_matrix(T&& value);
+
+    /// Convert degrees to radians.
+    static double radians(const MathRadiansOptions& options);
+
+    /// Convert degrees to radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double radians(T&& value);
+
+    /// Round to the nearest integer.
+    static double round(const MathRoundOptions& options);
+
+    /// Round to the nearest integer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double round(T&& value);
+
+    /// Round a value to the requested number of decimal digits.
+    static double round_to(const MathRoundToOptions& options);
+
+    /// Round a value to the requested number of decimal digits.
+    static double round_to(double value, int digits);
+
+    /// Return the sign of a value (`-1`, `0` or `1`).
+    static double sign(const MathSignOptions& options);
+
+    /// Return the sign of a value (`-1`, `0` or `1`).
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double sign(T&& value);
+
+    /// Return the sine of an angle in radians.
+    static double sin(const MathSinOptions& options);
+
+    /// Return the sine of an angle in radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double sin(T&& value);
+
+    /// Evaluate a smooth Hermite interpolation between two edges.
+    static double smoothstep(const MathSmoothstepOptions& options);
+
+    /// Evaluate a smooth Hermite interpolation between two edges.
+    static double smoothstep(double edge0, double edge1, double x);
+
+    /// Return the square root.
+    static double sqrt(const MathSqrtOptions& options);
+
+    /// Return the square root.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double sqrt(T&& value);
+
+    /// Return the tangent of an angle in radians.
+    static double tan(const MathTanOptions& options);
+
+    /// Return the tangent of an angle in radians.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double tan(T&& value);
+
+    /// Truncate toward zero.
+    static double trunc(const MathTruncOptions& options);
+
+    /// Truncate toward zero.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double trunc(T&& value);
+
+    /// Add two 2D vectors.
+    static sdk::Vector2 vec2_add(const MathVec2AddOptions& options);
+
+    /// Add two 2D vectors.
+    static sdk::Vector2 vec2_add(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Return the distance between two 2D vectors.
+    static sdk::Vector2 vec2_distance(const MathVec2DistanceOptions& options);
+
+    /// Return the distance between two 2D vectors.
+    static sdk::Vector2 vec2_distance(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Compute the dot product of two 2D vectors.
+    static sdk::Vector2 vec2_dot(const MathVec2DotOptions& options);
+
+    /// Compute the dot product of two 2D vectors.
+    static sdk::Vector2 vec2_dot(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Return the length of a 2D vector.
+    static sdk::Vector2 vec2_length(const MathVec2LengthOptions& options);
+
+    /// Return the length of a 2D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int> = 0> static sdk::Vector2 vec2_length(T&& value);
+
+    /// Return the squared length of a 2D vector.
+    static sdk::Vector2 vec2_length_squared(const MathVec2LengthSquaredOptions& options);
+
+    /// Return the squared length of a 2D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int> = 0> static sdk::Vector2 vec2_length_squared(T&& value);
+
+    /// Linearly interpolate between two 2D vectors.
+    static sdk::Vector2 vec2_lerp(const MathVec2LerpOptions& options);
+
+    /// Linearly interpolate between two 2D vectors.
+    static sdk::Vector2 vec2_lerp(sdk::Vector2 a, sdk::Vector2 b, double t);
+
+    /// Return the component-wise maximum of two 2D vectors.
+    static sdk::Vector2 vec2_max(const MathVec2MaxOptions& options);
+
+    /// Return the component-wise maximum of two 2D vectors.
+    static sdk::Vector2 vec2_max(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Return the component-wise minimum of two 2D vectors.
+    static sdk::Vector2 vec2_min(const MathVec2MinOptions& options);
+
+    /// Return the component-wise minimum of two 2D vectors.
+    static sdk::Vector2 vec2_min(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Multiply two 2D vectors component-wise.
+    static sdk::Vector2 vec2_multiply(const MathVec2MultiplyOptions& options);
+
+    /// Multiply two 2D vectors component-wise.
+    static sdk::Vector2 vec2_multiply(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Negate a 2D vector.
+    static sdk::Vector2 vec2_negate(const MathVec2NegateOptions& options);
+
+    /// Negate a 2D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int> = 0> static sdk::Vector2 vec2_negate(T&& value);
+
+    /// Normalize a 2D vector to unit length.
+    static sdk::Vector2 vec2_normalize(const MathVec2NormalizeOptions& options);
+
+    /// Normalize a 2D vector to unit length.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int> = 0> static sdk::Vector2 vec2_normalize(T&& value);
+
+    /// Return a 2D vector rotated 90 degrees counter-clockwise.
+    static sdk::Vector2 vec2_perpendicular(const MathVec2PerpendicularOptions& options);
+
+    /// Return a 2D vector rotated 90 degrees counter-clockwise.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int> = 0> static sdk::Vector2 vec2_perpendicular(T&& value);
+
+    /// Reflect a 2D vector about a normal.
+    static sdk::Vector2 vec2_reflect(const MathVec2ReflectOptions& options);
+
+    /// Reflect a 2D vector about a normal.
+    static sdk::Vector2 vec2_reflect(sdk::Vector2 vector, sdk::Vector2 normal);
+
+    /// Scale a 2D vector by a scalar.
+    static sdk::Vector2 vec2_scale(const MathVec2ScaleOptions& options);
+
+    /// Scale a 2D vector by a scalar.
+    static sdk::Vector2 vec2_scale(sdk::Vector2 value, double factor);
+
+    /// Subtract two 2D vectors.
+    static sdk::Vector2 vec2_subtract(const MathVec2SubtractOptions& options);
+
+    /// Subtract two 2D vectors.
+    static sdk::Vector2 vec2_subtract(sdk::Vector2 a, sdk::Vector2 b);
+
+    /// Add two 3D vectors.
+    static Json vec3_add(const MathVec3AddOptions& options);
+
+    /// Add two 3D vectors.
+    static Json vec3_add(sdk::Vector3 a, sdk::Vector3 b);
+
+    /// Compute the cross product of two 3D vectors.
+    static Json vec3_cross(const MathVec3CrossOptions& options);
+
+    /// Compute the cross product of two 3D vectors.
+    static Json vec3_cross(sdk::Vector3 a, sdk::Vector3 b);
+
+    /// Compute the dot product of two 3D vectors.
+    static Json vec3_dot(const MathVec3DotOptions& options);
+
+    /// Compute the dot product of two 3D vectors.
+    static Json vec3_dot(sdk::Vector3 a, sdk::Vector3 b);
+
+    /// Return the length of a 3D vector.
+    static Json vec3_length(const MathVec3LengthOptions& options);
+
+    /// Return the length of a 3D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int> = 0> static Json vec3_length(T&& value);
+
+    /// Linearly interpolate between two 3D vectors.
+    static Json vec3_lerp(const MathVec3LerpOptions& options);
+
+    /// Linearly interpolate between two 3D vectors.
+    static Json vec3_lerp(sdk::Vector3 a, sdk::Vector3 b, double t);
+
+    /// Multiply two 3D vectors component-wise.
+    static Json vec3_multiply(const MathVec3MultiplyOptions& options);
+
+    /// Multiply two 3D vectors component-wise.
+    static Json vec3_multiply(sdk::Vector3 a, sdk::Vector3 b);
+
+    /// Negate a 3D vector.
+    static Json vec3_negate(const MathVec3NegateOptions& options);
+
+    /// Negate a 3D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int> = 0> static Json vec3_negate(T&& value);
+
+    /// Normalize a 3D vector to unit length.
+    static Json vec3_normalize(const MathVec3NormalizeOptions& options);
+
+    /// Normalize a 3D vector to unit length.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int> = 0> static Json vec3_normalize(T&& value);
+
+    /// Scale a 3D vector by a scalar.
+    static Json vec3_scale(const MathVec3ScaleOptions& options);
+
+    /// Scale a 3D vector by a scalar.
+    static Json vec3_scale(sdk::Vector3 value, double factor);
+
+    /// Subtract two 3D vectors.
+    static Json vec3_subtract(const MathVec3SubtractOptions& options);
+
+    /// Subtract two 3D vectors.
+    static Json vec3_subtract(sdk::Vector3 a, sdk::Vector3 b);
+
+    /// Return the XY components of a 3D vector.
+    static Json vec3_xy(const MathVec3XyOptions& options);
+
+    /// Return the XY components of a 3D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int> = 0> static Json vec3_xy(T&& value);
+
+    /// Add two 4D vectors.
+    static Json vec4_add(const MathVec4AddOptions& options);
+
+    /// Add two 4D vectors.
+    static Json vec4_add(sdk::Vector4 a, sdk::Vector4 b);
+
+    /// Compute the dot product of two 4D vectors.
+    static Json vec4_dot(const MathVec4DotOptions& options);
+
+    /// Compute the dot product of two 4D vectors.
+    static Json vec4_dot(sdk::Vector4 a, sdk::Vector4 b);
+
+    /// Return the length of a 4D vector.
+    static Json vec4_length(const MathVec4LengthOptions& options);
+
+    /// Return the length of a 4D vector.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int> = 0> static Json vec4_length(T&& value);
+
+    /// Normalize a 4D vector to unit length.
+    static Json vec4_normalize(const MathVec4NormalizeOptions& options);
+
+    /// Normalize a 4D vector to unit length.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int> = 0> static Json vec4_normalize(T&& value);
+
+    /// Scale a 4D vector by a scalar.
+    static Json vec4_scale(const MathVec4ScaleOptions& options);
+
+    /// Scale a 4D vector by a scalar.
+    static Json vec4_scale(sdk::Vector4 value, double factor);
+
+    /// Subtract two 4D vectors.
+    static Json vec4_subtract(const MathVec4SubtractOptions& options);
+
+    /// Subtract two 4D vectors.
+    static Json vec4_subtract(sdk::Vector4 a, sdk::Vector4 b);
+
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline MathBase::~MathBase() = default;
 
 /// The abstract stateless osb_client `Origin` base client.
 class OriginBase {

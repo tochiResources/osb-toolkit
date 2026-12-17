@@ -6,7 +6,9 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.KeyframeAPI;
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.KeyframeAlignKeyframesRequest;
 import moe.tochi.osbtk.model.KeyframeEaseKeyframesRequest;
@@ -29,6 +31,7 @@ import moe.tochi.osbtk.model.KeyframeTransformValue;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.Vector3;
+import moe.tochi.osbtk.model.Vector4;
 import moe.tochi.osbtk.client.HelperOptions;
 import moe.tochi.osbtk.client.KeyframeAlignKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeEaseKeyframesOptions;
@@ -302,7 +305,7 @@ public abstract class Keyframe {
      *
      * @return The flattened keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(ChannelAxis axis) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).build());
     }
 
@@ -314,7 +317,7 @@ public abstract class Keyframe {
      *
      * @return The flattened keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(ChannelAxis axis, Channel2d channel) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).build());
     }
 
@@ -327,7 +330,7 @@ public abstract class Keyframe {
      *
      * @return The flattened keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).build());
     }
 
@@ -341,7 +344,7 @@ public abstract class Keyframe {
      *
      * @return The flattened keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -356,7 +359,7 @@ public abstract class Keyframe {
      *
      * @return The flattened keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).mode(mode).build());
     }
 
@@ -372,7 +375,7 @@ public abstract class Keyframe {
      *
      * @return The flattened keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode, Double value) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).mode(mode).value(value).build());
     }
 
@@ -615,7 +618,7 @@ public abstract class Keyframe {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(ChannelAxis axis) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).build());
     }
 
@@ -627,7 +630,7 @@ public abstract class Keyframe {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(ChannelAxis axis, Channel2d channel) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).build());
     }
 
@@ -640,7 +643,7 @@ public abstract class Keyframe {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).build());
     }
 
@@ -654,7 +657,7 @@ public abstract class Keyframe {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -669,7 +672,7 @@ public abstract class Keyframe {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double pivot) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double pivot) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).pivot(pivot).build());
     }
 
@@ -902,7 +905,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).build());
     }
 
@@ -914,7 +917,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).build());
     }
 
@@ -927,7 +930,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).build());
     }
 
@@ -941,7 +944,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -956,7 +959,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).build());
     }
 
@@ -972,7 +975,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).build());
     }
 
@@ -989,7 +992,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).seed(seed).build());
     }
 
@@ -1007,7 +1010,7 @@ public abstract class Keyframe {
      *
      * @return The randomized keyframe channel or command list
      */
-    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).seed(seed).step(step).build());
     }
 
@@ -1428,7 +1431,7 @@ public abstract class Keyframe {
      *
      * @return The seeded scattered 3D points
      */
-    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, Vector4 max) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).build());
     }
 
@@ -1441,7 +1444,7 @@ public abstract class Keyframe {
      *
      * @return The seeded scattered 3D points
      */
-    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, Vector4 max, Vector4 min) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).build());
     }
 
@@ -1455,7 +1458,7 @@ public abstract class Keyframe {
      *
      * @return The seeded scattered 3D points
      */
-    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, Vector4 max, Vector4 min, Long seed) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).seed(seed).build());
     }
 
@@ -1470,7 +1473,7 @@ public abstract class Keyframe {
      *
      * @return The seeded scattered 3D points
      */
-    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed, Double spread) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, Vector4 max, Vector4 min, Long seed, Double spread) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).seed(seed).spread(spread).build());
     }
 

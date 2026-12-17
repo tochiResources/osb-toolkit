@@ -29,6 +29,7 @@
 - [BoolResult](./BoolResult.md)
 - [BooleanOperation](./BooleanOperation.md)
 - [BooleanRequest](./BooleanRequest.md)
+- [Box2Result](./Box2Result.md)
 - [Box2](./Box2.md)
 - [Camera2dStateRequest](./Camera2dStateRequest.md)
 - [Camera2dState](./Camera2dState.md)
@@ -42,11 +43,13 @@
 - [Camera3dToScreenSpaceRequest](./Camera3dToScreenSpaceRequest.md)
 - [Camera3d](./Camera3d.md)
 - [Channel2d](./Channel2d.md)
+- [ChannelAxis](./ChannelAxis.md)
 - [ChannelKeyframe](./ChannelKeyframe.md)
 - [ChannelResult](./ChannelResult.md)
 - [Color4](./Color4.md)
 - [ColorAdjustHueRequest](./ColorAdjustHueRequest.md)
 - [ColorApplyChannelRequest](./ColorApplyChannelRequest.md)
+- [ColorApplyOp](./ColorApplyOp.md)
 - [ColorApplyRequest](./ColorApplyRequest.md)
 - [ColorComplementRequest](./ColorComplementRequest.md)
 - [ColorDarkenRequest](./ColorDarkenRequest.md)
@@ -61,6 +64,7 @@
 - [ColorInvertRequest](./ColorInvertRequest.md)
 - [ColorLightenRequest](./ColorLightenRequest.md)
 - [ColorMixRequest](./ColorMixRequest.md)
+- [ColorName](./ColorName.md)
 - [ColorOffsetChannelRequest](./ColorOffsetChannelRequest.md)
 - [ColorOffsetRequest](./ColorOffsetRequest.md)
 - [ColorOpacifyRequest](./ColorOpacifyRequest.md)
@@ -73,6 +77,7 @@
 - [ColorScaleRequest](./ColorScaleRequest.md)
 - [ColorSetComponentRequest](./ColorSetComponentRequest.md)
 - [ColorShadeRequest](./ColorShadeRequest.md)
+- [ColorSpace](./ColorSpace.md)
 - [ColorStop](./ColorStop.md)
 - [ColorTintRequest](./ColorTintRequest.md)
 - [ColorToSpaceRequest](./ColorToSpaceRequest.md)
@@ -92,6 +97,7 @@
 - [CommandQuantizeCommandsRequest](./CommandQuantizeCommandsRequest.md)
 - [CommandRandomizeCommandsRequest](./CommandRandomizeCommandsRequest.md)
 - [CommandRemoveCommandsRequest](./CommandRemoveCommandsRequest.md)
+- [CommandRequestKind](./CommandRequestKind.md)
 - [CommandRequest](./CommandRequest.md)
 - [CommandReverseCommandsRequest](./CommandReverseCommandsRequest.md)
 - [CommandScaleCommandsRequest](./CommandScaleCommandsRequest.md)
@@ -157,8 +163,10 @@
 - [FftFrequencyRequest](./FftFrequencyRequest.md)
 - [FftRequest](./FftRequest.md)
 - [FftResult](./FftResult.md)
+- [FilesystemContext](./FilesystemContext.md)
 - [FitRequest](./FitRequest.md)
 - [FitResult](./FitResult.md)
+- [FlattenMode](./FlattenMode.md)
 - [FrameIndexResult](./FrameIndexResult.md)
 - [FrameResult](./FrameResult.md)
 - [GeneratedSpriteOutput](./GeneratedSpriteOutput.md)
@@ -261,8 +269,105 @@
 - [LoopDetectionOutput](./LoopDetectionOutput.md)
 - [LoopSample](./LoopSample.md)
 - [Mapset](./Mapset.md)
-- [MathRequest](./MathRequest.md)
-- [MathResult](./MathResult.md)
+- [MathAbsRequest](./MathAbsRequest.md)
+- [MathAcosRequest](./MathAcosRequest.md)
+- [MathAsinRequest](./MathAsinRequest.md)
+- [MathAtan2Request](./MathAtan2Request.md)
+- [MathAtanRequest](./MathAtanRequest.md)
+- [MathBoxCenterRequest](./MathBoxCenterRequest.md)
+- [MathBoxContainsRequest](./MathBoxContainsRequest.md)
+- [MathBoxFromCenterSizeRequest](./MathBoxFromCenterSizeRequest.md)
+- [MathBoxSizeRequest](./MathBoxSizeRequest.md)
+- [MathCeilRequest](./MathCeilRequest.md)
+- [MathClamp01Request](./MathClamp01Request.md)
+- [MathClampRequest](./MathClampRequest.md)
+- [MathColorFromHsbRequest](./MathColorFromHsbRequest.md)
+- [MathColorFromHslRequest](./MathColorFromHslRequest.md)
+- [MathColorLerpRequest](./MathColorLerpRequest.md)
+- [MathColorMultiplyRgbRequest](./MathColorMultiplyRgbRequest.md)
+- [MathColorNamedRequest](./MathColorNamedRequest.md)
+- [MathColorToHslRequest](./MathColorToHslRequest.md)
+- [MathColorToRgba8Request](./MathColorToRgba8Request.md)
+- [MathCosRequest](./MathCosRequest.md)
+- [MathDegreesRequest](./MathDegreesRequest.md)
+- [MathExpRequest](./MathExpRequest.md)
+- [MathFloorRequest](./MathFloorRequest.md)
+- [MathHypotRequest](./MathHypotRequest.md)
+- [MathLerpRequest](./MathLerpRequest.md)
+- [MathLog10Request](./MathLog10Request.md)
+- [MathLog2Request](./MathLog2Request.md)
+- [MathLogRequest](./MathLogRequest.md)
+- [MathMapRangeRequest](./MathMapRangeRequest.md)
+- [MathMatrixDeterminantRequest](./MathMatrixDeterminantRequest.md)
+- [MathMatrixFromEulerRequest](./MathMatrixFromEulerRequest.md)
+- [MathMatrixFromQuaternionRequest](./MathMatrixFromQuaternionRequest.md)
+- [MathMatrixLookAtRequest](./MathMatrixLookAtRequest.md)
+- [MathMatrixMultiplyRequest](./MathMatrixMultiplyRequest.md)
+- [MathMatrixOrthographicRequest](./MathMatrixOrthographicRequest.md)
+- [MathMatrixPerspectiveRequest](./MathMatrixPerspectiveRequest.md)
+- [MathMatrixRotationXRequest](./MathMatrixRotationXRequest.md)
+- [MathMatrixRotationYRequest](./MathMatrixRotationYRequest.md)
+- [MathMatrixRotationZRequest](./MathMatrixRotationZRequest.md)
+- [MathMatrixScaleRequest](./MathMatrixScaleRequest.md)
+- [MathMatrixTransformPointRequest](./MathMatrixTransformPointRequest.md)
+- [MathMatrixTransformVectorRequest](./MathMatrixTransformVectorRequest.md)
+- [MathMatrixTranslationRequest](./MathMatrixTranslationRequest.md)
+- [MathMatrixTransposeRequest](./MathMatrixTransposeRequest.md)
+- [MathMaxRequest](./MathMaxRequest.md)
+- [MathMinRequest](./MathMinRequest.md)
+- [MathPowRequest](./MathPowRequest.md)
+- [MathQuaternionConjugateRequest](./MathQuaternionConjugateRequest.md)
+- [MathQuaternionDotRequest](./MathQuaternionDotRequest.md)
+- [MathQuaternionFromAxisAngleRequest](./MathQuaternionFromAxisAngleRequest.md)
+- [MathQuaternionFromEulerRequest](./MathQuaternionFromEulerRequest.md)
+- [MathQuaternionLengthRequest](./MathQuaternionLengthRequest.md)
+- [MathQuaternionMultiplyRequest](./MathQuaternionMultiplyRequest.md)
+- [MathQuaternionNormalizeRequest](./MathQuaternionNormalizeRequest.md)
+- [MathQuaternionRotateVectorRequest](./MathQuaternionRotateVectorRequest.md)
+- [MathQuaternionSlerpRequest](./MathQuaternionSlerpRequest.md)
+- [MathQuaternionToMatrixRequest](./MathQuaternionToMatrixRequest.md)
+- [MathRadiansRequest](./MathRadiansRequest.md)
+- [MathRoundRequest](./MathRoundRequest.md)
+- [MathRoundToRequest](./MathRoundToRequest.md)
+- [MathSignRequest](./MathSignRequest.md)
+- [MathSinRequest](./MathSinRequest.md)
+- [MathSmoothstepRequest](./MathSmoothstepRequest.md)
+- [MathSqrtRequest](./MathSqrtRequest.md)
+- [MathTanRequest](./MathTanRequest.md)
+- [MathTruncRequest](./MathTruncRequest.md)
+- [MathVec2AddRequest](./MathVec2AddRequest.md)
+- [MathVec2DistanceRequest](./MathVec2DistanceRequest.md)
+- [MathVec2DotRequest](./MathVec2DotRequest.md)
+- [MathVec2LengthRequest](./MathVec2LengthRequest.md)
+- [MathVec2LengthSquaredRequest](./MathVec2LengthSquaredRequest.md)
+- [MathVec2LerpRequest](./MathVec2LerpRequest.md)
+- [MathVec2MaxRequest](./MathVec2MaxRequest.md)
+- [MathVec2MinRequest](./MathVec2MinRequest.md)
+- [MathVec2MultiplyRequest](./MathVec2MultiplyRequest.md)
+- [MathVec2NegateRequest](./MathVec2NegateRequest.md)
+- [MathVec2NormalizeRequest](./MathVec2NormalizeRequest.md)
+- [MathVec2PerpendicularRequest](./MathVec2PerpendicularRequest.md)
+- [MathVec2ReflectRequest](./MathVec2ReflectRequest.md)
+- [MathVec2ScaleRequest](./MathVec2ScaleRequest.md)
+- [MathVec2SubtractRequest](./MathVec2SubtractRequest.md)
+- [MathVec3AddRequest](./MathVec3AddRequest.md)
+- [MathVec3CrossRequest](./MathVec3CrossRequest.md)
+- [MathVec3DotRequest](./MathVec3DotRequest.md)
+- [MathVec3LengthRequest](./MathVec3LengthRequest.md)
+- [MathVec3LerpRequest](./MathVec3LerpRequest.md)
+- [MathVec3MultiplyRequest](./MathVec3MultiplyRequest.md)
+- [MathVec3NegateRequest](./MathVec3NegateRequest.md)
+- [MathVec3NormalizeRequest](./MathVec3NormalizeRequest.md)
+- [MathVec3ScaleRequest](./MathVec3ScaleRequest.md)
+- [MathVec3SubtractRequest](./MathVec3SubtractRequest.md)
+- [MathVec3XyRequest](./MathVec3XyRequest.md)
+- [MathVec4AddRequest](./MathVec4AddRequest.md)
+- [MathVec4DotRequest](./MathVec4DotRequest.md)
+- [MathVec4LengthRequest](./MathVec4LengthRequest.md)
+- [MathVec4NormalizeRequest](./MathVec4NormalizeRequest.md)
+- [MathVec4ScaleRequest](./MathVec4ScaleRequest.md)
+- [MathVec4SubtractRequest](./MathVec4SubtractRequest.md)
+- [Matrix4Result](./Matrix4Result.md)
 - [Matrix4](./Matrix4.md)
 - [MediaInfo](./MediaInfo.md)
 - [Mesh2dCreateRequest](./Mesh2dCreateRequest.md)
@@ -324,15 +429,19 @@
 - [ParseOsbResult](./ParseOsbResult.md)
 - [PathRequest](./PathRequest.md)
 - [PatternFill](./PatternFill.md)
+- [PixelFormat](./PixelFormat.md)
 - [PlacedGlyphOutput](./PlacedGlyphOutput.md)
 - [PointListResult](./PointListResult.md)
 - [ProjectionContext](./ProjectionContext.md)
+- [QuaternionResult](./QuaternionResult.md)
+- [Quaternion](./Quaternion.md)
 - [RandomIntRequest](./RandomIntRequest.md)
 - [RandomRequest](./RandomRequest.md)
 - [RandomResult](./RandomResult.md)
 - [RandomSeedRequest](./RandomSeedRequest.md)
 - [RenderShapesRequest](./RenderShapesRequest.md)
 - [ResolvedSpriteOutput](./ResolvedSpriteOutput.md)
+- [RgbaColorResult](./RgbaColorResult.md)
 - [RgbaColor](./RgbaColor.md)
 - [SampleExcludeRequest](./SampleExcludeRequest.md)
 - [SampleHandleRequest](./SampleHandleRequest.md)
@@ -367,6 +476,7 @@
 - [ShapePatternKind](./ShapePatternKind.md)
 - [Shape](./Shape.md)
 - [SimplifyRequest](./SimplifyRequest.md)
+- [SliderCurveType](./SliderCurveType.md)
 - [SliderData](./SliderData.md)
 - [SorterType](./SorterType.md)
 - [Sprite2dCreateRequest](./Sprite2dCreateRequest.md)
@@ -471,8 +581,10 @@
 - [Vector3ListResult](./Vector3ListResult.md)
 - [Vector3Result](./Vector3Result.md)
 - [Vector3](./Vector3.md)
+- [Vector4Result](./Vector4Result.md)
 - [Vector4](./Vector4.md)
 - [VersionResult](./VersionResult.md)
+- [VideoCodec](./VideoCodec.md)
 - [WorldAddCameraRequest](./WorldAddCameraRequest.md)
 - [WorldAddSceneRequest](./WorldAddSceneRequest.md)
 - [WorldAddTimelineRequest](./WorldAddTimelineRequest.md)
@@ -649,7 +761,106 @@ directly (shown as `—`).
 | [`Line3dExCreateRequest`](./Line3dExCreateRequest.md) | `Line3dExCreateOptions` | [`Line3d`](../libraries/Line3d.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`LoopDetectRequest`](./LoopDetectRequest.md) | `LoopDetectOptions` | [`Loop`](../libraries/Loop.md) |
-| [`MathRequest`](./MathRequest.md) | `MathOptions` | [`Core`](../core/Core.md) |
+| [`MathAbsRequest`](./MathAbsRequest.md) | `MathAbsOptions` | [`Math`](../core/Math.md) |
+| [`MathAcosRequest`](./MathAcosRequest.md) | `MathAcosOptions` | [`Math`](../core/Math.md) |
+| [`MathAsinRequest`](./MathAsinRequest.md) | `MathAsinOptions` | [`Math`](../core/Math.md) |
+| [`MathAtan2Request`](./MathAtan2Request.md) | `MathAtan2Options` | [`Math`](../core/Math.md) |
+| [`MathAtanRequest`](./MathAtanRequest.md) | `MathAtanOptions` | [`Math`](../core/Math.md) |
+| [`MathBoxCenterRequest`](./MathBoxCenterRequest.md) | `MathBoxCenterOptions` | [`Math`](../core/Math.md) |
+| [`MathBoxContainsRequest`](./MathBoxContainsRequest.md) | `MathBoxContainsOptions` | [`Math`](../core/Math.md) |
+| [`MathBoxFromCenterSizeRequest`](./MathBoxFromCenterSizeRequest.md) | `MathBoxFromCenterSizeOptions` | [`Math`](../core/Math.md) |
+| [`MathBoxSizeRequest`](./MathBoxSizeRequest.md) | `MathBoxSizeOptions` | [`Math`](../core/Math.md) |
+| [`MathCeilRequest`](./MathCeilRequest.md) | `MathCeilOptions` | [`Math`](../core/Math.md) |
+| [`MathClamp01Request`](./MathClamp01Request.md) | `MathClamp01Options` | [`Math`](../core/Math.md) |
+| [`MathClampRequest`](./MathClampRequest.md) | `MathClampOptions` | [`Math`](../core/Math.md) |
+| [`MathColorFromHsbRequest`](./MathColorFromHsbRequest.md) | `MathColorFromHsbOptions` | [`Math`](../core/Math.md) |
+| [`MathColorFromHslRequest`](./MathColorFromHslRequest.md) | `MathColorFromHslOptions` | [`Math`](../core/Math.md) |
+| [`MathColorLerpRequest`](./MathColorLerpRequest.md) | `MathColorLerpOptions` | [`Math`](../core/Math.md) |
+| [`MathColorMultiplyRgbRequest`](./MathColorMultiplyRgbRequest.md) | `MathColorMultiplyRgbOptions` | [`Math`](../core/Math.md) |
+| [`MathColorNamedRequest`](./MathColorNamedRequest.md) | `MathColorNamedOptions` | [`Math`](../core/Math.md) |
+| [`MathColorToHslRequest`](./MathColorToHslRequest.md) | `MathColorToHslOptions` | [`Math`](../core/Math.md) |
+| [`MathColorToRgba8Request`](./MathColorToRgba8Request.md) | `MathColorToRgba8Options` | [`Math`](../core/Math.md) |
+| [`MathCosRequest`](./MathCosRequest.md) | `MathCosOptions` | [`Math`](../core/Math.md) |
+| [`MathDegreesRequest`](./MathDegreesRequest.md) | `MathDegreesOptions` | [`Math`](../core/Math.md) |
+| [`MathExpRequest`](./MathExpRequest.md) | `MathExpOptions` | [`Math`](../core/Math.md) |
+| [`MathFloorRequest`](./MathFloorRequest.md) | `MathFloorOptions` | [`Math`](../core/Math.md) |
+| [`MathHypotRequest`](./MathHypotRequest.md) | `MathHypotOptions` | [`Math`](../core/Math.md) |
+| [`MathLerpRequest`](./MathLerpRequest.md) | `MathLerpOptions` | [`Math`](../core/Math.md) |
+| [`MathLog10Request`](./MathLog10Request.md) | `MathLog10Options` | [`Math`](../core/Math.md) |
+| [`MathLog2Request`](./MathLog2Request.md) | `MathLog2Options` | [`Math`](../core/Math.md) |
+| [`MathLogRequest`](./MathLogRequest.md) | `MathLogOptions` | [`Math`](../core/Math.md) |
+| [`MathMapRangeRequest`](./MathMapRangeRequest.md) | `MathMapRangeOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixDeterminantRequest`](./MathMatrixDeterminantRequest.md) | `MathMatrixDeterminantOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixFromEulerRequest`](./MathMatrixFromEulerRequest.md) | `MathMatrixFromEulerOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixFromQuaternionRequest`](./MathMatrixFromQuaternionRequest.md) | `MathMatrixFromQuaternionOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixIdentityRequest`](./MathMatrixIdentityRequest.md) | — | [`Math`](../core/Math.md) |
+| [`MathMatrixLookAtRequest`](./MathMatrixLookAtRequest.md) | `MathMatrixLookAtOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixMultiplyRequest`](./MathMatrixMultiplyRequest.md) | `MathMatrixMultiplyOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixOrthographicRequest`](./MathMatrixOrthographicRequest.md) | `MathMatrixOrthographicOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixPerspectiveRequest`](./MathMatrixPerspectiveRequest.md) | `MathMatrixPerspectiveOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixRotationXRequest`](./MathMatrixRotationXRequest.md) | `MathMatrixRotationXOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixRotationYRequest`](./MathMatrixRotationYRequest.md) | `MathMatrixRotationYOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixRotationZRequest`](./MathMatrixRotationZRequest.md) | `MathMatrixRotationZOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixScaleRequest`](./MathMatrixScaleRequest.md) | `MathMatrixScaleOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixTransformPointRequest`](./MathMatrixTransformPointRequest.md) | `MathMatrixTransformPointOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixTransformVectorRequest`](./MathMatrixTransformVectorRequest.md) | `MathMatrixTransformVectorOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixTranslationRequest`](./MathMatrixTranslationRequest.md) | `MathMatrixTranslationOptions` | [`Math`](../core/Math.md) |
+| [`MathMatrixTransposeRequest`](./MathMatrixTransposeRequest.md) | `MathMatrixTransposeOptions` | [`Math`](../core/Math.md) |
+| [`MathMaxRequest`](./MathMaxRequest.md) | `MathMaxOptions` | [`Math`](../core/Math.md) |
+| [`MathMinRequest`](./MathMinRequest.md) | `MathMinOptions` | [`Math`](../core/Math.md) |
+| [`MathPowRequest`](./MathPowRequest.md) | `MathPowOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionConjugateRequest`](./MathQuaternionConjugateRequest.md) | `MathQuaternionConjugateOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionDotRequest`](./MathQuaternionDotRequest.md) | `MathQuaternionDotOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionFromAxisAngleRequest`](./MathQuaternionFromAxisAngleRequest.md) | `MathQuaternionFromAxisAngleOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionFromEulerRequest`](./MathQuaternionFromEulerRequest.md) | `MathQuaternionFromEulerOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionIdentityRequest`](./MathQuaternionIdentityRequest.md) | — | [`Math`](../core/Math.md) |
+| [`MathQuaternionLengthRequest`](./MathQuaternionLengthRequest.md) | `MathQuaternionLengthOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionMultiplyRequest`](./MathQuaternionMultiplyRequest.md) | `MathQuaternionMultiplyOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionNormalizeRequest`](./MathQuaternionNormalizeRequest.md) | `MathQuaternionNormalizeOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionRotateVectorRequest`](./MathQuaternionRotateVectorRequest.md) | `MathQuaternionRotateVectorOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionSlerpRequest`](./MathQuaternionSlerpRequest.md) | `MathQuaternionSlerpOptions` | [`Math`](../core/Math.md) |
+| [`MathQuaternionToMatrixRequest`](./MathQuaternionToMatrixRequest.md) | `MathQuaternionToMatrixOptions` | [`Math`](../core/Math.md) |
+| [`MathRadiansRequest`](./MathRadiansRequest.md) | `MathRadiansOptions` | [`Math`](../core/Math.md) |
+| [`MathRoundRequest`](./MathRoundRequest.md) | `MathRoundOptions` | [`Math`](../core/Math.md) |
+| [`MathRoundToRequest`](./MathRoundToRequest.md) | `MathRoundToOptions` | [`Math`](../core/Math.md) |
+| [`MathSignRequest`](./MathSignRequest.md) | `MathSignOptions` | [`Math`](../core/Math.md) |
+| [`MathSinRequest`](./MathSinRequest.md) | `MathSinOptions` | [`Math`](../core/Math.md) |
+| [`MathSmoothstepRequest`](./MathSmoothstepRequest.md) | `MathSmoothstepOptions` | [`Math`](../core/Math.md) |
+| [`MathSqrtRequest`](./MathSqrtRequest.md) | `MathSqrtOptions` | [`Math`](../core/Math.md) |
+| [`MathTanRequest`](./MathTanRequest.md) | `MathTanOptions` | [`Math`](../core/Math.md) |
+| [`MathTruncRequest`](./MathTruncRequest.md) | `MathTruncOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2AddRequest`](./MathVec2AddRequest.md) | `MathVec2AddOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2DistanceRequest`](./MathVec2DistanceRequest.md) | `MathVec2DistanceOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2DotRequest`](./MathVec2DotRequest.md) | `MathVec2DotOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2LengthRequest`](./MathVec2LengthRequest.md) | `MathVec2LengthOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2LengthSquaredRequest`](./MathVec2LengthSquaredRequest.md) | `MathVec2LengthSquaredOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2LerpRequest`](./MathVec2LerpRequest.md) | `MathVec2LerpOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2MaxRequest`](./MathVec2MaxRequest.md) | `MathVec2MaxOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2MinRequest`](./MathVec2MinRequest.md) | `MathVec2MinOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2MultiplyRequest`](./MathVec2MultiplyRequest.md) | `MathVec2MultiplyOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2NegateRequest`](./MathVec2NegateRequest.md) | `MathVec2NegateOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2NormalizeRequest`](./MathVec2NormalizeRequest.md) | `MathVec2NormalizeOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2PerpendicularRequest`](./MathVec2PerpendicularRequest.md) | `MathVec2PerpendicularOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2ReflectRequest`](./MathVec2ReflectRequest.md) | `MathVec2ReflectOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2ScaleRequest`](./MathVec2ScaleRequest.md) | `MathVec2ScaleOptions` | [`Math`](../core/Math.md) |
+| [`MathVec2SubtractRequest`](./MathVec2SubtractRequest.md) | `MathVec2SubtractOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3AddRequest`](./MathVec3AddRequest.md) | `MathVec3AddOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3CrossRequest`](./MathVec3CrossRequest.md) | `MathVec3CrossOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3DotRequest`](./MathVec3DotRequest.md) | `MathVec3DotOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3LengthRequest`](./MathVec3LengthRequest.md) | `MathVec3LengthOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3LerpRequest`](./MathVec3LerpRequest.md) | `MathVec3LerpOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3MultiplyRequest`](./MathVec3MultiplyRequest.md) | `MathVec3MultiplyOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3NegateRequest`](./MathVec3NegateRequest.md) | `MathVec3NegateOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3NormalizeRequest`](./MathVec3NormalizeRequest.md) | `MathVec3NormalizeOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3ScaleRequest`](./MathVec3ScaleRequest.md) | `MathVec3ScaleOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3SubtractRequest`](./MathVec3SubtractRequest.md) | `MathVec3SubtractOptions` | [`Math`](../core/Math.md) |
+| [`MathVec3XyRequest`](./MathVec3XyRequest.md) | `MathVec3XyOptions` | [`Math`](../core/Math.md) |
+| [`MathVec4AddRequest`](./MathVec4AddRequest.md) | `MathVec4AddOptions` | [`Math`](../core/Math.md) |
+| [`MathVec4DotRequest`](./MathVec4DotRequest.md) | `MathVec4DotOptions` | [`Math`](../core/Math.md) |
+| [`MathVec4LengthRequest`](./MathVec4LengthRequest.md) | `MathVec4LengthOptions` | [`Math`](../core/Math.md) |
+| [`MathVec4NormalizeRequest`](./MathVec4NormalizeRequest.md) | `MathVec4NormalizeOptions` | [`Math`](../core/Math.md) |
+| [`MathVec4ScaleRequest`](./MathVec4ScaleRequest.md) | `MathVec4ScaleOptions` | [`Math`](../core/Math.md) |
+| [`MathVec4SubtractRequest`](./MathVec4SubtractRequest.md) | `MathVec4SubtractOptions` | [`Math`](../core/Math.md) |
 | [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Mesh2d`](../libraries/Mesh2d.md), [`Scene2d`](../libraries/Scene2d.md) |
 | [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../libraries/Mesh3d.md), [`Scene3d`](../libraries/Scene3d.md) |
 | [`Node2dAddChildrenRequest`](./Node2dAddChildrenRequest.md) | `Node2dAddChildrenOptions` | [`Node2d`](../libraries/Node2d.md), [`Object2d`](../libraries/Object2d.md) |
@@ -783,6 +994,11 @@ the raw models stay available on the generated API clients.
 | [`GroupDiscardResult`](./GroupDiscardResult.md) | `number` |
 | [`VersionResult`](./VersionResult.md) | `string` |
 | [`OptionalPointResult`](./OptionalPointResult.md) | `Vector2 | null` |
+| [`Vector4Result`](./Vector4Result.md) | `Vector4` |
+| [`Matrix4Result`](./Matrix4Result.md) | `Matrix4` |
+| [`QuaternionResult`](./QuaternionResult.md) | `Quaternion` |
+| [`Box2Result`](./Box2Result.md) | `Box2` |
+| [`RgbaColorResult`](./RgbaColorResult.md) | `RgbaColor` |
 | [`HelperResult`](./HelperResult.md) | `unknown` |
 | [`LayerHandle`](./LayerHandle.md) | `Layer` |
 | [`Handle`](./Handle.md) | `Sprite` |

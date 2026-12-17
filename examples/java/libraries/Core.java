@@ -6,13 +6,13 @@ import moe.tochi.osbtk.api.CoreAPI;
 import moe.tochi.osbtk.client.EasingValueOptions;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
-import moe.tochi.osbtk.model.MathResult;
+import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
 import shared.Examples;
 
-/** Core concepts: version, easing, origin vectors, bounds and raw math. */
+/** Core concepts: version, easing, origin vectors, bounds and typed math. */
 public final class Core {
     private Core() {}
 
@@ -33,10 +33,15 @@ public final class Core {
                         new Vector2().x(100.0).y(100.0),
                         0.0,
                         originVector);
-        MathResult math =
-                moe.tochi.osbtk.client.core.Core.math(
-                        "vec2.add",
-                        List.of(new Vector2().x(1.0).y(2.0), new Vector2().x(3.0).y(4.0)));
+        double clamp = moe.tochi.osbtk.client.core.Math.clamp(5.0, 0.0, 1.0);
+        Vector2 vec2Add =
+                moe.tochi.osbtk.client.core.Math.vec2Add(
+                        new Vector2().x(1.0).y(2.0), new Vector2().x(3.0).y(4.0));
+        Color4 colorLerp =
+                moe.tochi.osbtk.client.core.Math.colorLerp(
+                        new Color4().r(1.0).g(0.0).b(0.0).a(1.0),
+                        new Color4().r(0.0).g(0.0).b(1.0).a(1.0),
+                        0.5);
 
         System.out.println(
                 Examples.map(
@@ -45,6 +50,9 @@ public final class Core {
                         "customEased", customEased,
                         "originVector", originVector,
                         "inBounds", inBounds,
-                        "math", math.getValue()));
+                        "clamp", clamp,
+                        "vec2Add", vec2Add,
+                        "colorLerp", colorLerp,
+                        "pi", moe.tochi.osbtk.client.core.Math.PI));
     }
 }

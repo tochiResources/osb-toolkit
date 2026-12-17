@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { runGenerator, targets } from '../shared';
 import {
   addCubicBezierConstructors,
+  addCommandValueFactories,
   addRequiredModelConstructors,
   emitJavaClient,
   protectJavaTransport,
@@ -60,6 +61,7 @@ export function generateJava(): void {
     }
     protectJavaTransport(apiDir);
     addCubicBezierConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
+    addCommandValueFactories(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     addRequiredModelConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     emitJavaClient();
     console.log(`openapi: generated Java SDK into ${targets.java}`);

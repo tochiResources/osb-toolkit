@@ -167,101 +167,70 @@ public abstract class Sprite : IDisposable
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
+    public SpriteRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing });
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The start value (scalar, point or color).</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
+    /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
+    public SpriteRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start });
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The start value (scalar, point or color).</param>
-    /// <param name="End">The end value (scalar, point or color).</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
+    /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
+    /// <param name="End">The typed end value (scalar, point, color or parameter).</param>
+    public SpriteRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start, Model.CommandValue End) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End });
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The start value (scalar, point or color).</param>
-    /// <param name="End">The end value (scalar, point or color).</param>
+    /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
+    /// <param name="End">The typed end value (scalar, point, color or parameter).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
+    public SpriteRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
+    /// <param name="Kind">The command kind.</param>
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The start value (scalar, point or color).</param>
-    /// <param name="End">The end value (scalar, point or color).</param>
+    /// <param name="Start">The typed start value (scalar, point, color or parameter).</param>
+    /// <param name="End">The typed end value (scalar, point, color or parameter).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
+    public SpriteRuntime Command(Model.CommandRequestKind Kind, double StartTime, double EndTime, Model.Easing Easing, Model.CommandValue Start, Model.CommandValue End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
-    /// <param name="StartTime">The command start time in milliseconds.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The start value (scalar, point or color).</param>
-    /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
-    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
-        this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
-
-    /// <summary>
-    /// Append a typed sprite command such as move, scale, fade or parameter.
-    /// </summary>
-    /// <param name="Kind">The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).</param>
-    /// <param name="StartTime">The command start time in milliseconds.</param>
-    /// <param name="EndTime">The command end time in milliseconds.</param>
-    /// <param name="Easing">The easing function.</param>
-    /// <param name="Start">The start value (scalar, point or color).</param>
-    /// <param name="End">The end value (scalar, point or color).</param>
-    /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
-    /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
-    /// <param name="StartValue">A typed start value (preferred over the legacy raw `start` field).</param>
-    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
-        this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
-
-    /// <summary>
-    /// Append a typed sprite command such as move, scale, fade or parameter.
-    /// </summary>
-    /// <param name="options">A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.</param>
+    /// <param name="options">A sprite command with typed endpoint values.</param>
     public SpriteRuntime Command(CommandOptions options)
     {
-        api.Command(new Model.CommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.EndValue, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime, options.StartValue));
+        api.Command(new Model.CommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime));
         return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 

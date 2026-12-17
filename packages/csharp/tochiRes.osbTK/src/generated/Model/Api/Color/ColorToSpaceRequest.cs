@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorToSpaceRequest")]
     public partial class ColorToSpaceRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorToSpaceRequest" /> class.
         /// </summary>
@@ -44,7 +51,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="color">The input color. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
-        public ColorToSpaceRequest(Color4 color = default, string space = default)
+        public ColorToSpaceRequest(Color4 color = default, ColorSpace? space = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -70,13 +77,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The input color.</value>
         [DataMember(Name = "color", IsRequired = true, EmitDefaultValue = true)]
         public Color4 Color { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -190,7 +190,7 @@ public abstract class Keyframe
     /// </summary>
     /// <param name="Axis">The channel axis.</param>
     /// <returns>The flattened keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Flatten(string Axis) =>
+    public static Model.KeyframeTransformValue Flatten(Model.ChannelAxis? Axis) =>
         Flatten(new KeyframeFlattenOptions { Axis = Axis });
 
     /// <summary>
@@ -199,7 +199,7 @@ public abstract class Keyframe
     /// <param name="Axis">The channel axis.</param>
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <returns>The flattened keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Flatten(string Axis, Model.Channel2d Channel) =>
+    public static Model.KeyframeTransformValue Flatten(Model.ChannelAxis? Axis, Model.Channel2d Channel) =>
         Flatten(new KeyframeFlattenOptions { Axis = Axis, Channel = Channel });
 
     /// <summary>
@@ -209,7 +209,7 @@ public abstract class Keyframe
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <returns>The flattened keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Flatten(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
+    public static Model.KeyframeTransformValue Flatten(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
         Flatten(new KeyframeFlattenOptions { Axis = Axis, Channel = Channel, Commands = Commands });
 
     /// <summary>
@@ -220,7 +220,7 @@ public abstract class Keyframe
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <returns>The flattened keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Flatten(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
+    public static Model.KeyframeTransformValue Flatten(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
         Flatten(new KeyframeFlattenOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind });
 
     /// <summary>
@@ -232,7 +232,7 @@ public abstract class Keyframe
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <param name="Mode">The flatten mode.</param>
     /// <returns>The flattened keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Flatten(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, string Mode) =>
+    public static Model.KeyframeTransformValue Flatten(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, Model.FlattenMode? Mode) =>
         Flatten(new KeyframeFlattenOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Mode = Mode });
 
     /// <summary>
@@ -245,7 +245,7 @@ public abstract class Keyframe
     /// <param name="Mode">The flatten mode.</param>
     /// <param name="Value">The constant value when `mode` is `value`.</param>
     /// <returns>The flattened keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Flatten(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, string Mode, double? Value) =>
+    public static Model.KeyframeTransformValue Flatten(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, Model.FlattenMode? Mode, double? Value) =>
         Flatten(new KeyframeFlattenOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Mode = Mode, Value = Value });
 
     /// <summary>
@@ -415,7 +415,7 @@ public abstract class Keyframe
     /// </summary>
     /// <param name="Axis">The channel axis.</param>
     /// <returns>The mirrored keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Mirror(string Axis) =>
+    public static Model.KeyframeTransformValue Mirror(Model.ChannelAxis? Axis) =>
         Mirror(new KeyframeMirrorOptions { Axis = Axis });
 
     /// <summary>
@@ -424,7 +424,7 @@ public abstract class Keyframe
     /// <param name="Axis">The channel axis.</param>
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <returns>The mirrored keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Mirror(string Axis, Model.Channel2d Channel) =>
+    public static Model.KeyframeTransformValue Mirror(Model.ChannelAxis? Axis, Model.Channel2d Channel) =>
         Mirror(new KeyframeMirrorOptions { Axis = Axis, Channel = Channel });
 
     /// <summary>
@@ -434,7 +434,7 @@ public abstract class Keyframe
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <returns>The mirrored keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Mirror(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
+    public static Model.KeyframeTransformValue Mirror(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
         Mirror(new KeyframeMirrorOptions { Axis = Axis, Channel = Channel, Commands = Commands });
 
     /// <summary>
@@ -445,7 +445,7 @@ public abstract class Keyframe
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <returns>The mirrored keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Mirror(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
+    public static Model.KeyframeTransformValue Mirror(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
         Mirror(new KeyframeMirrorOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind });
 
     /// <summary>
@@ -457,7 +457,7 @@ public abstract class Keyframe
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <param name="Pivot">The mirror pivot value.</param>
     /// <returns>The mirrored keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Mirror(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Pivot) =>
+    public static Model.KeyframeTransformValue Mirror(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Pivot) =>
         Mirror(new KeyframeMirrorOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Pivot = Pivot });
 
     /// <summary>
@@ -620,7 +620,7 @@ public abstract class Keyframe
     /// </summary>
     /// <param name="Axis">The channel axis.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis });
 
     /// <summary>
@@ -629,7 +629,7 @@ public abstract class Keyframe
     /// <param name="Axis">The channel axis.</param>
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel });
 
     /// <summary>
@@ -639,7 +639,7 @@ public abstract class Keyframe
     /// <param name="Channel">The keyframe channel to transform.</param>
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel, Commands = Commands });
 
     /// <summary>
@@ -650,7 +650,7 @@ public abstract class Keyframe
     /// <param name="Commands">A command list to transform through its keyframe channel.</param>
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind });
 
     /// <summary>
@@ -662,7 +662,7 @@ public abstract class Keyframe
     /// <param name="Kind">The command kind for command-based transforms.</param>
     /// <param name="Max">The randomization maximum.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Max = Max });
 
     /// <summary>
@@ -675,7 +675,7 @@ public abstract class Keyframe
     /// <param name="Max">The randomization maximum.</param>
     /// <param name="Min">The randomization minimum.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max, double? Min) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max, double? Min) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Max = Max, Min = Min });
 
     /// <summary>
@@ -689,7 +689,7 @@ public abstract class Keyframe
     /// <param name="Min">The randomization minimum.</param>
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Max = Max, Min = Min, Seed = Seed });
 
     /// <summary>
@@ -704,7 +704,7 @@ public abstract class Keyframe
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <param name="Step">The sample step.</param>
     /// <returns>The randomized keyframe channel or command list</returns>
-    public static Model.KeyframeTransformValue Randomize(string Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed, double? Step) =>
+    public static Model.KeyframeTransformValue Randomize(Model.ChannelAxis? Axis, Model.Channel2d Channel, List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, double? Max, double? Min, int? Seed, double? Step) =>
         Randomize(new KeyframeRandomizeOptions { Axis = Axis, Channel = Channel, Commands = Commands, Kind = Kind, Max = Max, Min = Min, Seed = Seed, Step = Step });
 
     /// <summary>
@@ -999,7 +999,7 @@ public abstract class Keyframe
     /// <param name="Count">The point count.</param>
     /// <param name="Max">The maximum corner.</param>
     /// <returns>The seeded scattered 3D points</returns>
-    public static List<Model.Vector3> Scatter(int? Count, List<double> Max) =>
+    public static List<Model.Vector3> Scatter(int? Count, Model.Vector4 Max) =>
         Scatter(new KeyframeScatterOptions { Count = Count, Max = Max });
 
     /// <summary>
@@ -1009,7 +1009,7 @@ public abstract class Keyframe
     /// <param name="Max">The maximum corner.</param>
     /// <param name="Min">The minimum corner.</param>
     /// <returns>The seeded scattered 3D points</returns>
-    public static List<Model.Vector3> Scatter(int? Count, List<double> Max, List<double> Min) =>
+    public static List<Model.Vector3> Scatter(int? Count, Model.Vector4 Max, Model.Vector4 Min) =>
         Scatter(new KeyframeScatterOptions { Count = Count, Max = Max, Min = Min });
 
     /// <summary>
@@ -1020,7 +1020,7 @@ public abstract class Keyframe
     /// <param name="Min">The minimum corner.</param>
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <returns>The seeded scattered 3D points</returns>
-    public static List<Model.Vector3> Scatter(int? Count, List<double> Max, List<double> Min, int? Seed) =>
+    public static List<Model.Vector3> Scatter(int? Count, Model.Vector4 Max, Model.Vector4 Min, int? Seed) =>
         Scatter(new KeyframeScatterOptions { Count = Count, Max = Max, Min = Min, Seed = Seed });
 
     /// <summary>
@@ -1032,7 +1032,7 @@ public abstract class Keyframe
     /// <param name="Seed">The deterministic randomization seed.</param>
     /// <param name="Spread">The scatter spread.</param>
     /// <returns>The seeded scattered 3D points</returns>
-    public static List<Model.Vector3> Scatter(int? Count, List<double> Max, List<double> Min, int? Seed, double? Spread) =>
+    public static List<Model.Vector3> Scatter(int? Count, Model.Vector4 Max, Model.Vector4 Min, int? Seed, double? Spread) =>
         Scatter(new KeyframeScatterOptions { Count = Count, Max = Max, Min = Min, Seed = Seed, Spread = Spread });
 
     /// <summary>

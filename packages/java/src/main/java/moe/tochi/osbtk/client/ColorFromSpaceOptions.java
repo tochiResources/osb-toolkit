@@ -1,5 +1,7 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -9,11 +11,11 @@ public final class ColorFromSpaceOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The color components in the source space.
      */
-    public final List<Double> value;
+    public final Vector4 value;
 
     private ColorFromSpaceOptions(Builder builder) {
         this.space = builder.space;
@@ -23,7 +25,7 @@ public final class ColorFromSpaceOptions {
     /**
      * Creates options for `ColorFromSpaceOptions` with positional values.
      */
-    public ColorFromSpaceOptions(List<Double> value) {
+    public ColorFromSpaceOptions(Vector4 value) {
         java.util.Objects.requireNonNull(value, "value");
         this.space = null;
         this.value = value;
@@ -32,7 +34,7 @@ public final class ColorFromSpaceOptions {
     /**
      * Creates options for `ColorFromSpaceOptions` with positional values.
      */
-    public ColorFromSpaceOptions(List<Double> value, String space) {
+    public ColorFromSpaceOptions(Vector4 value, ColorSpace space) {
         java.util.Objects.requireNonNull(value, "value");
         this.space = space;
         this.value = value;
@@ -51,13 +53,13 @@ public final class ColorFromSpaceOptions {
      * Builder for {@link ColorFromSpaceOptions}.
      */
     public static final class Builder {
-        private String space;
-        private List<Double> value;
+        private ColorSpace space;
+        private Vector4 value;
 
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }
@@ -65,7 +67,7 @@ public final class ColorFromSpaceOptions {
         /**
          * The color components in the source space.
          */
-        public Builder value(List<Double> value) {
+        public Builder value(Vector4 value) {
             this.value = value;
             return this;
         }

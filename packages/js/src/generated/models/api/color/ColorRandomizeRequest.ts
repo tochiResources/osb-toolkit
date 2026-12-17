@@ -20,6 +20,20 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Jitter a color's components within seeded per-component ranges in the chosen space.
@@ -34,11 +48,11 @@ export interface ColorRandomizeRequest {
     /**
      * The maximum component offset.
      */
-    max?: Array<number> | null;
+    max?: Vector4 | null;
     /**
      * The minimum component offset.
      */
-    min?: Array<number> | null;
+    min?: Vector4 | null;
     /**
      * The deterministic randomization seed.
      */
@@ -46,8 +60,10 @@ export interface ColorRandomizeRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorRandomizeRequest interface.
@@ -74,10 +90,10 @@ export function ColorRandomizeRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'color': Color4FromJSON(json['color']),
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
+        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromJSON(json['max']),
+        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromJSON(json['min']),
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -99,10 +115,10 @@ export function ColorRandomizeRequestToJSONTyped(value?: ColorRandomizeRequest |
     return {
         
         'color': Color4ToJSON(value['color']),
-        'max': value['max'],
-        'min': value['min'],
+        'max': Vector4ToJSON(value['max']),
+        'min': Vector4ToJSON(value['min']),
         'seed': value['seed'],
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

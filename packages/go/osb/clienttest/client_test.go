@@ -40,12 +40,12 @@ func TestHandleBoundOsbClient(t *testing.T) {
 	_, err = sprite.Command(
 		ctx,
 		options.CommandOptions{
-			Kind:       "move",
-			StartTime:  0,
-			EndTime:    1000,
-			Easing:     osb.EASING_NONE,
-			StartValue: ptr(vectorValue(0, 0)),
-			EndValue:   ptr(vectorValue(100, 0)),
+			Kind:      osb.COMMANDREQUESTKIND_MOVE,
+			StartTime: 0,
+			EndTime:   1000,
+			Easing:    osb.EASING_NONE,
+			Start:     ptr(vectorValue(0, 0)),
+			End:       ptr(vectorValue(100, 0)),
 		},
 	)
 	if err != nil {

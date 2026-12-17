@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
@@ -12,7 +13,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * The channel axis.
      */
-    public final String axis;
+    public final ChannelAxis axis;
     /**
      * The keyframe channel to transform.
      */
@@ -70,7 +71,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis) {
+    public KeyframeRandomizeOptions(ChannelAxis axis) {
         this.axis = axis;
         this.channel = null;
         this.commands = null;
@@ -84,7 +85,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel) {
         this.axis = axis;
         this.channel = channel;
         this.commands = null;
@@ -98,7 +99,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -112,7 +113,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -126,7 +127,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -140,7 +141,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -154,7 +155,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -168,7 +169,7 @@ public final class KeyframeRandomizeOptions {
     /**
      * Creates options for `KeyframeRandomizeOptions` with positional values.
      */
-    public KeyframeRandomizeOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) {
+    public KeyframeRandomizeOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -192,7 +193,7 @@ public final class KeyframeRandomizeOptions {
      * Builder for {@link KeyframeRandomizeOptions}.
      */
     public static final class Builder {
-        private String axis;
+        private ChannelAxis axis;
         private Channel2d channel;
         private List<StoryboardCommand> commands;
         private StoryboardCommandKind kind;
@@ -204,7 +205,7 @@ public final class KeyframeRandomizeOptions {
         /**
          * The channel axis.
          */
-        public Builder axis(String value) {
+        public Builder axis(ChannelAxis value) {
             this.axis = value;
             return this;
         }

@@ -43,7 +43,7 @@ struct KeyframeEaseKeyframesOptions {
 /// Collapse a keyframe channel to a constant value using the chosen mode.
 struct KeyframeFlattenOptions {
     /// The channel axis.
-    std::optional<std::string> axis;
+    std::optional<sdk::ChannelAxis> axis;
     /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
@@ -51,7 +51,7 @@ struct KeyframeFlattenOptions {
     /// The command kind for command-based transforms.
     std::optional<std::string> kind;
     /// The flatten mode.
-    std::optional<std::string> mode;
+    std::optional<sdk::FlattenMode> mode;
     /// The constant value when `mode` is `value`.
     std::optional<double> value;
 };
@@ -91,7 +91,7 @@ struct KeyframeMergeKeyframesOptions {
 /// Reflect keyframe values about a pivot value.
 struct KeyframeMirrorOptions {
     /// The channel axis.
-    std::optional<std::string> axis;
+    std::optional<sdk::ChannelAxis> axis;
     /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
@@ -135,7 +135,7 @@ struct KeyframePulseOptions {
 /// Add seeded jitter to keyframe values within the requested range and step.
 struct KeyframeRandomizeOptions {
     /// The channel axis.
-    std::optional<std::string> axis;
+    std::optional<sdk::ChannelAxis> axis;
     /// The keyframe channel to transform.
     std::optional<Channel2d> channel;
     /// A command list to transform through its keyframe channel.
@@ -215,9 +215,9 @@ struct KeyframeScatterOptions {
     /// The point count.
     std::optional<int> count;
     /// The maximum corner.
-    std::optional<std::vector<double>> max;
+    std::optional<sdk::Vector4> max;
     /// The minimum corner.
-    std::optional<std::vector<double>> min;
+    std::optional<sdk::Vector4> min;
     /// The deterministic randomization seed.
     std::optional<int> seed;
     /// The scatter spread.

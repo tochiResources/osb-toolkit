@@ -19,7 +19,7 @@ pub struct ColorScaleChannelRequest {
     pub channel: Box<models::Channel2d>,
     /// The per-component factor.
     #[serde(rename = "factor")]
-    pub factor: Vec<f64>,
+    pub factor: Box<models::Vector4>,
     /// The color space (default `rgb`).
     #[serde(
         rename = "space",
@@ -27,15 +27,15 @@ pub struct ColorScaleChannelRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
 }
 
 impl ColorScaleChannelRequest {
     /// Multiply every keyframe of a color channel by a per-component factor.
-    pub fn new(channel: models::Channel2d, factor: Vec<f64>) -> ColorScaleChannelRequest {
+    pub fn new(channel: models::Channel2d, factor: models::Vector4) -> ColorScaleChannelRequest {
         ColorScaleChannelRequest {
             channel: Box::new(channel),
-            factor,
+            factor: Box::new(factor),
             space: None,
         }
     }

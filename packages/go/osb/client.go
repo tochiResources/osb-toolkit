@@ -94,6 +94,8 @@ type ClientAPI struct {
 
 	LoopAPI *LoopService
 
+	MathAPI *MathService
+
 	MediaAPI *MediaService
 
 	Mesh2dAPI *Mesh2dService
@@ -184,6 +186,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Line2dAPI = (*Line2dService)(&c.common)
 	c.Line3dAPI = (*Line3dService)(&c.common)
 	c.LoopAPI = (*LoopService)(&c.common)
+	c.MathAPI = (*MathService)(&c.common)
 	c.MediaAPI = (*MediaService)(&c.common)
 	c.Mesh2dAPI = (*Mesh2dService)(&c.common)
 	c.Mesh3dAPI = (*Mesh3dService)(&c.common)

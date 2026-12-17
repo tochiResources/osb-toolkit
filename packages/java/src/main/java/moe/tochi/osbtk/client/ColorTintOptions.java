@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
 
 /**
@@ -14,7 +15,7 @@ public final class ColorTintOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The tint weight (default `0.5`).
      */
@@ -39,7 +40,7 @@ public final class ColorTintOptions {
     /**
      * Creates options for `ColorTintOptions` with positional values.
      */
-    public ColorTintOptions(Color4 color, String space) {
+    public ColorTintOptions(Color4 color, ColorSpace space) {
         java.util.Objects.requireNonNull(color, "color");
         this.color = color;
         this.space = space;
@@ -49,7 +50,7 @@ public final class ColorTintOptions {
     /**
      * Creates options for `ColorTintOptions` with positional values.
      */
-    public ColorTintOptions(Color4 color, String space, Double weight) {
+    public ColorTintOptions(Color4 color, ColorSpace space, Double weight) {
         java.util.Objects.requireNonNull(color, "color");
         this.color = color;
         this.space = space;
@@ -70,7 +71,7 @@ public final class ColorTintOptions {
      */
     public static final class Builder {
         private Color4 color;
-        private String space;
+        private ColorSpace space;
         private Double weight;
 
         /**
@@ -84,7 +85,7 @@ public final class ColorTintOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

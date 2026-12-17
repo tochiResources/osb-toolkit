@@ -26,7 +26,7 @@ Extends `GeneratorContextOptions` with the client configuration fallback used to
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `baseName` | `string | null` | no | The script base identifier. |
-| `filesystem` | `string | null` | no | The filesystem context (`native` or `memory`; default `native`). |
+| `filesystem` | `FilesystemContext | null` | no | The filesystem context (`native` or `memory`; default `native`). |
 | `height` | `number | null` | no | The storyboard height in pixels (default `480`). |
 | `mapsetPath` | `string | null` | no | The mapset root directory. |
 | `multithreaded` | `boolean | null` | no | Whether the effect is marked multithreaded. |
@@ -44,7 +44,7 @@ Extends `GeneratorContextOptions` with the scoped-runtime disposal flag used by 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `baseName` | `string | null` | no | The script base identifier. |
-| `filesystem` | `string | null` | no | The filesystem context (`native` or `memory`; default `native`). |
+| `filesystem` | `FilesystemContext | null` | no | The filesystem context (`native` or `memory`; default `native`). |
 | `height` | `number | null` | no | The storyboard height in pixels (default `480`). |
 | `mapsetPath` | `string | null` | no | The mapset root directory. |
 | `multithreaded` | `boolean | null` | no | Whether the effect is marked multithreaded. |
@@ -249,15 +249,15 @@ Update the generator context paths, name, storyboard folder and RNG seed.
 ```ts
 configureContext(): GeneratorContextInfo
 configureContext(baseName: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, filesystem: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, filesystem: FilesystemContext | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): GeneratorContextInfo
 configureContext(options: GeneratorContextOptions): GeneratorContextInfo
 ```
 
@@ -268,7 +268,7 @@ Configure generator context paths and metadata.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `baseName` | `string | null` | no | The script base identifier. |
-| `filesystem` | `string | null` | no | The filesystem context (`native` or `memory`; default `native`). |
+| `filesystem` | `FilesystemContext | null` | no | The filesystem context (`native` or `memory`; default `native`). |
 | `height` | `number | null` | no | The storyboard height in pixels (default `480`). |
 | `mapsetPath` | `string | null` | no | The mapset root directory. |
 | `multithreaded` | `boolean | null` | no | Whether the effect is marked multithreaded. |

@@ -42,11 +42,11 @@ func main() {
 		"apply": shared.Call(func(o options.ColorApplyOptions) (any, error) {
 			v, _, e := client.Color.Apply(ctx, o)
 			return v, e
-		}, options.ColorApplyOptions{Color: rgb, Op: "lighten", Amount: shared.Ptr(0.2)}),
+		}, options.ColorApplyOptions{Color: rgb, Op: osb.COLORAPPLYOP_LIGHTEN, Amount: shared.Ptr(0.2)}),
 		"applyChannel": shared.Call(func(o options.ColorApplyChannelOptions) (any, error) {
 			v, _, e := client.Color.ApplyChannel(ctx, o)
 			return v, e
-		}, options.ColorApplyChannelOptions{Channel: channel, Op: "lighten", Amount: shared.Ptr(0.2)}),
+		}, options.ColorApplyChannelOptions{Channel: channel, Op: osb.COLORAPPLYOP_LIGHTEN, Amount: shared.Ptr(0.2)}),
 		"call": shared.Call(func(o options.HelperOptions) (any, error) {
 			v, _, e := client.Color.Call(ctx, options.HelperOptions{Name: "color.grayscale", Input: map[string]any{"color": rgb}})
 			return v, e
@@ -78,11 +78,11 @@ func main() {
 		"fromSpace": shared.Call(func(o options.ColorFromSpaceOptions) (any, error) {
 			v, _, e := client.Color.FromSpace(ctx, o)
 			return v, e
-		}, options.ColorFromSpaceOptions{Value: []float64{1, 0, 0, 1}, Space: shared.Ptr("rgb")}),
+		}, options.ColorFromSpaceOptions{Value: osb.Vector4{X: 1, Y: 0, Z: 0, W: 1}, Space: shared.Ptr(osb.COLORSPACE_RGB)}),
 		"gradient": shared.Call(func(o options.ColorGradientOptions) (any, error) {
 			v, _, e := client.Color.Gradient(ctx, o)
 			return v, e
-		}, options.ColorGradientOptions{Stops: stops, T: 0.5, Space: shared.Ptr("rgb")}),
+		}, options.ColorGradientOptions{Stops: stops, T: 0.5, Space: shared.Ptr(osb.COLORSPACE_RGB)}),
 		"gradientChannel": shared.Call(func(o options.ColorGradientChannelOptions) (any, error) {
 			v, _, e := client.Color.GradientChannel(ctx, o)
 			return v, e
@@ -106,11 +106,11 @@ func main() {
 		"offset": shared.Call(func(o options.ColorOffsetOptions) (any, error) {
 			v, _, e := client.Color.Offset(ctx, o)
 			return v, e
-		}, options.ColorOffsetOptions{Color: rgb, Space: shared.Ptr("rgb"), Delta: []float64{0.1, 0, 0, 0}}),
+		}, options.ColorOffsetOptions{Color: rgb, Space: shared.Ptr(osb.COLORSPACE_RGB), Delta: osb.Vector4{X: 0.1, Y: 0, Z: 0, W: 0}}),
 		"offsetChannel": shared.Call(func(o options.ColorOffsetChannelOptions) (any, error) {
 			v, _, e := client.Color.OffsetChannel(ctx, o)
 			return v, e
-		}, options.ColorOffsetChannelOptions{Channel: channel, Space: shared.Ptr("rgb"), Delta: []float64{0.1, 0, 0, 0}}),
+		}, options.ColorOffsetChannelOptions{Channel: channel, Space: shared.Ptr(osb.COLORSPACE_RGB), Delta: osb.Vector4{X: 0.1, Y: 0, Z: 0, W: 0}}),
 		"opacify": shared.Call(func(o options.ColorOpacifyOptions) (any, error) {
 			v, _, e := client.Color.Opacify(ctx, o)
 			return v, e
@@ -118,11 +118,11 @@ func main() {
 		"randomize": shared.Call(func(o options.ColorRandomizeOptions) (any, error) {
 			v, _, e := client.Color.Randomize(ctx, o)
 			return v, e
-		}, options.ColorRandomizeOptions{Color: rgb, Seed: shared.Ptr(int64(1)), Min: []float64{0, 0, 0, 0}, Max: []float64{1, 1, 1, 1}}),
+		}, options.ColorRandomizeOptions{Color: rgb, Seed: shared.Ptr(int64(1)), Min: shared.Ptr(osb.Vector4{}), Max: shared.Ptr(osb.Vector4{X: 1, Y: 1, Z: 1, W: 1})}),
 		"randomizeChannel": shared.Call(func(o options.ColorRandomizeChannelOptions) (any, error) {
 			v, _, e := client.Color.RandomizeChannel(ctx, o)
 			return v, e
-		}, options.ColorRandomizeChannelOptions{Channel: channel, Seed: shared.Ptr(int64(1)), Min: []float64{0, 0, 0, 0}, Max: []float64{1, 1, 1, 1}}),
+		}, options.ColorRandomizeChannelOptions{Channel: channel, Seed: shared.Ptr(int64(1)), Min: shared.Ptr(osb.Vector4{}), Max: shared.Ptr(osb.Vector4{X: 1, Y: 1, Z: 1, W: 1})}),
 		"rotateHue": shared.Call(func(o options.ColorRotateHueOptions) (any, error) {
 			v, _, e := client.Color.RotateHue(ctx, o)
 			return v, e
@@ -134,11 +134,11 @@ func main() {
 		"scale": shared.Call(func(o options.ColorScaleOptions) (any, error) {
 			v, _, e := client.Color.Scale(ctx, o)
 			return v, e
-		}, options.ColorScaleOptions{Color: rgb, Space: shared.Ptr("rgb"), Factor: []float64{1.1, 1, 1, 1}}),
+		}, options.ColorScaleOptions{Color: rgb, Space: shared.Ptr(osb.COLORSPACE_RGB), Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
 		"scaleChannel": shared.Call(func(o options.ColorScaleChannelOptions) (any, error) {
 			v, _, e := client.Color.ScaleChannel(ctx, o)
 			return v, e
-		}, options.ColorScaleChannelOptions{Channel: channel, Space: shared.Ptr("rgb"), Factor: []float64{1.1, 1, 1, 1}}),
+		}, options.ColorScaleChannelOptions{Channel: channel, Space: shared.Ptr(osb.COLORSPACE_RGB), Factor: osb.Vector4{X: 1.1, Y: 1, Z: 1, W: 1}}),
 		"setComponent": shared.Call(func(o options.ColorSetComponentOptions) (any, error) {
 			v, _, e := client.Color.SetComponent(ctx, o)
 			return v, e
@@ -154,7 +154,7 @@ func main() {
 		"toSpace": shared.Call(func(o options.ColorToSpaceOptions) (any, error) {
 			v, _, e := client.Color.ToSpace(ctx, o)
 			return v, e
-		}, options.ColorToSpaceOptions{Color: rgb, Space: shared.Ptr("hsl")}),
+		}, options.ColorToSpaceOptions{Color: rgb, Space: shared.Ptr(osb.COLORSPACE_HSL)}),
 		"transparentize": shared.Call(func(o options.ColorTransparentizeOptions) (any, error) {
 			v, _, e := client.Color.Transparentize(ctx, o)
 			return v, e

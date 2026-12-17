@@ -100,16 +100,18 @@ internal static class ClientSessions
         return new ClientLease(new ClientSession(resolved, StatelessTransportValue), false);
     }
 
-    internal static void SetFilesystem(string? filesystem)
+    internal static void SetFilesystem(global::tochiRes.osbTK.Model.FilesystemContext? filesystem)
     {
-        osbTKTransport.FilesystemContext = string.IsNullOrWhiteSpace(filesystem) ? "native" : filesystem!;
+        osbTKTransport.FilesystemContext = filesystem == global::tochiRes.osbTK.Model.FilesystemContext.Memory
+            ? "memory"
+            : "native";
     }
 
     internal static ClientLease Runtime(
         Configuration? configuration,
         double width = 640,
         double height = 480,
-        string? filesystem = null
+        global::tochiRes.osbTK.Model.FilesystemContext? filesystem = null
     )
     {
         SetFilesystem(filesystem);

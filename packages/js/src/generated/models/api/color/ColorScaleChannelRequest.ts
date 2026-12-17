@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -20,6 +27,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Multiply every keyframe of a color channel by a per-component factor.
@@ -34,12 +48,14 @@ export interface ColorScaleChannelRequest {
     /**
      * The per-component factor.
      */
-    factor: Array<number>;
+    factor: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorScaleChannelRequest interface.
@@ -67,8 +83,8 @@ export function ColorScaleChannelRequestFromJSONTyped(json: any, ignoreDiscrimin
     return {
         
         'channel': Channel2dFromJSON(json['channel']),
-        'factor': json['factor'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'factor': Vector4FromJSON(json['factor']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -90,8 +106,8 @@ export function ColorScaleChannelRequestToJSONTyped(value?: ColorScaleChannelReq
     return {
         
         'channel': Channel2dToJSON(value['channel']),
-        'factor': value['factor'],
-        'space': value['space'],
+        'factor': Vector4ToJSON(value['factor']),
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

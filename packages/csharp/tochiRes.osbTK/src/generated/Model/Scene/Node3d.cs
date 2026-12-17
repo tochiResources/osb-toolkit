@@ -50,6 +50,13 @@ namespace tochiRes.osbTK.Model
         public OsbLayer? Layer { get; set; }
 
         /// <summary>
+        /// The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;).
+        /// </summary>
+        /// <value>The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;).</value>
+        [DataMember(Name = "rotationMode", EmitDefaultValue = true)]
+        public LegacyAxis? RotationMode { get; set; }
+
+        /// <summary>
         /// The child ordering strategy used during traversal.
         /// </summary>
         /// <value>The child ordering strategy used during traversal.</value>
@@ -119,7 +126,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="was3d">Whether this node was authored as 3D (used by sorter strategies)..</param>
         /// <param name="withinComposition">Whether this object belongs to a composition group..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Node3d(bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe4> rotationQuaternion = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
+        public Node3d(bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3d> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFace> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, LegacyAxis? rotationMode = default, List<Keyframe4> rotationQuaternion = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2d scene2d = default, double? sortIndex = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3d timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
         {
             this.Additive = additive;
             this.BitmapSize = bitmapSize;
@@ -424,13 +431,6 @@ namespace tochiRes.osbTK.Model
         /// <value>Euler rotation keyframes in radians.</value>
         [DataMember(Name = "rotation", EmitDefaultValue = false)]
         public List<Keyframe3> Rotation { get; set; }
-
-        /// <summary>
-        /// The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;).
-        /// </summary>
-        /// <value>The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;).</value>
-        [DataMember(Name = "rotationMode", EmitDefaultValue = true)]
-        public string RotationMode { get; set; }
 
         /// <summary>
         /// Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty).

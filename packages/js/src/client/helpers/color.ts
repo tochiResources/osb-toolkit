@@ -1,9 +1,6 @@
-import type { Color4, ColorStop } from '../../generated';
+import type { Color4, ColorSpace, ColorStop } from '../../generated';
 import { callHelper } from './call';
 import type { Channel } from './types';
-
-/** A color space a color helper operates in. HSV is the same as HSB. */
-export type ColorSpace = 'rgb' | 'hsl' | 'hsb' | 'hsv' | 'hwb';
 
 /**
  * The color-space manipulation and CSS/Sass-style helpers: offset/scale/

@@ -24,9 +24,9 @@ type ColorScaleRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`
 	// The per-component factor.
-	Factor []float64 `json:"factor"`
+	Factor Vector4 `json:"factor"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 }
 
 type _ColorScaleRequest ColorScaleRequest
@@ -35,7 +35,7 @@ type _ColorScaleRequest ColorScaleRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorScaleRequest(color Color4, factor []float64) *ColorScaleRequest {
+func NewColorScaleRequest(color Color4, factor Vector4) *ColorScaleRequest {
 	this := ColorScaleRequest{}
 	this.Color = color
 	this.Factor = factor
@@ -75,9 +75,9 @@ func (o *ColorScaleRequest) SetColor(v Color4) {
 }
 
 // GetFactor returns the Factor field value
-func (o *ColorScaleRequest) GetFactor() []float64 {
+func (o *ColorScaleRequest) GetFactor() Vector4 {
 	if o == nil {
-		var ret []float64
+		var ret Vector4
 		return ret
 	}
 
@@ -86,22 +86,22 @@ func (o *ColorScaleRequest) GetFactor() []float64 {
 
 // GetFactorOk returns a tuple with the Factor field value
 // and a boolean to check if the value has been set.
-func (o *ColorScaleRequest) GetFactorOk() ([]float64, bool) {
+func (o *ColorScaleRequest) GetFactorOk() (*Vector4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Factor, true
+	return &o.Factor, true
 }
 
 // SetFactor sets field value
-func (o *ColorScaleRequest) SetFactor(v []float64) {
+func (o *ColorScaleRequest) SetFactor(v Vector4) {
 	o.Factor = v
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorScaleRequest) GetSpace() string {
+func (o *ColorScaleRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -110,7 +110,7 @@ func (o *ColorScaleRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorScaleRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorScaleRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -126,8 +126,8 @@ func (o *ColorScaleRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorScaleRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorScaleRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.FilesystemContext;
 import java.util.List;
 
 /**
@@ -13,7 +14,7 @@ public class GeneratorContextOptions {
     /**
      * The filesystem context (`native` or `memory`; default `native`).
      */
-    public final String filesystem;
+    public final FilesystemContext filesystem;
     /**
      * The storyboard height in pixels (default `480`).
      */
@@ -100,7 +101,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = null;
@@ -116,7 +117,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -132,7 +133,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -148,7 +149,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -164,7 +165,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -180,7 +181,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -196,7 +197,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -212,7 +213,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -228,7 +229,7 @@ public class GeneratorContextOptions {
     /**
      * Creates options for `GeneratorContextOptions` with positional values.
      */
-    public GeneratorContextOptions(String baseName, String filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder, Double width) {
+    public GeneratorContextOptions(String baseName, FilesystemContext filesystem, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder, Double width) {
         this.baseName = baseName;
         this.filesystem = filesystem;
         this.height = height;
@@ -255,7 +256,7 @@ public class GeneratorContextOptions {
      */
     public static class Builder {
         private String baseName;
-        private String filesystem;
+        private FilesystemContext filesystem;
         private Double height;
         private String mapsetPath;
         private Boolean multithreaded;
@@ -276,7 +277,7 @@ public class GeneratorContextOptions {
         /**
          * The filesystem context (`native` or `memory`; default `native`).
          */
-        public Builder filesystem(String value) {
+        public Builder filesystem(FilesystemContext value) {
             this.filesystem = value;
             return this;
         }

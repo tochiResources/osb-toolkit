@@ -26,12 +26,12 @@ int main() {
                 animation_options.position = osbtk::sdk::Vector2{100.0, 100.0};
                 auto animation = foreground.create_animation(animation_options);
                 osbtk::osb_client::CommandOptions fade;
-                fade.kind = "fade";
+                fade.kind = osbtk::sdk::CommandRequestKind::Fade;
                 fade.start_time = 0.0;
                 fade.end_time = 1000.0;
                 fade.easing = "None";
-                fade.start_json = "0";
-                fade.end_json = "1";
+                fade.start = osbtk::sdk::CommandValue::from_scalar(0.0);
+                fade.end = osbtk::sdk::CommandValue::from_scalar(1.0);
                 animation.command(fade);
                 const osbtk::sdk::Json animation_info = animation.info();
 

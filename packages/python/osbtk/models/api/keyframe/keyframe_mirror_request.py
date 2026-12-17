@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.keyframe.channel2d import Channel2d
+from osbtk.models.keyframe.channel_axis import ChannelAxis
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
@@ -30,7 +31,7 @@ class KeyframeMirrorRequest(BaseModel):
     """
     Reflect keyframe values about a pivot value.
     """ # noqa: E501
-    axis: Optional[StrictStr] = Field(default=None, description="The channel axis.")
+    axis: Optional[ChannelAxis] = Field(default=None, description="The channel axis.")
     channel: Optional[Channel2d] = Field(default=None, description="The keyframe channel to transform.")
     commands: Optional[List[StoryboardCommand]] = Field(default=None, description="A command list to transform through its keyframe channel.")
     kind: Optional[StoryboardCommandKind] = Field(default=None, description="The command kind for command-based transforms.")

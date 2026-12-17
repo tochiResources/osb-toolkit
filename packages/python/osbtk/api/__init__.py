@@ -24,6 +24,7 @@ from osbtk.api.storyboard.layer_api import LayerAPI
 from osbtk.api.scene.line2d_api import Line2dAPI
 from osbtk.api.scene.line3d_api import Line3dAPI
 from osbtk.api.loops.loop_api import LoopAPI
+from osbtk.api.core.math_api import MathAPI
 from osbtk.api.media.media_api import MediaAPI
 from osbtk.api.scene.mesh2d_api import Mesh2dAPI
 from osbtk.api.scene.mesh3d_api import Mesh3dAPI

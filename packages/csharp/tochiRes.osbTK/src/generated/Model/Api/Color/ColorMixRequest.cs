@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorMixRequest")]
     public partial class ColorMixRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorMixRequest" /> class.
         /// </summary>
@@ -46,7 +53,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="other">The second color. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
         /// <param name="weight">The mixing weight (default &#x60;0.5&#x60;)..</param>
-        public ColorMixRequest(Color4 color = default, Color4 other = default, string space = default, double? weight = default)
+        public ColorMixRequest(Color4 color = default, Color4 other = default, ColorSpace? space = default, double? weight = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -88,13 +95,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The second color.</value>
         [DataMember(Name = "other", IsRequired = true, EmitDefaultValue = true)]
         public Color4 Other { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The mixing weight (default &#x60;0.5&#x60;).

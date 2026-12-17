@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -13,11 +14,11 @@ public final class KeyframeScatterOptions {
     /**
      * The maximum corner.
      */
-    public final List<Double> max;
+    public final Vector4 max;
     /**
      * The minimum corner.
      */
-    public final List<Double> min;
+    public final Vector4 min;
     /**
      * The deterministic randomization seed.
      */
@@ -60,7 +61,7 @@ public final class KeyframeScatterOptions {
     /**
      * Creates options for `KeyframeScatterOptions` with positional values.
      */
-    public KeyframeScatterOptions(Integer count, List<Double> max) {
+    public KeyframeScatterOptions(Integer count, Vector4 max) {
         this.count = count;
         this.max = max;
         this.min = null;
@@ -71,7 +72,7 @@ public final class KeyframeScatterOptions {
     /**
      * Creates options for `KeyframeScatterOptions` with positional values.
      */
-    public KeyframeScatterOptions(Integer count, List<Double> max, List<Double> min) {
+    public KeyframeScatterOptions(Integer count, Vector4 max, Vector4 min) {
         this.count = count;
         this.max = max;
         this.min = min;
@@ -82,7 +83,7 @@ public final class KeyframeScatterOptions {
     /**
      * Creates options for `KeyframeScatterOptions` with positional values.
      */
-    public KeyframeScatterOptions(Integer count, List<Double> max, List<Double> min, Long seed) {
+    public KeyframeScatterOptions(Integer count, Vector4 max, Vector4 min, Long seed) {
         this.count = count;
         this.max = max;
         this.min = min;
@@ -93,7 +94,7 @@ public final class KeyframeScatterOptions {
     /**
      * Creates options for `KeyframeScatterOptions` with positional values.
      */
-    public KeyframeScatterOptions(Integer count, List<Double> max, List<Double> min, Long seed, Double spread) {
+    public KeyframeScatterOptions(Integer count, Vector4 max, Vector4 min, Long seed, Double spread) {
         this.count = count;
         this.max = max;
         this.min = min;
@@ -115,8 +116,8 @@ public final class KeyframeScatterOptions {
      */
     public static final class Builder {
         private Integer count;
-        private List<Double> max;
-        private List<Double> min;
+        private Vector4 max;
+        private Vector4 min;
         private Long seed;
         private Double spread;
 
@@ -131,7 +132,7 @@ public final class KeyframeScatterOptions {
         /**
          * The maximum corner.
          */
-        public Builder max(List<Double> value) {
+        public Builder max(Vector4 value) {
             this.max = value;
             return this;
         }
@@ -139,7 +140,7 @@ public final class KeyframeScatterOptions {
         /**
          * The minimum corner.
          */
-        public Builder min(List<Double> value) {
+        public Builder min(Vector4 value) {
             this.min = value;
             return this;
         }

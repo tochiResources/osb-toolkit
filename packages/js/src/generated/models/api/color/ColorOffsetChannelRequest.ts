@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -20,6 +27,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Offset every keyframe in a color channel by a per-component delta.
@@ -34,12 +48,14 @@ export interface ColorOffsetChannelRequest {
     /**
      * The per-component delta.
      */
-    delta: Array<number>;
+    delta: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorOffsetChannelRequest interface.
@@ -67,8 +83,8 @@ export function ColorOffsetChannelRequestFromJSONTyped(json: any, ignoreDiscrimi
     return {
         
         'channel': Channel2dFromJSON(json['channel']),
-        'delta': json['delta'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'delta': Vector4FromJSON(json['delta']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -90,8 +106,8 @@ export function ColorOffsetChannelRequestToJSONTyped(value?: ColorOffsetChannelR
     return {
         
         'channel': Channel2dToJSON(value['channel']),
-        'delta': value['delta'],
-        'space': value['space'],
+        'delta': Vector4ToJSON(value['delta']),
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

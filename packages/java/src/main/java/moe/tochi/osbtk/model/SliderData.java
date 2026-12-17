@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.SliderCurveType;
 import moe.tochi.osbtk.model.Vector2;
 
 import com.google.gson.Gson;
@@ -62,7 +63,7 @@ public class SliderData {
   public static final String SERIALIZED_NAME_CURVE_TYPE = "curveType";
   @SerializedName(SERIALIZED_NAME_CURVE_TYPE)
   @javax.annotation.Nonnull
-  private String curveType;
+  private SliderCurveType curveType;
 
   public static final String SERIALIZED_NAME_PIXEL_LENGTH = "pixelLength";
   @SerializedName(SERIALIZED_NAME_PIXEL_LENGTH)
@@ -109,7 +110,7 @@ public class SliderData {
    * @param travelCount the travelCount value
    * @param travelDuration the travelDuration value
    */
-  public SliderData(List<Vector2> controlPoints, String curveType, Double pixelLength, Integer repeatCount, Integer repeats, Vector2 tipPosition, Integer travelCount, Double travelDuration) {
+  public SliderData(List<Vector2> controlPoints, SliderCurveType curveType, Double pixelLength, Integer repeatCount, Integer repeats, Vector2 tipPosition, Integer travelCount, Double travelDuration) {
     this.controlPoints = java.util.Objects.requireNonNull(controlPoints, "controlPoints");
     this.curveType = java.util.Objects.requireNonNull(curveType, "curveType");
     this.pixelLength = java.util.Objects.requireNonNull(pixelLength, "pixelLength");
@@ -147,21 +148,21 @@ public class SliderData {
   }
 
 
-  public SliderData curveType(@javax.annotation.Nonnull String curveType) {
+  public SliderData curveType(@javax.annotation.Nonnull SliderCurveType curveType) {
     this.curveType = curveType;
     return this;
   }
 
   /**
-   * The curve type (&#x60;linear&#x60;, &#x60;bezier&#x60;, &#x60;catmull&#x60; or &#x60;perfect&#x60;).
+   * The curve type.
    * @return curveType
    */
   @javax.annotation.Nonnull
-  public String getCurveType() {
+  public SliderCurveType getCurveType() {
     return curveType;
   }
 
-  public void setCurveType(@javax.annotation.Nonnull String curveType) {
+  public void setCurveType(@javax.annotation.Nonnull SliderCurveType curveType) {
     this.curveType = curveType;
   }
 
@@ -382,9 +383,8 @@ public class SliderData {
           Vector2.validateJsonElement(jsonArraycontrolPoints.get(i));
         }
       }
-      if (!jsonObj.get("curveType").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `curveType` to be a primitive type in the JSON string but got `%s`", jsonObj.get("curveType").toString()));
-      }
+      // validate the required field `curveType`
+      SliderCurveType.validateJsonElement(jsonObj.get("curveType"));
       // validate the required field `tipPosition`
       Vector2.validateJsonElement(jsonObj.get("tipPosition"));
   }

@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.PixelFormat;
+import moe.tochi.osbtk.model.VideoCodec;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -55,7 +57,7 @@ public class EncodeVideoRequest {
   public static final String SERIALIZED_NAME_CODEC = "codec";
   @SerializedName(SERIALIZED_NAME_CODEC)
   @javax.annotation.Nullable
-  private String codec;
+  private VideoCodec codec;
 
   public static final String SERIALIZED_NAME_CRF = "crf";
   @SerializedName(SERIALIZED_NAME_CRF)
@@ -80,7 +82,7 @@ public class EncodeVideoRequest {
   public static final String SERIALIZED_NAME_PIXEL_FORMAT = "pixelFormat";
   @SerializedName(SERIALIZED_NAME_PIXEL_FORMAT)
   @javax.annotation.Nullable
-  private String pixelFormat;
+  private PixelFormat pixelFormat;
 
   public EncodeVideoRequest() {
   }
@@ -98,7 +100,7 @@ public class EncodeVideoRequest {
     this.output = java.util.Objects.requireNonNull(output, "output");
   }
 
-  public EncodeVideoRequest codec(@javax.annotation.Nullable String codec) {
+  public EncodeVideoRequest codec(@javax.annotation.Nullable VideoCodec codec) {
     this.codec = codec;
     return this;
   }
@@ -108,11 +110,11 @@ public class EncodeVideoRequest {
    * @return codec
    */
   @javax.annotation.Nullable
-  public String getCodec() {
+  public VideoCodec getCodec() {
     return codec;
   }
 
-  public void setCodec(@javax.annotation.Nullable String codec) {
+  public void setCodec(@javax.annotation.Nullable VideoCodec codec) {
     this.codec = codec;
   }
 
@@ -194,7 +196,7 @@ public class EncodeVideoRequest {
   }
 
 
-  public EncodeVideoRequest pixelFormat(@javax.annotation.Nullable String pixelFormat) {
+  public EncodeVideoRequest pixelFormat(@javax.annotation.Nullable PixelFormat pixelFormat) {
     this.pixelFormat = pixelFormat;
     return this;
   }
@@ -204,11 +206,11 @@ public class EncodeVideoRequest {
    * @return pixelFormat
    */
   @javax.annotation.Nullable
-  public String getPixelFormat() {
+  public PixelFormat getPixelFormat() {
     return pixelFormat;
   }
 
-  public void setPixelFormat(@javax.annotation.Nullable String pixelFormat) {
+  public void setPixelFormat(@javax.annotation.Nullable PixelFormat pixelFormat) {
     this.pixelFormat = pixelFormat;
   }
 
@@ -309,8 +311,9 @@ public class EncodeVideoRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if ((jsonObj.get("codec") != null && !jsonObj.get("codec").isJsonNull()) && !jsonObj.get("codec").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `codec` to be a primitive type in the JSON string but got `%s`", jsonObj.get("codec").toString()));
+      // validate the optional field `codec`
+      if (jsonObj.get("codec") != null && !jsonObj.get("codec").isJsonNull()) {
+        VideoCodec.validateJsonElement(jsonObj.get("codec"));
       }
       if (!jsonObj.get("inputPattern").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `inputPattern` to be a primitive type in the JSON string but got `%s`", jsonObj.get("inputPattern").toString()));
@@ -318,8 +321,9 @@ public class EncodeVideoRequest {
       if (!jsonObj.get("output").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `output` to be a primitive type in the JSON string but got `%s`", jsonObj.get("output").toString()));
       }
-      if ((jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) && !jsonObj.get("pixelFormat").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pixelFormat` to be a primitive type in the JSON string but got `%s`", jsonObj.get("pixelFormat").toString()));
+      // validate the optional field `pixelFormat`
+      if (jsonObj.get("pixelFormat") != null && !jsonObj.get("pixelFormat").isJsonNull()) {
+        PixelFormat.validateJsonElement(jsonObj.get("pixelFormat"));
       }
   }
 

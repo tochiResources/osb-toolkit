@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
 
 /**
@@ -14,7 +15,7 @@ public final class ColorToSpaceOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
 
     private ColorToSpaceOptions(Builder builder) {
         this.color = builder.color;
@@ -33,7 +34,7 @@ public final class ColorToSpaceOptions {
     /**
      * Creates options for `ColorToSpaceOptions` with positional values.
      */
-    public ColorToSpaceOptions(Color4 color, String space) {
+    public ColorToSpaceOptions(Color4 color, ColorSpace space) {
         java.util.Objects.requireNonNull(color, "color");
         this.color = color;
         this.space = space;
@@ -53,7 +54,7 @@ public final class ColorToSpaceOptions {
      */
     public static final class Builder {
         private Color4 color;
-        private String space;
+        private ColorSpace space;
 
         /**
          * The input color.
@@ -66,7 +67,7 @@ public final class ColorToSpaceOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

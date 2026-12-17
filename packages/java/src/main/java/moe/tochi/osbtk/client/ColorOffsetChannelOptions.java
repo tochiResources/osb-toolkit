@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -14,11 +16,11 @@ public final class ColorOffsetChannelOptions {
     /**
      * The per-component delta.
      */
-    public final List<Double> delta;
+    public final Vector4 delta;
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
 
     private ColorOffsetChannelOptions(Builder builder) {
         this.channel = builder.channel;
@@ -29,7 +31,7 @@ public final class ColorOffsetChannelOptions {
     /**
      * Creates options for `ColorOffsetChannelOptions` with positional values.
      */
-    public ColorOffsetChannelOptions(Channel2d channel, List<Double> delta) {
+    public ColorOffsetChannelOptions(Channel2d channel, Vector4 delta) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(delta, "delta");
         this.channel = channel;
@@ -40,7 +42,7 @@ public final class ColorOffsetChannelOptions {
     /**
      * Creates options for `ColorOffsetChannelOptions` with positional values.
      */
-    public ColorOffsetChannelOptions(Channel2d channel, List<Double> delta, String space) {
+    public ColorOffsetChannelOptions(Channel2d channel, Vector4 delta, ColorSpace space) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(delta, "delta");
         this.channel = channel;
@@ -62,8 +64,8 @@ public final class ColorOffsetChannelOptions {
      */
     public static final class Builder {
         private Channel2d channel;
-        private List<Double> delta;
-        private String space;
+        private Vector4 delta;
+        private ColorSpace space;
 
         /**
          * The color keyframe channel.
@@ -76,7 +78,7 @@ public final class ColorOffsetChannelOptions {
         /**
          * The per-component delta.
          */
-        public Builder delta(List<Double> value) {
+        public Builder delta(Vector4 value) {
             this.delta = value;
             return this;
         }
@@ -84,7 +86,7 @@ public final class ColorOffsetChannelOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

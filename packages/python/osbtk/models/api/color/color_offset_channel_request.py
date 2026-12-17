@@ -17,9 +17,11 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from pydantic import BaseModel, ConfigDict, Field
+from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.keyframe.channel2d import Channel2d
+from osbtk.models.color.color_space import ColorSpace
+from osbtk.models.core.vector4 import Vector4
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,8 +34,8 @@ class ColorOffsetChannelRequest(BaseModel):
     Offset every keyframe in a color channel by a per-component delta.
     """ # noqa: E501
     channel: Channel2d = Field(description="The color keyframe channel.")
-    delta: List[Union[StrictFloat, StrictInt]] = Field(description="The per-component delta.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    delta: Vector4 = Field(description="The per-component delta.")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     __properties: ClassVar[List[str]] = ["channel", "delta", "space"]
 
     model_config = ConfigDict(
@@ -47,7 +49,7 @@ class ColorOffsetChannelRequest(BaseModel):
     def __init__(
         self,
         channel: Channel2d = _MODEL_FIELD_UNSET,
-        delta: List[Union[StrictFloat, StrictInt]] = _MODEL_FIELD_UNSET,
+        delta: Vector4 = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
@@ -91,6 +93,9 @@ class ColorOffsetChannelRequest(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of channel
         if self.channel:
             _dict['channel'] = self.channel.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of delta
+        if self.delta:
+            _dict['delta'] = self.delta.to_dict()
         # set to None if space (nullable) is None
         # and model_fields_set contains the field
         if self.space is None and "space" in self.model_fields_set:
@@ -109,7 +114,7 @@ class ColorOffsetChannelRequest(BaseModel):
 
         _obj = cls.model_validate({
             "channel": Channel2d.from_dict(obj["channel"]) if obj.get("channel") is not None else None,
-            "delta": obj.get("delta"),
+            "delta": Vector4.from_dict(obj["delta"]) if obj.get("delta") is not None else None,
             "space": obj.get("space")
         })
         return _obj

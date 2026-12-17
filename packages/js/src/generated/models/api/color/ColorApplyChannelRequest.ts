@@ -20,6 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 import type { Channel2d } from '../../keyframe/Channel2d';
 import {
     Channel2dFromJSON,
@@ -27,6 +34,13 @@ import {
     Channel2dToJSON,
     Channel2dToJSONTyped,
 } from '../../keyframe/Channel2d';
+import type { ColorApplyOp } from '../../color/ColorApplyOp';
+import {
+    ColorApplyOpFromJSON,
+    ColorApplyOpFromJSONTyped,
+    ColorApplyOpToJSON,
+    ColorApplyOpToJSONTyped,
+} from '../../color/ColorApplyOp';
 
 /**
  * Apply a named color operation to every keyframe in a color channel.
@@ -57,7 +71,7 @@ export interface ColorApplyChannelRequest {
     /**
      * The named color operation.
      */
-    op: string;
+    op: ColorApplyOp;
     /**
      * The second color for `mix`.
      */
@@ -65,7 +79,7 @@ export interface ColorApplyChannelRequest {
     /**
      * The color space.
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The numeric component operand applied to each channel keyframe.
      */
@@ -75,6 +89,8 @@ export interface ColorApplyChannelRequest {
      */
     weight?: number | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorApplyChannelRequest interface.
@@ -106,9 +122,9 @@ export function ColorApplyChannelRequestFromJSONTyped(json: any, ignoreDiscrimin
         'channel': Channel2dFromJSON(json['channel']),
         'component': json['component'] === undefined ? undefined : json['component'] === null ? null : json['component'],
         'degrees': json['degrees'] === undefined ? undefined : json['degrees'] === null ? null : json['degrees'],
-        'op': json['op'],
+        'op': ColorApplyOpFromJSON(json['op']),
         'other': json['other'] === undefined ? undefined : json['other'] === null ? null : Color4FromJSON(json['other']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
         'value': json['value'] === undefined ? undefined : json['value'] === null ? null : json['value'],
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
@@ -136,9 +152,9 @@ export function ColorApplyChannelRequestToJSONTyped(value?: ColorApplyChannelReq
         'channel': Channel2dToJSON(value['channel']),
         'component': value['component'],
         'degrees': value['degrees'],
-        'op': value['op'],
+        'op': ColorApplyOpToJSON(value['op']),
         'other': Color4ToJSON(value['other']),
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
         'value': value['value'],
         'weight': value['weight'],
     };

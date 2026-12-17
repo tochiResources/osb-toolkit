@@ -42,3 +42,13 @@ impl Default for Kind {
         Self::Parameter
     }
 }
+
+impl CommandValueOneOf1 {
+    /// Builds a parameter command value.
+    pub fn parameter(value: models::ParameterValue) -> Self {
+        Self {
+            kind: Kind::Parameter,
+            value: Box::new(value),
+        }
+    }
+}

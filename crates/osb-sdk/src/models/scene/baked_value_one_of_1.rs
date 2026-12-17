@@ -42,3 +42,13 @@ impl Default for Kind {
         Self::Vector2
     }
 }
+
+impl BakedValueOneOf1 {
+    /// Builds a 2D vector command value.
+    pub fn vector2(value: models::Vector2) -> Self {
+        Self {
+            kind: Kind::Vector2,
+            value: Box::new(value),
+        }
+    }
+}

@@ -36,6 +36,13 @@ namespace tochiRes.osbTK.Model
     {
 
         /// <summary>
+        /// The channel axis.
+        /// </summary>
+        /// <value>The channel axis.</value>
+        [DataMember(Name = "axis", EmitDefaultValue = true)]
+        public ChannelAxis? Axis { get; set; }
+
+        /// <summary>
         /// The command kind for command-based transforms.
         /// </summary>
         /// <value>The command kind for command-based transforms.</value>
@@ -52,7 +59,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="min">The randomization minimum..</param>
         /// <param name="seed">The deterministic randomization seed..</param>
         /// <param name="step">The sample step..</param>
-        public KeyframeRandomizeRequest(string axis = default, Channel2d channel = default, List<StoryboardCommand> commands = default, StoryboardCommandKind? kind = default, double? max = default, double? min = default, long? seed = default, double? step = default)
+        public KeyframeRandomizeRequest(ChannelAxis? axis = default, Channel2d channel = default, List<StoryboardCommand> commands = default, StoryboardCommandKind? kind = default, double? max = default, double? min = default, long? seed = default, double? step = default)
         {
             this.Axis = axis;
             this.Channel = channel;
@@ -63,13 +70,6 @@ namespace tochiRes.osbTK.Model
             this.Seed = seed;
             this.Step = step;
         }
-
-        /// <summary>
-        /// The channel axis.
-        /// </summary>
-        /// <value>The channel axis.</value>
-        [DataMember(Name = "axis", EmitDefaultValue = true)]
-        public string Axis { get; set; }
 
         /// <summary>
         /// The keyframe channel to transform.

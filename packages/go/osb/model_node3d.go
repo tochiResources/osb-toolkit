@@ -94,7 +94,7 @@ type Node3d struct {
 	// Euler rotation keyframes in radians.
 	Rotation []Keyframe3 `json:"rotation,omitempty"`
 	// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
-	RotationMode NullableString `json:"rotationMode,omitempty"`
+	RotationMode NullableLegacyAxis `json:"rotationMode,omitempty"`
 	// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
 	RotationQuaternion []Keyframe4 `json:"rotationQuaternion,omitempty"`
 	// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
@@ -1540,9 +1540,9 @@ func (o *Node3d) SetRotation(v []Keyframe3) {
 }
 
 // GetRotationMode returns the RotationMode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Node3d) GetRotationMode() string {
+func (o *Node3d) GetRotationMode() LegacyAxis {
 	if o == nil || IsNil(o.RotationMode.Get()) {
-		var ret string
+		var ret LegacyAxis
 		return ret
 	}
 	return *o.RotationMode.Get()
@@ -1551,7 +1551,7 @@ func (o *Node3d) GetRotationMode() string {
 // GetRotationModeOk returns a tuple with the RotationMode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Node3d) GetRotationModeOk() (*string, bool) {
+func (o *Node3d) GetRotationModeOk() (*LegacyAxis, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -1567,8 +1567,8 @@ func (o *Node3d) HasRotationMode() bool {
 	return false
 }
 
-// SetRotationMode gets a reference to the given NullableString and assigns it to the RotationMode field.
-func (o *Node3d) SetRotationMode(v string) {
+// SetRotationMode gets a reference to the given NullableLegacyAxis and assigns it to the RotationMode field.
+func (o *Node3d) SetRotationMode(v LegacyAxis) {
 	o.RotationMode.Set(&v)
 }
 

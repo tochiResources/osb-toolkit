@@ -51,7 +51,7 @@ pub struct ColorApplyChannelRequest {
     pub degrees: Option<Option<f64>>,
     /// The named color operation.
     #[serde(rename = "op")]
-    pub op: String,
+    pub op: models::ColorApplyOp,
     /// The second color for `mix`.
     #[serde(
         rename = "other",
@@ -67,7 +67,7 @@ pub struct ColorApplyChannelRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
     /// The numeric component operand applied to each channel keyframe.
     #[serde(
         rename = "value",
@@ -88,7 +88,7 @@ pub struct ColorApplyChannelRequest {
 
 impl ColorApplyChannelRequest {
     /// Apply a named color operation to every keyframe in a color channel.
-    pub fn new(channel: models::Channel2d, op: String) -> ColorApplyChannelRequest {
+    pub fn new(channel: models::Channel2d, op: models::ColorApplyOp) -> ColorApplyChannelRequest {
         ColorApplyChannelRequest {
             alpha: None,
             amount: None,

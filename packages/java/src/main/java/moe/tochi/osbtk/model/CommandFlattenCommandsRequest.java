@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -69,7 +70,7 @@ public class CommandFlattenCommandsRequest {
   public static final String SERIALIZED_NAME_MODE = "mode";
   @SerializedName(SERIALIZED_NAME_MODE)
   @javax.annotation.Nullable
-  private String mode;
+  private FlattenMode mode;
 
   public static final String SERIALIZED_NAME_VALUE = "value";
   @SerializedName(SERIALIZED_NAME_VALUE)
@@ -134,7 +135,7 @@ public class CommandFlattenCommandsRequest {
   }
 
 
-  public CommandFlattenCommandsRequest mode(@javax.annotation.Nullable String mode) {
+  public CommandFlattenCommandsRequest mode(@javax.annotation.Nullable FlattenMode mode) {
     this.mode = mode;
     return this;
   }
@@ -144,11 +145,11 @@ public class CommandFlattenCommandsRequest {
    * @return mode
    */
   @javax.annotation.Nullable
-  public String getMode() {
+  public FlattenMode getMode() {
     return mode;
   }
 
-  public void setMode(@javax.annotation.Nullable String mode) {
+  public void setMode(@javax.annotation.Nullable FlattenMode mode) {
     this.mode = mode;
   }
 
@@ -278,8 +279,9 @@ public class CommandFlattenCommandsRequest {
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
         StoryboardCommandKind.validateJsonElement(jsonObj.get("kind"));
       }
-      if ((jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) && !jsonObj.get("mode").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mode").toString()));
+      // validate the optional field `mode`
+      if (jsonObj.get("mode") != null && !jsonObj.get("mode").isJsonNull()) {
+        FlattenMode.validateJsonElement(jsonObj.get("mode"));
       }
   }
 

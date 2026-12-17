@@ -20,6 +20,26 @@ inline std::string request_json(const BeatmapNameOptions& value) {
     return body;
 }
 
+inline std::string request_json(const CommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    add("easing", sdk::detail::quote(value.easing));
+    if (value.end) add("end", sdk::command_value_json(*value.end));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("kind", sdk::detail::quote(sdk::to_string(value.kind)));
+    if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
+    if (value.start) add("start", sdk::command_value_json(*value.start));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const GeneratorAssignDifficultyOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -89,7 +109,7 @@ inline std::string request_json(const GeneratorContextOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.base_name) add("baseName", sdk::detail::quote(*value.base_name));
-    if (value.filesystem) add("filesystem", sdk::detail::quote(*value.filesystem));
+    if (value.filesystem) add("filesystem", sdk::detail::quote(sdk::to_string(*value.filesystem)));
     if (value.height) add("height", sdk::detail::number(*value.height));
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
@@ -216,6 +236,26 @@ inline std::string request_json(const GroupClearOptions& value) {
     if (value.clean_cut) add("cleanCut", (*value.clean_cut ? "true" : "false"));
     if (value.from_time) add("fromTime", sdk::detail::number(*value.from_time));
     if (value.to_time) add("toTime", sdk::detail::number(*value.to_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GroupCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    add("easing", sdk::detail::quote(value.easing));
+    if (value.end) add("end", sdk::command_value_json(*value.end));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("kind", sdk::detail::quote(sdk::to_string(value.kind)));
+    if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
+    if (value.start) add("start", sdk::command_value_json(*value.start));
+    add("startTime", sdk::detail::number(value.start_time));
     body += "}";
     return body;
 }

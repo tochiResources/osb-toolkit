@@ -292,7 +292,7 @@ inline std::string json(const Node3dModel& value) {
     if (value.points) add("points", json(*value.points));
     if (value.position) add("position", json(*value.position));
     if (value.rotation) add("rotation", json(*value.rotation));
-    if (value.rotation_mode) add("rotationMode", sdk::detail::quote(*value.rotation_mode));
+    if (value.rotation_mode) add("rotationMode", sdk::detail::quote(sdk::to_string(*value.rotation_mode)));
     if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
     if (value.rotation_x) add("rotationX", json(*value.rotation_x));
     if (value.rotation_y) add("rotationY", json(*value.rotation_y));

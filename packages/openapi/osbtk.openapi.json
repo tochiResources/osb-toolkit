@@ -894,6 +894,19 @@
         ],
         "type": "object"
       },
+      "Box2Result": {
+        "description": "A single 2D box value.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Box2",
+            "description": "The computed result."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
       "Camera2d": {
         "description": "A 2D camera node: pan, zoom, roll and anchor channels plus node-level\nanimation, opacity, tint, timeline and children. Cameras extend nodes so\nthey can be animated and composed like any other scene node.",
         "properties": {
@@ -1438,6 +1451,16 @@
         ],
         "type": "object"
       },
+      "ChannelAxis": {
+        "description": "The component axis an axis-aware keyframe helper acts on.",
+        "enum": [
+          "x",
+          "y",
+          "z",
+          "w"
+        ],
+        "type": "string"
+      },
       "ChannelKeyframe": {
         "description": "A keyframe with a scalar, vector or color value.",
         "properties": {
@@ -1577,8 +1600,8 @@
             ]
           },
           "op": {
-            "description": "The named color operation.",
-            "type": "string"
+            "$ref": "#/components/schemas/ColorApplyOp",
+            "description": "The named color operation."
           },
           "other": {
             "oneOf": [
@@ -1593,11 +1616,16 @@
             "description": "The second color for `mix`."
           },
           "space": {
-            "description": "The color space.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space."
           },
           "value": {
             "description": "The numeric component operand applied to each channel keyframe.",
@@ -1621,6 +1649,31 @@
           "op"
         ],
         "type": "object"
+      },
+      "ColorApplyOp": {
+        "description": "A named color helper operation accepted by `Color.apply` / `Color.applyChannel`.",
+        "enum": [
+          "lighten",
+          "darken",
+          "saturate",
+          "desaturate",
+          "adjustHue",
+          "rotateHue",
+          "complement",
+          "grayscale",
+          "invert",
+          "mix",
+          "tint",
+          "shade",
+          "opacify",
+          "fadeIn",
+          "transparentize",
+          "fadeOut",
+          "withAlpha",
+          "fade",
+          "setComponent"
+        ],
+        "type": "string"
       },
       "ColorApplyRequest": {
         "description": "Apply a named color operation to a single color.",
@@ -1662,8 +1715,8 @@
             ]
           },
           "op": {
-            "description": "The named color operation.",
-            "type": "string"
+            "$ref": "#/components/schemas/ColorApplyOp",
+            "description": "The named color operation."
           },
           "other": {
             "oneOf": [
@@ -1678,11 +1731,16 @@
             "description": "The second color for `mix`."
           },
           "space": {
-            "description": "The color space.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space."
           },
           "value": {
             "description": "The numeric component operand for the color operation.",
@@ -1819,19 +1877,20 @@
         "description": "Convert an (x, y, z, w) tuple from the chosen color space back to a color.",
         "properties": {
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "value": {
-            "description": "The color components in the source space.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The color components in the source space."
           }
         },
         "required": [
@@ -1866,11 +1925,16 @@
             ]
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "start": {
             "description": "The range start.",
@@ -1904,11 +1968,16 @@
             ]
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "stops": {
             "description": "The gradient stops.",
@@ -1986,11 +2055,16 @@
             "description": "The second color."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "weight": {
             "description": "The mixing weight (default `0.5`).",
@@ -2007,6 +2081,42 @@
         ],
         "type": "object"
       },
+      "ColorName": {
+        "description": "A named color in the OpenTK color palette.",
+        "enum": [
+          "White",
+          "Black",
+          "Transparent",
+          "Red",
+          "Green",
+          "Blue",
+          "Yellow",
+          "Cyan",
+          "Magenta",
+          "Orange",
+          "Purple",
+          "Gray",
+          "Pink",
+          "Brown",
+          "Lime",
+          "Teal",
+          "Navy",
+          "Maroon",
+          "Olive",
+          "Silver",
+          "Gold",
+          "Indigo",
+          "Violet",
+          "Crimson",
+          "Salmon",
+          "Turquoise",
+          "SkyBlue",
+          "RoyalBlue",
+          "SlateGray",
+          "Snow"
+        ],
+        "type": "string"
+      },
       "ColorOffsetChannelRequest": {
         "description": "Offset every keyframe in a color channel by a per-component delta.",
         "properties": {
@@ -2015,19 +2125,20 @@
             "description": "The color keyframe channel."
           },
           "delta": {
-            "description": "The per-component delta.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The per-component delta."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2044,19 +2155,20 @@
             "description": "The input color."
           },
           "delta": {
-            "description": "The per-component delta.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The per-component delta."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2092,26 +2204,28 @@
             "description": "The color keyframe channel."
           },
           "max": {
-            "description": "The maximum component offset.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector4",
+                "description": "The maximum component offset."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The maximum component offset."
           },
           "min": {
-            "description": "The minimum component offset.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector4",
+                "description": "The minimum component offset."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The minimum component offset."
           },
           "seed": {
             "description": "The deterministic randomization seed.",
@@ -2123,11 +2237,16 @@
             ]
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2143,26 +2262,28 @@
             "description": "The input color."
           },
           "max": {
-            "description": "The maximum component offset.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector4",
+                "description": "The maximum component offset."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The maximum component offset."
           },
           "min": {
-            "description": "The minimum component offset.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector4",
+                "description": "The minimum component offset."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The minimum component offset."
           },
           "seed": {
             "description": "The deterministic randomization seed.",
@@ -2174,11 +2295,16 @@
             ]
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2245,19 +2371,20 @@
             "description": "The color keyframe channel."
           },
           "factor": {
-            "description": "The per-component factor.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The per-component factor."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2274,19 +2401,20 @@
             "description": "The input color."
           },
           "factor": {
-            "description": "The per-component factor.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The per-component factor."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2308,11 +2436,16 @@
             "type": "integer"
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "value": {
             "description": "The new component value.",
@@ -2335,11 +2468,16 @@
             "description": "The input color."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "weight": {
             "description": "The shade weight (default `0.5`).",
@@ -2354,6 +2492,16 @@
           "color"
         ],
         "type": "object"
+      },
+      "ColorSpace": {
+        "description": "The color space a color helper operates in.",
+        "enum": [
+          "rgb",
+          "hsl",
+          "hsb",
+          "hwb"
+        ],
+        "type": "string"
       },
       "ColorStop": {
         "description": "A gradient stop input for color helpers.",
@@ -2382,11 +2530,16 @@
             "description": "The input color."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           },
           "weight": {
             "description": "The tint weight (default `0.5`).",
@@ -2410,11 +2563,16 @@
             "description": "The input color."
           },
           "space": {
-            "description": "The color space (default `rgb`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSpace",
+                "description": "The color space (default `rgb`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The color space (default `rgb`)."
           }
         },
         "required": [
@@ -2695,11 +2853,16 @@
             "description": "A command kind filter."
           },
           "mode": {
-            "description": "The flatten mode.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FlattenMode",
+                "description": "The flatten mode."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The flatten mode."
           },
           "value": {
             "description": "The constant value when `mode` is `value`.",
@@ -2943,7 +3106,7 @@
         "type": "object"
       },
       "CommandRequest": {
-        "description": "A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`\ndepending on `kind`.",
+        "description": "A sprite command with typed endpoint values.",
         "properties": {
           "cubicBezier": {
             "oneOf": [
@@ -2962,29 +3125,25 @@
             "description": "The easing function."
           },
           "end": {
-            "description": "The end value (scalar, point or color).",
-            "type": "object"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandValue",
+                "description": "The typed end value (scalar, point, color or parameter)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The typed end value (scalar, point, color or parameter)."
           },
           "endTime": {
             "description": "The command end time in milliseconds.",
             "format": "double",
             "type": "number"
           },
-          "endValue": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/CommandValue",
-                "description": "A typed end value (preferred over the legacy raw `end` field)."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "A typed end value (preferred over the legacy raw `end` field)."
-          },
           "kind": {
-            "description": "The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,\n`rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,\n`flipV`, `additive`).",
-            "type": "string"
+            "$ref": "#/components/schemas/CommandRequestKind",
+            "description": "The command kind."
           },
           "layer": {
             "description": "The layer handle.",
@@ -3009,25 +3168,21 @@
             "type": "integer"
           },
           "start": {
-            "description": "The start value (scalar, point or color).",
-            "type": "object"
-          },
-          "startTime": {
-            "description": "The command start time in milliseconds.",
-            "format": "double",
-            "type": "number"
-          },
-          "startValue": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/CommandValue",
-                "description": "A typed start value (preferred over the legacy raw `start` field)."
+                "description": "The typed start value (scalar, point, color or parameter)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "A typed start value (preferred over the legacy raw `start` field)."
+            "description": "The typed start value (scalar, point, color or parameter)."
+          },
+          "startTime": {
+            "description": "The command start time in milliseconds.",
+            "format": "double",
+            "type": "number"
           }
         },
         "required": [
@@ -3039,6 +3194,26 @@
           "easing"
         ],
         "type": "object"
+      },
+      "CommandRequestKind": {
+        "description": "The kind accepted by a sprite/group `command` request.",
+        "enum": [
+          "move",
+          "moveX",
+          "moveY",
+          "scale",
+          "scaleVec",
+          "rotate",
+          "fade",
+          "color",
+          "colorHsb",
+          "parameter",
+          "flipH",
+          "flipV",
+          "additive",
+          "anchor"
+        ],
+        "type": "string"
       },
       "CommandReverseCommandsRequest": {
         "description": "Reverse command order and values in time about a span.",
@@ -4510,11 +4685,16 @@
         "description": "An image-sequence encoding request (frames -> video).",
         "properties": {
           "codec": {
-            "description": "The video codec (default `libx264`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/VideoCodec",
+                "description": "The video codec (default `libx264`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The video codec (default `libx264`)."
           },
           "crf": {
             "description": "The constant-rate-factor quality (`0`-`51`; lower is better).",
@@ -4539,11 +4719,16 @@
             "type": "string"
           },
           "pixelFormat": {
-            "description": "The output pixel format (default `yuv420p`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PixelFormat",
+                "description": "The output pixel format (default `yuv420p`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The output pixel format (default `yuv420p`)."
           }
         },
         "required": [
@@ -4749,11 +4934,16 @@
             "type": "string"
           },
           "pixelFormat": {
-            "description": "The output pixel format (default `png` for frames).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PixelFormat",
+                "description": "The output pixel format (default `png` for frames)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The output pixel format (default `png` for frames)."
           },
           "start": {
             "description": "The start time in seconds.",
@@ -4905,6 +5095,14 @@
         ],
         "type": "object"
       },
+      "FilesystemContext": {
+        "description": "The filesystem context a generator request runs in.",
+        "enum": [
+          "native",
+          "memory"
+        ],
+        "type": "string"
+      },
       "FitRequest": {
         "description": "A curve-fitting request: approximate a polyline with cubic Béziers.",
         "properties": {
@@ -4942,6 +5140,16 @@
           "curves"
         ],
         "type": "object"
+      },
+      "FlattenMode": {
+        "description": "How flatten operations reduce a command or keyframe channel to a constant.",
+        "enum": [
+          "mean",
+          "first",
+          "last",
+          "value"
+        ],
+        "type": "string"
       },
       "FrameIndexResult": {
         "description": "An animation frame query result.",
@@ -5243,11 +5451,16 @@
             ]
           },
           "filesystem": {
-            "description": "The filesystem context (`native` or `memory`; default `native`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FilesystemContext",
+                "description": "The filesystem context (`native` or `memory`; default `native`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The filesystem context (`native` or `memory`; default `native`)."
           },
           "height": {
             "description": "The storyboard height in pixels (default `480`).",
@@ -5802,29 +6015,25 @@
             "description": "The easing function."
           },
           "end": {
-            "description": "The end value (scalar, point or color).",
-            "type": "object"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandValue",
+                "description": "The typed end value (scalar, point, color or parameter)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The typed end value (scalar, point, color or parameter)."
           },
           "endTime": {
             "description": "The command end time in milliseconds.",
             "format": "double",
             "type": "number"
           },
-          "endValue": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/CommandValue",
-                "description": "A typed end value (preferred over the legacy raw `end` field)."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "A typed end value (preferred over the legacy raw `end` field)."
-          },
           "kind": {
-            "description": "The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,\n`rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,\n`flipV`, `additive`).",
-            "type": "string"
+            "$ref": "#/components/schemas/CommandRequestKind",
+            "description": "The command kind."
           },
           "layer": {
             "description": "The group handle.",
@@ -5844,25 +6053,21 @@
             "description": "The parameter kind for a `parameter` command."
           },
           "start": {
-            "description": "The start value (scalar, point or color).",
-            "type": "object"
-          },
-          "startTime": {
-            "description": "The command start time in milliseconds.",
-            "format": "double",
-            "type": "number"
-          },
-          "startValue": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/CommandValue",
-                "description": "A typed start value (preferred over the legacy raw `start` field)."
+                "description": "The typed start value (scalar, point, color or parameter)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "A typed start value (preferred over the legacy raw `start` field)."
+            "description": "The typed start value (scalar, point, color or parameter)."
+          },
+          "startTime": {
+            "description": "The command start time in milliseconds.",
+            "format": "double",
+            "type": "number"
           }
         },
         "required": [
@@ -7272,11 +7477,16 @@
         "description": "Collapse a keyframe channel to a constant value using the chosen mode.",
         "properties": {
           "axis": {
-            "description": "The channel axis.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChannelAxis",
+                "description": "The channel axis."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The channel axis."
           },
           "channel": {
             "oneOf": [
@@ -7313,11 +7523,16 @@
             "description": "The command kind for command-based transforms."
           },
           "mode": {
-            "description": "The flatten mode.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FlattenMode",
+                "description": "The flatten mode."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The flatten mode."
           },
           "value": {
             "description": "The constant value when `mode` is `value`.",
@@ -7460,11 +7675,16 @@
         "description": "Reflect keyframe values about a pivot value.",
         "properties": {
           "axis": {
-            "description": "The channel axis.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChannelAxis",
+                "description": "The channel axis."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The channel axis."
           },
           "channel": {
             "oneOf": [
@@ -7629,11 +7849,16 @@
         "description": "Add seeded jitter to keyframe values within the requested range and step.",
         "properties": {
           "axis": {
-            "description": "The channel axis.",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ChannelAxis",
+                "description": "The channel axis."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The channel axis."
           },
           "channel": {
             "oneOf": [
@@ -7948,26 +8173,28 @@
             ]
           },
           "max": {
-            "description": "The maximum corner.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector4",
+                "description": "The maximum corner."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The maximum corner."
           },
           "min": {
-            "description": "The minimum corner.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Vector4",
+                "description": "The minimum corner."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The minimum corner."
           },
           "seed": {
             "description": "The deterministic randomization seed.",
@@ -8703,17 +8930,292 @@
         ],
         "type": "object"
       },
-      "MathRequest": {
-        "description": "A stateless math operation: a function name plus its positional arguments.",
+      "MathAbsRequest": {
+        "description": "Return the absolute value.",
         "properties": {
-          "args": {
-            "description": "The positional arguments (numbers, vectors, matrices, quaternions, ...).",
-            "items": {},
-            "type": "array"
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathAcosRequest": {
+        "description": "Return the arccosine in radians.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathAsinRequest": {
+        "description": "Return the arcsine in radians.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathAtan2Request": {
+        "description": "Return the four-quadrant arctangent of `y / x`.",
+        "properties": {
+          "x": {
+            "description": "The denominator (X coordinate).",
+            "format": "double",
+            "type": "number"
           },
+          "y": {
+            "description": "The numerator (Y coordinate).",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "y",
+          "x"
+        ],
+        "type": "object"
+      },
+      "MathAtanRequest": {
+        "description": "Return the arctangent in radians.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathBoxCenterRequest": {
+        "description": "Return the center point of a 2D bounding box.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Box2",
+            "description": "The input box."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathBoxContainsRequest": {
+        "description": "Return whether a point lies inside or on a 2D bounding box.",
+        "properties": {
+          "point": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The point to test."
+          },
+          "value": {
+            "$ref": "#/components/schemas/Box2",
+            "description": "The input box."
+          }
+        },
+        "required": [
+          "value",
+          "point"
+        ],
+        "type": "object"
+      },
+      "MathBoxFromCenterSizeRequest": {
+        "description": "Build a 2D bounding box from its center and size.",
+        "properties": {
+          "center": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The box center."
+          },
+          "size": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The box width and height."
+          }
+        },
+        "required": [
+          "center",
+          "size"
+        ],
+        "type": "object"
+      },
+      "MathBoxSizeRequest": {
+        "description": "Return the width and height of a 2D bounding box as a vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Box2",
+            "description": "The input box."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathCeilRequest": {
+        "description": "Round up to the nearest integer.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathClamp01Request": {
+        "description": "Clamp a value to the interval `0.0..=1.0`.",
+        "properties": {
+          "value": {
+            "description": "The value to clamp.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathClampRequest": {
+        "description": "Clamp a value to the inclusive range `min..=max`.",
+        "properties": {
+          "max": {
+            "description": "The upper bound.",
+            "format": "double",
+            "type": "number"
+          },
+          "min": {
+            "description": "The lower bound.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "description": "The value to clamp.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "min",
+          "max"
+        ],
+        "type": "object"
+      },
+      "MathColorFromHsbRequest": {
+        "description": "Build a color from hue/saturation/brightness/alpha components.",
+        "properties": {
+          "alpha": {
+            "description": "The alpha.",
+            "format": "double",
+            "type": "number"
+          },
+          "brightness": {
+            "description": "The brightness.",
+            "format": "double",
+            "type": "number"
+          },
+          "hue": {
+            "description": "The hue in turns.",
+            "format": "double",
+            "type": "number"
+          },
+          "saturation": {
+            "description": "The saturation.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "hue",
+          "saturation",
+          "brightness",
+          "alpha"
+        ],
+        "type": "object"
+      },
+      "MathColorFromHslRequest": {
+        "description": "Build a color from an HSL vector `[h, s, l, a]`.",
+        "properties": {
+          "hsl": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The hue/saturation/lightness/alpha vector."
+          }
+        },
+        "required": [
+          "hsl"
+        ],
+        "type": "object"
+      },
+      "MathColorLerpRequest": {
+        "description": "Linearly interpolate between two colors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The color at `t = 0`."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The color at `t = 1`."
+          },
+          "t": {
+            "description": "The interpolation factor.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "t"
+        ],
+        "type": "object"
+      },
+      "MathColorMultiplyRgbRequest": {
+        "description": "Multiply a color RGB channels by a factor, preserving alpha.",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "factor": {
+            "description": "The RGB multiplier.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "color",
+          "factor"
+        ],
+        "type": "object"
+      },
+      "MathColorNamedRequest": {
+        "description": "Return a named color from the OpenTK palette.",
+        "properties": {
           "name": {
-            "description": "The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.",
-            "type": "string"
+            "$ref": "#/components/schemas/ColorName",
+            "description": "The palette color name."
           }
         },
         "required": [
@@ -8721,15 +9223,1420 @@
         ],
         "type": "object"
       },
-      "MathResult": {
-        "description": "The result of a math operation (a number, boolean, vector, matrix, ...).",
+      "MathColorToHslRequest": {
+        "description": "Convert a color to its HSL vector `[h, s, l, a]`.",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        },
+        "required": [
+          "color"
+        ],
+        "type": "object"
+      },
+      "MathColorToRgba8Request": {
+        "description": "Convert a color to 8-bit RGBA channels.",
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        },
+        "required": [
+          "color"
+        ],
+        "type": "object"
+      },
+      "MathCosRequest": {
+        "description": "Return the cosine of an angle in radians.",
         "properties": {
           "value": {
-            "description": "The polymorphic math result (number, boolean, vector, matrix, quaternion, box, or curve); its shape depends on the requested function."
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
           }
         },
         "required": [
           "value"
+        ],
+        "type": "object"
+      },
+      "MathDegreesRequest": {
+        "description": "Convert radians to degrees.",
+        "properties": {
+          "radians": {
+            "description": "The angle in radians.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "radians"
+        ],
+        "type": "object"
+      },
+      "MathExpRequest": {
+        "description": "Return `e` raised to the value.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathFloorRequest": {
+        "description": "Round down to the nearest integer.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathHypotRequest": {
+        "description": "Return the Euclidean distance from the origin to the point `(a, b)`.",
+        "properties": {
+          "a": {
+            "description": "The first leg.",
+            "format": "double",
+            "type": "number"
+          },
+          "b": {
+            "description": "The second leg.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathLerpRequest": {
+        "description": "Linearly interpolate between two scalars by `t`.",
+        "properties": {
+          "a": {
+            "description": "The value at `t = 0`.",
+            "format": "double",
+            "type": "number"
+          },
+          "b": {
+            "description": "The value at `t = 1`.",
+            "format": "double",
+            "type": "number"
+          },
+          "t": {
+            "description": "The interpolation factor.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "t"
+        ],
+        "type": "object"
+      },
+      "MathLog10Request": {
+        "description": "Return the base-10 logarithm.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathLog2Request": {
+        "description": "Return the base-2 logarithm.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathLogRequest": {
+        "description": "Return the natural logarithm.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathMapRangeRequest": {
+        "description": "Remap a value from one range to another.",
+        "properties": {
+          "inMax": {
+            "description": "The input range end.",
+            "format": "double",
+            "type": "number"
+          },
+          "inMin": {
+            "description": "The input range start.",
+            "format": "double",
+            "type": "number"
+          },
+          "outMax": {
+            "description": "The output value at `inMax`.",
+            "format": "double",
+            "type": "number"
+          },
+          "outMin": {
+            "description": "The output value at `inMin`.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "description": "The value to remap.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "inMin",
+          "inMax",
+          "outMin",
+          "outMax"
+        ],
+        "type": "object"
+      },
+      "MathMatrixDeterminantRequest": {
+        "description": "Compute the determinant of a 4x4 matrix.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The input matrix."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathMatrixFromEulerRequest": {
+        "description": "Build a rotation matrix from intrinsic XYZ Euler angles (radians).",
+        "properties": {
+          "x": {
+            "description": "The X rotation in radians.",
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "description": "The Y rotation in radians.",
+            "format": "double",
+            "type": "number"
+          },
+          "z": {
+            "description": "The Z rotation in radians.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "type": "object"
+      },
+      "MathMatrixFromQuaternionRequest": {
+        "description": "Convert a quaternion to a rotation matrix.",
+        "properties": {
+          "quaternion": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The quaternion to convert."
+          }
+        },
+        "required": [
+          "quaternion"
+        ],
+        "type": "object"
+      },
+      "MathMatrixIdentityRequest": {
+        "description": "Return the 4x4 identity matrix.",
+        "type": "object"
+      },
+      "MathMatrixLookAtRequest": {
+        "description": "Build a right-handed look-at view matrix.",
+        "properties": {
+          "eye": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The eye position."
+          },
+          "target": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The look-at target."
+          },
+          "up": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The up vector."
+          }
+        },
+        "required": [
+          "eye",
+          "target",
+          "up"
+        ],
+        "type": "object"
+      },
+      "MathMatrixMultiplyRequest": {
+        "description": "Multiply two 4x4 matrices.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The left matrix."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The right matrix."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathMatrixOrthographicRequest": {
+        "description": "Build a right-handed orthographic projection matrix.",
+        "properties": {
+          "bottom": {
+            "description": "The bottom clip plane.",
+            "format": "double",
+            "type": "number"
+          },
+          "far": {
+            "description": "The far clip distance.",
+            "format": "double",
+            "type": "number"
+          },
+          "left": {
+            "description": "The left clip plane.",
+            "format": "double",
+            "type": "number"
+          },
+          "near": {
+            "description": "The near clip distance.",
+            "format": "double",
+            "type": "number"
+          },
+          "right": {
+            "description": "The right clip plane.",
+            "format": "double",
+            "type": "number"
+          },
+          "top": {
+            "description": "The top clip plane.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "left",
+          "right",
+          "bottom",
+          "top",
+          "near",
+          "far"
+        ],
+        "type": "object"
+      },
+      "MathMatrixPerspectiveRequest": {
+        "description": "Build a right-handed perspective projection matrix.",
+        "properties": {
+          "aspect": {
+            "description": "The aspect ratio (width / height).",
+            "format": "double",
+            "type": "number"
+          },
+          "far": {
+            "description": "The far clip distance.",
+            "format": "double",
+            "type": "number"
+          },
+          "fovY": {
+            "description": "The vertical field of view in radians.",
+            "format": "double",
+            "type": "number"
+          },
+          "near": {
+            "description": "The near clip distance.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "fovY",
+          "aspect",
+          "near",
+          "far"
+        ],
+        "type": "object"
+      },
+      "MathMatrixRotationXRequest": {
+        "description": "Build a rotation matrix around the X axis (radians).",
+        "properties": {
+          "angle": {
+            "description": "The rotation angle in radians.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "angle"
+        ],
+        "type": "object"
+      },
+      "MathMatrixRotationYRequest": {
+        "description": "Build a rotation matrix around the Y axis (radians).",
+        "properties": {
+          "angle": {
+            "description": "The rotation angle in radians.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "angle"
+        ],
+        "type": "object"
+      },
+      "MathMatrixRotationZRequest": {
+        "description": "Build a rotation matrix around the Z axis (radians).",
+        "properties": {
+          "angle": {
+            "description": "The rotation angle in radians.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "angle"
+        ],
+        "type": "object"
+      },
+      "MathMatrixScaleRequest": {
+        "description": "Build a scale matrix.",
+        "properties": {
+          "scale": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The per-axis scale."
+          }
+        },
+        "required": [
+          "scale"
+        ],
+        "type": "object"
+      },
+      "MathMatrixTransformPointRequest": {
+        "description": "Project a 3D point through a 4x4 matrix.",
+        "properties": {
+          "matrix": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The transform matrix."
+          },
+          "point": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The point to transform."
+          }
+        },
+        "required": [
+          "matrix",
+          "point"
+        ],
+        "type": "object"
+      },
+      "MathMatrixTransformVectorRequest": {
+        "description": "Transform a 4D vector by a 4x4 matrix.",
+        "properties": {
+          "matrix": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The transform matrix."
+          },
+          "vector": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The vector to transform."
+          }
+        },
+        "required": [
+          "matrix",
+          "vector"
+        ],
+        "type": "object"
+      },
+      "MathMatrixTranslationRequest": {
+        "description": "Build a translation matrix.",
+        "properties": {
+          "translation": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The translation vector."
+          }
+        },
+        "required": [
+          "translation"
+        ],
+        "type": "object"
+      },
+      "MathMatrixTransposeRequest": {
+        "description": "Transpose a 4x4 matrix.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The matrix to transpose."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathMaxRequest": {
+        "description": "Return the larger of two scalars.",
+        "properties": {
+          "a": {
+            "description": "The first scalar operand.",
+            "format": "double",
+            "type": "number"
+          },
+          "b": {
+            "description": "The second scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathMinRequest": {
+        "description": "Return the smaller of two scalars.",
+        "properties": {
+          "a": {
+            "description": "The first scalar operand.",
+            "format": "double",
+            "type": "number"
+          },
+          "b": {
+            "description": "The second scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathPowRequest": {
+        "description": "Raise `a` to the power `b`.",
+        "properties": {
+          "a": {
+            "description": "The base.",
+            "format": "double",
+            "type": "number"
+          },
+          "b": {
+            "description": "The exponent.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionConjugateRequest": {
+        "description": "Return the conjugate of a quaternion.",
+        "properties": {
+          "quaternion": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The input quaternion."
+          }
+        },
+        "required": [
+          "quaternion"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionDotRequest": {
+        "description": "Compute the dot product of two quaternions.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The first quaternion."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The second quaternion."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionFromAxisAngleRequest": {
+        "description": "Build a quaternion from an axis and an angle (radians).",
+        "properties": {
+          "angle": {
+            "description": "The rotation angle in radians.",
+            "format": "double",
+            "type": "number"
+          },
+          "axis": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The rotation axis."
+          }
+        },
+        "required": [
+          "axis",
+          "angle"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionFromEulerRequest": {
+        "description": "Build a quaternion from intrinsic XYZ Euler angles (radians).",
+        "properties": {
+          "x": {
+            "description": "The X rotation in radians.",
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "description": "The Y rotation in radians.",
+            "format": "double",
+            "type": "number"
+          },
+          "z": {
+            "description": "The Z rotation in radians.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionIdentityRequest": {
+        "description": "Return the identity quaternion.",
+        "type": "object"
+      },
+      "MathQuaternionLengthRequest": {
+        "description": "Return the length of a quaternion.",
+        "properties": {
+          "quaternion": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The input quaternion."
+          }
+        },
+        "required": [
+          "quaternion"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionMultiplyRequest": {
+        "description": "Multiply two quaternions.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The left quaternion."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The right quaternion."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionNormalizeRequest": {
+        "description": "Normalize a quaternion to unit length.",
+        "properties": {
+          "quaternion": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The quaternion to normalize."
+          }
+        },
+        "required": [
+          "quaternion"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionRotateVectorRequest": {
+        "description": "Rotate a 3D vector by a quaternion.",
+        "properties": {
+          "quaternion": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The rotation quaternion."
+          },
+          "vector": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector to rotate."
+          }
+        },
+        "required": [
+          "quaternion",
+          "vector"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionSlerpRequest": {
+        "description": "Spherically interpolate between two quaternions.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The quaternion at `t = 0`."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The quaternion at `t = 1`."
+          },
+          "t": {
+            "description": "The interpolation factor.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "t"
+        ],
+        "type": "object"
+      },
+      "MathQuaternionToMatrixRequest": {
+        "description": "Convert a quaternion to a rotation matrix.",
+        "properties": {
+          "quaternion": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The quaternion to convert."
+          }
+        },
+        "required": [
+          "quaternion"
+        ],
+        "type": "object"
+      },
+      "MathRadiansRequest": {
+        "description": "Convert degrees to radians.",
+        "properties": {
+          "degrees": {
+            "description": "The angle in degrees.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "degrees"
+        ],
+        "type": "object"
+      },
+      "MathRoundRequest": {
+        "description": "Round to the nearest integer.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathRoundToRequest": {
+        "description": "Round a value to the requested number of decimal digits.",
+        "properties": {
+          "digits": {
+            "description": "The number of decimal places.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "value": {
+            "description": "The value to round.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value",
+          "digits"
+        ],
+        "type": "object"
+      },
+      "MathSignRequest": {
+        "description": "Return the sign of a value (`-1`, `0` or `1`).",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathSinRequest": {
+        "description": "Return the sine of an angle in radians.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathSmoothstepRequest": {
+        "description": "Evaluate a smooth Hermite interpolation between two edges.",
+        "properties": {
+          "edge0": {
+            "description": "The lower edge.",
+            "format": "double",
+            "type": "number"
+          },
+          "edge1": {
+            "description": "The upper edge.",
+            "format": "double",
+            "type": "number"
+          },
+          "x": {
+            "description": "The sample point.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "edge0",
+          "edge1",
+          "x"
+        ],
+        "type": "object"
+      },
+      "MathSqrtRequest": {
+        "description": "Return the square root.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathTanRequest": {
+        "description": "Return the tangent of an angle in radians.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathTruncRequest": {
+        "description": "Truncate toward zero.",
+        "properties": {
+          "value": {
+            "description": "The scalar operand.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec2AddRequest": {
+        "description": "Add two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec2DistanceRequest": {
+        "description": "Return the distance between two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec2DotRequest": {
+        "description": "Compute the dot product of two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec2LengthRequest": {
+        "description": "Return the length of a 2D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The input vector."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec2LengthSquaredRequest": {
+        "description": "Return the squared length of a 2D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The input vector."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec2LerpRequest": {
+        "description": "Linearly interpolate between two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector at `t = 0`."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector at `t = 1`."
+          },
+          "t": {
+            "description": "The interpolation factor.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "t"
+        ],
+        "type": "object"
+      },
+      "MathVec2MaxRequest": {
+        "description": "Return the component-wise maximum of two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec2MinRequest": {
+        "description": "Return the component-wise minimum of two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec2MultiplyRequest": {
+        "description": "Multiply two 2D vectors component-wise.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec2NegateRequest": {
+        "description": "Negate a 2D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector to negate."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec2NormalizeRequest": {
+        "description": "Normalize a 2D vector to unit length.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector to normalize."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec2PerpendicularRequest": {
+        "description": "Return a 2D vector rotated 90 degrees counter-clockwise.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The input vector."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec2ReflectRequest": {
+        "description": "Reflect a 2D vector about a normal.",
+        "properties": {
+          "normal": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The reflection normal."
+          },
+          "vector": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector to reflect."
+          }
+        },
+        "required": [
+          "vector",
+          "normal"
+        ],
+        "type": "object"
+      },
+      "MathVec2ScaleRequest": {
+        "description": "Scale a 2D vector by a scalar.",
+        "properties": {
+          "factor": {
+            "description": "The scale factor.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector to scale."
+          }
+        },
+        "required": [
+          "value",
+          "factor"
+        ],
+        "type": "object"
+      },
+      "MathVec2SubtractRequest": {
+        "description": "Subtract two 2D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The first 2D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The second 2D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec3AddRequest": {
+        "description": "Add two 3D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The first 3D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The second 3D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec3CrossRequest": {
+        "description": "Compute the cross product of two 3D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The first 3D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The second 3D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec3DotRequest": {
+        "description": "Compute the dot product of two 3D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The first 3D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The second 3D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec3LengthRequest": {
+        "description": "Return the length of a 3D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The input vector."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec3LerpRequest": {
+        "description": "Linearly interpolate between two 3D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector at `t = 0`."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector at `t = 1`."
+          },
+          "t": {
+            "description": "The interpolation factor.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "a",
+          "b",
+          "t"
+        ],
+        "type": "object"
+      },
+      "MathVec3MultiplyRequest": {
+        "description": "Multiply two 3D vectors component-wise.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The first 3D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The second 3D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec3NegateRequest": {
+        "description": "Negate a 3D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector to negate."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec3NormalizeRequest": {
+        "description": "Normalize a 3D vector to unit length.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector to normalize."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec3ScaleRequest": {
+        "description": "Scale a 3D vector by a scalar.",
+        "properties": {
+          "factor": {
+            "description": "The scale factor.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector to scale."
+          }
+        },
+        "required": [
+          "value",
+          "factor"
+        ],
+        "type": "object"
+      },
+      "MathVec3SubtractRequest": {
+        "description": "Subtract two 3D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The first 3D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The second 3D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec3XyRequest": {
+        "description": "Return the XY components of a 3D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The input vector."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec4AddRequest": {
+        "description": "Add two 4D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The first 4D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The second 4D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec4DotRequest": {
+        "description": "Compute the dot product of two 4D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The first 4D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The second 4D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
+        ],
+        "type": "object"
+      },
+      "MathVec4LengthRequest": {
+        "description": "Return the length of a 4D vector.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The input vector."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec4NormalizeRequest": {
+        "description": "Normalize a 4D vector to unit length.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The vector to normalize."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
+      "MathVec4ScaleRequest": {
+        "description": "Scale a 4D vector by a scalar.",
+        "properties": {
+          "factor": {
+            "description": "The scale factor.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The vector to scale."
+          }
+        },
+        "required": [
+          "value",
+          "factor"
+        ],
+        "type": "object"
+      },
+      "MathVec4SubtractRequest": {
+        "description": "Subtract two 4D vectors.",
+        "properties": {
+          "a": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The first 4D vector."
+          },
+          "b": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The second 4D vector."
+          }
+        },
+        "required": [
+          "a",
+          "b"
         ],
         "type": "object"
       },
@@ -8747,6 +10654,19 @@
         },
         "required": [
           "m"
+        ],
+        "type": "object"
+      },
+      "Matrix4Result": {
+        "description": "A single 4x4 matrix value.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The computed result."
+          }
+        },
+        "required": [
+          "value"
         ],
         "type": "object"
       },
@@ -9445,11 +11365,16 @@
             "type": "array"
           },
           "rotationMode": {
-            "description": "The legacy orientation axis (`fixed`, `unitX`, `unitY`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LegacyAxis",
+                "description": "The legacy orientation axis (`fixed`, `unitX`, `unitY`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The legacy orientation axis (`fixed`, `unitX`, `unitY`)."
           },
           "rotationQuaternion": {
             "description": "Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).",
@@ -10707,6 +12632,25 @@
         ],
         "type": "object"
       },
+      "PixelFormat": {
+        "description": "A pixel format accepted by the ffmpeg frame/video pipeline.",
+        "enum": [
+          "yuv420p",
+          "yuv422p",
+          "yuv444p",
+          "yuv420p10le",
+          "yuv422p10le",
+          "yuv444p10le",
+          "nv12",
+          "rgb24",
+          "rgba",
+          "bgra",
+          "gray",
+          "gray16le",
+          "png"
+        ],
+        "type": "string"
+      },
       "PlacedGlyphOutput": {
         "description": "One laid-out glyph.",
         "properties": {
@@ -10795,6 +12739,51 @@
           "worldScale",
           "rotationXyz",
           "w"
+        ],
+        "type": "object"
+      },
+      "Quaternion": {
+        "description": "A unit quaternion (`xyz` vector, `w` scalar), matching OpenTK.",
+        "properties": {
+          "w": {
+            "description": "W (scalar) component.",
+            "format": "double",
+            "type": "number"
+          },
+          "x": {
+            "description": "X component.",
+            "format": "double",
+            "type": "number"
+          },
+          "y": {
+            "description": "Y component.",
+            "format": "double",
+            "type": "number"
+          },
+          "z": {
+            "description": "Z component.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "x",
+          "y",
+          "z",
+          "w"
+        ],
+        "type": "object"
+      },
+      "QuaternionResult": {
+        "description": "A single quaternion value.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Quaternion",
+            "description": "The computed result."
+          }
+        },
+        "required": [
+          "value"
         ],
         "type": "object"
       },
@@ -10974,6 +12963,19 @@
           "g",
           "b",
           "a"
+        ],
+        "type": "object"
+      },
+      "RgbaColorResult": {
+        "description": "A single 8-bit RGBA color value.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/RgbaColor",
+            "description": "The computed result."
+          }
+        },
+        "required": [
+          "value"
         ],
         "type": "object"
       },
@@ -11838,6 +13840,16 @@
         ],
         "type": "object"
       },
+      "SliderCurveType": {
+        "description": "A slider's curve type in `.osu` beatmap data.",
+        "enum": [
+          "linear",
+          "bezier",
+          "catmull",
+          "perfect"
+        ],
+        "type": "string"
+      },
       "SliderData": {
         "description": "The geometry a slider needs to be written back to `.osu`.",
         "properties": {
@@ -11849,8 +13861,8 @@
             "type": "array"
           },
           "curveType": {
-            "description": "The curve type (`linear`, `bezier`, `catmull` or `perfect`).",
-            "type": "string"
+            "$ref": "#/components/schemas/SliderCurveType",
+            "description": "The curve type."
           },
           "pixelLength": {
             "description": "The pixel length.",
@@ -13549,11 +15561,16 @@
             "type": "string"
           },
           "pixelFormat": {
-            "description": "The output pixel format (default `yuv420p`).",
-            "type": [
-              "string",
-              "null"
-            ]
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PixelFormat",
+                "description": "The output pixel format (default `yuv420p`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The output pixel format (default `yuv420p`)."
           },
           "resolutionX": {
             "description": "The storyboard playfield width (default `640`).",
@@ -15193,6 +17210,19 @@
         ],
         "type": "object"
       },
+      "Vector4Result": {
+        "description": "A single 4D vector value.",
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector4",
+            "description": "The computed result."
+          }
+        },
+        "required": [
+          "value"
+        ],
+        "type": "object"
+      },
       "VersionResult": {
         "description": "The native runtime version.",
         "properties": {
@@ -15205,6 +17235,27 @@
           "version"
         ],
         "type": "object"
+      },
+      "VideoCodec": {
+        "description": "A video codec supported by the media encoder.",
+        "enum": [
+          "libx264",
+          "libx265",
+          "libvpx",
+          "libvpx-vp9",
+          "libaom-av1",
+          "h264_nvenc",
+          "hevc_nvenc",
+          "av1_nvenc",
+          "h264_qsv",
+          "hevc_qsv",
+          "h264_amf",
+          "hevc_amf",
+          "mpeg4",
+          "prores_ks",
+          "gif"
+        ],
+        "type": "string"
       },
       "World": {
         "description": "A world container: the single root space hosting scenes, cameras and\ntimelines. It inherits node transform fields so it can transform the elements\nin the world; those fields never transform world space or the world's bounds.",
@@ -18249,38 +20300,6 @@
         "summary": "Check whether a rotated sprite's bounds intersect the screen."
       }
     },
-    "/bridge/Core.math": {
-      "post": {
-        "description": "Evaluate a scalar or vector math operation through the stateless math surface.",
-        "operationId": "Core.math",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/MathRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/MathResult"
-                }
-              }
-            },
-            "description": "The stateless math result"
-          }
-        },
-        "tags": [
-          "Core"
-        ],
-        "summary": "Evaluate a scalar or vector math operation through the stateless math surface."
-      }
-    },
     "/bridge/Core.version": {
       "post": {
         "description": "Return the native osbTK engine version string.",
@@ -20841,6 +22860,3206 @@
           "Loop"
         ],
         "summary": "Detect a repeating loop period in a channel or sample sequence."
+      }
+    },
+    "/bridge/Math.abs": {
+      "post": {
+        "description": "Return the absolute value.",
+        "operationId": "Math.abs",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathAbsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the absolute value."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the absolute value."
+      }
+    },
+    "/bridge/Math.acos": {
+      "post": {
+        "description": "Return the arccosine in radians.",
+        "operationId": "Math.acos",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathAcosRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the arccosine in radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the arccosine in radians."
+      }
+    },
+    "/bridge/Math.asin": {
+      "post": {
+        "description": "Return the arcsine in radians.",
+        "operationId": "Math.asin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathAsinRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the arcsine in radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the arcsine in radians."
+      }
+    },
+    "/bridge/Math.atan": {
+      "post": {
+        "description": "Return the arctangent in radians.",
+        "operationId": "Math.atan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathAtanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the arctangent in radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the arctangent in radians."
+      }
+    },
+    "/bridge/Math.atan2": {
+      "post": {
+        "description": "Return the four-quadrant arctangent of `y / x`.",
+        "operationId": "Math.atan2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathAtan2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the four-quadrant arctangent of `y / x`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the four-quadrant arctangent of `y / x`."
+      }
+    },
+    "/bridge/Math.boxCenter": {
+      "post": {
+        "description": "Return the center point of a 2D bounding box.",
+        "operationId": "Math.boxCenter",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathBoxCenterRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the center point of a 2D bounding box."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the center point of a 2D bounding box."
+      }
+    },
+    "/bridge/Math.boxContains": {
+      "post": {
+        "description": "Return whether a point lies inside or on a 2D bounding box.",
+        "operationId": "Math.boxContains",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathBoxContainsRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Return whether a point lies inside or on a 2D bounding box."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return whether a point lies inside or on a 2D bounding box."
+      }
+    },
+    "/bridge/Math.boxFromCenterSize": {
+      "post": {
+        "description": "Build a 2D bounding box from its center and size.",
+        "operationId": "Math.boxFromCenterSize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathBoxFromCenterSizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Box2Result"
+                }
+              }
+            },
+            "description": "Build a 2D bounding box from its center and size."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a 2D bounding box from its center and size."
+      }
+    },
+    "/bridge/Math.boxSize": {
+      "post": {
+        "description": "Return the width and height of a 2D bounding box as a vector.",
+        "operationId": "Math.boxSize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathBoxSizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the width and height of a 2D bounding box as a vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the width and height of a 2D bounding box as a vector."
+      }
+    },
+    "/bridge/Math.ceil": {
+      "post": {
+        "description": "Round up to the nearest integer.",
+        "operationId": "Math.ceil",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathCeilRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Round up to the nearest integer."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Round up to the nearest integer."
+      }
+    },
+    "/bridge/Math.clamp": {
+      "post": {
+        "description": "Clamp a value to the inclusive range `min..=max`.",
+        "operationId": "Math.clamp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathClampRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Clamp a value to the inclusive range `min..=max`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Clamp a value to the inclusive range `min..=max`."
+      }
+    },
+    "/bridge/Math.clamp01": {
+      "post": {
+        "description": "Clamp a value to the interval `0.0..=1.0`.",
+        "operationId": "Math.clamp01",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathClamp01Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Clamp a value to the interval `0.0..=1.0`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Clamp a value to the interval `0.0..=1.0`."
+      }
+    },
+    "/bridge/Math.colorFromHsb": {
+      "post": {
+        "description": "Build a color from hue/saturation/brightness/alpha components.",
+        "operationId": "Math.colorFromHsb",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorFromHsbRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColorResult"
+                }
+              }
+            },
+            "description": "Build a color from hue/saturation/brightness/alpha components."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a color from hue/saturation/brightness/alpha components."
+      }
+    },
+    "/bridge/Math.colorFromHsl": {
+      "post": {
+        "description": "Build a color from an HSL vector `[h, s, l, a]`.",
+        "operationId": "Math.colorFromHsl",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorFromHslRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColorResult"
+                }
+              }
+            },
+            "description": "Build a color from an HSL vector `[h, s, l, a]`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a color from an HSL vector `[h, s, l, a]`."
+      }
+    },
+    "/bridge/Math.colorLerp": {
+      "post": {
+        "description": "Linearly interpolate between two colors.",
+        "operationId": "Math.colorLerp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorLerpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColorResult"
+                }
+              }
+            },
+            "description": "Linearly interpolate between two colors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Linearly interpolate between two colors."
+      }
+    },
+    "/bridge/Math.colorMultiplyRgb": {
+      "post": {
+        "description": "Multiply a color RGB channels by a factor, preserving alpha.",
+        "operationId": "Math.colorMultiplyRgb",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorMultiplyRgbRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColorResult"
+                }
+              }
+            },
+            "description": "Multiply a color RGB channels by a factor, preserving alpha."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Multiply a color RGB channels by a factor, preserving alpha."
+      }
+    },
+    "/bridge/Math.colorNamed": {
+      "post": {
+        "description": "Return a named color from the OpenTK palette.",
+        "operationId": "Math.colorNamed",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorNamedRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColorResult"
+                }
+              }
+            },
+            "description": "Return a named color from the OpenTK palette."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return a named color from the OpenTK palette."
+      }
+    },
+    "/bridge/Math.colorToHsl": {
+      "post": {
+        "description": "Convert a color to its HSL vector `[h, s, l, a]`.",
+        "operationId": "Math.colorToHsl",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorToHslRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Convert a color to its HSL vector `[h, s, l, a]`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Convert a color to its HSL vector `[h, s, l, a]`."
+      }
+    },
+    "/bridge/Math.colorToRgba8": {
+      "post": {
+        "description": "Convert a color to 8-bit RGBA channels.",
+        "operationId": "Math.colorToRgba8",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathColorToRgba8Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RgbaColorResult"
+                }
+              }
+            },
+            "description": "Convert a color to 8-bit RGBA channels."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Convert a color to 8-bit RGBA channels."
+      }
+    },
+    "/bridge/Math.cos": {
+      "post": {
+        "description": "Return the cosine of an angle in radians.",
+        "operationId": "Math.cos",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathCosRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the cosine of an angle in radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the cosine of an angle in radians."
+      }
+    },
+    "/bridge/Math.degrees": {
+      "post": {
+        "description": "Convert radians to degrees.",
+        "operationId": "Math.degrees",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathDegreesRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Convert radians to degrees."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Convert radians to degrees."
+      }
+    },
+    "/bridge/Math.exp": {
+      "post": {
+        "description": "Return `e` raised to the value.",
+        "operationId": "Math.exp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathExpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return `e` raised to the value."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return `e` raised to the value."
+      }
+    },
+    "/bridge/Math.floor": {
+      "post": {
+        "description": "Round down to the nearest integer.",
+        "operationId": "Math.floor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathFloorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Round down to the nearest integer."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Round down to the nearest integer."
+      }
+    },
+    "/bridge/Math.hypot": {
+      "post": {
+        "description": "Return the Euclidean distance from the origin to the point `(a, b)`.",
+        "operationId": "Math.hypot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathHypotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the Euclidean distance from the origin to the point `(a, b)`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the Euclidean distance from the origin to the point `(a, b)`."
+      }
+    },
+    "/bridge/Math.lerp": {
+      "post": {
+        "description": "Linearly interpolate between two scalars by `t`.",
+        "operationId": "Math.lerp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathLerpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Linearly interpolate between two scalars by `t`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Linearly interpolate between two scalars by `t`."
+      }
+    },
+    "/bridge/Math.log": {
+      "post": {
+        "description": "Return the natural logarithm.",
+        "operationId": "Math.log",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathLogRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the natural logarithm."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the natural logarithm."
+      }
+    },
+    "/bridge/Math.log10": {
+      "post": {
+        "description": "Return the base-10 logarithm.",
+        "operationId": "Math.log10",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathLog10Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the base-10 logarithm."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the base-10 logarithm."
+      }
+    },
+    "/bridge/Math.log2": {
+      "post": {
+        "description": "Return the base-2 logarithm.",
+        "operationId": "Math.log2",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathLog2Request"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the base-2 logarithm."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the base-2 logarithm."
+      }
+    },
+    "/bridge/Math.mapRange": {
+      "post": {
+        "description": "Remap a value from one range to another.",
+        "operationId": "Math.mapRange",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMapRangeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Remap a value from one range to another."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Remap a value from one range to another."
+      }
+    },
+    "/bridge/Math.matrixDeterminant": {
+      "post": {
+        "description": "Compute the determinant of a 4x4 matrix.",
+        "operationId": "Math.matrixDeterminant",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixDeterminantRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Compute the determinant of a 4x4 matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Compute the determinant of a 4x4 matrix."
+      }
+    },
+    "/bridge/Math.matrixFromEuler": {
+      "post": {
+        "description": "Build a rotation matrix from intrinsic XYZ Euler angles (radians).",
+        "operationId": "Math.matrixFromEuler",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixFromEulerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a rotation matrix from intrinsic XYZ Euler angles (radians)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a rotation matrix from intrinsic XYZ Euler angles (radians)."
+      }
+    },
+    "/bridge/Math.matrixFromQuaternion": {
+      "post": {
+        "description": "Convert a quaternion to a rotation matrix.",
+        "operationId": "Math.matrixFromQuaternion",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixFromQuaternionRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Convert a quaternion to a rotation matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Convert a quaternion to a rotation matrix."
+      }
+    },
+    "/bridge/Math.matrixIdentity": {
+      "post": {
+        "description": "Return the 4x4 identity matrix.",
+        "operationId": "Math.matrixIdentity",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixIdentityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Return the 4x4 identity matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the 4x4 identity matrix."
+      }
+    },
+    "/bridge/Math.matrixLookAt": {
+      "post": {
+        "description": "Build a right-handed look-at view matrix.",
+        "operationId": "Math.matrixLookAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixLookAtRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a right-handed look-at view matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a right-handed look-at view matrix."
+      }
+    },
+    "/bridge/Math.matrixMultiply": {
+      "post": {
+        "description": "Multiply two 4x4 matrices.",
+        "operationId": "Math.matrixMultiply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixMultiplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Multiply two 4x4 matrices."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Multiply two 4x4 matrices."
+      }
+    },
+    "/bridge/Math.matrixOrthographic": {
+      "post": {
+        "description": "Build a right-handed orthographic projection matrix.",
+        "operationId": "Math.matrixOrthographic",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixOrthographicRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a right-handed orthographic projection matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a right-handed orthographic projection matrix."
+      }
+    },
+    "/bridge/Math.matrixPerspective": {
+      "post": {
+        "description": "Build a right-handed perspective projection matrix.",
+        "operationId": "Math.matrixPerspective",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixPerspectiveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a right-handed perspective projection matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a right-handed perspective projection matrix."
+      }
+    },
+    "/bridge/Math.matrixRotationX": {
+      "post": {
+        "description": "Build a rotation matrix around the X axis (radians).",
+        "operationId": "Math.matrixRotationX",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixRotationXRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a rotation matrix around the X axis (radians)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a rotation matrix around the X axis (radians)."
+      }
+    },
+    "/bridge/Math.matrixRotationY": {
+      "post": {
+        "description": "Build a rotation matrix around the Y axis (radians).",
+        "operationId": "Math.matrixRotationY",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixRotationYRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a rotation matrix around the Y axis (radians)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a rotation matrix around the Y axis (radians)."
+      }
+    },
+    "/bridge/Math.matrixRotationZ": {
+      "post": {
+        "description": "Build a rotation matrix around the Z axis (radians).",
+        "operationId": "Math.matrixRotationZ",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixRotationZRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a rotation matrix around the Z axis (radians)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a rotation matrix around the Z axis (radians)."
+      }
+    },
+    "/bridge/Math.matrixScale": {
+      "post": {
+        "description": "Build a scale matrix.",
+        "operationId": "Math.matrixScale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a scale matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a scale matrix."
+      }
+    },
+    "/bridge/Math.matrixTransformPoint": {
+      "post": {
+        "description": "Project a 3D point through a 4x4 matrix.",
+        "operationId": "Math.matrixTransformPoint",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixTransformPointRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Project a 3D point through a 4x4 matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Project a 3D point through a 4x4 matrix."
+      }
+    },
+    "/bridge/Math.matrixTransformVector": {
+      "post": {
+        "description": "Transform a 4D vector by a 4x4 matrix.",
+        "operationId": "Math.matrixTransformVector",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixTransformVectorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Transform a 4D vector by a 4x4 matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Transform a 4D vector by a 4x4 matrix."
+      }
+    },
+    "/bridge/Math.matrixTranslation": {
+      "post": {
+        "description": "Build a translation matrix.",
+        "operationId": "Math.matrixTranslation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixTranslationRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Build a translation matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a translation matrix."
+      }
+    },
+    "/bridge/Math.matrixTranspose": {
+      "post": {
+        "description": "Transpose a 4x4 matrix.",
+        "operationId": "Math.matrixTranspose",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMatrixTransposeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Transpose a 4x4 matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Transpose a 4x4 matrix."
+      }
+    },
+    "/bridge/Math.max": {
+      "post": {
+        "description": "Return the larger of two scalars.",
+        "operationId": "Math.max",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMaxRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the larger of two scalars."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the larger of two scalars."
+      }
+    },
+    "/bridge/Math.min": {
+      "post": {
+        "description": "Return the smaller of two scalars.",
+        "operationId": "Math.min",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathMinRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the smaller of two scalars."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the smaller of two scalars."
+      }
+    },
+    "/bridge/Math.pow": {
+      "post": {
+        "description": "Raise `a` to the power `b`.",
+        "operationId": "Math.pow",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathPowRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Raise `a` to the power `b`."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Raise `a` to the power `b`."
+      }
+    },
+    "/bridge/Math.quaternionConjugate": {
+      "post": {
+        "description": "Return the conjugate of a quaternion.",
+        "operationId": "Math.quaternionConjugate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionConjugateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Return the conjugate of a quaternion."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the conjugate of a quaternion."
+      }
+    },
+    "/bridge/Math.quaternionDot": {
+      "post": {
+        "description": "Compute the dot product of two quaternions.",
+        "operationId": "Math.quaternionDot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionDotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Compute the dot product of two quaternions."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Compute the dot product of two quaternions."
+      }
+    },
+    "/bridge/Math.quaternionFromAxisAngle": {
+      "post": {
+        "description": "Build a quaternion from an axis and an angle (radians).",
+        "operationId": "Math.quaternionFromAxisAngle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionFromAxisAngleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Build a quaternion from an axis and an angle (radians)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a quaternion from an axis and an angle (radians)."
+      }
+    },
+    "/bridge/Math.quaternionFromEuler": {
+      "post": {
+        "description": "Build a quaternion from intrinsic XYZ Euler angles (radians).",
+        "operationId": "Math.quaternionFromEuler",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionFromEulerRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Build a quaternion from intrinsic XYZ Euler angles (radians)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Build a quaternion from intrinsic XYZ Euler angles (radians)."
+      }
+    },
+    "/bridge/Math.quaternionIdentity": {
+      "post": {
+        "description": "Return the identity quaternion.",
+        "operationId": "Math.quaternionIdentity",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionIdentityRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Return the identity quaternion."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the identity quaternion."
+      }
+    },
+    "/bridge/Math.quaternionLength": {
+      "post": {
+        "description": "Return the length of a quaternion.",
+        "operationId": "Math.quaternionLength",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionLengthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the length of a quaternion."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the length of a quaternion."
+      }
+    },
+    "/bridge/Math.quaternionMultiply": {
+      "post": {
+        "description": "Multiply two quaternions.",
+        "operationId": "Math.quaternionMultiply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionMultiplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Multiply two quaternions."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Multiply two quaternions."
+      }
+    },
+    "/bridge/Math.quaternionNormalize": {
+      "post": {
+        "description": "Normalize a quaternion to unit length.",
+        "operationId": "Math.quaternionNormalize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionNormalizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Normalize a quaternion to unit length."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Normalize a quaternion to unit length."
+      }
+    },
+    "/bridge/Math.quaternionRotateVector": {
+      "post": {
+        "description": "Rotate a 3D vector by a quaternion.",
+        "operationId": "Math.quaternionRotateVector",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionRotateVectorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Rotate a 3D vector by a quaternion."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Rotate a 3D vector by a quaternion."
+      }
+    },
+    "/bridge/Math.quaternionSlerp": {
+      "post": {
+        "description": "Spherically interpolate between two quaternions.",
+        "operationId": "Math.quaternionSlerp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionSlerpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuaternionResult"
+                }
+              }
+            },
+            "description": "Spherically interpolate between two quaternions."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Spherically interpolate between two quaternions."
+      }
+    },
+    "/bridge/Math.quaternionToMatrix": {
+      "post": {
+        "description": "Convert a quaternion to a rotation matrix.",
+        "operationId": "Math.quaternionToMatrix",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathQuaternionToMatrixRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Matrix4Result"
+                }
+              }
+            },
+            "description": "Convert a quaternion to a rotation matrix."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Convert a quaternion to a rotation matrix."
+      }
+    },
+    "/bridge/Math.radians": {
+      "post": {
+        "description": "Convert degrees to radians.",
+        "operationId": "Math.radians",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathRadiansRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Convert degrees to radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Convert degrees to radians."
+      }
+    },
+    "/bridge/Math.round": {
+      "post": {
+        "description": "Round to the nearest integer.",
+        "operationId": "Math.round",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathRoundRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Round to the nearest integer."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Round to the nearest integer."
+      }
+    },
+    "/bridge/Math.roundTo": {
+      "post": {
+        "description": "Round a value to the requested number of decimal digits.",
+        "operationId": "Math.roundTo",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathRoundToRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Round a value to the requested number of decimal digits."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Round a value to the requested number of decimal digits."
+      }
+    },
+    "/bridge/Math.sign": {
+      "post": {
+        "description": "Return the sign of a value (`-1`, `0` or `1`).",
+        "operationId": "Math.sign",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathSignRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the sign of a value (`-1`, `0` or `1`)."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the sign of a value (`-1`, `0` or `1`)."
+      }
+    },
+    "/bridge/Math.sin": {
+      "post": {
+        "description": "Return the sine of an angle in radians.",
+        "operationId": "Math.sin",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathSinRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the sine of an angle in radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the sine of an angle in radians."
+      }
+    },
+    "/bridge/Math.smoothstep": {
+      "post": {
+        "description": "Evaluate a smooth Hermite interpolation between two edges.",
+        "operationId": "Math.smoothstep",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathSmoothstepRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Evaluate a smooth Hermite interpolation between two edges."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Evaluate a smooth Hermite interpolation between two edges."
+      }
+    },
+    "/bridge/Math.sqrt": {
+      "post": {
+        "description": "Return the square root.",
+        "operationId": "Math.sqrt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathSqrtRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the square root."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the square root."
+      }
+    },
+    "/bridge/Math.tan": {
+      "post": {
+        "description": "Return the tangent of an angle in radians.",
+        "operationId": "Math.tan",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathTanRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Return the tangent of an angle in radians."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the tangent of an angle in radians."
+      }
+    },
+    "/bridge/Math.trunc": {
+      "post": {
+        "description": "Truncate toward zero.",
+        "operationId": "Math.trunc",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathTruncRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "Truncate toward zero."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Truncate toward zero."
+      }
+    },
+    "/bridge/Math.vec2Add": {
+      "post": {
+        "description": "Add two 2D vectors.",
+        "operationId": "Math.vec2Add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2AddRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Add two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Add two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec2Distance": {
+      "post": {
+        "description": "Return the distance between two 2D vectors.",
+        "operationId": "Math.vec2Distance",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2DistanceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the distance between two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the distance between two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec2Dot": {
+      "post": {
+        "description": "Compute the dot product of two 2D vectors.",
+        "operationId": "Math.vec2Dot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2DotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Compute the dot product of two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Compute the dot product of two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec2Length": {
+      "post": {
+        "description": "Return the length of a 2D vector.",
+        "operationId": "Math.vec2Length",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2LengthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the length of a 2D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the length of a 2D vector."
+      }
+    },
+    "/bridge/Math.vec2LengthSquared": {
+      "post": {
+        "description": "Return the squared length of a 2D vector.",
+        "operationId": "Math.vec2LengthSquared",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2LengthSquaredRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the squared length of a 2D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the squared length of a 2D vector."
+      }
+    },
+    "/bridge/Math.vec2Lerp": {
+      "post": {
+        "description": "Linearly interpolate between two 2D vectors.",
+        "operationId": "Math.vec2Lerp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2LerpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Linearly interpolate between two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Linearly interpolate between two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec2Max": {
+      "post": {
+        "description": "Return the component-wise maximum of two 2D vectors.",
+        "operationId": "Math.vec2Max",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2MaxRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the component-wise maximum of two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the component-wise maximum of two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec2Min": {
+      "post": {
+        "description": "Return the component-wise minimum of two 2D vectors.",
+        "operationId": "Math.vec2Min",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2MinRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return the component-wise minimum of two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the component-wise minimum of two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec2Multiply": {
+      "post": {
+        "description": "Multiply two 2D vectors component-wise.",
+        "operationId": "Math.vec2Multiply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2MultiplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Multiply two 2D vectors component-wise."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Multiply two 2D vectors component-wise."
+      }
+    },
+    "/bridge/Math.vec2Negate": {
+      "post": {
+        "description": "Negate a 2D vector.",
+        "operationId": "Math.vec2Negate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2NegateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Negate a 2D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Negate a 2D vector."
+      }
+    },
+    "/bridge/Math.vec2Normalize": {
+      "post": {
+        "description": "Normalize a 2D vector to unit length.",
+        "operationId": "Math.vec2Normalize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2NormalizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Normalize a 2D vector to unit length."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Normalize a 2D vector to unit length."
+      }
+    },
+    "/bridge/Math.vec2Perpendicular": {
+      "post": {
+        "description": "Return a 2D vector rotated 90 degrees counter-clockwise.",
+        "operationId": "Math.vec2Perpendicular",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2PerpendicularRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Return a 2D vector rotated 90 degrees counter-clockwise."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return a 2D vector rotated 90 degrees counter-clockwise."
+      }
+    },
+    "/bridge/Math.vec2Reflect": {
+      "post": {
+        "description": "Reflect a 2D vector about a normal.",
+        "operationId": "Math.vec2Reflect",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2ReflectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Reflect a 2D vector about a normal."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Reflect a 2D vector about a normal."
+      }
+    },
+    "/bridge/Math.vec2Scale": {
+      "post": {
+        "description": "Scale a 2D vector by a scalar.",
+        "operationId": "Math.vec2Scale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2ScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Scale a 2D vector by a scalar."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Scale a 2D vector by a scalar."
+      }
+    },
+    "/bridge/Math.vec2Subtract": {
+      "post": {
+        "description": "Subtract two 2D vectors.",
+        "operationId": "Math.vec2Subtract",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec2SubtractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2Result"
+                }
+              }
+            },
+            "description": "Subtract two 2D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Subtract two 2D vectors."
+      }
+    },
+    "/bridge/Math.vec3Add": {
+      "post": {
+        "description": "Add two 3D vectors.",
+        "operationId": "Math.vec3Add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3AddRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Add two 3D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Add two 3D vectors."
+      }
+    },
+    "/bridge/Math.vec3Cross": {
+      "post": {
+        "description": "Compute the cross product of two 3D vectors.",
+        "operationId": "Math.vec3Cross",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3CrossRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Compute the cross product of two 3D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Compute the cross product of two 3D vectors."
+      }
+    },
+    "/bridge/Math.vec3Dot": {
+      "post": {
+        "description": "Compute the dot product of two 3D vectors.",
+        "operationId": "Math.vec3Dot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3DotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Compute the dot product of two 3D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Compute the dot product of two 3D vectors."
+      }
+    },
+    "/bridge/Math.vec3Length": {
+      "post": {
+        "description": "Return the length of a 3D vector.",
+        "operationId": "Math.vec3Length",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3LengthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Return the length of a 3D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the length of a 3D vector."
+      }
+    },
+    "/bridge/Math.vec3Lerp": {
+      "post": {
+        "description": "Linearly interpolate between two 3D vectors.",
+        "operationId": "Math.vec3Lerp",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3LerpRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Linearly interpolate between two 3D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Linearly interpolate between two 3D vectors."
+      }
+    },
+    "/bridge/Math.vec3Multiply": {
+      "post": {
+        "description": "Multiply two 3D vectors component-wise.",
+        "operationId": "Math.vec3Multiply",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3MultiplyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Multiply two 3D vectors component-wise."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Multiply two 3D vectors component-wise."
+      }
+    },
+    "/bridge/Math.vec3Negate": {
+      "post": {
+        "description": "Negate a 3D vector.",
+        "operationId": "Math.vec3Negate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3NegateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Negate a 3D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Negate a 3D vector."
+      }
+    },
+    "/bridge/Math.vec3Normalize": {
+      "post": {
+        "description": "Normalize a 3D vector to unit length.",
+        "operationId": "Math.vec3Normalize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3NormalizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Normalize a 3D vector to unit length."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Normalize a 3D vector to unit length."
+      }
+    },
+    "/bridge/Math.vec3Scale": {
+      "post": {
+        "description": "Scale a 3D vector by a scalar.",
+        "operationId": "Math.vec3Scale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3ScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Scale a 3D vector by a scalar."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Scale a 3D vector by a scalar."
+      }
+    },
+    "/bridge/Math.vec3Subtract": {
+      "post": {
+        "description": "Subtract two 3D vectors.",
+        "operationId": "Math.vec3Subtract",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3SubtractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Subtract two 3D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Subtract two 3D vectors."
+      }
+    },
+    "/bridge/Math.vec3Xy": {
+      "post": {
+        "description": "Return the XY components of a 3D vector.",
+        "operationId": "Math.vec3Xy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec3XyRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector3Result"
+                }
+              }
+            },
+            "description": "Return the XY components of a 3D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the XY components of a 3D vector."
+      }
+    },
+    "/bridge/Math.vec4Add": {
+      "post": {
+        "description": "Add two 4D vectors.",
+        "operationId": "Math.vec4Add",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec4AddRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Add two 4D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Add two 4D vectors."
+      }
+    },
+    "/bridge/Math.vec4Dot": {
+      "post": {
+        "description": "Compute the dot product of two 4D vectors.",
+        "operationId": "Math.vec4Dot",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec4DotRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Compute the dot product of two 4D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Compute the dot product of two 4D vectors."
+      }
+    },
+    "/bridge/Math.vec4Length": {
+      "post": {
+        "description": "Return the length of a 4D vector.",
+        "operationId": "Math.vec4Length",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec4LengthRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Return the length of a 4D vector."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Return the length of a 4D vector."
+      }
+    },
+    "/bridge/Math.vec4Normalize": {
+      "post": {
+        "description": "Normalize a 4D vector to unit length.",
+        "operationId": "Math.vec4Normalize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec4NormalizeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Normalize a 4D vector to unit length."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Normalize a 4D vector to unit length."
+      }
+    },
+    "/bridge/Math.vec4Scale": {
+      "post": {
+        "description": "Scale a 4D vector by a scalar.",
+        "operationId": "Math.vec4Scale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec4ScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Scale a 4D vector by a scalar."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Scale a 4D vector by a scalar."
+      }
+    },
+    "/bridge/Math.vec4Subtract": {
+      "post": {
+        "description": "Subtract two 4D vectors.",
+        "operationId": "Math.vec4Subtract",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MathVec4SubtractRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4Result"
+                }
+              }
+            },
+            "description": "Subtract two 4D vectors."
+          }
+        },
+        "tags": [
+          "Math"
+        ],
+        "summary": "Subtract two 4D vectors."
       }
     },
     "/bridge/Media.encodeVideo": {
@@ -28975,6 +34194,38 @@
     }
   },
   "x-osbtk-constants": {
+    "Math": {
+      "DEGREES_TO_RADIANS": {
+        "description": "The multiplier converting degrees to radians (PI / 180).",
+        "kind": "number",
+        "value": 0.017453292519943295
+      },
+      "E": {
+        "description": "Euler's number, the base of the natural logarithm.",
+        "kind": "number",
+        "value": 2.718281828459045
+      },
+      "PI": {
+        "description": "The ratio of a circle's circumference to its diameter.",
+        "kind": "number",
+        "value": 3.141592653589793
+      },
+      "PI_OVER_2": {
+        "description": "A right angle in radians (PI / 2).",
+        "kind": "number",
+        "value": 1.5707963267948966
+      },
+      "RADIANS_TO_DEGREES": {
+        "description": "The multiplier converting radians to degrees (180 / PI).",
+        "kind": "number",
+        "value": 57.29577951308232
+      },
+      "TWO_PI": {
+        "description": "A full turn in radians (2 * PI).",
+        "kind": "number",
+        "value": 6.283185307179586
+      }
+    },
     "OsuPlayfield": {
       "Bottom": {
         "description": "The compact playfield bottom-centre origin in storyboard pixels (320, 480).",

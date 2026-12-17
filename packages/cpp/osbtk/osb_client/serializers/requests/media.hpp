@@ -18,9 +18,9 @@ inline std::string request_json(const EncodeVideoOptions& value) {
     add("inputPattern", sdk::detail::quote(value.input_pattern));
     add("output", sdk::detail::quote(value.output));
     add("fps", sdk::detail::number(value.fps));
-    if (value.codec) add("codec", sdk::detail::quote(*value.codec));
+    if (value.codec) add("codec", sdk::detail::quote(sdk::to_string(*value.codec)));
     if (value.crf) add("crf", std::to_string(*value.crf));
-    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
+    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(sdk::to_string(*value.pixel_format)));
     body += "}";
     return body;
 }
@@ -41,7 +41,7 @@ inline std::string request_json(const ExtractFramesOptions& value) {
     if (value.count) add("count", std::to_string(*value.count));
     if (value.width) add("width", std::to_string(*value.width));
     if (value.height) add("height", std::to_string(*value.height));
-    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
+    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(sdk::to_string(*value.pixel_format)));
     body += "}";
     return body;
 }
@@ -65,7 +65,7 @@ inline std::string request_json(const StoryboardVideoOptions& value) {
     if (value.fps) add("fps", sdk::detail::number(*value.fps));
     if (value.start) add("start", sdk::detail::number(*value.start));
     if (value.end) add("end", sdk::detail::number(*value.end));
-    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
+    if (value.pixel_format) add("pixelFormat", sdk::detail::quote(sdk::to_string(*value.pixel_format)));
     if (value.crf) add("crf", std::to_string(*value.crf));
     body += "}";
     return body;

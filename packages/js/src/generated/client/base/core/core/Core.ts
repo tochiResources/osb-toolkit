@@ -2,11 +2,10 @@ import type { Configuration } from '../../../../runtime';
 import { CoreAPI } from '../../../../api/core/CoreAPI';
 import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
 import type { Easing } from '../../../../models/easing/Easing';
-import type { MathResult } from '../../../../models/api/core/MathResult';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Vector2 } from '../../../../models/core/Vector2';
-import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions } from '../../../options';
-import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions, isMathOptions } from '../../../options';
+import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions } from '../../../options';
+import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions } from '../../../options';
 
 /**
  * The stateless osbClient `Core` base client.
@@ -165,45 +164,6 @@ export abstract class Core {
             ? optionsOrPosition
             : ({ position: optionsOrPosition, size: size, rotation: rotation, origin: origin } as InScreenBoundsOptions);
         return (await new CoreAPI(this.configuration).inScreenBounds(options)).value;
-    }
-
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-     *
-     * @returns The stateless math result
-     */
-    static async math(name: string): Promise<MathResult>;
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-     * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
-     *
-     * @returns The stateless math result
-     */
-    static async math(name: string, args: unknown[]): Promise<MathResult>;
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param options A stateless math operation: a function name plus its positional arguments.
-     *
-     * @returns The stateless math result
-     */
-    static async math(options: MathOptions): Promise<MathResult>;
-    /**
-     * Evaluate a scalar or vector math operation through the stateless math surface.
-     *
-     * @param options A stateless math operation: a function name plus its positional arguments.
-     *
-     * @returns The stateless math result
-     */
-    static async math(optionsOrName?: MathOptions | string, args?: unknown[]): Promise<MathResult> {
-        const options: MathOptions = isMathOptions(optionsOrName)
-            ? optionsOrName
-            : ({ name: optionsOrName, args: args } as MathOptions);
-        return new CoreAPI(this.configuration).math(options);
     }
 
     /**

@@ -44,7 +44,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group MoveX(Easing easing, double startTime, double endTime, double start, double end)
     {
-        Command("moveX", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.MoveX, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
@@ -65,7 +65,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group MoveX(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
     {
-        Command(new GroupCommandOptions { Kind = "moveX", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.MoveX, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
         return this;
     }
 
@@ -80,7 +80,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group MoveY(Easing easing, double startTime, double endTime, double start, double end)
     {
-        Command("moveY", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.MoveY, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
@@ -101,7 +101,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group MoveY(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
     {
-        Command(new GroupCommandOptions { Kind = "moveY", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.MoveY, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
         return this;
     }
 
@@ -116,7 +116,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Scale(Easing easing, double startTime, double endTime, double start, double end)
     {
-        Command("scale", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Scale, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
@@ -137,7 +137,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Scale(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
     {
-        Command(new GroupCommandOptions { Kind = "scale", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Scale, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
         return this;
     }
 
@@ -152,7 +152,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Rotate(Easing easing, double startTime, double endTime, double start, double end)
     {
-        Command("rotate", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Rotate, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
@@ -173,7 +173,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Rotate(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
     {
-        Command(new GroupCommandOptions { Kind = "rotate", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Rotate, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
         return this;
     }
 
@@ -188,7 +188,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Fade(Easing easing, double startTime, double endTime, double start, double end)
     {
-        Command("fade", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Fade, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
@@ -209,7 +209,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Fade(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
     {
-        Command(new GroupCommandOptions { Kind = "fade", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Fade, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
         return this;
     }
 
@@ -224,7 +224,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command("move", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Move, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end) });
         return this;
     }
 
@@ -245,7 +245,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Move(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command(new GroupCommandOptions { Kind = "move", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Move, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end), CubicBezier = easing });
         return this;
     }
 
@@ -260,7 +260,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group ScaleVec(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command("scaleVec", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.ScaleVec, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end) });
         return this;
     }
 
@@ -281,7 +281,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group ScaleVec(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command(new GroupCommandOptions { Kind = "scaleVec", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.ScaleVec, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end), CubicBezier = easing });
         return this;
     }
 
@@ -296,7 +296,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Anchor(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command("anchor", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Anchor, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end) });
         return this;
     }
 
@@ -317,7 +317,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Anchor(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command(new GroupCommandOptions { Kind = "anchor", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Anchor, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end), CubicBezier = easing });
         return this;
     }
 
@@ -332,7 +332,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Color(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command("color", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Color, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end) });
         return this;
     }
 
@@ -353,7 +353,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Color(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command(new GroupCommandOptions { Kind = "color", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Color, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end), CubicBezier = easing });
         return this;
     }
 
@@ -368,7 +368,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group ColorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command("colorHsb", startTime, endTime, easing, start, end);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.ColorHsb, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end) });
         return this;
     }
 
@@ -389,7 +389,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group ColorHsb(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command(new GroupCommandOptions { Kind = "colorHsb", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.ColorHsb, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end), CubicBezier = easing });
         return this;
     }
 
@@ -404,7 +404,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Additive(double startTime, double endTime)
     {
-        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.Additive);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = ParameterType.Additive });
         return this;
     }
 
@@ -419,7 +419,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group FlipH(double startTime, double endTime)
     {
-        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.FlipHorizontal);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = ParameterType.FlipHorizontal });
         return this;
     }
 
@@ -434,7 +434,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group FlipV(double startTime, double endTime)
     {
-        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.FlipVertical);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = ParameterType.FlipVertical });
         return this;
     }
 
@@ -449,7 +449,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
     {
-        Command("parameter", startTime, endTime, easing, 1, 1, parameter);
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter });
         return this;
     }
 
@@ -458,7 +458,7 @@ public abstract class Group : GroupBase, IDisposable
     /// </summary>
     public Group Parameter(Model.CubicBezierEasing easing, double startTime, double endTime, ParameterType parameter)
     {
-        Command(new GroupCommandOptions { Kind = "parameter", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = 1, End = 1, Parameter = parameter, CubicBezier = easing });
+        Command(new GroupCommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter, CubicBezier = easing });
         return this;
     }
 

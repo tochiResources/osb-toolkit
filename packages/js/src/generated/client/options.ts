@@ -10,8 +10,13 @@ import type { Camera3d } from '../models/scene/Camera3d';
 import type { Camera3dKind } from '../models/scene/Camera3dKind';
 import type { Camera3dState } from '../models/scene/Camera3dState';
 import type { Channel2d } from '../models/keyframe/Channel2d';
+import type { ChannelAxis } from '../models/keyframe/ChannelAxis';
 import type { Color4 } from '../models/color/Color4';
+import type { ColorApplyOp } from '../models/color/ColorApplyOp';
+import type { ColorName } from '../models/color/ColorName';
+import type { ColorSpace } from '../models/color/ColorSpace';
 import type { ColorStop } from '../models/color/ColorStop';
+import type { CommandRequestKind } from '../models/command/CommandRequestKind';
 import type { CommandValue } from '../models/command/CommandValue';
 import type { ControlPoint } from '../models/beatmap/ControlPoint';
 import type { CubicBezierEasing } from '../models/easing/CubicBezierEasing';
@@ -20,6 +25,8 @@ import type { DimensionKind } from '../models/scene/DimensionKind';
 import type { Easing } from '../models/easing/Easing';
 import type { EasingSegment } from '../models/easing/EasingSegment';
 import type { ExportSettings } from '../models/optimize/ExportSettings';
+import type { FilesystemContext } from '../models/core/FilesystemContext';
+import type { FlattenMode } from '../models/keyframe/FlattenMode';
 import type { GlyphAtlas } from '../models/text/GlyphAtlas';
 import type { ImageOptions } from '../models/image/ImageOptions';
 import type { Keyframe1 } from '../models/keyframe/Keyframe1';
@@ -39,7 +46,9 @@ import type { OsbLayer } from '../models/core/OsbLayer';
 import type { OsbLoopType } from '../models/core/OsbLoopType';
 import type { OsbOrigin } from '../models/core/OsbOrigin';
 import type { ParameterType } from '../models/command/ParameterType';
+import type { PixelFormat } from '../models/media/PixelFormat';
 import type { ProjectionContext } from '../models/orientation/ProjectionContext';
+import type { Quaternion } from '../models/core/Quaternion';
 import type { RgbaColor } from '../models/color/RgbaColor';
 import type { Scene } from '../models/scene/Scene';
 import type { Scene2d } from '../models/scene/Scene2d';
@@ -57,6 +66,8 @@ import type { TimelineTree } from '../models/timeline/TimelineTree';
 import type { TransformTimeline3d } from '../models/scene/TransformTimeline3d';
 import type { Vector2 } from '../models/core/Vector2';
 import type { Vector3 } from '../models/core/Vector3';
+import type { Vector4 } from '../models/core/Vector4';
+import type { VideoCodec } from '../models/media/VideoCodec';
 import type { World } from '../models/scene/World';
 import type { WorldSpace } from '../models/scene/WorldSpace';
 
@@ -369,7 +380,7 @@ export interface ColorApplyChannelOptions {
     /**
      * The named color operation.
      */
-    op: string;
+    op: ColorApplyOp;
     /**
      * The second color for `mix`.
      */
@@ -377,7 +388,7 @@ export interface ColorApplyChannelOptions {
     /**
      * The color space.
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The numeric component operand applied to each channel keyframe.
      */
@@ -420,7 +431,7 @@ export interface ColorApplyOptions {
     /**
      * The named color operation.
      */
-    op: string;
+    op: ColorApplyOp;
     /**
      * The second color for `mix`.
      */
@@ -428,7 +439,7 @@ export interface ColorApplyOptions {
     /**
      * The color space.
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The numeric component operand for the color operation.
      */
@@ -561,11 +572,11 @@ export interface ColorFromSpaceOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The color components in the source space.
      */
-    value: number[];
+    value: Vector4;
 }
 
 /** Type guard for {@link ColorFromSpaceOptions}. */
@@ -592,7 +603,7 @@ export interface ColorGradientChannelOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The range start.
      */
@@ -619,7 +630,7 @@ export interface ColorGradientOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The gradient stops.
      */
@@ -699,7 +710,7 @@ export interface ColorMixOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The mixing weight (default `0.5`).
      */
@@ -722,11 +733,11 @@ export interface ColorOffsetChannelOptions {
     /**
      * The per-component delta.
      */
-    delta: number[];
+    delta: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorOffsetChannelOptions}. */
@@ -745,11 +756,11 @@ export interface ColorOffsetOptions {
     /**
      * The per-component delta.
      */
-    delta: number[];
+    delta: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorOffsetOptions}. */
@@ -787,11 +798,11 @@ export interface ColorRandomizeChannelOptions {
     /**
      * The maximum component offset.
      */
-    max?: number[] | null;
+    max?: Vector4 | null;
     /**
      * The minimum component offset.
      */
-    min?: number[] | null;
+    min?: Vector4 | null;
     /**
      * The deterministic randomization seed.
      */
@@ -799,7 +810,7 @@ export interface ColorRandomizeChannelOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorRandomizeChannelOptions}. */
@@ -818,11 +829,11 @@ export interface ColorRandomizeOptions {
     /**
      * The maximum component offset.
      */
-    max?: number[] | null;
+    max?: Vector4 | null;
     /**
      * The minimum component offset.
      */
-    min?: number[] | null;
+    min?: Vector4 | null;
     /**
      * The deterministic randomization seed.
      */
@@ -830,7 +841,7 @@ export interface ColorRandomizeOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorRandomizeOptions}. */
@@ -887,11 +898,11 @@ export interface ColorScaleChannelOptions {
     /**
      * The per-component factor.
      */
-    factor: number[];
+    factor: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorScaleChannelOptions}. */
@@ -910,11 +921,11 @@ export interface ColorScaleOptions {
     /**
      * The per-component factor.
      */
-    factor: number[];
+    factor: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorScaleOptions}. */
@@ -937,7 +948,7 @@ export interface ColorSetComponentOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The new component value.
      */
@@ -960,7 +971,7 @@ export interface ColorShadeOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The shade weight (default `0.5`).
      */
@@ -983,7 +994,7 @@ export interface ColorTintOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The tint weight (default `0.5`).
      */
@@ -1006,7 +1017,7 @@ export interface ColorToSpaceOptions {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
 
 /** Type guard for {@link ColorToSpaceOptions}. */
@@ -1214,7 +1225,7 @@ export interface CommandFlattenCommandsOptions {
     /**
      * The flatten mode.
      */
-    mode?: string | null;
+    mode?: FlattenMode | null;
     /**
      * The constant value when `mode` is `value`.
      */
@@ -1346,8 +1357,7 @@ export function isCommandRemoveCommandsOptions(value: unknown): value is Command
 }
 
 /**
- * A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
- * depending on `kind`.
+ * A sprite command with typed endpoint values.
  */
 export interface CommandOptions {
     /**
@@ -1359,39 +1369,29 @@ export interface CommandOptions {
      */
     easing: CommandEasing;
     /**
-     * The end value (scalar, point or color).
+     * The typed end value (scalar, point, color or parameter).
      */
-    end?: unknown;
+    end?: CommandValue | null;
     /**
      * The command end time in milliseconds.
      */
     endTime: number;
     /**
-     * A typed end value (preferred over the legacy raw `end` field).
+     * The command kind.
      */
-    endValue?: CommandValue | null;
-    /**
-     * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-     * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-     * `flipV`, `additive`).
-     */
-    kind: string;
+    kind: CommandRequestKind;
     /**
      * The parameter kind for a `parameter` command.
      */
     parameter?: ParameterType | null;
     /**
-     * The start value (scalar, point or color).
+     * The typed start value (scalar, point, color or parameter).
      */
-    start?: unknown;
+    start?: CommandValue | null;
     /**
      * The command start time in milliseconds.
      */
     startTime: number;
-    /**
-     * A typed start value (preferred over the legacy raw `start` field).
-     */
-    startValue?: CommandValue | null;
 }
 
 /** Type guard for {@link CommandOptions}. */
@@ -2184,7 +2184,7 @@ export interface EncodeVideoOptions {
     /**
      * The video codec (default `libx264`).
      */
-    codec?: string | null;
+    codec?: VideoCodec | null;
     /**
      * The constant-rate-factor quality (`0`-`51`; lower is better).
      */
@@ -2204,7 +2204,7 @@ export interface EncodeVideoOptions {
     /**
      * The output pixel format (default `yuv420p`).
      */
-    pixelFormat?: string | null;
+    pixelFormat?: PixelFormat | null;
 }
 
 /** Type guard for {@link EncodeVideoOptions}. */
@@ -2315,7 +2315,7 @@ export interface ExtractFramesOptions {
     /**
      * The output pixel format (default `png` for frames).
      */
-    pixelFormat?: string | null;
+    pixelFormat?: PixelFormat | null;
     /**
      * The start time in seconds.
      */
@@ -2523,7 +2523,7 @@ export interface GeneratorContextOptions {
     /**
      * The filesystem context (`native` or `memory`; default `native`).
      */
-    filesystem?: IOContext | 'native' | 'memory' | null;
+    filesystem?: FilesystemContext | IOContext | null;
     /**
      * The storyboard height in pixels (default `480`).
      */
@@ -2857,39 +2857,29 @@ export interface GroupCommandOptions {
      */
     easing: CommandEasing;
     /**
-     * The end value (scalar, point or color).
+     * The typed end value (scalar, point, color or parameter).
      */
-    end?: unknown;
+    end?: CommandValue | null;
     /**
      * The command end time in milliseconds.
      */
     endTime: number;
     /**
-     * A typed end value (preferred over the legacy raw `end` field).
+     * The command kind.
      */
-    endValue?: CommandValue | null;
-    /**
-     * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-     * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-     * `flipV`, `additive`).
-     */
-    kind: string;
+    kind: CommandRequestKind;
     /**
      * The parameter kind for a `parameter` command.
      */
     parameter?: ParameterType | null;
     /**
-     * The start value (scalar, point or color).
+     * The typed start value (scalar, point, color or parameter).
      */
-    start?: unknown;
+    start?: CommandValue | null;
     /**
      * The command start time in milliseconds.
      */
     startTime: number;
-    /**
-     * A typed start value (preferred over the legacy raw `start` field).
-     */
-    startValue?: CommandValue | null;
 }
 
 /** Type guard for {@link GroupCommandOptions}. */
@@ -3174,7 +3164,7 @@ export interface KeyframeFlattenOptions {
     /**
      * The channel axis.
      */
-    axis?: string | null;
+    axis?: ChannelAxis | null;
     /**
      * The keyframe channel to transform.
      */
@@ -3190,7 +3180,7 @@ export interface KeyframeFlattenOptions {
     /**
      * The flatten mode.
      */
-    mode?: string | null;
+    mode?: FlattenMode | null;
     /**
      * The constant value when `mode` is `value`.
      */
@@ -3279,7 +3269,7 @@ export interface KeyframeMirrorOptions {
     /**
      * The channel axis.
      */
-    axis?: string | null;
+    axis?: ChannelAxis | null;
     /**
      * The keyframe channel to transform.
      */
@@ -3376,7 +3366,7 @@ export interface KeyframeRandomizeOptions {
     /**
      * The channel axis.
      */
-    axis?: string | null;
+    axis?: ChannelAxis | null;
     /**
      * The keyframe channel to transform.
      */
@@ -3551,11 +3541,11 @@ export interface KeyframeScatterOptions {
     /**
      * The maximum corner.
      */
-    max?: number[] | null;
+    max?: Vector4 | null;
     /**
      * The minimum corner.
      */
-    min?: number[] | null;
+    min?: Vector4 | null;
     /**
      * The deterministic randomization seed.
      */
@@ -3843,22 +3833,1753 @@ export function isLoopDetectOptions(value: unknown): value is LoopDetectOptions 
 }
 
 /**
- * A stateless math operation: a function name plus its positional arguments.
+ * Return the absolute value.
  */
-export interface MathOptions {
+export interface MathAbsOptions {
     /**
-     * The positional arguments (numbers, vectors, matrices, quaternions, ...).
+     * The scalar operand.
      */
-    args?: unknown[];
-    /**
-     * The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-     */
-    name: string;
+    value: number;
 }
 
-/** Type guard for {@link MathOptions}. */
-export function isMathOptions(value: unknown): value is MathOptions {
+/** Type guard for {@link MathAbsOptions}. */
+export function isMathAbsOptions(value: unknown): value is MathAbsOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the arccosine in radians.
+ */
+export interface MathAcosOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathAcosOptions}. */
+export function isMathAcosOptions(value: unknown): value is MathAcosOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the arcsine in radians.
+ */
+export interface MathAsinOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathAsinOptions}. */
+export function isMathAsinOptions(value: unknown): value is MathAsinOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the four-quadrant arctangent of `y / x`.
+ */
+export interface MathAtan2Options {
+    /**
+     * The denominator (X coordinate).
+     */
+    x: number;
+    /**
+     * The numerator (Y coordinate).
+     */
+    y: number;
+}
+
+/** Type guard for {@link MathAtan2Options}. */
+export function isMathAtan2Options(value: unknown): value is MathAtan2Options {
+    return typeof value === 'object' && value !== null && ('x' in value && 'y' in value);
+}
+
+/**
+ * Return the arctangent in radians.
+ */
+export interface MathAtanOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathAtanOptions}. */
+export function isMathAtanOptions(value: unknown): value is MathAtanOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the center point of a 2D bounding box.
+ */
+export interface MathBoxCenterOptions {
+    /**
+     * The input box.
+     */
+    value: Box2;
+}
+
+/** Type guard for {@link MathBoxCenterOptions}. */
+export function isMathBoxCenterOptions(value: unknown): value is MathBoxCenterOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return whether a point lies inside or on a 2D bounding box.
+ */
+export interface MathBoxContainsOptions {
+    /**
+     * The point to test.
+     */
+    point: Vector2;
+    /**
+     * The input box.
+     */
+    value: Box2;
+}
+
+/** Type guard for {@link MathBoxContainsOptions}. */
+export function isMathBoxContainsOptions(value: unknown): value is MathBoxContainsOptions {
+    return typeof value === 'object' && value !== null && ('point' in value && 'value' in value);
+}
+
+/**
+ * Build a 2D bounding box from its center and size.
+ */
+export interface MathBoxFromCenterSizeOptions {
+    /**
+     * The box center.
+     */
+    center: Vector2;
+    /**
+     * The box width and height.
+     */
+    size: Vector2;
+}
+
+/** Type guard for {@link MathBoxFromCenterSizeOptions}. */
+export function isMathBoxFromCenterSizeOptions(value: unknown): value is MathBoxFromCenterSizeOptions {
+    return typeof value === 'object' && value !== null && ('center' in value && 'size' in value);
+}
+
+/**
+ * Return the width and height of a 2D bounding box as a vector.
+ */
+export interface MathBoxSizeOptions {
+    /**
+     * The input box.
+     */
+    value: Box2;
+}
+
+/** Type guard for {@link MathBoxSizeOptions}. */
+export function isMathBoxSizeOptions(value: unknown): value is MathBoxSizeOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Round up to the nearest integer.
+ */
+export interface MathCeilOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathCeilOptions}. */
+export function isMathCeilOptions(value: unknown): value is MathCeilOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Clamp a value to the interval `0.0..=1.0`.
+ */
+export interface MathClamp01Options {
+    /**
+     * The value to clamp.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathClamp01Options}. */
+export function isMathClamp01Options(value: unknown): value is MathClamp01Options {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Clamp a value to the inclusive range `min..=max`.
+ */
+export interface MathClampOptions {
+    /**
+     * The upper bound.
+     */
+    max: number;
+    /**
+     * The lower bound.
+     */
+    min: number;
+    /**
+     * The value to clamp.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathClampOptions}. */
+export function isMathClampOptions(value: unknown): value is MathClampOptions {
+    return typeof value === 'object' && value !== null && ('max' in value && 'min' in value && 'value' in value);
+}
+
+/**
+ * Build a color from hue/saturation/brightness/alpha components.
+ */
+export interface MathColorFromHsbOptions {
+    /**
+     * The alpha.
+     */
+    alpha: number;
+    /**
+     * The brightness.
+     */
+    brightness: number;
+    /**
+     * The hue in turns.
+     */
+    hue: number;
+    /**
+     * The saturation.
+     */
+    saturation: number;
+}
+
+/** Type guard for {@link MathColorFromHsbOptions}. */
+export function isMathColorFromHsbOptions(value: unknown): value is MathColorFromHsbOptions {
+    return typeof value === 'object' && value !== null && ('alpha' in value && 'brightness' in value && 'hue' in value && 'saturation' in value);
+}
+
+/**
+ * Build a color from an HSL vector `[h, s, l, a]`.
+ */
+export interface MathColorFromHslOptions {
+    /**
+     * The hue/saturation/lightness/alpha vector.
+     */
+    hsl: Vector4;
+}
+
+/** Type guard for {@link MathColorFromHslOptions}. */
+export function isMathColorFromHslOptions(value: unknown): value is MathColorFromHslOptions {
+    return typeof value === 'object' && value !== null && ('hsl' in value);
+}
+
+/**
+ * Linearly interpolate between two colors.
+ */
+export interface MathColorLerpOptions {
+    /**
+     * The color at `t = 0`.
+     */
+    a: Color4;
+    /**
+     * The color at `t = 1`.
+     */
+    b: Color4;
+    /**
+     * The interpolation factor.
+     */
+    t: number;
+}
+
+/** Type guard for {@link MathColorLerpOptions}. */
+export function isMathColorLerpOptions(value: unknown): value is MathColorLerpOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value && 't' in value);
+}
+
+/**
+ * Multiply a color RGB channels by a factor, preserving alpha.
+ */
+export interface MathColorMultiplyRgbOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The RGB multiplier.
+     */
+    factor: number;
+}
+
+/** Type guard for {@link MathColorMultiplyRgbOptions}. */
+export function isMathColorMultiplyRgbOptions(value: unknown): value is MathColorMultiplyRgbOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'factor' in value);
+}
+
+/**
+ * Return a named color from the OpenTK palette.
+ */
+export interface MathColorNamedOptions {
+    /**
+     * The palette color name.
+     */
+    name: ColorName;
+}
+
+/** Type guard for {@link MathColorNamedOptions}. */
+export function isMathColorNamedOptions(value: unknown): value is MathColorNamedOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
+ * Convert a color to its HSL vector `[h, s, l, a]`.
+ */
+export interface MathColorToHslOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link MathColorToHslOptions}. */
+export function isMathColorToHslOptions(value: unknown): value is MathColorToHslOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * Convert a color to 8-bit RGBA channels.
+ */
+export interface MathColorToRgba8Options {
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link MathColorToRgba8Options}. */
+export function isMathColorToRgba8Options(value: unknown): value is MathColorToRgba8Options {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * Return the cosine of an angle in radians.
+ */
+export interface MathCosOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathCosOptions}. */
+export function isMathCosOptions(value: unknown): value is MathCosOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Convert radians to degrees.
+ */
+export interface MathDegreesOptions {
+    /**
+     * The angle in radians.
+     */
+    radians: number;
+}
+
+/** Type guard for {@link MathDegreesOptions}. */
+export function isMathDegreesOptions(value: unknown): value is MathDegreesOptions {
+    return typeof value === 'object' && value !== null && ('radians' in value);
+}
+
+/**
+ * Return `e` raised to the value.
+ */
+export interface MathExpOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathExpOptions}. */
+export function isMathExpOptions(value: unknown): value is MathExpOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Round down to the nearest integer.
+ */
+export interface MathFloorOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathFloorOptions}. */
+export function isMathFloorOptions(value: unknown): value is MathFloorOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the Euclidean distance from the origin to the point `(a, b)`.
+ */
+export interface MathHypotOptions {
+    /**
+     * The first leg.
+     */
+    a: number;
+    /**
+     * The second leg.
+     */
+    b: number;
+}
+
+/** Type guard for {@link MathHypotOptions}. */
+export function isMathHypotOptions(value: unknown): value is MathHypotOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Linearly interpolate between two scalars by `t`.
+ */
+export interface MathLerpOptions {
+    /**
+     * The value at `t = 0`.
+     */
+    a: number;
+    /**
+     * The value at `t = 1`.
+     */
+    b: number;
+    /**
+     * The interpolation factor.
+     */
+    t: number;
+}
+
+/** Type guard for {@link MathLerpOptions}. */
+export function isMathLerpOptions(value: unknown): value is MathLerpOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value && 't' in value);
+}
+
+/**
+ * Return the base-10 logarithm.
+ */
+export interface MathLog10Options {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathLog10Options}. */
+export function isMathLog10Options(value: unknown): value is MathLog10Options {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the base-2 logarithm.
+ */
+export interface MathLog2Options {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathLog2Options}. */
+export function isMathLog2Options(value: unknown): value is MathLog2Options {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the natural logarithm.
+ */
+export interface MathLogOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathLogOptions}. */
+export function isMathLogOptions(value: unknown): value is MathLogOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Remap a value from one range to another.
+ */
+export interface MathMapRangeOptions {
+    /**
+     * The input range end.
+     */
+    inMax: number;
+    /**
+     * The input range start.
+     */
+    inMin: number;
+    /**
+     * The output value at `inMax`.
+     */
+    outMax: number;
+    /**
+     * The output value at `inMin`.
+     */
+    outMin: number;
+    /**
+     * The value to remap.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathMapRangeOptions}. */
+export function isMathMapRangeOptions(value: unknown): value is MathMapRangeOptions {
+    return typeof value === 'object' && value !== null && ('inMax' in value && 'inMin' in value && 'outMax' in value && 'outMin' in value && 'value' in value);
+}
+
+/**
+ * Compute the determinant of a 4x4 matrix.
+ */
+export interface MathMatrixDeterminantOptions {
+    /**
+     * The input matrix.
+     */
+    value: Matrix4;
+}
+
+/** Type guard for {@link MathMatrixDeterminantOptions}. */
+export function isMathMatrixDeterminantOptions(value: unknown): value is MathMatrixDeterminantOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+ */
+export interface MathMatrixFromEulerOptions {
+    /**
+     * The X rotation in radians.
+     */
+    x: number;
+    /**
+     * The Y rotation in radians.
+     */
+    y: number;
+    /**
+     * The Z rotation in radians.
+     */
+    z: number;
+}
+
+/** Type guard for {@link MathMatrixFromEulerOptions}. */
+export function isMathMatrixFromEulerOptions(value: unknown): value is MathMatrixFromEulerOptions {
+    return typeof value === 'object' && value !== null && ('x' in value && 'y' in value && 'z' in value);
+}
+
+/**
+ * Convert a quaternion to a rotation matrix.
+ */
+export interface MathMatrixFromQuaternionOptions {
+    /**
+     * The quaternion to convert.
+     */
+    quaternion: Quaternion;
+}
+
+/** Type guard for {@link MathMatrixFromQuaternionOptions}. */
+export function isMathMatrixFromQuaternionOptions(value: unknown): value is MathMatrixFromQuaternionOptions {
+    return typeof value === 'object' && value !== null && ('quaternion' in value);
+}
+
+/**
+ * Build a right-handed look-at view matrix.
+ */
+export interface MathMatrixLookAtOptions {
+    /**
+     * The eye position.
+     */
+    eye: Vector3;
+    /**
+     * The look-at target.
+     */
+    target: Vector3;
+    /**
+     * The up vector.
+     */
+    up: Vector3;
+}
+
+/** Type guard for {@link MathMatrixLookAtOptions}. */
+export function isMathMatrixLookAtOptions(value: unknown): value is MathMatrixLookAtOptions {
+    return typeof value === 'object' && value !== null && ('eye' in value && 'target' in value && 'up' in value);
+}
+
+/**
+ * Multiply two 4x4 matrices.
+ */
+export interface MathMatrixMultiplyOptions {
+    /**
+     * The left matrix.
+     */
+    a: Matrix4;
+    /**
+     * The right matrix.
+     */
+    b: Matrix4;
+}
+
+/** Type guard for {@link MathMatrixMultiplyOptions}. */
+export function isMathMatrixMultiplyOptions(value: unknown): value is MathMatrixMultiplyOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Build a right-handed orthographic projection matrix.
+ */
+export interface MathMatrixOrthographicOptions {
+    /**
+     * The bottom clip plane.
+     */
+    bottom: number;
+    /**
+     * The far clip distance.
+     */
+    far: number;
+    /**
+     * The left clip plane.
+     */
+    left: number;
+    /**
+     * The near clip distance.
+     */
+    near: number;
+    /**
+     * The right clip plane.
+     */
+    right: number;
+    /**
+     * The top clip plane.
+     */
+    top: number;
+}
+
+/** Type guard for {@link MathMatrixOrthographicOptions}. */
+export function isMathMatrixOrthographicOptions(value: unknown): value is MathMatrixOrthographicOptions {
+    return typeof value === 'object' && value !== null && ('bottom' in value && 'far' in value && 'left' in value && 'near' in value && 'right' in value && 'top' in value);
+}
+
+/**
+ * Build a right-handed perspective projection matrix.
+ */
+export interface MathMatrixPerspectiveOptions {
+    /**
+     * The aspect ratio (width / height).
+     */
+    aspect: number;
+    /**
+     * The far clip distance.
+     */
+    far: number;
+    /**
+     * The vertical field of view in radians.
+     */
+    fovY: number;
+    /**
+     * The near clip distance.
+     */
+    near: number;
+}
+
+/** Type guard for {@link MathMatrixPerspectiveOptions}. */
+export function isMathMatrixPerspectiveOptions(value: unknown): value is MathMatrixPerspectiveOptions {
+    return typeof value === 'object' && value !== null && ('aspect' in value && 'far' in value && 'fovY' in value && 'near' in value);
+}
+
+/**
+ * Build a rotation matrix around the X axis (radians).
+ */
+export interface MathMatrixRotationXOptions {
+    /**
+     * The rotation angle in radians.
+     */
+    angle: number;
+}
+
+/** Type guard for {@link MathMatrixRotationXOptions}. */
+export function isMathMatrixRotationXOptions(value: unknown): value is MathMatrixRotationXOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value);
+}
+
+/**
+ * Build a rotation matrix around the Y axis (radians).
+ */
+export interface MathMatrixRotationYOptions {
+    /**
+     * The rotation angle in radians.
+     */
+    angle: number;
+}
+
+/** Type guard for {@link MathMatrixRotationYOptions}. */
+export function isMathMatrixRotationYOptions(value: unknown): value is MathMatrixRotationYOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value);
+}
+
+/**
+ * Build a rotation matrix around the Z axis (radians).
+ */
+export interface MathMatrixRotationZOptions {
+    /**
+     * The rotation angle in radians.
+     */
+    angle: number;
+}
+
+/** Type guard for {@link MathMatrixRotationZOptions}. */
+export function isMathMatrixRotationZOptions(value: unknown): value is MathMatrixRotationZOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value);
+}
+
+/**
+ * Build a scale matrix.
+ */
+export interface MathMatrixScaleOptions {
+    /**
+     * The per-axis scale.
+     */
+    scale: Vector3;
+}
+
+/** Type guard for {@link MathMatrixScaleOptions}. */
+export function isMathMatrixScaleOptions(value: unknown): value is MathMatrixScaleOptions {
+    return typeof value === 'object' && value !== null && ('scale' in value);
+}
+
+/**
+ * Project a 3D point through a 4x4 matrix.
+ */
+export interface MathMatrixTransformPointOptions {
+    /**
+     * The transform matrix.
+     */
+    matrix: Matrix4;
+    /**
+     * The point to transform.
+     */
+    point: Vector3;
+}
+
+/** Type guard for {@link MathMatrixTransformPointOptions}. */
+export function isMathMatrixTransformPointOptions(value: unknown): value is MathMatrixTransformPointOptions {
+    return typeof value === 'object' && value !== null && ('matrix' in value && 'point' in value);
+}
+
+/**
+ * Transform a 4D vector by a 4x4 matrix.
+ */
+export interface MathMatrixTransformVectorOptions {
+    /**
+     * The transform matrix.
+     */
+    matrix: Matrix4;
+    /**
+     * The vector to transform.
+     */
+    vector: Vector4;
+}
+
+/** Type guard for {@link MathMatrixTransformVectorOptions}. */
+export function isMathMatrixTransformVectorOptions(value: unknown): value is MathMatrixTransformVectorOptions {
+    return typeof value === 'object' && value !== null && ('matrix' in value && 'vector' in value);
+}
+
+/**
+ * Build a translation matrix.
+ */
+export interface MathMatrixTranslationOptions {
+    /**
+     * The translation vector.
+     */
+    translation: Vector3;
+}
+
+/** Type guard for {@link MathMatrixTranslationOptions}. */
+export function isMathMatrixTranslationOptions(value: unknown): value is MathMatrixTranslationOptions {
+    return typeof value === 'object' && value !== null && ('translation' in value);
+}
+
+/**
+ * Transpose a 4x4 matrix.
+ */
+export interface MathMatrixTransposeOptions {
+    /**
+     * The matrix to transpose.
+     */
+    value: Matrix4;
+}
+
+/** Type guard for {@link MathMatrixTransposeOptions}. */
+export function isMathMatrixTransposeOptions(value: unknown): value is MathMatrixTransposeOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the larger of two scalars.
+ */
+export interface MathMaxOptions {
+    /**
+     * The first scalar operand.
+     */
+    a: number;
+    /**
+     * The second scalar operand.
+     */
+    b: number;
+}
+
+/** Type guard for {@link MathMaxOptions}. */
+export function isMathMaxOptions(value: unknown): value is MathMaxOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the smaller of two scalars.
+ */
+export interface MathMinOptions {
+    /**
+     * The first scalar operand.
+     */
+    a: number;
+    /**
+     * The second scalar operand.
+     */
+    b: number;
+}
+
+/** Type guard for {@link MathMinOptions}. */
+export function isMathMinOptions(value: unknown): value is MathMinOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Raise `a` to the power `b`.
+ */
+export interface MathPowOptions {
+    /**
+     * The base.
+     */
+    a: number;
+    /**
+     * The exponent.
+     */
+    b: number;
+}
+
+/** Type guard for {@link MathPowOptions}. */
+export function isMathPowOptions(value: unknown): value is MathPowOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the conjugate of a quaternion.
+ */
+export interface MathQuaternionConjugateOptions {
+    /**
+     * The input quaternion.
+     */
+    quaternion: Quaternion;
+}
+
+/** Type guard for {@link MathQuaternionConjugateOptions}. */
+export function isMathQuaternionConjugateOptions(value: unknown): value is MathQuaternionConjugateOptions {
+    return typeof value === 'object' && value !== null && ('quaternion' in value);
+}
+
+/**
+ * Compute the dot product of two quaternions.
+ */
+export interface MathQuaternionDotOptions {
+    /**
+     * The first quaternion.
+     */
+    a: Quaternion;
+    /**
+     * The second quaternion.
+     */
+    b: Quaternion;
+}
+
+/** Type guard for {@link MathQuaternionDotOptions}. */
+export function isMathQuaternionDotOptions(value: unknown): value is MathQuaternionDotOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Build a quaternion from an axis and an angle (radians).
+ */
+export interface MathQuaternionFromAxisAngleOptions {
+    /**
+     * The rotation angle in radians.
+     */
+    angle: number;
+    /**
+     * The rotation axis.
+     */
+    axis: Vector3;
+}
+
+/** Type guard for {@link MathQuaternionFromAxisAngleOptions}. */
+export function isMathQuaternionFromAxisAngleOptions(value: unknown): value is MathQuaternionFromAxisAngleOptions {
+    return typeof value === 'object' && value !== null && ('angle' in value && 'axis' in value);
+}
+
+/**
+ * Build a quaternion from intrinsic XYZ Euler angles (radians).
+ */
+export interface MathQuaternionFromEulerOptions {
+    /**
+     * The X rotation in radians.
+     */
+    x: number;
+    /**
+     * The Y rotation in radians.
+     */
+    y: number;
+    /**
+     * The Z rotation in radians.
+     */
+    z: number;
+}
+
+/** Type guard for {@link MathQuaternionFromEulerOptions}. */
+export function isMathQuaternionFromEulerOptions(value: unknown): value is MathQuaternionFromEulerOptions {
+    return typeof value === 'object' && value !== null && ('x' in value && 'y' in value && 'z' in value);
+}
+
+/**
+ * Return the length of a quaternion.
+ */
+export interface MathQuaternionLengthOptions {
+    /**
+     * The input quaternion.
+     */
+    quaternion: Quaternion;
+}
+
+/** Type guard for {@link MathQuaternionLengthOptions}. */
+export function isMathQuaternionLengthOptions(value: unknown): value is MathQuaternionLengthOptions {
+    return typeof value === 'object' && value !== null && ('quaternion' in value);
+}
+
+/**
+ * Multiply two quaternions.
+ */
+export interface MathQuaternionMultiplyOptions {
+    /**
+     * The left quaternion.
+     */
+    a: Quaternion;
+    /**
+     * The right quaternion.
+     */
+    b: Quaternion;
+}
+
+/** Type guard for {@link MathQuaternionMultiplyOptions}. */
+export function isMathQuaternionMultiplyOptions(value: unknown): value is MathQuaternionMultiplyOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Normalize a quaternion to unit length.
+ */
+export interface MathQuaternionNormalizeOptions {
+    /**
+     * The quaternion to normalize.
+     */
+    quaternion: Quaternion;
+}
+
+/** Type guard for {@link MathQuaternionNormalizeOptions}. */
+export function isMathQuaternionNormalizeOptions(value: unknown): value is MathQuaternionNormalizeOptions {
+    return typeof value === 'object' && value !== null && ('quaternion' in value);
+}
+
+/**
+ * Rotate a 3D vector by a quaternion.
+ */
+export interface MathQuaternionRotateVectorOptions {
+    /**
+     * The rotation quaternion.
+     */
+    quaternion: Quaternion;
+    /**
+     * The vector to rotate.
+     */
+    vector: Vector3;
+}
+
+/** Type guard for {@link MathQuaternionRotateVectorOptions}. */
+export function isMathQuaternionRotateVectorOptions(value: unknown): value is MathQuaternionRotateVectorOptions {
+    return typeof value === 'object' && value !== null && ('quaternion' in value && 'vector' in value);
+}
+
+/**
+ * Spherically interpolate between two quaternions.
+ */
+export interface MathQuaternionSlerpOptions {
+    /**
+     * The quaternion at `t = 0`.
+     */
+    a: Quaternion;
+    /**
+     * The quaternion at `t = 1`.
+     */
+    b: Quaternion;
+    /**
+     * The interpolation factor.
+     */
+    t: number;
+}
+
+/** Type guard for {@link MathQuaternionSlerpOptions}. */
+export function isMathQuaternionSlerpOptions(value: unknown): value is MathQuaternionSlerpOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value && 't' in value);
+}
+
+/**
+ * Convert a quaternion to a rotation matrix.
+ */
+export interface MathQuaternionToMatrixOptions {
+    /**
+     * The quaternion to convert.
+     */
+    quaternion: Quaternion;
+}
+
+/** Type guard for {@link MathQuaternionToMatrixOptions}. */
+export function isMathQuaternionToMatrixOptions(value: unknown): value is MathQuaternionToMatrixOptions {
+    return typeof value === 'object' && value !== null && ('quaternion' in value);
+}
+
+/**
+ * Convert degrees to radians.
+ */
+export interface MathRadiansOptions {
+    /**
+     * The angle in degrees.
+     */
+    degrees: number;
+}
+
+/** Type guard for {@link MathRadiansOptions}. */
+export function isMathRadiansOptions(value: unknown): value is MathRadiansOptions {
+    return typeof value === 'object' && value !== null && ('degrees' in value);
+}
+
+/**
+ * Round to the nearest integer.
+ */
+export interface MathRoundOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathRoundOptions}. */
+export function isMathRoundOptions(value: unknown): value is MathRoundOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Round a value to the requested number of decimal digits.
+ */
+export interface MathRoundToOptions {
+    /**
+     * The number of decimal places.
+     */
+    digits: number;
+    /**
+     * The value to round.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathRoundToOptions}. */
+export function isMathRoundToOptions(value: unknown): value is MathRoundToOptions {
+    return typeof value === 'object' && value !== null && ('digits' in value && 'value' in value);
+}
+
+/**
+ * Return the sign of a value (`-1`, `0` or `1`).
+ */
+export interface MathSignOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathSignOptions}. */
+export function isMathSignOptions(value: unknown): value is MathSignOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the sine of an angle in radians.
+ */
+export interface MathSinOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathSinOptions}. */
+export function isMathSinOptions(value: unknown): value is MathSinOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Evaluate a smooth Hermite interpolation between two edges.
+ */
+export interface MathSmoothstepOptions {
+    /**
+     * The lower edge.
+     */
+    edge0: number;
+    /**
+     * The upper edge.
+     */
+    edge1: number;
+    /**
+     * The sample point.
+     */
+    x: number;
+}
+
+/** Type guard for {@link MathSmoothstepOptions}. */
+export function isMathSmoothstepOptions(value: unknown): value is MathSmoothstepOptions {
+    return typeof value === 'object' && value !== null && ('edge0' in value && 'edge1' in value && 'x' in value);
+}
+
+/**
+ * Return the square root.
+ */
+export interface MathSqrtOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathSqrtOptions}. */
+export function isMathSqrtOptions(value: unknown): value is MathSqrtOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the tangent of an angle in radians.
+ */
+export interface MathTanOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathTanOptions}. */
+export function isMathTanOptions(value: unknown): value is MathTanOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Truncate toward zero.
+ */
+export interface MathTruncOptions {
+    /**
+     * The scalar operand.
+     */
+    value: number;
+}
+
+/** Type guard for {@link MathTruncOptions}. */
+export function isMathTruncOptions(value: unknown): value is MathTruncOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Add two 2D vectors.
+ */
+export interface MathVec2AddOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2AddOptions}. */
+export function isMathVec2AddOptions(value: unknown): value is MathVec2AddOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the distance between two 2D vectors.
+ */
+export interface MathVec2DistanceOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2DistanceOptions}. */
+export function isMathVec2DistanceOptions(value: unknown): value is MathVec2DistanceOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Compute the dot product of two 2D vectors.
+ */
+export interface MathVec2DotOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2DotOptions}. */
+export function isMathVec2DotOptions(value: unknown): value is MathVec2DotOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the length of a 2D vector.
+ */
+export interface MathVec2LengthOptions {
+    /**
+     * The input vector.
+     */
+    value: Vector2;
+}
+
+/** Type guard for {@link MathVec2LengthOptions}. */
+export function isMathVec2LengthOptions(value: unknown): value is MathVec2LengthOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return the squared length of a 2D vector.
+ */
+export interface MathVec2LengthSquaredOptions {
+    /**
+     * The input vector.
+     */
+    value: Vector2;
+}
+
+/** Type guard for {@link MathVec2LengthSquaredOptions}. */
+export function isMathVec2LengthSquaredOptions(value: unknown): value is MathVec2LengthSquaredOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Linearly interpolate between two 2D vectors.
+ */
+export interface MathVec2LerpOptions {
+    /**
+     * The vector at `t = 0`.
+     */
+    a: Vector2;
+    /**
+     * The vector at `t = 1`.
+     */
+    b: Vector2;
+    /**
+     * The interpolation factor.
+     */
+    t: number;
+}
+
+/** Type guard for {@link MathVec2LerpOptions}. */
+export function isMathVec2LerpOptions(value: unknown): value is MathVec2LerpOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value && 't' in value);
+}
+
+/**
+ * Return the component-wise maximum of two 2D vectors.
+ */
+export interface MathVec2MaxOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2MaxOptions}. */
+export function isMathVec2MaxOptions(value: unknown): value is MathVec2MaxOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the component-wise minimum of two 2D vectors.
+ */
+export interface MathVec2MinOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2MinOptions}. */
+export function isMathVec2MinOptions(value: unknown): value is MathVec2MinOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Multiply two 2D vectors component-wise.
+ */
+export interface MathVec2MultiplyOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2MultiplyOptions}. */
+export function isMathVec2MultiplyOptions(value: unknown): value is MathVec2MultiplyOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Negate a 2D vector.
+ */
+export interface MathVec2NegateOptions {
+    /**
+     * The vector to negate.
+     */
+    value: Vector2;
+}
+
+/** Type guard for {@link MathVec2NegateOptions}. */
+export function isMathVec2NegateOptions(value: unknown): value is MathVec2NegateOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Normalize a 2D vector to unit length.
+ */
+export interface MathVec2NormalizeOptions {
+    /**
+     * The vector to normalize.
+     */
+    value: Vector2;
+}
+
+/** Type guard for {@link MathVec2NormalizeOptions}. */
+export function isMathVec2NormalizeOptions(value: unknown): value is MathVec2NormalizeOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Return a 2D vector rotated 90 degrees counter-clockwise.
+ */
+export interface MathVec2PerpendicularOptions {
+    /**
+     * The input vector.
+     */
+    value: Vector2;
+}
+
+/** Type guard for {@link MathVec2PerpendicularOptions}. */
+export function isMathVec2PerpendicularOptions(value: unknown): value is MathVec2PerpendicularOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Reflect a 2D vector about a normal.
+ */
+export interface MathVec2ReflectOptions {
+    /**
+     * The reflection normal.
+     */
+    normal: Vector2;
+    /**
+     * The vector to reflect.
+     */
+    vector: Vector2;
+}
+
+/** Type guard for {@link MathVec2ReflectOptions}. */
+export function isMathVec2ReflectOptions(value: unknown): value is MathVec2ReflectOptions {
+    return typeof value === 'object' && value !== null && ('normal' in value && 'vector' in value);
+}
+
+/**
+ * Scale a 2D vector by a scalar.
+ */
+export interface MathVec2ScaleOptions {
+    /**
+     * The scale factor.
+     */
+    factor: number;
+    /**
+     * The vector to scale.
+     */
+    value: Vector2;
+}
+
+/** Type guard for {@link MathVec2ScaleOptions}. */
+export function isMathVec2ScaleOptions(value: unknown): value is MathVec2ScaleOptions {
+    return typeof value === 'object' && value !== null && ('factor' in value && 'value' in value);
+}
+
+/**
+ * Subtract two 2D vectors.
+ */
+export interface MathVec2SubtractOptions {
+    /**
+     * The first 2D vector.
+     */
+    a: Vector2;
+    /**
+     * The second 2D vector.
+     */
+    b: Vector2;
+}
+
+/** Type guard for {@link MathVec2SubtractOptions}. */
+export function isMathVec2SubtractOptions(value: unknown): value is MathVec2SubtractOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Add two 3D vectors.
+ */
+export interface MathVec3AddOptions {
+    /**
+     * The first 3D vector.
+     */
+    a: Vector3;
+    /**
+     * The second 3D vector.
+     */
+    b: Vector3;
+}
+
+/** Type guard for {@link MathVec3AddOptions}. */
+export function isMathVec3AddOptions(value: unknown): value is MathVec3AddOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Compute the cross product of two 3D vectors.
+ */
+export interface MathVec3CrossOptions {
+    /**
+     * The first 3D vector.
+     */
+    a: Vector3;
+    /**
+     * The second 3D vector.
+     */
+    b: Vector3;
+}
+
+/** Type guard for {@link MathVec3CrossOptions}. */
+export function isMathVec3CrossOptions(value: unknown): value is MathVec3CrossOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Compute the dot product of two 3D vectors.
+ */
+export interface MathVec3DotOptions {
+    /**
+     * The first 3D vector.
+     */
+    a: Vector3;
+    /**
+     * The second 3D vector.
+     */
+    b: Vector3;
+}
+
+/** Type guard for {@link MathVec3DotOptions}. */
+export function isMathVec3DotOptions(value: unknown): value is MathVec3DotOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the length of a 3D vector.
+ */
+export interface MathVec3LengthOptions {
+    /**
+     * The input vector.
+     */
+    value: Vector3;
+}
+
+/** Type guard for {@link MathVec3LengthOptions}. */
+export function isMathVec3LengthOptions(value: unknown): value is MathVec3LengthOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Linearly interpolate between two 3D vectors.
+ */
+export interface MathVec3LerpOptions {
+    /**
+     * The vector at `t = 0`.
+     */
+    a: Vector3;
+    /**
+     * The vector at `t = 1`.
+     */
+    b: Vector3;
+    /**
+     * The interpolation factor.
+     */
+    t: number;
+}
+
+/** Type guard for {@link MathVec3LerpOptions}. */
+export function isMathVec3LerpOptions(value: unknown): value is MathVec3LerpOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value && 't' in value);
+}
+
+/**
+ * Multiply two 3D vectors component-wise.
+ */
+export interface MathVec3MultiplyOptions {
+    /**
+     * The first 3D vector.
+     */
+    a: Vector3;
+    /**
+     * The second 3D vector.
+     */
+    b: Vector3;
+}
+
+/** Type guard for {@link MathVec3MultiplyOptions}. */
+export function isMathVec3MultiplyOptions(value: unknown): value is MathVec3MultiplyOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Negate a 3D vector.
+ */
+export interface MathVec3NegateOptions {
+    /**
+     * The vector to negate.
+     */
+    value: Vector3;
+}
+
+/** Type guard for {@link MathVec3NegateOptions}. */
+export function isMathVec3NegateOptions(value: unknown): value is MathVec3NegateOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Normalize a 3D vector to unit length.
+ */
+export interface MathVec3NormalizeOptions {
+    /**
+     * The vector to normalize.
+     */
+    value: Vector3;
+}
+
+/** Type guard for {@link MathVec3NormalizeOptions}. */
+export function isMathVec3NormalizeOptions(value: unknown): value is MathVec3NormalizeOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Scale a 3D vector by a scalar.
+ */
+export interface MathVec3ScaleOptions {
+    /**
+     * The scale factor.
+     */
+    factor: number;
+    /**
+     * The vector to scale.
+     */
+    value: Vector3;
+}
+
+/** Type guard for {@link MathVec3ScaleOptions}. */
+export function isMathVec3ScaleOptions(value: unknown): value is MathVec3ScaleOptions {
+    return typeof value === 'object' && value !== null && ('factor' in value && 'value' in value);
+}
+
+/**
+ * Subtract two 3D vectors.
+ */
+export interface MathVec3SubtractOptions {
+    /**
+     * The first 3D vector.
+     */
+    a: Vector3;
+    /**
+     * The second 3D vector.
+     */
+    b: Vector3;
+}
+
+/** Type guard for {@link MathVec3SubtractOptions}. */
+export function isMathVec3SubtractOptions(value: unknown): value is MathVec3SubtractOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the XY components of a 3D vector.
+ */
+export interface MathVec3XyOptions {
+    /**
+     * The input vector.
+     */
+    value: Vector3;
+}
+
+/** Type guard for {@link MathVec3XyOptions}. */
+export function isMathVec3XyOptions(value: unknown): value is MathVec3XyOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Add two 4D vectors.
+ */
+export interface MathVec4AddOptions {
+    /**
+     * The first 4D vector.
+     */
+    a: Vector4;
+    /**
+     * The second 4D vector.
+     */
+    b: Vector4;
+}
+
+/** Type guard for {@link MathVec4AddOptions}. */
+export function isMathVec4AddOptions(value: unknown): value is MathVec4AddOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Compute the dot product of two 4D vectors.
+ */
+export interface MathVec4DotOptions {
+    /**
+     * The first 4D vector.
+     */
+    a: Vector4;
+    /**
+     * The second 4D vector.
+     */
+    b: Vector4;
+}
+
+/** Type guard for {@link MathVec4DotOptions}. */
+export function isMathVec4DotOptions(value: unknown): value is MathVec4DotOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
+}
+
+/**
+ * Return the length of a 4D vector.
+ */
+export interface MathVec4LengthOptions {
+    /**
+     * The input vector.
+     */
+    value: Vector4;
+}
+
+/** Type guard for {@link MathVec4LengthOptions}. */
+export function isMathVec4LengthOptions(value: unknown): value is MathVec4LengthOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Normalize a 4D vector to unit length.
+ */
+export interface MathVec4NormalizeOptions {
+    /**
+     * The vector to normalize.
+     */
+    value: Vector4;
+}
+
+/** Type guard for {@link MathVec4NormalizeOptions}. */
+export function isMathVec4NormalizeOptions(value: unknown): value is MathVec4NormalizeOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Scale a 4D vector by a scalar.
+ */
+export interface MathVec4ScaleOptions {
+    /**
+     * The scale factor.
+     */
+    factor: number;
+    /**
+     * The vector to scale.
+     */
+    value: Vector4;
+}
+
+/** Type guard for {@link MathVec4ScaleOptions}. */
+export function isMathVec4ScaleOptions(value: unknown): value is MathVec4ScaleOptions {
+    return typeof value === 'object' && value !== null && ('factor' in value && 'value' in value);
+}
+
+/**
+ * Subtract two 4D vectors.
+ */
+export interface MathVec4SubtractOptions {
+    /**
+     * The first 4D vector.
+     */
+    a: Vector4;
+    /**
+     * The second 4D vector.
+     */
+    b: Vector4;
+}
+
+/** Type guard for {@link MathVec4SubtractOptions}. */
+export function isMathVec4SubtractOptions(value: unknown): value is MathVec4SubtractOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value);
 }
 
 /**
@@ -5115,7 +6836,7 @@ export interface StoryboardVideoOptions {
     /**
      * The output pixel format (default `yuv420p`).
      */
-    pixelFormat?: string | null;
+    pixelFormat?: PixelFormat | null;
     /**
      * The storyboard playfield width (default `640`).
      */

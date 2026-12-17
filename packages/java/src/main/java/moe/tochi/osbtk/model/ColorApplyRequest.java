@@ -22,6 +22,8 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorApplyOp;
+import moe.tochi.osbtk.model.ColorSpace;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -81,7 +83,7 @@ public class ColorApplyRequest {
   public static final String SERIALIZED_NAME_OP = "op";
   @SerializedName(SERIALIZED_NAME_OP)
   @javax.annotation.Nonnull
-  private String op;
+  private ColorApplyOp op;
 
   public static final String SERIALIZED_NAME_OTHER = "other";
   @SerializedName(SERIALIZED_NAME_OTHER)
@@ -91,7 +93,7 @@ public class ColorApplyRequest {
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
-  private String space;
+  private ColorSpace space;
 
   public static final String SERIALIZED_NAME_VALUE = "value";
   @SerializedName(SERIALIZED_NAME_VALUE)
@@ -112,7 +114,7 @@ public class ColorApplyRequest {
    * @param color the color value
    * @param op the op value
    */
-  public ColorApplyRequest(Color4 color, String op) {
+  public ColorApplyRequest(Color4 color, ColorApplyOp op) {
     this.color = java.util.Objects.requireNonNull(color, "color");
     this.op = java.util.Objects.requireNonNull(op, "op");
   }
@@ -213,7 +215,7 @@ public class ColorApplyRequest {
   }
 
 
-  public ColorApplyRequest op(@javax.annotation.Nonnull String op) {
+  public ColorApplyRequest op(@javax.annotation.Nonnull ColorApplyOp op) {
     this.op = op;
     return this;
   }
@@ -223,11 +225,11 @@ public class ColorApplyRequest {
    * @return op
    */
   @javax.annotation.Nonnull
-  public String getOp() {
+  public ColorApplyOp getOp() {
     return op;
   }
 
-  public void setOp(@javax.annotation.Nonnull String op) {
+  public void setOp(@javax.annotation.Nonnull ColorApplyOp op) {
     this.op = op;
   }
 
@@ -251,7 +253,7 @@ public class ColorApplyRequest {
   }
 
 
-  public ColorApplyRequest space(@javax.annotation.Nullable String space) {
+  public ColorApplyRequest space(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
     return this;
   }
@@ -261,11 +263,11 @@ public class ColorApplyRequest {
    * @return space
    */
   @javax.annotation.Nullable
-  public String getSpace() {
+  public ColorSpace getSpace() {
     return space;
   }
 
-  public void setSpace(@javax.annotation.Nullable String space) {
+  public void setSpace(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
   }
 
@@ -414,15 +416,15 @@ public class ColorApplyRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `color`
       Color4.validateJsonElement(jsonObj.get("color"));
-      if (!jsonObj.get("op").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `op` to be a primitive type in the JSON string but got `%s`", jsonObj.get("op").toString()));
-      }
+      // validate the required field `op`
+      ColorApplyOp.validateJsonElement(jsonObj.get("op"));
       // validate the optional field `other`
       if (jsonObj.get("other") != null && !jsonObj.get("other").isJsonNull()) {
         Color4.validateJsonElement(jsonObj.get("other"));
       }
-      if ((jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) && !jsonObj.get("space").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("space").toString()));
+      // validate the optional field `space`
+      if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
+        ColorSpace.validateJsonElement(jsonObj.get("space"));
       }
   }
 

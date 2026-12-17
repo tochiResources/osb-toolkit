@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.PixelFormat;
 import java.util.List;
 
 /**
@@ -33,7 +34,7 @@ public final class ExtractFramesOptions {
     /**
      * The output pixel format (default `png` for frames).
      */
-    public final String pixelFormat;
+    public final PixelFormat pixelFormat;
     /**
      * The start time in seconds.
      */
@@ -143,7 +144,7 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
@@ -160,7 +161,7 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
@@ -177,7 +178,7 @@ public final class ExtractFramesOptions {
     /**
      * Creates options for `ExtractFramesOptions` with positional values.
      */
-    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start, Integer width) {
+    public ExtractFramesOptions(String input, String outputDir, Integer count, Double end, Double fps, Integer height, PixelFormat pixelFormat, Double start, Integer width) {
         java.util.Objects.requireNonNull(input, "input");
         java.util.Objects.requireNonNull(outputDir, "outputDir");
         this.count = count;
@@ -210,7 +211,7 @@ public final class ExtractFramesOptions {
         private Integer height;
         private String input;
         private String outputDir;
-        private String pixelFormat;
+        private PixelFormat pixelFormat;
         private Double start;
         private Integer width;
 
@@ -265,7 +266,7 @@ public final class ExtractFramesOptions {
         /**
          * The output pixel format (default `png` for frames).
          */
-        public Builder pixelFormat(String value) {
+        public Builder pixelFormat(PixelFormat value) {
             this.pixelFormat = value;
             return this;
         }

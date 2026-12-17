@@ -20,7 +20,7 @@ var _ MappedNullable = &KeyframeFlattenRequest{}
 // KeyframeFlattenRequest Collapse a keyframe channel to a constant value using the chosen mode.
 type KeyframeFlattenRequest struct {
 	// The channel axis.
-	Axis NullableString `json:"axis,omitempty"`
+	Axis NullableChannelAxis `json:"axis,omitempty"`
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`
 	// A command list to transform through its keyframe channel.
@@ -28,7 +28,7 @@ type KeyframeFlattenRequest struct {
 	// The command kind for command-based transforms.
 	Kind NullableStoryboardCommandKind `json:"kind,omitempty"`
 	// The flatten mode.
-	Mode NullableString `json:"mode,omitempty"`
+	Mode NullableFlattenMode `json:"mode,omitempty"`
 	// The constant value when `mode` is `value`.
 	Value NullableFloat64 `json:"value,omitempty"`
 }
@@ -51,9 +51,9 @@ func NewKeyframeFlattenRequestWithDefaults() *KeyframeFlattenRequest {
 }
 
 // GetAxis returns the Axis field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *KeyframeFlattenRequest) GetAxis() string {
+func (o *KeyframeFlattenRequest) GetAxis() ChannelAxis {
 	if o == nil || IsNil(o.Axis.Get()) {
-		var ret string
+		var ret ChannelAxis
 		return ret
 	}
 	return *o.Axis.Get()
@@ -62,7 +62,7 @@ func (o *KeyframeFlattenRequest) GetAxis() string {
 // GetAxisOk returns a tuple with the Axis field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *KeyframeFlattenRequest) GetAxisOk() (*string, bool) {
+func (o *KeyframeFlattenRequest) GetAxisOk() (*ChannelAxis, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,8 +78,8 @@ func (o *KeyframeFlattenRequest) HasAxis() bool {
 	return false
 }
 
-// SetAxis gets a reference to the given NullableString and assigns it to the Axis field.
-func (o *KeyframeFlattenRequest) SetAxis(v string) {
+// SetAxis gets a reference to the given NullableChannelAxis and assigns it to the Axis field.
+func (o *KeyframeFlattenRequest) SetAxis(v ChannelAxis) {
 	o.Axis.Set(&v)
 }
 
@@ -213,9 +213,9 @@ func (o *KeyframeFlattenRequest) UnsetKind() {
 }
 
 // GetMode returns the Mode field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *KeyframeFlattenRequest) GetMode() string {
+func (o *KeyframeFlattenRequest) GetMode() FlattenMode {
 	if o == nil || IsNil(o.Mode.Get()) {
-		var ret string
+		var ret FlattenMode
 		return ret
 	}
 	return *o.Mode.Get()
@@ -224,7 +224,7 @@ func (o *KeyframeFlattenRequest) GetMode() string {
 // GetModeOk returns a tuple with the Mode field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *KeyframeFlattenRequest) GetModeOk() (*string, bool) {
+func (o *KeyframeFlattenRequest) GetModeOk() (*FlattenMode, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -240,8 +240,8 @@ func (o *KeyframeFlattenRequest) HasMode() bool {
 	return false
 }
 
-// SetMode gets a reference to the given NullableString and assigns it to the Mode field.
-func (o *KeyframeFlattenRequest) SetMode(v string) {
+// SetMode gets a reference to the given NullableFlattenMode and assigns it to the Mode field.
+func (o *KeyframeFlattenRequest) SetMode(v FlattenMode) {
 	o.Mode.Set(&v)
 }
 

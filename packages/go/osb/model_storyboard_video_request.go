@@ -34,7 +34,7 @@ type StoryboardVideoRequest struct {
 	// The output video path.
 	Output string `json:"output"`
 	// The output pixel format (default `yuv420p`).
-	PixelFormat NullableString `json:"pixelFormat,omitempty"`
+	PixelFormat NullablePixelFormat `json:"pixelFormat,omitempty"`
 	// The storyboard playfield width (default `640`).
 	ResolutionX NullableFloat64 `json:"resolutionX,omitempty"`
 	// The storyboard playfield height (default `480`).
@@ -294,9 +294,9 @@ func (o *StoryboardVideoRequest) SetOutput(v string) {
 }
 
 // GetPixelFormat returns the PixelFormat field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *StoryboardVideoRequest) GetPixelFormat() string {
+func (o *StoryboardVideoRequest) GetPixelFormat() PixelFormat {
 	if o == nil || IsNil(o.PixelFormat.Get()) {
-		var ret string
+		var ret PixelFormat
 		return ret
 	}
 	return *o.PixelFormat.Get()
@@ -305,7 +305,7 @@ func (o *StoryboardVideoRequest) GetPixelFormat() string {
 // GetPixelFormatOk returns a tuple with the PixelFormat field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *StoryboardVideoRequest) GetPixelFormatOk() (*string, bool) {
+func (o *StoryboardVideoRequest) GetPixelFormatOk() (*PixelFormat, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -321,8 +321,8 @@ func (o *StoryboardVideoRequest) HasPixelFormat() bool {
 	return false
 }
 
-// SetPixelFormat gets a reference to the given NullableString and assigns it to the PixelFormat field.
-func (o *StoryboardVideoRequest) SetPixelFormat(v string) {
+// SetPixelFormat gets a reference to the given NullablePixelFormat and assigns it to the PixelFormat field.
+func (o *StoryboardVideoRequest) SetPixelFormat(v PixelFormat) {
 	o.PixelFormat.Set(&v)
 }
 

@@ -38,7 +38,7 @@ public abstract class Media
     /// <param name="Fps">The frame rate.</param>
     /// <param name="Codec">The video codec (default `libx264`).</param>
     /// <returns>The encoded video's metadata</returns>
-    public static Model.MediaInfo EncodeVideo(string InputPattern, string Output, double Fps, string Codec) =>
+    public static Model.MediaInfo EncodeVideo(string InputPattern, string Output, double Fps, Model.VideoCodec? Codec) =>
         EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps, Codec = Codec });
 
     /// <summary>
@@ -50,7 +50,7 @@ public abstract class Media
     /// <param name="Codec">The video codec (default `libx264`).</param>
     /// <param name="Crf">The constant-rate-factor quality (`0`-`51`; lower is better).</param>
     /// <returns>The encoded video's metadata</returns>
-    public static Model.MediaInfo EncodeVideo(string InputPattern, string Output, double Fps, string Codec, int? Crf) =>
+    public static Model.MediaInfo EncodeVideo(string InputPattern, string Output, double Fps, Model.VideoCodec? Codec, int? Crf) =>
         EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps, Codec = Codec, Crf = Crf });
 
     /// <summary>
@@ -63,7 +63,7 @@ public abstract class Media
     /// <param name="Crf">The constant-rate-factor quality (`0`-`51`; lower is better).</param>
     /// <param name="PixelFormat">The output pixel format (default `yuv420p`).</param>
     /// <returns>The encoded video's metadata</returns>
-    public static Model.MediaInfo EncodeVideo(string InputPattern, string Output, double Fps, string Codec, int? Crf, string PixelFormat) =>
+    public static Model.MediaInfo EncodeVideo(string InputPattern, string Output, double Fps, Model.VideoCodec? Codec, int? Crf, Model.PixelFormat? PixelFormat) =>
         EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps, Codec = Codec, Crf = Crf, PixelFormat = PixelFormat });
 
     /// <summary>
@@ -157,7 +157,7 @@ public abstract class Media
     /// <param name="Fps">The frame rate (default `60`).</param>
     /// <param name="PixelFormat">The output pixel format (default `yuv420p`).</param>
     /// <returns>The exported video's metadata</returns>
-    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat) =>
+    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, Model.PixelFormat? PixelFormat) =>
         ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat });
 
     /// <summary>
@@ -175,7 +175,7 @@ public abstract class Media
     /// <param name="PixelFormat">The output pixel format (default `yuv420p`).</param>
     /// <param name="ResolutionX">The storyboard playfield width (default `640`).</param>
     /// <returns>The exported video's metadata</returns>
-    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX) =>
+    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, Model.PixelFormat? PixelFormat, double? ResolutionX) =>
         ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat, ResolutionX = ResolutionX });
 
     /// <summary>
@@ -194,7 +194,7 @@ public abstract class Media
     /// <param name="ResolutionX">The storyboard playfield width (default `640`).</param>
     /// <param name="ResolutionY">The storyboard playfield height (default `480`).</param>
     /// <returns>The exported video's metadata</returns>
-    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX, double? ResolutionY) =>
+    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, Model.PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY) =>
         ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat, ResolutionX = ResolutionX, ResolutionY = ResolutionY });
 
     /// <summary>
@@ -214,7 +214,7 @@ public abstract class Media
     /// <param name="ResolutionY">The storyboard playfield height (default `480`).</param>
     /// <param name="Start">The start time in seconds.</param>
     /// <returns>The exported video's metadata</returns>
-    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, string PixelFormat, double? ResolutionX, double? ResolutionY, double? Start) =>
+    public static Model.MediaInfo ExportStoryboard(int Height, string Output, string ResourceDir, string Text, int Width, string AudioPath, int? Crf, double? End, double? Fps, Model.PixelFormat? PixelFormat, double? ResolutionX, double? ResolutionY, double? Start) =>
         ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat, ResolutionX = ResolutionX, ResolutionY = ResolutionY, Start = Start });
 
     /// <summary>
@@ -307,7 +307,7 @@ public abstract class Media
     /// <param name="Height">Scale frames to this height.</param>
     /// <param name="PixelFormat">The output pixel format (default `png` for frames).</param>
     /// <returns>The extracted frame count</returns>
-    public static Model.FrameResult ExtractFrames(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat) =>
+    public static Model.FrameResult ExtractFrames(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, Model.PixelFormat? PixelFormat) =>
         ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height, PixelFormat = PixelFormat });
 
     /// <summary>
@@ -322,7 +322,7 @@ public abstract class Media
     /// <param name="PixelFormat">The output pixel format (default `png` for frames).</param>
     /// <param name="Start">The start time in seconds.</param>
     /// <returns>The extracted frame count</returns>
-    public static Model.FrameResult ExtractFrames(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat, double? Start) =>
+    public static Model.FrameResult ExtractFrames(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, Model.PixelFormat? PixelFormat, double? Start) =>
         ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height, PixelFormat = PixelFormat, Start = Start });
 
     /// <summary>
@@ -338,7 +338,7 @@ public abstract class Media
     /// <param name="Start">The start time in seconds.</param>
     /// <param name="Width">Scale frames to this width.</param>
     /// <returns>The extracted frame count</returns>
-    public static Model.FrameResult ExtractFrames(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, string PixelFormat, double? Start, int? Width) =>
+    public static Model.FrameResult ExtractFrames(string Input, string OutputDir, int? Count, double? End, double? Fps, int? Height, Model.PixelFormat? PixelFormat, double? Start, int? Width) =>
         ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height, PixelFormat = PixelFormat, Start = Start, Width = Width });
 
     /// <summary>

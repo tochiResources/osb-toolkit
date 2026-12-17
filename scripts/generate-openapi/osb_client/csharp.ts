@@ -206,11 +206,13 @@ function csharpRequest(tag: string, source: string, contract: Contract): string 
 /** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */
 function csharpSpriteExtras(typeName = 'Sprite'): string {
   const doc = (summary: string) => `    /// <summary>\n    /// ${summary}\n    /// </summary>\n`;
+  const kindEnum = (kind: string) => kind.charAt(0).toUpperCase() + kind.slice(1);
   const scalar = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
+    const k = kindEnum(kind);
     return `${d}    public ${typeName} ${name}(Easing easing, double startTime, double endTime, double start, double end)
     {
-        Command("${kind}", startTime, endTime, easing, start, end);
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end) });
         return this;
     }
 
@@ -222,7 +224,7 @@ ${d}    public ${typeName} ${name}(double time, double value) =>
 
 ${d}    public ${typeName} ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end)
     {
-        Command(new CommandOptions { Kind = "${kind}", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(start), End = Model.CommandValue.FromScalar(end), CubicBezier = easing });
         return this;
     }
 
@@ -231,9 +233,10 @@ ${d}    public ${typeName} ${name}(double[] easing, double startTime, double end
   };
   const vector = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
+    const k = kindEnum(kind);
     return `${d}    public ${typeName} ${name}(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command("${kind}", startTime, endTime, easing, start, end);
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end) });
         return this;
     }
 
@@ -245,7 +248,7 @@ ${d}    public ${typeName} ${name}(double time, Vector2 value) =>
 
 ${d}    public ${typeName} ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
     {
-        Command(new CommandOptions { Kind = "${kind}", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromVector2(start), End = Model.CommandValue.FromVector2(end), CubicBezier = easing });
         return this;
     }
 
@@ -254,9 +257,10 @@ ${d}    public ${typeName} ${name}(double[] easing, double startTime, double end
   };
   const color = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
+    const k = kindEnum(kind);
     return `${d}    public ${typeName} ${name}(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command("${kind}", startTime, endTime, easing, start, end);
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end) });
         return this;
     }
 
@@ -268,7 +272,7 @@ ${d}    public ${typeName} ${name}(double time, Color4 value) =>
 
 ${d}    public ${typeName} ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
     {
-        Command(new CommandOptions { Kind = "${kind}", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.${k}, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromColor(start), End = Model.CommandValue.FromColor(end), CubicBezier = easing });
         return this;
     }
 
@@ -279,7 +283,7 @@ ${d}    public ${typeName} ${name}(double[] easing, double startTime, double end
     const d = doc(`Adds a \`${parameter}\` parameter command.`);
     return `${d}    public ${typeName} ${name}(double startTime, double endTime)
     {
-        Command("parameter", startTime, endTime, Easing.None, 1, 1, ParameterType.${parameter});
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = ParameterType.${parameter} });
         return this;
     }
 
@@ -304,12 +308,12 @@ ${d}    public ${typeName} ${name}(double time) =>
     parameter('FlipV', 'FlipVertical'),
     `${doc('Adds a parameter command with an explicit parameter kind.')}    public ${typeName} Parameter(Easing easing, double startTime, double endTime, ParameterType parameter)
     {
-        Command("parameter", startTime, endTime, easing, 1, 1, parameter);
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = easing, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter });
         return this;
     }`,
     `${doc('Adds a parameter command with a cubic-bezier easing.')}    public ${typeName} Parameter(Model.CubicBezierEasing easing, double startTime, double endTime, ParameterType parameter)
     {
-        Command(new CommandOptions { Kind = "parameter", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = 1, End = 1, Parameter = parameter, CubicBezier = easing });
+        Command(new CommandOptions { Kind = Model.CommandRequestKind.Parameter, StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = Model.CommandValue.FromScalar(1), End = Model.CommandValue.FromScalar(1), Parameter = parameter, CubicBezier = easing });
         return this;
     }
 

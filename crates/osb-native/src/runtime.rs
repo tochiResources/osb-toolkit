@@ -1509,6 +1509,16 @@ fn runtime_command_kind(kind: &str) -> Option<CommandType> {
 
 fn apply_sprite_command(sprite: &mut OsbSprite, value: &Value) -> Result<(), String> {
     let mut owned = value.clone();
+    // Accept typed `CommandValue` payloads in either the current `start`/`end`
+    // fields or the legacy `startValue`/`endValue` aliases. Raw scalar/vector/
+    // color values from older clients keep working unchanged.
+    for raw in ["start", "end"] {
+        if let Some(raw_value) = value.get(raw) {
+            if let Ok(parsed) = serde_json::from_value::<osb_api::CommandValue>(raw_value.clone()) {
+                owned[raw] = command_value_to_raw(&parsed);
+            }
+        }
+    }
     for (typed, raw) in [("startValue", "start"), ("endValue", "end")] {
         if let Some(typed_value) = value.get(typed) {
             if let Ok(parsed) = serde_json::from_value::<osb_api::CommandValue>(typed_value.clone())

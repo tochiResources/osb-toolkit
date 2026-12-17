@@ -50,11 +50,11 @@ inline std::string request_json(const KeyframeFlattenOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.axis) add("axis", sdk::detail::quote(*value.axis));
+    if (value.axis) add("axis", sdk::detail::quote(sdk::to_string(*value.axis)));
     if (value.channel) add("channel", json(*value.channel));
     if (value.commands) add("commands", json(*value.commands));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
-    if (value.mode) add("mode", sdk::detail::quote(*value.mode));
+    if (value.mode) add("mode", sdk::detail::quote(sdk::to_string(*value.mode)));
     if (value.value) add("value", sdk::detail::number(*value.value));
     body += "}";
     return body;
@@ -104,7 +104,7 @@ inline std::string request_json(const KeyframeMirrorOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.axis) add("axis", sdk::detail::quote(*value.axis));
+    if (value.axis) add("axis", sdk::detail::quote(sdk::to_string(*value.axis)));
     if (value.channel) add("channel", json(*value.channel));
     if (value.commands) add("commands", json(*value.commands));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
@@ -156,7 +156,7 @@ inline std::string request_json(const KeyframeRandomizeOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.axis) add("axis", sdk::detail::quote(*value.axis));
+    if (value.axis) add("axis", sdk::detail::quote(sdk::to_string(*value.axis)));
     if (value.channel) add("channel", json(*value.channel));
     if (value.commands) add("commands", json(*value.commands));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));

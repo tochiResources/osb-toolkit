@@ -77,7 +77,7 @@ public static class Command
                 }
             ),
             flatten = tochiRes.osbTK.Client.Core.Command.FlattenCommands(
-                new CommandFlattenCommandsOptions { Commands = commands, Mode = "mean" }
+                new CommandFlattenCommandsOptions { Commands = commands, Mode = FlattenMode.Mean }
             ),
             map = tochiRes.osbTK.Client.Core.Command.MapCommands(
                 new CommandMapCommandsOptions

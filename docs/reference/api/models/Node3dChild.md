@@ -55,7 +55,7 @@
 | **orientedCaps** | **Boolean** | Whether Line3dEx caps rotate with the line direction. | [optional] [default to null] |
 | **pivot** | [**List**](Keyframe3.md) | The local pivot rotation/scale act about. | [optional] [default to null] |
 | **points** | [**List**](array.md) | The triangle points &#x60;[p0, p1, p2]&#x60;. | [optional] [default to null] |
-| **rotationMode** | **String** | The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;). | [optional] [default to null] |
+| **rotationMode** | [**LegacyAxis**](LegacyAxis.md) | The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;). | [optional] [default to null] |
 | **rotationQuaternion** | [**List**](Keyframe4.md) | Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty). | [optional] [default to null] |
 | **rotationX** | [**List**](Keyframe1.md) | Independent X-axis rotation keyframes in radians (overrides &#x60;rotation.x&#x60;). | [optional] [default to null] |
 | **rotationY** | [**List**](Keyframe1.md) | Independent Y-axis rotation keyframes in radians (overrides &#x60;rotation.y&#x60;). | [optional] [default to null] |

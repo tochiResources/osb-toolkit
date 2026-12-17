@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
 from typing_extensions import Annotated
+from osbtk.models.beatmap.slider_curve_type import SliderCurveType
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,7 +34,7 @@ class SliderData(BaseModel):
     The geometry a slider needs to be written back to `.osu`.
     """ # noqa: E501
     control_points: List[Vector2] = Field(description="The control points.", alias="controlPoints")
-    curve_type: StrictStr = Field(description="The curve type (`linear`, `bezier`, `catmull` or `perfect`).", alias="curveType")
+    curve_type: SliderCurveType = Field(description="The curve type.", alias="curveType")
     pixel_length: Union[StrictFloat, StrictInt] = Field(description="The pixel length.", alias="pixelLength")
     repeat_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of repeats after the initial slide.", alias="repeatCount")
     repeats: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of slides (osu! `slides`).")
@@ -53,7 +54,7 @@ class SliderData(BaseModel):
     def __init__(
         self,
         control_points: List[Vector2] = _MODEL_FIELD_UNSET,
-        curve_type: StrictStr = _MODEL_FIELD_UNSET,
+        curve_type: SliderCurveType = _MODEL_FIELD_UNSET,
         pixel_length: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
         repeat_count: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
         repeats: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,

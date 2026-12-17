@@ -4,7 +4,9 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.keyframe.keyframe_api import KeyframeAPI
 from osbtk.models.keyframe.channel2d import Channel2d
+from osbtk.models.keyframe.channel_axis import ChannelAxis
 from osbtk.models.easing.easing import Easing
+from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.models.api.keyframe.keyframe_align_keyframes_request import KeyframeAlignKeyframesRequest
 from osbtk.models.api.keyframe.keyframe_ease_keyframes_request import KeyframeEaseKeyframesRequest
@@ -27,6 +29,7 @@ from osbtk.models.keyframe.keyframe_transform_value import KeyframeTransformValu
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from osbtk.models.core.vector3 import Vector3
+from osbtk.models.core.vector4 import Vector4
 from osbtk.client.options import HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -332,7 +335,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def flatten(cls, axis: Optional[str]) -> KeyframeTransformValue:
+    def flatten(cls, axis: Optional[ChannelAxis]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -345,7 +348,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    def flatten(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -359,7 +362,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    def flatten(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -374,7 +377,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    def flatten(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -390,7 +393,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[str]) -> KeyframeTransformValue:
+    def flatten(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[FlattenMode]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -407,7 +410,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[str], value: Optional[float]) -> KeyframeTransformValue:
+    def flatten(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[FlattenMode], value: Optional[float]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -701,7 +704,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def mirror(cls, axis: Optional[str]) -> KeyframeTransformValue:
+    def mirror(cls, axis: Optional[ChannelAxis]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -714,7 +717,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    def mirror(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -728,7 +731,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    def mirror(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -743,7 +746,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    def mirror(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -759,7 +762,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], pivot: Optional[float]) -> KeyframeTransformValue:
+    def mirror(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], pivot: Optional[float]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -1043,7 +1046,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1056,7 +1059,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1070,7 +1073,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1085,7 +1088,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1101,7 +1104,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1118,7 +1121,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1136,7 +1139,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1155,7 +1158,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int], step: Optional[float]) -> KeyframeTransformValue:
+    def randomize(cls, axis: Optional[ChannelAxis], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int], step: Optional[float]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1663,7 +1666,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def scatter(cls, count: Optional[int], max: Optional[List[float]]) -> List[Vector3]:
+    def scatter(cls, count: Optional[int], max: Optional[Vector4]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1677,7 +1680,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def scatter(cls, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]]) -> List[Vector3]:
+    def scatter(cls, count: Optional[int], max: Optional[Vector4], min: Optional[Vector4]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1692,7 +1695,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def scatter(cls, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> List[Vector3]:
+    def scatter(cls, count: Optional[int], max: Optional[Vector4], min: Optional[Vector4], seed: Optional[int]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1708,7 +1711,7 @@ class Keyframe(ABC):
 
     @overload
     @classmethod
-    def scatter(cls, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], spread: Optional[float]) -> List[Vector3]:
+    def scatter(cls, count: Optional[int], max: Optional[Vector4], min: Optional[Vector4], seed: Optional[int], spread: Optional[float]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:

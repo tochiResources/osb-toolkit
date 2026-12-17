@@ -78,22 +78,22 @@ public:
     static Json flatten();
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json flatten(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int> = 0> static Json flatten(T&& value);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel);
+    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode);
+    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode);
 
     /// Collapse a keyframe channel to a constant value using the chosen mode.
-    static Json flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value);
+    static Json flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value);
 
     /// Repeat a keyframe channel several times, optionally ping-ponging copies.
     static Json loop_keyframes(const KeyframeLoopKeyframesOptions& options);
@@ -147,19 +147,19 @@ public:
     static Json mirror();
 
     /// Reflect keyframe values about a pivot value.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json mirror(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int> = 0> static Json mirror(T&& value);
 
     /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel);
+    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel);
 
     /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
 
     /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
 
     /// Reflect keyframe values about a pivot value.
-    static Json mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot);
+    static Json mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot);
 
     /// Offset keyframe values by a scalar delta or a delta channel.
     static Json offset_keyframes(const KeyframeOffsetKeyframesOptions& options);
@@ -213,28 +213,28 @@ public:
     static Json randomize();
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json randomize(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int> = 0> static Json randomize(T&& value);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed);
 
     /// Add seeded jitter to keyframe values within the requested range and step.
-    static Json randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step);
+    static Json randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step);
 
     /// Repeat a keyframe channel several times across a time span.
     static Json repeat_keyframes(const KeyframeRepeatKeyframesOptions& options);
@@ -330,16 +330,16 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> static Json scatter(T&& value);
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max);
+    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max);
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min);
+    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min);
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed);
+    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed);
 
     /// Generate seeded scattered 3D points around a center with a spread.
-    static Json scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<double> spread);
+    static Json scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<double> spread);
 
     /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
     static Json simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options);

@@ -128,19 +128,13 @@ func (c *groupBase) Command(ctx context.Context, options osbClient.GroupCommandO
 		body.SetCubicBezier(*options.CubicBezier)
 	}
 	if options.End != nil {
-		body.SetEnd(options.End)
-	}
-	if options.EndValue != nil {
-		body.SetEndValue(*options.EndValue)
+		body.SetEnd(*options.End)
 	}
 	if options.Parameter != nil {
 		body.SetParameter(*options.Parameter)
 	}
 	if options.Start != nil {
-		body.SetStart(options.Start)
-	}
-	if options.StartValue != nil {
-		body.SetStartValue(*options.StartValue)
+		body.SetStart(*options.Start)
 	}
 	_, resp, err := c.api.Command(ctx).GroupCommandRequest(*body).Execute()
 	return resp, err

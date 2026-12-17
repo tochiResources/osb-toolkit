@@ -735,7 +735,7 @@ func New${className}(optionsOrWidth any, height ...float64) (*${className}, erro
 \t}
 \tfilesystem := "native"
 \tif options.Filesystem != nil {
-\t\tfilesystem = *options.Filesystem
+\t\tfilesystem = string(*options.Filesystem)
 \t}
 \tosb.SetFilesystemContext(filesystem)
 \tsession, err := osb.NewRuntimeSession(options.Configuration, width, heightValue)

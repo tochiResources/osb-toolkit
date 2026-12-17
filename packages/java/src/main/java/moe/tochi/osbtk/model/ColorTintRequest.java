@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -61,7 +62,7 @@ public class ColorTintRequest {
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
-  private String space;
+  private ColorSpace space;
 
   public static final String SERIALIZED_NAME_WEIGHT = "weight";
   @SerializedName(SERIALIZED_NAME_WEIGHT)
@@ -99,7 +100,7 @@ public class ColorTintRequest {
   }
 
 
-  public ColorTintRequest space(@javax.annotation.Nullable String space) {
+  public ColorTintRequest space(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
     return this;
   }
@@ -109,11 +110,11 @@ public class ColorTintRequest {
    * @return space
    */
   @javax.annotation.Nullable
-  public String getSpace() {
+  public ColorSpace getSpace() {
     return space;
   }
 
-  public void setSpace(@javax.annotation.Nullable String space) {
+  public void setSpace(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
   }
 
@@ -229,8 +230,9 @@ public class ColorTintRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `color`
       Color4.validateJsonElement(jsonObj.get("color"));
-      if ((jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) && !jsonObj.get("space").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("space").toString()));
+      // validate the optional field `space`
+      if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
+        ColorSpace.validateJsonElement(jsonObj.get("space"));
       }
   }
 

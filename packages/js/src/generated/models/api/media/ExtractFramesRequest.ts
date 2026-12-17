@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { PixelFormat } from '../../media/PixelFormat';
+import {
+    PixelFormatFromJSON,
+    PixelFormatFromJSONTyped,
+    PixelFormatToJSON,
+    PixelFormatToJSONTyped,
+} from '../../media/PixelFormat';
+
 /**
  * A frame-extraction request (video -> image sequence).
  * @export
@@ -46,7 +54,7 @@ export interface ExtractFramesRequest {
     /**
      * The output pixel format (default `png` for frames).
      */
-    pixelFormat?: string | null;
+    pixelFormat?: PixelFormat | null;
     /**
      * The start time in seconds.
      */
@@ -56,6 +64,8 @@ export interface ExtractFramesRequest {
      */
     width?: number | null;
 }
+
+
 
 /**
  * Check if a given object implements the ExtractFramesRequest interface.
@@ -88,7 +98,7 @@ export function ExtractFramesRequestFromJSONTyped(json: any, ignoreDiscriminator
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'input': json['input'],
         'outputDir': json['outputDir'],
-        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : json['pixelFormat'],
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
         'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
     };
@@ -117,7 +127,7 @@ export function ExtractFramesRequestToJSONTyped(value?: ExtractFramesRequest | n
         'height': value['height'],
         'input': value['input'],
         'outputDir': value['outputDir'],
-        'pixelFormat': value['pixelFormat'],
+        'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
         'start': value['start'],
         'width': value['width'],
     };

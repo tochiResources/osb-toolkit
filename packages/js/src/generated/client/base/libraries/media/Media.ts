@@ -2,6 +2,8 @@ import type { Configuration } from '../../../../runtime';
 import { MediaAPI } from '../../../../api/media/MediaAPI';
 import type { FrameResult } from '../../../../models/api/media/FrameResult';
 import type { MediaInfo } from '../../../../models/media/MediaInfo';
+import type { PixelFormat } from '../../../../models/media/PixelFormat';
+import type { VideoCodec } from '../../../../models/media/VideoCodec';
 import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions } from '../../../options';
 import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isPathOptions, isStoryboardVideoOptions } from '../../../options';
 
@@ -39,7 +41,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null): Promise<MediaInfo>;
+    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null): Promise<MediaInfo>;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -51,7 +53,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null): Promise<MediaInfo>;
+    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null): Promise<MediaInfo>;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -64,7 +66,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null, pixelFormat: string | null): Promise<MediaInfo>;
+    static async encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null, pixelFormat: PixelFormat | null): Promise<MediaInfo>;
     /**
      * Encode an image sequence into a video file and return its media metadata.
      *
@@ -80,7 +82,7 @@ export abstract class Media {
      *
      * @returns The encoded video's metadata
      */
-    static async encodeVideo(optionsOrInputPattern?: EncodeVideoOptions | string, output?: string, fps?: number, codec?: string | null, crf?: number | null, pixelFormat?: string | null): Promise<MediaInfo> {
+    static async encodeVideo(optionsOrInputPattern?: EncodeVideoOptions | string, output?: string, fps?: number, codec?: VideoCodec | null, crf?: number | null, pixelFormat?: PixelFormat | null): Promise<MediaInfo> {
         const options: EncodeVideoOptions = isEncodeVideoOptions(optionsOrInputPattern)
             ? optionsOrInputPattern
             : ({ inputPattern: optionsOrInputPattern, output: output, fps: fps, codec: codec, crf: crf, pixelFormat: pixelFormat } as EncodeVideoOptions);
@@ -173,7 +175,7 @@ export abstract class Media {
      *
      * @returns The exported video's metadata
      */
-    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null): Promise<MediaInfo>;
+    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null): Promise<MediaInfo>;
     /**
      * Render storyboard text or a model into a video file and return its media metadata.
      *
@@ -191,7 +193,7 @@ export abstract class Media {
      *
      * @returns The exported video's metadata
      */
-    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null): Promise<MediaInfo>;
+    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null, resolutionX: number | null): Promise<MediaInfo>;
     /**
      * Render storyboard text or a model into a video file and return its media metadata.
      *
@@ -210,7 +212,7 @@ export abstract class Media {
      *
      * @returns The exported video's metadata
      */
-    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null): Promise<MediaInfo>;
+    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null, resolutionX: number | null, resolutionY: number | null): Promise<MediaInfo>;
     /**
      * Render storyboard text or a model into a video file and return its media metadata.
      *
@@ -230,7 +232,7 @@ export abstract class Media {
      *
      * @returns The exported video's metadata
      */
-    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null, start: number | null): Promise<MediaInfo>;
+    static async exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null, resolutionX: number | null, resolutionY: number | null, start: number | null): Promise<MediaInfo>;
     /**
      * Render storyboard text or a model into a video file and return its media metadata.
      *
@@ -246,7 +248,7 @@ export abstract class Media {
      *
      * @returns The exported video's metadata
      */
-    static async exportStoryboard(optionsOrHeight?: StoryboardVideoOptions | number, output?: string, resourceDir?: string, text?: string, width?: number, audioPath?: string | null, crf?: number | null, end?: number | null, fps?: number | null, pixelFormat?: string | null, resolutionX?: number | null, resolutionY?: number | null, start?: number | null): Promise<MediaInfo> {
+    static async exportStoryboard(optionsOrHeight?: StoryboardVideoOptions | number, output?: string, resourceDir?: string, text?: string, width?: number, audioPath?: string | null, crf?: number | null, end?: number | null, fps?: number | null, pixelFormat?: PixelFormat | null, resolutionX?: number | null, resolutionY?: number | null, start?: number | null): Promise<MediaInfo> {
         const options: StoryboardVideoOptions = isStoryboardVideoOptions(optionsOrHeight)
             ? optionsOrHeight
             : ({ height: optionsOrHeight, output: output, resourceDir: resourceDir, text: text, width: width, audioPath: audioPath, crf: crf, end: end, fps: fps, pixelFormat: pixelFormat, resolutionX: resolutionX, resolutionY: resolutionY, start: start } as StoryboardVideoOptions);
@@ -352,7 +354,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null): Promise<FrameResult>;
+    static async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: PixelFormat | null): Promise<FrameResult>;
     /**
      * Extract image frames from a video file and return the frame count.
      *
@@ -367,7 +369,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null): Promise<FrameResult>;
+    static async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: PixelFormat | null, start: number | null): Promise<FrameResult>;
     /**
      * Extract image frames from a video file and return the frame count.
      *
@@ -383,7 +385,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null, width: number | null): Promise<FrameResult>;
+    static async extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: PixelFormat | null, start: number | null, width: number | null): Promise<FrameResult>;
     /**
      * Extract image frames from a video file and return the frame count.
      *
@@ -399,7 +401,7 @@ export abstract class Media {
      *
      * @returns The extracted frame count
      */
-    static async extractFrames(optionsOrInput?: ExtractFramesOptions | string, outputDir?: string, count?: number | null, end?: number | null, fps?: number | null, height?: number | null, pixelFormat?: string | null, start?: number | null, width?: number | null): Promise<FrameResult> {
+    static async extractFrames(optionsOrInput?: ExtractFramesOptions | string, outputDir?: string, count?: number | null, end?: number | null, fps?: number | null, height?: number | null, pixelFormat?: PixelFormat | null, start?: number | null, width?: number | null): Promise<FrameResult> {
         const options: ExtractFramesOptions = isExtractFramesOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput, outputDir: outputDir, count: count, end: end, fps: fps, height: height, pixelFormat: pixelFormat, start: start, width: width } as ExtractFramesOptions);

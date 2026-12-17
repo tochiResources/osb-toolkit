@@ -24,13 +24,13 @@ type ColorRandomizeChannelRequest struct {
 	// The color keyframe channel.
 	Channel Channel2d `json:"channel"`
 	// The maximum component offset.
-	Max []float64 `json:"max,omitempty"`
+	Max NullableVector4 `json:"max,omitempty"`
 	// The minimum component offset.
-	Min []float64 `json:"min,omitempty"`
+	Min NullableVector4 `json:"min,omitempty"`
 	// The deterministic randomization seed.
 	Seed NullableInt64 `json:"seed,omitempty"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 }
 
 type _ColorRandomizeChannelRequest ColorRandomizeChannelRequest
@@ -78,69 +78,89 @@ func (o *ColorRandomizeChannelRequest) SetChannel(v Channel2d) {
 }
 
 // GetMax returns the Max field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorRandomizeChannelRequest) GetMax() []float64 {
-	if o == nil {
-		var ret []float64
+func (o *ColorRandomizeChannelRequest) GetMax() Vector4 {
+	if o == nil || IsNil(o.Max.Get()) {
+		var ret Vector4
 		return ret
 	}
-	return o.Max
+	return *o.Max.Get()
 }
 
 // GetMaxOk returns a tuple with the Max field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorRandomizeChannelRequest) GetMaxOk() ([]float64, bool) {
-	if o == nil || IsNil(o.Max) {
+func (o *ColorRandomizeChannelRequest) GetMaxOk() (*Vector4, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Max, true
+	return o.Max.Get(), o.Max.IsSet()
 }
 
 // HasMax returns a boolean if a field has been set.
 func (o *ColorRandomizeChannelRequest) HasMax() bool {
-	if o != nil && !IsNil(o.Max) {
+	if o != nil && o.Max.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMax gets a reference to the given []float64 and assigns it to the Max field.
-func (o *ColorRandomizeChannelRequest) SetMax(v []float64) {
-	o.Max = v
+// SetMax gets a reference to the given NullableVector4 and assigns it to the Max field.
+func (o *ColorRandomizeChannelRequest) SetMax(v Vector4) {
+	o.Max.Set(&v)
+}
+
+// SetMaxNil sets the value for Max to be an explicit nil
+func (o *ColorRandomizeChannelRequest) SetMaxNil() {
+	o.Max.Set(nil)
+}
+
+// UnsetMax ensures that no value is present for Max, not even an explicit nil
+func (o *ColorRandomizeChannelRequest) UnsetMax() {
+	o.Max.Unset()
 }
 
 // GetMin returns the Min field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorRandomizeChannelRequest) GetMin() []float64 {
-	if o == nil {
-		var ret []float64
+func (o *ColorRandomizeChannelRequest) GetMin() Vector4 {
+	if o == nil || IsNil(o.Min.Get()) {
+		var ret Vector4
 		return ret
 	}
-	return o.Min
+	return *o.Min.Get()
 }
 
 // GetMinOk returns a tuple with the Min field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorRandomizeChannelRequest) GetMinOk() ([]float64, bool) {
-	if o == nil || IsNil(o.Min) {
+func (o *ColorRandomizeChannelRequest) GetMinOk() (*Vector4, bool) {
+	if o == nil {
 		return nil, false
 	}
-	return o.Min, true
+	return o.Min.Get(), o.Min.IsSet()
 }
 
 // HasMin returns a boolean if a field has been set.
 func (o *ColorRandomizeChannelRequest) HasMin() bool {
-	if o != nil && !IsNil(o.Min) {
+	if o != nil && o.Min.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetMin gets a reference to the given []float64 and assigns it to the Min field.
-func (o *ColorRandomizeChannelRequest) SetMin(v []float64) {
-	o.Min = v
+// SetMin gets a reference to the given NullableVector4 and assigns it to the Min field.
+func (o *ColorRandomizeChannelRequest) SetMin(v Vector4) {
+	o.Min.Set(&v)
+}
+
+// SetMinNil sets the value for Min to be an explicit nil
+func (o *ColorRandomizeChannelRequest) SetMinNil() {
+	o.Min.Set(nil)
+}
+
+// UnsetMin ensures that no value is present for Min, not even an explicit nil
+func (o *ColorRandomizeChannelRequest) UnsetMin() {
+	o.Min.Unset()
 }
 
 // GetSeed returns the Seed field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -187,9 +207,9 @@ func (o *ColorRandomizeChannelRequest) UnsetSeed() {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorRandomizeChannelRequest) GetSpace() string {
+func (o *ColorRandomizeChannelRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -198,7 +218,7 @@ func (o *ColorRandomizeChannelRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorRandomizeChannelRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorRandomizeChannelRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -214,8 +234,8 @@ func (o *ColorRandomizeChannelRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorRandomizeChannelRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorRandomizeChannelRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 
@@ -240,11 +260,11 @@ func (o ColorRandomizeChannelRequest) MarshalJSON() ([]byte, error) {
 func (o ColorRandomizeChannelRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["channel"] = o.Channel
-	if o.Max != nil {
-		toSerialize["max"] = o.Max
+	if o.Max.IsSet() {
+		toSerialize["max"] = o.Max.Get()
 	}
-	if o.Min != nil {
-		toSerialize["min"] = o.Min
+	if o.Min.IsSet() {
+		toSerialize["min"] = o.Min.Get()
 	}
 	if o.Seed.IsSet() {
 		toSerialize["seed"] = o.Seed.Get()

@@ -20,9 +20,8 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import moe.tochi.osbtk.model.Vector4;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -62,12 +61,12 @@ public class KeyframeScatterRequest {
   public static final String SERIALIZED_NAME_MAX = "max";
   @SerializedName(SERIALIZED_NAME_MAX)
   @javax.annotation.Nullable
-  private List<Double> max;
+  private Vector4 max;
 
   public static final String SERIALIZED_NAME_MIN = "min";
   @SerializedName(SERIALIZED_NAME_MIN)
   @javax.annotation.Nullable
-  private List<Double> min;
+  private Vector4 min;
 
   public static final String SERIALIZED_NAME_SEED = "seed";
   @SerializedName(SERIALIZED_NAME_SEED)
@@ -102,16 +101,8 @@ public class KeyframeScatterRequest {
   }
 
 
-  public KeyframeScatterRequest max(@javax.annotation.Nullable List<Double> max) {
+  public KeyframeScatterRequest max(@javax.annotation.Nullable Vector4 max) {
     this.max = max;
-    return this;
-  }
-
-  public KeyframeScatterRequest addMaxItem(Double maxItem) {
-    if (this.max == null) {
-      this.max = new ArrayList<>();
-    }
-    this.max.add(maxItem);
     return this;
   }
 
@@ -120,25 +111,17 @@ public class KeyframeScatterRequest {
    * @return max
    */
   @javax.annotation.Nullable
-  public List<Double> getMax() {
+  public Vector4 getMax() {
     return max;
   }
 
-  public void setMax(@javax.annotation.Nullable List<Double> max) {
+  public void setMax(@javax.annotation.Nullable Vector4 max) {
     this.max = max;
   }
 
 
-  public KeyframeScatterRequest min(@javax.annotation.Nullable List<Double> min) {
+  public KeyframeScatterRequest min(@javax.annotation.Nullable Vector4 min) {
     this.min = min;
-    return this;
-  }
-
-  public KeyframeScatterRequest addMinItem(Double minItem) {
-    if (this.min == null) {
-      this.min = new ArrayList<>();
-    }
-    this.min.add(minItem);
     return this;
   }
 
@@ -147,11 +130,11 @@ public class KeyframeScatterRequest {
    * @return min
    */
   @javax.annotation.Nullable
-  public List<Double> getMin() {
+  public Vector4 getMin() {
     return min;
   }
 
-  public void setMin(@javax.annotation.Nullable List<Double> min) {
+  public void setMin(@javax.annotation.Nullable Vector4 min) {
     this.min = min;
   }
 
@@ -282,13 +265,13 @@ public class KeyframeScatterRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("max") != null && !jsonObj.get("max").isJsonNull() && !jsonObj.get("max").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `max` to be an array in the JSON string but got `%s`", jsonObj.get("max").toString()));
+      // validate the optional field `max`
+      if (jsonObj.get("max") != null && !jsonObj.get("max").isJsonNull()) {
+        Vector4.validateJsonElement(jsonObj.get("max"));
       }
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("min") != null && !jsonObj.get("min").isJsonNull() && !jsonObj.get("min").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `min` to be an array in the JSON string but got `%s`", jsonObj.get("min").toString()));
+      // validate the optional field `min`
+      if (jsonObj.get("min") != null && !jsonObj.get("min").isJsonNull()) {
+        Vector4.validateJsonElement(jsonObj.get("min"));
       }
   }
 

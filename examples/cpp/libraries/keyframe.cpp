@@ -22,7 +22,7 @@ int main() {
 
         osbtk::osb_client::KeyframeFlattenOptions flatten;
         flatten.channel = channel;
-        flatten.mode = "mean";
+        flatten.mode = osbtk::sdk::FlattenMode::Mean;
         examples::print_field("flatten", osbtk::osb_client::Keyframe::flatten(flatten));
 
         osbtk::osb_client::KeyframeLoopKeyframesOptions loop;

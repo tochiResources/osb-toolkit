@@ -58,7 +58,37 @@ use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
 };
 use crate::math::{Box2, Vector2, Vector4};
-use crate::math_ops::{MathRequest, MathResult};
+use crate::math_ops::{
+    Box2Result, MathAbsRequest, MathAcosRequest, MathAsinRequest, MathAtan2Request,
+    MathAtanRequest, MathBoxCenterRequest, MathBoxContainsRequest, MathBoxFromCenterSizeRequest,
+    MathBoxSizeRequest, MathCeilRequest, MathClamp01Request, MathClampRequest,
+    MathColorFromHsbRequest, MathColorFromHslRequest, MathColorLerpRequest,
+    MathColorMultiplyRgbRequest, MathColorNamedRequest, MathColorToHslRequest,
+    MathColorToRgba8Request, MathCosRequest, MathDegreesRequest, MathExpRequest, MathFloorRequest,
+    MathHypotRequest, MathLerpRequest, MathLog10Request, MathLog2Request, MathLogRequest,
+    MathMapRangeRequest, MathMatrixDeterminantRequest, MathMatrixFromEulerRequest,
+    MathMatrixFromQuaternionRequest, MathMatrixIdentityRequest, MathMatrixLookAtRequest,
+    MathMatrixMultiplyRequest, MathMatrixOrthographicRequest, MathMatrixPerspectiveRequest,
+    MathMatrixRotationXRequest, MathMatrixRotationYRequest, MathMatrixRotationZRequest,
+    MathMatrixScaleRequest, MathMatrixTransformPointRequest, MathMatrixTransformVectorRequest,
+    MathMatrixTranslationRequest, MathMatrixTransposeRequest, MathMaxRequest, MathMinRequest,
+    MathPowRequest, MathQuaternionConjugateRequest, MathQuaternionDotRequest,
+    MathQuaternionFromAxisAngleRequest, MathQuaternionFromEulerRequest,
+    MathQuaternionIdentityRequest, MathQuaternionLengthRequest, MathQuaternionMultiplyRequest,
+    MathQuaternionNormalizeRequest, MathQuaternionRotateVectorRequest, MathQuaternionSlerpRequest,
+    MathQuaternionToMatrixRequest, MathRadiansRequest, MathRoundRequest, MathRoundToRequest,
+    MathSignRequest, MathSinRequest, MathSmoothstepRequest, MathSqrtRequest, MathTanRequest,
+    MathTruncRequest, MathVec2AddRequest, MathVec2DistanceRequest, MathVec2DotRequest,
+    MathVec2LengthRequest, MathVec2LengthSquaredRequest, MathVec2LerpRequest, MathVec2MaxRequest,
+    MathVec2MinRequest, MathVec2MultiplyRequest, MathVec2NegateRequest, MathVec2NormalizeRequest,
+    MathVec2PerpendicularRequest, MathVec2ReflectRequest, MathVec2ScaleRequest,
+    MathVec2SubtractRequest, MathVec3AddRequest, MathVec3CrossRequest, MathVec3DotRequest,
+    MathVec3LengthRequest, MathVec3LerpRequest, MathVec3MultiplyRequest, MathVec3NegateRequest,
+    MathVec3NormalizeRequest, MathVec3ScaleRequest, MathVec3SubtractRequest, MathVec3XyRequest,
+    MathVec4AddRequest, MathVec4DotRequest, MathVec4LengthRequest, MathVec4NormalizeRequest,
+    MathVec4ScaleRequest, MathVec4SubtractRequest, Matrix4Result, QuaternionResult,
+    RgbaColorResult, Vector4Result,
+};
 use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
     StoryboardVideoRequest,
@@ -2789,15 +2819,1203 @@ pub(crate) fn camera2d_create() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.math",
-    tag = "Core",
-    operation_id = "Core.math",
-    description = "Evaluate a scalar or vector math operation through the stateless math surface.",
-    request_body = MathRequest,
-    responses((status = 200, description = "The stateless math result", body = MathResult))
+    path = "/bridge/Math.clamp",
+    tag = "Math",
+    operation_id = "Math.clamp",
+    description = "Clamp a value to the inclusive range `min..=max`.",
+    request_body = MathClampRequest,
+    responses((status = 200, description = "Clamp a value to the inclusive range `min..=max`.", body = ScalarResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn core_math() {}
+pub(crate) fn math_clamp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.clamp01",
+    tag = "Math",
+    operation_id = "Math.clamp01",
+    description = "Clamp a value to the interval `0.0..=1.0`.",
+    request_body = MathClamp01Request,
+    responses((status = 200, description = "Clamp a value to the interval `0.0..=1.0`.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_clamp01() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.lerp",
+    tag = "Math",
+    operation_id = "Math.lerp",
+    description = "Linearly interpolate between two scalars by `t`.",
+    request_body = MathLerpRequest,
+    responses((status = 200, description = "Linearly interpolate between two scalars by `t`.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_lerp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.mapRange",
+    tag = "Math",
+    operation_id = "Math.mapRange",
+    description = "Remap a value from one range to another.",
+    request_body = MathMapRangeRequest,
+    responses((status = 200, description = "Remap a value from one range to another.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_map_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.smoothstep",
+    tag = "Math",
+    operation_id = "Math.smoothstep",
+    description = "Evaluate a smooth Hermite interpolation between two edges.",
+    request_body = MathSmoothstepRequest,
+    responses((status = 200, description = "Evaluate a smooth Hermite interpolation between two edges.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_smoothstep() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.degrees",
+    tag = "Math",
+    operation_id = "Math.degrees",
+    description = "Convert radians to degrees.",
+    request_body = MathDegreesRequest,
+    responses((status = 200, description = "Convert radians to degrees.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_degrees() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.radians",
+    tag = "Math",
+    operation_id = "Math.radians",
+    description = "Convert degrees to radians.",
+    request_body = MathRadiansRequest,
+    responses((status = 200, description = "Convert degrees to radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_radians() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.roundTo",
+    tag = "Math",
+    operation_id = "Math.roundTo",
+    description = "Round a value to the requested number of decimal digits.",
+    request_body = MathRoundToRequest,
+    responses((status = 200, description = "Round a value to the requested number of decimal digits.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_round_to() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.sign",
+    tag = "Math",
+    operation_id = "Math.sign",
+    description = "Return the sign of a value (`-1`, `0` or `1`).",
+    request_body = MathSignRequest,
+    responses((status = 200, description = "Return the sign of a value (`-1`, `0` or `1`).", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_sign() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.hypot",
+    tag = "Math",
+    operation_id = "Math.hypot",
+    description = "Return the Euclidean distance from the origin to the point `(a, b)`.",
+    request_body = MathHypotRequest,
+    responses((status = 200, description = "Return the Euclidean distance from the origin to the point `(a, b)`.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_hypot() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.min",
+    tag = "Math",
+    operation_id = "Math.min",
+    description = "Return the smaller of two scalars.",
+    request_body = MathMinRequest,
+    responses((status = 200, description = "Return the smaller of two scalars.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_min() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.max",
+    tag = "Math",
+    operation_id = "Math.max",
+    description = "Return the larger of two scalars.",
+    request_body = MathMaxRequest,
+    responses((status = 200, description = "Return the larger of two scalars.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_max() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.pow",
+    tag = "Math",
+    operation_id = "Math.pow",
+    description = "Raise `a` to the power `b`.",
+    request_body = MathPowRequest,
+    responses((status = 200, description = "Raise `a` to the power `b`.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_pow() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.abs",
+    tag = "Math",
+    operation_id = "Math.abs",
+    description = "Return the absolute value.",
+    request_body = MathAbsRequest,
+    responses((status = 200, description = "Return the absolute value.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_abs() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.floor",
+    tag = "Math",
+    operation_id = "Math.floor",
+    description = "Round down to the nearest integer.",
+    request_body = MathFloorRequest,
+    responses((status = 200, description = "Round down to the nearest integer.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_floor() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.ceil",
+    tag = "Math",
+    operation_id = "Math.ceil",
+    description = "Round up to the nearest integer.",
+    request_body = MathCeilRequest,
+    responses((status = 200, description = "Round up to the nearest integer.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_ceil() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.round",
+    tag = "Math",
+    operation_id = "Math.round",
+    description = "Round to the nearest integer.",
+    request_body = MathRoundRequest,
+    responses((status = 200, description = "Round to the nearest integer.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_round() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.sqrt",
+    tag = "Math",
+    operation_id = "Math.sqrt",
+    description = "Return the square root.",
+    request_body = MathSqrtRequest,
+    responses((status = 200, description = "Return the square root.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_sqrt() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.trunc",
+    tag = "Math",
+    operation_id = "Math.trunc",
+    description = "Truncate toward zero.",
+    request_body = MathTruncRequest,
+    responses((status = 200, description = "Truncate toward zero.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_trunc() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.sin",
+    tag = "Math",
+    operation_id = "Math.sin",
+    description = "Return the sine of an angle in radians.",
+    request_body = MathSinRequest,
+    responses((status = 200, description = "Return the sine of an angle in radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_sin() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.cos",
+    tag = "Math",
+    operation_id = "Math.cos",
+    description = "Return the cosine of an angle in radians.",
+    request_body = MathCosRequest,
+    responses((status = 200, description = "Return the cosine of an angle in radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_cos() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.tan",
+    tag = "Math",
+    operation_id = "Math.tan",
+    description = "Return the tangent of an angle in radians.",
+    request_body = MathTanRequest,
+    responses((status = 200, description = "Return the tangent of an angle in radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_tan() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.asin",
+    tag = "Math",
+    operation_id = "Math.asin",
+    description = "Return the arcsine in radians.",
+    request_body = MathAsinRequest,
+    responses((status = 200, description = "Return the arcsine in radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_asin() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.acos",
+    tag = "Math",
+    operation_id = "Math.acos",
+    description = "Return the arccosine in radians.",
+    request_body = MathAcosRequest,
+    responses((status = 200, description = "Return the arccosine in radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_acos() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.atan",
+    tag = "Math",
+    operation_id = "Math.atan",
+    description = "Return the arctangent in radians.",
+    request_body = MathAtanRequest,
+    responses((status = 200, description = "Return the arctangent in radians.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_atan() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.exp",
+    tag = "Math",
+    operation_id = "Math.exp",
+    description = "Return `e` raised to the value.",
+    request_body = MathExpRequest,
+    responses((status = 200, description = "Return `e` raised to the value.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_exp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.log",
+    tag = "Math",
+    operation_id = "Math.log",
+    description = "Return the natural logarithm.",
+    request_body = MathLogRequest,
+    responses((status = 200, description = "Return the natural logarithm.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_log() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.log10",
+    tag = "Math",
+    operation_id = "Math.log10",
+    description = "Return the base-10 logarithm.",
+    request_body = MathLog10Request,
+    responses((status = 200, description = "Return the base-10 logarithm.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_log10() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.log2",
+    tag = "Math",
+    operation_id = "Math.log2",
+    description = "Return the base-2 logarithm.",
+    request_body = MathLog2Request,
+    responses((status = 200, description = "Return the base-2 logarithm.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_log2() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.atan2",
+    tag = "Math",
+    operation_id = "Math.atan2",
+    description = "Return the four-quadrant arctangent of `y / x`.",
+    request_body = MathAtan2Request,
+    responses((status = 200, description = "Return the four-quadrant arctangent of `y / x`.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_atan2() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Add",
+    tag = "Math",
+    operation_id = "Math.vec2Add",
+    description = "Add two 2D vectors.",
+    request_body = MathVec2AddRequest,
+    responses((status = 200, description = "Add two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_add() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Subtract",
+    tag = "Math",
+    operation_id = "Math.vec2Subtract",
+    description = "Subtract two 2D vectors.",
+    request_body = MathVec2SubtractRequest,
+    responses((status = 200, description = "Subtract two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_subtract() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Multiply",
+    tag = "Math",
+    operation_id = "Math.vec2Multiply",
+    description = "Multiply two 2D vectors component-wise.",
+    request_body = MathVec2MultiplyRequest,
+    responses((status = 200, description = "Multiply two 2D vectors component-wise.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_multiply() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Scale",
+    tag = "Math",
+    operation_id = "Math.vec2Scale",
+    description = "Scale a 2D vector by a scalar.",
+    request_body = MathVec2ScaleRequest,
+    responses((status = 200, description = "Scale a 2D vector by a scalar.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Dot",
+    tag = "Math",
+    operation_id = "Math.vec2Dot",
+    description = "Compute the dot product of two 2D vectors.",
+    request_body = MathVec2DotRequest,
+    responses((status = 200, description = "Compute the dot product of two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_dot() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Length",
+    tag = "Math",
+    operation_id = "Math.vec2Length",
+    description = "Return the length of a 2D vector.",
+    request_body = MathVec2LengthRequest,
+    responses((status = 200, description = "Return the length of a 2D vector.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_length() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2LengthSquared",
+    tag = "Math",
+    operation_id = "Math.vec2LengthSquared",
+    description = "Return the squared length of a 2D vector.",
+    request_body = MathVec2LengthSquaredRequest,
+    responses((status = 200, description = "Return the squared length of a 2D vector.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_length_squared() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Normalize",
+    tag = "Math",
+    operation_id = "Math.vec2Normalize",
+    description = "Normalize a 2D vector to unit length.",
+    request_body = MathVec2NormalizeRequest,
+    responses((status = 200, description = "Normalize a 2D vector to unit length.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_normalize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Distance",
+    tag = "Math",
+    operation_id = "Math.vec2Distance",
+    description = "Return the distance between two 2D vectors.",
+    request_body = MathVec2DistanceRequest,
+    responses((status = 200, description = "Return the distance between two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_distance() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Lerp",
+    tag = "Math",
+    operation_id = "Math.vec2Lerp",
+    description = "Linearly interpolate between two 2D vectors.",
+    request_body = MathVec2LerpRequest,
+    responses((status = 200, description = "Linearly interpolate between two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_lerp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Perpendicular",
+    tag = "Math",
+    operation_id = "Math.vec2Perpendicular",
+    description = "Return a 2D vector rotated 90 degrees counter-clockwise.",
+    request_body = MathVec2PerpendicularRequest,
+    responses((status = 200, description = "Return a 2D vector rotated 90 degrees counter-clockwise.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_perpendicular() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Negate",
+    tag = "Math",
+    operation_id = "Math.vec2Negate",
+    description = "Negate a 2D vector.",
+    request_body = MathVec2NegateRequest,
+    responses((status = 200, description = "Negate a 2D vector.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_negate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Min",
+    tag = "Math",
+    operation_id = "Math.vec2Min",
+    description = "Return the component-wise minimum of two 2D vectors.",
+    request_body = MathVec2MinRequest,
+    responses((status = 200, description = "Return the component-wise minimum of two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_min() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Max",
+    tag = "Math",
+    operation_id = "Math.vec2Max",
+    description = "Return the component-wise maximum of two 2D vectors.",
+    request_body = MathVec2MaxRequest,
+    responses((status = 200, description = "Return the component-wise maximum of two 2D vectors.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_max() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec2Reflect",
+    tag = "Math",
+    operation_id = "Math.vec2Reflect",
+    description = "Reflect a 2D vector about a normal.",
+    request_body = MathVec2ReflectRequest,
+    responses((status = 200, description = "Reflect a 2D vector about a normal.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec2_reflect() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Add",
+    tag = "Math",
+    operation_id = "Math.vec3Add",
+    description = "Add two 3D vectors.",
+    request_body = MathVec3AddRequest,
+    responses((status = 200, description = "Add two 3D vectors.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_add() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Subtract",
+    tag = "Math",
+    operation_id = "Math.vec3Subtract",
+    description = "Subtract two 3D vectors.",
+    request_body = MathVec3SubtractRequest,
+    responses((status = 200, description = "Subtract two 3D vectors.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_subtract() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Multiply",
+    tag = "Math",
+    operation_id = "Math.vec3Multiply",
+    description = "Multiply two 3D vectors component-wise.",
+    request_body = MathVec3MultiplyRequest,
+    responses((status = 200, description = "Multiply two 3D vectors component-wise.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_multiply() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Scale",
+    tag = "Math",
+    operation_id = "Math.vec3Scale",
+    description = "Scale a 3D vector by a scalar.",
+    request_body = MathVec3ScaleRequest,
+    responses((status = 200, description = "Scale a 3D vector by a scalar.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Dot",
+    tag = "Math",
+    operation_id = "Math.vec3Dot",
+    description = "Compute the dot product of two 3D vectors.",
+    request_body = MathVec3DotRequest,
+    responses((status = 200, description = "Compute the dot product of two 3D vectors.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_dot() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Cross",
+    tag = "Math",
+    operation_id = "Math.vec3Cross",
+    description = "Compute the cross product of two 3D vectors.",
+    request_body = MathVec3CrossRequest,
+    responses((status = 200, description = "Compute the cross product of two 3D vectors.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_cross() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Length",
+    tag = "Math",
+    operation_id = "Math.vec3Length",
+    description = "Return the length of a 3D vector.",
+    request_body = MathVec3LengthRequest,
+    responses((status = 200, description = "Return the length of a 3D vector.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_length() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Normalize",
+    tag = "Math",
+    operation_id = "Math.vec3Normalize",
+    description = "Normalize a 3D vector to unit length.",
+    request_body = MathVec3NormalizeRequest,
+    responses((status = 200, description = "Normalize a 3D vector to unit length.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_normalize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Lerp",
+    tag = "Math",
+    operation_id = "Math.vec3Lerp",
+    description = "Linearly interpolate between two 3D vectors.",
+    request_body = MathVec3LerpRequest,
+    responses((status = 200, description = "Linearly interpolate between two 3D vectors.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_lerp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Negate",
+    tag = "Math",
+    operation_id = "Math.vec3Negate",
+    description = "Negate a 3D vector.",
+    request_body = MathVec3NegateRequest,
+    responses((status = 200, description = "Negate a 3D vector.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_negate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec3Xy",
+    tag = "Math",
+    operation_id = "Math.vec3Xy",
+    description = "Return the XY components of a 3D vector.",
+    request_body = MathVec3XyRequest,
+    responses((status = 200, description = "Return the XY components of a 3D vector.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec3_xy() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec4Add",
+    tag = "Math",
+    operation_id = "Math.vec4Add",
+    description = "Add two 4D vectors.",
+    request_body = MathVec4AddRequest,
+    responses((status = 200, description = "Add two 4D vectors.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec4_add() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec4Subtract",
+    tag = "Math",
+    operation_id = "Math.vec4Subtract",
+    description = "Subtract two 4D vectors.",
+    request_body = MathVec4SubtractRequest,
+    responses((status = 200, description = "Subtract two 4D vectors.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec4_subtract() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec4Scale",
+    tag = "Math",
+    operation_id = "Math.vec4Scale",
+    description = "Scale a 4D vector by a scalar.",
+    request_body = MathVec4ScaleRequest,
+    responses((status = 200, description = "Scale a 4D vector by a scalar.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec4_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec4Dot",
+    tag = "Math",
+    operation_id = "Math.vec4Dot",
+    description = "Compute the dot product of two 4D vectors.",
+    request_body = MathVec4DotRequest,
+    responses((status = 200, description = "Compute the dot product of two 4D vectors.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec4_dot() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec4Length",
+    tag = "Math",
+    operation_id = "Math.vec4Length",
+    description = "Return the length of a 4D vector.",
+    request_body = MathVec4LengthRequest,
+    responses((status = 200, description = "Return the length of a 4D vector.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec4_length() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.vec4Normalize",
+    tag = "Math",
+    operation_id = "Math.vec4Normalize",
+    description = "Normalize a 4D vector to unit length.",
+    request_body = MathVec4NormalizeRequest,
+    responses((status = 200, description = "Normalize a 4D vector to unit length.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_vec4_normalize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixIdentity",
+    tag = "Math",
+    operation_id = "Math.matrixIdentity",
+    description = "Return the 4x4 identity matrix.",
+    request_body = MathMatrixIdentityRequest,
+    responses((status = 200, description = "Return the 4x4 identity matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_identity() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixMultiply",
+    tag = "Math",
+    operation_id = "Math.matrixMultiply",
+    description = "Multiply two 4x4 matrices.",
+    request_body = MathMatrixMultiplyRequest,
+    responses((status = 200, description = "Multiply two 4x4 matrices.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_multiply() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixTranspose",
+    tag = "Math",
+    operation_id = "Math.matrixTranspose",
+    description = "Transpose a 4x4 matrix.",
+    request_body = MathMatrixTransposeRequest,
+    responses((status = 200, description = "Transpose a 4x4 matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_transpose() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixDeterminant",
+    tag = "Math",
+    operation_id = "Math.matrixDeterminant",
+    description = "Compute the determinant of a 4x4 matrix.",
+    request_body = MathMatrixDeterminantRequest,
+    responses((status = 200, description = "Compute the determinant of a 4x4 matrix.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_determinant() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixTranslation",
+    tag = "Math",
+    operation_id = "Math.matrixTranslation",
+    description = "Build a translation matrix.",
+    request_body = MathMatrixTranslationRequest,
+    responses((status = 200, description = "Build a translation matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_translation() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixScale",
+    tag = "Math",
+    operation_id = "Math.matrixScale",
+    description = "Build a scale matrix.",
+    request_body = MathMatrixScaleRequest,
+    responses((status = 200, description = "Build a scale matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixRotationX",
+    tag = "Math",
+    operation_id = "Math.matrixRotationX",
+    description = "Build a rotation matrix around the X axis (radians).",
+    request_body = MathMatrixRotationXRequest,
+    responses((status = 200, description = "Build a rotation matrix around the X axis (radians).", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_rotation_x() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixRotationY",
+    tag = "Math",
+    operation_id = "Math.matrixRotationY",
+    description = "Build a rotation matrix around the Y axis (radians).",
+    request_body = MathMatrixRotationYRequest,
+    responses((status = 200, description = "Build a rotation matrix around the Y axis (radians).", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_rotation_y() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixRotationZ",
+    tag = "Math",
+    operation_id = "Math.matrixRotationZ",
+    description = "Build a rotation matrix around the Z axis (radians).",
+    request_body = MathMatrixRotationZRequest,
+    responses((status = 200, description = "Build a rotation matrix around the Z axis (radians).", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_rotation_z() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixFromEuler",
+    tag = "Math",
+    operation_id = "Math.matrixFromEuler",
+    description = "Build a rotation matrix from intrinsic XYZ Euler angles (radians).",
+    request_body = MathMatrixFromEulerRequest,
+    responses((status = 200, description = "Build a rotation matrix from intrinsic XYZ Euler angles (radians).", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_from_euler() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixFromQuaternion",
+    tag = "Math",
+    operation_id = "Math.matrixFromQuaternion",
+    description = "Convert a quaternion to a rotation matrix.",
+    request_body = MathMatrixFromQuaternionRequest,
+    responses((status = 200, description = "Convert a quaternion to a rotation matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_from_quaternion() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixTransformPoint",
+    tag = "Math",
+    operation_id = "Math.matrixTransformPoint",
+    description = "Project a 3D point through a 4x4 matrix.",
+    request_body = MathMatrixTransformPointRequest,
+    responses((status = 200, description = "Project a 3D point through a 4x4 matrix.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_transform_point() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixTransformVector",
+    tag = "Math",
+    operation_id = "Math.matrixTransformVector",
+    description = "Transform a 4D vector by a 4x4 matrix.",
+    request_body = MathMatrixTransformVectorRequest,
+    responses((status = 200, description = "Transform a 4D vector by a 4x4 matrix.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_transform_vector() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixLookAt",
+    tag = "Math",
+    operation_id = "Math.matrixLookAt",
+    description = "Build a right-handed look-at view matrix.",
+    request_body = MathMatrixLookAtRequest,
+    responses((status = 200, description = "Build a right-handed look-at view matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_look_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixPerspective",
+    tag = "Math",
+    operation_id = "Math.matrixPerspective",
+    description = "Build a right-handed perspective projection matrix.",
+    request_body = MathMatrixPerspectiveRequest,
+    responses((status = 200, description = "Build a right-handed perspective projection matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_perspective() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.matrixOrthographic",
+    tag = "Math",
+    operation_id = "Math.matrixOrthographic",
+    description = "Build a right-handed orthographic projection matrix.",
+    request_body = MathMatrixOrthographicRequest,
+    responses((status = 200, description = "Build a right-handed orthographic projection matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_matrix_orthographic() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionIdentity",
+    tag = "Math",
+    operation_id = "Math.quaternionIdentity",
+    description = "Return the identity quaternion.",
+    request_body = MathQuaternionIdentityRequest,
+    responses((status = 200, description = "Return the identity quaternion.", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_identity() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionFromAxisAngle",
+    tag = "Math",
+    operation_id = "Math.quaternionFromAxisAngle",
+    description = "Build a quaternion from an axis and an angle (radians).",
+    request_body = MathQuaternionFromAxisAngleRequest,
+    responses((status = 200, description = "Build a quaternion from an axis and an angle (radians).", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_from_axis_angle() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionFromEuler",
+    tag = "Math",
+    operation_id = "Math.quaternionFromEuler",
+    description = "Build a quaternion from intrinsic XYZ Euler angles (radians).",
+    request_body = MathQuaternionFromEulerRequest,
+    responses((status = 200, description = "Build a quaternion from intrinsic XYZ Euler angles (radians).", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_from_euler() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionLength",
+    tag = "Math",
+    operation_id = "Math.quaternionLength",
+    description = "Return the length of a quaternion.",
+    request_body = MathQuaternionLengthRequest,
+    responses((status = 200, description = "Return the length of a quaternion.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_length() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionNormalize",
+    tag = "Math",
+    operation_id = "Math.quaternionNormalize",
+    description = "Normalize a quaternion to unit length.",
+    request_body = MathQuaternionNormalizeRequest,
+    responses((status = 200, description = "Normalize a quaternion to unit length.", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_normalize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionToMatrix",
+    tag = "Math",
+    operation_id = "Math.quaternionToMatrix",
+    description = "Convert a quaternion to a rotation matrix.",
+    request_body = MathQuaternionToMatrixRequest,
+    responses((status = 200, description = "Convert a quaternion to a rotation matrix.", body = Matrix4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_to_matrix() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionConjugate",
+    tag = "Math",
+    operation_id = "Math.quaternionConjugate",
+    description = "Return the conjugate of a quaternion.",
+    request_body = MathQuaternionConjugateRequest,
+    responses((status = 200, description = "Return the conjugate of a quaternion.", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_conjugate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionDot",
+    tag = "Math",
+    operation_id = "Math.quaternionDot",
+    description = "Compute the dot product of two quaternions.",
+    request_body = MathQuaternionDotRequest,
+    responses((status = 200, description = "Compute the dot product of two quaternions.", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_dot() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionMultiply",
+    tag = "Math",
+    operation_id = "Math.quaternionMultiply",
+    description = "Multiply two quaternions.",
+    request_body = MathQuaternionMultiplyRequest,
+    responses((status = 200, description = "Multiply two quaternions.", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_multiply() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionRotateVector",
+    tag = "Math",
+    operation_id = "Math.quaternionRotateVector",
+    description = "Rotate a 3D vector by a quaternion.",
+    request_body = MathQuaternionRotateVectorRequest,
+    responses((status = 200, description = "Rotate a 3D vector by a quaternion.", body = Vector3Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_rotate_vector() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.quaternionSlerp",
+    tag = "Math",
+    operation_id = "Math.quaternionSlerp",
+    description = "Spherically interpolate between two quaternions.",
+    request_body = MathQuaternionSlerpRequest,
+    responses((status = 200, description = "Spherically interpolate between two quaternions.", body = QuaternionResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_quaternion_slerp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.boxCenter",
+    tag = "Math",
+    operation_id = "Math.boxCenter",
+    description = "Return the center point of a 2D bounding box.",
+    request_body = MathBoxCenterRequest,
+    responses((status = 200, description = "Return the center point of a 2D bounding box.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_box_center() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.boxSize",
+    tag = "Math",
+    operation_id = "Math.boxSize",
+    description = "Return the width and height of a 2D bounding box as a vector.",
+    request_body = MathBoxSizeRequest,
+    responses((status = 200, description = "Return the width and height of a 2D bounding box as a vector.", body = Vector2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_box_size() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.boxContains",
+    tag = "Math",
+    operation_id = "Math.boxContains",
+    description = "Return whether a point lies inside or on a 2D bounding box.",
+    request_body = MathBoxContainsRequest,
+    responses((status = 200, description = "Return whether a point lies inside or on a 2D bounding box.", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_box_contains() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.boxFromCenterSize",
+    tag = "Math",
+    operation_id = "Math.boxFromCenterSize",
+    description = "Build a 2D bounding box from its center and size.",
+    request_body = MathBoxFromCenterSizeRequest,
+    responses((status = 200, description = "Build a 2D bounding box from its center and size.", body = Box2Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_box_from_center_size() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorFromHsl",
+    tag = "Math",
+    operation_id = "Math.colorFromHsl",
+    description = "Build a color from an HSL vector `[h, s, l, a]`.",
+    request_body = MathColorFromHslRequest,
+    responses((status = 200, description = "Build a color from an HSL vector `[h, s, l, a]`.", body = ColorResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_from_hsl() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorFromHsb",
+    tag = "Math",
+    operation_id = "Math.colorFromHsb",
+    description = "Build a color from hue/saturation/brightness/alpha components.",
+    request_body = MathColorFromHsbRequest,
+    responses((status = 200, description = "Build a color from hue/saturation/brightness/alpha components.", body = ColorResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_from_hsb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorToHsl",
+    tag = "Math",
+    operation_id = "Math.colorToHsl",
+    description = "Convert a color to its HSL vector `[h, s, l, a]`.",
+    request_body = MathColorToHslRequest,
+    responses((status = 200, description = "Convert a color to its HSL vector `[h, s, l, a]`.", body = Vector4Result))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_to_hsl() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorLerp",
+    tag = "Math",
+    operation_id = "Math.colorLerp",
+    description = "Linearly interpolate between two colors.",
+    request_body = MathColorLerpRequest,
+    responses((status = 200, description = "Linearly interpolate between two colors.", body = ColorResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_lerp() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorMultiplyRgb",
+    tag = "Math",
+    operation_id = "Math.colorMultiplyRgb",
+    description = "Multiply a color RGB channels by a factor, preserving alpha.",
+    request_body = MathColorMultiplyRgbRequest,
+    responses((status = 200, description = "Multiply a color RGB channels by a factor, preserving alpha.", body = ColorResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_multiply_rgb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorToRgba8",
+    tag = "Math",
+    operation_id = "Math.colorToRgba8",
+    description = "Convert a color to 8-bit RGBA channels.",
+    request_body = MathColorToRgba8Request,
+    responses((status = 200, description = "Convert a color to 8-bit RGBA channels.", body = RgbaColorResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_to_rgba8() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Math.colorNamed",
+    tag = "Math",
+    operation_id = "Math.colorNamed",
+    description = "Return a named color from the OpenTK palette.",
+    request_body = MathColorNamedRequest,
+    responses((status = 200, description = "Return a named color from the OpenTK palette.", body = ColorResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn math_color_named() {}
 
 #[utoipa::path(
     post,

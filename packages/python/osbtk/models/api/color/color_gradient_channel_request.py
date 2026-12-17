@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.color.color_space import ColorSpace
 from osbtk.models.color.color_stop import ColorStop
 from typing import Optional, Set
 from typing_extensions import Self
@@ -35,7 +36,7 @@ class ColorGradientChannelRequest(BaseModel):
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sample count (default `16`).")
     end: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range end.")
     repeat: Optional[StrictBool] = Field(default=None, description="Whether the gradient repeats.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range start.")
     stops: List[ColorStop] = Field(description="The gradient stops.")
     __properties: ClassVar[List[str]] = ["count", "end", "repeat", "space", "start", "stops"]

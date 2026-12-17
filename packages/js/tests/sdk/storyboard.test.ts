@@ -301,7 +301,14 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
       async generate() {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-        await sprite.command('fade', 0, 1000, Easing.None, 0, 1);
+        await sprite.command(
+          'fade',
+          0,
+          1000,
+          Easing.None,
+          { kind: 'scalar', value: 0 },
+          { kind: 'scalar', value: 1 }
+        );
         return super.generate();
       }
     }
@@ -322,10 +329,31 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
       async generate() {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-        await sprite.command('move', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 0 });
+        await sprite.command(
+          'move',
+          0,
+          1000,
+          Easing.None,
+          { kind: 'vector2', value: { x: 0, y: 0 } },
+          { kind: 'vector2', value: { x: 100, y: 0 } }
+        );
         await sprite.startLoopGroup(1000, 2);
-        await sprite.command('fade', 0, 100, Easing.None, 0, 1);
-        await sprite.command('fade', 150, 150, Easing.None, 1, 1);
+        await sprite.command(
+          'fade',
+          0,
+          100,
+          Easing.None,
+          { kind: 'scalar', value: 0 },
+          { kind: 'scalar', value: 1 }
+        );
+        await sprite.command(
+          'fade',
+          150,
+          150,
+          Easing.None,
+          { kind: 'scalar', value: 1 },
+          { kind: 'scalar', value: 1 }
+        );
         await sprite.endGroup();
         expect((await sprite.stateAt(500)).position.x).toBeCloseTo(50, 4);
         expect(await this.spriteCount()).toBe(1);
@@ -345,7 +373,14 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
       async generate() {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
-        await sprite.command('anchor', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 50 });
+        await sprite.command(
+          'anchor',
+          0,
+          1000,
+          Easing.None,
+          { kind: 'vector2', value: { x: 0, y: 0 } },
+          { kind: 'vector2', value: { x: 100, y: 50 } }
+        );
         const mid = (await sprite.stateAt(500)).anchor;
         expect(mid.x).toBeCloseTo(50, 4);
         expect(mid.y).toBeCloseTo(25, 4);

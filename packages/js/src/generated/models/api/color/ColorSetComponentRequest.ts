@@ -20,6 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 
 /**
  * Replace one component of a color in the chosen color space.
@@ -38,12 +45,14 @@ export interface ColorSetComponentRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The new component value.
      */
     value: number;
 }
+
+
 
 /**
  * Check if a given object implements the ColorSetComponentRequest interface.
@@ -73,7 +82,7 @@ export function ColorSetComponentRequestFromJSONTyped(json: any, ignoreDiscrimin
         
         'color': Color4FromJSON(json['color']),
         'component': json['component'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
         'value': json['value'],
     };
 }
@@ -97,7 +106,7 @@ export function ColorSetComponentRequestToJSONTyped(value?: ColorSetComponentReq
         
         'color': Color4ToJSON(value['color']),
         'component': value['component'],
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
         'value': value['value'],
     };
 }

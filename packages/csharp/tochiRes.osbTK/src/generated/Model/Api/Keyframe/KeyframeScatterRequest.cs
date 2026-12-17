@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="min">The minimum corner..</param>
         /// <param name="seed">The deterministic randomization seed..</param>
         /// <param name="spread">The scatter spread..</param>
-        public KeyframeScatterRequest(int? count = default, List<double> max = default, List<double> min = default, long? seed = default, double? spread = default)
+        public KeyframeScatterRequest(int? count = default, Vector4 max = default, Vector4 min = default, long? seed = default, double? spread = default)
         {
             this.Count = count;
             this.Max = max;
@@ -63,14 +63,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The maximum corner.</value>
         [DataMember(Name = "max", EmitDefaultValue = true)]
-        public List<double> Max { get; set; }
+        public Vector4 Max { get; set; }
 
         /// <summary>
         /// The minimum corner.
         /// </summary>
         /// <value>The minimum corner.</value>
         [DataMember(Name = "min", EmitDefaultValue = true)]
-        public List<double> Min { get; set; }
+        public Vector4 Min { get; set; }
 
         /// <summary>
         /// The deterministic randomization seed.

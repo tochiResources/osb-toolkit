@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_space import ColorSpace
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,7 @@ class ColorTintRequest(BaseModel):
     Mix a color toward white by the given weight.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     weight: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The tint weight (default `0.5`).")
     __properties: ClassVar[List[str]] = ["color", "space", "weight"]
 

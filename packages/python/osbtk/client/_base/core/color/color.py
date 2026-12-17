@@ -7,6 +7,7 @@ from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.color.color4 import Color4
 from osbtk.models.api.color.color_adjust_hue_request import ColorAdjustHueRequest
 from osbtk.models.api.color.color_apply_channel_request import ColorApplyChannelRequest
+from osbtk.models.color.color_apply_op import ColorApplyOp
 from osbtk.models.api.color.color_apply_request import ColorApplyRequest
 from osbtk.models.api.color.color_complement_request import ColorComplementRequest
 from osbtk.models.api.color.color_darken_request import ColorDarkenRequest
@@ -32,12 +33,14 @@ from osbtk.models.api.color.color_scale_channel_request import ColorScaleChannel
 from osbtk.models.api.color.color_scale_request import ColorScaleRequest
 from osbtk.models.api.color.color_set_component_request import ColorSetComponentRequest
 from osbtk.models.api.color.color_shade_request import ColorShadeRequest
+from osbtk.models.color.color_space import ColorSpace
 from osbtk.models.color.color_stop import ColorStop
 from osbtk.models.api.color.color_tint_request import ColorTintRequest
 from osbtk.models.api.color.color_to_space_request import ColorToSpaceRequest
 from osbtk.models.api.color.color_transparentize_request import ColorTransparentizeRequest
 from osbtk.models.api.color.color_with_alpha_request import ColorWithAlphaRequest
 from osbtk.models.api.core.helper_request import HelperRequest
+from osbtk.models.core.vector4 import Vector4
 from osbtk.client.options import ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -96,7 +99,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -110,7 +113,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -125,7 +128,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -141,7 +144,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -158,7 +161,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -176,7 +179,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -195,7 +198,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[ColorSpace]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -215,7 +218,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[ColorSpace], value: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -236,7 +239,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float], weight: Optional[float]) -> Color4:
+    def apply(cls, color: Color4, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[ColorSpace], value: Optional[float], weight: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -281,7 +284,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -295,7 +298,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -310,7 +313,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -326,7 +329,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -343,7 +346,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -361,7 +364,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -380,7 +383,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[ColorSpace]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -400,7 +403,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[ColorSpace], value: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -421,7 +424,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float], weight: Optional[float]) -> Channel2d:
+    def apply_channel(cls, channel: Channel2d, op: ColorApplyOp, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[ColorSpace], value: Optional[float], weight: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -737,7 +740,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def from_space(cls, value: List[float]) -> Color4:
+    def from_space(cls, value: Vector4) -> Color4:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
@@ -750,7 +753,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def from_space(cls, value: List[float], space: Optional[str]) -> Color4:
+    def from_space(cls, value: Vector4, space: Optional[ColorSpace]) -> Color4:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
@@ -816,7 +819,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def gradient(cls, stops: List[ColorStop], t: float, repeat: Optional[bool], space: Optional[str]) -> Color4:
+    def gradient(cls, stops: List[ColorStop], t: float, repeat: Optional[bool], space: Optional[ColorSpace]) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -913,7 +916,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[ColorSpace]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -930,7 +933,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str], start: Optional[float]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[ColorSpace], start: Optional[float]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -1094,7 +1097,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def mix(cls, color: Color4, other: Color4, space: Optional[str]) -> Color4:
+    def mix(cls, color: Color4, other: Color4, space: Optional[ColorSpace]) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
@@ -1109,7 +1112,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def mix(cls, color: Color4, other: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
+    def mix(cls, color: Color4, other: Color4, space: Optional[ColorSpace], weight: Optional[float]) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
@@ -1148,7 +1151,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def offset(cls, color: Color4, delta: List[float]) -> Color4:
+    def offset(cls, color: Color4, delta: Vector4) -> Color4:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
@@ -1162,7 +1165,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def offset(cls, color: Color4, delta: List[float], space: Optional[str]) -> Color4:
+    def offset(cls, color: Color4, delta: Vector4, space: Optional[ColorSpace]) -> Color4:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
@@ -1200,7 +1203,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def offset_channel(cls, channel: Channel2d, delta: List[float]) -> Channel2d:
+    def offset_channel(cls, channel: Channel2d, delta: Vector4) -> Channel2d:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
@@ -1214,7 +1217,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def offset_channel(cls, channel: Channel2d, delta: List[float], space: Optional[str]) -> Channel2d:
+    def offset_channel(cls, channel: Channel2d, delta: Vector4, space: Optional[ColorSpace]) -> Channel2d:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
@@ -1302,7 +1305,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, color: Color4, max: Optional[List[float]]) -> Color4:
+    def randomize(cls, color: Color4, max: Optional[Vector4]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1316,7 +1319,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, color: Color4, max: Optional[List[float]], min: Optional[List[float]]) -> Color4:
+    def randomize(cls, color: Color4, max: Optional[Vector4], min: Optional[Vector4]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1331,7 +1334,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, color: Color4, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> Color4:
+    def randomize(cls, color: Color4, max: Optional[Vector4], min: Optional[Vector4], seed: Optional[int]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1347,7 +1350,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize(cls, color: Color4, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], space: Optional[str]) -> Color4:
+    def randomize(cls, color: Color4, max: Optional[Vector4], min: Optional[Vector4], seed: Optional[int], space: Optional[ColorSpace]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1400,7 +1403,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]]) -> Channel2d:
+    def randomize_channel(cls, channel: Channel2d, max: Optional[Vector4]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1414,7 +1417,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]]) -> Channel2d:
+    def randomize_channel(cls, channel: Channel2d, max: Optional[Vector4], min: Optional[Vector4]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1429,7 +1432,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> Channel2d:
+    def randomize_channel(cls, channel: Channel2d, max: Optional[Vector4], min: Optional[Vector4], seed: Optional[int]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1445,7 +1448,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], space: Optional[str]) -> Channel2d:
+    def randomize_channel(cls, channel: Channel2d, max: Optional[Vector4], min: Optional[Vector4], seed: Optional[int], space: Optional[ColorSpace]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1559,7 +1562,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def scale(cls, color: Color4, factor: List[float]) -> Color4:
+    def scale(cls, color: Color4, factor: Vector4) -> Color4:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
@@ -1573,7 +1576,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def scale(cls, color: Color4, factor: List[float], space: Optional[str]) -> Color4:
+    def scale(cls, color: Color4, factor: Vector4, space: Optional[ColorSpace]) -> Color4:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
@@ -1611,7 +1614,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def scale_channel(cls, channel: Channel2d, factor: List[float]) -> Channel2d:
+    def scale_channel(cls, channel: Channel2d, factor: Vector4) -> Channel2d:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
@@ -1625,7 +1628,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def scale_channel(cls, channel: Channel2d, factor: List[float], space: Optional[str]) -> Channel2d:
+    def scale_channel(cls, channel: Channel2d, factor: Vector4, space: Optional[ColorSpace]) -> Channel2d:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
@@ -1678,7 +1681,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def set_component(cls, color: Color4, component: int, value: float, space: Optional[str]) -> Color4:
+    def set_component(cls, color: Color4, component: int, value: float, space: Optional[ColorSpace]) -> Color4:
         """Replace one component of a color in the chosen color space.
 
         Args:
@@ -1730,7 +1733,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def shade(cls, color: Color4, space: Optional[str]) -> Color4:
+    def shade(cls, color: Color4, space: Optional[ColorSpace]) -> Color4:
         """Mix a color toward black by the given weight.
 
         Args:
@@ -1744,7 +1747,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def shade(cls, color: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
+    def shade(cls, color: Color4, space: Optional[ColorSpace], weight: Optional[float]) -> Color4:
         """Mix a color toward black by the given weight.
 
         Args:
@@ -1795,7 +1798,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def tint(cls, color: Color4, space: Optional[str]) -> Color4:
+    def tint(cls, color: Color4, space: Optional[ColorSpace]) -> Color4:
         """Mix a color toward white by the given weight.
 
         Args:
@@ -1809,7 +1812,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def tint(cls, color: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
+    def tint(cls, color: Color4, space: Optional[ColorSpace], weight: Optional[float]) -> Color4:
         """Mix a color toward white by the given weight.
 
         Args:
@@ -1860,7 +1863,7 @@ class Color(ABC):
 
     @overload
     @classmethod
-    def to_space(cls, color: Color4, space: Optional[str]) -> List[float]:
+    def to_space(cls, color: Color4, space: Optional[ColorSpace]) -> List[float]:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:

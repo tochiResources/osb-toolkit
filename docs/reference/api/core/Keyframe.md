@@ -86,12 +86,12 @@ Collapse a keyframe channel to a constant value using the chosen mode.
 
 ```ts
 static flatten(): KeyframeTransformValue
-static flatten(axis: string | null): KeyframeTransformValue
-static flatten(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
-static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null): KeyframeTransformValue
-static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null, value: number | null): KeyframeTransformValue
+static flatten(axis: ChannelAxis | null): KeyframeTransformValue
+static flatten(axis: ChannelAxis | null, channel: Channel2d | null): KeyframeTransformValue
+static flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: FlattenMode | null): KeyframeTransformValue
+static flatten(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: FlattenMode | null, value: number | null): KeyframeTransformValue
 static flatten(options: KeyframeFlattenOptions): KeyframeTransformValue
 ```
 
@@ -101,11 +101,11 @@ Collapse a keyframe channel to a constant value using the chosen mode.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `axis` | `string | null` | no | The channel axis. |
+| `axis` | `ChannelAxis | null` | no | The channel axis. |
 | `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
-| `mode` | `string | null` | no | The flatten mode. |
+| `mode` | `FlattenMode | null` | no | The flatten mode. |
 | `value` | `number | null` | no | The constant value when `mode` is `value`. |
 
 ### `loopKeyframes`
@@ -169,11 +169,11 @@ Reflect keyframe values about a pivot value.
 
 ```ts
 static mirror(): KeyframeTransformValue
-static mirror(axis: string | null): KeyframeTransformValue
-static mirror(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
-static mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-static mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-static mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): KeyframeTransformValue
+static mirror(axis: ChannelAxis | null): KeyframeTransformValue
+static mirror(axis: ChannelAxis | null, channel: Channel2d | null): KeyframeTransformValue
+static mirror(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static mirror(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static mirror(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): KeyframeTransformValue
 static mirror(options: KeyframeMirrorOptions): KeyframeTransformValue
 ```
 
@@ -183,7 +183,7 @@ Reflect keyframe values about a pivot value.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `axis` | `string | null` | no | The channel axis. |
+| `axis` | `ChannelAxis | null` | no | The channel axis. |
 | `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
@@ -249,14 +249,14 @@ Add seeded jitter to keyframe values within the requested range and step.
 
 ```ts
 static randomize(): KeyframeTransformValue
-static randomize(axis: string | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): KeyframeTransformValue
-static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): KeyframeTransformValue
+static randomize(axis: ChannelAxis | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): KeyframeTransformValue
 static randomize(options: KeyframeRandomizeOptions): KeyframeTransformValue
 ```
 
@@ -266,7 +266,7 @@ Add seeded jitter to keyframe values within the requested range and step.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `axis` | `string | null` | no | The channel axis. |
+| `axis` | `ChannelAxis | null` | no | The channel axis. |
 | `channel` | `Channel2d | null` | no | The keyframe channel to transform. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
 | `kind` | `StoryboardCommandKind | null` | no | The command kind for command-based transforms. |
@@ -387,10 +387,10 @@ Generate seeded scattered 3D points around a center with a spread.
 ```ts
 static scatter(): Vector3[]
 static scatter(count: number | null): Vector3[]
-static scatter(count: number | null, max: number[] | null): Vector3[]
-static scatter(count: number | null, max: number[] | null, min: number[] | null): Vector3[]
-static scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null): Vector3[]
-static scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null, spread: number | null): Vector3[]
+static scatter(count: number | null, max: Vector4 | null): Vector3[]
+static scatter(count: number | null, max: Vector4 | null, min: Vector4 | null): Vector3[]
+static scatter(count: number | null, max: Vector4 | null, min: Vector4 | null, seed: number | null): Vector3[]
+static scatter(count: number | null, max: Vector4 | null, min: Vector4 | null, seed: number | null, spread: number | null): Vector3[]
 static scatter(options: KeyframeScatterOptions): Vector3[]
 ```
 
@@ -401,8 +401,8 @@ Generate seeded scattered 3D points around a center with a spread.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `count` | `number | null` | no | The point count. |
-| `max` | `number[] | null` | no | The maximum corner. |
-| `min` | `number[] | null` | no | The minimum corner. |
+| `max` | `Vector4 | null` | no | The maximum corner. |
+| `min` | `Vector4 | null` | no | The minimum corner. |
 | `seed` | `number | null` | no | The deterministic randomization seed. |
 | `spread` | `number | null` | no | The scatter spread. |
 

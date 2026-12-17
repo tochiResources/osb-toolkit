@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorRandomizeRequest")]
     public partial class ColorRandomizeRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorRandomizeRequest" /> class.
         /// </summary>
@@ -47,7 +54,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="min">The minimum component offset..</param>
         /// <param name="seed">The deterministic randomization seed..</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
-        public ColorRandomizeRequest(Color4 color = default, List<double> max = default, List<double> min = default, long? seed = default, string space = default)
+        public ColorRandomizeRequest(Color4 color = default, Vector4 max = default, Vector4 min = default, long? seed = default, ColorSpace? space = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -82,14 +89,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The maximum component offset.</value>
         [DataMember(Name = "max", EmitDefaultValue = true)]
-        public List<double> Max { get; set; }
+        public Vector4 Max { get; set; }
 
         /// <summary>
         /// The minimum component offset.
         /// </summary>
         /// <value>The minimum component offset.</value>
         [DataMember(Name = "min", EmitDefaultValue = true)]
-        public List<double> Min { get; set; }
+        public Vector4 Min { get; set; }
 
         /// <summary>
         /// The deterministic randomization seed.
@@ -97,13 +104,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The deterministic randomization seed.</value>
         [DataMember(Name = "seed", EmitDefaultValue = true)]
         public long? Seed { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

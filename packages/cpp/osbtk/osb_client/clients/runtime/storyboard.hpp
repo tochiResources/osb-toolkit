@@ -185,7 +185,7 @@ public:
               library,
               std::make_shared<detail::RuntimeBridge>(
                   options.configuration != nullptr ? *options.configuration : library,
-                  options.filesystem.value_or("native"),
+                  options.filesystem ? sdk::to_string(*options.filesystem) : "native",
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}
     /// Creates a generator client using options carrying its configuration library.
@@ -194,7 +194,7 @@ public:
               detail::require_library(options.configuration),
               std::make_shared<detail::RuntimeBridge>(
                   detail::require_library(options.configuration),
-                  options.filesystem.value_or("native"),
+                  options.filesystem ? sdk::to_string(*options.filesystem) : "native",
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}
     /// Whether this is a concrete superset client.

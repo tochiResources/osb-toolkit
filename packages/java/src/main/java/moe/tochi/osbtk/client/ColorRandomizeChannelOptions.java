@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
 
 /**
@@ -14,11 +16,11 @@ public final class ColorRandomizeChannelOptions {
     /**
      * The maximum component offset.
      */
-    public final List<Double> max;
+    public final Vector4 max;
     /**
      * The minimum component offset.
      */
-    public final List<Double> min;
+    public final Vector4 min;
     /**
      * The deterministic randomization seed.
      */
@@ -26,7 +28,7 @@ public final class ColorRandomizeChannelOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
 
     private ColorRandomizeChannelOptions(Builder builder) {
         this.channel = builder.channel;
@@ -51,7 +53,7 @@ public final class ColorRandomizeChannelOptions {
     /**
      * Creates options for `ColorRandomizeChannelOptions` with positional values.
      */
-    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max) {
+    public ColorRandomizeChannelOptions(Channel2d channel, Vector4 max) {
         java.util.Objects.requireNonNull(channel, "channel");
         this.channel = channel;
         this.max = max;
@@ -63,7 +65,7 @@ public final class ColorRandomizeChannelOptions {
     /**
      * Creates options for `ColorRandomizeChannelOptions` with positional values.
      */
-    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max, List<Double> min) {
+    public ColorRandomizeChannelOptions(Channel2d channel, Vector4 max, Vector4 min) {
         java.util.Objects.requireNonNull(channel, "channel");
         this.channel = channel;
         this.max = max;
@@ -75,7 +77,7 @@ public final class ColorRandomizeChannelOptions {
     /**
      * Creates options for `ColorRandomizeChannelOptions` with positional values.
      */
-    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max, List<Double> min, Long seed) {
+    public ColorRandomizeChannelOptions(Channel2d channel, Vector4 max, Vector4 min, Long seed) {
         java.util.Objects.requireNonNull(channel, "channel");
         this.channel = channel;
         this.max = max;
@@ -87,7 +89,7 @@ public final class ColorRandomizeChannelOptions {
     /**
      * Creates options for `ColorRandomizeChannelOptions` with positional values.
      */
-    public ColorRandomizeChannelOptions(Channel2d channel, List<Double> max, List<Double> min, Long seed, String space) {
+    public ColorRandomizeChannelOptions(Channel2d channel, Vector4 max, Vector4 min, Long seed, ColorSpace space) {
         java.util.Objects.requireNonNull(channel, "channel");
         this.channel = channel;
         this.max = max;
@@ -110,10 +112,10 @@ public final class ColorRandomizeChannelOptions {
      */
     public static final class Builder {
         private Channel2d channel;
-        private List<Double> max;
-        private List<Double> min;
+        private Vector4 max;
+        private Vector4 min;
         private Long seed;
-        private String space;
+        private ColorSpace space;
 
         /**
          * The color keyframe channel.
@@ -126,7 +128,7 @@ public final class ColorRandomizeChannelOptions {
         /**
          * The maximum component offset.
          */
-        public Builder max(List<Double> value) {
+        public Builder max(Vector4 value) {
             this.max = value;
             return this;
         }
@@ -134,7 +136,7 @@ public final class ColorRandomizeChannelOptions {
         /**
          * The minimum component offset.
          */
-        public Builder min(List<Double> value) {
+        public Builder min(Vector4 value) {
             this.min = value;
             return this;
         }
@@ -150,7 +152,7 @@ public final class ColorRandomizeChannelOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

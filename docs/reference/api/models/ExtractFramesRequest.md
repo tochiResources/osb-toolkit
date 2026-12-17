@@ -11,7 +11,7 @@
 | **height** | **Integer** | Scale frames to this height. | [optional] [default to null] |
 | **input** | **String** | The input media path. | [default to null] |
 | **outputDir** | **String** | The directory to write frames into. | [default to null] |
-| **pixelFormat** | **String** | The output pixel format (default &#x60;png&#x60; for frames). | [optional] [default to null] |
+| **pixelFormat** | [**PixelFormat**](PixelFormat.md) | The output pixel format (default &#x60;png&#x60; for frames). | [optional] [default to null] |
 | **start** | **Double** | The start time in seconds. | [optional] [default to null] |
 | **width** | **Integer** | Scale frames to this width. | [optional] [default to null] |
 

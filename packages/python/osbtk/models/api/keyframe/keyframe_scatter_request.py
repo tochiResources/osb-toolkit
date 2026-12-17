@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.core.vector4 import Vector4
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +30,8 @@ class KeyframeScatterRequest(BaseModel):
     Generate seeded scattered 3D points around a center with a spread.
     """ # noqa: E501
     count: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The point count.")
-    max: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The maximum corner.")
-    min: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The minimum corner.")
+    max: Optional[Vector4] = Field(default=None, description="The maximum corner.")
+    min: Optional[Vector4] = Field(default=None, description="The minimum corner.")
     seed: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The deterministic randomization seed.")
     spread: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The scatter spread.")
     __properties: ClassVar[List[str]] = ["count", "max", "min", "seed", "spread"]
@@ -74,6 +75,12 @@ class KeyframeScatterRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of max
+        if self.max:
+            _dict['max'] = self.max.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of min
+        if self.min:
+            _dict['min'] = self.min.to_dict()
         # set to None if count (nullable) is None
         # and model_fields_set contains the field
         if self.count is None and "count" in self.model_fields_set:
@@ -112,8 +119,8 @@ class KeyframeScatterRequest(BaseModel):
 
         _obj = cls.model_validate({
             "count": obj.get("count"),
-            "max": obj.get("max"),
-            "min": obj.get("min"),
+            "max": Vector4.from_dict(obj["max"]) if obj.get("max") is not None else None,
+            "min": Vector4.from_dict(obj["min"]) if obj.get("min") is not None else None,
             "seed": obj.get("seed"),
             "spread": obj.get("spread")
         })

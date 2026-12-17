@@ -191,7 +191,7 @@ inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> command
     return flatten_commands(positional_options);
 }
 
-inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode) {
+inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode) {
     CommandFlattenCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.kind = kind;
@@ -199,7 +199,7 @@ inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> command
     return flatten_commands(positional_options);
 }
 
-inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value) {
+inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value) {
     CommandFlattenCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.kind = kind;

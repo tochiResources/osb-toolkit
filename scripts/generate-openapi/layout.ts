@@ -46,6 +46,7 @@ export const coreTags = new Set([
   'Keyframe',
   'Timeline',
   'Color',
+  'Math',
   'Command',
   'Origin',
   'Easing',
@@ -77,6 +78,7 @@ const tagCategories: Record<string, Category> = {
   Line2d: 'scene',
   Line3d: 'scene',
   Loop: 'loops',
+  Math: 'core',
   Media: 'media',
   Mesh2d: 'scene',
   Mesh3d: 'scene',
@@ -118,11 +120,11 @@ export function tagCategory(tag: string): Category {
 const modelRules: [RegExp, Category][] = [
   // Shared contract primitives/enums and generic wrappers.
   [
-    /^(?:Core|Helpers|StoryboardField|OsuPlayfield|Origin|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|MathRequest|MathResult|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Matrix4|Quaternion|Box2|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest)/,
+    /^(?:Core|Helpers|StoryboardField|OsuPlayfield|Origin|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|Math|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Vector4Result|Matrix4|Matrix4Result|Quaternion|QuaternionResult|Box2|Box2Result|FilesystemContext|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest)/,
     'core',
   ],
   [/^(?:Color|RgbaColor|LinearGradient|ColorStop)/, 'color'],
-  [/^Channel/, 'keyframe'],
+  [/^(?:Channel|FlattenMode)/, 'keyframe'],
   [/^(?:Keyframe)/, 'keyframe'],
   [
     /^(?:Command|ParameterValue|ParameterType|StoryboardCommand|CommandKindStats|CommandValue)/,
@@ -150,13 +152,13 @@ const modelRules: [RegExp, Category][] = [
   [/^(?:Optimize|ExportOsb|ExportSettings|ExportStoryboard)/, 'optimize'],
   [/^Io|^IO/, 'io'],
   [
-    /^Media|^(?:EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult)/,
+    /^Media|^(?:EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult|VideoCodec|PixelFormat)/,
     'media',
   ],
   [/^(?:Fft|GetFft|Audio)/, 'audio'],
   [/^(?:Image|Atlas|PatternFill|Shape|RenderShapes|LineCap|LineJoin|BitmapInfo)/, 'image'],
   [
-    /^(?:Beatmap|ControlPoint|HitObject|Osz|SliderData|SampleSet|DifficultyRange|LoadBeatmap|OptionalBeatmap|OptionalControlPoint|Timing)/,
+    /^(?:Beatmap|ControlPoint|HitObject|Osz|SliderData|SliderCurveType|SampleSet|DifficultyRange|LoadBeatmap|OptionalBeatmap|OptionalControlPoint|Timing)/,
     'beatmap',
   ],
   [/^Timeline|^(?:TimeRange|OptionalTimeRange|TimeRequest|ActiveItemResult|Mapset)/, 'timeline'],

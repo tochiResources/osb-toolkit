@@ -1,3 +1,9 @@
+mod color_apply_op;
+pub use self::color_apply_op::ColorApplyOp;
+mod color_name;
+pub use self::color_name::ColorName;
+mod color_space;
+pub use self::color_space::ColorSpace;
 mod color_stop;
 pub use self::color_stop::ColorStop;
 mod color4;

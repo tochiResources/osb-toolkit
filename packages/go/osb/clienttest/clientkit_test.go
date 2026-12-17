@@ -159,12 +159,12 @@ func TestComposedRuntimeBindsLayers(t *testing.T) {
 	if _, err := sprite.Command(
 		context.Background(),
 		osbClient.CommandOptions{
-			Kind:      "move",
+			Kind:      osb.COMMANDREQUESTKIND_MOVE,
 			StartTime: 0,
 			EndTime:   1000,
 			Easing:    osb.EASING_NONE,
-			Start:     map[string]interface{}{"x": 0.0, "y": 0.0},
-			End:       map[string]interface{}{"x": 100.0, "y": 0.0},
+			Start:     ptr(vectorValue(0, 0)),
+			End:       ptr(vectorValue(100, 0)),
 		},
 	); err != nil {
 		t.Fatal(err)

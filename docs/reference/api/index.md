@@ -39,6 +39,7 @@ without transforming world space itself.
 - [Curve](./core/Curve.md)
 - [Easing](./core/Easing.md)
 - [Keyframe](./core/Keyframe.md)
+- [Math](./core/Math.md)
 - [Origin](./core/Origin.md)
 - [OsuPlayfield](./core/OsuPlayfield.md)
 - [Parsing](./core/Parsing.md)

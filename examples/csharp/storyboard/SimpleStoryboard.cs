@@ -170,7 +170,7 @@ public static class SimpleStoryboard
             accent.Command(
                 new CommandOptions
                 {
-                    Kind = "move",
+                    Kind = CommandRequestKind.Move,
                     StartTime = 0,
                     EndTime = 1500,
                     Easing = Easing.None,

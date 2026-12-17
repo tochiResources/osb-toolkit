@@ -1,6 +1,7 @@
 package moe.tochi.osbtk;
 
 import moe.tochi.osbtk.client.GeneratorContextOptions;
+import moe.tochi.osbtk.model.FilesystemContext;
 
 /**
  * Global options for the runtime initialized by
@@ -55,7 +56,7 @@ public final class StoryboardOptions extends GeneratorContextOptions {
         }
 
         @Override
-        public Builder filesystem(String value) {
+        public Builder filesystem(FilesystemContext value) {
             super.filesystem(value);
             return this;
         }

@@ -1,4 +1,4 @@
-"""Core concepts: version, easing, origin vectors, bounds and raw math.
+"""Core concepts: version, easing, origin vectors, bounds and typed math.
 
 Run from the repository root:
     python examples/python/libraries/core.py
@@ -19,9 +19,11 @@ from osbtk.client.options import (
     EasingValueOptions,
     GetOriginVectorOptions,
     InScreenBoundsOptions,
-    MathOptions,
+    MathClampOptions,
+    MathColorLerpOptions,
+    MathVec2AddOptions,
 )
-from osbtk.models import CubicBezierEasing, Easing, OsbOrigin, Vector2
+from osbtk.models import Color4, CubicBezierEasing, Easing, OsbOrigin, Vector2
 
 
 def main() -> None:
@@ -41,12 +43,23 @@ def main() -> None:
             origin=origin_vector,
         )
     )
-    math = client.core.math(
-        MathOptions(
-            name="vec2.add",
-            args=[{"x": 1, "y": 2}, {"x": 3, "y": 4}],
-        )
-    )
+    math = {
+        "clamp": client.math.clamp(MathClampOptions(value=5, min=0, max=1)),
+        "vec2Add": client.math.vec2_add(
+            MathVec2AddOptions(
+                a=Vector2(x=1, y=2),
+                b=Vector2(x=3, y=4),
+            )
+        ),
+        "colorLerp": client.math.color_lerp(
+            MathColorLerpOptions(
+                a=Color4(r=1, g=0, b=0, a=1),
+                b=Color4(r=0, g=0, b=1, a=1),
+                t=0.5,
+            )
+        ),
+        "pi": client.math.PI,
+    }
 
     print(
         {
@@ -55,7 +68,7 @@ def main() -> None:
             "customEased": custom_eased,
             "originVector": origin_vector,
             "inBounds": in_bounds,
-            "math": math.value,
+            "math": math,
         }
     )
 

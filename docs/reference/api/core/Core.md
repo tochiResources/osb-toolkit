@@ -87,25 +87,6 @@ storyboard area.
 | `rotation` | `number` | yes | The rotation in radians. |
 | `origin` | `Vector2` | yes | The anchor offset (from `GetOriginVector`). |
 
-### `math`
-
-Evaluate a scalar or vector math operation through the stateless math surface.
-
-```ts
-static math(name: string): MathResult
-static math(name: string, args: unknown[]): MathResult
-static math(options: MathOptions): MathResult
-```
-
-**Options — `MathOptions`**
-
-A stateless math operation: a function name plus its positional arguments.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `name` | `string` | yes | The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`. |
-| `args` | `unknown[]` | no | The positional arguments (numbers, vectors, matrices, quaternions, ...). |
-
 ### `version`
 
 Return the native osbTK engine version string.

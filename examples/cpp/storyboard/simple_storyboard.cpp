@@ -24,59 +24,59 @@ std::string point_json(Vector2 point) {
 void fade(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, double from,
           double to) {
     CommandOptions command;
-    command.kind = "fade";
+    command.kind = osbtk::sdk::CommandRequestKind::Fade;
     command.start_time = start;
     command.end_time = end;
     command.easing = easing;
-    command.start_json = osbtk::sdk::detail::number(from);
-    command.end_json = osbtk::sdk::detail::number(to);
+    command.start = osbtk::sdk::CommandValue::from_scalar(from);
+    command.end = osbtk::sdk::CommandValue::from_scalar(to);
     sprite.command(command);
 }
 
 void scale(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, double from,
            double to) {
     CommandOptions command;
-    command.kind = "scale";
+    command.kind = osbtk::sdk::CommandRequestKind::Scale;
     command.start_time = start;
     command.end_time = end;
     command.easing = easing;
-    command.start_json = osbtk::sdk::detail::number(from);
-    command.end_json = osbtk::sdk::detail::number(to);
+    command.start = osbtk::sdk::CommandValue::from_scalar(from);
+    command.end = osbtk::sdk::CommandValue::from_scalar(to);
     sprite.command(command);
 }
 
 void move(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, Vector2 from,
           Vector2 to) {
     CommandOptions command;
-    command.kind = "move";
+    command.kind = osbtk::sdk::CommandRequestKind::Move;
     command.start_time = start;
     command.end_time = end;
     command.easing = easing;
-    command.start_json = point_json(from);
-    command.end_json = point_json(to);
+    command.start = osbtk::sdk::CommandValue::from_vector2(from);
+    command.end = osbtk::sdk::CommandValue::from_vector2(to);
     sprite.command(command);
 }
 
 void anchor(osbtk::osb_client::detail::SpriteBase& sprite, const std::string& easing, double start, double end, Vector2 from,
             Vector2 to) {
     CommandOptions command;
-    command.kind = "anchor";
+    command.kind = osbtk::sdk::CommandRequestKind::Anchor;
     command.start_time = start;
     command.end_time = end;
     command.easing = easing;
-    command.start_json = point_json(from);
-    command.end_json = point_json(to);
+    command.start = osbtk::sdk::CommandValue::from_vector2(from);
+    command.end = osbtk::sdk::CommandValue::from_vector2(to);
     sprite.command(command);
 }
 
 void scale_vec(osbtk::osb_client::detail::SpriteBase& sprite, double time, Vector2 value) {
     CommandOptions command;
-    command.kind = "scaleVec";
+    command.kind = osbtk::sdk::CommandRequestKind::ScaleVec;
     command.start_time = time;
     command.end_time = time;
     command.easing = "None";
-    command.start_json = point_json(value);
-    command.end_json = point_json(value);
+    command.start = osbtk::sdk::CommandValue::from_vector2(value);
+    command.end = osbtk::sdk::CommandValue::from_vector2(value);
     sprite.command(command);
 }
 
@@ -140,13 +140,13 @@ public:
         move(particle, "OutExpo", 0.0, 3000.0, {160.0, 320.0}, {500.0, 120.0});
         scale(particle, "InQuad", 0.0, 3000.0, 1.0, 0.0);
         CommandOptions additive;
-        additive.kind = "parameter";
+        additive.kind = osbtk::sdk::CommandRequestKind::Parameter;
         additive.parameter = "Additive";
         additive.start_time = 0.0;
         additive.end_time = 3000.0;
         additive.easing = "None";
-        additive.start_json = "1";
-        additive.end_json = "1";
+        additive.start = osbtk::sdk::CommandValue::from_scalar(1.0);
+        additive.end = osbtk::sdk::CommandValue::from_scalar(1.0);
         particle.command(additive);
 
         CreateSampleOptions sample_options;
@@ -159,12 +159,12 @@ public:
         Layer group = layer_for("Group");
         Group child = group.create_group();
         osbtk::osb_client::GroupCommandOptions rotate;
-        rotate.kind = "rotate";
+        rotate.kind = osbtk::sdk::CommandRequestKind::Rotate;
         rotate.start_time = 0.0;
         rotate.end_time = 1500.0;
         rotate.easing = "InOutSine";
-        rotate.start_json = "0";
-        rotate.end_json = "0.35";
+        rotate.start = osbtk::sdk::CommandValue::from_scalar(0.0);
+        rotate.end = osbtk::sdk::CommandValue::from_scalar(0.35);
         child.command(rotate);
         osbtk::osb_client::GroupReverseDepthOptions reverse;
         reverse.value = true;

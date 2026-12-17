@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
+
 /**
  * Generate seeded scattered 3D points around a center with a spread.
  * @export
@@ -26,11 +34,11 @@ export interface KeyframeScatterRequest {
     /**
      * The maximum corner.
      */
-    max?: Array<number> | null;
+    max?: Vector4 | null;
     /**
      * The minimum corner.
      */
-    min?: Array<number> | null;
+    min?: Vector4 | null;
     /**
      * The deterministic randomization seed.
      */
@@ -65,8 +73,8 @@ export function KeyframeScatterRequestFromJSONTyped(json: any, ignoreDiscriminat
     return {
         
         'count': json['count'] === undefined ? undefined : json['count'] === null ? null : json['count'],
-        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : json['max'],
-        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : json['min'],
+        'max': json['max'] === undefined ? undefined : json['max'] === null ? null : Vector4FromJSON(json['max']),
+        'min': json['min'] === undefined ? undefined : json['min'] === null ? null : Vector4FromJSON(json['min']),
         'seed': json['seed'] === undefined ? undefined : json['seed'] === null ? null : json['seed'],
         'spread': json['spread'] === undefined ? undefined : json['spread'] === null ? null : json['spread'],
     };
@@ -90,8 +98,8 @@ export function KeyframeScatterRequestToJSONTyped(value?: KeyframeScatterRequest
     return {
         
         'count': value['count'],
-        'max': value['max'],
-        'min': value['min'],
+        'max': Vector4ToJSON(value['max']),
+        'min': Vector4ToJSON(value['min']),
         'seed': value['seed'],
         'spread': value['spread'],
     };

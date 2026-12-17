@@ -20,6 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 
 /**
  * Blend two colors using a weighted mix that accounts for alpha.
@@ -38,12 +45,14 @@ export interface ColorMixRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The mixing weight (default `0.5`).
      */
     weight?: number | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorMixRequest interface.
@@ -72,7 +81,7 @@ export function ColorMixRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'color': Color4FromJSON(json['color']),
         'other': Color4FromJSON(json['other']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
         'weight': json['weight'] === undefined ? undefined : json['weight'] === null ? null : json['weight'],
     };
 }
@@ -96,7 +105,7 @@ export function ColorMixRequestToJSONTyped(value?: ColorMixRequest | null, ignor
         
         'color': Color4ToJSON(value['color']),
         'other': Color4ToJSON(value['other']),
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
         'weight': value['weight'],
     };
 }

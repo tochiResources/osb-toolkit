@@ -40,7 +40,7 @@ Build the native library first (`cargo build -p osb-native --release` or
 
 | File                                           | Run command                         | What it shows                                                                              |
 | ---------------------------------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------ |
-| [`core.go`](./libraries/core.go)               | `go run ./libraries/core.go`        | Core concepts: version, easing, origin vectors, bounds and raw math.                       |
+| [`core.go`](./libraries/core.go)               | `go run ./libraries/core.go`        | Core concepts: version, easing, origin vectors, bounds and typed math.                     |
 | [`curve.go`](./libraries/curve.go)             | `go run ./libraries/curve.go`       | Curve library: bounding boxes, sampling, tangents, distances, fit/stroke and booleans.     |
 | [`parsing.go`](./libraries/parsing.go)         | `go run ./libraries/parsing.go`     | Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives.   |
 | [`keyframe.go`](./libraries/keyframe.go)       | `go run ./libraries/keyframe.go`    | Keyframe helper client: constructors, channel transforms and generic call.                 |

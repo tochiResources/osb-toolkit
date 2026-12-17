@@ -266,7 +266,7 @@ public abstract class Command
     /// <param name="Kind">A command kind filter.</param>
     /// <param name="Mode">The flatten mode.</param>
     /// <returns>The commands flattened to a constant value or mode</returns>
-    public static List<Model.StoryboardCommand> FlattenCommands(List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, string Mode) =>
+    public static List<Model.StoryboardCommand> FlattenCommands(List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, Model.FlattenMode? Mode) =>
         FlattenCommands(new CommandFlattenCommandsOptions { Commands = Commands, Kind = Kind, Mode = Mode });
 
     /// <summary>
@@ -277,7 +277,7 @@ public abstract class Command
     /// <param name="Mode">The flatten mode.</param>
     /// <param name="Value">The constant value when `mode` is `value`.</param>
     /// <returns>The commands flattened to a constant value or mode</returns>
-    public static List<Model.StoryboardCommand> FlattenCommands(List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, string Mode, double? Value) =>
+    public static List<Model.StoryboardCommand> FlattenCommands(List<Model.StoryboardCommand> Commands, Model.StoryboardCommandKind? Kind, Model.FlattenMode? Mode, double? Value) =>
         FlattenCommands(new CommandFlattenCommandsOptions { Commands = Commands, Kind = Kind, Mode = Mode, Value = Value });
 
     /// <summary>

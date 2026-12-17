@@ -6,6 +6,7 @@ import java.util.Map;
 import moe.tochi.osbtk.api.KeyframeAPI;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.client.KeyframeAlignKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeEaseKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeFlattenOptions;
@@ -51,7 +52,7 @@ public final class Keyframe {
                                 moe.tochi.osbtk.client.core.Keyframe.flatten(
                                         KeyframeFlattenOptions.builder()
                                                 .channel(channel)
-                                                .mode("mean")
+                                                .mode(FlattenMode.MEAN)
                                                 .build()),
                         "loop",
                                 moe.tochi.osbtk.client.core.Keyframe.loopKeyframes(

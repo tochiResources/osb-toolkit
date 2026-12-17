@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorApplyOp;
+import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
 
 /**
@@ -30,7 +32,7 @@ public final class ColorApplyOptions {
     /**
      * The named color operation.
      */
-    public final String op;
+    public final ColorApplyOp op;
     /**
      * The second color for `mix`.
      */
@@ -38,7 +40,7 @@ public final class ColorApplyOptions {
     /**
      * The color space.
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The numeric component operand for the color operation.
      */
@@ -64,7 +66,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = null;
@@ -82,7 +84,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -100,7 +102,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -118,7 +120,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount, Integer component) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount, Integer component) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -136,7 +138,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -154,7 +156,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -172,7 +174,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, ColorSpace space) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -190,7 +192,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, ColorSpace space, Double value) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -208,7 +210,7 @@ public final class ColorApplyOptions {
     /**
      * Creates options for `ColorApplyOptions` with positional values.
      */
-    public ColorApplyOptions(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) {
+    public ColorApplyOptions(Color4 color, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, ColorSpace space, Double value, Double weight) {
         java.util.Objects.requireNonNull(color, "color");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -241,9 +243,9 @@ public final class ColorApplyOptions {
         private Color4 color;
         private Integer component;
         private Double degrees;
-        private String op;
+        private ColorApplyOp op;
         private Color4 other;
-        private String space;
+        private ColorSpace space;
         private Double value;
         private Double weight;
 
@@ -290,7 +292,7 @@ public final class ColorApplyOptions {
         /**
          * The named color operation.
          */
-        public Builder op(String value) {
+        public Builder op(ColorApplyOp value) {
             this.op = value;
             return this;
         }
@@ -306,7 +308,7 @@ public final class ColorApplyOptions {
         /**
          * The color space.
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

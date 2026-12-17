@@ -20,6 +20,20 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
 
 /**
  * Multiply a color's components by a per-component factor in the chosen color space.
@@ -34,12 +48,14 @@ export interface ColorScaleRequest {
     /**
      * The per-component factor.
      */
-    factor: Array<number>;
+    factor: Vector4;
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorScaleRequest interface.
@@ -67,8 +83,8 @@ export function ColorScaleRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'color': Color4FromJSON(json['color']),
-        'factor': json['factor'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'factor': Vector4FromJSON(json['factor']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -90,8 +106,8 @@ export function ColorScaleRequestToJSONTyped(value?: ColorScaleRequest | null, i
     return {
         
         'color': Color4ToJSON(value['color']),
-        'factor': value['factor'],
-        'space': value['space'],
+        'factor': Vector4ToJSON(value['factor']),
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

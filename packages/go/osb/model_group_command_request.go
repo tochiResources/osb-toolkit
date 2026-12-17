@@ -25,24 +25,20 @@ type GroupCommandRequest struct {
 	CubicBezier NullableCubicBezierEasing `json:"cubicBezier,omitempty"`
 	// The easing function.
 	Easing Easing `json:"easing"`
-	// The end value (scalar, point or color).
-	End map[string]interface{} `json:"end,omitempty"`
+	// The typed end value (scalar, point, color or parameter).
+	End NullableCommandValue `json:"end,omitempty"`
 	// The command end time in milliseconds.
 	EndTime float64 `json:"endTime"`
-	// A typed end value (preferred over the legacy raw `end` field).
-	EndValue NullableCommandValue `json:"endValue,omitempty"`
-	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-	Kind string `json:"kind"`
+	// The command kind.
+	Kind CommandRequestKind `json:"kind"`
 	// The group handle.
 	Layer int32 `json:"layer"`
 	// The parameter kind for a `parameter` command.
 	Parameter NullableParameterType `json:"parameter,omitempty"`
-	// The start value (scalar, point or color).
-	Start map[string]interface{} `json:"start,omitempty"`
+	// The typed start value (scalar, point, color or parameter).
+	Start NullableCommandValue `json:"start,omitempty"`
 	// The command start time in milliseconds.
 	StartTime float64 `json:"startTime"`
-	// A typed start value (preferred over the legacy raw `start` field).
-	StartValue NullableCommandValue `json:"startValue,omitempty"`
 }
 
 type _GroupCommandRequest GroupCommandRequest
@@ -51,7 +47,7 @@ type _GroupCommandRequest GroupCommandRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGroupCommandRequest(easing Easing, endTime float64, kind string, layer int32, startTime float64) *GroupCommandRequest {
+func NewGroupCommandRequest(easing Easing, endTime float64, kind CommandRequestKind, layer int32, startTime float64) *GroupCommandRequest {
 	this := GroupCommandRequest{}
 	this.Easing = easing
 	this.EndTime = endTime
@@ -136,36 +132,47 @@ func (o *GroupCommandRequest) SetEasing(v Easing) {
 	o.Easing = v
 }
 
-// GetEnd returns the End field value if set, zero value otherwise.
-func (o *GroupCommandRequest) GetEnd() map[string]interface{} {
-	if o == nil || IsNil(o.End) {
-		var ret map[string]interface{}
+// GetEnd returns the End field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GroupCommandRequest) GetEnd() CommandValue {
+	if o == nil || IsNil(o.End.Get()) {
+		var ret CommandValue
 		return ret
 	}
-	return o.End
+	return *o.End.Get()
 }
 
 // GetEndOk returns a tuple with the End field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GroupCommandRequest) GetEndOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.End) {
-		return map[string]interface{}{}, false
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GroupCommandRequest) GetEndOk() (*CommandValue, bool) {
+	if o == nil {
+		return nil, false
 	}
-	return o.End, true
+	return o.End.Get(), o.End.IsSet()
 }
 
 // HasEnd returns a boolean if a field has been set.
 func (o *GroupCommandRequest) HasEnd() bool {
-	if o != nil && !IsNil(o.End) {
+	if o != nil && o.End.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetEnd gets a reference to the given map[string]interface{} and assigns it to the End field.
-func (o *GroupCommandRequest) SetEnd(v map[string]interface{}) {
-	o.End = v
+// SetEnd gets a reference to the given NullableCommandValue and assigns it to the End field.
+func (o *GroupCommandRequest) SetEnd(v CommandValue) {
+	o.End.Set(&v)
+}
+
+// SetEndNil sets the value for End to be an explicit nil
+func (o *GroupCommandRequest) SetEndNil() {
+	o.End.Set(nil)
+}
+
+// UnsetEnd ensures that no value is present for End, not even an explicit nil
+func (o *GroupCommandRequest) UnsetEnd() {
+	o.End.Unset()
 }
 
 // GetEndTime returns the EndTime field value
@@ -192,53 +199,10 @@ func (o *GroupCommandRequest) SetEndTime(v float64) {
 	o.EndTime = v
 }
 
-// GetEndValue returns the EndValue field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GroupCommandRequest) GetEndValue() CommandValue {
-	if o == nil || IsNil(o.EndValue.Get()) {
-		var ret CommandValue
-		return ret
-	}
-	return *o.EndValue.Get()
-}
-
-// GetEndValueOk returns a tuple with the EndValue field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GroupCommandRequest) GetEndValueOk() (*CommandValue, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.EndValue.Get(), o.EndValue.IsSet()
-}
-
-// HasEndValue returns a boolean if a field has been set.
-func (o *GroupCommandRequest) HasEndValue() bool {
-	if o != nil && o.EndValue.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetEndValue gets a reference to the given NullableCommandValue and assigns it to the EndValue field.
-func (o *GroupCommandRequest) SetEndValue(v CommandValue) {
-	o.EndValue.Set(&v)
-}
-
-// SetEndValueNil sets the value for EndValue to be an explicit nil
-func (o *GroupCommandRequest) SetEndValueNil() {
-	o.EndValue.Set(nil)
-}
-
-// UnsetEndValue ensures that no value is present for EndValue, not even an explicit nil
-func (o *GroupCommandRequest) UnsetEndValue() {
-	o.EndValue.Unset()
-}
-
 // GetKind returns the Kind field value
-func (o *GroupCommandRequest) GetKind() string {
+func (o *GroupCommandRequest) GetKind() CommandRequestKind {
 	if o == nil {
-		var ret string
+		var ret CommandRequestKind
 		return ret
 	}
 
@@ -247,7 +211,7 @@ func (o *GroupCommandRequest) GetKind() string {
 
 // GetKindOk returns a tuple with the Kind field value
 // and a boolean to check if the value has been set.
-func (o *GroupCommandRequest) GetKindOk() (*string, bool) {
+func (o *GroupCommandRequest) GetKindOk() (*CommandRequestKind, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -255,7 +219,7 @@ func (o *GroupCommandRequest) GetKindOk() (*string, bool) {
 }
 
 // SetKind sets field value
-func (o *GroupCommandRequest) SetKind(v string) {
+func (o *GroupCommandRequest) SetKind(v CommandRequestKind) {
 	o.Kind = v
 }
 
@@ -326,36 +290,47 @@ func (o *GroupCommandRequest) UnsetParameter() {
 	o.Parameter.Unset()
 }
 
-// GetStart returns the Start field value if set, zero value otherwise.
-func (o *GroupCommandRequest) GetStart() map[string]interface{} {
-	if o == nil || IsNil(o.Start) {
-		var ret map[string]interface{}
+// GetStart returns the Start field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GroupCommandRequest) GetStart() CommandValue {
+	if o == nil || IsNil(o.Start.Get()) {
+		var ret CommandValue
 		return ret
 	}
-	return o.Start
+	return *o.Start.Get()
 }
 
 // GetStartOk returns a tuple with the Start field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *GroupCommandRequest) GetStartOk() (map[string]interface{}, bool) {
-	if o == nil || IsNil(o.Start) {
-		return map[string]interface{}{}, false
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GroupCommandRequest) GetStartOk() (*CommandValue, bool) {
+	if o == nil {
+		return nil, false
 	}
-	return o.Start, true
+	return o.Start.Get(), o.Start.IsSet()
 }
 
 // HasStart returns a boolean if a field has been set.
 func (o *GroupCommandRequest) HasStart() bool {
-	if o != nil && !IsNil(o.Start) {
+	if o != nil && o.Start.IsSet() {
 		return true
 	}
 
 	return false
 }
 
-// SetStart gets a reference to the given map[string]interface{} and assigns it to the Start field.
-func (o *GroupCommandRequest) SetStart(v map[string]interface{}) {
-	o.Start = v
+// SetStart gets a reference to the given NullableCommandValue and assigns it to the Start field.
+func (o *GroupCommandRequest) SetStart(v CommandValue) {
+	o.Start.Set(&v)
+}
+
+// SetStartNil sets the value for Start to be an explicit nil
+func (o *GroupCommandRequest) SetStartNil() {
+	o.Start.Set(nil)
+}
+
+// UnsetStart ensures that no value is present for Start, not even an explicit nil
+func (o *GroupCommandRequest) UnsetStart() {
+	o.Start.Unset()
 }
 
 // GetStartTime returns the StartTime field value
@@ -382,49 +357,6 @@ func (o *GroupCommandRequest) SetStartTime(v float64) {
 	o.StartTime = v
 }
 
-// GetStartValue returns the StartValue field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *GroupCommandRequest) GetStartValue() CommandValue {
-	if o == nil || IsNil(o.StartValue.Get()) {
-		var ret CommandValue
-		return ret
-	}
-	return *o.StartValue.Get()
-}
-
-// GetStartValueOk returns a tuple with the StartValue field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *GroupCommandRequest) GetStartValueOk() (*CommandValue, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.StartValue.Get(), o.StartValue.IsSet()
-}
-
-// HasStartValue returns a boolean if a field has been set.
-func (o *GroupCommandRequest) HasStartValue() bool {
-	if o != nil && o.StartValue.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetStartValue gets a reference to the given NullableCommandValue and assigns it to the StartValue field.
-func (o *GroupCommandRequest) SetStartValue(v CommandValue) {
-	o.StartValue.Set(&v)
-}
-
-// SetStartValueNil sets the value for StartValue to be an explicit nil
-func (o *GroupCommandRequest) SetStartValueNil() {
-	o.StartValue.Set(nil)
-}
-
-// UnsetStartValue ensures that no value is present for StartValue, not even an explicit nil
-func (o *GroupCommandRequest) UnsetStartValue() {
-	o.StartValue.Unset()
-}
-
 func (o GroupCommandRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -439,25 +371,19 @@ func (o GroupCommandRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["cubicBezier"] = o.CubicBezier.Get()
 	}
 	toSerialize["easing"] = o.Easing
-	if !IsNil(o.End) {
-		toSerialize["end"] = o.End
+	if o.End.IsSet() {
+		toSerialize["end"] = o.End.Get()
 	}
 	toSerialize["endTime"] = o.EndTime
-	if o.EndValue.IsSet() {
-		toSerialize["endValue"] = o.EndValue.Get()
-	}
 	toSerialize["kind"] = o.Kind
 	toSerialize["layer"] = o.Layer
 	if o.Parameter.IsSet() {
 		toSerialize["parameter"] = o.Parameter.Get()
 	}
-	if !IsNil(o.Start) {
-		toSerialize["start"] = o.Start
+	if o.Start.IsSet() {
+		toSerialize["start"] = o.Start.Get()
 	}
 	toSerialize["startTime"] = o.StartTime
-	if o.StartValue.IsSet() {
-		toSerialize["startValue"] = o.StartValue.Get()
-	}
 	return toSerialize, nil
 }
 

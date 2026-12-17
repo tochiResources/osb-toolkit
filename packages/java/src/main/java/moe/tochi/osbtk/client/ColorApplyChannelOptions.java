@@ -2,6 +2,8 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorApplyOp;
+import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
 
 /**
@@ -31,7 +33,7 @@ public final class ColorApplyChannelOptions {
     /**
      * The named color operation.
      */
-    public final String op;
+    public final ColorApplyOp op;
     /**
      * The second color for `mix`.
      */
@@ -39,7 +41,7 @@ public final class ColorApplyChannelOptions {
     /**
      * The color space.
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The numeric component operand applied to each channel keyframe.
      */
@@ -65,7 +67,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = null;
@@ -83,7 +85,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -101,7 +103,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -119,7 +121,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount, Integer component) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -137,7 +139,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -155,7 +157,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -173,7 +175,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, ColorSpace space) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -191,7 +193,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, ColorSpace space, Double value) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -209,7 +211,7 @@ public final class ColorApplyChannelOptions {
     /**
      * Creates options for `ColorApplyChannelOptions` with positional values.
      */
-    public ColorApplyChannelOptions(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) {
+    public ColorApplyChannelOptions(Channel2d channel, ColorApplyOp op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, ColorSpace space, Double value, Double weight) {
         java.util.Objects.requireNonNull(channel, "channel");
         java.util.Objects.requireNonNull(op, "op");
         this.alpha = alpha;
@@ -242,9 +244,9 @@ public final class ColorApplyChannelOptions {
         private Channel2d channel;
         private Integer component;
         private Double degrees;
-        private String op;
+        private ColorApplyOp op;
         private Color4 other;
-        private String space;
+        private ColorSpace space;
         private Double value;
         private Double weight;
 
@@ -291,7 +293,7 @@ public final class ColorApplyChannelOptions {
         /**
          * The named color operation.
          */
-        public Builder op(String value) {
+        public Builder op(ColorApplyOp value) {
             this.op = value;
             return this;
         }
@@ -307,7 +309,7 @@ public final class ColorApplyChannelOptions {
         /**
          * The color space.
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

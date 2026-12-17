@@ -344,7 +344,32 @@ public class CommandValue extends AbstractOpenApiSchema {
      * @param jsonElement JSON Element
      * @throws IOException if the JSON Element is invalid with respect to CommandValue
      */
-    public static void validateJsonElement(JsonElement jsonElement) throws IOException {
+    /** Creates a scalar command endpoint value. */
+  public static CommandValue scalar(double value) {
+    return new CommandValue(new BakedValueOneOf().kind(BakedValueOneOf.KindEnum.SCALAR).value(value));
+  }
+
+  /** Creates a 2D vector command endpoint value. */
+  public static CommandValue vector2(Vector2 value) {
+    return new CommandValue(new BakedValueOneOf1().kind(BakedValueOneOf1.KindEnum.VECTOR2).value(value));
+  }
+
+  /** Creates a color command endpoint value. */
+  public static CommandValue color(Color4 value) {
+    return new CommandValue(new CommandValueOneOf().kind(CommandValueOneOf.KindEnum.COLOR).value(value));
+  }
+
+  /** Creates a parameter command endpoint value. */
+  public static CommandValue parameter(ParameterValue value) {
+    return new CommandValue(new CommandValueOneOf1().kind(CommandValueOneOf1.KindEnum.PARAMETER).value(value));
+  }
+
+  /** Creates an absent command endpoint value. */
+  public static CommandValue none() {
+    return new CommandValue(new CommandValueOneOf2().kind(CommandValueOneOf2.KindEnum.NONE));
+  }
+
+  public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();

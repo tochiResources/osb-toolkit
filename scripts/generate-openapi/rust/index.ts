@@ -131,6 +131,125 @@ impl From<models::${node}> for ${union} {
       }
     }
 
+    // Typed command endpoint values need ergonomic constructors because the
+    // generated discriminated `oneOf` inner `Kind` enums are module-private.
+    const appendOnce = (fileName: string, marker: string, addition: string): void => {
+      const filePath = join(targets.rust, fileName);
+      const current = readFileSync(filePath, 'utf8');
+      if (current.includes(marker)) return;
+      writeFileSync(filePath, `${current.replace(/\s*$/, '\n')}${addition}`, 'utf8');
+    };
+    appendOnce(
+      'baked_value_one_of.rs',
+      'pub fn scalar(value: f64)',
+      `
+impl BakedValueOneOf {
+    /// Builds a scalar command value.
+    pub fn scalar(value: f64) -> Self {
+        Self { kind: Kind::Scalar, value }
+    }
+}
+`
+    );
+    appendOnce(
+      'baked_value_one_of_1.rs',
+      'pub fn vector2(value: models::Vector2)',
+      `
+impl BakedValueOneOf1 {
+    /// Builds a 2D vector command value.
+    pub fn vector2(value: models::Vector2) -> Self {
+        Self { kind: Kind::Vector2, value: Box::new(value) }
+    }
+}
+`
+    );
+    appendOnce(
+      'command_value_one_of.rs',
+      'pub fn color(value: models::Color4)',
+      `
+impl CommandValueOneOf {
+    /// Builds a color command value.
+    pub fn color(value: models::Color4) -> Self {
+        Self { kind: Kind::Color, value: Box::new(value) }
+    }
+}
+`
+    );
+    appendOnce(
+      'command_value_one_of_1.rs',
+      'pub fn parameter(value: models::ParameterValue)',
+      `
+impl CommandValueOneOf1 {
+    /// Builds a parameter command value.
+    pub fn parameter(value: models::ParameterValue) -> Self {
+        Self { kind: Kind::Parameter, value: Box::new(value) }
+    }
+}
+`
+    );
+    appendOnce(
+      'command_value_one_of_2.rs',
+      'pub fn none()',
+      `
+impl CommandValueOneOf2 {
+    /// Builds an absent command value.
+    pub fn none() -> Self {
+        Self { kind: Kind::None }
+    }
+}
+`
+    );
+    appendOnce(
+      'command_value.rs',
+      'pub fn scalar(value: f64) -> Self',
+      `
+impl CommandValue {
+    /// Builds a scalar command value.
+    pub fn scalar(value: f64) -> Self {
+        Self::BakedValueOneOf(Box::new(models::BakedValueOneOf::scalar(value)))
+    }
+
+    /// Builds a 2D vector command value.
+    pub fn vector2(value: models::Vector2) -> Self {
+        Self::BakedValueOneOf1(Box::new(models::BakedValueOneOf1::vector2(value)))
+    }
+
+    /// Builds a color command value.
+    pub fn color(value: models::Color4) -> Self {
+        Self::CommandValueOneOf(Box::new(models::CommandValueOneOf::color(value)))
+    }
+
+    /// Builds a parameter command value.
+    pub fn parameter(value: models::ParameterValue) -> Self {
+        Self::CommandValueOneOf1(Box::new(models::CommandValueOneOf1::parameter(value)))
+    }
+
+    /// Builds an absent command value.
+    pub fn none() -> Self {
+        Self::CommandValueOneOf2(Box::new(models::CommandValueOneOf2::none()))
+    }
+}
+
+impl From<f64> for CommandValue {
+    fn from(value: f64) -> Self {
+        Self::scalar(value)
+    }
+}
+
+impl From<models::Vector2> for CommandValue {
+    fn from(value: models::Vector2) -> Self {
+        Self::vector2(value)
+    }
+}
+
+impl From<models::Color4> for CommandValue {
+    fn from(value: models::Color4) -> Self {
+        Self::color(value)
+    }
+}
+`
+    );
+
     // `Box2` only wraps two `Vector2` values; keep them inline so the public
     // convention bounds can be `const`s without heap allocation.
     const box2Path = join(targets.rust, 'box2.rs');

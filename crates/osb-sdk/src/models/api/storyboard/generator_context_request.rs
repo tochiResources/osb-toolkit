@@ -29,7 +29,7 @@ pub struct GeneratorContextRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub filesystem: Option<Option<String>>,
+    pub filesystem: Option<Option<models::FilesystemContext>>,
     /// The storyboard height in pixels (default `480`).
     #[serde(
         rename = "height",

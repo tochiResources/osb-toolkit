@@ -21,15 +21,18 @@ pub struct ColorFromSpaceRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
     /// The color components in the source space.
     #[serde(rename = "value")]
-    pub value: Vec<f64>,
+    pub value: Box<models::Vector4>,
 }
 
 impl ColorFromSpaceRequest {
     /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-    pub fn new(value: Vec<f64>) -> ColorFromSpaceRequest {
-        ColorFromSpaceRequest { space: None, value }
+    pub fn new(value: models::Vector4) -> ColorFromSpaceRequest {
+        ColorFromSpaceRequest {
+            space: None,
+            value: Box::new(value),
+        }
     }
 }

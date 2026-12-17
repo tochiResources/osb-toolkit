@@ -1,12 +1,13 @@
-//! Wire requests: the bodies each bridge operation accepts. The command op's
-//! `start`/`end` are free-form (`Object`) because their shape depends on `kind`
-//! (a scalar, a point, or a color).
+//! Wire requests: the bodies each bridge operation accepts.
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::curve::CurveSpec;
-use crate::enums::{CubicBezierEasing, Easing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
+use crate::enums::{
+    CommandRequestKind, CubicBezierEasing, Easing, FilesystemContext, OsbLayer, OsbLoopType,
+    OsbOrigin, ParameterType,
+};
 use crate::math::{Box2, Color4, Vector2};
 use crate::storyboard::{CommandValue, StoryboardCommandKind};
 use crate::storyboarding3d::Scene3d;
@@ -137,15 +138,12 @@ pub struct CreateAnimationRequest {
     pub position: Vector2,
 }
 
-/// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
-/// depending on `kind`.
+/// A sprite command with typed endpoint values.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandRequest {
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-    /// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-    /// `flipV`, `additive`).
-    pub kind: String,
+    /// The command kind.
+    pub kind: CommandRequestKind,
     /// The layer handle.
     pub layer: usize,
     /// The sprite handle.
@@ -156,23 +154,15 @@ pub struct CommandRequest {
     pub end_time: f64,
     /// The easing function.
     pub easing: Easing,
-    /// The start value (scalar, point or color).
+    /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schema(value_type = Object)]
-    pub start: Option<serde_json::Value>,
-    /// The end value (scalar, point or color).
+    pub start: Option<CommandValue>,
+    /// The typed end value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schema(value_type = Object)]
-    pub end: Option<serde_json::Value>,
+    pub end: Option<CommandValue>,
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<ParameterType>,
-    /// A typed start value (preferred over the legacy raw `start` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_value: Option<CommandValue>,
-    /// A typed end value (preferred over the legacy raw `end` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_value: Option<CommandValue>,
     /// An optional CSS-style cubic-bezier custom easing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cubic_bezier: Option<CubicBezierEasing>,
@@ -437,7 +427,7 @@ pub struct GeneratorContextRequest {
     pub height: Option<f64>,
     /// The filesystem context (`native` or `memory`; default `native`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub filesystem: Option<String>,
+    pub filesystem: Option<FilesystemContext>,
 }
 
 /// A time query.
@@ -573,33 +563,23 @@ pub struct GroupChangePositionRequest {
 pub struct GroupCommandRequest {
     /// The group handle.
     pub layer: usize,
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-    /// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-    /// `flipV`, `additive`).
-    pub kind: String,
+    /// The command kind.
+    pub kind: CommandRequestKind,
     /// The command start time in milliseconds.
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
     /// The easing function.
     pub easing: Easing,
-    /// The start value (scalar, point or color).
+    /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schema(value_type = Object)]
-    pub start: Option<serde_json::Value>,
-    /// The end value (scalar, point or color).
+    pub start: Option<CommandValue>,
+    /// The typed end value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    #[schema(value_type = Object)]
-    pub end: Option<serde_json::Value>,
+    pub end: Option<CommandValue>,
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<ParameterType>,
-    /// A typed start value (preferred over the legacy raw `start` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_value: Option<CommandValue>,
-    /// A typed end value (preferred over the legacy raw `end` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_value: Option<CommandValue>,
     /// An optional CSS-style cubic-bezier custom easing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cubic_bezier: Option<CubicBezierEasing>,

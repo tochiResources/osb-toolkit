@@ -14,9 +14,9 @@ Encode an image sequence into a video file and return its media metadata.
 
 ```ts
 static encodeVideo(inputPattern: string, output: string, fps: number): MediaInfo
-static encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null): MediaInfo
-static encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null): MediaInfo
-static encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null, pixelFormat: string | null): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number, codec: VideoCodec | null, crf: number | null, pixelFormat: PixelFormat | null): MediaInfo
 static encodeVideo(options: EncodeVideoOptions): MediaInfo
 ```
 
@@ -29,9 +29,9 @@ An image-sequence encoding request (frames -> video).
 | `inputPattern` | `string` | yes | The input filename pattern (e.g. `frames/frame_%04d.png`). |
 | `output` | `string` | yes | The output video path. |
 | `fps` | `number` | yes | The frame rate. |
-| `codec` | `string | null` | no | The video codec (default `libx264`). |
+| `codec` | `VideoCodec | null` | no | The video codec (default `libx264`). |
 | `crf` | `number | null` | no | The constant-rate-factor quality (`0`-`51`; lower is better). |
-| `pixelFormat` | `string | null` | no | The output pixel format (default `yuv420p`). |
+| `pixelFormat` | `PixelFormat | null` | no | The output pixel format (default `yuv420p`). |
 
 ### `exportStoryboard`
 
@@ -43,10 +43,10 @@ static exportStoryboard(height: number, output: string, resourceDir: string, tex
 static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null): MediaInfo
 static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null): MediaInfo
 static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null): MediaInfo
-static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null): MediaInfo
-static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null): MediaInfo
-static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null): MediaInfo
-static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null, start: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null, resolutionX: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null, resolutionX: number | null, resolutionY: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: PixelFormat | null, resolutionX: number | null, resolutionY: number | null, start: number | null): MediaInfo
 static exportStoryboard(options: StoryboardVideoOptions): MediaInfo
 ```
 
@@ -65,7 +65,7 @@ A storyboard-to-video export request.
 | `crf` | `number | null` | no | The constant-rate-factor quality (`0`-`51`; lower is better). |
 | `end` | `number | null` | no | The end time in seconds (defaults to the storyboard's duration). |
 | `fps` | `number | null` | no | The frame rate (default `60`). |
-| `pixelFormat` | `string | null` | no | The output pixel format (default `yuv420p`). |
+| `pixelFormat` | `PixelFormat | null` | no | The output pixel format (default `yuv420p`). |
 | `resolutionX` | `number | null` | no | The storyboard playfield width (default `640`). |
 | `resolutionY` | `number | null` | no | The storyboard playfield height (default `480`). |
 | `start` | `number | null` | no | The start time in seconds. |
@@ -98,9 +98,9 @@ static extractFrames(input: string, outputDir: string, count: number | null): Fr
 static extractFrames(input: string, outputDir: string, count: number | null, end: number | null): FrameResult
 static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null): FrameResult
 static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null): FrameResult
-static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null): FrameResult
-static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null): FrameResult
-static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null, width: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: PixelFormat | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: PixelFormat | null, start: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: PixelFormat | null, start: number | null, width: number | null): FrameResult
 static extractFrames(options: ExtractFramesOptions): FrameResult
 ```
 
@@ -116,7 +116,7 @@ A frame-extraction request (video -> image sequence).
 | `end` | `number | null` | no | The end time in seconds (exclusive). |
 | `fps` | `number | null` | no | The sampling rate (frames per second); defaults to the source rate. |
 | `height` | `number | null` | no | Scale frames to this height. |
-| `pixelFormat` | `string | null` | no | The output pixel format (default `png` for frames). |
+| `pixelFormat` | `PixelFormat | null` | no | The output pixel format (default `png` for frames). |
 | `start` | `number | null` | no | The start time in seconds. |
 | `width` | `number | null` | no | Scale frames to this width. |
 

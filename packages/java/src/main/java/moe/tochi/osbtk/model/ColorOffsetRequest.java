@@ -20,10 +20,10 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSpace;
+import moe.tochi.osbtk.model.Vector4;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -63,12 +63,12 @@ public class ColorOffsetRequest {
   public static final String SERIALIZED_NAME_DELTA = "delta";
   @SerializedName(SERIALIZED_NAME_DELTA)
   @javax.annotation.Nonnull
-  private List<Double> delta = new ArrayList<>();
+  private Vector4 delta;
 
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
-  private String space;
+  private ColorSpace space;
 
   public ColorOffsetRequest() {
   }
@@ -79,7 +79,7 @@ public class ColorOffsetRequest {
    * @param color the color value
    * @param delta the delta value
    */
-  public ColorOffsetRequest(Color4 color, List<Double> delta) {
+  public ColorOffsetRequest(Color4 color, Vector4 delta) {
     this.color = java.util.Objects.requireNonNull(color, "color");
     this.delta = java.util.Objects.requireNonNull(delta, "delta");
   }
@@ -103,16 +103,8 @@ public class ColorOffsetRequest {
   }
 
 
-  public ColorOffsetRequest delta(@javax.annotation.Nonnull List<Double> delta) {
+  public ColorOffsetRequest delta(@javax.annotation.Nonnull Vector4 delta) {
     this.delta = delta;
-    return this;
-  }
-
-  public ColorOffsetRequest addDeltaItem(Double deltaItem) {
-    if (this.delta == null) {
-      this.delta = new ArrayList<>();
-    }
-    this.delta.add(deltaItem);
     return this;
   }
 
@@ -121,16 +113,16 @@ public class ColorOffsetRequest {
    * @return delta
    */
   @javax.annotation.Nonnull
-  public List<Double> getDelta() {
+  public Vector4 getDelta() {
     return delta;
   }
 
-  public void setDelta(@javax.annotation.Nonnull List<Double> delta) {
+  public void setDelta(@javax.annotation.Nonnull Vector4 delta) {
     this.delta = delta;
   }
 
 
-  public ColorOffsetRequest space(@javax.annotation.Nullable String space) {
+  public ColorOffsetRequest space(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
     return this;
   }
@@ -140,11 +132,11 @@ public class ColorOffsetRequest {
    * @return space
    */
   @javax.annotation.Nullable
-  public String getSpace() {
+  public ColorSpace getSpace() {
     return space;
   }
 
-  public void setSpace(@javax.annotation.Nullable String space) {
+  public void setSpace(@javax.annotation.Nullable ColorSpace space) {
     this.space = space;
   }
 
@@ -241,14 +233,11 @@ public class ColorOffsetRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `color`
       Color4.validateJsonElement(jsonObj.get("color"));
-      // ensure the required json array is present
-      if (jsonObj.get("delta") == null) {
-        throw new IllegalArgumentException("Expected the field `linkedContent` to be an array in the JSON string but got `null`");
-      } else if (!jsonObj.get("delta").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `delta` to be an array in the JSON string but got `%s`", jsonObj.get("delta").toString()));
-      }
-      if ((jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) && !jsonObj.get("space").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `space` to be a primitive type in the JSON string but got `%s`", jsonObj.get("space").toString()));
+      // validate the required field `delta`
+      Vector4.validateJsonElement(jsonObj.get("delta"));
+      // validate the optional field `space`
+      if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
+        ColorSpace.validateJsonElement(jsonObj.get("space"));
       }
   }
 

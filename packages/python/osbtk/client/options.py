@@ -5,6 +5,8 @@ from typing import Any, Dict, List, Optional, Union
 from osbtk.api_client import ApiClient
 
 from osbtk.models.scene.bake_options import BakeOptions
+from osbtk.models.scene.baked_value_one_of import BakedValueOneOf
+from osbtk.models.scene.baked_value_one_of1 import BakedValueOneOf1
 from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.curve.boolean_operation import BooleanOperation
 from osbtk.models.core.box2 import Box2
@@ -13,9 +15,17 @@ from osbtk.models.scene.camera3d import Camera3d
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.scene.camera3d_state import Camera3dState
 from osbtk.models.keyframe.channel2d import Channel2d
+from osbtk.models.keyframe.channel_axis import ChannelAxis
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_apply_op import ColorApplyOp
+from osbtk.models.color.color_name import ColorName
+from osbtk.models.color.color_space import ColorSpace
 from osbtk.models.color.color_stop import ColorStop
+from osbtk.models.command.command_request_kind import CommandRequestKind
 from osbtk.models.command.command_value import CommandValue
+from osbtk.models.command.command_value_one_of import CommandValueOneOf
+from osbtk.models.command.command_value_one_of1 import CommandValueOneOf1
+from osbtk.models.command.command_value_one_of2 import CommandValueOneOf2
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.curve.curve_spec import CurveSpec
@@ -23,6 +33,8 @@ from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.easing.easing import Easing
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.core.filesystem_context import FilesystemContext
+from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.text.glyph_atlas import GlyphAtlas
 from osbtk.models.image.image_options import ImageOptions
 from osbtk.models.keyframe.keyframe1 import Keyframe1
@@ -42,7 +54,10 @@ from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.command.parameter_type import ParameterType
+from osbtk.models.command.parameter_value import ParameterValue
+from osbtk.models.media.pixel_format import PixelFormat
 from osbtk.models.orientation.projection_context import ProjectionContext
+from osbtk.models.core.quaternion import Quaternion
 from osbtk.models.color.rgba_color import RgbaColor
 from osbtk.models.scene.scene import Scene
 from osbtk.models.scene.scene2d import Scene2d
@@ -62,6 +77,8 @@ from osbtk.models.timeline.timeline_tree import TimelineTree
 from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
 from osbtk.models.core.vector2 import Vector2
 from osbtk.models.core.vector3 import Vector3
+from osbtk.models.core.vector4 import Vector4
+from osbtk.models.media.video_codec import VideoCodec
 from osbtk.models.scene.world import World
 from osbtk.models.scene.world_space import WorldSpace
 
@@ -191,7 +208,7 @@ class ColorApplyChannelOptions:
     # The color keyframe channel.
     channel: Channel2d
     # The named color operation.
-    op: str
+    op: ColorApplyOp
     # The target alpha.
     alpha: Optional[float] = None
     # The operation amount.
@@ -203,7 +220,7 @@ class ColorApplyChannelOptions:
     # The second color for `mix`.
     other: Optional[Color4] = None
     # The color space.
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
     # The numeric component operand applied to each channel keyframe.
     value: Optional[float] = None
     # The mixing weight.
@@ -215,7 +232,7 @@ class ColorApplyOptions:
     # The input color.
     color: Color4
     # The named color operation.
-    op: str
+    op: ColorApplyOp
     # The target alpha.
     alpha: Optional[float] = None
     # The operation amount.
@@ -227,7 +244,7 @@ class ColorApplyOptions:
     # The second color for `mix`.
     other: Optional[Color4] = None
     # The color space.
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
     # The numeric component operand for the color operation.
     value: Optional[float] = None
     # The mixing weight.
@@ -283,9 +300,9 @@ class ColorFadeOptions:
 class ColorFromSpaceOptions:
     """Convert an (x, y, z, w) tuple from the chosen color space back to a color."""
     # The color components in the source space.
-    value: List[float]
+    value: Vector4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorGradientChannelOptions:
@@ -299,7 +316,7 @@ class ColorGradientChannelOptions:
     # Whether the gradient repeats.
     repeat: Optional[bool] = None
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
     # The range start.
     start: Optional[float] = None
 
@@ -313,7 +330,7 @@ class ColorGradientOptions:
     # Whether the gradient repeats.
     repeat: Optional[bool] = None
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorGrayscaleOptions:
@@ -343,7 +360,7 @@ class ColorMixOptions:
     # The second color.
     other: Color4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
     # The mixing weight (default `0.5`).
     weight: Optional[float] = None
 
@@ -353,9 +370,9 @@ class ColorOffsetChannelOptions:
     # The color keyframe channel.
     channel: Channel2d
     # The per-component delta.
-    delta: List[float]
+    delta: Vector4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorOffsetOptions:
@@ -363,9 +380,9 @@ class ColorOffsetOptions:
     # The input color.
     color: Color4
     # The per-component delta.
-    delta: List[float]
+    delta: Vector4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorOpacifyOptions:
@@ -381,13 +398,13 @@ class ColorRandomizeChannelOptions:
     # The color keyframe channel.
     channel: Channel2d
     # The maximum component offset.
-    max: Optional[List[float]] = None
+    max: Optional[Vector4] = None
     # The minimum component offset.
-    min: Optional[List[float]] = None
+    min: Optional[Vector4] = None
     # The deterministic randomization seed.
     seed: Optional[int] = None
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorRandomizeOptions:
@@ -395,13 +412,13 @@ class ColorRandomizeOptions:
     # The input color.
     color: Color4
     # The maximum component offset.
-    max: Optional[List[float]] = None
+    max: Optional[Vector4] = None
     # The minimum component offset.
-    min: Optional[List[float]] = None
+    min: Optional[Vector4] = None
     # The deterministic randomization seed.
     seed: Optional[int] = None
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorRotateHueOptions:
@@ -425,9 +442,9 @@ class ColorScaleChannelOptions:
     # The color keyframe channel.
     channel: Channel2d
     # The per-component factor.
-    factor: List[float]
+    factor: Vector4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorScaleOptions:
@@ -435,9 +452,9 @@ class ColorScaleOptions:
     # The input color.
     color: Color4
     # The per-component factor.
-    factor: List[float]
+    factor: Vector4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorSetComponentOptions:
@@ -449,7 +466,7 @@ class ColorSetComponentOptions:
     # The new component value.
     value: float
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorShadeOptions:
@@ -457,7 +474,7 @@ class ColorShadeOptions:
     # The input color.
     color: Color4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
     # The shade weight (default `0.5`).
     weight: Optional[float] = None
 
@@ -467,7 +484,7 @@ class ColorTintOptions:
     # The input color.
     color: Color4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
     # The tint weight (default `0.5`).
     weight: Optional[float] = None
 
@@ -477,7 +494,7 @@ class ColorToSpaceOptions:
     # The input color.
     color: Color4
     # The color space (default `rgb`).
-    space: Optional[str] = None
+    space: Optional[ColorSpace] = None
 
 @dataclass
 class ColorTransparentizeOptions:
@@ -569,7 +586,7 @@ class CommandFlattenCommandsOptions:
     # A command kind filter.
     kind: Optional[StoryboardCommandKind] = None
     # The flatten mode.
-    mode: Optional[str] = None
+    mode: Optional[FlattenMode] = None
     # The constant value when `mode` is `value`.
     value: Optional[float] = None
 
@@ -627,30 +644,23 @@ class CommandRemoveCommandsOptions:
 
 @dataclass
 class CommandOptions:
-    """A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
-depending on `kind`."""
-    # The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-    # `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-    # `flipV`, `additive`).
-    kind: str
+    """A sprite command with typed endpoint values."""
+    # The command kind.
+    kind: CommandRequestKind
     # The command start time in milliseconds.
     startTime: float
     # The command end time in milliseconds.
     endTime: float
     # The easing function.
     easing: Union[Easing, CubicBezierEasing, List[float]]
-    # The start value (scalar, point or color).
-    start: Optional[Any] = None
-    # The end value (scalar, point or color).
-    end: Optional[Any] = None
+    # The typed start value (scalar, point, color or parameter).
+    start: Optional[CommandValue] = None
+    # The typed end value (scalar, point, color or parameter).
+    end: Optional[CommandValue] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
     # An optional CSS-style cubic-bezier custom easing.
     cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
-    # A typed end value (preferred over the legacy raw `end` field).
-    endValue: Optional[CommandValue] = None
-    # A typed start value (preferred over the legacy raw `start` field).
-    startValue: Optional[CommandValue] = None
 
 @dataclass
 class CommandReverseCommandsOptions:
@@ -1000,11 +1010,11 @@ class EncodeVideoOptions:
     # The frame rate.
     fps: float
     # The video codec (default `libx264`).
-    codec: Optional[str] = None
+    codec: Optional[VideoCodec] = None
     # The constant-rate-factor quality (`0`-`51`; lower is better).
     crf: Optional[int] = None
     # The output pixel format (default `yuv420p`).
-    pixelFormat: Optional[str] = None
+    pixelFormat: Optional[PixelFormat] = None
 
 @dataclass
 class ExportOsbOptions:
@@ -1052,7 +1062,7 @@ class ExtractFramesOptions:
     # Scale frames to this height.
     height: Optional[int] = None
     # The output pixel format (default `png` for frames).
-    pixelFormat: Optional[str] = None
+    pixelFormat: Optional[PixelFormat] = None
     # The start time in seconds.
     start: Optional[float] = None
     # Scale frames to this width.
@@ -1144,7 +1154,7 @@ class GeneratorContextOptions:
     # The script base identifier.
     baseName: Optional[str] = None
     # The filesystem context (`native` or `memory`; default `native`).
-    filesystem: Optional[str] = None
+    filesystem: Optional[FilesystemContext] = None
     # The storyboard height in pixels (default `480`).
     height: Optional[float] = None
     # The mapset root directory.
@@ -1288,28 +1298,22 @@ class GroupClearOptions:
 @dataclass
 class GroupCommandOptions:
     """Append a transform command to a group."""
-    # The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-    # `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-    # `flipV`, `additive`).
-    kind: str
+    # The command kind.
+    kind: CommandRequestKind
     # The command start time in milliseconds.
     startTime: float
     # The command end time in milliseconds.
     endTime: float
     # The easing function.
     easing: Union[Easing, CubicBezierEasing, List[float]]
-    # The start value (scalar, point or color).
-    start: Optional[Any] = None
-    # The end value (scalar, point or color).
-    end: Optional[Any] = None
+    # The typed start value (scalar, point, color or parameter).
+    start: Optional[CommandValue] = None
+    # The typed end value (scalar, point, color or parameter).
+    end: Optional[CommandValue] = None
     # The parameter kind for a `parameter` command.
     parameter: Optional[ParameterType] = None
     # An optional CSS-style cubic-bezier custom easing.
     cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
-    # A typed end value (preferred over the legacy raw `end` field).
-    endValue: Optional[CommandValue] = None
-    # A typed start value (preferred over the legacy raw `start` field).
-    startValue: Optional[CommandValue] = None
 
 @dataclass
 class GroupInitialStateOptions:
@@ -1434,7 +1438,7 @@ class KeyframeEaseKeyframesOptions:
 class KeyframeFlattenOptions:
     """Collapse a keyframe channel to a constant value using the chosen mode."""
     # The channel axis.
-    axis: Optional[str] = None
+    axis: Optional[ChannelAxis] = None
     # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
@@ -1442,7 +1446,7 @@ class KeyframeFlattenOptions:
     # The command kind for command-based transforms.
     kind: Optional[StoryboardCommandKind] = None
     # The flatten mode.
-    mode: Optional[str] = None
+    mode: Optional[FlattenMode] = None
     # The constant value when `mode` is `value`.
     value: Optional[float] = None
 
@@ -1482,7 +1486,7 @@ class KeyframeMergeKeyframesOptions:
 class KeyframeMirrorOptions:
     """Reflect keyframe values about a pivot value."""
     # The channel axis.
-    axis: Optional[str] = None
+    axis: Optional[ChannelAxis] = None
     # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
@@ -1526,7 +1530,7 @@ class KeyframePulseOptions:
 class KeyframeRandomizeOptions:
     """Add seeded jitter to keyframe values within the requested range and step."""
     # The channel axis.
-    axis: Optional[str] = None
+    axis: Optional[ChannelAxis] = None
     # The keyframe channel to transform.
     channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
@@ -1606,9 +1610,9 @@ class KeyframeScatterOptions:
     # The point count.
     count: Optional[int] = None
     # The maximum corner.
-    max: Optional[List[float]] = None
+    max: Optional[Vector4] = None
     # The minimum corner.
-    min: Optional[List[float]] = None
+    min: Optional[Vector4] = None
     # The deterministic randomization seed.
     seed: Optional[int] = None
     # The scatter spread.
@@ -1739,12 +1743,732 @@ class LoopDetectOptions:
     tolerance: float
 
 @dataclass
-class MathOptions:
-    """A stateless math operation: a function name plus its positional arguments."""
-    # The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-    name: str
-    # The positional arguments (numbers, vectors, matrices, quaternions, ...).
-    args: Optional[List[Any]] = None
+class MathAbsOptions:
+    """Return the absolute value."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathAcosOptions:
+    """Return the arccosine in radians."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathAsinOptions:
+    """Return the arcsine in radians."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathAtan2Options:
+    """Return the four-quadrant arctangent of `y / x`."""
+    # The numerator (Y coordinate).
+    y: float
+    # The denominator (X coordinate).
+    x: float
+
+@dataclass
+class MathAtanOptions:
+    """Return the arctangent in radians."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathBoxCenterOptions:
+    """Return the center point of a 2D bounding box."""
+    # The input box.
+    value: Box2
+
+@dataclass
+class MathBoxContainsOptions:
+    """Return whether a point lies inside or on a 2D bounding box."""
+    # The point to test.
+    point: Vector2
+    # The input box.
+    value: Box2
+
+@dataclass
+class MathBoxFromCenterSizeOptions:
+    """Build a 2D bounding box from its center and size."""
+    # The box center.
+    center: Vector2
+    # The box width and height.
+    size: Vector2
+
+@dataclass
+class MathBoxSizeOptions:
+    """Return the width and height of a 2D bounding box as a vector."""
+    # The input box.
+    value: Box2
+
+@dataclass
+class MathCeilOptions:
+    """Round up to the nearest integer."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathClamp01Options:
+    """Clamp a value to the interval `0.0..=1.0`."""
+    # The value to clamp.
+    value: float
+
+@dataclass
+class MathClampOptions:
+    """Clamp a value to the inclusive range `min..=max`."""
+    # The value to clamp.
+    value: float
+    # The lower bound.
+    min: float
+    # The upper bound.
+    max: float
+
+@dataclass
+class MathColorFromHsbOptions:
+    """Build a color from hue/saturation/brightness/alpha components."""
+    # The hue in turns.
+    hue: float
+    # The saturation.
+    saturation: float
+    # The brightness.
+    brightness: float
+    # The alpha.
+    alpha: float
+
+@dataclass
+class MathColorFromHslOptions:
+    """Build a color from an HSL vector `[h, s, l, a]`."""
+    # The hue/saturation/lightness/alpha vector.
+    hsl: Vector4
+
+@dataclass
+class MathColorLerpOptions:
+    """Linearly interpolate between two colors."""
+    # The color at `t = 0`.
+    a: Color4
+    # The color at `t = 1`.
+    b: Color4
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class MathColorMultiplyRgbOptions:
+    """Multiply a color RGB channels by a factor, preserving alpha."""
+    # The input color.
+    color: Color4
+    # The RGB multiplier.
+    factor: float
+
+@dataclass
+class MathColorNamedOptions:
+    """Return a named color from the OpenTK palette."""
+    # The palette color name.
+    name: ColorName
+
+@dataclass
+class MathColorToHslOptions:
+    """Convert a color to its HSL vector `[h, s, l, a]`."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class MathColorToRgba8Options:
+    """Convert a color to 8-bit RGBA channels."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class MathCosOptions:
+    """Return the cosine of an angle in radians."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathDegreesOptions:
+    """Convert radians to degrees."""
+    # The angle in radians.
+    radians: float
+
+@dataclass
+class MathExpOptions:
+    """Return `e` raised to the value."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathFloorOptions:
+    """Round down to the nearest integer."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathHypotOptions:
+    """Return the Euclidean distance from the origin to the point `(a, b)`."""
+    # The first leg.
+    a: float
+    # The second leg.
+    b: float
+
+@dataclass
+class MathLerpOptions:
+    """Linearly interpolate between two scalars by `t`."""
+    # The value at `t = 0`.
+    a: float
+    # The value at `t = 1`.
+    b: float
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class MathLog10Options:
+    """Return the base-10 logarithm."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathLog2Options:
+    """Return the base-2 logarithm."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathLogOptions:
+    """Return the natural logarithm."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathMapRangeOptions:
+    """Remap a value from one range to another."""
+    # The value to remap.
+    value: float
+    # The input range start.
+    inMin: float
+    # The input range end.
+    inMax: float
+    # The output value at `inMin`.
+    outMin: float
+    # The output value at `inMax`.
+    outMax: float
+
+@dataclass
+class MathMatrixDeterminantOptions:
+    """Compute the determinant of a 4x4 matrix."""
+    # The input matrix.
+    value: Matrix4
+
+@dataclass
+class MathMatrixFromEulerOptions:
+    """Build a rotation matrix from intrinsic XYZ Euler angles (radians)."""
+    # The X rotation in radians.
+    x: float
+    # The Y rotation in radians.
+    y: float
+    # The Z rotation in radians.
+    z: float
+
+@dataclass
+class MathMatrixFromQuaternionOptions:
+    """Convert a quaternion to a rotation matrix."""
+    # The quaternion to convert.
+    quaternion: Quaternion
+
+@dataclass
+class MathMatrixLookAtOptions:
+    """Build a right-handed look-at view matrix."""
+    # The eye position.
+    eye: Vector3
+    # The look-at target.
+    target: Vector3
+    # The up vector.
+    up: Vector3
+
+@dataclass
+class MathMatrixMultiplyOptions:
+    """Multiply two 4x4 matrices."""
+    # The left matrix.
+    a: Matrix4
+    # The right matrix.
+    b: Matrix4
+
+@dataclass
+class MathMatrixOrthographicOptions:
+    """Build a right-handed orthographic projection matrix."""
+    # The left clip plane.
+    left: float
+    # The right clip plane.
+    right: float
+    # The bottom clip plane.
+    bottom: float
+    # The top clip plane.
+    top: float
+    # The near clip distance.
+    near: float
+    # The far clip distance.
+    far: float
+
+@dataclass
+class MathMatrixPerspectiveOptions:
+    """Build a right-handed perspective projection matrix."""
+    # The vertical field of view in radians.
+    fovY: float
+    # The aspect ratio (width / height).
+    aspect: float
+    # The near clip distance.
+    near: float
+    # The far clip distance.
+    far: float
+
+@dataclass
+class MathMatrixRotationXOptions:
+    """Build a rotation matrix around the X axis (radians)."""
+    # The rotation angle in radians.
+    angle: float
+
+@dataclass
+class MathMatrixRotationYOptions:
+    """Build a rotation matrix around the Y axis (radians)."""
+    # The rotation angle in radians.
+    angle: float
+
+@dataclass
+class MathMatrixRotationZOptions:
+    """Build a rotation matrix around the Z axis (radians)."""
+    # The rotation angle in radians.
+    angle: float
+
+@dataclass
+class MathMatrixScaleOptions:
+    """Build a scale matrix."""
+    # The per-axis scale.
+    scale: Vector3
+
+@dataclass
+class MathMatrixTransformPointOptions:
+    """Project a 3D point through a 4x4 matrix."""
+    # The transform matrix.
+    matrix: Matrix4
+    # The point to transform.
+    point: Vector3
+
+@dataclass
+class MathMatrixTransformVectorOptions:
+    """Transform a 4D vector by a 4x4 matrix."""
+    # The transform matrix.
+    matrix: Matrix4
+    # The vector to transform.
+    vector: Vector4
+
+@dataclass
+class MathMatrixTranslationOptions:
+    """Build a translation matrix."""
+    # The translation vector.
+    translation: Vector3
+
+@dataclass
+class MathMatrixTransposeOptions:
+    """Transpose a 4x4 matrix."""
+    # The matrix to transpose.
+    value: Matrix4
+
+@dataclass
+class MathMaxOptions:
+    """Return the larger of two scalars."""
+    # The first scalar operand.
+    a: float
+    # The second scalar operand.
+    b: float
+
+@dataclass
+class MathMinOptions:
+    """Return the smaller of two scalars."""
+    # The first scalar operand.
+    a: float
+    # The second scalar operand.
+    b: float
+
+@dataclass
+class MathPowOptions:
+    """Raise `a` to the power `b`."""
+    # The base.
+    a: float
+    # The exponent.
+    b: float
+
+@dataclass
+class MathQuaternionConjugateOptions:
+    """Return the conjugate of a quaternion."""
+    # The input quaternion.
+    quaternion: Quaternion
+
+@dataclass
+class MathQuaternionDotOptions:
+    """Compute the dot product of two quaternions."""
+    # The first quaternion.
+    a: Quaternion
+    # The second quaternion.
+    b: Quaternion
+
+@dataclass
+class MathQuaternionFromAxisAngleOptions:
+    """Build a quaternion from an axis and an angle (radians)."""
+    # The rotation axis.
+    axis: Vector3
+    # The rotation angle in radians.
+    angle: float
+
+@dataclass
+class MathQuaternionFromEulerOptions:
+    """Build a quaternion from intrinsic XYZ Euler angles (radians)."""
+    # The X rotation in radians.
+    x: float
+    # The Y rotation in radians.
+    y: float
+    # The Z rotation in radians.
+    z: float
+
+@dataclass
+class MathQuaternionLengthOptions:
+    """Return the length of a quaternion."""
+    # The input quaternion.
+    quaternion: Quaternion
+
+@dataclass
+class MathQuaternionMultiplyOptions:
+    """Multiply two quaternions."""
+    # The left quaternion.
+    a: Quaternion
+    # The right quaternion.
+    b: Quaternion
+
+@dataclass
+class MathQuaternionNormalizeOptions:
+    """Normalize a quaternion to unit length."""
+    # The quaternion to normalize.
+    quaternion: Quaternion
+
+@dataclass
+class MathQuaternionRotateVectorOptions:
+    """Rotate a 3D vector by a quaternion."""
+    # The rotation quaternion.
+    quaternion: Quaternion
+    # The vector to rotate.
+    vector: Vector3
+
+@dataclass
+class MathQuaternionSlerpOptions:
+    """Spherically interpolate between two quaternions."""
+    # The quaternion at `t = 0`.
+    a: Quaternion
+    # The quaternion at `t = 1`.
+    b: Quaternion
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class MathQuaternionToMatrixOptions:
+    """Convert a quaternion to a rotation matrix."""
+    # The quaternion to convert.
+    quaternion: Quaternion
+
+@dataclass
+class MathRadiansOptions:
+    """Convert degrees to radians."""
+    # The angle in degrees.
+    degrees: float
+
+@dataclass
+class MathRoundOptions:
+    """Round to the nearest integer."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathRoundToOptions:
+    """Round a value to the requested number of decimal digits."""
+    # The value to round.
+    value: float
+    # The number of decimal places.
+    digits: int
+
+@dataclass
+class MathSignOptions:
+    """Return the sign of a value (`-1`, `0` or `1`)."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathSinOptions:
+    """Return the sine of an angle in radians."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathSmoothstepOptions:
+    """Evaluate a smooth Hermite interpolation between two edges."""
+    # The lower edge.
+    edge0: float
+    # The upper edge.
+    edge1: float
+    # The sample point.
+    x: float
+
+@dataclass
+class MathSqrtOptions:
+    """Return the square root."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathTanOptions:
+    """Return the tangent of an angle in radians."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathTruncOptions:
+    """Truncate toward zero."""
+    # The scalar operand.
+    value: float
+
+@dataclass
+class MathVec2AddOptions:
+    """Add two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec2DistanceOptions:
+    """Return the distance between two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec2DotOptions:
+    """Compute the dot product of two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec2LengthOptions:
+    """Return the length of a 2D vector."""
+    # The input vector.
+    value: Vector2
+
+@dataclass
+class MathVec2LengthSquaredOptions:
+    """Return the squared length of a 2D vector."""
+    # The input vector.
+    value: Vector2
+
+@dataclass
+class MathVec2LerpOptions:
+    """Linearly interpolate between two 2D vectors."""
+    # The vector at `t = 0`.
+    a: Vector2
+    # The vector at `t = 1`.
+    b: Vector2
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class MathVec2MaxOptions:
+    """Return the component-wise maximum of two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec2MinOptions:
+    """Return the component-wise minimum of two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec2MultiplyOptions:
+    """Multiply two 2D vectors component-wise."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec2NegateOptions:
+    """Negate a 2D vector."""
+    # The vector to negate.
+    value: Vector2
+
+@dataclass
+class MathVec2NormalizeOptions:
+    """Normalize a 2D vector to unit length."""
+    # The vector to normalize.
+    value: Vector2
+
+@dataclass
+class MathVec2PerpendicularOptions:
+    """Return a 2D vector rotated 90 degrees counter-clockwise."""
+    # The input vector.
+    value: Vector2
+
+@dataclass
+class MathVec2ReflectOptions:
+    """Reflect a 2D vector about a normal."""
+    # The vector to reflect.
+    vector: Vector2
+    # The reflection normal.
+    normal: Vector2
+
+@dataclass
+class MathVec2ScaleOptions:
+    """Scale a 2D vector by a scalar."""
+    # The vector to scale.
+    value: Vector2
+    # The scale factor.
+    factor: float
+
+@dataclass
+class MathVec2SubtractOptions:
+    """Subtract two 2D vectors."""
+    # The first 2D vector.
+    a: Vector2
+    # The second 2D vector.
+    b: Vector2
+
+@dataclass
+class MathVec3AddOptions:
+    """Add two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class MathVec3CrossOptions:
+    """Compute the cross product of two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class MathVec3DotOptions:
+    """Compute the dot product of two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class MathVec3LengthOptions:
+    """Return the length of a 3D vector."""
+    # The input vector.
+    value: Vector3
+
+@dataclass
+class MathVec3LerpOptions:
+    """Linearly interpolate between two 3D vectors."""
+    # The vector at `t = 0`.
+    a: Vector3
+    # The vector at `t = 1`.
+    b: Vector3
+    # The interpolation factor.
+    t: float
+
+@dataclass
+class MathVec3MultiplyOptions:
+    """Multiply two 3D vectors component-wise."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class MathVec3NegateOptions:
+    """Negate a 3D vector."""
+    # The vector to negate.
+    value: Vector3
+
+@dataclass
+class MathVec3NormalizeOptions:
+    """Normalize a 3D vector to unit length."""
+    # The vector to normalize.
+    value: Vector3
+
+@dataclass
+class MathVec3ScaleOptions:
+    """Scale a 3D vector by a scalar."""
+    # The vector to scale.
+    value: Vector3
+    # The scale factor.
+    factor: float
+
+@dataclass
+class MathVec3SubtractOptions:
+    """Subtract two 3D vectors."""
+    # The first 3D vector.
+    a: Vector3
+    # The second 3D vector.
+    b: Vector3
+
+@dataclass
+class MathVec3XyOptions:
+    """Return the XY components of a 3D vector."""
+    # The input vector.
+    value: Vector3
+
+@dataclass
+class MathVec4AddOptions:
+    """Add two 4D vectors."""
+    # The first 4D vector.
+    a: Vector4
+    # The second 4D vector.
+    b: Vector4
+
+@dataclass
+class MathVec4DotOptions:
+    """Compute the dot product of two 4D vectors."""
+    # The first 4D vector.
+    a: Vector4
+    # The second 4D vector.
+    b: Vector4
+
+@dataclass
+class MathVec4LengthOptions:
+    """Return the length of a 4D vector."""
+    # The input vector.
+    value: Vector4
+
+@dataclass
+class MathVec4NormalizeOptions:
+    """Normalize a 4D vector to unit length."""
+    # The vector to normalize.
+    value: Vector4
+
+@dataclass
+class MathVec4ScaleOptions:
+    """Scale a 4D vector by a scalar."""
+    # The vector to scale.
+    value: Vector4
+    # The scale factor.
+    factor: float
+
+@dataclass
+class MathVec4SubtractOptions:
+    """Subtract two 4D vectors."""
+    # The first 4D vector.
+    a: Vector4
+    # The second 4D vector.
+    b: Vector4
 
 @dataclass
 class Mesh2dCreateOptions:
@@ -2294,7 +3018,7 @@ class StoryboardVideoOptions:
     # The frame rate (default `60`).
     fps: Optional[float] = None
     # The output pixel format (default `yuv420p`).
-    pixelFormat: Optional[str] = None
+    pixelFormat: Optional[PixelFormat] = None
     # The storyboard playfield width (default `640`).
     resolutionX: Optional[float] = None
     # The storyboard playfield height (default `480`).
@@ -2694,6 +3418,48 @@ _FIELD_NAMES: Dict[str, str] = {
 def to_kwargs(options: object) -> Dict[str, Any]:
     """Convert an osb_client options dataclass to request model keyword arguments."""
     return {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}
+
+
+def normalize_command_kind(kind: Any) -> CommandRequestKind:
+    """Coerce a command kind string or enum into CommandRequestKind."""
+    if isinstance(kind, CommandRequestKind):
+        return kind
+    return CommandRequestKind(kind)
+
+def normalize_command_value(value: Any) -> Optional[CommandValue]:
+    """Coerce a scalar, vector, color, wire mapping or CommandValue into CommandValue."""
+    if value is None or isinstance(value, CommandValue):
+        return value
+    if isinstance(value, BakedValueOneOf):
+        return CommandValue(value)
+    if isinstance(value, BakedValueOneOf1):
+        return CommandValue(value)
+    if isinstance(value, CommandValueOneOf):
+        return CommandValue(value)
+    if isinstance(value, CommandValueOneOf1):
+        return CommandValue(value)
+    if isinstance(value, CommandValueOneOf2):
+        return CommandValue(value)
+    if isinstance(value, (bool,)):
+        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+    if isinstance(value, (int, float)):
+        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+    if isinstance(value, Vector2):
+        return CommandValue(BakedValueOneOf1(kind="vector2", value=value))
+    if isinstance(value, Color4):
+        return CommandValue(CommandValueOneOf(kind="color", value=value))
+    if isinstance(value, dict):
+        if "kind" in value:
+            return CommandValue.from_dict(value)
+        if "x" in value and "y" in value:
+            return CommandValue(BakedValueOneOf1(kind="vector2", value=Vector2(**value)))
+        if all(channel in value for channel in ("r", "g", "b", "a")):
+            return CommandValue(CommandValueOneOf(kind="color", value=Color4(**value)))
+    if isinstance(value, (list, tuple)) and len(value) == 2:
+        return CommandValue(
+            BakedValueOneOf1(kind="vector2", value=Vector2(x=value[0], y=value[1]))
+        )
+    raise TypeError(f"Unsupported command value: {value!r}")
 
 def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
     """Normalize a named, cubic-bezier model, or control-point array command easing."""

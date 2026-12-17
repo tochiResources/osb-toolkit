@@ -21,8 +21,8 @@ struct BeatmapBreak {
 struct SliderData {
     /// The control points.
     std::vector<sdk::Vector2> control_points = {};
-    /// The curve type (`linear`, `bezier`, `catmull` or `perfect`).
-    std::string curve_type = "";
+    /// The curve type.
+    sdk::SliderCurveType curve_type = {};
     /// The pixel length.
     double pixel_length = 0.0;
     /// The number of repeats after the initial slide.
@@ -271,13 +271,13 @@ struct StoryboardCommand {
     /// The easing function.
     std::string easing = "None";
     /// The value at the command end time.
-    std::string end = "";
+    sdk::CommandValue end = {};
     /// The end time in milliseconds.
     double end_time = 0.0;
     /// The command kind.
     std::string kind = "move";
     /// The value at the command start time.
-    std::string start = "";
+    sdk::CommandValue start = {};
     /// The start time in milliseconds.
     double start_time = 0.0;
 };
@@ -599,7 +599,7 @@ struct Node3dModel {
     /// Euler rotation keyframes in radians.
     std::optional<std::vector<Keyframe3>> rotation;
     /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
-    std::optional<std::string> rotation_mode;
+    std::optional<sdk::LegacyAxis> rotation_mode;
     /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
     std::optional<std::vector<Keyframe4>> rotation_quaternion;
     /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
@@ -1006,6 +1006,18 @@ struct LoopSample {
     double time = 0.0;
     /// Sampled value.
     double value = 0.0;
+};
+
+/// A unit quaternion (`xyz` vector, `w` scalar), matching OpenTK.
+struct Quaternion {
+    /// W (scalar) component.
+    double w = 0.0;
+    /// X component.
+    double x = 0.0;
+    /// Y component.
+    double y = 0.0;
+    /// Z component.
+    double z = 0.0;
 };
 
 /// A sampled 3D object state.

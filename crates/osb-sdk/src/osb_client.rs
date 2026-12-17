@@ -438,7 +438,7 @@ pub struct ColorApplyChannelOptions {
     /// The color keyframe channel.
     pub channel: models::Channel2d,
     /// The named color operation.
-    pub op: String,
+    pub op: models::ColorApplyOp,
     /// The target alpha.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub alpha: Option<f64>,
@@ -456,7 +456,7 @@ pub struct ColorApplyChannelOptions {
     pub other: Option<models::Color4>,
     /// The color space.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
     /// The numeric component operand applied to each channel keyframe.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -467,7 +467,7 @@ pub struct ColorApplyChannelOptions {
 
 impl ColorApplyChannelOptions {
     /// Creates options with its required fields populated.
-    pub fn new(channel: models::Channel2d, op: String) -> Self {
+    pub fn new(channel: models::Channel2d, op: models::ColorApplyOp) -> Self {
         Self {
             channel,
             op,
@@ -476,8 +476,8 @@ impl ColorApplyChannelOptions {
     }
 }
 
-impl From<(models::Channel2d, String)> for ColorApplyChannelOptions {
-    fn from(value: (models::Channel2d, String)) -> Self {
+impl From<(models::Channel2d, models::ColorApplyOp)> for ColorApplyChannelOptions {
+    fn from(value: (models::Channel2d, models::ColorApplyOp)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -495,7 +495,7 @@ pub struct ColorApplyOptions {
     /// The input color.
     pub color: models::Color4,
     /// The named color operation.
-    pub op: String,
+    pub op: models::ColorApplyOp,
     /// The target alpha.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub alpha: Option<f64>,
@@ -513,7 +513,7 @@ pub struct ColorApplyOptions {
     pub other: Option<models::Color4>,
     /// The color space.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
     /// The numeric component operand for the color operation.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -524,7 +524,7 @@ pub struct ColorApplyOptions {
 
 impl ColorApplyOptions {
     /// Creates options with its required fields populated.
-    pub fn new(color: models::Color4, op: String) -> Self {
+    pub fn new(color: models::Color4, op: models::ColorApplyOp) -> Self {
         Self {
             color,
             op,
@@ -533,8 +533,8 @@ impl ColorApplyOptions {
     }
 }
 
-impl From<(models::Color4, String)> for ColorApplyOptions {
-    fn from(value: (models::Color4, String)) -> Self {
+impl From<(models::Color4, models::ColorApplyOp)> for ColorApplyOptions {
+    fn from(value: (models::Color4, models::ColorApplyOp)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -717,15 +717,15 @@ impl From<(f64, models::Color4)> for ColorFadeOutOptions {
 #[serde(rename_all = "camelCase")]
 pub struct ColorFromSpaceOptions {
     /// The color components in the source space.
-    pub value: Vec<f64>,
+    pub value: models::Vector4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorFromSpaceOptions {
     /// Creates options with its required fields populated.
-    pub fn new(value: Vec<f64>) -> Self {
+    pub fn new(value: models::Vector4) -> Self {
         Self {
             value,
             ..Self::default()
@@ -733,8 +733,8 @@ impl ColorFromSpaceOptions {
     }
 }
 
-impl From<Vec<f64>> for ColorFromSpaceOptions {
-    fn from(value: Vec<f64>) -> Self {
+impl From<models::Vector4> for ColorFromSpaceOptions {
+    fn from(value: models::Vector4) -> Self {
         Self {
             value,
             ..Self::default()
@@ -742,8 +742,8 @@ impl From<Vec<f64>> for ColorFromSpaceOptions {
     }
 }
 
-impl From<(Vec<f64>,)> for ColorFromSpaceOptions {
-    fn from(value: (Vec<f64>,)) -> Self {
+impl From<(models::Vector4,)> for ColorFromSpaceOptions {
+    fn from(value: (models::Vector4,)) -> Self {
         Self {
             value: value.0,
             ..Self::default()
@@ -768,7 +768,7 @@ pub struct ColorGradientChannelOptions {
     pub repeat: Option<bool>,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
     /// The range start.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
@@ -815,7 +815,7 @@ pub struct ColorGradientOptions {
     pub repeat: Option<bool>,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorGradientOptions {
@@ -933,7 +933,7 @@ pub struct ColorMixOptions {
     pub other: models::Color4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
     /// The mixing weight (default `0.5`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub weight: Option<f64>,
@@ -969,15 +969,15 @@ pub struct ColorOffsetChannelOptions {
     /// The color keyframe channel.
     pub channel: models::Channel2d,
     /// The per-component delta.
-    pub delta: Vec<f64>,
+    pub delta: models::Vector4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorOffsetChannelOptions {
     /// Creates options with its required fields populated.
-    pub fn new(channel: models::Channel2d, delta: Vec<f64>) -> Self {
+    pub fn new(channel: models::Channel2d, delta: models::Vector4) -> Self {
         Self {
             channel,
             delta,
@@ -986,8 +986,8 @@ impl ColorOffsetChannelOptions {
     }
 }
 
-impl From<(models::Channel2d, Vec<f64>)> for ColorOffsetChannelOptions {
-    fn from(value: (models::Channel2d, Vec<f64>)) -> Self {
+impl From<(models::Channel2d, models::Vector4)> for ColorOffsetChannelOptions {
+    fn from(value: (models::Channel2d, models::Vector4)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -1005,15 +1005,15 @@ pub struct ColorOffsetOptions {
     /// The input color.
     pub color: models::Color4,
     /// The per-component delta.
-    pub delta: Vec<f64>,
+    pub delta: models::Vector4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorOffsetOptions {
     /// Creates options with its required fields populated.
-    pub fn new(color: models::Color4, delta: Vec<f64>) -> Self {
+    pub fn new(color: models::Color4, delta: models::Vector4) -> Self {
         Self {
             color,
             delta,
@@ -1022,8 +1022,8 @@ impl ColorOffsetOptions {
     }
 }
 
-impl From<(models::Color4, Vec<f64>)> for ColorOffsetOptions {
-    fn from(value: (models::Color4, Vec<f64>)) -> Self {
+impl From<(models::Color4, models::Vector4)> for ColorOffsetOptions {
+    fn from(value: (models::Color4, models::Vector4)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -1070,16 +1070,16 @@ pub struct ColorRandomizeChannelOptions {
     pub channel: models::Channel2d,
     /// The maximum component offset.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub max: Option<Vec<f64>>,
+    pub max: Option<models::Vector4>,
     /// The minimum component offset.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub min: Option<Vec<f64>>,
+    pub min: Option<models::Vector4>,
     /// The deterministic randomization seed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub seed: Option<i32>,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorRandomizeChannelOptions {
@@ -1118,16 +1118,16 @@ pub struct ColorRandomizeOptions {
     pub color: models::Color4,
     /// The maximum component offset.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub max: Option<Vec<f64>>,
+    pub max: Option<models::Vector4>,
     /// The minimum component offset.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub min: Option<Vec<f64>>,
+    pub min: Option<models::Vector4>,
     /// The deterministic randomization seed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub seed: Option<i32>,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorRandomizeOptions {
@@ -1221,15 +1221,15 @@ pub struct ColorScaleChannelOptions {
     /// The color keyframe channel.
     pub channel: models::Channel2d,
     /// The per-component factor.
-    pub factor: Vec<f64>,
+    pub factor: models::Vector4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorScaleChannelOptions {
     /// Creates options with its required fields populated.
-    pub fn new(channel: models::Channel2d, factor: Vec<f64>) -> Self {
+    pub fn new(channel: models::Channel2d, factor: models::Vector4) -> Self {
         Self {
             channel,
             factor,
@@ -1238,8 +1238,8 @@ impl ColorScaleChannelOptions {
     }
 }
 
-impl From<(models::Channel2d, Vec<f64>)> for ColorScaleChannelOptions {
-    fn from(value: (models::Channel2d, Vec<f64>)) -> Self {
+impl From<(models::Channel2d, models::Vector4)> for ColorScaleChannelOptions {
+    fn from(value: (models::Channel2d, models::Vector4)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -1257,15 +1257,15 @@ pub struct ColorScaleOptions {
     /// The input color.
     pub color: models::Color4,
     /// The per-component factor.
-    pub factor: Vec<f64>,
+    pub factor: models::Vector4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorScaleOptions {
     /// Creates options with its required fields populated.
-    pub fn new(color: models::Color4, factor: Vec<f64>) -> Self {
+    pub fn new(color: models::Color4, factor: models::Vector4) -> Self {
         Self {
             color,
             factor,
@@ -1274,8 +1274,8 @@ impl ColorScaleOptions {
     }
 }
 
-impl From<(models::Color4, Vec<f64>)> for ColorScaleOptions {
-    fn from(value: (models::Color4, Vec<f64>)) -> Self {
+impl From<(models::Color4, models::Vector4)> for ColorScaleOptions {
+    fn from(value: (models::Color4, models::Vector4)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
@@ -1298,7 +1298,7 @@ pub struct ColorSetComponentOptions {
     pub value: f64,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorSetComponentOptions {
@@ -1335,7 +1335,7 @@ pub struct ColorShadeOptions {
     pub color: models::Color4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
     /// The shade weight (default `0.5`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub weight: Option<f64>,
@@ -1377,7 +1377,7 @@ pub struct ColorTintOptions {
     pub color: models::Color4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
     /// The tint weight (default `0.5`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub weight: Option<f64>,
@@ -1419,7 +1419,7 @@ pub struct ColorToSpaceOptions {
     pub color: models::Color4,
     /// The color space (default `rgb`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<models::ColorSpace>,
 }
 
 impl ColorToSpaceOptions {
@@ -1790,7 +1790,7 @@ pub struct CommandFlattenCommandsOptions {
     pub kind: Option<models::StoryboardCommandKind>,
     /// The flatten mode.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub mode: Option<String>,
+    pub mode: Option<models::FlattenMode>,
     /// The constant value when `mode` is `value`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -1905,41 +1905,40 @@ impl From<(Vec<models::StoryboardCommand>,)> for CommandMergeCommandsOptions {
     }
 }
 
-/// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+/// A sprite command with typed endpoint values.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandOptions {
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-    pub kind: String,
+    /// The command kind.
+    pub kind: models::CommandRequestKind,
     /// The command start time in milliseconds.
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
     /// The easing function.
     pub easing: models::Easing,
-    /// The start value (scalar, point or color).
+    /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<serde_json::Value>,
-    /// The end value (scalar, point or color).
+    pub start: Option<models::CommandValue>,
+    /// The typed end value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<serde_json::Value>,
+    pub end: Option<models::CommandValue>,
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<models::ParameterType>,
     /// An optional CSS-style cubic-bezier custom easing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cubic_bezier: Option<models::CubicBezierEasing>,
-    /// A typed end value (preferred over the legacy raw `end` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_value: Option<models::CommandValue>,
-    /// A typed start value (preferred over the legacy raw `start` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_value: Option<models::CommandValue>,
 }
 
 impl CommandOptions {
     /// Creates options with its required fields populated.
-    pub fn new(kind: String, start_time: f64, end_time: f64, easing: models::Easing) -> Self {
+    pub fn new(
+        kind: models::CommandRequestKind,
+        start_time: f64,
+        end_time: f64,
+        easing: models::Easing,
+    ) -> Self {
         Self {
             kind,
             start_time,
@@ -1950,8 +1949,8 @@ impl CommandOptions {
     }
 }
 
-impl From<(String, f64, f64, models::Easing)> for CommandOptions {
-    fn from(value: (String, f64, f64, models::Easing)) -> Self {
+impl From<(models::CommandRequestKind, f64, f64, models::Easing)> for CommandOptions {
+    fn from(value: (models::CommandRequestKind, f64, f64, models::Easing)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
@@ -3334,13 +3333,13 @@ pub struct EncodeVideoOptions {
     pub fps: f64,
     /// The video codec (default `libx264`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub codec: Option<String>,
+    pub codec: Option<models::VideoCodec>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub crf: Option<i32>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
+    pub pixel_format: Option<models::PixelFormat>,
 }
 
 impl EncodeVideoOptions {
@@ -3524,7 +3523,7 @@ pub struct ExtractFramesOptions {
     pub height: Option<i32>,
     /// The output pixel format (default `png` for frames).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
+    pub pixel_format: Option<models::PixelFormat>,
     /// The start time in seconds.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<f64>,
@@ -3675,7 +3674,7 @@ pub struct GeneratorContextOptions {
     pub base_name: Option<String>,
     /// The filesystem context (`native` or `memory`; default `native`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub filesystem: Option<String>,
+    pub filesystem: Option<models::FilesystemContext>,
     /// The storyboard height in pixels (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub height: Option<f64>,
@@ -3966,37 +3965,36 @@ impl GroupClearOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupCommandOptions {
-    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-    pub kind: String,
+    /// The command kind.
+    pub kind: models::CommandRequestKind,
     /// The command start time in milliseconds.
     pub start_time: f64,
     /// The command end time in milliseconds.
     pub end_time: f64,
     /// The easing function.
     pub easing: models::Easing,
-    /// The start value (scalar, point or color).
+    /// The typed start value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub start: Option<serde_json::Value>,
-    /// The end value (scalar, point or color).
+    pub start: Option<models::CommandValue>,
+    /// The typed end value (scalar, point, color or parameter).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub end: Option<serde_json::Value>,
+    pub end: Option<models::CommandValue>,
     /// The parameter kind for a `parameter` command.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub parameter: Option<models::ParameterType>,
     /// An optional CSS-style cubic-bezier custom easing.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub cubic_bezier: Option<models::CubicBezierEasing>,
-    /// A typed end value (preferred over the legacy raw `end` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub end_value: Option<models::CommandValue>,
-    /// A typed start value (preferred over the legacy raw `start` field).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub start_value: Option<models::CommandValue>,
 }
 
 impl GroupCommandOptions {
     /// Creates options with its required fields populated.
-    pub fn new(kind: String, start_time: f64, end_time: f64, easing: models::Easing) -> Self {
+    pub fn new(
+        kind: models::CommandRequestKind,
+        start_time: f64,
+        end_time: f64,
+        easing: models::Easing,
+    ) -> Self {
         Self {
             kind,
             start_time,
@@ -4007,8 +4005,8 @@ impl GroupCommandOptions {
     }
 }
 
-impl From<(String, f64, f64, models::Easing)> for GroupCommandOptions {
-    fn from(value: (String, f64, f64, models::Easing)) -> Self {
+impl From<(models::CommandRequestKind, f64, f64, models::Easing)> for GroupCommandOptions {
+    fn from(value: (models::CommandRequestKind, f64, f64, models::Easing)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
@@ -4407,7 +4405,7 @@ impl From<(models::Easing,)> for KeyframeEaseKeyframesOptions {
 pub struct KeyframeFlattenOptions {
     /// The channel axis.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub axis: Option<String>,
+    pub axis: Option<models::ChannelAxis>,
     /// The keyframe channel to transform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub channel: Option<models::Channel2d>,
@@ -4419,7 +4417,7 @@ pub struct KeyframeFlattenOptions {
     pub kind: Option<models::StoryboardCommandKind>,
     /// The flatten mode.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub mode: Option<String>,
+    pub mode: Option<models::FlattenMode>,
     /// The constant value when `mode` is `value`.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -4520,7 +4518,7 @@ impl From<(models::Channel2d,)> for KeyframeMergeKeyframesOptions {
 pub struct KeyframeMirrorOptions {
     /// The channel axis.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub axis: Option<String>,
+    pub axis: Option<models::ChannelAxis>,
     /// The keyframe channel to transform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub channel: Option<models::Channel2d>,
@@ -4607,7 +4605,7 @@ impl KeyframePulseOptions {
 pub struct KeyframeRandomizeOptions {
     /// The channel axis.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub axis: Option<String>,
+    pub axis: Option<models::ChannelAxis>,
     /// The keyframe channel to transform.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub channel: Option<models::Channel2d>,
@@ -4782,10 +4780,10 @@ pub struct KeyframeScatterOptions {
     pub count: Option<i32>,
     /// The maximum corner.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub max: Option<Vec<f64>>,
+    pub max: Option<models::Vector4>,
     /// The minimum corner.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub min: Option<Vec<f64>>,
+    pub min: Option<models::Vector4>,
     /// The deterministic randomization seed.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub seed: Option<i32>,
@@ -5227,41 +5225,2816 @@ impl From<(f64, f64, Vec<models::LoopSample>, f64)> for LoopDetectOptions {
     }
 }
 
-/// A stateless math operation: a function name plus its positional arguments.
+/// Return the absolute value.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct MathOptions {
-    /// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-    pub name: String,
-    /// The positional arguments (numbers, vectors, matrices, quaternions, ...).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub args: Option<Vec<serde_json::Value>>,
+pub struct MathAbsOptions {
+    /// The scalar operand.
+    pub value: f64,
 }
 
-impl MathOptions {
+impl MathAbsOptions {
     /// Creates options with its required fields populated.
-    pub fn new(name: String) -> Self {
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathAbsOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathAbsOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the arccosine in radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathAcosOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathAcosOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathAcosOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathAcosOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the arcsine in radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathAsinOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathAsinOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathAsinOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathAsinOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the four-quadrant arctangent of `y / x`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathAtan2Options {
+    /// The numerator (Y coordinate).
+    pub y: f64,
+    /// The denominator (X coordinate).
+    pub x: f64,
+}
+
+impl MathAtan2Options {
+    /// Creates options with its required fields populated.
+    pub fn new(y: f64, x: f64) -> Self {
+        Self { y, x }
+    }
+}
+
+impl From<(f64, f64)> for MathAtan2Options {
+    fn from(value: (f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
         Self {
-            name,
-            ..Self::default()
+            y: value0,
+            x: value1,
         }
     }
 }
 
-impl From<String> for MathOptions {
-    fn from(value: String) -> Self {
+/// Return the arctangent in radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathAtanOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathAtanOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathAtanOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathAtanOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the center point of a 2D bounding box.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathBoxCenterOptions {
+    /// The input box.
+    pub value: models::Box2,
+}
+
+impl MathBoxCenterOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Box2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Box2> for MathBoxCenterOptions {
+    fn from(value: models::Box2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Box2,)> for MathBoxCenterOptions {
+    fn from(value: (models::Box2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return whether a point lies inside or on a 2D bounding box.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathBoxContainsOptions {
+    /// The point to test.
+    pub point: models::Vector2,
+    /// The input box.
+    pub value: models::Box2,
+}
+
+impl MathBoxContainsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(point: models::Vector2, value: models::Box2) -> Self {
+        Self { point, value }
+    }
+}
+
+impl From<(models::Vector2, models::Box2)> for MathBoxContainsOptions {
+    fn from(value: (models::Vector2, models::Box2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
         Self {
-            name: value,
-            ..Self::default()
+            point: value0,
+            value: value1,
         }
     }
 }
 
-impl From<(String,)> for MathOptions {
-    fn from(value: (String,)) -> Self {
+/// Build a 2D bounding box from its center and size.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathBoxFromCenterSizeOptions {
+    /// The box center.
+    pub center: models::Vector2,
+    /// The box width and height.
+    pub size: models::Vector2,
+}
+
+impl MathBoxFromCenterSizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(center: models::Vector2, size: models::Vector2) -> Self {
+        Self { center, size }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathBoxFromCenterSizeOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
         Self {
-            name: value.0,
-            ..Self::default()
+            center: value0,
+            size: value1,
+        }
+    }
+}
+
+/// Return the width and height of a 2D bounding box as a vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathBoxSizeOptions {
+    /// The input box.
+    pub value: models::Box2,
+}
+
+impl MathBoxSizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Box2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Box2> for MathBoxSizeOptions {
+    fn from(value: models::Box2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Box2,)> for MathBoxSizeOptions {
+    fn from(value: (models::Box2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Round up to the nearest integer.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathCeilOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathCeilOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathCeilOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathCeilOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Clamp a value to the interval `0.0..=1.0`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathClamp01Options {
+    /// The value to clamp.
+    pub value: f64,
+}
+
+impl MathClamp01Options {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathClamp01Options {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathClamp01Options {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Clamp a value to the inclusive range `min..=max`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathClampOptions {
+    /// The value to clamp.
+    pub value: f64,
+    /// The lower bound.
+    pub min: f64,
+    /// The upper bound.
+    pub max: f64,
+}
+
+impl MathClampOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64, min: f64, max: f64) -> Self {
+        Self { value, min, max }
+    }
+}
+
+impl From<(f64, f64, f64)> for MathClampOptions {
+    fn from(value: (f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            value: value0,
+            min: value1,
+            max: value2,
+        }
+    }
+}
+
+/// Build a color from hue/saturation/brightness/alpha components.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorFromHsbOptions {
+    /// The hue in turns.
+    pub hue: f64,
+    /// The saturation.
+    pub saturation: f64,
+    /// The brightness.
+    pub brightness: f64,
+    /// The alpha.
+    pub alpha: f64,
+}
+
+impl MathColorFromHsbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(hue: f64, saturation: f64, brightness: f64, alpha: f64) -> Self {
+        Self {
+            hue,
+            saturation,
+            brightness,
+            alpha,
+        }
+    }
+}
+
+impl From<(f64, f64, f64, f64)> for MathColorFromHsbOptions {
+    fn from(value: (f64, f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        let value3 = value.3;
+        Self {
+            hue: value0,
+            saturation: value1,
+            brightness: value2,
+            alpha: value3,
+        }
+    }
+}
+
+/// Build a color from an HSL vector `[h, s, l, a]`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorFromHslOptions {
+    /// The hue/saturation/lightness/alpha vector.
+    pub hsl: models::Vector4,
+}
+
+impl MathColorFromHslOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(hsl: models::Vector4) -> Self {
+        Self { hsl }
+    }
+}
+
+impl From<models::Vector4> for MathColorFromHslOptions {
+    fn from(value: models::Vector4) -> Self {
+        Self { hsl: value }
+    }
+}
+
+impl From<(models::Vector4,)> for MathColorFromHslOptions {
+    fn from(value: (models::Vector4,)) -> Self {
+        Self { hsl: value.0 }
+    }
+}
+
+/// Linearly interpolate between two colors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorLerpOptions {
+    /// The color at `t = 0`.
+    pub a: models::Color4,
+    /// The color at `t = 1`.
+    pub b: models::Color4,
+    /// The interpolation factor.
+    pub t: f64,
+}
+
+impl MathColorLerpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Color4, b: models::Color4, t: f64) -> Self {
+        Self { a, b, t }
+    }
+}
+
+impl From<(models::Color4, models::Color4, f64)> for MathColorLerpOptions {
+    fn from(value: (models::Color4, models::Color4, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            a: value0,
+            b: value1,
+            t: value2,
+        }
+    }
+}
+
+/// Multiply a color RGB channels by a factor, preserving alpha.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorMultiplyRgbOptions {
+    /// The input color.
+    pub color: models::Color4,
+    /// The RGB multiplier.
+    pub factor: f64,
+}
+
+impl MathColorMultiplyRgbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(color: models::Color4, factor: f64) -> Self {
+        Self { color, factor }
+    }
+}
+
+impl From<(models::Color4, f64)> for MathColorMultiplyRgbOptions {
+    fn from(value: (models::Color4, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            color: value0,
+            factor: value1,
+        }
+    }
+}
+
+/// Return a named color from the OpenTK palette.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorNamedOptions {
+    /// The palette color name.
+    pub name: models::ColorName,
+}
+
+impl MathColorNamedOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(name: models::ColorName) -> Self {
+        Self { name }
+    }
+}
+
+impl From<models::ColorName> for MathColorNamedOptions {
+    fn from(value: models::ColorName) -> Self {
+        Self { name: value }
+    }
+}
+
+impl From<(models::ColorName,)> for MathColorNamedOptions {
+    fn from(value: (models::ColorName,)) -> Self {
+        Self { name: value.0 }
+    }
+}
+
+/// Convert a color to its HSL vector `[h, s, l, a]`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorToHslOptions {
+    /// The input color.
+    pub color: models::Color4,
+}
+
+impl MathColorToHslOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(color: models::Color4) -> Self {
+        Self { color }
+    }
+}
+
+impl From<models::Color4> for MathColorToHslOptions {
+    fn from(value: models::Color4) -> Self {
+        Self { color: value }
+    }
+}
+
+impl From<(models::Color4,)> for MathColorToHslOptions {
+    fn from(value: (models::Color4,)) -> Self {
+        Self { color: value.0 }
+    }
+}
+
+/// Convert a color to 8-bit RGBA channels.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathColorToRgba8Options {
+    /// The input color.
+    pub color: models::Color4,
+}
+
+impl MathColorToRgba8Options {
+    /// Creates options with its required fields populated.
+    pub fn new(color: models::Color4) -> Self {
+        Self { color }
+    }
+}
+
+impl From<models::Color4> for MathColorToRgba8Options {
+    fn from(value: models::Color4) -> Self {
+        Self { color: value }
+    }
+}
+
+impl From<(models::Color4,)> for MathColorToRgba8Options {
+    fn from(value: (models::Color4,)) -> Self {
+        Self { color: value.0 }
+    }
+}
+
+/// Return the cosine of an angle in radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathCosOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathCosOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathCosOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathCosOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Convert radians to degrees.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathDegreesOptions {
+    /// The angle in radians.
+    pub radians: f64,
+}
+
+impl MathDegreesOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(radians: f64) -> Self {
+        Self { radians }
+    }
+}
+
+impl From<f64> for MathDegreesOptions {
+    fn from(value: f64) -> Self {
+        Self { radians: value }
+    }
+}
+
+impl From<(f64,)> for MathDegreesOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { radians: value.0 }
+    }
+}
+
+/// Return `e` raised to the value.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathExpOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathExpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathExpOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathExpOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Round down to the nearest integer.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathFloorOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathFloorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathFloorOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathFloorOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the Euclidean distance from the origin to the point `(a, b)`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathHypotOptions {
+    /// The first leg.
+    pub a: f64,
+    /// The second leg.
+    pub b: f64,
+}
+
+impl MathHypotOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: f64, b: f64) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(f64, f64)> for MathHypotOptions {
+    fn from(value: (f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Linearly interpolate between two scalars by `t`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathLerpOptions {
+    /// The value at `t = 0`.
+    pub a: f64,
+    /// The value at `t = 1`.
+    pub b: f64,
+    /// The interpolation factor.
+    pub t: f64,
+}
+
+impl MathLerpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: f64, b: f64, t: f64) -> Self {
+        Self { a, b, t }
+    }
+}
+
+impl From<(f64, f64, f64)> for MathLerpOptions {
+    fn from(value: (f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            a: value0,
+            b: value1,
+            t: value2,
+        }
+    }
+}
+
+/// Return the base-10 logarithm.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathLog10Options {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathLog10Options {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathLog10Options {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathLog10Options {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the base-2 logarithm.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathLog2Options {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathLog2Options {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathLog2Options {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathLog2Options {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the natural logarithm.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathLogOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathLogOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathLogOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathLogOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Remap a value from one range to another.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMapRangeOptions {
+    /// The value to remap.
+    pub value: f64,
+    /// The input range start.
+    pub in_min: f64,
+    /// The input range end.
+    pub in_max: f64,
+    /// The output value at `inMin`.
+    pub out_min: f64,
+    /// The output value at `inMax`.
+    pub out_max: f64,
+}
+
+impl MathMapRangeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64, in_min: f64, in_max: f64, out_min: f64, out_max: f64) -> Self {
+        Self {
+            value,
+            in_min,
+            in_max,
+            out_min,
+            out_max,
+        }
+    }
+}
+
+impl From<(f64, f64, f64, f64, f64)> for MathMapRangeOptions {
+    fn from(value: (f64, f64, f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        let value3 = value.3;
+        let value4 = value.4;
+        Self {
+            value: value0,
+            in_min: value1,
+            in_max: value2,
+            out_min: value3,
+            out_max: value4,
+        }
+    }
+}
+
+/// Compute the determinant of a 4x4 matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixDeterminantOptions {
+    /// The input matrix.
+    pub value: models::Matrix4,
+}
+
+impl MathMatrixDeterminantOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Matrix4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Matrix4> for MathMatrixDeterminantOptions {
+    fn from(value: models::Matrix4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Matrix4,)> for MathMatrixDeterminantOptions {
+    fn from(value: (models::Matrix4,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixFromEulerOptions {
+    /// The X rotation in radians.
+    pub x: f64,
+    /// The Y rotation in radians.
+    pub y: f64,
+    /// The Z rotation in radians.
+    pub z: f64,
+}
+
+impl MathMatrixFromEulerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(x: f64, y: f64, z: f64) -> Self {
+        Self { x, y, z }
+    }
+}
+
+impl From<(f64, f64, f64)> for MathMatrixFromEulerOptions {
+    fn from(value: (f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            x: value0,
+            y: value1,
+            z: value2,
+        }
+    }
+}
+
+/// Convert a quaternion to a rotation matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixFromQuaternionOptions {
+    /// The quaternion to convert.
+    pub quaternion: models::Quaternion,
+}
+
+impl MathMatrixFromQuaternionOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(quaternion: models::Quaternion) -> Self {
+        Self { quaternion }
+    }
+}
+
+impl From<models::Quaternion> for MathMatrixFromQuaternionOptions {
+    fn from(value: models::Quaternion) -> Self {
+        Self { quaternion: value }
+    }
+}
+
+impl From<(models::Quaternion,)> for MathMatrixFromQuaternionOptions {
+    fn from(value: (models::Quaternion,)) -> Self {
+        Self {
+            quaternion: value.0,
+        }
+    }
+}
+
+/// Build a right-handed look-at view matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixLookAtOptions {
+    /// The eye position.
+    pub eye: models::Vector3,
+    /// The look-at target.
+    pub target: models::Vector3,
+    /// The up vector.
+    pub up: models::Vector3,
+}
+
+impl MathMatrixLookAtOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(eye: models::Vector3, target: models::Vector3, up: models::Vector3) -> Self {
+        Self { eye, target, up }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3, models::Vector3)> for MathMatrixLookAtOptions {
+    fn from(value: (models::Vector3, models::Vector3, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            eye: value0,
+            target: value1,
+            up: value2,
+        }
+    }
+}
+
+/// Multiply two 4x4 matrices.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixMultiplyOptions {
+    /// The left matrix.
+    pub a: models::Matrix4,
+    /// The right matrix.
+    pub b: models::Matrix4,
+}
+
+impl MathMatrixMultiplyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Matrix4, b: models::Matrix4) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Matrix4, models::Matrix4)> for MathMatrixMultiplyOptions {
+    fn from(value: (models::Matrix4, models::Matrix4)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Build a right-handed orthographic projection matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixOrthographicOptions {
+    /// The left clip plane.
+    pub left: f64,
+    /// The right clip plane.
+    pub right: f64,
+    /// The bottom clip plane.
+    pub bottom: f64,
+    /// The top clip plane.
+    pub top: f64,
+    /// The near clip distance.
+    pub near: f64,
+    /// The far clip distance.
+    pub far: f64,
+}
+
+impl MathMatrixOrthographicOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(left: f64, right: f64, bottom: f64, top: f64, near: f64, far: f64) -> Self {
+        Self {
+            left,
+            right,
+            bottom,
+            top,
+            near,
+            far,
+        }
+    }
+}
+
+impl From<(f64, f64, f64, f64, f64, f64)> for MathMatrixOrthographicOptions {
+    fn from(value: (f64, f64, f64, f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        let value3 = value.3;
+        let value4 = value.4;
+        let value5 = value.5;
+        Self {
+            left: value0,
+            right: value1,
+            bottom: value2,
+            top: value3,
+            near: value4,
+            far: value5,
+        }
+    }
+}
+
+/// Build a right-handed perspective projection matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixPerspectiveOptions {
+    /// The vertical field of view in radians.
+    pub fov_y: f64,
+    /// The aspect ratio (width / height).
+    pub aspect: f64,
+    /// The near clip distance.
+    pub near: f64,
+    /// The far clip distance.
+    pub far: f64,
+}
+
+impl MathMatrixPerspectiveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(fov_y: f64, aspect: f64, near: f64, far: f64) -> Self {
+        Self {
+            fov_y,
+            aspect,
+            near,
+            far,
+        }
+    }
+}
+
+impl From<(f64, f64, f64, f64)> for MathMatrixPerspectiveOptions {
+    fn from(value: (f64, f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        let value3 = value.3;
+        Self {
+            fov_y: value0,
+            aspect: value1,
+            near: value2,
+            far: value3,
+        }
+    }
+}
+
+/// Build a rotation matrix around the X axis (radians).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixRotationXOptions {
+    /// The rotation angle in radians.
+    pub angle: f64,
+}
+
+impl MathMatrixRotationXOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(angle: f64) -> Self {
+        Self { angle }
+    }
+}
+
+impl From<f64> for MathMatrixRotationXOptions {
+    fn from(value: f64) -> Self {
+        Self { angle: value }
+    }
+}
+
+impl From<(f64,)> for MathMatrixRotationXOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { angle: value.0 }
+    }
+}
+
+/// Build a rotation matrix around the Y axis (radians).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixRotationYOptions {
+    /// The rotation angle in radians.
+    pub angle: f64,
+}
+
+impl MathMatrixRotationYOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(angle: f64) -> Self {
+        Self { angle }
+    }
+}
+
+impl From<f64> for MathMatrixRotationYOptions {
+    fn from(value: f64) -> Self {
+        Self { angle: value }
+    }
+}
+
+impl From<(f64,)> for MathMatrixRotationYOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { angle: value.0 }
+    }
+}
+
+/// Build a rotation matrix around the Z axis (radians).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixRotationZOptions {
+    /// The rotation angle in radians.
+    pub angle: f64,
+}
+
+impl MathMatrixRotationZOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(angle: f64) -> Self {
+        Self { angle }
+    }
+}
+
+impl From<f64> for MathMatrixRotationZOptions {
+    fn from(value: f64) -> Self {
+        Self { angle: value }
+    }
+}
+
+impl From<(f64,)> for MathMatrixRotationZOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { angle: value.0 }
+    }
+}
+
+/// Build a scale matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixScaleOptions {
+    /// The per-axis scale.
+    pub scale: models::Vector3,
+}
+
+impl MathMatrixScaleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(scale: models::Vector3) -> Self {
+        Self { scale }
+    }
+}
+
+impl From<models::Vector3> for MathMatrixScaleOptions {
+    fn from(value: models::Vector3) -> Self {
+        Self { scale: value }
+    }
+}
+
+impl From<(models::Vector3,)> for MathMatrixScaleOptions {
+    fn from(value: (models::Vector3,)) -> Self {
+        Self { scale: value.0 }
+    }
+}
+
+/// Project a 3D point through a 4x4 matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixTransformPointOptions {
+    /// The transform matrix.
+    pub matrix: models::Matrix4,
+    /// The point to transform.
+    pub point: models::Vector3,
+}
+
+impl MathMatrixTransformPointOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(matrix: models::Matrix4, point: models::Vector3) -> Self {
+        Self { matrix, point }
+    }
+}
+
+impl From<(models::Matrix4, models::Vector3)> for MathMatrixTransformPointOptions {
+    fn from(value: (models::Matrix4, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            matrix: value0,
+            point: value1,
+        }
+    }
+}
+
+/// Transform a 4D vector by a 4x4 matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixTransformVectorOptions {
+    /// The transform matrix.
+    pub matrix: models::Matrix4,
+    /// The vector to transform.
+    pub vector: models::Vector4,
+}
+
+impl MathMatrixTransformVectorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(matrix: models::Matrix4, vector: models::Vector4) -> Self {
+        Self { matrix, vector }
+    }
+}
+
+impl From<(models::Matrix4, models::Vector4)> for MathMatrixTransformVectorOptions {
+    fn from(value: (models::Matrix4, models::Vector4)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            matrix: value0,
+            vector: value1,
+        }
+    }
+}
+
+/// Build a translation matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixTranslationOptions {
+    /// The translation vector.
+    pub translation: models::Vector3,
+}
+
+impl MathMatrixTranslationOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(translation: models::Vector3) -> Self {
+        Self { translation }
+    }
+}
+
+impl From<models::Vector3> for MathMatrixTranslationOptions {
+    fn from(value: models::Vector3) -> Self {
+        Self { translation: value }
+    }
+}
+
+impl From<(models::Vector3,)> for MathMatrixTranslationOptions {
+    fn from(value: (models::Vector3,)) -> Self {
+        Self {
+            translation: value.0,
+        }
+    }
+}
+
+/// Transpose a 4x4 matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMatrixTransposeOptions {
+    /// The matrix to transpose.
+    pub value: models::Matrix4,
+}
+
+impl MathMatrixTransposeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Matrix4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Matrix4> for MathMatrixTransposeOptions {
+    fn from(value: models::Matrix4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Matrix4,)> for MathMatrixTransposeOptions {
+    fn from(value: (models::Matrix4,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the larger of two scalars.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMaxOptions {
+    /// The first scalar operand.
+    pub a: f64,
+    /// The second scalar operand.
+    pub b: f64,
+}
+
+impl MathMaxOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: f64, b: f64) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(f64, f64)> for MathMaxOptions {
+    fn from(value: (f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the smaller of two scalars.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathMinOptions {
+    /// The first scalar operand.
+    pub a: f64,
+    /// The second scalar operand.
+    pub b: f64,
+}
+
+impl MathMinOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: f64, b: f64) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(f64, f64)> for MathMinOptions {
+    fn from(value: (f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Raise `a` to the power `b`.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathPowOptions {
+    /// The base.
+    pub a: f64,
+    /// The exponent.
+    pub b: f64,
+}
+
+impl MathPowOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: f64, b: f64) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(f64, f64)> for MathPowOptions {
+    fn from(value: (f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the conjugate of a quaternion.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionConjugateOptions {
+    /// The input quaternion.
+    pub quaternion: models::Quaternion,
+}
+
+impl MathQuaternionConjugateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(quaternion: models::Quaternion) -> Self {
+        Self { quaternion }
+    }
+}
+
+impl From<models::Quaternion> for MathQuaternionConjugateOptions {
+    fn from(value: models::Quaternion) -> Self {
+        Self { quaternion: value }
+    }
+}
+
+impl From<(models::Quaternion,)> for MathQuaternionConjugateOptions {
+    fn from(value: (models::Quaternion,)) -> Self {
+        Self {
+            quaternion: value.0,
+        }
+    }
+}
+
+/// Compute the dot product of two quaternions.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionDotOptions {
+    /// The first quaternion.
+    pub a: models::Quaternion,
+    /// The second quaternion.
+    pub b: models::Quaternion,
+}
+
+impl MathQuaternionDotOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Quaternion, b: models::Quaternion) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Quaternion, models::Quaternion)> for MathQuaternionDotOptions {
+    fn from(value: (models::Quaternion, models::Quaternion)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Build a quaternion from an axis and an angle (radians).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionFromAxisAngleOptions {
+    /// The rotation axis.
+    pub axis: models::Vector3,
+    /// The rotation angle in radians.
+    pub angle: f64,
+}
+
+impl MathQuaternionFromAxisAngleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(axis: models::Vector3, angle: f64) -> Self {
+        Self { axis, angle }
+    }
+}
+
+impl From<(models::Vector3, f64)> for MathQuaternionFromAxisAngleOptions {
+    fn from(value: (models::Vector3, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            axis: value0,
+            angle: value1,
+        }
+    }
+}
+
+/// Build a quaternion from intrinsic XYZ Euler angles (radians).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionFromEulerOptions {
+    /// The X rotation in radians.
+    pub x: f64,
+    /// The Y rotation in radians.
+    pub y: f64,
+    /// The Z rotation in radians.
+    pub z: f64,
+}
+
+impl MathQuaternionFromEulerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(x: f64, y: f64, z: f64) -> Self {
+        Self { x, y, z }
+    }
+}
+
+impl From<(f64, f64, f64)> for MathQuaternionFromEulerOptions {
+    fn from(value: (f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            x: value0,
+            y: value1,
+            z: value2,
+        }
+    }
+}
+
+/// Return the length of a quaternion.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionLengthOptions {
+    /// The input quaternion.
+    pub quaternion: models::Quaternion,
+}
+
+impl MathQuaternionLengthOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(quaternion: models::Quaternion) -> Self {
+        Self { quaternion }
+    }
+}
+
+impl From<models::Quaternion> for MathQuaternionLengthOptions {
+    fn from(value: models::Quaternion) -> Self {
+        Self { quaternion: value }
+    }
+}
+
+impl From<(models::Quaternion,)> for MathQuaternionLengthOptions {
+    fn from(value: (models::Quaternion,)) -> Self {
+        Self {
+            quaternion: value.0,
+        }
+    }
+}
+
+/// Multiply two quaternions.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionMultiplyOptions {
+    /// The left quaternion.
+    pub a: models::Quaternion,
+    /// The right quaternion.
+    pub b: models::Quaternion,
+}
+
+impl MathQuaternionMultiplyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Quaternion, b: models::Quaternion) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Quaternion, models::Quaternion)> for MathQuaternionMultiplyOptions {
+    fn from(value: (models::Quaternion, models::Quaternion)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Normalize a quaternion to unit length.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionNormalizeOptions {
+    /// The quaternion to normalize.
+    pub quaternion: models::Quaternion,
+}
+
+impl MathQuaternionNormalizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(quaternion: models::Quaternion) -> Self {
+        Self { quaternion }
+    }
+}
+
+impl From<models::Quaternion> for MathQuaternionNormalizeOptions {
+    fn from(value: models::Quaternion) -> Self {
+        Self { quaternion: value }
+    }
+}
+
+impl From<(models::Quaternion,)> for MathQuaternionNormalizeOptions {
+    fn from(value: (models::Quaternion,)) -> Self {
+        Self {
+            quaternion: value.0,
+        }
+    }
+}
+
+/// Rotate a 3D vector by a quaternion.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionRotateVectorOptions {
+    /// The rotation quaternion.
+    pub quaternion: models::Quaternion,
+    /// The vector to rotate.
+    pub vector: models::Vector3,
+}
+
+impl MathQuaternionRotateVectorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(quaternion: models::Quaternion, vector: models::Vector3) -> Self {
+        Self { quaternion, vector }
+    }
+}
+
+impl From<(models::Quaternion, models::Vector3)> for MathQuaternionRotateVectorOptions {
+    fn from(value: (models::Quaternion, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            quaternion: value0,
+            vector: value1,
+        }
+    }
+}
+
+/// Spherically interpolate between two quaternions.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionSlerpOptions {
+    /// The quaternion at `t = 0`.
+    pub a: models::Quaternion,
+    /// The quaternion at `t = 1`.
+    pub b: models::Quaternion,
+    /// The interpolation factor.
+    pub t: f64,
+}
+
+impl MathQuaternionSlerpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Quaternion, b: models::Quaternion, t: f64) -> Self {
+        Self { a, b, t }
+    }
+}
+
+impl From<(models::Quaternion, models::Quaternion, f64)> for MathQuaternionSlerpOptions {
+    fn from(value: (models::Quaternion, models::Quaternion, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            a: value0,
+            b: value1,
+            t: value2,
+        }
+    }
+}
+
+/// Convert a quaternion to a rotation matrix.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathQuaternionToMatrixOptions {
+    /// The quaternion to convert.
+    pub quaternion: models::Quaternion,
+}
+
+impl MathQuaternionToMatrixOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(quaternion: models::Quaternion) -> Self {
+        Self { quaternion }
+    }
+}
+
+impl From<models::Quaternion> for MathQuaternionToMatrixOptions {
+    fn from(value: models::Quaternion) -> Self {
+        Self { quaternion: value }
+    }
+}
+
+impl From<(models::Quaternion,)> for MathQuaternionToMatrixOptions {
+    fn from(value: (models::Quaternion,)) -> Self {
+        Self {
+            quaternion: value.0,
+        }
+    }
+}
+
+/// Convert degrees to radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathRadiansOptions {
+    /// The angle in degrees.
+    pub degrees: f64,
+}
+
+impl MathRadiansOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(degrees: f64) -> Self {
+        Self { degrees }
+    }
+}
+
+impl From<f64> for MathRadiansOptions {
+    fn from(value: f64) -> Self {
+        Self { degrees: value }
+    }
+}
+
+impl From<(f64,)> for MathRadiansOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { degrees: value.0 }
+    }
+}
+
+/// Round to the nearest integer.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathRoundOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathRoundOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathRoundOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathRoundOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Round a value to the requested number of decimal digits.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathRoundToOptions {
+    /// The value to round.
+    pub value: f64,
+    /// The number of decimal places.
+    pub digits: i32,
+}
+
+impl MathRoundToOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64, digits: i32) -> Self {
+        Self { value, digits }
+    }
+}
+
+impl From<(f64, i32)> for MathRoundToOptions {
+    fn from(value: (f64, i32)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            value: value0,
+            digits: value1,
+        }
+    }
+}
+
+/// Return the sign of a value (`-1`, `0` or `1`).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathSignOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathSignOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathSignOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathSignOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the sine of an angle in radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathSinOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathSinOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathSinOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathSinOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Evaluate a smooth Hermite interpolation between two edges.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathSmoothstepOptions {
+    /// The lower edge.
+    pub edge0: f64,
+    /// The upper edge.
+    pub edge1: f64,
+    /// The sample point.
+    pub x: f64,
+}
+
+impl MathSmoothstepOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(edge0: f64, edge1: f64, x: f64) -> Self {
+        Self { edge0, edge1, x }
+    }
+}
+
+impl From<(f64, f64, f64)> for MathSmoothstepOptions {
+    fn from(value: (f64, f64, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            edge0: value0,
+            edge1: value1,
+            x: value2,
+        }
+    }
+}
+
+/// Return the square root.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathSqrtOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathSqrtOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathSqrtOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathSqrtOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the tangent of an angle in radians.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathTanOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathTanOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathTanOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathTanOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Truncate toward zero.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathTruncOptions {
+    /// The scalar operand.
+    pub value: f64,
+}
+
+impl MathTruncOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<f64> for MathTruncOptions {
+    fn from(value: f64) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(f64,)> for MathTruncOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Add two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2AddOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2AddOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2AddOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the distance between two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2DistanceOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2DistanceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2DistanceOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Compute the dot product of two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2DotOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2DotOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2DotOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the length of a 2D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2LengthOptions {
+    /// The input vector.
+    pub value: models::Vector2,
+}
+
+impl MathVec2LengthOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector2> for MathVec2LengthOptions {
+    fn from(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector2,)> for MathVec2LengthOptions {
+    fn from(value: (models::Vector2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return the squared length of a 2D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2LengthSquaredOptions {
+    /// The input vector.
+    pub value: models::Vector2,
+}
+
+impl MathVec2LengthSquaredOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector2> for MathVec2LengthSquaredOptions {
+    fn from(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector2,)> for MathVec2LengthSquaredOptions {
+    fn from(value: (models::Vector2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Linearly interpolate between two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2LerpOptions {
+    /// The vector at `t = 0`.
+    pub a: models::Vector2,
+    /// The vector at `t = 1`.
+    pub b: models::Vector2,
+    /// The interpolation factor.
+    pub t: f64,
+}
+
+impl MathVec2LerpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2, t: f64) -> Self {
+        Self { a, b, t }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2, f64)> for MathVec2LerpOptions {
+    fn from(value: (models::Vector2, models::Vector2, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            a: value0,
+            b: value1,
+            t: value2,
+        }
+    }
+}
+
+/// Return the component-wise maximum of two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2MaxOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2MaxOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2MaxOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the component-wise minimum of two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2MinOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2MinOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2MinOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Multiply two 2D vectors component-wise.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2MultiplyOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2MultiplyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2MultiplyOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Negate a 2D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2NegateOptions {
+    /// The vector to negate.
+    pub value: models::Vector2,
+}
+
+impl MathVec2NegateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector2> for MathVec2NegateOptions {
+    fn from(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector2,)> for MathVec2NegateOptions {
+    fn from(value: (models::Vector2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Normalize a 2D vector to unit length.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2NormalizeOptions {
+    /// The vector to normalize.
+    pub value: models::Vector2,
+}
+
+impl MathVec2NormalizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector2> for MathVec2NormalizeOptions {
+    fn from(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector2,)> for MathVec2NormalizeOptions {
+    fn from(value: (models::Vector2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Return a 2D vector rotated 90 degrees counter-clockwise.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2PerpendicularOptions {
+    /// The input vector.
+    pub value: models::Vector2,
+}
+
+impl MathVec2PerpendicularOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector2> for MathVec2PerpendicularOptions {
+    fn from(value: models::Vector2) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector2,)> for MathVec2PerpendicularOptions {
+    fn from(value: (models::Vector2,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Reflect a 2D vector about a normal.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2ReflectOptions {
+    /// The vector to reflect.
+    pub vector: models::Vector2,
+    /// The reflection normal.
+    pub normal: models::Vector2,
+}
+
+impl MathVec2ReflectOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(vector: models::Vector2, normal: models::Vector2) -> Self {
+        Self { vector, normal }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2ReflectOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            vector: value0,
+            normal: value1,
+        }
+    }
+}
+
+/// Scale a 2D vector by a scalar.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2ScaleOptions {
+    /// The vector to scale.
+    pub value: models::Vector2,
+    /// The scale factor.
+    pub factor: f64,
+}
+
+impl MathVec2ScaleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector2, factor: f64) -> Self {
+        Self { value, factor }
+    }
+}
+
+impl From<(models::Vector2, f64)> for MathVec2ScaleOptions {
+    fn from(value: (models::Vector2, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            value: value0,
+            factor: value1,
+        }
+    }
+}
+
+/// Subtract two 2D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec2SubtractOptions {
+    /// The first 2D vector.
+    pub a: models::Vector2,
+    /// The second 2D vector.
+    pub b: models::Vector2,
+}
+
+impl MathVec2SubtractOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector2, b: models::Vector2) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector2, models::Vector2)> for MathVec2SubtractOptions {
+    fn from(value: (models::Vector2, models::Vector2)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Add two 3D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3AddOptions {
+    /// The first 3D vector.
+    pub a: models::Vector3,
+    /// The second 3D vector.
+    pub b: models::Vector3,
+}
+
+impl MathVec3AddOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector3, b: models::Vector3) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3)> for MathVec3AddOptions {
+    fn from(value: (models::Vector3, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Compute the cross product of two 3D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3CrossOptions {
+    /// The first 3D vector.
+    pub a: models::Vector3,
+    /// The second 3D vector.
+    pub b: models::Vector3,
+}
+
+impl MathVec3CrossOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector3, b: models::Vector3) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3)> for MathVec3CrossOptions {
+    fn from(value: (models::Vector3, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Compute the dot product of two 3D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3DotOptions {
+    /// The first 3D vector.
+    pub a: models::Vector3,
+    /// The second 3D vector.
+    pub b: models::Vector3,
+}
+
+impl MathVec3DotOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector3, b: models::Vector3) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3)> for MathVec3DotOptions {
+    fn from(value: (models::Vector3, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the length of a 3D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3LengthOptions {
+    /// The input vector.
+    pub value: models::Vector3,
+}
+
+impl MathVec3LengthOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector3> for MathVec3LengthOptions {
+    fn from(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector3,)> for MathVec3LengthOptions {
+    fn from(value: (models::Vector3,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Linearly interpolate between two 3D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3LerpOptions {
+    /// The vector at `t = 0`.
+    pub a: models::Vector3,
+    /// The vector at `t = 1`.
+    pub b: models::Vector3,
+    /// The interpolation factor.
+    pub t: f64,
+}
+
+impl MathVec3LerpOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector3, b: models::Vector3, t: f64) -> Self {
+        Self { a, b, t }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3, f64)> for MathVec3LerpOptions {
+    fn from(value: (models::Vector3, models::Vector3, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            a: value0,
+            b: value1,
+            t: value2,
+        }
+    }
+}
+
+/// Multiply two 3D vectors component-wise.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3MultiplyOptions {
+    /// The first 3D vector.
+    pub a: models::Vector3,
+    /// The second 3D vector.
+    pub b: models::Vector3,
+}
+
+impl MathVec3MultiplyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector3, b: models::Vector3) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3)> for MathVec3MultiplyOptions {
+    fn from(value: (models::Vector3, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Negate a 3D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3NegateOptions {
+    /// The vector to negate.
+    pub value: models::Vector3,
+}
+
+impl MathVec3NegateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector3> for MathVec3NegateOptions {
+    fn from(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector3,)> for MathVec3NegateOptions {
+    fn from(value: (models::Vector3,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Normalize a 3D vector to unit length.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3NormalizeOptions {
+    /// The vector to normalize.
+    pub value: models::Vector3,
+}
+
+impl MathVec3NormalizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector3> for MathVec3NormalizeOptions {
+    fn from(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector3,)> for MathVec3NormalizeOptions {
+    fn from(value: (models::Vector3,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Scale a 3D vector by a scalar.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3ScaleOptions {
+    /// The vector to scale.
+    pub value: models::Vector3,
+    /// The scale factor.
+    pub factor: f64,
+}
+
+impl MathVec3ScaleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector3, factor: f64) -> Self {
+        Self { value, factor }
+    }
+}
+
+impl From<(models::Vector3, f64)> for MathVec3ScaleOptions {
+    fn from(value: (models::Vector3, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            value: value0,
+            factor: value1,
+        }
+    }
+}
+
+/// Subtract two 3D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3SubtractOptions {
+    /// The first 3D vector.
+    pub a: models::Vector3,
+    /// The second 3D vector.
+    pub b: models::Vector3,
+}
+
+impl MathVec3SubtractOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector3, b: models::Vector3) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector3, models::Vector3)> for MathVec3SubtractOptions {
+    fn from(value: (models::Vector3, models::Vector3)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the XY components of a 3D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec3XyOptions {
+    /// The input vector.
+    pub value: models::Vector3,
+}
+
+impl MathVec3XyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector3> for MathVec3XyOptions {
+    fn from(value: models::Vector3) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector3,)> for MathVec3XyOptions {
+    fn from(value: (models::Vector3,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Add two 4D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec4AddOptions {
+    /// The first 4D vector.
+    pub a: models::Vector4,
+    /// The second 4D vector.
+    pub b: models::Vector4,
+}
+
+impl MathVec4AddOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector4, b: models::Vector4) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector4, models::Vector4)> for MathVec4AddOptions {
+    fn from(value: (models::Vector4, models::Vector4)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Compute the dot product of two 4D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec4DotOptions {
+    /// The first 4D vector.
+    pub a: models::Vector4,
+    /// The second 4D vector.
+    pub b: models::Vector4,
+}
+
+impl MathVec4DotOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector4, b: models::Vector4) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector4, models::Vector4)> for MathVec4DotOptions {
+    fn from(value: (models::Vector4, models::Vector4)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
+        }
+    }
+}
+
+/// Return the length of a 4D vector.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec4LengthOptions {
+    /// The input vector.
+    pub value: models::Vector4,
+}
+
+impl MathVec4LengthOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector4> for MathVec4LengthOptions {
+    fn from(value: models::Vector4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector4,)> for MathVec4LengthOptions {
+    fn from(value: (models::Vector4,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Normalize a 4D vector to unit length.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec4NormalizeOptions {
+    /// The vector to normalize.
+    pub value: models::Vector4,
+}
+
+impl MathVec4NormalizeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<models::Vector4> for MathVec4NormalizeOptions {
+    fn from(value: models::Vector4) -> Self {
+        Self { value }
+    }
+}
+
+impl From<(models::Vector4,)> for MathVec4NormalizeOptions {
+    fn from(value: (models::Vector4,)) -> Self {
+        Self { value: value.0 }
+    }
+}
+
+/// Scale a 4D vector by a scalar.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec4ScaleOptions {
+    /// The vector to scale.
+    pub value: models::Vector4,
+    /// The scale factor.
+    pub factor: f64,
+}
+
+impl MathVec4ScaleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(value: models::Vector4, factor: f64) -> Self {
+        Self { value, factor }
+    }
+}
+
+impl From<(models::Vector4, f64)> for MathVec4ScaleOptions {
+    fn from(value: (models::Vector4, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            value: value0,
+            factor: value1,
+        }
+    }
+}
+
+/// Subtract two 4D vectors.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct MathVec4SubtractOptions {
+    /// The first 4D vector.
+    pub a: models::Vector4,
+    /// The second 4D vector.
+    pub b: models::Vector4,
+}
+
+impl MathVec4SubtractOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(a: models::Vector4, b: models::Vector4) -> Self {
+        Self { a, b }
+    }
+}
+
+impl From<(models::Vector4, models::Vector4)> for MathVec4SubtractOptions {
+    fn from(value: (models::Vector4, models::Vector4)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            a: value0,
+            b: value1,
         }
     }
 }
@@ -6806,7 +9579,7 @@ pub struct StoryboardVideoOptions {
     pub fps: Option<f64>,
     /// The output pixel format (default `yuv420p`).
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub pixel_format: Option<String>,
+    pub pixel_format: Option<models::PixelFormat>,
     /// The storyboard playfield width (default `640`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub resolution_x: Option<f64>,
@@ -9632,16 +12405,6 @@ impl Core {
         )
     }
 
-    /// Evaluate a scalar or vector math operation through the stateless math surface.
-    pub fn math(options: impl Into<MathOptions>) -> Result<models::MathResult, Error> {
-        let options: MathOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Core.math"));
-        }
-        crate::client::call::<models::MathResult>(request)
-    }
-
     /// Return the native osbTK engine version string.
     pub fn version() -> Result<String, Error> {
         crate::Client::version()
@@ -10773,6 +13536,1615 @@ impl Loop {
             map.insert("op".to_string(), json!("Loop.detect"));
         }
         crate::client::call::<models::LoopDetectResult>(request)
+    }
+}
+
+/// The stateless osb_client `Math` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Math;
+
+impl Math {
+    /// The multiplier converting degrees to radians (PI / 180).
+    pub const DEGREES_TO_RADIANS: f64 = 0.017453292519943295;
+
+    /// Euler's number, the base of the natural logarithm.
+    pub const E: f64 = std::f64::consts::E;
+
+    /// The ratio of a circle's circumference to its diameter.
+    pub const PI: f64 = std::f64::consts::PI;
+
+    /// A right angle in radians (PI / 2).
+    pub const PI_OVER_2: f64 = std::f64::consts::FRAC_PI_2;
+
+    /// The multiplier converting radians to degrees (180 / PI).
+    pub const RADIANS_TO_DEGREES: f64 = 57.29577951308232;
+
+    /// A full turn in radians (2 * PI).
+    pub const TWO_PI: f64 = std::f64::consts::TAU;
+
+    /// Return the absolute value.
+    pub fn abs(options: impl Into<MathAbsOptions>) -> Result<f64, Error> {
+        let options: MathAbsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.abs"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the arccosine in radians.
+    pub fn acos(options: impl Into<MathAcosOptions>) -> Result<f64, Error> {
+        let options: MathAcosOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.acos"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the arcsine in radians.
+    pub fn asin(options: impl Into<MathAsinOptions>) -> Result<f64, Error> {
+        let options: MathAsinOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.asin"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the arctangent in radians.
+    pub fn atan(options: impl Into<MathAtanOptions>) -> Result<f64, Error> {
+        let options: MathAtanOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.atan"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the four-quadrant arctangent of `y / x`.
+    pub fn atan2(options: impl Into<MathAtan2Options>) -> Result<f64, Error> {
+        let options: MathAtan2Options = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.atan2"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the center point of a 2D bounding box.
+    pub fn box_center(options: impl Into<MathBoxCenterOptions>) -> Result<models::Vector2, Error> {
+        let options: MathBoxCenterOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.boxCenter"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return whether a point lies inside or on a 2D bounding box.
+    pub fn box_contains(options: impl Into<MathBoxContainsOptions>) -> Result<bool, Error> {
+        let options: MathBoxContainsOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.boxContains"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Build a 2D bounding box from its center and size.
+    pub fn box_from_center_size(
+        options: impl Into<MathBoxFromCenterSizeOptions>,
+    ) -> Result<models::Box2, Error> {
+        let options: MathBoxFromCenterSizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.boxFromCenterSize"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Box2>(value)?)
+    }
+
+    /// Return the width and height of a 2D bounding box as a vector.
+    pub fn box_size(options: impl Into<MathBoxSizeOptions>) -> Result<models::Vector2, Error> {
+        let options: MathBoxSizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.boxSize"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Round up to the nearest integer.
+    pub fn ceil(options: impl Into<MathCeilOptions>) -> Result<f64, Error> {
+        let options: MathCeilOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.ceil"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Clamp a value to the inclusive range `min..=max`.
+    pub fn clamp(options: impl Into<MathClampOptions>) -> Result<f64, Error> {
+        let options: MathClampOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.clamp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Clamp a value to the interval `0.0..=1.0`.
+    pub fn clamp01(options: impl Into<MathClamp01Options>) -> Result<f64, Error> {
+        let options: MathClamp01Options = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.clamp01"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Build a color from hue/saturation/brightness/alpha components.
+    pub fn color_from_hsb(
+        options: impl Into<MathColorFromHsbOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: MathColorFromHsbOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorFromHsb"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Build a color from an HSL vector `[h, s, l, a]`.
+    pub fn color_from_hsl(
+        options: impl Into<MathColorFromHslOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: MathColorFromHslOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorFromHsl"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Linearly interpolate between two colors.
+    pub fn color_lerp(options: impl Into<MathColorLerpOptions>) -> Result<models::Color4, Error> {
+        let options: MathColorLerpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorLerp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Multiply a color RGB channels by a factor, preserving alpha.
+    pub fn color_multiply_rgb(
+        options: impl Into<MathColorMultiplyRgbOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: MathColorMultiplyRgbOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorMultiplyRgb"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Return a named color from the OpenTK palette.
+    pub fn color_named(options: impl Into<MathColorNamedOptions>) -> Result<models::Color4, Error> {
+        let options: MathColorNamedOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorNamed"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Convert a color to its HSL vector `[h, s, l, a]`.
+    pub fn color_to_hsl(
+        options: impl Into<MathColorToHslOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: MathColorToHslOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorToHsl"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Convert a color to 8-bit RGBA channels.
+    pub fn color_to_rgba8(
+        options: impl Into<MathColorToRgba8Options>,
+    ) -> Result<models::RgbaColor, Error> {
+        let options: MathColorToRgba8Options = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.colorToRgba8"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::RgbaColor>(value)?)
+    }
+
+    /// Return the cosine of an angle in radians.
+    pub fn cos(options: impl Into<MathCosOptions>) -> Result<f64, Error> {
+        let options: MathCosOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.cos"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Convert radians to degrees.
+    pub fn degrees(options: impl Into<MathDegreesOptions>) -> Result<f64, Error> {
+        let options: MathDegreesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.degrees"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return `e` raised to the value.
+    pub fn exp(options: impl Into<MathExpOptions>) -> Result<f64, Error> {
+        let options: MathExpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.exp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Round down to the nearest integer.
+    pub fn floor(options: impl Into<MathFloorOptions>) -> Result<f64, Error> {
+        let options: MathFloorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.floor"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the Euclidean distance from the origin to the point `(a, b)`.
+    pub fn hypot(options: impl Into<MathHypotOptions>) -> Result<f64, Error> {
+        let options: MathHypotOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.hypot"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Linearly interpolate between two scalars by `t`.
+    pub fn lerp(options: impl Into<MathLerpOptions>) -> Result<f64, Error> {
+        let options: MathLerpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.lerp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the natural logarithm.
+    pub fn log(options: impl Into<MathLogOptions>) -> Result<f64, Error> {
+        let options: MathLogOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.log"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the base-10 logarithm.
+    pub fn log10(options: impl Into<MathLog10Options>) -> Result<f64, Error> {
+        let options: MathLog10Options = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.log10"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the base-2 logarithm.
+    pub fn log2(options: impl Into<MathLog2Options>) -> Result<f64, Error> {
+        let options: MathLog2Options = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.log2"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Remap a value from one range to another.
+    pub fn map_range(options: impl Into<MathMapRangeOptions>) -> Result<f64, Error> {
+        let options: MathMapRangeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.mapRange"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Compute the determinant of a 4x4 matrix.
+    pub fn matrix_determinant(
+        options: impl Into<MathMatrixDeterminantOptions>,
+    ) -> Result<f64, Error> {
+        let options: MathMatrixDeterminantOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixDeterminant"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
+    pub fn matrix_from_euler(
+        options: impl Into<MathMatrixFromEulerOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixFromEulerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixFromEuler"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Convert a quaternion to a rotation matrix.
+    pub fn matrix_from_quaternion(
+        options: impl Into<MathMatrixFromQuaternionOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixFromQuaternionOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixFromQuaternion"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Return the 4x4 identity matrix.
+    pub fn matrix_identity() -> Result<models::Matrix4, Error> {
+        let request = json!({ "op": "Math.matrixIdentity" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a right-handed look-at view matrix.
+    pub fn matrix_look_at(
+        options: impl Into<MathMatrixLookAtOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixLookAtOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixLookAt"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Multiply two 4x4 matrices.
+    pub fn matrix_multiply(
+        options: impl Into<MathMatrixMultiplyOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixMultiplyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixMultiply"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a right-handed orthographic projection matrix.
+    pub fn matrix_orthographic(
+        options: impl Into<MathMatrixOrthographicOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixOrthographicOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixOrthographic"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a right-handed perspective projection matrix.
+    pub fn matrix_perspective(
+        options: impl Into<MathMatrixPerspectiveOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixPerspectiveOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixPerspective"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a rotation matrix around the X axis (radians).
+    pub fn matrix_rotation_x(
+        options: impl Into<MathMatrixRotationXOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixRotationXOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixRotationX"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a rotation matrix around the Y axis (radians).
+    pub fn matrix_rotation_y(
+        options: impl Into<MathMatrixRotationYOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixRotationYOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixRotationY"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a rotation matrix around the Z axis (radians).
+    pub fn matrix_rotation_z(
+        options: impl Into<MathMatrixRotationZOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixRotationZOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixRotationZ"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Build a scale matrix.
+    pub fn matrix_scale(
+        options: impl Into<MathMatrixScaleOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixScaleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixScale"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Project a 3D point through a 4x4 matrix.
+    pub fn matrix_transform_point(
+        options: impl Into<MathMatrixTransformPointOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathMatrixTransformPointOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixTransformPoint"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Transform a 4D vector by a 4x4 matrix.
+    pub fn matrix_transform_vector(
+        options: impl Into<MathMatrixTransformVectorOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: MathMatrixTransformVectorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixTransformVector"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Build a translation matrix.
+    pub fn matrix_translation(
+        options: impl Into<MathMatrixTranslationOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixTranslationOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixTranslation"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Transpose a 4x4 matrix.
+    pub fn matrix_transpose(
+        options: impl Into<MathMatrixTransposeOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathMatrixTransposeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.matrixTranspose"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Return the larger of two scalars.
+    pub fn max(options: impl Into<MathMaxOptions>) -> Result<f64, Error> {
+        let options: MathMaxOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.max"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the smaller of two scalars.
+    pub fn min(options: impl Into<MathMinOptions>) -> Result<f64, Error> {
+        let options: MathMinOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.min"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Raise `a` to the power `b`.
+    pub fn pow(options: impl Into<MathPowOptions>) -> Result<f64, Error> {
+        let options: MathPowOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.pow"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the conjugate of a quaternion.
+    pub fn quaternion_conjugate(
+        options: impl Into<MathQuaternionConjugateOptions>,
+    ) -> Result<models::Quaternion, Error> {
+        let options: MathQuaternionConjugateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionConjugate"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Compute the dot product of two quaternions.
+    pub fn quaternion_dot(options: impl Into<MathQuaternionDotOptions>) -> Result<f64, Error> {
+        let options: MathQuaternionDotOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionDot"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Build a quaternion from an axis and an angle (radians).
+    pub fn quaternion_from_axis_angle(
+        options: impl Into<MathQuaternionFromAxisAngleOptions>,
+    ) -> Result<models::Quaternion, Error> {
+        let options: MathQuaternionFromAxisAngleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionFromAxisAngle"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Build a quaternion from intrinsic XYZ Euler angles (radians).
+    pub fn quaternion_from_euler(
+        options: impl Into<MathQuaternionFromEulerOptions>,
+    ) -> Result<models::Quaternion, Error> {
+        let options: MathQuaternionFromEulerOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionFromEuler"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Return the identity quaternion.
+    pub fn quaternion_identity() -> Result<models::Quaternion, Error> {
+        let request = json!({ "op": "Math.quaternionIdentity" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Return the length of a quaternion.
+    pub fn quaternion_length(
+        options: impl Into<MathQuaternionLengthOptions>,
+    ) -> Result<f64, Error> {
+        let options: MathQuaternionLengthOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionLength"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Multiply two quaternions.
+    pub fn quaternion_multiply(
+        options: impl Into<MathQuaternionMultiplyOptions>,
+    ) -> Result<models::Quaternion, Error> {
+        let options: MathQuaternionMultiplyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionMultiply"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Normalize a quaternion to unit length.
+    pub fn quaternion_normalize(
+        options: impl Into<MathQuaternionNormalizeOptions>,
+    ) -> Result<models::Quaternion, Error> {
+        let options: MathQuaternionNormalizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionNormalize"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Rotate a 3D vector by a quaternion.
+    pub fn quaternion_rotate_vector(
+        options: impl Into<MathQuaternionRotateVectorOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathQuaternionRotateVectorOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionRotateVector"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Spherically interpolate between two quaternions.
+    pub fn quaternion_slerp(
+        options: impl Into<MathQuaternionSlerpOptions>,
+    ) -> Result<models::Quaternion, Error> {
+        let options: MathQuaternionSlerpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionSlerp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Quaternion>(value)?)
+    }
+
+    /// Convert a quaternion to a rotation matrix.
+    pub fn quaternion_to_matrix(
+        options: impl Into<MathQuaternionToMatrixOptions>,
+    ) -> Result<models::Matrix4, Error> {
+        let options: MathQuaternionToMatrixOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.quaternionToMatrix"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Matrix4>(value)?)
+    }
+
+    /// Convert degrees to radians.
+    pub fn radians(options: impl Into<MathRadiansOptions>) -> Result<f64, Error> {
+        let options: MathRadiansOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.radians"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Round to the nearest integer.
+    pub fn round(options: impl Into<MathRoundOptions>) -> Result<f64, Error> {
+        let options: MathRoundOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.round"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Round a value to the requested number of decimal digits.
+    pub fn round_to(options: impl Into<MathRoundToOptions>) -> Result<f64, Error> {
+        let options: MathRoundToOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.roundTo"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the sign of a value (`-1`, `0` or `1`).
+    pub fn sign(options: impl Into<MathSignOptions>) -> Result<f64, Error> {
+        let options: MathSignOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.sign"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the sine of an angle in radians.
+    pub fn sin(options: impl Into<MathSinOptions>) -> Result<f64, Error> {
+        let options: MathSinOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.sin"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Evaluate a smooth Hermite interpolation between two edges.
+    pub fn smoothstep(options: impl Into<MathSmoothstepOptions>) -> Result<f64, Error> {
+        let options: MathSmoothstepOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.smoothstep"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the square root.
+    pub fn sqrt(options: impl Into<MathSqrtOptions>) -> Result<f64, Error> {
+        let options: MathSqrtOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.sqrt"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the tangent of an angle in radians.
+    pub fn tan(options: impl Into<MathTanOptions>) -> Result<f64, Error> {
+        let options: MathTanOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.tan"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Truncate toward zero.
+    pub fn trunc(options: impl Into<MathTruncOptions>) -> Result<f64, Error> {
+        let options: MathTruncOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.trunc"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Add two 2D vectors.
+    pub fn vec2_add(options: impl Into<MathVec2AddOptions>) -> Result<models::Vector2, Error> {
+        let options: MathVec2AddOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Add"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return the distance between two 2D vectors.
+    pub fn vec2_distance(
+        options: impl Into<MathVec2DistanceOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2DistanceOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Distance"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Compute the dot product of two 2D vectors.
+    pub fn vec2_dot(options: impl Into<MathVec2DotOptions>) -> Result<models::Vector2, Error> {
+        let options: MathVec2DotOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Dot"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return the length of a 2D vector.
+    pub fn vec2_length(
+        options: impl Into<MathVec2LengthOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2LengthOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Length"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return the squared length of a 2D vector.
+    pub fn vec2_length_squared(
+        options: impl Into<MathVec2LengthSquaredOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2LengthSquaredOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2LengthSquared"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Linearly interpolate between two 2D vectors.
+    pub fn vec2_lerp(options: impl Into<MathVec2LerpOptions>) -> Result<models::Vector2, Error> {
+        let options: MathVec2LerpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Lerp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return the component-wise maximum of two 2D vectors.
+    pub fn vec2_max(options: impl Into<MathVec2MaxOptions>) -> Result<models::Vector2, Error> {
+        let options: MathVec2MaxOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Max"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return the component-wise minimum of two 2D vectors.
+    pub fn vec2_min(options: impl Into<MathVec2MinOptions>) -> Result<models::Vector2, Error> {
+        let options: MathVec2MinOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Min"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Multiply two 2D vectors component-wise.
+    pub fn vec2_multiply(
+        options: impl Into<MathVec2MultiplyOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2MultiplyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Multiply"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Negate a 2D vector.
+    pub fn vec2_negate(
+        options: impl Into<MathVec2NegateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2NegateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Negate"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Normalize a 2D vector to unit length.
+    pub fn vec2_normalize(
+        options: impl Into<MathVec2NormalizeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2NormalizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Normalize"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return a 2D vector rotated 90 degrees counter-clockwise.
+    pub fn vec2_perpendicular(
+        options: impl Into<MathVec2PerpendicularOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2PerpendicularOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Perpendicular"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Reflect a 2D vector about a normal.
+    pub fn vec2_reflect(
+        options: impl Into<MathVec2ReflectOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2ReflectOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Reflect"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Scale a 2D vector by a scalar.
+    pub fn vec2_scale(options: impl Into<MathVec2ScaleOptions>) -> Result<models::Vector2, Error> {
+        let options: MathVec2ScaleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Scale"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Subtract two 2D vectors.
+    pub fn vec2_subtract(
+        options: impl Into<MathVec2SubtractOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: MathVec2SubtractOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec2Subtract"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Add two 3D vectors.
+    pub fn vec3_add(options: impl Into<MathVec3AddOptions>) -> Result<models::Vector3, Error> {
+        let options: MathVec3AddOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Add"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Compute the cross product of two 3D vectors.
+    pub fn vec3_cross(options: impl Into<MathVec3CrossOptions>) -> Result<models::Vector3, Error> {
+        let options: MathVec3CrossOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Cross"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Compute the dot product of two 3D vectors.
+    pub fn vec3_dot(options: impl Into<MathVec3DotOptions>) -> Result<models::Vector3, Error> {
+        let options: MathVec3DotOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Dot"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Return the length of a 3D vector.
+    pub fn vec3_length(
+        options: impl Into<MathVec3LengthOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathVec3LengthOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Length"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Linearly interpolate between two 3D vectors.
+    pub fn vec3_lerp(options: impl Into<MathVec3LerpOptions>) -> Result<models::Vector3, Error> {
+        let options: MathVec3LerpOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Lerp"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Multiply two 3D vectors component-wise.
+    pub fn vec3_multiply(
+        options: impl Into<MathVec3MultiplyOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathVec3MultiplyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Multiply"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Negate a 3D vector.
+    pub fn vec3_negate(
+        options: impl Into<MathVec3NegateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathVec3NegateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Negate"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Normalize a 3D vector to unit length.
+    pub fn vec3_normalize(
+        options: impl Into<MathVec3NormalizeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathVec3NormalizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Normalize"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Scale a 3D vector by a scalar.
+    pub fn vec3_scale(options: impl Into<MathVec3ScaleOptions>) -> Result<models::Vector3, Error> {
+        let options: MathVec3ScaleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Scale"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Subtract two 3D vectors.
+    pub fn vec3_subtract(
+        options: impl Into<MathVec3SubtractOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: MathVec3SubtractOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Subtract"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Return the XY components of a 3D vector.
+    pub fn vec3_xy(options: impl Into<MathVec3XyOptions>) -> Result<models::Vector3, Error> {
+        let options: MathVec3XyOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec3Xy"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Add two 4D vectors.
+    pub fn vec4_add(options: impl Into<MathVec4AddOptions>) -> Result<models::Vector4, Error> {
+        let options: MathVec4AddOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec4Add"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Compute the dot product of two 4D vectors.
+    pub fn vec4_dot(options: impl Into<MathVec4DotOptions>) -> Result<models::Vector4, Error> {
+        let options: MathVec4DotOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec4Dot"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Return the length of a 4D vector.
+    pub fn vec4_length(
+        options: impl Into<MathVec4LengthOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: MathVec4LengthOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec4Length"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Normalize a 4D vector to unit length.
+    pub fn vec4_normalize(
+        options: impl Into<MathVec4NormalizeOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: MathVec4NormalizeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec4Normalize"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Scale a 4D vector by a scalar.
+    pub fn vec4_scale(options: impl Into<MathVec4ScaleOptions>) -> Result<models::Vector4, Error> {
+        let options: MathVec4ScaleOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec4Scale"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
+    }
+
+    /// Subtract two 4D vectors.
+    pub fn vec4_subtract(
+        options: impl Into<MathVec4SubtractOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: MathVec4SubtractOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Math.vec4Subtract"));
+        }
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector4>(value)?)
     }
 }
 
@@ -12626,7 +16998,7 @@ impl Generator {
     /// Creates a generator runtime with the given options or storyboard resolution.
     pub fn new(options: impl Into<GeneratorOptions>) -> Self {
         let options = options.into();
-        crate::client::set_filesystem(options.context.filesystem.as_deref());
+        crate::client::set_filesystem(options.context.filesystem);
         let width = options.context.width.unwrap_or(640.0);
         let height = options.context.height.unwrap_or(480.0);
         Generator {
@@ -13176,10 +17548,10 @@ impl<'a> Group<'a> {
             "easing": options.easing,
         });
         if let Some(start) = options.start {
-            request["start"] = start;
+            request["start"] = json!(start);
         }
         if let Some(end) = options.end {
-            request["end"] = end;
+            request["end"] = json!(end);
         }
         if let Some(parameter) = options.parameter {
             request["parameter"] = json!(parameter);
@@ -13470,10 +17842,10 @@ impl<'a> Sprite<'a> {
             "easing": options.easing,
         });
         if let Some(start) = options.start {
-            request["start"] = start;
+            request["start"] = json!(start);
         }
         if let Some(end) = options.end {
-            request["end"] = end;
+            request["end"] = json!(end);
         }
         if let Some(parameter) = options.parameter {
             request["parameter"] = json!(parameter);
@@ -13755,6 +18127,7 @@ pub struct Client {
     pub line2d: Line2d,
     pub line3d: Line3d,
     pub r#loop: Loop,
+    pub math: Math,
     pub media: Media,
     pub mesh2d: Mesh2d,
     pub mesh3d: Mesh3d,
@@ -13809,6 +18182,7 @@ impl Client {
             line2d: Line2d,
             line3d: Line3d,
             r#loop: Loop,
+            math: Math,
             media: Media,
             mesh2d: Mesh2d,
             mesh3d: Mesh3d,

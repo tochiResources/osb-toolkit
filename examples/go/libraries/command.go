@@ -68,7 +68,7 @@ func main() {
 		"flatten": shared.Call(func(o options.CommandFlattenCommandsOptions) (any, error) {
 			v, _, e := client.Command.FlattenCommands(ctx, o)
 			return v, e
-		}, options.CommandFlattenCommandsOptions{Commands: commands, Mode: shared.Ptr("mean")}),
+		}, options.CommandFlattenCommandsOptions{Commands: commands, Mode: shared.Ptr(osb.FLATTENMODE_MEAN)}),
 		"map": shared.Call(func(o options.CommandMapCommandsOptions) (any, error) {
 			v, _, e := client.Command.MapCommands(ctx, o)
 			return v, e

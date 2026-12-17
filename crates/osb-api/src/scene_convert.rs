@@ -656,7 +656,7 @@ pub fn sprite_to_node3d(sprite: &StoryboardSprite) -> Node3d {
                     .collect()
             })
             .unwrap_or_default(),
-        rotation_mode: Some("fixed".to_string()),
+        rotation_mode: Some(crate::object3d::LegacyAxis::Fixed),
         use_distance_fade: Some(false),
         opacity: transforms
             .opacity
@@ -847,7 +847,7 @@ mod tests {
         assert_eq!(node.sprite, "sb/f.png");
         assert_eq!(node.origin, Some(OsbOrigin::BottomCentre.osb_id()));
         assert_eq!(node.additive, Some(true));
-        assert_eq!(node.rotation_mode.as_deref(), Some("fixed"));
+        assert_eq!(node.rotation_mode, Some(crate::object3d::LegacyAxis::Fixed));
         assert_eq!(node.use_distance_fade, Some(false));
         assert_eq!(node.position[0].value, [10.0, 20.0, 0.0]);
         assert_eq!(node.sprite_scale[0].value, [2.0, 3.0]);

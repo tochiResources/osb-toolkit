@@ -13,6 +13,14 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { PixelFormat } from '../../media/PixelFormat';
+import {
+    PixelFormatFromJSON,
+    PixelFormatFromJSONTyped,
+    PixelFormatToJSON,
+    PixelFormatToJSONTyped,
+} from '../../media/PixelFormat';
+
 /**
  * A storyboard-to-video export request.
  * @export
@@ -46,7 +54,7 @@ export interface StoryboardVideoRequest {
     /**
      * The output pixel format (default `yuv420p`).
      */
-    pixelFormat?: string | null;
+    pixelFormat?: PixelFormat | null;
     /**
      * The storyboard playfield width (default `640`).
      */
@@ -72,6 +80,8 @@ export interface StoryboardVideoRequest {
      */
     width: number;
 }
+
+
 
 /**
  * Check if a given object implements the StoryboardVideoRequest interface.
@@ -107,7 +117,7 @@ export function StoryboardVideoRequestFromJSONTyped(json: any, ignoreDiscriminat
         'fps': json['fps'] === undefined ? undefined : json['fps'] === null ? null : json['fps'],
         'height': json['height'],
         'output': json['output'],
-        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : json['pixelFormat'],
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
         'resolutionX': json['resolutionX'] === undefined ? undefined : json['resolutionX'] === null ? null : json['resolutionX'],
         'resolutionY': json['resolutionY'] === undefined ? undefined : json['resolutionY'] === null ? null : json['resolutionY'],
         'resourceDir': json['resourceDir'],
@@ -140,7 +150,7 @@ export function StoryboardVideoRequestToJSONTyped(value?: StoryboardVideoRequest
         'fps': value['fps'],
         'height': value['height'],
         'output': value['output'],
-        'pixelFormat': value['pixelFormat'],
+        'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
         'resolutionX': value['resolutionX'],
         'resolutionY': value['resolutionY'],
         'resourceDir': value['resourceDir'],

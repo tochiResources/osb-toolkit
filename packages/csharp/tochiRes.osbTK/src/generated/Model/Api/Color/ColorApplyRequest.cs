@@ -34,6 +34,20 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorApplyRequest")]
     public partial class ColorApplyRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The named color operation.
+        /// </summary>
+        /// <value>The named color operation.</value>
+        [DataMember(Name = "op", IsRequired = true, EmitDefaultValue = true)]
+        public ColorApplyOp Op { get; set; }
+
+        /// <summary>
+        /// The color space.
+        /// </summary>
+        /// <value>The color space.</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorApplyRequest" /> class.
         /// </summary>
@@ -52,7 +66,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="space">The color space..</param>
         /// <param name="value">The numeric component operand for the color operation..</param>
         /// <param name="weight">The mixing weight..</param>
-        public ColorApplyRequest(double? alpha = default, double? amount = default, Color4 color = default, int? component = default, double? degrees = default, string op = default, Color4 other = default, string space = default, double? value = default, double? weight = default)
+        public ColorApplyRequest(double? alpha = default, double? amount = default, Color4 color = default, int? component = default, double? degrees = default, ColorApplyOp op = default, Color4 other = default, ColorSpace? space = default, double? value = default, double? weight = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -60,11 +74,6 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("color is a required property for ColorApplyRequest and cannot be null");
             }
             this.Color = color;
-            // to ensure "op" is required (not null)
-            if (op == null)
-            {
-                throw new ArgumentNullException("op is a required property for ColorApplyRequest and cannot be null");
-            }
             this.Op = op;
             this.Alpha = alpha;
             this.Amount = amount;
@@ -81,7 +90,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="Color">The Color value.</param>
         /// <param name="Op">The Op value.</param>
-        public ColorApplyRequest(Color4 Color, string Op)
+        public ColorApplyRequest(Color4 Color, ColorApplyOp Op)
         {
             this.Color = Color;
             this.Op = Op;
@@ -123,25 +132,11 @@ namespace tochiRes.osbTK.Model
         public double? Degrees { get; set; }
 
         /// <summary>
-        /// The named color operation.
-        /// </summary>
-        /// <value>The named color operation.</value>
-        [DataMember(Name = "op", IsRequired = true, EmitDefaultValue = true)]
-        public string Op { get; set; }
-
-        /// <summary>
         /// The second color for &#x60;mix&#x60;.
         /// </summary>
         /// <value>The second color for &#x60;mix&#x60;.</value>
         [DataMember(Name = "other", EmitDefaultValue = true)]
         public Color4 Other { get; set; }
-
-        /// <summary>
-        /// The color space.
-        /// </summary>
-        /// <value>The color space.</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The numeric component operand for the color operation.

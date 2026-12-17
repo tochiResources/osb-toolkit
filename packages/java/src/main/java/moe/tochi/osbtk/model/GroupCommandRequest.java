@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.CommandRequestKind;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
@@ -69,22 +70,17 @@ public class GroupCommandRequest {
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
   @javax.annotation.Nullable
-  private Object end;
+  private CommandValue end;
 
   public static final String SERIALIZED_NAME_END_TIME = "endTime";
   @SerializedName(SERIALIZED_NAME_END_TIME)
   @javax.annotation.Nonnull
   private Double endTime;
 
-  public static final String SERIALIZED_NAME_END_VALUE = "endValue";
-  @SerializedName(SERIALIZED_NAME_END_VALUE)
-  @javax.annotation.Nullable
-  private CommandValue endValue;
-
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nonnull
-  private String kind;
+  private CommandRequestKind kind;
 
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
@@ -99,17 +95,12 @@ public class GroupCommandRequest {
   public static final String SERIALIZED_NAME_START = "start";
   @SerializedName(SERIALIZED_NAME_START)
   @javax.annotation.Nullable
-  private Object start;
+  private CommandValue start;
 
   public static final String SERIALIZED_NAME_START_TIME = "startTime";
   @SerializedName(SERIALIZED_NAME_START_TIME)
   @javax.annotation.Nonnull
   private Double startTime;
-
-  public static final String SERIALIZED_NAME_START_VALUE = "startValue";
-  @SerializedName(SERIALIZED_NAME_START_VALUE)
-  @javax.annotation.Nullable
-  private CommandValue startValue;
 
   public GroupCommandRequest() {
   }
@@ -123,7 +114,7 @@ public class GroupCommandRequest {
    * @param layer the layer value
    * @param startTime the startTime value
    */
-  public GroupCommandRequest(Easing easing, Double endTime, String kind, Integer layer, Double startTime) {
+  public GroupCommandRequest(Easing easing, Double endTime, CommandRequestKind kind, Integer layer, Double startTime) {
     this.easing = java.util.Objects.requireNonNull(easing, "easing");
     this.endTime = java.util.Objects.requireNonNull(endTime, "endTime");
     this.kind = java.util.Objects.requireNonNull(kind, "kind");
@@ -169,21 +160,21 @@ public class GroupCommandRequest {
   }
 
 
-  public GroupCommandRequest end(@javax.annotation.Nullable Object end) {
+  public GroupCommandRequest end(@javax.annotation.Nullable CommandValue end) {
     this.end = end;
     return this;
   }
 
   /**
-   * The end value (scalar, point or color).
+   * The typed end value (scalar, point, color or parameter).
    * @return end
    */
   @javax.annotation.Nullable
-  public Object getEnd() {
+  public CommandValue getEnd() {
     return end;
   }
 
-  public void setEnd(@javax.annotation.Nullable Object end) {
+  public void setEnd(@javax.annotation.Nullable CommandValue end) {
     this.end = end;
   }
 
@@ -207,40 +198,21 @@ public class GroupCommandRequest {
   }
 
 
-  public GroupCommandRequest endValue(@javax.annotation.Nullable CommandValue endValue) {
-    this.endValue = endValue;
-    return this;
-  }
-
-  /**
-   * A typed end value (preferred over the legacy raw &#x60;end&#x60; field).
-   * @return endValue
-   */
-  @javax.annotation.Nullable
-  public CommandValue getEndValue() {
-    return endValue;
-  }
-
-  public void setEndValue(@javax.annotation.Nullable CommandValue endValue) {
-    this.endValue = endValue;
-  }
-
-
-  public GroupCommandRequest kind(@javax.annotation.Nonnull String kind) {
+  public GroupCommandRequest kind(@javax.annotation.Nonnull CommandRequestKind kind) {
     this.kind = kind;
     return this;
   }
 
   /**
-   * The command kind (&#x60;move&#x60;, &#x60;moveX&#x60;, &#x60;moveY&#x60;, &#x60;scale&#x60;, &#x60;scaleVec&#x60;, &#x60;rotate&#x60;, &#x60;fade&#x60;, &#x60;color&#x60;, &#x60;colorHsb&#x60;, &#x60;anchor&#x60;, &#x60;parameter&#x60;, &#x60;flipH&#x60;, &#x60;flipV&#x60;, &#x60;additive&#x60;).
+   * The command kind.
    * @return kind
    */
   @javax.annotation.Nonnull
-  public String getKind() {
+  public CommandRequestKind getKind() {
     return kind;
   }
 
-  public void setKind(@javax.annotation.Nonnull String kind) {
+  public void setKind(@javax.annotation.Nonnull CommandRequestKind kind) {
     this.kind = kind;
   }
 
@@ -284,21 +256,21 @@ public class GroupCommandRequest {
   }
 
 
-  public GroupCommandRequest start(@javax.annotation.Nullable Object start) {
+  public GroupCommandRequest start(@javax.annotation.Nullable CommandValue start) {
     this.start = start;
     return this;
   }
 
   /**
-   * The start value (scalar, point or color).
+   * The typed start value (scalar, point, color or parameter).
    * @return start
    */
   @javax.annotation.Nullable
-  public Object getStart() {
+  public CommandValue getStart() {
     return start;
   }
 
-  public void setStart(@javax.annotation.Nullable Object start) {
+  public void setStart(@javax.annotation.Nullable CommandValue start) {
     this.start = start;
   }
 
@@ -322,25 +294,6 @@ public class GroupCommandRequest {
   }
 
 
-  public GroupCommandRequest startValue(@javax.annotation.Nullable CommandValue startValue) {
-    this.startValue = startValue;
-    return this;
-  }
-
-  /**
-   * A typed start value (preferred over the legacy raw &#x60;start&#x60; field).
-   * @return startValue
-   */
-  @javax.annotation.Nullable
-  public CommandValue getStartValue() {
-    return startValue;
-  }
-
-  public void setStartValue(@javax.annotation.Nullable CommandValue startValue) {
-    this.startValue = startValue;
-  }
-
-
 
   @Override
   public boolean equals(Object o) {
@@ -355,13 +308,11 @@ public class GroupCommandRequest {
         Objects.equals(this.easing, groupCommandRequest.easing) &&
         Objects.equals(this.end, groupCommandRequest.end) &&
         Objects.equals(this.endTime, groupCommandRequest.endTime) &&
-        Objects.equals(this.endValue, groupCommandRequest.endValue) &&
         Objects.equals(this.kind, groupCommandRequest.kind) &&
         Objects.equals(this.layer, groupCommandRequest.layer) &&
         Objects.equals(this.parameter, groupCommandRequest.parameter) &&
         Objects.equals(this.start, groupCommandRequest.start) &&
-        Objects.equals(this.startTime, groupCommandRequest.startTime) &&
-        Objects.equals(this.startValue, groupCommandRequest.startValue);
+        Objects.equals(this.startTime, groupCommandRequest.startTime);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -370,7 +321,7 @@ public class GroupCommandRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(cubicBezier, easing, end, endTime, endValue, kind, layer, parameter, start, startTime, startValue);
+    return Objects.hash(cubicBezier, easing, end, endTime, kind, layer, parameter, start, startTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -388,13 +339,11 @@ public class GroupCommandRequest {
     sb.append("    easing: ").append(toIndentedString(easing)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
-    sb.append("    endValue: ").append(toIndentedString(endValue)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    parameter: ").append(toIndentedString(parameter)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
     sb.append("    startTime: ").append(toIndentedString(startTime)).append("\n");
-    sb.append("    startValue: ").append(toIndentedString(startValue)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -413,7 +362,7 @@ public class GroupCommandRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "endValue", "kind", "layer", "parameter", "start", "startTime", "startValue"));
+    openapiFields = new HashSet<String>(Arrays.asList("cubicBezier", "easing", "end", "endTime", "kind", "layer", "parameter", "start", "startTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("easing", "endTime", "kind", "layer", "startTime"));
@@ -453,20 +402,19 @@ public class GroupCommandRequest {
       }
       // validate the required field `easing`
       Easing.validateJsonElement(jsonObj.get("easing"));
-      // validate the optional field `endValue`
-      if (jsonObj.get("endValue") != null && !jsonObj.get("endValue").isJsonNull()) {
-        CommandValue.validateJsonElement(jsonObj.get("endValue"));
+      // validate the optional field `end`
+      if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
+        CommandValue.validateJsonElement(jsonObj.get("end"));
       }
-      if (!jsonObj.get("kind").isJsonPrimitive()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `kind` to be a primitive type in the JSON string but got `%s`", jsonObj.get("kind").toString()));
-      }
+      // validate the required field `kind`
+      CommandRequestKind.validateJsonElement(jsonObj.get("kind"));
       // validate the optional field `parameter`
       if (jsonObj.get("parameter") != null && !jsonObj.get("parameter").isJsonNull()) {
         ParameterType.validateJsonElement(jsonObj.get("parameter"));
       }
-      // validate the optional field `startValue`
-      if (jsonObj.get("startValue") != null && !jsonObj.get("startValue").isJsonNull()) {
-        CommandValue.validateJsonElement(jsonObj.get("startValue"));
+      // validate the optional field `start`
+      if (jsonObj.get("start") != null && !jsonObj.get("start").isJsonNull()) {
+        CommandValue.validateJsonElement(jsonObj.get("start"));
       }
   }
 

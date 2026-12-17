@@ -21,7 +21,7 @@ pub struct KeyframeRandomizeRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub axis: Option<Option<String>>,
+    pub axis: Option<Option<models::ChannelAxis>>,
     /// The keyframe channel to transform.
     #[serde(
         rename = "channel",

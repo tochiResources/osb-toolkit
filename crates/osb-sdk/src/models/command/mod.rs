@@ -2,6 +2,8 @@ mod command_kind;
 pub use self::command_kind::CommandKind;
 mod command_kind_stats;
 pub use self::command_kind_stats::CommandKindStats;
+mod command_request_kind;
+pub use self::command_request_kind::CommandRequestKind;
 mod command_value;
 pub use self::command_value::CommandValue;
 mod command_value_one_of;

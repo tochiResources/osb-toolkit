@@ -34,4 +34,20 @@ inline std::string json(const Box2& value) {
     return body;
 }
 
+inline std::string json(const Quaternion& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("w", sdk::detail::number(value.w));
+    add("x", sdk::detail::number(value.x));
+    add("y", sdk::detail::number(value.y));
+    add("z", sdk::detail::number(value.z));
+    body += "}";
+    return body;
+}
+
 } // namespace osbtk::osb_client

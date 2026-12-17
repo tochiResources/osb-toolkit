@@ -17,10 +17,10 @@ inline std::string json(const StoryboardCommand& value) {
     };
     if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
     add("easing", sdk::detail::quote(value.easing));
-    add("end", sdk::detail::quote(value.end));
+    add("end", sdk::command_value_json(value.end));
     add("endTime", sdk::detail::number(value.end_time));
     add("kind", sdk::detail::quote(value.kind));
-    add("start", sdk::detail::quote(value.start));
+    add("start", sdk::command_value_json(value.start));
     add("startTime", sdk::detail::number(value.start_time));
     body += "}";
     return body;

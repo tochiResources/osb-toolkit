@@ -19,7 +19,7 @@ pub struct ColorOffsetChannelRequest {
     pub channel: Box<models::Channel2d>,
     /// The per-component delta.
     #[serde(rename = "delta")]
-    pub delta: Vec<f64>,
+    pub delta: Box<models::Vector4>,
     /// The color space (default `rgb`).
     #[serde(
         rename = "space",
@@ -27,15 +27,15 @@ pub struct ColorOffsetChannelRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
 }
 
 impl ColorOffsetChannelRequest {
     /// Offset every keyframe in a color channel by a per-component delta.
-    pub fn new(channel: models::Channel2d, delta: Vec<f64>) -> ColorOffsetChannelRequest {
+    pub fn new(channel: models::Channel2d, delta: models::Vector4) -> ColorOffsetChannelRequest {
         ColorOffsetChannelRequest {
             channel: Box::new(channel),
-            delta,
+            delta: Box::new(delta),
             space: None,
         }
     }

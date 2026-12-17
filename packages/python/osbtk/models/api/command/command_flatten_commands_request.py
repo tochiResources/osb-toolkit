@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
@@ -34,7 +35,7 @@ class CommandFlattenCommandsRequest(BaseModel):
     """ # noqa: E501
     commands: List[StoryboardCommand] = Field(description="The input commands.")
     kind: Optional[StoryboardCommandKind] = Field(default=None, description="A command kind filter.")
-    mode: Optional[StrictStr] = Field(default=None, description="The flatten mode.")
+    mode: Optional[FlattenMode] = Field(default=None, description="The flatten mode.")
     value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The constant value when `mode` is `value`.")
     __properties: ClassVar[List[str]] = ["commands", "kind", "mode", "value"]
 

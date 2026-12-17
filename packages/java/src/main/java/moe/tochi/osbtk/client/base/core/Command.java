@@ -23,6 +23,7 @@ import moe.tochi.osbtk.model.CommandSetEasingRequest;
 import moe.tochi.osbtk.model.CommandShiftCommandsRequest;
 import moe.tochi.osbtk.model.CommandSplitCommandsRequest;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
@@ -416,7 +417,7 @@ public abstract class Command {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).mode(mode).build());
     }
 
@@ -430,7 +431,7 @@ public abstract class Command {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode, Double value) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).mode(mode).value(value).build());
     }
 

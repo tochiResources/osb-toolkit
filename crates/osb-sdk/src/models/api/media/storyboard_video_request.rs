@@ -59,7 +59,7 @@ pub struct StoryboardVideoRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pixel_format: Option<Option<String>>,
+    pub pixel_format: Option<Option<models::PixelFormat>>,
     /// The storyboard playfield width (default `640`).
     #[serde(
         rename = "resolutionX",

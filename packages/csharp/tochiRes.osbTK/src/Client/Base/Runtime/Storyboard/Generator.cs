@@ -320,7 +320,7 @@ public abstract class Generator : IDisposable
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="Filesystem">The filesystem context (`native` or `memory`; default `native`).</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem });
 
     /// <summary>
@@ -330,7 +330,7 @@ public abstract class Generator : IDisposable
     /// <param name="Filesystem">The filesystem context (`native` or `memory`; default `native`).</param>
     /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height });
 
     /// <summary>
@@ -341,7 +341,7 @@ public abstract class Generator : IDisposable
     /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath });
 
     /// <summary>
@@ -353,7 +353,7 @@ public abstract class Generator : IDisposable
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded });
 
     /// <summary>
@@ -366,7 +366,7 @@ public abstract class Generator : IDisposable
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <param name="Name">The script name.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name });
 
     /// <summary>
@@ -380,7 +380,7 @@ public abstract class Generator : IDisposable
     /// <param name="Name">The script name.</param>
     /// <param name="ProjectPath">The project root directory.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath });
 
     /// <summary>
@@ -395,7 +395,7 @@ public abstract class Generator : IDisposable
     /// <param name="ProjectPath">The project root directory.</param>
     /// <param name="RandomSeed">Optionally reseed the deterministic RNG.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed });
 
     /// <summary>
@@ -411,7 +411,7 @@ public abstract class Generator : IDisposable
     /// <param name="RandomSeed">Optionally reseed the deterministic RNG.</param>
     /// <param name="StoryboardFolder">The storyboard folder name.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed, StoryboardFolder = StoryboardFolder });
 
     /// <summary>
@@ -428,7 +428,7 @@ public abstract class Generator : IDisposable
     /// <param name="StoryboardFolder">The storyboard folder name.</param>
     /// <param name="Width">The storyboard width in pixels (default `640`).</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder, double? Width) =>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, Model.FilesystemContext? Filesystem, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder, double? Width) =>
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Filesystem = Filesystem, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed, StoryboardFolder = StoryboardFolder, Width = Width });
 
     /// <summary>

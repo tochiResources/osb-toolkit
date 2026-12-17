@@ -32,7 +32,7 @@ pub struct CommandFlattenCommandsRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub mode: Option<Option<String>>,
+    pub mode: Option<Option<models::FlattenMode>>,
     /// The constant value when `mode` is `value`.
     #[serde(
         rename = "value",

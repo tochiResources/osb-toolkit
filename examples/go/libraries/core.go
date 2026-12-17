@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Core concepts: version, easing, origin vectors, bounds and raw math.
+// Core concepts: version, easing, origin vectors, bounds and typed math.
 //
 // Run from examples/go:
 //   go run ./libraries/core.go
@@ -43,10 +43,22 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	mathResult, _, err := client.Core.Math(ctx, options.MathOptions{Name: "vec2.add", Args: []interface{}{
-		map[string]any{"x": 1.0, "y": 2.0},
-		map[string]any{"x": 3.0, "y": 4.0},
-	}})
+	clamp, _, err := client.Math.Clamp(ctx, options.MathClampOptions{Value: 5, Min: 0, Max: 1})
+	if err != nil {
+		panic(err)
+	}
+	vec2Add, _, err := client.Math.Vec2Add(ctx, options.MathVec2AddOptions{
+		A: osb.Vector2{X: 1, Y: 2},
+		B: osb.Vector2{X: 3, Y: 4},
+	})
+	if err != nil {
+		panic(err)
+	}
+	colorLerp, _, err := client.Math.ColorLerp(ctx, options.MathColorLerpOptions{
+		A: osb.Color4{R: 1, G: 0, B: 0, A: 1},
+		B: osb.Color4{R: 0, G: 0, B: 1, A: 1},
+		T: 0.5,
+	})
 	if err != nil {
 		panic(err)
 	}
@@ -57,6 +69,9 @@ func main() {
 		"customEased":  customEased,
 		"originVector": originVector,
 		"inBounds":     inBounds,
-		"math":         mathResult.Value,
+		"clamp":        clamp,
+		"vec2Add":      vec2Add,
+		"colorLerp":    colorLerp,
+		"pi":           client.Math.PI(),
 	})
 }

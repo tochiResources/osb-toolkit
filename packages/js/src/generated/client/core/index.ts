@@ -4,6 +4,7 @@ export { Core } from './core/Core';
 export { Curve } from './curve/Curve';
 export { Easing } from './easing/Easing';
 export { Keyframe } from './keyframe/Keyframe';
+export { Math } from './core/Math';
 export { Origin } from './core/Origin';
 export { OsuPlayfield } from './core/OsuPlayfield';
 export { Parsing } from './parsing/Parsing';

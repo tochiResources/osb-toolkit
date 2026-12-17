@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.media.pixel_format import PixelFormat
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -37,7 +38,7 @@ class ExtractFramesRequest(BaseModel):
     height: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scale frames to this height.")
     input: StrictStr = Field(description="The input media path.")
     output_dir: StrictStr = Field(description="The directory to write frames into.", alias="outputDir")
-    pixel_format: Optional[StrictStr] = Field(default=None, description="The output pixel format (default `png` for frames).", alias="pixelFormat")
+    pixel_format: Optional[PixelFormat] = Field(default=None, description="The output pixel format (default `png` for frames).", alias="pixelFormat")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The start time in seconds.")
     width: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="Scale frames to this width.")
     __properties: ClassVar[List[str]] = ["count", "end", "fps", "height", "input", "outputDir", "pixelFormat", "start", "width"]

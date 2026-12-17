@@ -17,11 +17,13 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from osbtk.models.keyframe.channel2d import Channel2d
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_apply_op import ColorApplyOp
+from osbtk.models.color.color_space import ColorSpace
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -38,9 +40,9 @@ class ColorApplyChannelRequest(BaseModel):
     channel: Channel2d = Field(description="The color keyframe channel.")
     component: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The component index.")
     degrees: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The hue rotation in degrees.")
-    op: StrictStr = Field(description="The named color operation.")
+    op: ColorApplyOp = Field(description="The named color operation.")
     other: Optional[Color4] = Field(default=None, description="The second color for `mix`.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space.")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space.")
     value: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The numeric component operand applied to each channel keyframe.")
     weight: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The mixing weight.")
     __properties: ClassVar[List[str]] = ["alpha", "amount", "channel", "component", "degrees", "op", "other", "space", "value", "weight"]
@@ -56,7 +58,7 @@ class ColorApplyChannelRequest(BaseModel):
     def __init__(
         self,
         channel: Channel2d = _MODEL_FIELD_UNSET,
-        op: StrictStr = _MODEL_FIELD_UNSET,
+        op: ColorApplyOp = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""

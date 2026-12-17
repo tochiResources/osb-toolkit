@@ -1,6 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.ChannelAxis;
+import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
@@ -12,7 +14,7 @@ public final class KeyframeFlattenOptions {
     /**
      * The channel axis.
      */
-    public final String axis;
+    public final ChannelAxis axis;
     /**
      * The keyframe channel to transform.
      */
@@ -28,7 +30,7 @@ public final class KeyframeFlattenOptions {
     /**
      * The flatten mode.
      */
-    public final String mode;
+    public final FlattenMode mode;
     /**
      * The constant value when `mode` is `value`.
      */
@@ -58,7 +60,7 @@ public final class KeyframeFlattenOptions {
     /**
      * Creates options for `KeyframeFlattenOptions` with positional values.
      */
-    public KeyframeFlattenOptions(String axis) {
+    public KeyframeFlattenOptions(ChannelAxis axis) {
         this.axis = axis;
         this.channel = null;
         this.commands = null;
@@ -70,7 +72,7 @@ public final class KeyframeFlattenOptions {
     /**
      * Creates options for `KeyframeFlattenOptions` with positional values.
      */
-    public KeyframeFlattenOptions(String axis, Channel2d channel) {
+    public KeyframeFlattenOptions(ChannelAxis axis, Channel2d channel) {
         this.axis = axis;
         this.channel = channel;
         this.commands = null;
@@ -82,7 +84,7 @@ public final class KeyframeFlattenOptions {
     /**
      * Creates options for `KeyframeFlattenOptions` with positional values.
      */
-    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands) {
+    public KeyframeFlattenOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -94,7 +96,7 @@ public final class KeyframeFlattenOptions {
     /**
      * Creates options for `KeyframeFlattenOptions` with positional values.
      */
-    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
+    public KeyframeFlattenOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -106,7 +108,7 @@ public final class KeyframeFlattenOptions {
     /**
      * Creates options for `KeyframeFlattenOptions` with positional values.
      */
-    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) {
+    public KeyframeFlattenOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -118,7 +120,7 @@ public final class KeyframeFlattenOptions {
     /**
      * Creates options for `KeyframeFlattenOptions` with positional values.
      */
-    public KeyframeFlattenOptions(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) {
+    public KeyframeFlattenOptions(ChannelAxis axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, FlattenMode mode, Double value) {
         this.axis = axis;
         this.channel = channel;
         this.commands = commands;
@@ -140,17 +142,17 @@ public final class KeyframeFlattenOptions {
      * Builder for {@link KeyframeFlattenOptions}.
      */
     public static final class Builder {
-        private String axis;
+        private ChannelAxis axis;
         private Channel2d channel;
         private List<StoryboardCommand> commands;
         private StoryboardCommandKind kind;
-        private String mode;
+        private FlattenMode mode;
         private Double value;
 
         /**
          * The channel axis.
          */
-        public Builder axis(String value) {
+        public Builder axis(ChannelAxis value) {
             this.axis = value;
             return this;
         }
@@ -182,7 +184,7 @@ public final class KeyframeFlattenOptions {
         /**
          * The flatten mode.
          */
-        public Builder mode(String value) {
+        public Builder mode(FlattenMode value) {
             this.mode = value;
             return this;
         }

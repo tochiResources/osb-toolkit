@@ -82,8 +82,8 @@ async function author(generator: Generator): Promise<void> {
     startTime: 0,
     endTime: 1500,
     easing: Easing.None,
-    start: { x: 320, y: 360 },
-    end: { x: 320, y: 300 },
+    start: { kind: 'vector2', value: { x: 320, y: 360 } },
+    end: { kind: 'vector2', value: { x: 320, y: 300 } },
     cubicBezier: [0.42, 0, 0.58, 1],
   });
 }

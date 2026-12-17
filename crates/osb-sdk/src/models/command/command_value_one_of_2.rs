@@ -36,3 +36,10 @@ impl Default for Kind {
         Self::None
     }
 }
+
+impl CommandValueOneOf2 {
+    /// Builds an absent command value.
+    pub fn none() -> Self {
+        Self { kind: Kind::None }
+    }
+}

@@ -7,7 +7,7 @@
 |------------ | ------------- | ------------- | -------------|
 | **commands** | [**List**](StoryboardCommand.md) | The input commands. | [default to null] |
 | **kind** | [**StoryboardCommandKind**](StoryboardCommandKind.md) | A command kind filter. | [optional] [default to null] |
-| **mode** | **String** | The flatten mode. | [optional] [default to null] |
+| **mode** | [**FlattenMode**](FlattenMode.md) | The flatten mode. | [optional] [default to null] |
 | **value** | **Double** | The constant value when &#x60;mode&#x60; is &#x60;value&#x60;. | [optional] [default to null] |
 
 

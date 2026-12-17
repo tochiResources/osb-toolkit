@@ -13,14 +13,21 @@ async function main(): Promise<void> {
       y: 240,
     });
 
-    await sprite.command('move', 0, 1000, Easing.OutQuad, { x: 0, y: 0 }, { x: 100, y: 0 });
+    await sprite.command(
+      'move',
+      0,
+      1000,
+      Easing.OutQuad,
+      { kind: 'vector2', value: { x: 0, y: 0 } },
+      { kind: 'vector2', value: { x: 100, y: 0 } }
+    );
     await sprite.command({
       kind: 'fade',
       startTime: 0,
       endTime: 1000,
       easing: Easing.None,
-      start: 0,
-      end: 1,
+      start: { kind: 'scalar', value: 0 },
+      end: { kind: 'scalar', value: 1 },
       cubicBezier: [0.42, 0, 0.58, 1],
     });
     await sprite.move(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });

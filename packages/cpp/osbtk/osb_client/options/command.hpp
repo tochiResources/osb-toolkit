@@ -83,7 +83,7 @@ struct CommandFlattenCommandsOptions {
     /// A command kind filter.
     std::optional<std::string> kind;
     /// The flatten mode.
-    std::optional<std::string> mode;
+    std::optional<sdk::FlattenMode> mode;
     /// The constant value when `mode` is `value`.
     std::optional<double> value;
 };

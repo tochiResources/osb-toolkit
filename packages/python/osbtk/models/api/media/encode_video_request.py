@@ -20,6 +20,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
+from osbtk.models.media.pixel_format import PixelFormat
+from osbtk.models.media.video_codec import VideoCodec
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,12 +33,12 @@ class EncodeVideoRequest(BaseModel):
     """
     An image-sequence encoding request (frames -> video).
     """ # noqa: E501
-    codec: Optional[StrictStr] = Field(default=None, description="The video codec (default `libx264`).")
+    codec: Optional[VideoCodec] = Field(default=None, description="The video codec (default `libx264`).")
     crf: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The constant-rate-factor quality (`0`-`51`; lower is better).")
     fps: Union[StrictFloat, StrictInt] = Field(description="The frame rate.")
     input_pattern: StrictStr = Field(description="The input filename pattern (e.g. `frames/frame_%04d.png`).", alias="inputPattern")
     output: StrictStr = Field(description="The output video path.")
-    pixel_format: Optional[StrictStr] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
+    pixel_format: Optional[PixelFormat] = Field(default=None, description="The output pixel format (default `yuv420p`).", alias="pixelFormat")
     __properties: ClassVar[List[str]] = ["codec", "crf", "fps", "inputPattern", "output", "pixelFormat"]
 
     model_config = ConfigDict(

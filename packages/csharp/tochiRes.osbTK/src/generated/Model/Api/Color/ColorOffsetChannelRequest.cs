@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorOffsetChannelRequest")]
     public partial class ColorOffsetChannelRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorOffsetChannelRequest" /> class.
         /// </summary>
@@ -45,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="channel">The color keyframe channel. (required).</param>
         /// <param name="delta">The per-component delta. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
-        public ColorOffsetChannelRequest(Channel2d channel = default, List<double> delta = default, string space = default)
+        public ColorOffsetChannelRequest(Channel2d channel = default, Vector4 delta = default, ColorSpace? space = default)
         {
             // to ensure "channel" is required (not null)
             if (channel == null)
@@ -67,7 +74,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="Channel">The Channel value.</param>
         /// <param name="Delta">The Delta value.</param>
-        public ColorOffsetChannelRequest(Channel2d Channel, List<double> Delta)
+        public ColorOffsetChannelRequest(Channel2d Channel, Vector4 Delta)
         {
             this.Channel = Channel;
             this.Delta = Delta;
@@ -85,14 +92,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The per-component delta.</value>
         [DataMember(Name = "delta", IsRequired = true, EmitDefaultValue = true)]
-        public List<double> Delta { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
+        public Vector4 Delta { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

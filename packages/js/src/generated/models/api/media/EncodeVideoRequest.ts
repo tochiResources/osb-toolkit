@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { PixelFormat } from '../../media/PixelFormat';
+import {
+    PixelFormatFromJSON,
+    PixelFormatFromJSONTyped,
+    PixelFormatToJSON,
+    PixelFormatToJSONTyped,
+} from '../../media/PixelFormat';
+import type { VideoCodec } from '../../media/VideoCodec';
+import {
+    VideoCodecFromJSON,
+    VideoCodecFromJSONTyped,
+    VideoCodecToJSON,
+    VideoCodecToJSONTyped,
+} from '../../media/VideoCodec';
+
 /**
  * An image-sequence encoding request (frames -> video).
  * @export
@@ -22,7 +37,7 @@ export interface EncodeVideoRequest {
     /**
      * The video codec (default `libx264`).
      */
-    codec?: string | null;
+    codec?: VideoCodec | null;
     /**
      * The constant-rate-factor quality (`0`-`51`; lower is better).
      */
@@ -42,8 +57,10 @@ export interface EncodeVideoRequest {
     /**
      * The output pixel format (default `yuv420p`).
      */
-    pixelFormat?: string | null;
+    pixelFormat?: PixelFormat | null;
 }
+
+
 
 /**
  * Check if a given object implements the EncodeVideoRequest interface.
@@ -71,12 +88,12 @@ export function EncodeVideoRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : json['codec'],
+        'codec': json['codec'] === undefined ? undefined : json['codec'] === null ? null : VideoCodecFromJSON(json['codec']),
         'crf': json['crf'] === undefined ? undefined : json['crf'] === null ? null : json['crf'],
         'fps': json['fps'],
         'inputPattern': json['inputPattern'],
         'output': json['output'],
-        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : json['pixelFormat'],
+        'pixelFormat': json['pixelFormat'] === undefined ? undefined : json['pixelFormat'] === null ? null : PixelFormatFromJSON(json['pixelFormat']),
     };
 }
 
@@ -97,12 +114,12 @@ export function EncodeVideoRequestToJSONTyped(value?: EncodeVideoRequest | null,
 
     return {
         
-        'codec': value['codec'],
+        'codec': VideoCodecToJSON(value['codec']),
         'crf': value['crf'],
         'fps': value['fps'],
         'inputPattern': value['inputPattern'],
         'output': value['output'],
-        'pixelFormat': value['pixelFormat'],
+        'pixelFormat': PixelFormatToJSON(value['pixelFormat']),
     };
 }
 

@@ -35,16 +35,16 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
         startTime: 0,
         endTime: 1000,
         easing: Easing.None,
-        start: { x: 0, y: 0 },
-        end: { x: 100, y: 0 },
+        start: { kind: 'vector2', value: { x: 0, y: 0 } },
+        end: { kind: 'vector2', value: { x: 100, y: 0 } },
       });
       await sprite.command({
         kind: 'fade',
         startTime: 0,
         endTime: 1000,
         easing: Easing.OutQuad,
-        start: 0,
-        end: 1,
+        start: { kind: 'scalar', value: 0 },
+        end: { kind: 'scalar', value: 1 },
         cubicBezier: CubicBezierEasing(0.42, 0, 0.58, 1),
       });
       const state = await sprite.stateAt(500);
@@ -230,8 +230,8 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
         startTime: 0,
         endTime: 1000,
         easing: Easing.None,
-        start: { x: 0, y: 0 },
-        end: { x: 100, y: 0 },
+        start: { kind: 'vector2', value: { x: 0, y: 0 } },
+        end: { kind: 'vector2', value: { x: 100, y: 0 } },
       });
       const state = await sprite.stateAt({ time: 500 });
       expect(state.position.x).toBeCloseTo(50, 4);

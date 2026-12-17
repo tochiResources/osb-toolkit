@@ -18,6 +18,7 @@ import { Keyframe } from './Keyframe.js';
 import { Line2d } from './Line2d.js';
 import { Line3d } from './Line3d.js';
 import { Loop } from './Loop.js';
+import { Math } from './Math.js';
 import { Media } from './Media.js';
 import { Mesh2d } from './Mesh2d.js';
 import { Mesh3d } from './Mesh3d.js';
@@ -62,6 +63,7 @@ export {
   Line2d,
   Line3d,
   Loop,
+  Math,
   Media,
   Mesh2d,
   Mesh3d,
@@ -110,6 +112,7 @@ export class Stateless {
   static readonly Line2d = Line2d;
   static readonly Line3d = Line3d;
   static readonly Loop = Loop;
+  static readonly Math = Math;
   static readonly Media = Media;
   static readonly Mesh2d = Mesh2d;
   static readonly Mesh3d = Mesh3d;

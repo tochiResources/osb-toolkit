@@ -28,7 +28,7 @@ type ColorGradientChannelRequest struct {
 	// Whether the gradient repeats.
 	Repeat NullableBool `json:"repeat,omitempty"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 	// The range start.
 	Start NullableFloat64 `json:"start,omitempty"`
 	// The gradient stops.
@@ -185,9 +185,9 @@ func (o *ColorGradientChannelRequest) UnsetRepeat() {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorGradientChannelRequest) GetSpace() string {
+func (o *ColorGradientChannelRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -196,7 +196,7 @@ func (o *ColorGradientChannelRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorGradientChannelRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorGradientChannelRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -212,8 +212,8 @@ func (o *ColorGradientChannelRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorGradientChannelRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorGradientChannelRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

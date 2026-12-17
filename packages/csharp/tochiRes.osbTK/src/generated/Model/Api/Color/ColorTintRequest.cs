@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorTintRequest")]
     public partial class ColorTintRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorTintRequest" /> class.
         /// </summary>
@@ -45,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="color">The input color. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
         /// <param name="weight">The tint weight (default &#x60;0.5&#x60;)..</param>
-        public ColorTintRequest(Color4 color = default, string space = default, double? weight = default)
+        public ColorTintRequest(Color4 color = default, ColorSpace? space = default, double? weight = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -72,13 +79,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The input color.</value>
         [DataMember(Name = "color", IsRequired = true, EmitDefaultValue = true)]
         public Color4 Color { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The tint weight (default &#x60;0.5&#x60;).

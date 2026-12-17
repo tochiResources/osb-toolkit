@@ -6,6 +6,7 @@ from importlib import import_module
 _EXPORTS = {
     "CommandKind": "command_kind",
     "CommandKindStats": "command_kind_stats",
+    "CommandRequestKind": "command_request_kind",
     "CommandValue": "command_value",
     "CommandValueOneOf": "command_value_one_of",
     "CommandValueOneOf1": "command_value_one_of1",

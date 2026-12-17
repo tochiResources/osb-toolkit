@@ -58,35 +58,28 @@ Clear commands of one kind on a sprite, optionally within a time range.
 Append a typed sprite command such as move, scale, fade or parameter.
 
 ```ts
-command(kind: string, startTime: number, endTime: number, easing: Easing): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null, endValue: CommandValue | null): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null, endValue: CommandValue | null, startValue: CommandValue | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null, end: CommandValue | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): void
+command(kind: CommandRequestKind, startTime: number, endTime: number, easing: Easing, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null): void
 command(options: CommandOptions): void
 ```
 
 **Options — `CommandOptions`**
 
-A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
-depending on `kind`.
+A sprite command with typed endpoint values.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | `string` | yes | The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
-`rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
-`flipV`, `additive`). |
+| `kind` | `CommandRequestKind` | yes | The command kind. |
 | `startTime` | `number` | yes | The command start time in milliseconds. |
 | `endTime` | `number` | yes | The command end time in milliseconds. |
 | `easing` | `Easing` | yes | The easing function. |
-| `start` | `unknown` | no | The start value (scalar, point or color). |
-| `end` | `unknown` | no | The end value (scalar, point or color). |
+| `start` | `CommandValue | null` | no | The typed start value (scalar, point, color or parameter). |
+| `end` | `CommandValue | null` | no | The typed end value (scalar, point, color or parameter). |
 | `parameter` | `ParameterType | null` | no | The parameter kind for a `parameter` command. |
 | `cubicBezier` | `CubicBezierEasing | null` | no | An optional CSS-style cubic-bezier custom easing. |
-| `endValue` | `CommandValue | null` | no | A typed end value (preferred over the legacy raw `end` field). |
-| `startValue` | `CommandValue | null` | no | A typed start value (preferred over the legacy raw `start` field). |
 
 ### `commandStats`
 

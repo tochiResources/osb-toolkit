@@ -40,3 +40,48 @@ impl Default for Kind {
         Self::None
     }
 }
+
+impl CommandValue {
+    /// Builds a scalar command value.
+    pub fn scalar(value: f64) -> Self {
+        Self::BakedValueOneOf(Box::new(models::BakedValueOneOf::scalar(value)))
+    }
+
+    /// Builds a 2D vector command value.
+    pub fn vector2(value: models::Vector2) -> Self {
+        Self::BakedValueOneOf1(Box::new(models::BakedValueOneOf1::vector2(value)))
+    }
+
+    /// Builds a color command value.
+    pub fn color(value: models::Color4) -> Self {
+        Self::CommandValueOneOf(Box::new(models::CommandValueOneOf::color(value)))
+    }
+
+    /// Builds a parameter command value.
+    pub fn parameter(value: models::ParameterValue) -> Self {
+        Self::CommandValueOneOf1(Box::new(models::CommandValueOneOf1::parameter(value)))
+    }
+
+    /// Builds an absent command value.
+    pub fn none() -> Self {
+        Self::CommandValueOneOf2(Box::new(models::CommandValueOneOf2::none()))
+    }
+}
+
+impl From<f64> for CommandValue {
+    fn from(value: f64) -> Self {
+        Self::scalar(value)
+    }
+}
+
+impl From<models::Vector2> for CommandValue {
+    fn from(value: models::Vector2) -> Self {
+        Self::vector2(value)
+    }
+}
+
+impl From<models::Color4> for CommandValue {
+    fn from(value: models::Color4) -> Self {
+        Self::color(value)
+    }
+}

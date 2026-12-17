@@ -2,7 +2,10 @@ import type { Configuration } from '../../../../runtime';
 import { ColorAPI } from '../../../../api/color/ColorAPI';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
 import type { Color4 } from '../../../../models/color/Color4';
+import type { ColorApplyOp } from '../../../../models/color/ColorApplyOp';
+import type { ColorSpace } from '../../../../models/color/ColorSpace';
 import type { ColorStop } from '../../../../models/color/ColorStop';
+import type { Vector4 } from '../../../../models/core/Vector4';
 import type { ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions } from '../../../options';
 import { isColorAdjustHueOptions, isColorApplyChannelOptions, isColorApplyOptions, isColorComplementOptions, isColorDarkenOptions, isColorDesaturateOptions, isColorFadeInOptions, isColorFadeOptions, isColorFadeOutOptions, isColorFromSpaceOptions, isColorGradientChannelOptions, isColorGradientOptions, isColorGrayscaleOptions, isColorInvertOptions, isColorLightenOptions, isColorMixOptions, isColorOffsetChannelOptions, isColorOffsetOptions, isColorOpacifyOptions, isColorRandomizeChannelOptions, isColorRandomizeOptions, isColorRotateHueOptions, isColorSaturateOptions, isColorScaleChannelOptions, isColorScaleOptions, isColorSetComponentOptions, isColorShadeOptions, isColorTintOptions, isColorToSpaceOptions, isColorTransparentizeOptions, isColorWithAlphaOptions, isHelperOptions } from '../../../options';
 
@@ -59,7 +62,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -69,7 +72,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -80,7 +83,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -92,7 +95,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -105,7 +108,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -119,7 +122,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -134,7 +137,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -150,7 +153,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -167,7 +170,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null, weight: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -183,7 +186,7 @@ export abstract class Color {
      *
      * @returns The color after applying the named operation
      */
-    static async apply(optionsOrColor?: ColorApplyOptions | Color4, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Color4> {
+    static async apply(optionsOrColor?: ColorApplyOptions | Color4, op?: ColorApplyOp, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: ColorSpace | null, value?: number | null, weight?: number | null): Promise<Color4> {
         const options: ColorApplyOptions = isColorApplyOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, op: op, alpha: alpha, amount: amount, component: component, degrees: degrees, other: other, space: space, value: value, weight: weight } as ColorApplyOptions);
@@ -198,7 +201,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -208,7 +211,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -219,7 +222,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -231,7 +234,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -244,7 +247,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -258,7 +261,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -273,7 +276,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -289,7 +292,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -306,7 +309,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null, weight: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -322,7 +325,7 @@ export abstract class Color {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    static async applyChannel(optionsOrChannel?: ColorApplyChannelOptions | Channel2d, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Channel2d> {
+    static async applyChannel(optionsOrChannel?: ColorApplyChannelOptions | Channel2d, op?: ColorApplyOp, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: ColorSpace | null, value?: number | null, weight?: number | null): Promise<Channel2d> {
         const options: ColorApplyChannelOptions = isColorApplyChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, op: op, alpha: alpha, amount: amount, component: component, degrees: degrees, other: other, space: space, value: value, weight: weight } as ColorApplyChannelOptions);
@@ -560,7 +563,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(value: number[]): Promise<Color4>;
+    static async fromSpace(value: Vector4): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -569,7 +572,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(value: number[], space: string | null): Promise<Color4>;
+    static async fromSpace(value: Vector4, space: ColorSpace | null): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -585,7 +588,7 @@ export abstract class Color {
      *
      * @returns The color converted from the requested color space
      */
-    static async fromSpace(optionsOrValue?: ColorFromSpaceOptions | number[], space?: string | null): Promise<Color4> {
+    static async fromSpace(optionsOrValue?: ColorFromSpaceOptions | Vector4, space?: ColorSpace | null): Promise<Color4> {
         const options: ColorFromSpaceOptions = isColorFromSpaceOptions(optionsOrValue)
             ? optionsOrValue
             : ({ value: optionsOrValue, space: space } as ColorFromSpaceOptions);
@@ -621,7 +624,7 @@ export abstract class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(stops: ColorStop[], t: number, repeat: boolean | null, space: string | null): Promise<Color4>;
+    static async gradient(stops: ColorStop[], t: number, repeat: boolean | null, space: ColorSpace | null): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -637,7 +640,7 @@ export abstract class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(optionsOrStops?: ColorGradientOptions | ColorStop[], t?: number, repeat?: boolean | null, space?: string | null): Promise<Color4> {
+    static async gradient(optionsOrStops?: ColorGradientOptions | ColorStop[], t?: number, repeat?: boolean | null, space?: ColorSpace | null): Promise<Color4> {
         const options: ColorGradientOptions = isColorGradientOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, t: t, repeat: repeat, space: space } as ColorGradientOptions);
@@ -693,7 +696,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: ColorSpace | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -706,7 +709,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: ColorSpace | null, start: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -722,7 +725,7 @@ export abstract class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStop[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: string | null, start?: number | null): Promise<Channel2d> {
+    static async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStop[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: ColorSpace | null, start?: number | null): Promise<Channel2d> {
         const options: ColorGradientChannelOptions = isColorGradientChannelOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, count: count, end: end, repeat: repeat, space: space, start: start } as ColorGradientChannelOptions);
@@ -838,7 +841,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(color: Color4, other: Color4, space: string | null): Promise<Color4>;
+    static async mix(color: Color4, other: Color4, space: ColorSpace | null): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -849,7 +852,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(color: Color4, other: Color4, space: string | null, weight: number | null): Promise<Color4>;
+    static async mix(color: Color4, other: Color4, space: ColorSpace | null, weight: number | null): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -865,7 +868,7 @@ export abstract class Color {
      *
      * @returns The blended color
      */
-    static async mix(optionsOrColor?: ColorMixOptions | Color4, other?: Color4, space?: string | null, weight?: number | null): Promise<Color4> {
+    static async mix(optionsOrColor?: ColorMixOptions | Color4, other?: Color4, space?: ColorSpace | null, weight?: number | null): Promise<Color4> {
         const options: ColorMixOptions = isColorMixOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, other: other, space: space, weight: weight } as ColorMixOptions);
@@ -880,7 +883,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(color: Color4, delta: number[]): Promise<Color4>;
+    static async offset(color: Color4, delta: Vector4): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -890,7 +893,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(color: Color4, delta: number[], space: string | null): Promise<Color4>;
+    static async offset(color: Color4, delta: Vector4, space: ColorSpace | null): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -906,7 +909,7 @@ export abstract class Color {
      *
      * @returns The color with the component delta applied
      */
-    static async offset(optionsOrColor?: ColorOffsetOptions | Color4, delta?: number[], space?: string | null): Promise<Color4> {
+    static async offset(optionsOrColor?: ColorOffsetOptions | Color4, delta?: Vector4, space?: ColorSpace | null): Promise<Color4> {
         const options: ColorOffsetOptions = isColorOffsetOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, delta: delta, space: space } as ColorOffsetOptions);
@@ -921,7 +924,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(channel: Channel2d, delta: number[]): Promise<Channel2d>;
+    static async offsetChannel(channel: Channel2d, delta: Vector4): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -931,7 +934,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(channel: Channel2d, delta: number[], space: string | null): Promise<Channel2d>;
+    static async offsetChannel(channel: Channel2d, delta: Vector4, space: ColorSpace | null): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -947,7 +950,7 @@ export abstract class Color {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    static async offsetChannel(optionsOrChannel?: ColorOffsetChannelOptions | Channel2d, delta?: number[], space?: string | null): Promise<Channel2d> {
+    static async offsetChannel(optionsOrChannel?: ColorOffsetChannelOptions | Channel2d, delta?: Vector4, space?: ColorSpace | null): Promise<Channel2d> {
         const options: ColorOffsetChannelOptions = isColorOffsetChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, delta: delta, space: space } as ColorOffsetChannelOptions);
@@ -1001,7 +1004,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(color: Color4, max: number[] | null): Promise<Color4>;
+    static async randomize(color: Color4, max: Vector4 | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1011,7 +1014,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(color: Color4, max: number[] | null, min: number[] | null): Promise<Color4>;
+    static async randomize(color: Color4, max: Vector4 | null, min: Vector4 | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1022,7 +1025,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Promise<Color4>;
+    static async randomize(color: Color4, max: Vector4 | null, min: Vector4 | null, seed: number | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1034,7 +1037,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Color4>;
+    static async randomize(color: Color4, max: Vector4 | null, min: Vector4 | null, seed: number | null, space: ColorSpace | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1050,7 +1053,7 @@ export abstract class Color {
      *
      * @returns The color with seeded jitter applied
      */
-    static async randomize(optionsOrColor?: ColorRandomizeOptions | Color4, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Color4> {
+    static async randomize(optionsOrColor?: ColorRandomizeOptions | Color4, max?: Vector4 | null, min?: Vector4 | null, seed?: number | null, space?: ColorSpace | null): Promise<Color4> {
         const options: ColorRandomizeOptions = isColorRandomizeOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, max: max, min: min, seed: seed, space: space } as ColorRandomizeOptions);
@@ -1073,7 +1076,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(channel: Channel2d, max: number[] | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: Vector4 | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1083,7 +1086,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: Vector4 | null, min: Vector4 | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1094,7 +1097,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: Vector4 | null, min: Vector4 | null, seed: number | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1106,7 +1109,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: Vector4 | null, min: Vector4 | null, seed: number | null, space: ColorSpace | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1122,7 +1125,7 @@ export abstract class Color {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    static async randomizeChannel(optionsOrChannel?: ColorRandomizeChannelOptions | Channel2d, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Channel2d> {
+    static async randomizeChannel(optionsOrChannel?: ColorRandomizeChannelOptions | Channel2d, max?: Vector4 | null, min?: Vector4 | null, seed?: number | null, space?: ColorSpace | null): Promise<Channel2d> {
         const options: ColorRandomizeChannelOptions = isColorRandomizeChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, max: max, min: min, seed: seed, space: space } as ColorRandomizeChannelOptions);
@@ -1199,7 +1202,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(color: Color4, factor: number[]): Promise<Color4>;
+    static async scale(color: Color4, factor: Vector4): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1209,7 +1212,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(color: Color4, factor: number[], space: string | null): Promise<Color4>;
+    static async scale(color: Color4, factor: Vector4, space: ColorSpace | null): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1225,7 +1228,7 @@ export abstract class Color {
      *
      * @returns The color with the component factors applied
      */
-    static async scale(optionsOrColor?: ColorScaleOptions | Color4, factor?: number[], space?: string | null): Promise<Color4> {
+    static async scale(optionsOrColor?: ColorScaleOptions | Color4, factor?: Vector4, space?: ColorSpace | null): Promise<Color4> {
         const options: ColorScaleOptions = isColorScaleOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, factor: factor, space: space } as ColorScaleOptions);
@@ -1240,7 +1243,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(channel: Channel2d, factor: number[]): Promise<Channel2d>;
+    static async scaleChannel(channel: Channel2d, factor: Vector4): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1250,7 +1253,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(channel: Channel2d, factor: number[], space: string | null): Promise<Channel2d>;
+    static async scaleChannel(channel: Channel2d, factor: Vector4, space: ColorSpace | null): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1266,7 +1269,7 @@ export abstract class Color {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    static async scaleChannel(optionsOrChannel?: ColorScaleChannelOptions | Channel2d, factor?: number[], space?: string | null): Promise<Channel2d> {
+    static async scaleChannel(optionsOrChannel?: ColorScaleChannelOptions | Channel2d, factor?: Vector4, space?: ColorSpace | null): Promise<Channel2d> {
         const options: ColorScaleChannelOptions = isColorScaleChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, factor: factor, space: space } as ColorScaleChannelOptions);
@@ -1293,7 +1296,7 @@ export abstract class Color {
      *
      * @returns The color with the selected component replaced
      */
-    static async setComponent(color: Color4, component: number, value: number, space: string | null): Promise<Color4>;
+    static async setComponent(color: Color4, component: number, value: number, space: ColorSpace | null): Promise<Color4>;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1309,7 +1312,7 @@ export abstract class Color {
      *
      * @returns The color with the selected component replaced
      */
-    static async setComponent(optionsOrColor?: ColorSetComponentOptions | Color4, component?: number, value?: number, space?: string | null): Promise<Color4> {
+    static async setComponent(optionsOrColor?: ColorSetComponentOptions | Color4, component?: number, value?: number, space?: ColorSpace | null): Promise<Color4> {
         const options: ColorSetComponentOptions = isColorSetComponentOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, component: component, value: value, space: space } as ColorSetComponentOptions);
@@ -1332,7 +1335,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(color: Color4, space: string | null): Promise<Color4>;
+    static async shade(color: Color4, space: ColorSpace | null): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1342,7 +1345,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
+    static async shade(color: Color4, space: ColorSpace | null, weight: number | null): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1358,7 +1361,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward black
      */
-    static async shade(optionsOrColor?: ColorShadeOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
+    static async shade(optionsOrColor?: ColorShadeOptions | Color4, space?: ColorSpace | null, weight?: number | null): Promise<Color4> {
         const options: ColorShadeOptions = isColorShadeOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space, weight: weight } as ColorShadeOptions);
@@ -1381,7 +1384,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(color: Color4, space: string | null): Promise<Color4>;
+    static async tint(color: Color4, space: ColorSpace | null): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1391,7 +1394,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
+    static async tint(color: Color4, space: ColorSpace | null, weight: number | null): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1407,7 +1410,7 @@ export abstract class Color {
      *
      * @returns The color mixed toward white
      */
-    static async tint(optionsOrColor?: ColorTintOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
+    static async tint(optionsOrColor?: ColorTintOptions | Color4, space?: ColorSpace | null, weight?: number | null): Promise<Color4> {
         const options: ColorTintOptions = isColorTintOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space, weight: weight } as ColorTintOptions);
@@ -1430,7 +1433,7 @@ export abstract class Color {
      *
      * @returns The color components in the requested color space
      */
-    static async toSpace(color: Color4, space: string | null): Promise<number[]>;
+    static async toSpace(color: Color4, space: ColorSpace | null): Promise<number[]>;
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1446,7 +1449,7 @@ export abstract class Color {
      *
      * @returns The color components in the requested color space
      */
-    static async toSpace(optionsOrColor?: ColorToSpaceOptions | Color4, space?: string | null): Promise<number[]> {
+    static async toSpace(optionsOrColor?: ColorToSpaceOptions | Color4, space?: ColorSpace | null): Promise<number[]> {
         const options: ColorToSpaceOptions = isColorToSpaceOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space } as ColorToSpaceOptions);

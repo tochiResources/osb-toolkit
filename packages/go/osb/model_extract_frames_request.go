@@ -34,7 +34,7 @@ type ExtractFramesRequest struct {
 	// The directory to write frames into.
 	OutputDir string `json:"outputDir"`
 	// The output pixel format (default `png` for frames).
-	PixelFormat NullableString `json:"pixelFormat,omitempty"`
+	PixelFormat NullablePixelFormat `json:"pixelFormat,omitempty"`
 	// The start time in seconds.
 	Start NullableFloat64 `json:"start,omitempty"`
 	// Scale frames to this width.
@@ -283,9 +283,9 @@ func (o *ExtractFramesRequest) SetOutputDir(v string) {
 }
 
 // GetPixelFormat returns the PixelFormat field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ExtractFramesRequest) GetPixelFormat() string {
+func (o *ExtractFramesRequest) GetPixelFormat() PixelFormat {
 	if o == nil || IsNil(o.PixelFormat.Get()) {
-		var ret string
+		var ret PixelFormat
 		return ret
 	}
 	return *o.PixelFormat.Get()
@@ -294,7 +294,7 @@ func (o *ExtractFramesRequest) GetPixelFormat() string {
 // GetPixelFormatOk returns a tuple with the PixelFormat field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ExtractFramesRequest) GetPixelFormatOk() (*string, bool) {
+func (o *ExtractFramesRequest) GetPixelFormatOk() (*PixelFormat, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -310,8 +310,8 @@ func (o *ExtractFramesRequest) HasPixelFormat() bool {
 	return false
 }
 
-// SetPixelFormat gets a reference to the given NullableString and assigns it to the PixelFormat field.
-func (o *ExtractFramesRequest) SetPixelFormat(v string) {
+// SetPixelFormat gets a reference to the given NullablePixelFormat and assigns it to the PixelFormat field.
+func (o *ExtractFramesRequest) SetPixelFormat(v PixelFormat) {
 	o.PixelFormat.Set(&v)
 }
 

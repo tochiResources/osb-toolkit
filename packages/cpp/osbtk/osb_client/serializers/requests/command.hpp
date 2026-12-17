@@ -100,7 +100,7 @@ inline std::string request_json(const CommandFlattenCommandsOptions& value) {
     };
     add("commands", json(value.commands));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
-    if (value.mode) add("mode", sdk::detail::quote(*value.mode));
+    if (value.mode) add("mode", sdk::detail::quote(sdk::to_string(*value.mode)));
     if (value.value) add("value", sdk::detail::number(*value.value));
     body += "}";
     return body;

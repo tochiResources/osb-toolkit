@@ -9,8 +9,8 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::{Easing, OsbOrigin};
-use crate::math::{Color4, Vector2, Vector3};
+use crate::enums::{ChannelAxis, ColorApplyOp, ColorSpace, Easing, FlattenMode, OsbOrigin};
+use crate::math::{Color4, Vector2, Vector3, Vector4};
 use crate::scene_ops::TimeRangeResult;
 use crate::storyboard::{StoryboardCommand, StoryboardCommandKind};
 use crate::storyboarding2d::Channel2d;
@@ -388,7 +388,7 @@ pub struct ColorMixRequest {
     pub weight: Option<f64>,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Mix a color toward white by the given weight.
@@ -402,7 +402,7 @@ pub struct ColorTintRequest {
     pub weight: Option<f64>,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Mix a color toward black by the given weight.
@@ -416,7 +416,7 @@ pub struct ColorShadeRequest {
     pub weight: Option<f64>,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Increase a color's alpha channel by the given amount.
@@ -491,7 +491,7 @@ pub struct ColorSetComponentRequest {
     pub value: f64,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
@@ -502,7 +502,7 @@ pub struct ColorToSpaceRequest {
     pub color: Color4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
@@ -510,10 +510,10 @@ pub struct ColorToSpaceRequest {
 #[serde(rename_all = "camelCase")]
 pub struct ColorFromSpaceRequest {
     /// The color components in the source space.
-    pub value: Vec<f64>,
+    pub value: Vector4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
@@ -523,10 +523,10 @@ pub struct ColorOffsetRequest {
     /// The input color.
     pub color: Color4,
     /// The per-component delta.
-    pub delta: Vec<f64>,
+    pub delta: Vector4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Multiply a color's components by a per-component factor in the chosen color space.
@@ -536,10 +536,10 @@ pub struct ColorScaleRequest {
     /// The input color.
     pub color: Color4,
     /// The per-component factor.
-    pub factor: Vec<f64>,
+    pub factor: Vector4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Jitter a color's components within seeded per-component ranges in the chosen space.
@@ -550,16 +550,16 @@ pub struct ColorRandomizeRequest {
     pub color: Color4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
     /// The deterministic randomization seed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub seed: Option<u64>,
     /// The minimum component offset.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub min: Option<Vec<f64>>,
+    pub min: Option<Vector4>,
     /// The maximum component offset.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub max: Option<Vec<f64>>,
+    pub max: Option<Vector4>,
 }
 
 /// Apply a named color operation to a single color.
@@ -569,7 +569,7 @@ pub struct ColorApplyRequest {
     /// The input color.
     pub color: Color4,
     /// The named color operation.
-    pub op: String,
+    pub op: ColorApplyOp,
     /// The second color for `mix`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub other: Option<Color4>,
@@ -587,7 +587,7 @@ pub struct ColorApplyRequest {
     pub alpha: Option<f64>,
     /// The color space.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
     /// The component index.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub component: Option<usize>,
@@ -606,7 +606,7 @@ pub struct ColorGradientRequest {
     pub t: f64,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
     /// Whether the gradient repeats.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub repeat: Option<bool>,
@@ -620,7 +620,7 @@ pub struct ColorGradientChannelRequest {
     pub stops: Vec<ColorStop>,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
     /// The sample count (default `16`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub count: Option<usize>,
@@ -642,10 +642,10 @@ pub struct ColorOffsetChannelRequest {
     /// The color keyframe channel.
     pub channel: Channel2d,
     /// The per-component delta.
-    pub delta: Vec<f64>,
+    pub delta: Vector4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Multiply every keyframe of a color channel by a per-component factor.
@@ -655,10 +655,10 @@ pub struct ColorScaleChannelRequest {
     /// The color keyframe channel.
     pub channel: Channel2d,
     /// The per-component factor.
-    pub factor: Vec<f64>,
+    pub factor: Vector4,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
 }
 
 /// Jitter every keyframe of a color channel within seeded per-component ranges.
@@ -669,16 +669,16 @@ pub struct ColorRandomizeChannelRequest {
     pub channel: Channel2d,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
     /// The deterministic randomization seed.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub seed: Option<u64>,
     /// The minimum component offset.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub min: Option<Vec<f64>>,
+    pub min: Option<Vector4>,
     /// The maximum component offset.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub max: Option<Vec<f64>>,
+    pub max: Option<Vector4>,
 }
 
 /// Apply a named color operation to every keyframe in a color channel.
@@ -688,7 +688,7 @@ pub struct ColorApplyChannelRequest {
     /// The color keyframe channel.
     pub channel: Channel2d,
     /// The named color operation.
-    pub op: String,
+    pub op: ColorApplyOp,
     /// The second color for `mix`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub other: Option<Color4>,
@@ -706,7 +706,7 @@ pub struct ColorApplyChannelRequest {
     pub alpha: Option<f64>,
     /// The color space.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub space: Option<String>,
+    pub space: Option<ColorSpace>,
     /// The component index.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub component: Option<usize>,
@@ -799,7 +799,7 @@ pub struct CommandFlattenCommandsRequest {
     pub kind: Option<StoryboardCommandKind>,
     /// The flatten mode.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mode: Option<String>,
+    pub mode: Option<FlattenMode>,
     /// The constant value when `mode` is `value`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -1171,10 +1171,10 @@ pub struct KeyframeScatterRequest {
     pub count: Option<usize>,
     /// The minimum corner.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub min: Option<Vec<f64>>,
+    pub min: Option<Vector4>,
     /// The maximum corner.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub max: Option<Vec<f64>>,
+    pub max: Option<Vector4>,
     /// The scatter spread.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub spread: Option<f64>,
@@ -1195,10 +1195,10 @@ pub struct KeyframeFlattenRequest {
     pub kind: Option<StoryboardCommandKind>,
     /// The channel axis.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub axis: Option<String>,
+    pub axis: Option<ChannelAxis>,
     /// The flatten mode.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub mode: Option<String>,
+    pub mode: Option<FlattenMode>,
     /// The constant value when `mode` is `value`.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub value: Option<f64>,
@@ -1257,7 +1257,7 @@ pub struct KeyframeMirrorRequest {
     pub kind: Option<StoryboardCommandKind>,
     /// The channel axis.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub axis: Option<String>,
+    pub axis: Option<ChannelAxis>,
     /// The mirror pivot value.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub pivot: Option<f64>,
@@ -1278,7 +1278,7 @@ pub struct KeyframeRandomizeRequest {
     pub kind: Option<StoryboardCommandKind>,
     /// The channel axis.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub axis: Option<String>,
+    pub axis: Option<ChannelAxis>,
     /// The randomization minimum.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub min: Option<f64>,

@@ -22,7 +22,7 @@ var _ MappedNullable = &EncodeVideoRequest{}
 // EncodeVideoRequest An image-sequence encoding request (frames -> video).
 type EncodeVideoRequest struct {
 	// The video codec (default `libx264`).
-	Codec NullableString `json:"codec,omitempty"`
+	Codec NullableVideoCodec `json:"codec,omitempty"`
 	// The constant-rate-factor quality (`0`-`51`; lower is better).
 	Crf NullableInt32 `json:"crf,omitempty"`
 	// The frame rate.
@@ -32,7 +32,7 @@ type EncodeVideoRequest struct {
 	// The output video path.
 	Output string `json:"output"`
 	// The output pixel format (default `yuv420p`).
-	PixelFormat NullableString `json:"pixelFormat,omitempty"`
+	PixelFormat NullablePixelFormat `json:"pixelFormat,omitempty"`
 }
 
 type _EncodeVideoRequest EncodeVideoRequest
@@ -58,9 +58,9 @@ func NewEncodeVideoRequestWithDefaults() *EncodeVideoRequest {
 }
 
 // GetCodec returns the Codec field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *EncodeVideoRequest) GetCodec() string {
+func (o *EncodeVideoRequest) GetCodec() VideoCodec {
 	if o == nil || IsNil(o.Codec.Get()) {
-		var ret string
+		var ret VideoCodec
 		return ret
 	}
 	return *o.Codec.Get()
@@ -69,7 +69,7 @@ func (o *EncodeVideoRequest) GetCodec() string {
 // GetCodecOk returns a tuple with the Codec field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *EncodeVideoRequest) GetCodecOk() (*string, bool) {
+func (o *EncodeVideoRequest) GetCodecOk() (*VideoCodec, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -85,8 +85,8 @@ func (o *EncodeVideoRequest) HasCodec() bool {
 	return false
 }
 
-// SetCodec gets a reference to the given NullableString and assigns it to the Codec field.
-func (o *EncodeVideoRequest) SetCodec(v string) {
+// SetCodec gets a reference to the given NullableVideoCodec and assigns it to the Codec field.
+func (o *EncodeVideoRequest) SetCodec(v VideoCodec) {
 	o.Codec.Set(&v)
 }
 
@@ -216,9 +216,9 @@ func (o *EncodeVideoRequest) SetOutput(v string) {
 }
 
 // GetPixelFormat returns the PixelFormat field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *EncodeVideoRequest) GetPixelFormat() string {
+func (o *EncodeVideoRequest) GetPixelFormat() PixelFormat {
 	if o == nil || IsNil(o.PixelFormat.Get()) {
-		var ret string
+		var ret PixelFormat
 		return ret
 	}
 	return *o.PixelFormat.Get()
@@ -227,7 +227,7 @@ func (o *EncodeVideoRequest) GetPixelFormat() string {
 // GetPixelFormatOk returns a tuple with the PixelFormat field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *EncodeVideoRequest) GetPixelFormatOk() (*string, bool) {
+func (o *EncodeVideoRequest) GetPixelFormatOk() (*PixelFormat, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -243,8 +243,8 @@ func (o *EncodeVideoRequest) HasPixelFormat() bool {
 	return false
 }
 
-// SetPixelFormat gets a reference to the given NullableString and assigns it to the PixelFormat field.
-func (o *EncodeVideoRequest) SetPixelFormat(v string) {
+// SetPixelFormat gets a reference to the given NullablePixelFormat and assigns it to the PixelFormat field.
+func (o *EncodeVideoRequest) SetPixelFormat(v PixelFormat) {
 	o.PixelFormat.Set(&v)
 }
 

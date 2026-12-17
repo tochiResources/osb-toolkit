@@ -16,24 +16,24 @@ struct BeatmapNameOptions {
     std::string name = "";
 };
 
-/// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
+/// A sprite command with typed endpoint values.
 struct CommandOptions {
-    /// The command kind.
-    std::string kind = "";
-    /// The start time.
-    double start_time = 0.0;
-    /// The end time.
-    double end_time = 0.0;
+    /// An optional CSS-style cubic-bezier custom easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
     std::string easing = "None";
-    /// An optional CSS-style cubic-bezier custom easing.
-    std::optional<sdk::CubicBezierEasing> cubic_bezier;
-    /// The start value as JSON (scalar, point or color).
-    std::string start_json = "";
-    /// The end value as JSON (scalar, point or color).
-    std::string end_json = "";
+    /// The typed end value (scalar, point, color or parameter).
+    std::optional<sdk::CommandValue> end;
+    /// The command end time in milliseconds.
+    double end_time = 0.0;
+    /// The command kind.
+    sdk::CommandRequestKind kind = {};
     /// The parameter kind for a `parameter` command.
-    std::string parameter = "";
+    std::optional<std::string> parameter;
+    /// The typed start value (scalar, point, color or parameter).
+    std::optional<sdk::CommandValue> start;
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
 };
 
 /// Create an animation sprite.
@@ -123,7 +123,7 @@ struct GeneratorContextOptions {
     /// The script base identifier.
     std::optional<std::string> base_name;
     /// The filesystem context (`native` or `memory`; default `native`).
-    std::optional<std::string> filesystem;
+    std::optional<sdk::FilesystemContext> filesystem;
     /// The storyboard height in pixels (default `480`).
     std::optional<double> height;
     /// The mapset root directory.
@@ -232,22 +232,22 @@ struct GroupClearOptions {
 
 /// Append a transform command to a group.
 struct GroupCommandOptions {
-    /// The command kind.
-    std::string kind = "";
-    /// The start time.
-    double start_time = 0.0;
-    /// The end time.
-    double end_time = 0.0;
+    /// An optional CSS-style cubic-bezier custom easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
     /// The easing function.
     std::string easing = "None";
-    /// An optional CSS-style cubic-bezier custom easing.
-    std::optional<sdk::CubicBezierEasing> cubic_bezier;
-    /// The start value as JSON (scalar, point or color).
-    std::string start_json = "";
-    /// The end value as JSON (scalar, point or color).
-    std::string end_json = "";
+    /// The typed end value (scalar, point, color or parameter).
+    std::optional<sdk::CommandValue> end;
+    /// The command end time in milliseconds.
+    double end_time = 0.0;
+    /// The command kind.
+    sdk::CommandRequestKind kind = {};
     /// The parameter kind for a `parameter` command.
-    std::string parameter = "";
+    std::optional<std::string> parameter;
+    /// The typed start value (scalar, point, color or parameter).
+    std::optional<sdk::CommandValue> start;
+    /// The command start time in milliseconds.
+    double start_time = 0.0;
 };
 
 /// Update a group's initial transform state.

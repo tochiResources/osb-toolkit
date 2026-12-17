@@ -14,6 +14,7 @@ export {
   CoreCommand,
   CoreEasing,
   CoreKeyframe,
+  CoreMath,
   CoreOrigin,
   CoreOsuPlayfield,
   CoreStoryboardField,

@@ -26,7 +26,7 @@ public static class Keyframe
                 new KeyframeEaseKeyframesOptions { Channel = channel, Easing = EasingValue.OutQuad }
             ),
             flatten = tochiRes.osbTK.Client.Core.Keyframe.Flatten(
-                new KeyframeFlattenOptions { Channel = channel, Mode = "mean" }
+                new KeyframeFlattenOptions { Channel = channel, Mode = FlattenMode.Mean }
             ),
             loop = tochiRes.osbTK.Client.Core.Keyframe.LoopKeyframes(
                 new KeyframeLoopKeyframesOptions { Channel = channel, Count = 2 }

@@ -26,7 +26,7 @@ type ColorMixRequest struct {
 	// The second color.
 	Other Color4 `json:"other"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 	// The mixing weight (default `0.5`).
 	Weight NullableFloat64 `json:"weight,omitempty"`
 }
@@ -101,9 +101,9 @@ func (o *ColorMixRequest) SetOther(v Color4) {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorMixRequest) GetSpace() string {
+func (o *ColorMixRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -112,7 +112,7 @@ func (o *ColorMixRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorMixRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorMixRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -128,8 +128,8 @@ func (o *ColorMixRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorMixRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorMixRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

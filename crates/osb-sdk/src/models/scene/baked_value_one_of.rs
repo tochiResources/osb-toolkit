@@ -39,3 +39,13 @@ impl Default for Kind {
         Self::Scalar
     }
 }
+
+impl BakedValueOneOf {
+    /// Builds a scalar command value.
+    pub fn scalar(value: f64) -> Self {
+        Self {
+            kind: Kind::Scalar,
+            value,
+        }
+    }
+}

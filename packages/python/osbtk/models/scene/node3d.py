@@ -24,6 +24,7 @@ from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe2 import Keyframe2
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
+from osbtk.models.orientation.legacy_axis import LegacyAxis
 from osbtk.models.scene.mesh_face import MeshFace
 from osbtk.models.scene.node3d_kind import Node3dKind
 from osbtk.models.core.osb_layer import OsbLayer
@@ -74,7 +75,7 @@ class Node3d(BaseModel):
     points: Optional[List[List[Keyframe3]]] = Field(default=None, description="The triangle points `[p0, p1, p2]`.")
     position: Optional[List[Keyframe3]] = Field(default=None, description="World position keyframes.")
     rotation: Optional[List[Keyframe3]] = Field(default=None, description="Euler rotation keyframes in radians.")
-    rotation_mode: Optional[StrictStr] = Field(default=None, description="The legacy orientation axis (`fixed`, `unitX`, `unitY`).", alias="rotationMode")
+    rotation_mode: Optional[LegacyAxis] = Field(default=None, description="The legacy orientation axis (`fixed`, `unitX`, `unitY`).", alias="rotationMode")
     rotation_quaternion: Optional[List[Keyframe4]] = Field(default=None, description="Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).", alias="rotationQuaternion")
     rotation_x: Optional[List[Keyframe1]] = Field(default=None, description="Independent X-axis rotation keyframes in radians (overrides `rotation.x`).", alias="rotationX")
     rotation_y: Optional[List[Keyframe1]] = Field(default=None, description="Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).", alias="rotationY")

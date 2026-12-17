@@ -24,9 +24,9 @@ type ColorOffsetChannelRequest struct {
 	// The color keyframe channel.
 	Channel Channel2d `json:"channel"`
 	// The per-component delta.
-	Delta []float64 `json:"delta"`
+	Delta Vector4 `json:"delta"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 }
 
 type _ColorOffsetChannelRequest ColorOffsetChannelRequest
@@ -35,7 +35,7 @@ type _ColorOffsetChannelRequest ColorOffsetChannelRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorOffsetChannelRequest(channel Channel2d, delta []float64) *ColorOffsetChannelRequest {
+func NewColorOffsetChannelRequest(channel Channel2d, delta Vector4) *ColorOffsetChannelRequest {
 	this := ColorOffsetChannelRequest{}
 	this.Channel = channel
 	this.Delta = delta
@@ -75,9 +75,9 @@ func (o *ColorOffsetChannelRequest) SetChannel(v Channel2d) {
 }
 
 // GetDelta returns the Delta field value
-func (o *ColorOffsetChannelRequest) GetDelta() []float64 {
+func (o *ColorOffsetChannelRequest) GetDelta() Vector4 {
 	if o == nil {
-		var ret []float64
+		var ret Vector4
 		return ret
 	}
 
@@ -86,22 +86,22 @@ func (o *ColorOffsetChannelRequest) GetDelta() []float64 {
 
 // GetDeltaOk returns a tuple with the Delta field value
 // and a boolean to check if the value has been set.
-func (o *ColorOffsetChannelRequest) GetDeltaOk() ([]float64, bool) {
+func (o *ColorOffsetChannelRequest) GetDeltaOk() (*Vector4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Delta, true
+	return &o.Delta, true
 }
 
 // SetDelta sets field value
-func (o *ColorOffsetChannelRequest) SetDelta(v []float64) {
+func (o *ColorOffsetChannelRequest) SetDelta(v Vector4) {
 	o.Delta = v
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorOffsetChannelRequest) GetSpace() string {
+func (o *ColorOffsetChannelRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -110,7 +110,7 @@ func (o *ColorOffsetChannelRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorOffsetChannelRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorOffsetChannelRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -126,8 +126,8 @@ func (o *ColorOffsetChannelRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorOffsetChannelRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorOffsetChannelRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

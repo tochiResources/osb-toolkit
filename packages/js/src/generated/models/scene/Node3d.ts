@@ -20,6 +20,13 @@ import {
     Keyframe4ToJSON,
     Keyframe4ToJSONTyped,
 } from '../keyframe/Keyframe4';
+import type { LegacyAxis } from '../orientation/LegacyAxis';
+import {
+    LegacyAxisFromJSON,
+    LegacyAxisFromJSONTyped,
+    LegacyAxisToJSON,
+    LegacyAxisToJSONTyped,
+} from '../orientation/LegacyAxis';
 import type { Keyframe3 } from '../keyframe/Keyframe3';
 import {
     Keyframe3FromJSON,
@@ -248,7 +255,7 @@ export interface Node3d {
     /**
      * The legacy orientation axis (`fixed`, `unitX`, `unitY`).
      */
-    rotationMode?: string | null;
+    rotationMode?: LegacyAxis | null;
     /**
      * Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
      */
@@ -393,7 +400,7 @@ export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'points': json['points'] == null ? undefined : json['points'],
         'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
         'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
-        'rotationMode': json['rotationMode'] === undefined ? undefined : json['rotationMode'] === null ? null : json['rotationMode'],
+        'rotationMode': json['rotationMode'] === undefined ? undefined : json['rotationMode'] === null ? null : LegacyAxisFromJSON(json['rotationMode']),
         'rotationQuaternion': json['rotationQuaternion'] == null ? undefined : ((json['rotationQuaternion'] as Array<any>).map(Keyframe4FromJSON)),
         'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromJSON)),
         'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromJSON)),
@@ -469,7 +476,7 @@ export function Node3dToJSONTyped(value?: Omit<Node3d, 'index'> | null, ignoreDi
         'points': value['points'],
         'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
         'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
-        'rotationMode': value['rotationMode'],
+        'rotationMode': LegacyAxisToJSON(value['rotationMode']),
         'rotationQuaternion': value['rotationQuaternion'] == null ? undefined : ((value['rotationQuaternion'] as Array<any>).map(Keyframe4ToJSON)),
         'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToJSON)),
         'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToJSON)),

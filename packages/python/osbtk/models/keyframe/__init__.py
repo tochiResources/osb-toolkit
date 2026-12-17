@@ -5,7 +5,9 @@ from importlib import import_module
 
 _EXPORTS = {
     "Channel2d": "channel2d",
+    "ChannelAxis": "channel_axis",
     "ChannelKeyframe": "channel_keyframe",
+    "FlattenMode": "flatten_mode",
     "Keyframe1": "keyframe1",
     "Keyframe2": "keyframe2",
     "Keyframe3": "keyframe3",

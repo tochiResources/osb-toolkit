@@ -21,6 +21,7 @@ export * from './storyboard/LayerAPI';
 export * from './scene/Line2dAPI';
 export * from './scene/Line3dAPI';
 export * from './loops/LoopAPI';
+export * from './core/MathAPI';
 export * from './media/MediaAPI';
 export * from './scene/Mesh2dAPI';
 export * from './scene/Mesh3dAPI';

@@ -136,20 +136,20 @@ inline Json KeyframeBase::flatten() {
     return flatten(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json KeyframeBase::flatten(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int>> inline Json KeyframeBase::flatten(T&& value) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = std::forward<T>(value);
     return flatten(positional_options);
 }
 
-inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel) {
+inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
     return flatten(positional_options);
 }
 
-inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -157,7 +157,7 @@ inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional
     return flatten(positional_options);
 }
 
-inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -166,7 +166,7 @@ inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional
     return flatten(positional_options);
 }
 
-inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode) {
+inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -176,7 +176,7 @@ inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional
     return flatten(positional_options);
 }
 
-inline Json KeyframeBase::flatten(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<std::string> mode, std::optional<double> value) {
+inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -312,20 +312,20 @@ inline Json KeyframeBase::mirror() {
     return mirror(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json KeyframeBase::mirror(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int>> inline Json KeyframeBase::mirror(T&& value) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = std::forward<T>(value);
     return mirror(positional_options);
 }
 
-inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel) {
+inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
     return mirror(positional_options);
 }
 
-inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -333,7 +333,7 @@ inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<
     return mirror(positional_options);
 }
 
-inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -342,7 +342,7 @@ inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<
     return mirror(positional_options);
 }
 
-inline Json KeyframeBase::mirror(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot) {
+inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -470,20 +470,20 @@ inline Json KeyframeBase::randomize() {
     return randomize(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json KeyframeBase::randomize(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int>> inline Json KeyframeBase::randomize(T&& value) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = std::forward<T>(value);
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -491,7 +491,7 @@ inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::option
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -500,7 +500,7 @@ inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::option
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -510,7 +510,7 @@ inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::option
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -521,7 +521,7 @@ inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::option
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -533,7 +533,7 @@ inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::option
     return randomize(positional_options);
 }
 
-inline Json KeyframeBase::randomize(std::optional<std::string> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step) {
+inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
@@ -765,14 +765,14 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int
     return scatter(positional_options);
 }
 
-inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max) {
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max) {
     KeyframeScatterOptions positional_options;
     positional_options.count = count;
     positional_options.max = max;
     return scatter(positional_options);
 }
 
-inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min) {
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min) {
     KeyframeScatterOptions positional_options;
     positional_options.count = count;
     positional_options.max = max;
@@ -780,7 +780,7 @@ inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::v
     return scatter(positional_options);
 }
 
-inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed) {
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed) {
     KeyframeScatterOptions positional_options;
     positional_options.count = count;
     positional_options.max = max;
@@ -789,7 +789,7 @@ inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::v
     return scatter(positional_options);
 }
 
-inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<std::vector<double>> max, std::optional<std::vector<double>> min, std::optional<int> seed, std::optional<double> spread) {
+inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<double> spread) {
     KeyframeScatterOptions positional_options;
     positional_options.count = count;
     positional_options.max = max;

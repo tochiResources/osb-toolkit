@@ -17,9 +17,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_space import ColorSpace
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +33,7 @@ class ColorToSpaceRequest(BaseModel):
     Convert a color to an (x, y, z, w) tuple in the chosen color space.
     """ # noqa: E501
     color: Color4 = Field(description="The input color.")
-    space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
+    space: Optional[ColorSpace] = Field(default=None, description="The color space (default `rgb`).")
     __properties: ClassVar[List[str]] = ["color", "space"]
 
     model_config = ConfigDict(

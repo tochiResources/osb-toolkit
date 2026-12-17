@@ -31,15 +31,15 @@ Rotate a color's HSL hue by the given angle in degrees.
 Apply a named color operation to a single color.
 
 ```ts
-static apply(color: Color4, op: string): Color4
-static apply(color: Color4, op: string, alpha: number | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Color4
-static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Color4
+static apply(color: Color4, op: ColorApplyOp): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null): Color4
+static apply(color: Color4, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null, weight: number | null): Color4
 static apply(options: ColorApplyOptions): Color4
 ```
 
@@ -50,13 +50,13 @@ Apply a named color operation to a single color.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `op` | `string` | yes | The named color operation. |
+| `op` | `ColorApplyOp` | yes | The named color operation. |
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount. |
 | `component` | `number | null` | no | The component index. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
 | `other` | `Color4 | null` | no | The second color for `mix`. |
-| `space` | `string | null` | no | The color space. |
+| `space` | `ColorSpace | null` | no | The color space. |
 | `value` | `number | null` | no | The numeric component operand for the color operation. |
 | `weight` | `number | null` | no | The mixing weight. |
 
@@ -65,15 +65,15 @@ Apply a named color operation to a single color.
 Apply a named color operation to every keyframe in a color channel.
 
 ```ts
-static applyChannel(channel: Channel2d, op: string): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Channel2d
-static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: ColorApplyOp, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: ColorSpace | null, value: number | null, weight: number | null): Channel2d
 static applyChannel(options: ColorApplyChannelOptions): Channel2d
 ```
 
@@ -84,13 +84,13 @@ Apply a named color operation to every keyframe in a color channel.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `channel` | `Channel2d` | yes | The color keyframe channel. |
-| `op` | `string` | yes | The named color operation. |
+| `op` | `ColorApplyOp` | yes | The named color operation. |
 | `alpha` | `number | null` | no | The target alpha. |
 | `amount` | `number | null` | no | The operation amount. |
 | `component` | `number | null` | no | The component index. |
 | `degrees` | `number | null` | no | The hue rotation in degrees. |
 | `other` | `Color4 | null` | no | The second color for `mix`. |
-| `space` | `string | null` | no | The color space. |
+| `space` | `ColorSpace | null` | no | The color space. |
 | `value` | `number | null` | no | The numeric component operand applied to each channel keyframe. |
 | `weight` | `number | null` | no | The mixing weight. |
 
@@ -225,8 +225,8 @@ Lower a color's alpha channel by the given amount.
 Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
 ```ts
-static fromSpace(value: number[]): Color4
-static fromSpace(value: number[], space: string | null): Color4
+static fromSpace(value: Vector4): Color4
+static fromSpace(value: Vector4, space: ColorSpace | null): Color4
 static fromSpace(options: ColorFromSpaceOptions): Color4
 ```
 
@@ -236,8 +236,8 @@ Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `value` | `number[]` | yes | The color components in the source space. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `value` | `Vector4` | yes | The color components in the source space. |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `gradient`
 
@@ -246,7 +246,7 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 ```ts
 static gradient(stops: ColorStop[], t: number): Color4
 static gradient(stops: ColorStop[], t: number, repeat: boolean | null): Color4
-static gradient(stops: ColorStop[], t: number, repeat: boolean | null, space: string | null): Color4
+static gradient(stops: ColorStop[], t: number, repeat: boolean | null, space: ColorSpace | null): Color4
 static gradient(options: ColorGradientOptions): Color4
 ```
 
@@ -259,7 +259,7 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 | `stops` | `ColorStop[]` | yes | The gradient stops. |
 | `t` | `number` | yes | The sample time. |
 | `repeat` | `boolean | null` | no | Whether the gradient repeats. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `gradientChannel`
 
@@ -270,8 +270,8 @@ static gradientChannel(stops: ColorStop[]): Channel2d
 static gradientChannel(stops: ColorStop[], count: number | null): Channel2d
 static gradientChannel(stops: ColorStop[], count: number | null, end: number | null): Channel2d
 static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null): Channel2d
-static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Channel2d
-static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: ColorSpace | null): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: ColorSpace | null, start: number | null): Channel2d
 static gradientChannel(options: ColorGradientChannelOptions): Channel2d
 ```
 
@@ -285,7 +285,7 @@ Build a color keyframe channel by sampling a gradient across a time range.
 | `count` | `number | null` | no | The sample count (default `16`). |
 | `end` | `number | null` | no | The range end. |
 | `repeat` | `boolean | null` | no | Whether the gradient repeats. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 | `start` | `number | null` | no | The range start. |
 
 ### `grayscale`
@@ -346,8 +346,8 @@ Blend two colors using a weighted mix that accounts for alpha.
 
 ```ts
 static mix(color: Color4, other: Color4): Color4
-static mix(color: Color4, other: Color4, space: string | null): Color4
-static mix(color: Color4, other: Color4, space: string | null, weight: number | null): Color4
+static mix(color: Color4, other: Color4, space: ColorSpace | null): Color4
+static mix(color: Color4, other: Color4, space: ColorSpace | null, weight: number | null): Color4
 static mix(options: ColorMixOptions): Color4
 ```
 
@@ -359,7 +359,7 @@ Blend two colors using a weighted mix that accounts for alpha.
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
 | `other` | `Color4` | yes | The second color. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 | `weight` | `number | null` | no | The mixing weight (default `0.5`). |
 
 ### `offset`
@@ -367,8 +367,8 @@ Blend two colors using a weighted mix that accounts for alpha.
 Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
 ```ts
-static offset(color: Color4, delta: number[]): Color4
-static offset(color: Color4, delta: number[], space: string | null): Color4
+static offset(color: Color4, delta: Vector4): Color4
+static offset(color: Color4, delta: Vector4, space: ColorSpace | null): Color4
 static offset(options: ColorOffsetOptions): Color4
 ```
 
@@ -379,16 +379,16 @@ Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `delta` | `number[]` | yes | The per-component delta. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `delta` | `Vector4` | yes | The per-component delta. |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `offsetChannel`
 
 Offset every keyframe in a color channel by a per-component delta.
 
 ```ts
-static offsetChannel(channel: Channel2d, delta: number[]): Channel2d
-static offsetChannel(channel: Channel2d, delta: number[], space: string | null): Channel2d
+static offsetChannel(channel: Channel2d, delta: Vector4): Channel2d
+static offsetChannel(channel: Channel2d, delta: Vector4, space: ColorSpace | null): Channel2d
 static offsetChannel(options: ColorOffsetChannelOptions): Channel2d
 ```
 
@@ -399,8 +399,8 @@ Offset every keyframe in a color channel by a per-component delta.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `channel` | `Channel2d` | yes | The color keyframe channel. |
-| `delta` | `number[]` | yes | The per-component delta. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `delta` | `Vector4` | yes | The per-component delta. |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `opacify`
 
@@ -426,10 +426,10 @@ Jitter a color's components within seeded per-component ranges in the chosen spa
 
 ```ts
 static randomize(color: Color4): Color4
-static randomize(color: Color4, max: number[] | null): Color4
-static randomize(color: Color4, max: number[] | null, min: number[] | null): Color4
-static randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Color4
-static randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Color4
+static randomize(color: Color4, max: Vector4 | null): Color4
+static randomize(color: Color4, max: Vector4 | null, min: Vector4 | null): Color4
+static randomize(color: Color4, max: Vector4 | null, min: Vector4 | null, seed: number | null): Color4
+static randomize(color: Color4, max: Vector4 | null, min: Vector4 | null, seed: number | null, space: ColorSpace | null): Color4
 static randomize(options: ColorRandomizeOptions): Color4
 ```
 
@@ -440,10 +440,10 @@ Jitter a color's components within seeded per-component ranges in the chosen spa
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `max` | `number[] | null` | no | The maximum component offset. |
-| `min` | `number[] | null` | no | The minimum component offset. |
+| `max` | `Vector4 | null` | no | The maximum component offset. |
+| `min` | `Vector4 | null` | no | The minimum component offset. |
 | `seed` | `number | null` | no | The deterministic randomization seed. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `randomizeChannel`
 
@@ -451,10 +451,10 @@ Jitter every keyframe of a color channel within seeded per-component ranges.
 
 ```ts
 static randomizeChannel(channel: Channel2d): Channel2d
-static randomizeChannel(channel: Channel2d, max: number[] | null): Channel2d
-static randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Channel2d
-static randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Channel2d
-static randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: Vector4 | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: Vector4 | null, min: Vector4 | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: Vector4 | null, min: Vector4 | null, seed: number | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: Vector4 | null, min: Vector4 | null, seed: number | null, space: ColorSpace | null): Channel2d
 static randomizeChannel(options: ColorRandomizeChannelOptions): Channel2d
 ```
 
@@ -465,10 +465,10 @@ Jitter every keyframe of a color channel within seeded per-component ranges.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `channel` | `Channel2d` | yes | The color keyframe channel. |
-| `max` | `number[] | null` | no | The maximum component offset. |
-| `min` | `number[] | null` | no | The minimum component offset. |
+| `max` | `Vector4 | null` | no | The maximum component offset. |
+| `min` | `Vector4 | null` | no | The minimum component offset. |
 | `seed` | `number | null` | no | The deterministic randomization seed. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `rotateHue`
 
@@ -511,8 +511,8 @@ Raise a color's HSL saturation by the given amount.
 Multiply a color's components by a per-component factor in the chosen color space.
 
 ```ts
-static scale(color: Color4, factor: number[]): Color4
-static scale(color: Color4, factor: number[], space: string | null): Color4
+static scale(color: Color4, factor: Vector4): Color4
+static scale(color: Color4, factor: Vector4, space: ColorSpace | null): Color4
 static scale(options: ColorScaleOptions): Color4
 ```
 
@@ -523,16 +523,16 @@ Multiply a color's components by a per-component factor in the chosen color spac
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `factor` | `number[]` | yes | The per-component factor. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `factor` | `Vector4` | yes | The per-component factor. |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `scaleChannel`
 
 Multiply every keyframe of a color channel by a per-component factor.
 
 ```ts
-static scaleChannel(channel: Channel2d, factor: number[]): Channel2d
-static scaleChannel(channel: Channel2d, factor: number[], space: string | null): Channel2d
+static scaleChannel(channel: Channel2d, factor: Vector4): Channel2d
+static scaleChannel(channel: Channel2d, factor: Vector4, space: ColorSpace | null): Channel2d
 static scaleChannel(options: ColorScaleChannelOptions): Channel2d
 ```
 
@@ -543,8 +543,8 @@ Multiply every keyframe of a color channel by a per-component factor.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `channel` | `Channel2d` | yes | The color keyframe channel. |
-| `factor` | `number[]` | yes | The per-component factor. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `factor` | `Vector4` | yes | The per-component factor. |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `setComponent`
 
@@ -552,7 +552,7 @@ Replace one component of a color in the chosen color space.
 
 ```ts
 static setComponent(color: Color4, component: number, value: number): Color4
-static setComponent(color: Color4, component: number, value: number, space: string | null): Color4
+static setComponent(color: Color4, component: number, value: number, space: ColorSpace | null): Color4
 static setComponent(options: ColorSetComponentOptions): Color4
 ```
 
@@ -565,7 +565,7 @@ Replace one component of a color in the chosen color space.
 | `color` | `Color4` | yes | The input color. |
 | `component` | `number` | yes | The component index. |
 | `value` | `number` | yes | The new component value. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `shade`
 
@@ -573,8 +573,8 @@ Mix a color toward black by the given weight.
 
 ```ts
 static shade(color: Color4): Color4
-static shade(color: Color4, space: string | null): Color4
-static shade(color: Color4, space: string | null, weight: number | null): Color4
+static shade(color: Color4, space: ColorSpace | null): Color4
+static shade(color: Color4, space: ColorSpace | null, weight: number | null): Color4
 static shade(options: ColorShadeOptions): Color4
 ```
 
@@ -585,7 +585,7 @@ Mix a color toward black by the given weight.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 | `weight` | `number | null` | no | The shade weight (default `0.5`). |
 
 ### `tint`
@@ -594,8 +594,8 @@ Mix a color toward white by the given weight.
 
 ```ts
 static tint(color: Color4): Color4
-static tint(color: Color4, space: string | null): Color4
-static tint(color: Color4, space: string | null, weight: number | null): Color4
+static tint(color: Color4, space: ColorSpace | null): Color4
+static tint(color: Color4, space: ColorSpace | null, weight: number | null): Color4
 static tint(options: ColorTintOptions): Color4
 ```
 
@@ -606,7 +606,7 @@ Mix a color toward white by the given weight.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 | `weight` | `number | null` | no | The tint weight (default `0.5`). |
 
 ### `toSpace`
@@ -615,7 +615,7 @@ Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
 ```ts
 static toSpace(color: Color4): number[]
-static toSpace(color: Color4, space: string | null): number[]
+static toSpace(color: Color4, space: ColorSpace | null): number[]
 static toSpace(options: ColorToSpaceOptions): number[]
 ```
 
@@ -626,7 +626,7 @@ Convert a color to an (x, y, z, w) tuple in the chosen color space.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `color` | `Color4` | yes | The input color. |
-| `space` | `string | null` | no | The color space (default `rgb`). |
+| `space` | `ColorSpace | null` | no | The color space (default `rgb`). |
 
 ### `transparentize`
 

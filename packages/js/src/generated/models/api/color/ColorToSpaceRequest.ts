@@ -20,6 +20,13 @@ import {
     Color4ToJSON,
     Color4ToJSONTyped,
 } from '../../color/Color4';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
 
 /**
  * Convert a color to an (x, y, z, w) tuple in the chosen color space.
@@ -34,8 +41,10 @@ export interface ColorToSpaceRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
 }
+
+
 
 /**
  * Check if a given object implements the ColorToSpaceRequest interface.
@@ -62,7 +71,7 @@ export function ColorToSpaceRequestFromJSONTyped(json: any, ignoreDiscriminator:
     return {
         
         'color': Color4FromJSON(json['color']),
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
     };
 }
 
@@ -84,7 +93,7 @@ export function ColorToSpaceRequestToJSONTyped(value?: ColorToSpaceRequest | nul
     return {
         
         'color': Color4ToJSON(value['color']),
-        'space': value['space'],
+        'space': ColorSpaceToJSON(value['space']),
     };
 }
 

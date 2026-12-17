@@ -20,7 +20,7 @@ var _ MappedNullable = &KeyframeRandomizeRequest{}
 // KeyframeRandomizeRequest Add seeded jitter to keyframe values within the requested range and step.
 type KeyframeRandomizeRequest struct {
 	// The channel axis.
-	Axis NullableString `json:"axis,omitempty"`
+	Axis NullableChannelAxis `json:"axis,omitempty"`
 	// The keyframe channel to transform.
 	Channel NullableChannel2d `json:"channel,omitempty"`
 	// A command list to transform through its keyframe channel.
@@ -55,9 +55,9 @@ func NewKeyframeRandomizeRequestWithDefaults() *KeyframeRandomizeRequest {
 }
 
 // GetAxis returns the Axis field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *KeyframeRandomizeRequest) GetAxis() string {
+func (o *KeyframeRandomizeRequest) GetAxis() ChannelAxis {
 	if o == nil || IsNil(o.Axis.Get()) {
-		var ret string
+		var ret ChannelAxis
 		return ret
 	}
 	return *o.Axis.Get()
@@ -66,7 +66,7 @@ func (o *KeyframeRandomizeRequest) GetAxis() string {
 // GetAxisOk returns a tuple with the Axis field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *KeyframeRandomizeRequest) GetAxisOk() (*string, bool) {
+func (o *KeyframeRandomizeRequest) GetAxisOk() (*ChannelAxis, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -82,8 +82,8 @@ func (o *KeyframeRandomizeRequest) HasAxis() bool {
 	return false
 }
 
-// SetAxis gets a reference to the given NullableString and assigns it to the Axis field.
-func (o *KeyframeRandomizeRequest) SetAxis(v string) {
+// SetAxis gets a reference to the given NullableChannelAxis and assigns it to the Axis field.
+func (o *KeyframeRandomizeRequest) SetAxis(v ChannelAxis) {
 	o.Axis.Set(&v)
 }
 

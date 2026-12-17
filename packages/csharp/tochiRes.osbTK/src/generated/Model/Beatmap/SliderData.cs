@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "SliderData")]
     public partial class SliderData : IValidatableObject
     {
+
+        /// <summary>
+        /// The curve type.
+        /// </summary>
+        /// <value>The curve type.</value>
+        [DataMember(Name = "curveType", IsRequired = true, EmitDefaultValue = true)]
+        public SliderCurveType CurveType { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="SliderData" /> class.
         /// </summary>
@@ -43,14 +50,14 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="SliderData" /> class.
         /// </summary>
         /// <param name="controlPoints">The control points. (required).</param>
-        /// <param name="curveType">The curve type (&#x60;linear&#x60;, &#x60;bezier&#x60;, &#x60;catmull&#x60; or &#x60;perfect&#x60;). (required).</param>
+        /// <param name="curveType">The curve type. (required).</param>
         /// <param name="pixelLength">The pixel length. (required).</param>
         /// <param name="repeatCount">The number of repeats after the initial slide. (required).</param>
         /// <param name="repeats">The number of slides (osu! &#x60;slides&#x60;). (required).</param>
         /// <param name="tipPosition">The final slider tip position. (required).</param>
         /// <param name="travelCount">The number of slider travel segments. (required).</param>
         /// <param name="travelDuration">The duration of one travel segment in milliseconds. (required).</param>
-        public SliderData(List<Vector2> controlPoints = default, string curveType = default, double pixelLength = default, int repeatCount = default, int repeats = default, Vector2 tipPosition = default, int travelCount = default, double travelDuration = default)
+        public SliderData(List<Vector2> controlPoints = default, SliderCurveType curveType = default, double pixelLength = default, int repeatCount = default, int repeats = default, Vector2 tipPosition = default, int travelCount = default, double travelDuration = default)
         {
             // to ensure "controlPoints" is required (not null)
             if (controlPoints == null)
@@ -58,11 +65,6 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("controlPoints is a required property for SliderData and cannot be null");
             }
             this.ControlPoints = controlPoints;
-            // to ensure "curveType" is required (not null)
-            if (curveType == null)
-            {
-                throw new ArgumentNullException("curveType is a required property for SliderData and cannot be null");
-            }
             this.CurveType = curveType;
             this.PixelLength = pixelLength;
             this.RepeatCount = repeatCount;
@@ -83,13 +85,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The control points.</value>
         [DataMember(Name = "controlPoints", IsRequired = true, EmitDefaultValue = true)]
         public List<Vector2> ControlPoints { get; set; }
-
-        /// <summary>
-        /// The curve type (&#x60;linear&#x60;, &#x60;bezier&#x60;, &#x60;catmull&#x60; or &#x60;perfect&#x60;).
-        /// </summary>
-        /// <value>The curve type (&#x60;linear&#x60;, &#x60;bezier&#x60;, &#x60;catmull&#x60; or &#x60;perfect&#x60;).</value>
-        [DataMember(Name = "curveType", IsRequired = true, EmitDefaultValue = true)]
-        public string CurveType { get; set; }
 
         /// <summary>
         /// The pixel length.

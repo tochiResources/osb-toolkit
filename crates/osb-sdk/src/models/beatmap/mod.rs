@@ -12,6 +12,8 @@ mod osz_manifest;
 pub use self::osz_manifest::OszManifest;
 mod sample_set;
 pub use self::sample_set::SampleSet;
+mod slider_curve_type;
+pub use self::slider_curve_type::SliderCurveType;
 mod slider_data;
 pub use self::slider_data::SliderData;
 mod timing_tick;

@@ -41,6 +41,13 @@ namespace tochiRes.osbTK.Model
         /// <value>A command kind filter.</value>
         [DataMember(Name = "kind", EmitDefaultValue = true)]
         public StoryboardCommandKind? Kind { get; set; }
+
+        /// <summary>
+        /// The flatten mode.
+        /// </summary>
+        /// <value>The flatten mode.</value>
+        [DataMember(Name = "mode", EmitDefaultValue = true)]
+        public FlattenMode? Mode { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandFlattenCommandsRequest" /> class.
         /// </summary>
@@ -53,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="kind">A command kind filter..</param>
         /// <param name="mode">The flatten mode..</param>
         /// <param name="value">The constant value when &#x60;mode&#x60; is &#x60;value&#x60;..</param>
-        public CommandFlattenCommandsRequest(List<StoryboardCommand> commands = default, StoryboardCommandKind? kind = default, string mode = default, double? value = default)
+        public CommandFlattenCommandsRequest(List<StoryboardCommand> commands = default, StoryboardCommandKind? kind = default, FlattenMode? mode = default, double? value = default)
         {
             // to ensure "commands" is required (not null)
             if (commands == null)
@@ -81,13 +88,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The input commands.</value>
         [DataMember(Name = "commands", IsRequired = true, EmitDefaultValue = true)]
         public List<StoryboardCommand> Commands { get; set; }
-
-        /// <summary>
-        /// The flatten mode.
-        /// </summary>
-        /// <value>The flatten mode.</value>
-        [DataMember(Name = "mode", EmitDefaultValue = true)]
-        public string Mode { get; set; }
 
         /// <summary>
         /// The constant value when &#x60;mode&#x60; is &#x60;value&#x60;.

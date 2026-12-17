@@ -430,10 +430,10 @@ func (c colorBase) Opacify(ctx context.Context, options osbClient.ColorOpacifyOp
 func (c colorBase) Randomize(ctx context.Context, options osbClient.ColorRandomizeOptions) (*osb.Color4, *http.Response, error) {
 	body := osb.NewColorRandomizeRequest(options.Color)
 	if options.Max != nil {
-		body.SetMax(options.Max)
+		body.SetMax(*options.Max)
 	}
 	if options.Min != nil {
-		body.SetMin(options.Min)
+		body.SetMin(*options.Min)
 	}
 	if options.Seed != nil {
 		body.SetSeed(*options.Seed)
@@ -458,10 +458,10 @@ func (c colorBase) Randomize(ctx context.Context, options osbClient.ColorRandomi
 func (c colorBase) RandomizeChannel(ctx context.Context, options osbClient.ColorRandomizeChannelOptions) (*osb.Channel2d, *http.Response, error) {
 	body := osb.NewColorRandomizeChannelRequest(options.Channel)
 	if options.Max != nil {
-		body.SetMax(options.Max)
+		body.SetMax(*options.Max)
 	}
 	if options.Min != nil {
-		body.SetMin(options.Min)
+		body.SetMin(*options.Min)
 	}
 	if options.Seed != nil {
 		body.SetSeed(*options.Seed)

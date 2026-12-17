@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **space** | **String** | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
-| **value** | **List** | The color components in the source space. | [default to null] |
+| **space** | [**ColorSpace**](ColorSpace.md) | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
+| **value** | [**Vector4**](Vector4.md) | The color components in the source space. | [default to null] |
 
 
 

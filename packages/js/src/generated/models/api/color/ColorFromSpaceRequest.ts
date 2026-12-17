@@ -13,6 +13,21 @@
  */
 
 import { mapValues } from '../../../runtime';
+import type { ColorSpace } from '../../color/ColorSpace';
+import {
+    ColorSpaceFromJSON,
+    ColorSpaceFromJSONTyped,
+    ColorSpaceToJSON,
+    ColorSpaceToJSONTyped,
+} from '../../color/ColorSpace';
+import type { Vector4 } from '../../core/Vector4';
+import {
+    Vector4FromJSON,
+    Vector4FromJSONTyped,
+    Vector4ToJSON,
+    Vector4ToJSONTyped,
+} from '../../core/Vector4';
+
 /**
  * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
  * @export
@@ -22,12 +37,14 @@ export interface ColorFromSpaceRequest {
     /**
      * The color space (default `rgb`).
      */
-    space?: string | null;
+    space?: ColorSpace | null;
     /**
      * The color components in the source space.
      */
-    value: Array<number>;
+    value: Vector4;
 }
+
+
 
 /**
  * Check if a given object implements the ColorFromSpaceRequest interface.
@@ -53,8 +70,8 @@ export function ColorFromSpaceRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
-        'value': json['value'],
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : ColorSpaceFromJSON(json['space']),
+        'value': Vector4FromJSON(json['value']),
     };
 }
 
@@ -75,8 +92,8 @@ export function ColorFromSpaceRequestToJSONTyped(value?: ColorFromSpaceRequest |
 
     return {
         
-        'space': value['space'],
-        'value': value['value'],
+        'space': ColorSpaceToJSON(value['space']),
+        'value': Vector4ToJSON(value['value']),
     };
 }
 

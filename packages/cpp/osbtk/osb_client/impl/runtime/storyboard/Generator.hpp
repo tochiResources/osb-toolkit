@@ -178,14 +178,14 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -193,7 +193,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -202,7 +202,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -212,7 +212,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -223,7 +223,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -235,7 +235,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -248,7 +248,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
@@ -262,7 +262,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return configure_context(positional_options);
 }
 
-inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<std::string> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width) {
+inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;

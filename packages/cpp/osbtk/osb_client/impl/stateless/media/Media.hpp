@@ -18,7 +18,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     return encode_video(positional_options);
 }
 
-inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec) {
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec) {
     EncodeVideoOptions positional_options;
     positional_options.input_pattern = input_pattern;
     positional_options.output = output;
@@ -27,7 +27,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     return encode_video(positional_options);
 }
 
-inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec, std::optional<int> crf) {
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf) {
     EncodeVideoOptions positional_options;
     positional_options.input_pattern = input_pattern;
     positional_options.output = output;
@@ -37,7 +37,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     return encode_video(positional_options);
 }
 
-inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<std::string> codec, std::optional<int> crf, std::optional<std::string> pixel_format) {
+inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf, std::optional<sdk::PixelFormat> pixel_format) {
     EncodeVideoOptions positional_options;
     positional_options.input_pattern = input_pattern;
     positional_options.output = output;
@@ -112,7 +112,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     return export_storyboard(positional_options);
 }
 
-inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format) {
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format) {
     StoryboardVideoOptions positional_options;
     positional_options.height = height;
     positional_options.output = output;
@@ -127,7 +127,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     return export_storyboard(positional_options);
 }
 
-inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x) {
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x) {
     StoryboardVideoOptions positional_options;
     positional_options.height = height;
     positional_options.output = output;
@@ -143,7 +143,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     return export_storyboard(positional_options);
 }
 
-inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y) {
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y) {
     StoryboardVideoOptions positional_options;
     positional_options.height = height;
     positional_options.output = output;
@@ -160,7 +160,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     return export_storyboard(positional_options);
 }
 
-inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<std::string> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y, std::optional<double> start) {
+inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y, std::optional<double> start) {
     StoryboardVideoOptions positional_options;
     positional_options.height = height;
     positional_options.output = output;
@@ -238,7 +238,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     return extract_frames(positional_options);
 }
 
-inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format) {
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format) {
     ExtractFramesOptions positional_options;
     positional_options.input = input;
     positional_options.output_dir = output_dir;
@@ -250,7 +250,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     return extract_frames(positional_options);
 }
 
-inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format, std::optional<double> start) {
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> start) {
     ExtractFramesOptions positional_options;
     positional_options.input = input;
     positional_options.output_dir = output_dir;
@@ -263,7 +263,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     return extract_frames(positional_options);
 }
 
-inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<std::string> pixel_format, std::optional<double> start, std::optional<int> width) {
+inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> start, std::optional<int> width) {
     ExtractFramesOptions positional_options;
     positional_options.input = input;
     positional_options.output_dir = output_dir;

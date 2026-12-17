@@ -9,11 +9,9 @@ from osbtk.models.easing.easing import Easing
 from osbtk.models.api.easing.easing_value_request import EasingValueRequest
 from osbtk.models.api.core.get_origin_vector_request import GetOriginVectorRequest
 from osbtk.models.api.core.in_screen_bounds_request import InScreenBoundsRequest
-from osbtk.models.api.core.math_request import MathRequest
-from osbtk.models.api.core.math_result import MathResult
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.core.vector2 import Vector2
-from osbtk.client.options import ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions, to_kwargs
+from osbtk.client.options import ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -210,56 +208,6 @@ class Core(ABC):
         """
         options = args[0] if args and isinstance(args[0], InScreenBoundsOptions) else InScreenBoundsOptions(*args, **kwargs)
         return CoreAPI(cls._configuration()).in_screen_bounds(InScreenBoundsRequest(**to_kwargs(options))).value
-
-    @overload
-    @classmethod
-    def math(cls, name: str) -> MathResult:
-        """Evaluate a scalar or vector math operation through the stateless math surface.
-
-        Args:
-            name: The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-
-        Returns:
-            The stateless math result
-        """
-        ...
-
-    @overload
-    @classmethod
-    def math(cls, name: str, args: Optional[List[Any]]) -> MathResult:
-        """Evaluate a scalar or vector math operation through the stateless math surface.
-
-        Args:
-            name: The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
-            args: The positional arguments (numbers, vectors, matrices, quaternions, ...).
-
-        Returns:
-            The stateless math result
-        """
-        ...
-
-    @overload
-    @classmethod
-    def math(cls, options: MathOptions) -> MathResult:
-        """Evaluate a scalar or vector math operation through the stateless math surface.
-
-        Args:
-            options: A stateless math operation: a function name plus its positional arguments.
-
-        Returns:
-            The stateless math result
-        """
-        ...
-
-    @classmethod
-    def math(cls, *args: object, **kwargs: object) -> MathResult:
-        """Evaluate a scalar or vector math operation through the stateless math surface.
-
-        Returns:
-            The stateless math result
-        """
-        options = args[0] if args and isinstance(args[0], MathOptions) else MathOptions(*args, **kwargs)
-        return CoreAPI(cls._configuration()).math(MathRequest(**to_kwargs(options)))
 
     @classmethod
     def version(cls) -> str:

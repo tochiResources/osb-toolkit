@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorOffsetRequest")]
     public partial class ColorOffsetRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorOffsetRequest" /> class.
         /// </summary>
@@ -45,7 +52,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="color">The input color. (required).</param>
         /// <param name="delta">The per-component delta. (required).</param>
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
-        public ColorOffsetRequest(Color4 color = default, List<double> delta = default, string space = default)
+        public ColorOffsetRequest(Color4 color = default, Vector4 delta = default, ColorSpace? space = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -67,7 +74,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="Color">The Color value.</param>
         /// <param name="Delta">The Delta value.</param>
-        public ColorOffsetRequest(Color4 Color, List<double> Delta)
+        public ColorOffsetRequest(Color4 Color, Vector4 Delta)
         {
             this.Color = Color;
             this.Delta = Delta;
@@ -85,14 +92,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The per-component delta.</value>
         [DataMember(Name = "delta", IsRequired = true, EmitDefaultValue = true)]
-        public List<double> Delta { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
+        public Vector4 Delta { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

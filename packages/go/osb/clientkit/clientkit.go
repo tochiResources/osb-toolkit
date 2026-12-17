@@ -34,6 +34,8 @@ type Client struct {
 	Easing *core.Easing
 	// Keyframe is the Keyframe OsbClient.
 	Keyframe *core.Keyframe
+	// Math is the Math OsbClient.
+	Math *core.Math
 	// Origin is the Origin OsbClient.
 	Origin *core.Origin
 	// OsuPlayfield is the OsuPlayfield OsbClient.
@@ -122,6 +124,7 @@ func New() (*Client, error) {
 		Curve:           new(core.Curve),
 		Easing:          new(core.Easing),
 		Keyframe:        new(core.Keyframe),
+		Math:            new(core.Math),
 		Origin:          new(core.Origin),
 		OsuPlayfield:    new(core.OsuPlayfield),
 		Parsing:         new(core.Parsing),

@@ -5,6 +5,9 @@ from importlib import import_module
 
 _EXPORTS = {
     "Color4": "color4",
+    "ColorApplyOp": "color_apply_op",
+    "ColorName": "color_name",
+    "ColorSpace": "color_space",
     "ColorStop": "color_stop",
     "LinearGradient": "linear_gradient",
     "RgbaColor": "rgba_color",

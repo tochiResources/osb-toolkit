@@ -46,8 +46,11 @@ public final class ClientSessions {
      * Returns a live runtime bridge lease after selecting the filesystem context.
      */
     public static ClientLease runtime(
-            ApiClient apiClient, double width, double height, String filesystem) {
-        BridgeInterceptor.setFilesystemContext(filesystem);
+            ApiClient apiClient,
+            double width,
+            double height,
+            moe.tochi.osbtk.model.FilesystemContext filesystem) {
+        BridgeInterceptor.setFilesystemContext(filesystem == null ? "native" : filesystem.getValue());
         if (apiClient != null) {
             ClientSession existing;
             synchronized (RUNTIME_SESSIONS) {

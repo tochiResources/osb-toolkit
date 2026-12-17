@@ -51,7 +51,7 @@ pub struct ColorApplyRequest {
     pub degrees: Option<Option<f64>>,
     /// The named color operation.
     #[serde(rename = "op")]
-    pub op: String,
+    pub op: models::ColorApplyOp,
     /// The second color for `mix`.
     #[serde(
         rename = "other",
@@ -67,7 +67,7 @@ pub struct ColorApplyRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<String>>,
+    pub space: Option<Option<models::ColorSpace>>,
     /// The numeric component operand for the color operation.
     #[serde(
         rename = "value",
@@ -88,7 +88,7 @@ pub struct ColorApplyRequest {
 
 impl ColorApplyRequest {
     /// Apply a named color operation to a single color.
-    pub fn new(color: models::Color4, op: String) -> ColorApplyRequest {
+    pub fn new(color: models::Color4, op: models::ColorApplyOp) -> ColorApplyRequest {
         ColorApplyRequest {
             alpha: None,
             amount: None,

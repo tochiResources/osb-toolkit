@@ -22,9 +22,9 @@ var _ MappedNullable = &ColorFromSpaceRequest{}
 // ColorFromSpaceRequest Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 type ColorFromSpaceRequest struct {
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 	// The color components in the source space.
-	Value []float64 `json:"value"`
+	Value Vector4 `json:"value"`
 }
 
 type _ColorFromSpaceRequest ColorFromSpaceRequest
@@ -33,7 +33,7 @@ type _ColorFromSpaceRequest ColorFromSpaceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorFromSpaceRequest(value []float64) *ColorFromSpaceRequest {
+func NewColorFromSpaceRequest(value Vector4) *ColorFromSpaceRequest {
 	this := ColorFromSpaceRequest{}
 	this.Value = value
 	return &this
@@ -48,9 +48,9 @@ func NewColorFromSpaceRequestWithDefaults() *ColorFromSpaceRequest {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorFromSpaceRequest) GetSpace() string {
+func (o *ColorFromSpaceRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -59,7 +59,7 @@ func (o *ColorFromSpaceRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorFromSpaceRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorFromSpaceRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -75,8 +75,8 @@ func (o *ColorFromSpaceRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorFromSpaceRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorFromSpaceRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 
@@ -91,9 +91,9 @@ func (o *ColorFromSpaceRequest) UnsetSpace() {
 }
 
 // GetValue returns the Value field value
-func (o *ColorFromSpaceRequest) GetValue() []float64 {
+func (o *ColorFromSpaceRequest) GetValue() Vector4 {
 	if o == nil {
-		var ret []float64
+		var ret Vector4
 		return ret
 	}
 
@@ -102,15 +102,15 @@ func (o *ColorFromSpaceRequest) GetValue() []float64 {
 
 // GetValueOk returns a tuple with the Value field value
 // and a boolean to check if the value has been set.
-func (o *ColorFromSpaceRequest) GetValueOk() ([]float64, bool) {
+func (o *ColorFromSpaceRequest) GetValueOk() (*Vector4, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Value, true
+	return &o.Value, true
 }
 
 // SetValue sets field value
-func (o *ColorFromSpaceRequest) SetValue(v []float64) {
+func (o *ColorFromSpaceRequest) SetValue(v Vector4) {
 	o.Value = v
 }
 

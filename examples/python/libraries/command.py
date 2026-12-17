@@ -20,6 +20,7 @@ from osbtk.client.options import CommandAlignCommandsOptions, CommandApplyBezier
 from osbtk.models import (
     CommandValue,
     Easing,
+    FlattenMode,
     StoryboardCommand,
     StoryboardCommandKind,
 )
@@ -103,7 +104,7 @@ def main() -> None:
             )
         ),
         "flatten": command_client.flatten_commands(
-            CommandFlattenCommandsOptions(commands=commands, mode="mean")
+            CommandFlattenCommandsOptions(commands=commands, mode=FlattenMode.MEAN)
         ),
         "map": command_client.map_commands(
             CommandMapCommandsOptions(

@@ -19,11 +19,11 @@ struct EncodeVideoOptions {
     /// The frame rate.
     double fps = 0.0;
     /// The video codec (default `libx264`).
-    std::optional<std::string> codec;
+    std::optional<sdk::VideoCodec> codec;
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     std::optional<int> crf;
     /// The output pixel format (default `yuv420p`).
-    std::optional<std::string> pixel_format;
+    std::optional<sdk::PixelFormat> pixel_format;
 };
 
 /// An audio-extraction request (media -> audio file).
@@ -53,7 +53,7 @@ struct ExtractFramesOptions {
     /// Scale frames to this height.
     std::optional<int> height;
     /// The output pixel format (default `png` for frames).
-    std::optional<std::string> pixel_format;
+    std::optional<sdk::PixelFormat> pixel_format;
 };
 
 /// A storyboard-to-video export request.
@@ -81,7 +81,7 @@ struct StoryboardVideoOptions {
     /// The end time in seconds (defaults to the storyboard's duration).
     std::optional<double> end;
     /// The output pixel format (default `yuv420p`).
-    std::optional<std::string> pixel_format;
+    std::optional<sdk::PixelFormat> pixel_format;
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     std::optional<int> crf;
 };

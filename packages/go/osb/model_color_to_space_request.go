@@ -24,7 +24,7 @@ type ColorToSpaceRequest struct {
 	// The input color.
 	Color Color4 `json:"color"`
 	// The color space (default `rgb`).
-	Space NullableString `json:"space,omitempty"`
+	Space NullableColorSpace `json:"space,omitempty"`
 }
 
 type _ColorToSpaceRequest ColorToSpaceRequest
@@ -72,9 +72,9 @@ func (o *ColorToSpaceRequest) SetColor(v Color4) {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ColorToSpaceRequest) GetSpace() string {
+func (o *ColorToSpaceRequest) GetSpace() ColorSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret string
+		var ret ColorSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -83,7 +83,7 @@ func (o *ColorToSpaceRequest) GetSpace() string {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ColorToSpaceRequest) GetSpaceOk() (*string, bool) {
+func (o *ColorToSpaceRequest) GetSpaceOk() (*ColorSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -99,8 +99,8 @@ func (o *ColorToSpaceRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableString and assigns it to the Space field.
-func (o *ColorToSpaceRequest) SetSpace(v string) {
+// SetSpace gets a reference to the given NullableColorSpace and assigns it to the Space field.
+func (o *ColorToSpaceRequest) SetSpace(v ColorSpace) {
 	o.Space.Set(&v)
 }
 

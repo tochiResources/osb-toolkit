@@ -20,6 +20,7 @@ import {
   Keyframe,
   Line2d,
   Line3d,
+  Math,
   Media,
   Mesh2d,
   Mesh3d,
@@ -136,6 +137,8 @@ export interface Client {
   controlPoint: typeof ControlPoint;
   /** The core math, easing and origin helpers. */
   core: typeof Core;
+  /** The typed math library: scalar, vector, matrix, quaternion, box and color helpers. */
+  math: typeof Math;
   /** The curve sampling and geometry library. */
   curve: typeof Curve;
   /** The diagnostics library: storyboard and mapset analysis. */
@@ -234,6 +237,7 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     command: Command,
     controlPoint: ControlPoint,
     core: Core,
+    math: Math,
     curve: Curve,
     diagnostics: Diagnostics,
     easing: Easing,

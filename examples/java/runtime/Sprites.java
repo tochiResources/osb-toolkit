@@ -12,6 +12,8 @@ import moe.tochi.osbtk.client.SpriteWriteOsbOptions;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.CommandRequestKind;
+import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.ExportSettings;
@@ -43,21 +45,21 @@ public final class Sprites {
 
                     sprite.command(
                             CommandOptions.builder()
-                                    .kind("move")
+                                    .kind(CommandRequestKind.MOVE)
                                     .startTime(0.0)
                                     .endTime(1000.0)
                                     .easing(Easing.OUT_QUAD)
-                                    .start(Map.of("x", 0.0, "y", 0.0))
-                                    .end(Map.of("x", 100.0, "y", 0.0))
+                                    .start(CommandValue.vector2(new Vector2().x(0.0).y(0.0)))
+                                    .end(CommandValue.vector2(new Vector2().x(100.0).y(0.0)))
                                     .build());
                     sprite.command(
                             CommandOptions.builder()
-                                    .kind("fade")
+                                    .kind(CommandRequestKind.FADE)
                                     .startTime(0.0)
                                     .endTime(1000.0)
                                     .easing(Easing.NONE)
-                                    .start(0.0)
-                                    .end(1.0)
+                                    .start(CommandValue.scalar(0.0))
+                                    .end(CommandValue.scalar(1.0))
                                     .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                     .build());
                     sprite.move(

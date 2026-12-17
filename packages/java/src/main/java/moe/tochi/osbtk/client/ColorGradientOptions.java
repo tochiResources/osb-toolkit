@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.ColorStop;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public final class ColorGradientOptions {
     /**
      * The color space (default `rgb`).
      */
-    public final String space;
+    public final ColorSpace space;
     /**
      * The gradient stops.
      */
@@ -58,7 +59,7 @@ public final class ColorGradientOptions {
     /**
      * Creates options for `ColorGradientOptions` with positional values.
      */
-    public ColorGradientOptions(List<ColorStop> stops, Double t, Boolean repeat, String space) {
+    public ColorGradientOptions(List<ColorStop> stops, Double t, Boolean repeat, ColorSpace space) {
         java.util.Objects.requireNonNull(stops, "stops");
         java.util.Objects.requireNonNull(t, "t");
         this.repeat = repeat;
@@ -81,7 +82,7 @@ public final class ColorGradientOptions {
      */
     public static final class Builder {
         private Boolean repeat;
-        private String space;
+        private ColorSpace space;
         private List<ColorStop> stops;
         private Double t;
 
@@ -96,7 +97,7 @@ public final class ColorGradientOptions {
         /**
          * The color space (default `rgb`).
          */
-        public Builder space(String value) {
+        public Builder space(ColorSpace value) {
             this.space = value;
             return this;
         }

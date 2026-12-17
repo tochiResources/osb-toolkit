@@ -159,12 +159,12 @@ int main() {
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
     osbtk::osb_client::CommandOptions move_command;
-    move_command.kind = "move";
+    move_command.kind = osbtk::sdk::CommandRequestKind::Move;
     move_command.start_time = 0.0;
     move_command.end_time = 1000.0;
     move_command.easing = "None";
-    move_command.start_json = "{\"x\":0,\"y\":0}";
-    move_command.end_json = "{\"x\":100,\"y\":0}";
+    move_command.start = osbtk::sdk::CommandValue::from_vector2({0.0, 0.0});
+    move_command.end = osbtk::sdk::CommandValue::from_vector2({100.0, 0.0});
     sprite.command(move_command);
     osbtk::sdk::SpriteState state = sprite.state_at({500.0});
     if (std::abs(state.position.x - 50.0) > 0.1) {

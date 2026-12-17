@@ -21,7 +21,7 @@ pub struct EncodeVideoRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub codec: Option<Option<String>>,
+    pub codec: Option<Option<models::VideoCodec>>,
     /// The constant-rate-factor quality (`0`-`51`; lower is better).
     #[serde(
         rename = "crf",
@@ -46,7 +46,7 @@ pub struct EncodeVideoRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub pixel_format: Option<Option<String>>,
+    pub pixel_format: Option<Option<models::PixelFormat>>,
 }
 
 impl EncodeVideoRequest {

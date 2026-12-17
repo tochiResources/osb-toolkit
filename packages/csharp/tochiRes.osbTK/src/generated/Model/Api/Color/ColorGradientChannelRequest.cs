@@ -34,6 +34,13 @@ namespace tochiRes.osbTK.Model
     [DataContract(Name = "ColorGradientChannelRequest")]
     public partial class ColorGradientChannelRequest : IValidatableObject
     {
+
+        /// <summary>
+        /// The color space (default &#x60;rgb&#x60;).
+        /// </summary>
+        /// <value>The color space (default &#x60;rgb&#x60;).</value>
+        [DataMember(Name = "space", EmitDefaultValue = true)]
+        public ColorSpace? Space { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="ColorGradientChannelRequest" /> class.
         /// </summary>
@@ -48,7 +55,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
         /// <param name="start">The range start..</param>
         /// <param name="stops">The gradient stops. (required).</param>
-        public ColorGradientChannelRequest(int? count = default, double? end = default, bool? repeat = default, string space = default, double? start = default, List<ColorStop> stops = default)
+        public ColorGradientChannelRequest(int? count = default, double? end = default, bool? repeat = default, ColorSpace? space = default, double? start = default, List<ColorStop> stops = default)
         {
             // to ensure "stops" is required (not null)
             if (stops == null)
@@ -92,13 +99,6 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether the gradient repeats.</value>
         [DataMember(Name = "repeat", EmitDefaultValue = true)]
         public bool? Repeat { get; set; }
-
-        /// <summary>
-        /// The color space (default &#x60;rgb&#x60;).
-        /// </summary>
-        /// <value>The color space (default &#x60;rgb&#x60;).</value>
-        [DataMember(Name = "space", EmitDefaultValue = true)]
-        public string Space { get; set; }
 
         /// <summary>
         /// The range start.
