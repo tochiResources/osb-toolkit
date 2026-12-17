@@ -1,8 +1,116 @@
 # Changelog
 
-## 0.11.0 (December 2026)
+## 0.12.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+<ul>
+<li>
+<details>
+<summary>Format all changelogs, split API models, rename channel keyframe, add all-operations manifests (<a href="https://github.com/tochiResources/osb-toolkit/commit/ff537e85a076a5ee038723ddf89b6013616e33f1">#ff537e8</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Bump @deltabox/toolchain to ^3.1.9, run yarn install, and apply the new changelog formatting to the root, workspace and non-workspace SDK changelogs. Sync the C#, Java, Python, Go, Rust and C++ manifests/changelogs to 0.11.0 and add --format-only support to yarn sdk:changelog.
+- Move Request/Result API models under models/api/&lt;category&gt; for TypeScript, Python, Rust and C# (Generated/Model/Api/&lt;Category&gt;), and rename the C# generated output folder from src/generated to src/Generated.
+- Rename the 2D/storyboard channel keyframe model from Keyframe2d to ChannelKeyframe across the contract, runtime, generated SDKs, docs and examples so it no longer collides conceptually with Keyframe1/2/3/4.
+- Add compile-checked all-operations coverage manifests for C#, Java, Python, Go, Rust and C++, and verify every language manifest lists all 419 OpenAPI operations.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Sync root changelog versions to non-workspace SDKs (<a href="https://github.com/tochiResources/osb-toolkit/commit/8ed581a18f95694d373d97f78c1a50d47f31f410">#8ed581a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add scripts/changelog.ts and yarn sdk:changelog to propagate the root version and filtered release notes to C#, Java, Python, Go, Rust and C++ manifests and changelogs. Run it from the dbx afterVersion hook via a JSON hook-info flag, switch changelog versioning to individual, expand commitlint scopes, and update the managed changelog workflow to stage SDK manifest/changelog updates.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Add cross-platform staged SDK build and split C++ headers (<a href="https://github.com/tochiResources/osb-toolkit/commit/db24d633c6a0dd3e54f0587b053c75b4d27e40de">#db24d63</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Add scripts/build.ts (sdk:build) and scripts/test-sdk.ts (sdk:test) to build native runtimes and all SDK packages per target into dist/sdk/&lt;target&gt; with a manifest, then run examples against the staged artifacts. Add dbx-managed sdk.yml CI matrix for Windows, Linux, macOS and WASM. Code-split the C++ SDK and generated osb_client headers by category/runtime section behind stable umbrella headers, update packaging hooks, and fix example helper calls and C# null omission.
+
+</details>
+</li>
+</ul>
+
+#### Sdk
+- Type client options and add typed Math helpers ([#32a3876](https://github.com/tochiResources/osb-toolkit/commit/32a3876) by [T0chi](https://github.com/T0chi))
+
+#### Ci
+<ul>
+<li>
+<details>
+<summary>Align dev-to-main release flow and bundle SDK licenses (<a href="https://github.com/tochiResources/osb-toolkit/commit/bbffcc78c5ba93c11a0089d42835627bc2c8b272">#bbffcc7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Configure ci.changelog with CiChangelogConfig using branches dev and grouped release notes; the changelog workflow now opens/updates a dev-to-main release PR, and the release workflow runs only on pushes to main. Adapt npm OIDC publishing to use setup-node/Corepack, upgrade npm for trusted publishing, and fall back to staged npm publishing. Copy the root LICENSE into every staged SDK dist folder and package output, and add license metadata/packaging for NuGet, Python, npm, Maven, Go, Rust and C++. Replace the tracked absolute CMake sourceDirectory with a workspace-relative path.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Use OIDC trusted publishing for SDK release publishes (<a href="https://github.com/tochiResources/osb-toolkit/commit/e59d7fde6df5dbf2cace1c77884f4dca148e3b36">#e59d7fd</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Switch npm to automatic OIDC trusted publishing (Node 24 job), NuGet to NuGet/login@v1 with a repository NUGET_USER variable, PyPI to pypa/gh-action-pypi-publish (building the wheel in publish-sdks and tagging after upload), and crates.io to rust-lang/crates-io-auth-action with a short-lived CARGO_REGISTRY_TOKEN. Add id-token write permission and remove NPM_TOKEN, NUGET_API_KEY, PYPI_API_TOKEN and CARGO_REGISTRY_TOKEN secrets. Keep Maven Central user token/GPG secrets since it has no official GitHub OIDC trusted publishing flow yet. Update docs with one-time publisher setup.
+
+</details>
+</li>
+</ul>
+<ul>
+<li>
+<details>
+<summary>Enable and customize dbx release workflow for SDK publishing (<a href="https://github.com/tochiResources/osb-toolkit/commit/4fecc504e9cb56f4e7fb31c773148476c9c6a127">#4fecc50</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Enable toolchain.ci.release in vite.config.ts and generate release.yml. The workflow opens a release PR with aggregated changelog notes after the Changelog workflow succeeds, then builds/tests staged SDK artifacts on Windows, Linux, macOS and WASM when the release PR is merged or publish is dispatched. Add scripts/publish-sdks.ts (yarn sdk:publish) to publish only SDKs without an existing version tag, combining multi-platform native assets for NuGet, Maven Central, PyPI and C++ archives, publishing crates/npm/Go tags, and creating the GitHub Release. Update C# arm64 native props, Maven Central publishing metadata, docs, and publishing guide secrets.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Ci
+<ul>
+<li>
+<details>
+<summary>Drop automatic dev release PRs and create releases on main pushes (<a href="https://github.com/tochiResources/osb-toolkit/commit/fcf2869bc270972173583e3a24607aabb8794c25">#fcf2869</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Remove the open-release-pr job from the changelog workflow so pushes to dev only commit changelog/version updates. On pushes to main, create the root v&lt;version&gt; git tag and GitHub Release from the grouped changelog notes before publishing SDKs, with prerelease detection and idempotent reruns. Update the release workflow documentation and toolchain manifest accordingly.
+
+</details>
+</li>
+</ul>
+
+#### Deps
+<ul>
+<li>
+<details>
+<summary>Resolve Dependabot vulnerabilities and enable security CI (<a href="https://github.com/tochiResources/osb-toolkit/commit/edbbbf336dcfb3b390e435656eaa689929025073">#edbbbf3</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+
+- Update vulnerable npm dependency resolutions and direct tools: Vite 6.4.6, tar 8.1.9, undici 8.14.1, dompurify 3.5.1, fast-uri 3.1.9, zod 4.6.7, katex 0.18.10, esbuild 0.25.12, mermaid 12.4.1 and mermaid-cli 12.2.0. Upgrade the Rust runtime zip dependency to 9.9.0 and refresh both lockfiles. Enable toolchain.ci.dependabot security updates with grouped vulnerability PRs and the generated Dependabot security workflow, and enable GitHub's Dependabot security updates setting for the repository.
+
+</details>
+</li>
+</ul>
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.11.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -61,9 +169,6 @@
 
 </details>
 
-<!-- release:end -->
-
-
 ## 0.10.1 (December 2026)
 
 <details>
@@ -79,7 +184,6 @@
 - Unify SDK options and shared host IO ([#7cf34f6](https://github.com/tochiResources/osb-toolkit/commit/7cf34f6) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.10.0 (December 2026)
 
@@ -278,7 +382,6 @@
 
 </details>
 
-
 ## 0.9.0 (December 2026)
 
 <details>
@@ -342,7 +445,6 @@
 
 </details>
 
-
 ## 0.8.0 (December 2026)
 
 <details>
@@ -401,7 +503,6 @@
 
 </details>
 
-
 ## 0.7.0 (December 2026)
 
 <details>
@@ -418,7 +519,6 @@
 
 </details>
 
-
 ## 0.6.1 (December 2026)
 
 <details>
@@ -428,7 +528,6 @@
 
 </details>
 
-
 ## 0.6.0 (December 2026)
 
 <details>
@@ -437,7 +536,6 @@
 - Add typed sprite command helpers to the generated clients ([#5163994](https://github.com/tochiResources/osb-toolkit/commit/5163994) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.3.0 (December 2026)
 
@@ -460,7 +558,6 @@
 - Add typed Scene2d.generate ([#dd6995d](https://github.com/tochiResources/osb-toolkit/commit/dd6995d) by [T0chi](https://github.com/T0chi))
 
 </details>
-
 
 ## 0.2.0 (December 2026)
 
