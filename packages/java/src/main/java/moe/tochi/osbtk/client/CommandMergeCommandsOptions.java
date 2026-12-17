@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Merge adjacent continuous commands of the same kind within a tolerance.

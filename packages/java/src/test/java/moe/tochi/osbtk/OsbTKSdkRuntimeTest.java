@@ -142,56 +142,108 @@ class OsbTKSdkRuntimeTest {
 
     @Test
     void bakesATyped2dScene() throws Exception {
-        Node2d root = osb.Scene2d.createNode(null, "root");
-        Node2d sprite =
-                moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
-                        moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
-                                .texturePath("sb/dot.png")
-                                .origin(OsbOrigin.CENTRE)
-                                .build());
-        Node2d line =
-                osb.Line2d.create(
-                        "sb/line.png", java.util.List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
-        assertNotNull(line.getLine());
-        Node2d triangle =
-                osb.Triangle2d.create(
-                        "sb/tri.png", java.util.List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
-        assertNotNull(triangle.getTriangle());
-        Node2d mesh = osb.Mesh2d.create("sb/mesh.png");
-        assertNotNull(mesh.getMesh());
-        Scene2d scene =
-                osb.Scene2d.addChild(sprite, new Scene2d().root(root));
-        scene = osb.Scene2d.addChild(line, scene);
-        scene = osb.Scene2d.addChild(triangle, scene);
-        Scene2dTimeRangeResult range = osb.Scene2d.timeRange(scene);
-        assertNotNull(range);
-        Storyboard storyboard = osb.Scene2d.generate(scene);
-        int sprites =
-                storyboard.getLayers().stream()
-                        .mapToInt(layer -> layer.getSprites().size())
-                        .sum();
-        assertEquals(4, sprites);
+        try (moe.tochi.osbtk.client.runtime.Scene2d scene2d =
+                new moe.tochi.osbtk.client.runtime.Scene2d()) {
+            moe.tochi.osbtk.client.runtime.Node2d root = scene2d.createNode(null, "root");
+            moe.tochi.osbtk.client.runtime.Sprite2d sprite =
+                    scene2d.createSprite(
+                            moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
+                                    .texturePath("sb/dot.png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            Node2d spriteModel = convertModel(sprite.value(), Node2d.class);
+            moe.tochi.osbtk.client.runtime.Line2d line =
+                    scene2d.createLine(
+                            "sb/line.png",
+                            java.util.List.of(100.0, 100.0),
+                            OsbOrigin.CENTRE_LEFT);
+            Node2d lineModel = convertModel(line.value(), Node2d.class);
+            assertNotNull(lineModel.getLine());
+            moe.tochi.osbtk.client.runtime.Triangle2d triangle =
+                    scene2d.createTriangle(
+                            "sb/tri.png",
+                            java.util.List.of(100.0, 100.0),
+                            OsbOrigin.TOP_LEFT);
+            Node2d triangleModel = convertModel(triangle.value(), Node2d.class);
+            assertNotNull(triangleModel.getTriangle());
+            moe.tochi.osbtk.client.runtime.Mesh2d mesh =
+                    scene2d.createMesh(
+                            moe.tochi.osbtk.client.Mesh2dCreateOptions.builder()
+                                    .texturePath("sb/mesh.png")
+                                    .build());
+            Node2d meshModel = convertModel(mesh.value(), Node2d.class);
+            assertNotNull(meshModel.getMesh());
+            try (moe.tochi.osbtk.client.runtime.Object2d rootObject =
+                    new moe.tochi.osbtk.client.runtime.Object2d(root.value())) {
+                moe.tochi.osbtk.client.runtime.Object2d sceneObject =
+                        rootObject
+                                .addChild(spriteModel)
+                                .addChild(lineModel)
+                                .addChild(triangleModel)
+                                .addChild(meshModel);
+                Scene2d scene =
+                        new Scene2d()
+                                .root(convertModel(sceneObject.value(), Node2d.class));
+                try (moe.tochi.osbtk.client.runtime.Scene2d sceneClient =
+                        new moe.tochi.osbtk.client.runtime.Scene2d(scene)) {
+                    assertNotNull(sceneClient.timeRange());
+                }
+                try (Generator generator = new Generator()) {
+                    Storyboard storyboard =
+                            generator.generateScene(
+                                    new moe.tochi.osbtk.model.Scene().scene2d(scene));
+                    int sprites =
+                            storyboard.getLayers().stream()
+                                    .mapToInt(layer -> layer.getSprites().size())
+                                    .sum();
+                    assertEquals(4, sprites);
+                }
+            }
+        }
     }
 
     @Test
     void bakesA3dSceneThroughValueOps() throws Exception {
-        Node3d node = osb.Scene3d.createNode();
-        Node3d sprite =
-                moe.tochi.osbtk.client.libraries.Scene3d.createSprite(
-                        moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
-                                .texturePath("sb/dot.png")
-                                .origin(4)
-                                .build());
-        Scene3d scene =
-                osb.Scene3d.addChild(sprite, new Scene3d().nodes(List.of()));
-        assertNotNull(osb.Scene3d.timeRange(scene));
-        Scene3d bakedScene =
-                new Scene3d()
-                        .nodes(List.of(sprite))
-                        .options(new BakeOptions().endTime(0.0));
-        BakedStoryboard baked = osb.Scene3d.generate(bakedScene);
-        assertEquals(1, baked.getSprites().size());
-        assertNotNull(node);
+        try (moe.tochi.osbtk.client.runtime.Scene3d sceneClient =
+                new moe.tochi.osbtk.client.runtime.Scene3d()) {
+            assertNotNull(sceneClient.createNode());
+            moe.tochi.osbtk.client.runtime.Sprite3d sprite =
+                    sceneClient.createSprite(
+                            moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
+                                    .texturePath("sb/dot.png")
+                                    .origin(4)
+                                    .build());
+            Node3d spriteModel = convertModel(sprite.value(), Node3d.class);
+            try (moe.tochi.osbtk.client.runtime.Object3d root =
+                    new moe.tochi.osbtk.client.runtime.Object3d(new Node3d())) {
+                moe.tochi.osbtk.client.runtime.Object3d added =
+                        root.addChild(spriteModel);
+                List<Node3d> nodes =
+                        convertModel(
+                                        added.value(), moe.tochi.osbtk.model.Object3d.class)
+                                .getChildren();
+                Scene3d scene = new Scene3d().nodes(nodes);
+                try (moe.tochi.osbtk.client.runtime.Scene3d bound =
+                        new moe.tochi.osbtk.client.runtime.Scene3d(scene)) {
+                    assertNotNull(bound.timeRange());
+                }
+                Scene3d bakedScene =
+                        new Scene3d()
+                                .nodes(nodes)
+                                .options(new BakeOptions().endTime(0.0));
+                try (Generator generator = new Generator()) {
+                    Storyboard baked =
+                            generator.generateScene(
+                                    new moe.tochi.osbtk.model.Scene()
+                                            .scene3d(bakedScene));
+                    int sprites =
+                            baked.getLayers().stream()
+                                    .mapToInt(layer -> layer.getSprites().size())
+                                    .sum();
+                    assertEquals(1, sprites);
+                }
+            }
+        }
     }
 
     @Test
@@ -296,14 +348,16 @@ class OsbTKSdkRuntimeTest {
 
     @Test
     void computesOriginVectorsAndScreenBounds() throws Exception {
-        Vector2 origin = moe.tochi.osbtk.client.core.Core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
+        Vector2 origin =
+                moe.tochi.osbtk.client.core.Origin.getOriginVector(
+                        100.0, OsbOrigin.CENTRE, 100.0);
         assertEquals(50.0, origin.getX(), 1e-6);
         assertTrue(
-                moe.tochi.osbtk.client.core.Core.inScreenBounds(
+                moe.tochi.osbtk.client.core.Origin.inScreenBounds(
+                        new Vector2().x(50.0).y(50.0),
                         new Vector2().x(427.0).y(240.0),
-                        new Vector2().x(100.0).y(100.0),
                         0.0,
-                        new Vector2().x(50.0).y(50.0)));
+                        new Vector2().x(100.0).y(100.0)));
     }
 
     @Test

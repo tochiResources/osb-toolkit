@@ -13,34 +13,34 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../../runtime';
-import type { BakedValueOneOf } from './BakedValueOneOf';
+import type { BakedValueColor } from './BakedValueColor';
 import {
-    instanceOfBakedValueOneOf,
-    BakedValueOneOfFromJSON,
-    BakedValueOneOfFromJSONTyped,
-    BakedValueOneOfToJSON,
-} from './BakedValueOneOf';
-import type { BakedValueOneOf1 } from './BakedValueOneOf1';
+    instanceOfBakedValueColor,
+    BakedValueColorFromJSON,
+    BakedValueColorFromJSONTyped,
+    BakedValueColorToJSON,
+} from './BakedValueColor';
+import type { BakedValueScalar } from './BakedValueScalar';
 import {
-    instanceOfBakedValueOneOf1,
-    BakedValueOneOf1FromJSON,
-    BakedValueOneOf1FromJSONTyped,
-    BakedValueOneOf1ToJSON,
-} from './BakedValueOneOf1';
-import type { BakedValueOneOf2 } from './BakedValueOneOf2';
+    instanceOfBakedValueScalar,
+    BakedValueScalarFromJSON,
+    BakedValueScalarFromJSONTyped,
+    BakedValueScalarToJSON,
+} from './BakedValueScalar';
+import type { BakedValueVector2 } from './BakedValueVector2';
 import {
-    instanceOfBakedValueOneOf2,
-    BakedValueOneOf2FromJSON,
-    BakedValueOneOf2FromJSONTyped,
-    BakedValueOneOf2ToJSON,
-} from './BakedValueOneOf2';
+    instanceOfBakedValueVector2,
+    BakedValueVector2FromJSON,
+    BakedValueVector2FromJSONTyped,
+    BakedValueVector2ToJSON,
+} from './BakedValueVector2';
 
 /**
  * @type BakedValue
  * A baked command's endpoint value.
  * @export
  */
-export type BakedValue = BakedValueOneOf | BakedValueOneOf1 | BakedValueOneOf2;
+export type BakedValue = BakedValueColor | BakedValueScalar | BakedValueVector2;
 
 /**
  * Decodes JSON data into `BakedValue`.
@@ -59,14 +59,14 @@ export function BakedValueFromJSONTyped(json: any, ignoreDiscriminator: boolean)
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfBakedValueOneOf(json)) {
-        return BakedValueOneOfFromJSONTyped(json, true);
+    if (instanceOfBakedValueColor(json)) {
+        return BakedValueColorFromJSONTyped(json, true);
     }
-    if (instanceOfBakedValueOneOf1(json)) {
-        return BakedValueOneOf1FromJSONTyped(json, true);
+    if (instanceOfBakedValueScalar(json)) {
+        return BakedValueScalarFromJSONTyped(json, true);
     }
-    if (instanceOfBakedValueOneOf2(json)) {
-        return BakedValueOneOf2FromJSONTyped(json, true);
+    if (instanceOfBakedValueVector2(json)) {
+        return BakedValueVector2FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -88,14 +88,14 @@ export function BakedValueToJSONTyped(value?: BakedValue | null, ignoreDiscrimin
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfBakedValueOneOf(value)) {
-        return BakedValueOneOfToJSON(value as BakedValueOneOf);
+    if (instanceOfBakedValueColor(value)) {
+        return BakedValueColorToJSON(value as BakedValueColor);
     }
-    if (instanceOfBakedValueOneOf1(value)) {
-        return BakedValueOneOf1ToJSON(value as BakedValueOneOf1);
+    if (instanceOfBakedValueScalar(value)) {
+        return BakedValueScalarToJSON(value as BakedValueScalar);
     }
-    if (instanceOfBakedValueOneOf2(value)) {
-        return BakedValueOneOf2ToJSON(value as BakedValueOneOf2);
+    if (instanceOfBakedValueVector2(value)) {
+        return BakedValueVector2ToJSON(value as BakedValueVector2);
     }
     return {};
 }

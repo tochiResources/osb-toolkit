@@ -226,7 +226,7 @@ public class SpriteTimeRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SpriteTimeRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SpriteTimeRequest.class) {
          return null; // this class only serializes 'SpriteTimeRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -197,7 +197,7 @@ public class GroupReverseDepthRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GroupReverseDepthRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GroupReverseDepthRequest.class) {
          return null; // this class only serializes 'GroupReverseDepthRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -17,33 +17,33 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from osbtk.models.scene.baked_value_one_of import BakedValueOneOf
-from osbtk.models.scene.baked_value_one_of1 import BakedValueOneOf1
-from osbtk.models.command.command_value_one_of import CommandValueOneOf
-from osbtk.models.command.command_value_one_of1 import CommandValueOneOf1
-from osbtk.models.command.command_value_one_of2 import CommandValueOneOf2
+from osbtk.models.command.command_value_color import CommandValueColor
+from osbtk.models.command.command_value_none import CommandValueNone
+from osbtk.models.command.command_value_parameter import CommandValueParameter
+from osbtk.models.command.command_value_scalar import CommandValueScalar
+from osbtk.models.command.command_value_vector2 import CommandValueVector2
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-COMMANDVALUE_ONE_OF_SCHEMAS = ["BakedValueOneOf", "BakedValueOneOf1", "CommandValueOneOf", "CommandValueOneOf1", "CommandValueOneOf2"]
+COMMANDVALUE_ONE_OF_SCHEMAS = ["CommandValueColor", "CommandValueNone", "CommandValueParameter", "CommandValueScalar", "CommandValueVector2"]
 
 class CommandValue(BaseModel):
     """
     A command's endpoint value.
     """
-    # data type: BakedValueOneOf
-    oneof_schema_1_validator: Optional[BakedValueOneOf] = None
-    # data type: BakedValueOneOf1
-    oneof_schema_2_validator: Optional[BakedValueOneOf1] = None
-    # data type: CommandValueOneOf
-    oneof_schema_3_validator: Optional[CommandValueOneOf] = None
-    # data type: CommandValueOneOf1
-    oneof_schema_4_validator: Optional[CommandValueOneOf1] = None
-    # data type: CommandValueOneOf2
-    oneof_schema_5_validator: Optional[CommandValueOneOf2] = None
-    actual_instance: Optional[Union[BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2]] = None
-    one_of_schemas: Set[str] = { "BakedValueOneOf", "BakedValueOneOf1", "CommandValueOneOf", "CommandValueOneOf1", "CommandValueOneOf2" }
+    # data type: CommandValueScalar
+    oneof_schema_1_validator: Optional[CommandValueScalar] = None
+    # data type: CommandValueVector2
+    oneof_schema_2_validator: Optional[CommandValueVector2] = None
+    # data type: CommandValueColor
+    oneof_schema_3_validator: Optional[CommandValueColor] = None
+    # data type: CommandValueParameter
+    oneof_schema_4_validator: Optional[CommandValueParameter] = None
+    # data type: CommandValueNone
+    oneof_schema_5_validator: Optional[CommandValueNone] = None
+    actual_instance: Optional[Union[CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2]] = None
+    one_of_schemas: Set[str] = { "CommandValueColor", "CommandValueNone", "CommandValueParameter", "CommandValueScalar", "CommandValueVector2" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -66,37 +66,37 @@ class CommandValue(BaseModel):
         instance = CommandValue.model_construct()
         error_messages = []
         match = 0
-        # validate data type: BakedValueOneOf
-        if not isinstance(v, BakedValueOneOf):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueOneOf`")
+        # validate data type: CommandValueScalar
+        if not isinstance(v, CommandValueScalar):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueScalar`")
         else:
             match += 1
-        # validate data type: BakedValueOneOf1
-        if not isinstance(v, BakedValueOneOf1):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueOneOf1`")
+        # validate data type: CommandValueVector2
+        if not isinstance(v, CommandValueVector2):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueVector2`")
         else:
             match += 1
-        # validate data type: CommandValueOneOf
-        if not isinstance(v, CommandValueOneOf):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueOneOf`")
+        # validate data type: CommandValueColor
+        if not isinstance(v, CommandValueColor):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueColor`")
         else:
             match += 1
-        # validate data type: CommandValueOneOf1
-        if not isinstance(v, CommandValueOneOf1):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueOneOf1`")
+        # validate data type: CommandValueParameter
+        if not isinstance(v, CommandValueParameter):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueParameter`")
         else:
             match += 1
-        # validate data type: CommandValueOneOf2
-        if not isinstance(v, CommandValueOneOf2):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueOneOf2`")
+        # validate data type: CommandValueNone
+        if not isinstance(v, CommandValueNone):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `CommandValueNone`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in CommandValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in CommandValue with oneOf schemas: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in CommandValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in CommandValue with oneOf schemas: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -111,43 +111,43 @@ class CommandValue(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into BakedValueOneOf
+        # deserialize data into CommandValueScalar
         try:
-            instance.actual_instance = BakedValueOneOf.from_json(json_str)
+            instance.actual_instance = CommandValueScalar.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into BakedValueOneOf1
+        # deserialize data into CommandValueVector2
         try:
-            instance.actual_instance = BakedValueOneOf1.from_json(json_str)
+            instance.actual_instance = CommandValueVector2.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into CommandValueOneOf
+        # deserialize data into CommandValueColor
         try:
-            instance.actual_instance = CommandValueOneOf.from_json(json_str)
+            instance.actual_instance = CommandValueColor.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into CommandValueOneOf1
+        # deserialize data into CommandValueParameter
         try:
-            instance.actual_instance = CommandValueOneOf1.from_json(json_str)
+            instance.actual_instance = CommandValueParameter.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into CommandValueOneOf2
+        # deserialize data into CommandValueNone
         try:
-            instance.actual_instance = CommandValueOneOf2.from_json(json_str)
+            instance.actual_instance = CommandValueNone.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into CommandValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into CommandValue with oneOf schemas: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into CommandValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into CommandValue with oneOf schemas: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -161,7 +161,7 @@ class CommandValue(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

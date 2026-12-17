@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Easing;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Blend the outputs of two easing functions by an amount in 0..1.

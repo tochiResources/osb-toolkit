@@ -56,7 +56,7 @@ fn apply_camera_node(
     let relative = target + offset - position;
     let rotation = timeline.rotation_at(time);
     let quaternion = timeline
-        .rotation_quaternion_at(time)
+        .orientation_at(time)
         .unwrap_or_else(|| Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z));
     let rotated = quaternion
         .to_matrix()

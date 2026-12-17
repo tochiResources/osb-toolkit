@@ -202,7 +202,7 @@ public class MathMatrixTransformVectorRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixTransformVectorRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixTransformVectorRequest.class) {
          return null; // this class only serializes 'MathMatrixTransformVectorRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

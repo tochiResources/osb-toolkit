@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return a timeline tree's latest clip end time.

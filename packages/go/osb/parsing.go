@@ -354,6 +354,228 @@ func (a *ParsingService) importOszExecute(r ParsingAPIImportOszRequest) (*OszMan
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ParsingAPIParseGltfRequest struct {
+	ctx               context.Context
+	ApiService        *ParsingService
+	parseBytesRequest *ParseBytesRequest
+}
+
+func (r ParsingAPIParseGltfRequest) ParseBytesRequest(parseBytesRequest ParseBytesRequest) ParsingAPIParseGltfRequest {
+	r.parseBytesRequest = &parseBytesRequest
+	return r
+}
+
+func (r ParsingAPIParseGltfRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.parseGltfExecute(r)
+}
+
+/*
+ParseGltf Parse a glTF binary or text mesh into a 3D mesh node.
+
+Parse a glTF binary or text mesh into a 3D mesh node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ParsingAPIParseGltfRequest
+*/
+func (a *ParsingService) ParseGltf(ctx context.Context) ParsingAPIParseGltfRequest {
+	return ParsingAPIParseGltfRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3d
+func (a *ParsingService) parseGltfExecute(r ParsingAPIParseGltfRequest) (*Node3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingService.ParseGltf")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Parsing.parseGltf"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.parseBytesRequest == nil {
+		return localVarReturnValue, nil, reportError("parseBytesRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.parseBytesRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ParsingAPIParseObjRequest struct {
+	ctx             context.Context
+	ApiService      *ParsingService
+	parseObjRequest *ParseObjRequest
+}
+
+func (r ParsingAPIParseObjRequest) ParseObjRequest(parseObjRequest ParseObjRequest) ParsingAPIParseObjRequest {
+	r.parseObjRequest = &parseObjRequest
+	return r
+}
+
+func (r ParsingAPIParseObjRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.parseObjExecute(r)
+}
+
+/*
+ParseObj Parse Wavefront OBJ text into a 3D mesh node.
+
+Parse Wavefront OBJ text into a 3D mesh node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ParsingAPIParseObjRequest
+*/
+func (a *ParsingService) ParseObj(ctx context.Context) ParsingAPIParseObjRequest {
+	return ParsingAPIParseObjRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3d
+func (a *ParsingService) parseObjExecute(r ParsingAPIParseObjRequest) (*Node3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingService.ParseObj")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Parsing.parseObj"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.parseObjRequest == nil {
+		return localVarReturnValue, nil, reportError("parseObjRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.parseObjRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ParsingAPIParseOsbRequest struct {
 	ctx         context.Context
 	ApiService  *ParsingService
@@ -650,6 +872,117 @@ func (a *ParsingService) parseOsuFileExecute(r ParsingAPIParseOsuFileRequest) (*
 	}
 	// body params
 	localVarPostBody = r.pathRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type ParsingAPIParseStlRequest struct {
+	ctx               context.Context
+	ApiService        *ParsingService
+	parseBytesRequest *ParseBytesRequest
+}
+
+func (r ParsingAPIParseStlRequest) ParseBytesRequest(parseBytesRequest ParseBytesRequest) ParsingAPIParseStlRequest {
+	r.parseBytesRequest = &parseBytesRequest
+	return r
+}
+
+func (r ParsingAPIParseStlRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.parseStlExecute(r)
+}
+
+/*
+ParseStl Parse binary or text STL mesh data into a 3D mesh node.
+
+Parse binary or text STL mesh data into a 3D mesh node.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ParsingAPIParseStlRequest
+*/
+func (a *ParsingService) ParseStl(ctx context.Context) ParsingAPIParseStlRequest {
+	return ParsingAPIParseStlRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3d
+func (a *ParsingService) parseStlExecute(r ParsingAPIParseStlRequest) (*Node3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ParsingService.ParseStl")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Parsing.parseStl"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.parseBytesRequest == nil {
+		return localVarReturnValue, nil, reportError("parseBytesRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.parseBytesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

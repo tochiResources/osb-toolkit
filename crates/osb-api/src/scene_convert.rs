@@ -589,6 +589,9 @@ pub fn sprite_to_node2d(sprite: &StoryboardSprite) -> Node2d {
             origin: sprite.origin,
             additive: Some(sprite.additive),
             commands: transforms.extra_commands.clone(),
+            frames: sprite.animation.map(|animation| animation.frames),
+            frame_delay: sprite.animation.map(|animation| animation.frame_delay),
+            loop_type: sprite.animation.map(|animation| animation.loop_type),
         }),
         ..Node2d::default()
     };

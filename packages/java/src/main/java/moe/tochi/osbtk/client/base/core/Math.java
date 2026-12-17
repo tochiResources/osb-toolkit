@@ -211,6 +211,7 @@ import moe.tochi.osbtk.client.MathVec4NormalizeOptions;
 import moe.tochi.osbtk.client.MathVec4ScaleOptions;
 import moe.tochi.osbtk.client.MathVec4SubtractOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Math` base client.

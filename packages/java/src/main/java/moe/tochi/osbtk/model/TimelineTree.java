@@ -225,7 +225,7 @@ public class TimelineTree {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineTree.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineTree.class) {
          return null; // this class only serializes 'TimelineTree' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

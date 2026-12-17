@@ -21,31 +21,31 @@ import (
 // Mesh2dService Mesh2dAPI service
 type Mesh2dService service
 
-type Mesh2dAPICreateRequest struct {
+type Mesh2dAPIAdditiveAtRequest struct {
 	ctx                 context.Context
 	ApiService          *Mesh2dService
-	mesh2dCreateRequest *Mesh2dCreateRequest
+	object2dTimeRequest *Object2dTimeRequest
 }
 
-func (r Mesh2dAPICreateRequest) Mesh2dCreateRequest(mesh2dCreateRequest Mesh2dCreateRequest) Mesh2dAPICreateRequest {
-	r.mesh2dCreateRequest = &mesh2dCreateRequest
+func (r Mesh2dAPIAdditiveAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIAdditiveAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
 	return r
 }
 
-func (r Mesh2dAPICreateRequest) Execute() (*Node2d, *http.Response, error) {
-	return r.ApiService.createExecute(r)
+func (r Mesh2dAPIAdditiveAtRequest) Execute() (*BoolResult, *http.Response, error) {
+	return r.ApiService.additiveAtExecute(r)
 }
 
 /*
-Create Create a 2D mesh node with optional texture, origin and bitmap size.
+AdditiveAt Return whether the 2d mesh is additive at a time.
 
-Create a 2D mesh node with optional texture, origin and bitmap size.
+Return whether the 2d mesh is additive at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Mesh2dAPICreateRequest
+	@return Mesh2dAPIAdditiveAtRequest
 */
-func (a *Mesh2dService) Create(ctx context.Context) Mesh2dAPICreateRequest {
-	return Mesh2dAPICreateRequest{
+func (a *Mesh2dService) AdditiveAt(ctx context.Context) Mesh2dAPIAdditiveAtRequest {
+	return Mesh2dAPIAdditiveAtRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -53,27 +53,27 @@ func (a *Mesh2dService) Create(ctx context.Context) Mesh2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node2d
-func (a *Mesh2dService) createExecute(r Mesh2dAPICreateRequest) (*Node2d, *http.Response, error) {
+//	@return BoolResult
+func (a *Mesh2dService) additiveAtExecute(r Mesh2dAPIAdditiveAtRequest) (*BoolResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2d
+		localVarReturnValue *BoolResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.Create")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.AdditiveAt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Mesh2d.create"
+	localVarPath := localBasePath + "/runtime/Mesh2d.additiveAt"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.mesh2dCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("mesh2dCreateRequest is required and must be specified")
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,2005 @@ func (a *Mesh2dService) createExecute(r Mesh2dAPICreateRequest) (*Node2d, *http.
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.mesh2dCreateRequest
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIAnchorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIAnchorAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIAnchorAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIAnchorAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.anchorAtExecute(r)
+}
+
+/*
+AnchorAt Sample the 2d mesh's local anchor at a time.
+
+Sample the 2d mesh's local anchor at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIAnchorAtRequest
+*/
+func (a *Mesh2dService) AnchorAt(ctx context.Context) Mesh2dAPIAnchorAtRequest {
+	return Mesh2dAPIAnchorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Mesh2dService) anchorAtExecute(r Mesh2dAPIAnchorAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.AnchorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.anchorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIColorAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIColorAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.colorAtExecute(r)
+}
+
+/*
+ColorAt Sample the 2d mesh's color at a time.
+
+Sample the 2d mesh's color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIColorAtRequest
+*/
+func (a *Mesh2dService) ColorAt(ctx context.Context) Mesh2dAPIColorAtRequest {
+	return Mesh2dAPIColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Mesh2dService) colorAtExecute(r Mesh2dAPIColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.ColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.colorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIConfigureRequest struct {
+	ctx                      context.Context
+	ApiService               *Mesh2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Mesh2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Mesh2dAPIConfigureRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Mesh2dAPIConfigureRequest) Execute() (*Mesh2dInfo, *http.Response, error) {
+	return r.ApiService.configureExecute(r)
+}
+
+/*
+Configure Configure the 2d mesh's state and geometry and return its information.
+
+Configure the 2d mesh's state and geometry and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIConfigureRequest
+*/
+func (a *Mesh2dService) Configure(ctx context.Context) Mesh2dAPIConfigureRequest {
+	return Mesh2dAPIConfigureRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Mesh2dInfo
+func (a *Mesh2dService) configureExecute(r Mesh2dAPIConfigureRequest) (*Mesh2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Mesh2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.Configure")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.configure"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIDofAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIDofAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIDofAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIDofAtRequest) Execute() (*DOFSpriteInfo, *http.Response, error) {
+	return r.ApiService.dofAtExecute(r)
+}
+
+/*
+DofAt Return the 2d mesh's depth-of-field fallback information at a time.
+
+Return the 2d mesh's depth-of-field fallback information at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIDofAtRequest
+*/
+func (a *Mesh2dService) DofAt(ctx context.Context) Mesh2dAPIDofAtRequest {
+	return Mesh2dAPIDofAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DOFSpriteInfo
+func (a *Mesh2dService) dofAtExecute(r Mesh2dAPIDofAtRequest) (*DOFSpriteInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DOFSpriteInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.DofAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.dofAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIFacesAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIFacesAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIFacesAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIFacesAtRequest) Execute() (*MeshFacesResult, *http.Response, error) {
+	return r.ApiService.facesAtExecute(r)
+}
+
+/*
+FacesAt Return the 2d mesh's faces at a time.
+
+Return the 2d mesh's faces at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIFacesAtRequest
+*/
+func (a *Mesh2dService) FacesAt(ctx context.Context) Mesh2dAPIFacesAtRequest {
+	return Mesh2dAPIFacesAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return MeshFacesResult
+func (a *Mesh2dService) facesAtExecute(r Mesh2dAPIFacesAtRequest) (*MeshFacesResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *MeshFacesResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.FacesAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.facesAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIInfoRequest struct {
+	ctx             context.Context
+	ApiService      *Mesh2dService
+	object2dRequest *Object2dRequest
+}
+
+func (r Mesh2dAPIInfoRequest) Object2dRequest(object2dRequest Object2dRequest) Mesh2dAPIInfoRequest {
+	r.object2dRequest = &object2dRequest
+	return r
+}
+
+func (r Mesh2dAPIInfoRequest) Execute() (*Mesh2dInfo, *http.Response, error) {
+	return r.ApiService.infoExecute(r)
+}
+
+/*
+Info Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+
+Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIInfoRequest
+*/
+func (a *Mesh2dService) Info(ctx context.Context) Mesh2dAPIInfoRequest {
+	return Mesh2dAPIInfoRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Mesh2dInfo
+func (a *Mesh2dService) infoExecute(r Mesh2dAPIInfoRequest) (*Mesh2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Mesh2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.Info")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.info"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPILodAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPILodAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPILodAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPILodAtRequest) Execute() (*LODSpriteInfo, *http.Response, error) {
+	return r.ApiService.lodAtExecute(r)
+}
+
+/*
+LodAt Return the 2d mesh's level-of-detail fallback information at a time.
+
+Return the 2d mesh's level-of-detail fallback information at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPILodAtRequest
+*/
+func (a *Mesh2dService) LodAt(ctx context.Context) Mesh2dAPILodAtRequest {
+	return Mesh2dAPILodAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LODSpriteInfo
+func (a *Mesh2dService) lodAtExecute(r Mesh2dAPILodAtRequest) (*LODSpriteInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LODSpriteInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.LodAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.lodAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIMaterialsAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIMaterialsAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIMaterialsAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIMaterialsAtRequest) Execute() (*MeshMaterialsResult, *http.Response, error) {
+	return r.ApiService.materialsAtExecute(r)
+}
+
+/*
+MaterialsAt Return the 2d mesh's material map at a time.
+
+Return the 2d mesh's material map at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIMaterialsAtRequest
+*/
+func (a *Mesh2dService) MaterialsAt(ctx context.Context) Mesh2dAPIMaterialsAtRequest {
+	return Mesh2dAPIMaterialsAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return MeshMaterialsResult
+func (a *Mesh2dService) materialsAtExecute(r Mesh2dAPIMaterialsAtRequest) (*MeshMaterialsResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *MeshMaterialsResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.MaterialsAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.materialsAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIOpacityAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIOpacityAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.opacityAtExecute(r)
+}
+
+/*
+OpacityAt Sample the 2d mesh's opacity at a time.
+
+Sample the 2d mesh's opacity at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIOpacityAtRequest
+*/
+func (a *Mesh2dService) OpacityAt(ctx context.Context) Mesh2dAPIOpacityAtRequest {
+	return Mesh2dAPIOpacityAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Mesh2dService) opacityAtExecute(r Mesh2dAPIOpacityAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.OpacityAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.opacityAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIPointsAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIPointsAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIPointsAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIPointsAtRequest) Execute() (*PointListResult, *http.Response, error) {
+	return r.ApiService.pointsAtExecute(r)
+}
+
+/*
+PointsAt Sample the 2d mesh's points at a time.
+
+Sample the 2d mesh's points at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIPointsAtRequest
+*/
+func (a *Mesh2dService) PointsAt(ctx context.Context) Mesh2dAPIPointsAtRequest {
+	return Mesh2dAPIPointsAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PointListResult
+func (a *Mesh2dService) pointsAtExecute(r Mesh2dAPIPointsAtRequest) (*PointListResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.PointsAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.pointsAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIPositionAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIPositionAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIPositionAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.positionAtExecute(r)
+}
+
+/*
+PositionAt Sample the 2d mesh's local position at a time.
+
+Sample the 2d mesh's local position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIPositionAtRequest
+*/
+func (a *Mesh2dService) PositionAt(ctx context.Context) Mesh2dAPIPositionAtRequest {
+	return Mesh2dAPIPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Mesh2dService) positionAtExecute(r Mesh2dAPIPositionAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.PositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.positionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIRotationAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIRotationAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.rotationAtExecute(r)
+}
+
+/*
+RotationAt Sample the 2d mesh's local rotation at a time.
+
+Sample the 2d mesh's local rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIRotationAtRequest
+*/
+func (a *Mesh2dService) RotationAt(ctx context.Context) Mesh2dAPIRotationAtRequest {
+	return Mesh2dAPIRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Mesh2dService) rotationAtExecute(r Mesh2dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.RotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.rotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIRotationFlipRequest struct {
+	ctx                       context.Context
+	ApiService                *Mesh2dService
+	mesh2dRotationFlipRequest *Mesh2dRotationFlipRequest
+}
+
+func (r Mesh2dAPIRotationFlipRequest) Mesh2dRotationFlipRequest(mesh2dRotationFlipRequest Mesh2dRotationFlipRequest) Mesh2dAPIRotationFlipRequest {
+	r.mesh2dRotationFlipRequest = &mesh2dRotationFlipRequest
+	return r
+}
+
+func (r Mesh2dAPIRotationFlipRequest) Execute() (*Object2dState, *http.Response, error) {
+	return r.ApiService.rotationFlipExecute(r)
+}
+
+/*
+RotationFlip Flip the rotation of a 2d mesh state.
+
+Flip the rotation of a 2d mesh state.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIRotationFlipRequest
+*/
+func (a *Mesh2dService) RotationFlip(ctx context.Context) Mesh2dAPIRotationFlipRequest {
+	return Mesh2dAPIRotationFlipRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Object2dState
+func (a *Mesh2dService) rotationFlipExecute(r Mesh2dAPIRotationFlipRequest) (*Object2dState, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Object2dState
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.RotationFlip")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.rotationFlip"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.mesh2dRotationFlipRequest == nil {
+		return localVarReturnValue, nil, reportError("mesh2dRotationFlipRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.mesh2dRotationFlipRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIScaleAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIScaleAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIScaleAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIScaleAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.scaleAtExecute(r)
+}
+
+/*
+ScaleAt Sample the 2d mesh's local scale at a time.
+
+Sample the 2d mesh's local scale at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIScaleAtRequest
+*/
+func (a *Mesh2dService) ScaleAt(ctx context.Context) Mesh2dAPIScaleAtRequest {
+	return Mesh2dAPIScaleAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Mesh2dService) scaleAtExecute(r Mesh2dAPIScaleAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.ScaleAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.scaleAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPISetInitialStateRequest struct {
+	ctx                      context.Context
+	ApiService               *Mesh2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Mesh2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Mesh2dAPISetInitialStateRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Mesh2dAPISetInitialStateRequest) Execute() (*Mesh2dInfo, *http.Response, error) {
+	return r.ApiService.setInitialStateExecute(r)
+}
+
+/*
+SetInitialState Update the 2d mesh's initial state and return its information.
+
+Update the 2d mesh's initial state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPISetInitialStateRequest
+*/
+func (a *Mesh2dService) SetInitialState(ctx context.Context) Mesh2dAPISetInitialStateRequest {
+	return Mesh2dAPISetInitialStateRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Mesh2dInfo
+func (a *Mesh2dService) setInitialStateExecute(r Mesh2dAPISetInitialStateRequest) (*Mesh2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Mesh2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.SetInitialState")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.setInitialState"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIStateAtRequest struct {
+	ctx                  context.Context
+	ApiService           *Mesh2dService
+	object2dStateRequest *Object2dStateRequest
+}
+
+func (r Mesh2dAPIStateAtRequest) Object2dStateRequest(object2dStateRequest Object2dStateRequest) Mesh2dAPIStateAtRequest {
+	r.object2dStateRequest = &object2dStateRequest
+	return r
+}
+
+func (r Mesh2dAPIStateAtRequest) Execute() (*Mesh2dState, *http.Response, error) {
+	return r.ApiService.stateAtExecute(r)
+}
+
+/*
+StateAt Sample the 2d mesh's full sprite and mesh state at a time.
+
+Sample the 2d mesh's full sprite and mesh state at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIStateAtRequest
+*/
+func (a *Mesh2dService) StateAt(ctx context.Context) Mesh2dAPIStateAtRequest {
+	return Mesh2dAPIStateAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Mesh2dState
+func (a *Mesh2dService) stateAtExecute(r Mesh2dAPIStateAtRequest) (*Mesh2dState, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Mesh2dState
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.StateAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.stateAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPITexturePathAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPITexturePathAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPITexturePathAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPITexturePathAtRequest) Execute() (*StringResult, *http.Response, error) {
+	return r.ApiService.texturePathAtExecute(r)
+}
+
+/*
+TexturePathAt Return the 2d mesh's active texture path at a time.
+
+Return the 2d mesh's active texture path at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPITexturePathAtRequest
+*/
+func (a *Mesh2dService) TexturePathAt(ctx context.Context) Mesh2dAPITexturePathAtRequest {
+	return Mesh2dAPITexturePathAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return StringResult
+func (a *Mesh2dService) texturePathAtExecute(r Mesh2dAPITexturePathAtRequest) (*StringResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *StringResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.TexturePathAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.texturePathAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Mesh2dAPIVerticesAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Mesh2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Mesh2dAPIVerticesAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Mesh2dAPIVerticesAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Mesh2dAPIVerticesAtRequest) Execute() (*PointListResult, *http.Response, error) {
+	return r.ApiService.verticesAtExecute(r)
+}
+
+/*
+VerticesAt Sample the 2d mesh's vertices at a time.
+
+Sample the 2d mesh's vertices at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Mesh2dAPIVerticesAtRequest
+*/
+func (a *Mesh2dService) VerticesAt(ctx context.Context) Mesh2dAPIVerticesAtRequest {
+	return Mesh2dAPIVerticesAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return PointListResult
+func (a *Mesh2dService) verticesAtExecute(r Mesh2dAPIVerticesAtRequest) (*PointListResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *PointListResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.VerticesAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Mesh2d.verticesAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

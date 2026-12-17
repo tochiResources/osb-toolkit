@@ -171,7 +171,7 @@ public class MathVec3NormalizeRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec3NormalizeRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec3NormalizeRequest.class) {
          return null; // this class only serializes 'MathVec3NormalizeRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

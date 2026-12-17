@@ -94,6 +94,16 @@ internal static class ClientSessions
     /// <summary>The shared transport wired to the stateless native bridge.</summary>
     internal static osbTKTransport StatelessTransport => StatelessTransportValue;
 
+    /// <summary>Resolves the transport bound to a configuration, if it has a live runtime session.</summary>
+    internal static osbTKTransport Transport(Configuration? configuration)
+    {
+        if (configuration is not null && RuntimeSessions.TryGetValue(configuration, out ClientSession? session))
+        {
+            return session.Transport;
+        }
+        return StatelessTransportValue;
+    }
+
     internal static ClientLease Stateless(Configuration? configuration = null)
     {
         Configuration resolved = configuration ?? StatelessConfigurationValue;

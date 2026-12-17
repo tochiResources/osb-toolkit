@@ -77,7 +77,7 @@ func TestHandleBoundOsbClient(t *testing.T) {
 func ptr[T any](value T) *T { return &value }
 
 func vectorValue(x, y float64) osb.CommandValue {
-	return osb.BakedValueOneOf1AsCommandValue(
-		osb.NewBakedValueOneOf1("vector2", osb.Vector2{X: x, Y: y}),
+	return osb.CommandValueVector2AsCommandValue(
+		osb.NewCommandValueVector2("vector2", osb.Vector2{X: x, Y: y}),
 	)
 }

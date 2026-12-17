@@ -362,7 +362,7 @@ public class BakedSprite {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!BakedSprite.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != BakedSprite.class) {
          return null; // this class only serializes 'BakedSprite' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

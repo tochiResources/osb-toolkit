@@ -23,8 +23,8 @@ from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
-from osbtk.models.scene.node3d import Node3d
-from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
+from osbtk.models.storyboard.node3d import Node3d
+from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
 from osbtk.models.scene.world_space import WorldSpace
 from typing import Optional, Set
 from typing_extensions import Self
@@ -39,10 +39,10 @@ class WorldCreateRequest(BaseModel):
     kind: Optional[DimensionKind] = Field(default=None, description="Optionally create an initial empty scene of this dimension in the world.")
     name: Optional[StrictStr] = Field(default=None, description="An optional label for the world.")
     opacity: Optional[List[Keyframe1]] = Field(default=None, description="World-root opacity keyframes applied to elements in the world.")
+    orientation: Optional[List[Keyframe4]] = Field(default=None, description="World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.")
     pivot: Optional[List[Keyframe3]] = Field(default=None, description="World-root pivot keyframes applied to elements in the world.")
     position: Optional[List[Keyframe3]] = Field(default=None, description="World-root position keyframes applied to elements in the world.")
     rotation: Optional[List[Keyframe3]] = Field(default=None, description="World-root Euler rotation keyframes in radians applied to elements in the world.")
-    rotation_quaternion: Optional[List[Keyframe4]] = Field(default=None, description="World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.", alias="rotationQuaternion")
     rotation_x: Optional[List[Keyframe1]] = Field(default=None, description="World-root X-axis rotation keyframes applied to elements in the world.", alias="rotationX")
     rotation_y: Optional[List[Keyframe1]] = Field(default=None, description="World-root Y-axis rotation keyframes applied to elements in the world.", alias="rotationY")
     rotation_z: Optional[List[Keyframe1]] = Field(default=None, description="World-root Z-axis rotation keyframes applied to elements in the world.", alias="rotationZ")
@@ -50,7 +50,7 @@ class WorldCreateRequest(BaseModel):
     space: Optional[WorldSpace] = Field(default=None, description="The world space configuration.")
     timeline: Optional[TransformTimeline3d] = Field(default=None, description="The world node's per-field transform timeline applied to elements in the world.")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="World-root depth-offset keyframes applied to elements in the world.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["children", "color", "kind", "name", "opacity", "pivot", "position", "rotation", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "space", "timeline", "zDepth"]
+    __properties: ClassVar[List[str]] = ["children", "color", "kind", "name", "opacity", "orientation", "pivot", "position", "rotation", "rotationX", "rotationY", "rotationZ", "scale", "space", "timeline", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -109,6 +109,12 @@ class WorldCreateRequest(BaseModel):
             for _item_opacity in self.opacity:
                 _items.append(_item_opacity.to_dict() if _item_opacity is not None else None)
             _dict['opacity'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in orientation (list)
+        _items = []
+        if self.orientation:
+            for _item_orientation in self.orientation:
+                _items.append(_item_orientation.to_dict() if _item_orientation is not None else None)
+            _dict['orientation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in pivot (list)
         _items = []
         if self.pivot:
@@ -127,12 +133,6 @@ class WorldCreateRequest(BaseModel):
             for _item_rotation in self.rotation:
                 _items.append(_item_rotation.to_dict() if _item_rotation is not None else None)
             _dict['rotation'] = _items
-        # override the default output from pydantic by calling `to_dict()` of each item in rotation_quaternion (list)
-        _items = []
-        if self.rotation_quaternion:
-            for _item_rotation_quaternion in self.rotation_quaternion:
-                _items.append(_item_rotation_quaternion.to_dict() if _item_rotation_quaternion is not None else None)
-            _dict['rotationQuaternion'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in rotation_x (list)
         _items = []
         if self.rotation_x:
@@ -206,10 +206,10 @@ class WorldCreateRequest(BaseModel):
             "kind": obj.get("kind"),
             "name": obj.get("name"),
             "opacity": [Keyframe1.from_dict(_item) for _item in obj["opacity"]] if obj.get("opacity") is not None else None,
+            "orientation": [Keyframe4.from_dict(_item) for _item in obj["orientation"]] if obj.get("orientation") is not None else None,
             "pivot": [Keyframe3.from_dict(_item) for _item in obj["pivot"]] if obj.get("pivot") is not None else None,
             "position": [Keyframe3.from_dict(_item) for _item in obj["position"]] if obj.get("position") is not None else None,
             "rotation": [Keyframe3.from_dict(_item) for _item in obj["rotation"]] if obj.get("rotation") is not None else None,
-            "rotationQuaternion": [Keyframe4.from_dict(_item) for _item in obj["rotationQuaternion"]] if obj.get("rotationQuaternion") is not None else None,
             "rotationX": [Keyframe1.from_dict(_item) for _item in obj["rotationX"]] if obj.get("rotationX") is not None else None,
             "rotationY": [Keyframe1.from_dict(_item) for _item in obj["rotationY"]] if obj.get("rotationY") is not None else None,
             "rotationZ": [Keyframe1.from_dict(_item) for _item in obj["rotationZ"]] if obj.get("rotationZ") is not None else None,

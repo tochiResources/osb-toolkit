@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.LoopSample;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Detect a repeating loop period in a channel or sample sequence.

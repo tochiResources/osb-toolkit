@@ -4,23 +4,16 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-import moe.tochi.osbtk.ApiClient;
-import moe.tochi.osbtk.api.GeneratorAPI;
-import moe.tochi.osbtk.api.Line3dAPI;
-import moe.tochi.osbtk.api.Mesh3dAPI;
-import moe.tochi.osbtk.api.Node3dAPI;
-import moe.tochi.osbtk.api.Object3dAPI;
-import moe.tochi.osbtk.api.Triangle3dAPI;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
-import moe.tochi.osbtk.client.Node3dAddChildOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
-import moe.tochi.osbtk.client.Object3dStateOptions;
+import moe.tochi.osbtk.client.Sprite3dCreateOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Object3dState;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
+import moe.tochi.osbtk.model.TimeRangeResult;
 import shared.Examples;
 
 /** 3D scene value clients: sprite, triangle, line, mesh, node and object. */
@@ -44,83 +37,91 @@ public final class Sprites3d {
     }
 
     public static void main(String[] args) throws Exception {
-        ApiClient client = Examples.statelessClient();
+        try (Generator generator = new Generator()) {
+            moe.tochi.osbtk.client.runtime.Sprite3d sprite3d =
+                    generator.createSprite3d(
+                            Sprite3dCreateOptions.builder()
+                                    .texturePath("sb/3d.png")
+                                    .origin(4)
+                                    .build());
+            moe.tochi.osbtk.client.runtime.Triangle3d triangle3d =
+                    generator.createTriangle3d("sb/tri3d.png");
 
-        Node3d sprite3d =
-                moe.tochi.osbtk.client.libraries.Scene3d.createSprite(
-                        moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
-                                .texturePath("sb/3d.png")
-                                .origin(4)
-                                .build());
-        Node3d triangle3d =
-                moe.tochi.osbtk.client.libraries.Triangle3d
-                        .create("sb/tri3d.png");
+            moe.tochi.osbtk.client.runtime.Line3d line3dNode =
+                    generator.createLine3d(
+                            Line3dCreateOptions.builder()
+                                    .texturePath("sb/body3d.png")
+                                    .build());
+            moe.tochi.osbtk.client.runtime.Line3d line3dEx =
+                    generator.createLine3dEx(
+                            Line3dExCreateOptions.builder()
+                                    .texturePath("sb/body3d.png")
+                                    .edgeSprite("sb/edge.png")
+                                    .capSprite("sb/cap.png")
+                                    .startThickness(1.0)
+                                    .endThickness(3.0)
+                                    .orientedCaps(true)
+                                    .build());
+            moe.tochi.osbtk.client.runtime.Mesh3d mesh3d =
+                    generator.createMesh3d(
+                            Mesh3dCreateOptions.builder().name("mesh").build());
 
-        Node3d line3dNode =
-                moe.tochi.osbtk.client.libraries.Line3d.create(
-                        Line3dCreateOptions.builder().texturePath("sb/body3d.png").build());
-        Node3d line3dEx =
-                moe.tochi.osbtk.client.libraries.Line3d.createEx(
-                        Line3dExCreateOptions.builder()
-                                .texturePath("sb/body3d.png")
-                                .edgeSprite("sb/edge.png")
-                                .capSprite("sb/cap.png")
-                                .startThickness(1.0)
-                                .endThickness(3.0)
-                                .orientedCaps(true)
-                                .build());
-        Node3d mesh3d =
-                moe.tochi.osbtk.client.libraries.Mesh3d
-                        .create(Mesh3dCreateOptions.builder().name("mesh").build());
+            moe.tochi.osbtk.client.runtime.Node3d node3d =
+                    generator.createNode3d(
+                            Node3dCreateOptions.builder()
+                                    .name("root3d")
+                                    .layer(OsbLayer.FOREGROUND)
+                                    .build());
+            Node3d spriteModel = Examples.asModel(sprite3d.value(), Node3d.class);
+            Node3d triangleModel = Examples.asModel(triangle3d.value(), Node3d.class);
+            Node3d lineModel = Examples.asModel(line3dNode.value(), Node3d.class);
+            Node3d lineExModel = Examples.asModel(line3dEx.value(), Node3d.class);
+            Node3d meshModel = Examples.asModel(mesh3d.value(), Node3d.class);
+            try (moe.tochi.osbtk.client.runtime.Object3d root =
+                    new moe.tochi.osbtk.client.runtime.Object3d(node3d.value())) {
+                moe.tochi.osbtk.client.runtime.Object3d object3dWithChild =
+                        root.addChild(spriteModel);
+                TimeRangeResult node3dRange = object3dWithChild.timeRange();
+                Object3dState object3dState = object3dWithChild.stateAt(0.0);
+                Object3dState flipped = mesh3d.rotationFlip(object3dState, true);
+                Node3d parsedObj =
+                        moe.tochi.osbtk.client.core.Parsing.parseObj(
+                                "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");
+                Object parsedStl =
+                        Examples.attempt(
+                                "Parsing.parseStl",
+                                () ->
+                                        moe.tochi.osbtk.client.core.Parsing.parseStl(
+                                                List.of(0)));
+                Object parsedGltf =
+                        Examples.attempt(
+                                "Parsing.parseGltf",
+                                () ->
+                                        moe.tochi.osbtk.client.core.Parsing.parseGltf(
+                                                bytesOf(Examples.GLTF_JSON)));
 
-
-        Node3d node3d =
-                moe.tochi.osbtk.client.libraries.Node3d.create(
-                        Node3dCreateOptions.builder()
-                                .name("root3d")
-                                .layer(OsbLayer.FOREGROUND)
-                                .build());
-        Node3d node3dWithChild =
-                moe.tochi.osbtk.client.libraries.Node3d.addChild(
-                        Node3dAddChildOptions.builder().child(sprite3d).node(node3d).build());
-        moe.tochi.osbtk.model.TimeRangeResult node3dRange =
-                moe.tochi.osbtk.client.libraries.Node3d.timeRange(node3dWithChild);
-
-        Node3d object3dWithChild =
-                moe.tochi.osbtk.client.libraries.Object3d.addChild(
-                        Node3dAddChildOptions.builder().child(sprite3d).node(node3d).build());
-        Object3dState object3dState =
-                moe.tochi.osbtk.client.libraries.Object3d.stateAt(
-                        Object3dStateOptions.builder().node(object3dWithChild).time(0.0).build());
-        Object3dState flipped = moe.tochi.osbtk.client.libraries.Object3d.rotationFlip(object3dState, true);
-        Node3d parsedObj =
-                moe.tochi.osbtk.client.libraries.Object3d.parseObj("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");
-        Object parsedStl =
-                Examples.attempt("Object3d.parseStl", () -> moe.tochi.osbtk.client.libraries.Object3d.parseStl(List.of(0)));
-        Object parsedGltf =
-                Examples.attempt(
-                        "Object3d.parseGltf",
-                        () -> moe.tochi.osbtk.client.libraries.Object3d.parseGltf(bytesOf(Examples.GLTF_JSON)));
-
-        System.out.println(
-                Examples.map(
-                        "created",
-                                Examples.map(
-                                        "sprite", sprite3d.getKind() != null,
-                                        "triangle", triangle3d.getKind() != null,
-                                        "line", line3dNode.getKind() != null,
-                                        "lineEx", line3dEx.getKind() != null,
-                                        "mesh", mesh3d.getKind() != null),
-                        "node3dRange",
-                                node3dRange == null
-                                        ? null
-                                        : Examples.map(
-                                                "start", node3dRange.getStart(),
-                                                "end", node3dRange.getEnd()),
-                        "object3dState", object3dState,
-                        "flipped", flipped,
-                        "parsedObj", parsedObj.getKind().getValue(),
-                        "parsedStl", kindOf(parsedStl),
-                        "parsedGltf", kindOf(parsedGltf)));
+                System.out.println(
+                        Examples.map(
+                                "created",
+                                        Examples.map(
+                                                "sprite", spriteModel.getKind() != null,
+                                                "triangle",
+                                                        triangleModel.getKind() != null,
+                                                "line", lineModel.getKind() != null,
+                                                "lineEx", lineExModel.getKind() != null,
+                                                "mesh", meshModel.getKind() != null),
+                                "node3dRange",
+                                        node3dRange == null
+                                                ? null
+                                                : Examples.map(
+                                                        "start", node3dRange.getStart(),
+                                                        "end", node3dRange.getEnd()),
+                                "object3dState", object3dState,
+                                "flipped", flipped,
+                                "parsedObj", parsedObj.getKind().getValue(),
+                                "parsedStl", kindOf(parsedStl),
+                                "parsedGltf", kindOf(parsedGltf)));
+            }
+        }
     }
 }

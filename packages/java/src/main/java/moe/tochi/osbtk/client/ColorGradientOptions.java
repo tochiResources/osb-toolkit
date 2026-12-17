@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.ColorStop;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Sample a multi-stop gradient at a normalized time in the chosen color space.

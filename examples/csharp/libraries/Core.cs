@@ -14,31 +14,21 @@ public static class Core
 {
     public static void Main()
     {
-        string version = osb.Version;
-        double eased = tochiRes.osbTK.Client.Core.Core.ApplyEasing(EasingValue.InQuad, 0.5);
-        double customEased = tochiRes.osbTK.Client.Core.Core.EasingValue(
+        string version = tochiRes.osbTK.Client.Core.Engine.Version();
+        double eased = tochiRes.osbTK.Client.Core.Easing.ApplyEasing(EasingValue.InQuad, 0.5);
+        double customEased = tochiRes.osbTK.Client.Core.Easing.EasingValue(
             new EasingValueOptions
             {
                 T = 0.5,
                 CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
             }
         );
-        Vector2 originVector = tochiRes.osbTK.Client.Core.Core.GetOriginVector(
-            new GetOriginVectorOptions
-            {
-                Origin = OsbOrigin.Centre,
-                Width = 100,
-                Height = 100,
-            }
-        );
-        bool inBounds = tochiRes.osbTK.Client.Core.Core.InScreenBounds(
-            new InScreenBoundsOptions
-            {
-                Position = new Vector2(427, 240),
-                Size = new Vector2(100, 100),
-                Rotation = 0,
-                Origin = originVector,
-            }
+        Vector2 originVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(100, OsbOrigin.Centre, 100);
+        bool inBounds = tochiRes.osbTK.Client.Core.Origin.InScreenBounds(
+            new Vector2(50, 50),
+            new Vector2(427, 240),
+            0,
+            new Vector2(100, 100)
         );
         var math = new
         {

@@ -9,7 +9,7 @@ from osbtk.models.api.procedural.sprite_manifest_result import SpriteManifestRes
 from osbtk.models.orientation.sprite_projection import SpriteProjection
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import SpriteGenerateOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Extract a sub-timeline over a time range and rebase it to zero.

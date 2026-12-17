@@ -202,7 +202,7 @@ public class OszImportRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!OszImportRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != OszImportRequest.class) {
          return null; // this class only serializes 'OszImportRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

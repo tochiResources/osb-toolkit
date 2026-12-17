@@ -21,25 +21,31 @@ import (
 // Camera2dService Camera2dAPI service
 type Camera2dService service
 
-type Camera2dAPICreateRequest struct {
-	ctx        context.Context
-	ApiService *Camera2dService
+type Camera2dAPIAnchorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
 }
 
-func (r Camera2dAPICreateRequest) Execute() (*Camera2d, *http.Response, error) {
-	return r.ApiService.createExecute(r)
+func (r Camera2dAPIAnchorAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIAnchorAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIAnchorAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.anchorAtExecute(r)
 }
 
 /*
-Create Create an empty 2D camera value to add to a world.
+AnchorAt Sample the 2d camera's anchor at a time.
 
-Create an empty 2D camera value to add to a world.
+Sample the 2d camera's anchor at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Camera2dAPICreateRequest
+	@return Camera2dAPIAnchorAtRequest
 */
-func (a *Camera2dService) Create(ctx context.Context) Camera2dAPICreateRequest {
-	return Camera2dAPICreateRequest{
+func (a *Camera2dService) AnchorAt(ctx context.Context) Camera2dAPIAnchorAtRequest {
+	return Camera2dAPIAnchorAtRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -47,28 +53,31 @@ func (a *Camera2dService) Create(ctx context.Context) Camera2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Camera2d
-func (a *Camera2dService) createExecute(r Camera2dAPICreateRequest) (*Camera2d, *http.Response, error) {
+//	@return Vector2Result
+func (a *Camera2dService) anchorAtExecute(r Camera2dAPIAnchorAtRequest) (*Vector2Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Camera2d
+		localVarReturnValue *Vector2Result
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.Create")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.AnchorAt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Camera2d.create"
+	localVarPath := localBasePath + "/runtime/Camera2d.anchorAt"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
 
 	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{}
+	localVarHTTPContentTypes := []string{"application/json"}
 
 	// set Content-Type header
 	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
@@ -84,6 +93,1007 @@ func (a *Camera2dService) createExecute(r Camera2dAPICreateRequest) (*Camera2d, 
 	if localVarHTTPHeaderAccept != "" {
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIColorAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIColorAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.colorAtExecute(r)
+}
+
+/*
+ColorAt Sample the 2d camera's color at a time.
+
+Sample the 2d camera's color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIColorAtRequest
+*/
+func (a *Camera2dService) ColorAt(ctx context.Context) Camera2dAPIColorAtRequest {
+	return Camera2dAPIColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Camera2dService) colorAtExecute(r Camera2dAPIColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.ColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.colorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIConfigureRequest struct {
+	ctx                      context.Context
+	ApiService               *Camera2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Camera2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Camera2dAPIConfigureRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Camera2dAPIConfigureRequest) Execute() (*Camera2dInfo, *http.Response, error) {
+	return r.ApiService.configureExecute(r)
+}
+
+/*
+Configure Configure the 2d camera's state and return its information.
+
+Configure the 2d camera's state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIConfigureRequest
+*/
+func (a *Camera2dService) Configure(ctx context.Context) Camera2dAPIConfigureRequest {
+	return Camera2dAPIConfigureRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera2dInfo
+func (a *Camera2dService) configureExecute(r Camera2dAPIConfigureRequest) (*Camera2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.Configure")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.configure"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIDofAtRequest struct {
+	ctx                     context.Context
+	ApiService              *Camera2dService
+	camera2dDistanceRequest *Camera2dDistanceRequest
+}
+
+func (r Camera2dAPIDofAtRequest) Camera2dDistanceRequest(camera2dDistanceRequest Camera2dDistanceRequest) Camera2dAPIDofAtRequest {
+	r.camera2dDistanceRequest = &camera2dDistanceRequest
+	return r
+}
+
+func (r Camera2dAPIDofAtRequest) Execute() (*WorldDofResult, *http.Response, error) {
+	return r.ApiService.dofAtExecute(r)
+}
+
+/*
+DofAt Sample depth-of-field opacity and blur for a 2d camera distance.
+
+Sample depth-of-field opacity and blur for a 2d camera distance.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIDofAtRequest
+*/
+func (a *Camera2dService) DofAt(ctx context.Context) Camera2dAPIDofAtRequest {
+	return Camera2dAPIDofAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return WorldDofResult
+func (a *Camera2dService) dofAtExecute(r Camera2dAPIDofAtRequest) (*WorldDofResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *WorldDofResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.DofAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.dofAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dDistanceRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dDistanceRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dDistanceRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIInfoRequest struct {
+	ctx             context.Context
+	ApiService      *Camera2dService
+	camera2dRequest *Camera2dRequest
+}
+
+func (r Camera2dAPIInfoRequest) Camera2dRequest(camera2dRequest Camera2dRequest) Camera2dAPIInfoRequest {
+	r.camera2dRequest = &camera2dRequest
+	return r
+}
+
+func (r Camera2dAPIInfoRequest) Execute() (*Camera2dInfo, *http.Response, error) {
+	return r.ApiService.infoExecute(r)
+}
+
+/*
+Info Return the 2d camera's identity, transform and projection information.
+
+Return the 2d camera's identity, transform and projection information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIInfoRequest
+*/
+func (a *Camera2dService) Info(ctx context.Context) Camera2dAPIInfoRequest {
+	return Camera2dAPIInfoRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera2dInfo
+func (a *Camera2dService) infoExecute(r Camera2dAPIInfoRequest) (*Camera2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.Info")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.info"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPILodAtRequest struct {
+	ctx                     context.Context
+	ApiService              *Camera2dService
+	camera2dDistanceRequest *Camera2dDistanceRequest
+}
+
+func (r Camera2dAPILodAtRequest) Camera2dDistanceRequest(camera2dDistanceRequest Camera2dDistanceRequest) Camera2dAPILodAtRequest {
+	r.camera2dDistanceRequest = &camera2dDistanceRequest
+	return r
+}
+
+func (r Camera2dAPILodAtRequest) Execute() (*LodSampleResult, *http.Response, error) {
+	return r.ApiService.lodAtExecute(r)
+}
+
+/*
+LodAt Select the 2d camera LOD level for a distance.
+
+Select the 2d camera LOD level for a distance.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPILodAtRequest
+*/
+func (a *Camera2dService) LodAt(ctx context.Context) Camera2dAPILodAtRequest {
+	return Camera2dAPILodAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LodSampleResult
+func (a *Camera2dService) lodAtExecute(r Camera2dAPILodAtRequest) (*LodSampleResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LodSampleResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.LodAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.lodAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dDistanceRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dDistanceRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dDistanceRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIOpacityAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIOpacityAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.opacityAtExecute(r)
+}
+
+/*
+OpacityAt Sample the 2d camera's opacity at a time.
+
+Sample the 2d camera's opacity at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIOpacityAtRequest
+*/
+func (a *Camera2dService) OpacityAt(ctx context.Context) Camera2dAPIOpacityAtRequest {
+	return Camera2dAPIOpacityAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Camera2dService) opacityAtExecute(r Camera2dAPIOpacityAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.OpacityAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.opacityAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIPositionAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIPositionAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIPositionAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.positionAtExecute(r)
+}
+
+/*
+PositionAt Sample the 2d camera's position at a time.
+
+Sample the 2d camera's position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIPositionAtRequest
+*/
+func (a *Camera2dService) PositionAt(ctx context.Context) Camera2dAPIPositionAtRequest {
+	return Camera2dAPIPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Camera2dService) positionAtExecute(r Camera2dAPIPositionAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.PositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.positionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIRotationAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIRotationAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.rotationAtExecute(r)
+}
+
+/*
+RotationAt Sample the 2d camera's rotation at a time.
+
+Sample the 2d camera's rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIRotationAtRequest
+*/
+func (a *Camera2dService) RotationAt(ctx context.Context) Camera2dAPIRotationAtRequest {
+	return Camera2dAPIRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Camera2dService) rotationAtExecute(r Camera2dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.RotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.rotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPISetInitialStateRequest struct {
+	ctx                      context.Context
+	ApiService               *Camera2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Camera2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Camera2dAPISetInitialStateRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Camera2dAPISetInitialStateRequest) Execute() (*Camera2dInfo, *http.Response, error) {
+	return r.ApiService.setInitialStateExecute(r)
+}
+
+/*
+SetInitialState Update the 2d camera's initial state and return its information.
+
+Update the 2d camera's initial state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPISetInitialStateRequest
+*/
+func (a *Camera2dService) SetInitialState(ctx context.Context) Camera2dAPISetInitialStateRequest {
+	return Camera2dAPISetInitialStateRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera2dInfo
+func (a *Camera2dService) setInitialStateExecute(r Camera2dAPISetInitialStateRequest) (*Camera2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.SetInitialState")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.setInitialState"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -195,6 +1205,339 @@ func (a *Camera2dService) stateAtExecute(r Camera2dAPIStateAtRequest) (*Camera2d
 	}
 	// body params
 	localVarPostBody = r.camera2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIWorldPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIWorldPositionAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIWorldPositionAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIWorldPositionAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.worldPositionAtExecute(r)
+}
+
+/*
+WorldPositionAt Sample the 2d camera's world position at a time.
+
+Sample the 2d camera's world position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIWorldPositionAtRequest
+*/
+func (a *Camera2dService) WorldPositionAt(ctx context.Context) Camera2dAPIWorldPositionAtRequest {
+	return Camera2dAPIWorldPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Camera2dService) worldPositionAtExecute(r Camera2dAPIWorldPositionAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.WorldPositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.worldPositionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIWorldRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIWorldRotationAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIWorldRotationAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIWorldRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.worldRotationAtExecute(r)
+}
+
+/*
+WorldRotationAt Sample the 2d camera's world rotation at a time.
+
+Sample the 2d camera's world rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIWorldRotationAtRequest
+*/
+func (a *Camera2dService) WorldRotationAt(ctx context.Context) Camera2dAPIWorldRotationAtRequest {
+	return Camera2dAPIWorldRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Camera2dService) worldRotationAtExecute(r Camera2dAPIWorldRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.WorldRotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.worldRotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Camera2dAPIZoomAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Camera2dService
+	camera2dTimeRequest *Camera2dTimeRequest
+}
+
+func (r Camera2dAPIZoomAtRequest) Camera2dTimeRequest(camera2dTimeRequest Camera2dTimeRequest) Camera2dAPIZoomAtRequest {
+	r.camera2dTimeRequest = &camera2dTimeRequest
+	return r
+}
+
+func (r Camera2dAPIZoomAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.zoomAtExecute(r)
+}
+
+/*
+ZoomAt Sample the 2d camera's zoom at a time.
+
+Sample the 2d camera's zoom at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Camera2dAPIZoomAtRequest
+*/
+func (a *Camera2dService) ZoomAt(ctx context.Context) Camera2dAPIZoomAtRequest {
+	return Camera2dAPIZoomAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Camera2dService) zoomAtExecute(r Camera2dAPIZoomAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.ZoomAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Camera2d.zoomAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.camera2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("camera2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.camera2dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

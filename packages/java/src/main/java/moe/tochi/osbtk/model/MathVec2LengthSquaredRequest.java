@@ -171,7 +171,7 @@ public class MathVec2LengthSquaredRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec2LengthSquaredRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec2LengthSquaredRequest.class) {
          return null; // this class only serializes 'MathVec2LengthSquaredRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

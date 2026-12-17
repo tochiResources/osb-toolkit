@@ -4,7 +4,6 @@
 
 // Public stateless osb_client clients grouped by category.
 
-#include "stateless/beatmap.hpp"
 #include "stateless/color.hpp"
 #include "stateless/command.hpp"
 #include "stateless/core.hpp"
@@ -20,7 +19,7 @@
 #include "stateless/orientation.hpp"
 #include "stateless/parsing.hpp"
 #include "stateless/procedural.hpp"
-#include "stateless/scene.hpp"
+#include "stateless/storyboarding.hpp"
 #include "stateless/subdivision.hpp"
 #include "stateless/text.hpp"
 #include "stateless/timeline.hpp"

@@ -69,7 +69,7 @@ public class KeyframeTransformValue extends AbstractOpenApiSchema {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!KeyframeTransformValue.class.isAssignableFrom(type.getRawType())) {
+            if (type.getRawType() != KeyframeTransformValue.class) {
                 return null; // this class only serializes 'KeyframeTransformValue' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

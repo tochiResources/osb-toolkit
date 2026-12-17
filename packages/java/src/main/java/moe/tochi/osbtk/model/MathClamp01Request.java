@@ -168,7 +168,7 @@ public class MathClamp01Request {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathClamp01Request.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathClamp01Request.class) {
          return null; // this class only serializes 'MathClamp01Request' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

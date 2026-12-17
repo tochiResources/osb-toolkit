@@ -10,6 +10,14 @@
 
 namespace osbtk::osb_client {
 
+/// An easing evaluation request.
+struct ApplyEasingOptions {
+    /// The easing function.
+    std::string easing = "None";
+    /// The normalized time in `0.0..=1.0`.
+    double t = 0.0;
+};
+
 /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 struct EasingAmplifyBezierOptions {
     /// The amplification amount (default `2`).
@@ -154,6 +162,16 @@ struct EasingStretchEasingOptions {
     double t = 0.0;
     /// The remap range end.
     double to = 0.0;
+};
+
+/// A named-or-custom easing evaluation request.
+struct EasingValueOptions {
+    /// The normalized time in `0.0..=1.0`.
+    double t = 0.0;
+    /// A named easing (used when `cubicBezier` is absent).
+    std::string easing = "None";
+    /// A CSS-style cubic-bezier easing.
+    std::optional<sdk::CubicBezierEasing> cubic_bezier;
 };
 
 } // namespace osbtk::osb_client

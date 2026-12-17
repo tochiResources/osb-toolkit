@@ -51,8 +51,8 @@ fn drives_curve_fit_stroke_and_boolean() {
 #[test]
 fn exposes_generated_stateless_clients_and_generic_operations() {
     let client = Client::new();
-    let _ = (&client.core, &client.io, &client.color, &client.timeline);
-    assert!(!Core::version().unwrap().is_empty());
+    let _ = (&client.engine, &client.io, &client.color, &client.timeline);
+    assert!(!Engine::version().unwrap().is_empty());
     assert_eq!(IO::environment().unwrap(), "native");
 
     let base = models::Color4 {
@@ -82,7 +82,8 @@ fn exposes_generated_stateless_clients_and_generic_operations() {
 
     let timeline = Timeline::new().unwrap();
     assert!(timeline.clips.unwrap_or_default().is_empty());
-    assert!(Camera2d::create().is_ok());
+    let camera = Camera2d::new(models::Camera2d::default());
+    assert!(camera.value().name.is_none());
 }
 
 #[test]
@@ -125,7 +126,13 @@ fn bakes_typed_node_timelines() {
         end_time: Some(Some(100.0)),
         ..Default::default()
     };
-    let storyboard = Scene2d::generate(Scene2dGenerateOptions { input: scene }).unwrap();
+    let mut generator = Generator::new((640.0, 480.0));
+    let storyboard = generator
+        .generate_scene(SceneGenerateOptions::new(models::Scene {
+            scene2d: Some(Some(Box::new(scene))),
+            scene3d: None,
+        }))
+        .unwrap();
     let commands: usize = storyboard
         .layers
         .iter()

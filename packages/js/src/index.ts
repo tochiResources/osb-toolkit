@@ -9,7 +9,17 @@ export * from './client';
 // generated models/options, and star-exporting `core` as well would make shared
 // names (such as `Beatmap` or `Scene2d`) ambiguous in both JS and `.d.ts` output.
 export {
-  Core,
+  Engine,
+  EngineColor,
+  EngineCommand,
+  EngineEasing,
+  EngineKeyframe,
+  EngineMath,
+  EngineOrigin,
+  EngineOsuPlayfield,
+  EngineStoryboardField,
+  EngineTimeline,
+  Origin,
   CoreColor,
   CoreCommand,
   CoreEasing,

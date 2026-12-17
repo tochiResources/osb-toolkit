@@ -169,7 +169,7 @@ public class GroupFlushResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GroupFlushResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GroupFlushResult.class) {
          return null; // this class only serializes 'GroupFlushResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

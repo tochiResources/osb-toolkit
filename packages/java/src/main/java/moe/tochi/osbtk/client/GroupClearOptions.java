@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Clear all commands on a group, optionally within a time range.

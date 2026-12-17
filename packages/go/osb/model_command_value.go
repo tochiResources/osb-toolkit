@@ -18,45 +18,45 @@ import (
 
 // CommandValue - A command's endpoint value.
 type CommandValue struct {
-	BakedValueOneOf    *BakedValueOneOf
-	BakedValueOneOf1   *BakedValueOneOf1
-	CommandValueOneOf  *CommandValueOneOf
-	CommandValueOneOf1 *CommandValueOneOf1
-	CommandValueOneOf2 *CommandValueOneOf2
+	CommandValueColor     *CommandValueColor
+	CommandValueNone      *CommandValueNone
+	CommandValueParameter *CommandValueParameter
+	CommandValueScalar    *CommandValueScalar
+	CommandValueVector2   *CommandValueVector2
 }
 
-// BakedValueOneOfAsCommandValue is a convenience function that returns BakedValueOneOf wrapped in CommandValue
-func BakedValueOneOfAsCommandValue(v *BakedValueOneOf) CommandValue {
+// CommandValueColorAsCommandValue is a convenience function that returns CommandValueColor wrapped in CommandValue
+func CommandValueColorAsCommandValue(v *CommandValueColor) CommandValue {
 	return CommandValue{
-		BakedValueOneOf: v,
+		CommandValueColor: v,
 	}
 }
 
-// BakedValueOneOf1AsCommandValue is a convenience function that returns BakedValueOneOf1 wrapped in CommandValue
-func BakedValueOneOf1AsCommandValue(v *BakedValueOneOf1) CommandValue {
+// CommandValueNoneAsCommandValue is a convenience function that returns CommandValueNone wrapped in CommandValue
+func CommandValueNoneAsCommandValue(v *CommandValueNone) CommandValue {
 	return CommandValue{
-		BakedValueOneOf1: v,
+		CommandValueNone: v,
 	}
 }
 
-// CommandValueOneOfAsCommandValue is a convenience function that returns CommandValueOneOf wrapped in CommandValue
-func CommandValueOneOfAsCommandValue(v *CommandValueOneOf) CommandValue {
+// CommandValueParameterAsCommandValue is a convenience function that returns CommandValueParameter wrapped in CommandValue
+func CommandValueParameterAsCommandValue(v *CommandValueParameter) CommandValue {
 	return CommandValue{
-		CommandValueOneOf: v,
+		CommandValueParameter: v,
 	}
 }
 
-// CommandValueOneOf1AsCommandValue is a convenience function that returns CommandValueOneOf1 wrapped in CommandValue
-func CommandValueOneOf1AsCommandValue(v *CommandValueOneOf1) CommandValue {
+// CommandValueScalarAsCommandValue is a convenience function that returns CommandValueScalar wrapped in CommandValue
+func CommandValueScalarAsCommandValue(v *CommandValueScalar) CommandValue {
 	return CommandValue{
-		CommandValueOneOf1: v,
+		CommandValueScalar: v,
 	}
 }
 
-// CommandValueOneOf2AsCommandValue is a convenience function that returns CommandValueOneOf2 wrapped in CommandValue
-func CommandValueOneOf2AsCommandValue(v *CommandValueOneOf2) CommandValue {
+// CommandValueVector2AsCommandValue is a convenience function that returns CommandValueVector2 wrapped in CommandValue
+func CommandValueVector2AsCommandValue(v *CommandValueVector2) CommandValue {
 	return CommandValue{
-		CommandValueOneOf2: v,
+		CommandValueVector2: v,
 	}
 }
 
@@ -64,98 +64,98 @@ func CommandValueOneOf2AsCommandValue(v *CommandValueOneOf2) CommandValue {
 func (dst *CommandValue) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into BakedValueOneOf
-	err = newStrictDecoder(data).Decode(&dst.BakedValueOneOf)
+	// try to unmarshal data into CommandValueColor
+	err = newStrictDecoder(data).Decode(&dst.CommandValueColor)
 	if err == nil {
-		jsonBakedValueOneOf, _ := json.Marshal(dst.BakedValueOneOf)
-		if string(jsonBakedValueOneOf) == "{}" { // empty struct
-			dst.BakedValueOneOf = nil
+		jsonCommandValueColor, _ := json.Marshal(dst.CommandValueColor)
+		if string(jsonCommandValueColor) == "{}" { // empty struct
+			dst.CommandValueColor = nil
 		} else {
-			if err = validator.Validate(dst.BakedValueOneOf); err != nil {
-				dst.BakedValueOneOf = nil
+			if err = validator.Validate(dst.CommandValueColor); err != nil {
+				dst.CommandValueColor = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.BakedValueOneOf = nil
+		dst.CommandValueColor = nil
 	}
 
-	// try to unmarshal data into BakedValueOneOf1
-	err = newStrictDecoder(data).Decode(&dst.BakedValueOneOf1)
+	// try to unmarshal data into CommandValueNone
+	err = newStrictDecoder(data).Decode(&dst.CommandValueNone)
 	if err == nil {
-		jsonBakedValueOneOf1, _ := json.Marshal(dst.BakedValueOneOf1)
-		if string(jsonBakedValueOneOf1) == "{}" { // empty struct
-			dst.BakedValueOneOf1 = nil
+		jsonCommandValueNone, _ := json.Marshal(dst.CommandValueNone)
+		if string(jsonCommandValueNone) == "{}" { // empty struct
+			dst.CommandValueNone = nil
 		} else {
-			if err = validator.Validate(dst.BakedValueOneOf1); err != nil {
-				dst.BakedValueOneOf1 = nil
+			if err = validator.Validate(dst.CommandValueNone); err != nil {
+				dst.CommandValueNone = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.BakedValueOneOf1 = nil
+		dst.CommandValueNone = nil
 	}
 
-	// try to unmarshal data into CommandValueOneOf
-	err = newStrictDecoder(data).Decode(&dst.CommandValueOneOf)
+	// try to unmarshal data into CommandValueParameter
+	err = newStrictDecoder(data).Decode(&dst.CommandValueParameter)
 	if err == nil {
-		jsonCommandValueOneOf, _ := json.Marshal(dst.CommandValueOneOf)
-		if string(jsonCommandValueOneOf) == "{}" { // empty struct
-			dst.CommandValueOneOf = nil
+		jsonCommandValueParameter, _ := json.Marshal(dst.CommandValueParameter)
+		if string(jsonCommandValueParameter) == "{}" { // empty struct
+			dst.CommandValueParameter = nil
 		} else {
-			if err = validator.Validate(dst.CommandValueOneOf); err != nil {
-				dst.CommandValueOneOf = nil
+			if err = validator.Validate(dst.CommandValueParameter); err != nil {
+				dst.CommandValueParameter = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.CommandValueOneOf = nil
+		dst.CommandValueParameter = nil
 	}
 
-	// try to unmarshal data into CommandValueOneOf1
-	err = newStrictDecoder(data).Decode(&dst.CommandValueOneOf1)
+	// try to unmarshal data into CommandValueScalar
+	err = newStrictDecoder(data).Decode(&dst.CommandValueScalar)
 	if err == nil {
-		jsonCommandValueOneOf1, _ := json.Marshal(dst.CommandValueOneOf1)
-		if string(jsonCommandValueOneOf1) == "{}" { // empty struct
-			dst.CommandValueOneOf1 = nil
+		jsonCommandValueScalar, _ := json.Marshal(dst.CommandValueScalar)
+		if string(jsonCommandValueScalar) == "{}" { // empty struct
+			dst.CommandValueScalar = nil
 		} else {
-			if err = validator.Validate(dst.CommandValueOneOf1); err != nil {
-				dst.CommandValueOneOf1 = nil
+			if err = validator.Validate(dst.CommandValueScalar); err != nil {
+				dst.CommandValueScalar = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.CommandValueOneOf1 = nil
+		dst.CommandValueScalar = nil
 	}
 
-	// try to unmarshal data into CommandValueOneOf2
-	err = newStrictDecoder(data).Decode(&dst.CommandValueOneOf2)
+	// try to unmarshal data into CommandValueVector2
+	err = newStrictDecoder(data).Decode(&dst.CommandValueVector2)
 	if err == nil {
-		jsonCommandValueOneOf2, _ := json.Marshal(dst.CommandValueOneOf2)
-		if string(jsonCommandValueOneOf2) == "{}" { // empty struct
-			dst.CommandValueOneOf2 = nil
+		jsonCommandValueVector2, _ := json.Marshal(dst.CommandValueVector2)
+		if string(jsonCommandValueVector2) == "{}" { // empty struct
+			dst.CommandValueVector2 = nil
 		} else {
-			if err = validator.Validate(dst.CommandValueOneOf2); err != nil {
-				dst.CommandValueOneOf2 = nil
+			if err = validator.Validate(dst.CommandValueVector2); err != nil {
+				dst.CommandValueVector2 = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.CommandValueOneOf2 = nil
+		dst.CommandValueVector2 = nil
 	}
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.BakedValueOneOf = nil
-		dst.BakedValueOneOf1 = nil
-		dst.CommandValueOneOf = nil
-		dst.CommandValueOneOf1 = nil
-		dst.CommandValueOneOf2 = nil
+		dst.CommandValueColor = nil
+		dst.CommandValueNone = nil
+		dst.CommandValueParameter = nil
+		dst.CommandValueScalar = nil
+		dst.CommandValueVector2 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(CommandValue)")
 	} else if match == 1 {
@@ -171,24 +171,24 @@ func (dst *CommandValue) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src CommandValue) MarshalJSON() ([]byte, error) {
-	if src.BakedValueOneOf != nil {
-		return json.Marshal(&src.BakedValueOneOf)
+	if src.CommandValueColor != nil {
+		return json.Marshal(&src.CommandValueColor)
 	}
 
-	if src.BakedValueOneOf1 != nil {
-		return json.Marshal(&src.BakedValueOneOf1)
+	if src.CommandValueNone != nil {
+		return json.Marshal(&src.CommandValueNone)
 	}
 
-	if src.CommandValueOneOf != nil {
-		return json.Marshal(&src.CommandValueOneOf)
+	if src.CommandValueParameter != nil {
+		return json.Marshal(&src.CommandValueParameter)
 	}
 
-	if src.CommandValueOneOf1 != nil {
-		return json.Marshal(&src.CommandValueOneOf1)
+	if src.CommandValueScalar != nil {
+		return json.Marshal(&src.CommandValueScalar)
 	}
 
-	if src.CommandValueOneOf2 != nil {
-		return json.Marshal(&src.CommandValueOneOf2)
+	if src.CommandValueVector2 != nil {
+		return json.Marshal(&src.CommandValueVector2)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -199,24 +199,24 @@ func (obj *CommandValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
-	if obj.BakedValueOneOf != nil {
-		return obj.BakedValueOneOf
+	if obj.CommandValueColor != nil {
+		return obj.CommandValueColor
 	}
 
-	if obj.BakedValueOneOf1 != nil {
-		return obj.BakedValueOneOf1
+	if obj.CommandValueNone != nil {
+		return obj.CommandValueNone
 	}
 
-	if obj.CommandValueOneOf != nil {
-		return obj.CommandValueOneOf
+	if obj.CommandValueParameter != nil {
+		return obj.CommandValueParameter
 	}
 
-	if obj.CommandValueOneOf1 != nil {
-		return obj.CommandValueOneOf1
+	if obj.CommandValueScalar != nil {
+		return obj.CommandValueScalar
 	}
 
-	if obj.CommandValueOneOf2 != nil {
-		return obj.CommandValueOneOf2
+	if obj.CommandValueVector2 != nil {
+		return obj.CommandValueVector2
 	}
 
 	// all schemas are nil
@@ -225,24 +225,24 @@ func (obj *CommandValue) GetActualInstance() interface{} {
 
 // Get the actual instance value
 func (obj CommandValue) GetActualInstanceValue() interface{} {
-	if obj.BakedValueOneOf != nil {
-		return *obj.BakedValueOneOf
+	if obj.CommandValueColor != nil {
+		return *obj.CommandValueColor
 	}
 
-	if obj.BakedValueOneOf1 != nil {
-		return *obj.BakedValueOneOf1
+	if obj.CommandValueNone != nil {
+		return *obj.CommandValueNone
 	}
 
-	if obj.CommandValueOneOf != nil {
-		return *obj.CommandValueOneOf
+	if obj.CommandValueParameter != nil {
+		return *obj.CommandValueParameter
 	}
 
-	if obj.CommandValueOneOf1 != nil {
-		return *obj.CommandValueOneOf1
+	if obj.CommandValueScalar != nil {
+		return *obj.CommandValueScalar
 	}
 
-	if obj.CommandValueOneOf2 != nil {
-		return *obj.CommandValueOneOf2
+	if obj.CommandValueVector2 != nil {
+		return *obj.CommandValueVector2
 	}
 
 	// all schemas are nil

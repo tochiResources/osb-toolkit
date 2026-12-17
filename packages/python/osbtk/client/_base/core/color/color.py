@@ -42,7 +42,7 @@ from osbtk.models.api.color.color_with_alpha_request import ColorWithAlphaReques
 from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.models.core.vector4 import Vector4
 from osbtk.client.options import ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

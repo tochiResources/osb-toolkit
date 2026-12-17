@@ -14,7 +14,7 @@ inline Json OrientationBase::resolve(ProjectionContext context, std::string orie
     OrientationResolveOptions positional_options;
     positional_options.context = context;
     positional_options.orientation = orientation;
-    return resolve(positional_options);
+    return OrientationBase::resolve(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

@@ -13,17 +13,11 @@ import (
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-
-	client, err := clientkit.New()
-	if err != nil {
-		panic(err)
-	}
 
 	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
@@ -31,48 +25,79 @@ func main() {
 	}
 	defer sb.Close()
 
-	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND), Name: shared.Ptr("root")})
+	sceneClient := osbClientRuntime.NewScene2d()
+	defer sceneClient.Close()
+
+	layer := osb.OSBLAYER_FOREGROUND
+	rootName := "root"
+	root, _, err := sceneClient.CreateNode(ctx, options.Node2dCreateOptions{Layer: &layer, Name: &rootName})
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{TexturePath: "sb/dot.png", Origin: shared.Ptr(osb.OSBORIGIN_CENTRE)})
+	centre := osb.OSBORIGIN_CENTRE
+	sprite, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{TexturePath: "sb/dot.png", Origin: &centre})
 	if err != nil {
 		panic(err)
 	}
-	_ = sb
-	line, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: shared.Ptr(osb.OSBORIGIN_CENTRE_LEFT), BitmapSize: []float64{100, 100}})
+	left := osb.OSBORIGIN_CENTRE_LEFT
+	line, _, err := sceneClient.CreateLine(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: &left, BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png", Origin: shared.Ptr(osb.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
+	topLeft := osb.OSBORIGIN_TOP_LEFT
+	triangle, _, err := sceneClient.CreateTriangle(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png", Origin: &topLeft, BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{TexturePath: shared.Ptr("sb/mesh.png"), Origin: shared.Ptr(osb.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
+	meshPath := "sb/mesh.png"
+	mesh, _, err := sceneClient.CreateMesh(ctx, options.Mesh2dCreateOptions{TexturePath: &meshPath, Origin: &topLeft, BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osb.Node2dAsNode2dChild(sprite), Scene: osb.Scene2d{Root: root}})
+
+	spriteModel := shared.AsModel[osb.Node2d](sprite.Value())
+	lineModel := shared.AsModel[osb.Node2d](line.Value())
+	triangleModel := shared.AsModel[osb.Node2d](triangle.Value())
+	meshModel := shared.AsModel[osb.Node2d](mesh.Value())
+
+	rootObject := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](root.Value()))
+	defer rootObject.Close()
+	withSprite, _, err := rootObject.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&spriteModel)})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osb.Node2dAsNode2dChild(line), Scene: *withSprite})
+	withLine, _, err := withSprite.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&lineModel)})
 	if err != nil {
 		panic(err)
 	}
-	baked, _, err := client.Scene2d.Generate(ctx, options.Scene2dGenerateOptions{Input: *withLine})
+	withTriangle, _, err := withLine.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&triangleModel)})
 	if err != nil {
 		panic(err)
 	}
-	timeRange, _, err := client.Scene2d.TimeRange(ctx, options.Scene2dTimeRangeOptions{Scene: *withLine})
+	withChildren, _, err := withTriangle.AddChild(ctx, options.Object2dAddChildOptions{Child: osb.Node2dAsNode2dChild(&meshModel)})
+	if err != nil {
+		panic(err)
+	}
+
+	rootModel := shared.AsModel[osb.Node2d](withChildren.Value())
+	sceneValue := osb.Scene2d{Root: &rootModel}
+	bound := osbClientRuntime.NewScene2dWithValue(sceneValue)
+	defer bound.Close()
+	timeRange, _, err := bound.TimeRange(ctx)
+	if err != nil {
+		panic(err)
+	}
+	var scene osb.Scene
+	scene.SetScene2d(sceneValue)
+	baked, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{Scene: scene})
 	if err != nil {
 		panic(err)
 	}
 
 	shared.Print(map[string]any{
 		"created": map[string]any{
-			"triangle": triangle.Triangle.IsSet(),
-			"mesh":     mesh.Mesh.IsSet(),
+			"triangle": triangleModel.Triangle.IsSet(),
+			"mesh":     meshModel.Mesh.IsSet(),
 		},
 		"layers": len(baked.Layers),
 		"range":  timeRange,

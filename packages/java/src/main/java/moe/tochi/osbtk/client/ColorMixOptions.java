@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Blend two colors using a weighted mix that accounts for alpha.

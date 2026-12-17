@@ -16,16 +16,16 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum CommandValue {
-    BakedValueOneOf(Box<models::BakedValueOneOf>),
-    BakedValueOneOf1(Box<models::BakedValueOneOf1>),
-    CommandValueOneOf(Box<models::CommandValueOneOf>),
-    CommandValueOneOf1(Box<models::CommandValueOneOf1>),
-    CommandValueOneOf2(Box<models::CommandValueOneOf2>),
+    CommandValueScalar(Box<models::CommandValueScalar>),
+    CommandValueVector2(Box<models::CommandValueVector2>),
+    CommandValueColor(Box<models::CommandValueColor>),
+    CommandValueParameter(Box<models::CommandValueParameter>),
+    CommandValueNone(Box<models::CommandValueNone>),
 }
 
 impl Default for CommandValue {
     fn default() -> Self {
-        Self::BakedValueOneOf(Default::default())
+        Self::CommandValueScalar(Default::default())
     }
 }
 ///
@@ -44,27 +44,27 @@ impl Default for Kind {
 impl CommandValue {
     /// Builds a scalar command value.
     pub fn scalar(value: f64) -> Self {
-        Self::BakedValueOneOf(Box::new(models::BakedValueOneOf::scalar(value)))
+        Self::CommandValueScalar(Box::new(models::CommandValueScalar::scalar(value)))
     }
 
     /// Builds a 2D vector command value.
     pub fn vector2(value: models::Vector2) -> Self {
-        Self::BakedValueOneOf1(Box::new(models::BakedValueOneOf1::vector2(value)))
+        Self::CommandValueVector2(Box::new(models::CommandValueVector2::vector2(value)))
     }
 
     /// Builds a color command value.
     pub fn color(value: models::Color4) -> Self {
-        Self::CommandValueOneOf(Box::new(models::CommandValueOneOf::color(value)))
+        Self::CommandValueColor(Box::new(models::CommandValueColor::color(value)))
     }
 
     /// Builds a parameter command value.
     pub fn parameter(value: models::ParameterValue) -> Self {
-        Self::CommandValueOneOf1(Box::new(models::CommandValueOneOf1::parameter(value)))
+        Self::CommandValueParameter(Box::new(models::CommandValueParameter::parameter(value)))
     }
 
     /// Builds an absent command value.
     pub fn none() -> Self {
-        Self::CommandValueOneOf2(Box::new(models::CommandValueOneOf2::none()))
+        Self::CommandValueNone(Box::new(models::CommandValueNone::none()))
     }
 }
 

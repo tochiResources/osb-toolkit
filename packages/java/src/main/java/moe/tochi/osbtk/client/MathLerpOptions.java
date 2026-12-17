@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Linearly interpolate between two scalars by `t`.

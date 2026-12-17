@@ -348,7 +348,7 @@ public class RenderShapesRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!RenderShapesRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != RenderShapesRequest.class) {
          return null; // this class only serializes 'RenderShapesRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

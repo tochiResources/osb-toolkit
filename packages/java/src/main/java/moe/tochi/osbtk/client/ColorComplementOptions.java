@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Color4;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return the color with its HSL hue rotated by 180 degrees.

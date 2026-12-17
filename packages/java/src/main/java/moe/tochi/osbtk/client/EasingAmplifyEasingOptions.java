@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Easing;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.

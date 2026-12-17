@@ -50,7 +50,7 @@ public class Generator : GeneratorBase, IDisposable
     /// <summary>
     /// Returns whether `value` is a `Generator` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Generator;
+    public static bool InstanceOf(object value) => value is GeneratorBase;
 
     /// <summary>Creates the public layer client for a layer handle.</summary>
     protected override Layer CreateLayerClient(int handle) => Layer.CreateClient(ClientConfiguration, handle);
@@ -63,4 +63,56 @@ public class Generator : GeneratorBase, IDisposable
 
     /// <summary>Creates the public audio client sharing this generator runtime.</summary>
     protected override Audio CreateAudioClient() => Audio.CreateClient(ClientConfiguration);
+
+    /// <summary>Wraps a runtime value factory result as its public client.</summary>
+    protected override object CreateValueClient(string tag, object value)
+    {
+        switch (tag)
+        {
+            case "Animation2d":
+                return global::tochiRes.osbTK.Client.Runtime.Animation2d.CreateClient(ClientConfiguration, value);
+            case "Animation3d":
+                return global::tochiRes.osbTK.Client.Runtime.Animation3d.CreateClient(ClientConfiguration, value);
+            case "Beatmap":
+                return global::tochiRes.osbTK.Client.Runtime.Beatmap.CreateClient(ClientConfiguration, value);
+            case "Camera2d":
+                return global::tochiRes.osbTK.Client.Runtime.Camera2d.CreateClient(ClientConfiguration, value);
+            case "Camera3d":
+                return global::tochiRes.osbTK.Client.Runtime.Camera3d.CreateClient(ClientConfiguration, value);
+            case "ControlPoint":
+                return global::tochiRes.osbTK.Client.Runtime.ControlPoint.CreateClient(ClientConfiguration, value);
+            case "Line2d":
+                return global::tochiRes.osbTK.Client.Runtime.Line2d.CreateClient(ClientConfiguration, value);
+            case "Line3d":
+                return global::tochiRes.osbTK.Client.Runtime.Line3d.CreateClient(ClientConfiguration, value);
+            case "Mesh2d":
+                return global::tochiRes.osbTK.Client.Runtime.Mesh2d.CreateClient(ClientConfiguration, value);
+            case "Mesh3d":
+                return global::tochiRes.osbTK.Client.Runtime.Mesh3d.CreateClient(ClientConfiguration, value);
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
+            case "Object2d":
+                return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
+            case "Object3d":
+                return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
+            case "Scene2d":
+                return global::tochiRes.osbTK.Client.Runtime.Scene2d.CreateClient(ClientConfiguration, value);
+            case "Scene3d":
+                return global::tochiRes.osbTK.Client.Runtime.Scene3d.CreateClient(ClientConfiguration, value);
+            case "Sprite2d":
+                return global::tochiRes.osbTK.Client.Runtime.Sprite2d.CreateClient(ClientConfiguration, value);
+            case "Sprite3d":
+                return global::tochiRes.osbTK.Client.Runtime.Sprite3d.CreateClient(ClientConfiguration, value);
+            case "Triangle2d":
+                return global::tochiRes.osbTK.Client.Runtime.Triangle2d.CreateClient(ClientConfiguration, value);
+            case "Triangle3d":
+                return global::tochiRes.osbTK.Client.Runtime.Triangle3d.CreateClient(ClientConfiguration, value);
+            case "World":
+                return global::tochiRes.osbTK.Client.Runtime.World.CreateClient(ClientConfiguration, value);
+            default:
+                throw new ArgumentException($"Unknown runtime value client: {tag}", nameof(tag));
+        }
+    }
 }

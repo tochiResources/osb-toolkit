@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export { protectTransport as protectCSharpTransport } from './accessors';
@@ -68,13 +68,36 @@ export function addCubicBezierConstructor(modelDir: string): void {
 export function relaxCSharpReadOnlyFields(modelDir: string): void {
   const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
     components: {
-      schemas: Record<string, { properties?: Record<string, { readOnly?: boolean }> }>;
+      schemas: Record<
+        string,
+        {
+          properties?: Record<string, { readOnly?: boolean }>;
+          allOf?: Array<{ $ref?: string; properties?: Record<string, { readOnly?: boolean }> }>;
+        }
+      >;
     };
   };
-  for (const [schemaName, schema] of Object.entries(spec.components.schemas)) {
-    const readOnly = Object.entries(schema.properties ?? {})
+  const collectReadOnly = (schemaName: string, seen = new Set<string>()): string[] => {
+    if (seen.has(schemaName)) return [];
+    seen.add(schemaName);
+    const schema = spec.components.schemas[schemaName];
+    if (!schema) return [];
+    const direct = Object.entries(schema.properties ?? {})
       .filter(([, property]) => property.readOnly)
       .map(([name]) => name);
+    const inherited = (schema.allOf ?? []).flatMap(part => {
+      if (part.properties) {
+        return Object.entries(part.properties)
+          .filter(([, property]) => property.readOnly)
+          .map(([name]) => name);
+      }
+      const ref = part.$ref?.split('/').pop();
+      return ref ? collectReadOnly(ref, seen) : [];
+    });
+    return [...new Set([...direct, ...inherited])];
+  };
+  for (const schemaName of Object.keys(spec.components.schemas)) {
+    const readOnly = collectReadOnly(schemaName);
     if (readOnly.length === 0) continue;
     const path = join(modelDir, `${schemaName}.cs`);
     let text: string;
@@ -92,6 +115,183 @@ export function relaxCSharpReadOnlyFields(modelDir: string): void {
       );
     }
     writeFileSync(path, text, 'utf8');
+  }
+}
+
+/** Adds base classes for allOf Info/State models and removes duplicated inherited members. */
+export function addAllOfModelInheritance(modelDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<
+        string,
+        {
+          allOf?: Array<{ $ref?: string; properties?: Record<string, unknown> }>;
+          properties?: Record<string, unknown>;
+        }
+      >;
+    };
+  };
+  const schemas = spec.components.schemas;
+  const collect = (name: string, seen = new Set<string>()): string[] => {
+    if (seen.has(name)) return [];
+    seen.add(name);
+    const schema = schemas[name];
+    if (!schema) return [];
+    const properties = new Set(Object.keys(schema.properties ?? {}).map(pascal));
+    for (const part of schema.allOf ?? []) {
+      for (const property of Object.keys(part.properties ?? {}).map(pascal))
+        properties.add(property);
+      const ref = part.$ref?.split('/').pop();
+      if (!ref) continue;
+      for (const property of collect(ref, seen)) properties.add(property);
+    }
+    return [...properties];
+  };
+  for (const [name, schema] of Object.entries(schemas)) {
+    if (!/(?:Info|State)$/.test(name) || !schema.allOf) continue;
+    const ref = schema.allOf.find(part => part.$ref)?.$ref;
+    if (!ref) continue;
+    const parent = ref.split('/').pop()!;
+    const path = join(modelDir, `${name}.cs`);
+    if (!existsSync(path)) continue;
+    const inherited = new Set(collect(parent));
+    const original = readFileSync(path, 'utf8');
+    const lines = original.split(/\r?\n/);
+    const out: string[] = [];
+    let changed = false;
+    let constructorSeen = false;
+    for (let index = 0; index < lines.length; index++) {
+      const line = lines[index]!;
+      if (line === `    public partial class ${name} : IValidatableObject`) {
+        out.push(`    public partial class ${name} : ${parent}, IValidatableObject`);
+        changed = true;
+        continue;
+      }
+      if (line === '        public virtual string ToJson()') {
+        out.push('        public override string ToJson()');
+        changed = true;
+        continue;
+      }
+      const inheritedParamDoc = /^        \/\/\/ <param name="(\w+)">/.exec(line);
+      if (inheritedParamDoc && inherited.has(pascal(inheritedParamDoc[1]!))) {
+        changed = true;
+        continue;
+      }
+      const ctor = line.match(new RegExp('^        public ' + name + '\\((.*)\\)$'));
+      if (ctor && !constructorSeen && line.includes('= default')) {
+        constructorSeen = true;
+        const params = splitParams(ctor[1]!).filter(param => {
+          const paramName = param.split('=')[0]!.trim().split(/\s+/).pop() ?? '';
+          return !inherited.has(pascal(paramName));
+        });
+        if (params.length === 0) {
+          // Drop a parameterless public constructor; the protected JsonConstructor remains.
+          while (out.length > 0 && out[out.length - 1]!.startsWith('        ///')) out.pop();
+          let cursor = index + 1;
+          let depth = 0;
+          let started = false;
+          for (; cursor < lines.length; cursor++) {
+            for (const ch of lines[cursor]!) {
+              if (ch === '{') {
+                depth++;
+                started = true;
+              } else if (ch === '}') depth--;
+            }
+            if (started && depth === 0) break;
+          }
+          index = cursor;
+          changed = true;
+          continue;
+        }
+        out.push('        public ' + name + '(' + params.join(', ') + ')');
+        changed = true;
+        continue;
+      }
+      if (
+        constructorSeen &&
+        /^            \/\/ to ensure "\w+" is required \(not null\)$/.test(line)
+      ) {
+        const requiredProperty = /^            \/\/ to ensure "(\w+)" is required/.exec(line)?.[1];
+        if (requiredProperty && inherited.has(pascal(requiredProperty))) {
+          let cursor = index + 1;
+          let depth = 0;
+          let started = false;
+          for (; cursor < lines.length; cursor++) {
+            for (const ch of lines[cursor]!) {
+              if (ch === '{') {
+                depth++;
+                started = true;
+              } else if (ch === '}') depth--;
+            }
+            if (started && depth === 0) break;
+          }
+          index = cursor;
+          changed = true;
+          continue;
+        }
+      }
+      if (constructorSeen && /^            this\.(\w+) = \w+;$/.test(line)) {
+        const property = /^            this\.(\w+) = \w+;$/.exec(line)![1]!;
+        if (inherited.has(property)) {
+          changed = true;
+          continue;
+        }
+      }
+      const dataMember = /^        \[DataMember\(Name = "([^"]+)"/.exec(line);
+      if (dataMember) {
+        const property = pascal(dataMember[1]!);
+        if (inherited.has(property)) {
+          // Remove the property's doc comment from the output.
+          while (out.length > 0 && out[out.length - 1]!.startsWith('        ///')) {
+            out.pop();
+          }
+          // Skip the attribute, property declaration, and attached ShouldSerialize method.
+          let cursor = index + 1;
+          while (cursor < lines.length && !/^        public\s/.test(lines[cursor]!)) cursor++;
+          cursor++;
+          if (
+            cursor < lines.length &&
+            lines[cursor]!.trim() === '' &&
+            cursor + 1 < lines.length &&
+            lines[cursor + 1]!.startsWith('        /// <summary>')
+          ) {
+            cursor++;
+          }
+          // skip a ShouldSerialize<Prop>() method if it follows
+          let lookahead = cursor;
+          while (
+            lookahead < lines.length &&
+            (lines[lookahead]!.startsWith('        ///') ||
+              lines[lookahead]!.startsWith('        //'))
+          )
+            lookahead++;
+          if (
+            lookahead < lines.length &&
+            lines[lookahead]!.includes(`ShouldSerialize${property}()`)
+          ) {
+            let braceCandidate = lookahead;
+            while (braceCandidate < lines.length && !lines[braceCandidate]!.includes('{'))
+              braceCandidate++;
+            let depth = 0;
+            for (let end = braceCandidate; end < lines.length; end++) {
+              for (const ch of lines[end]!) {
+                if (ch === '{') depth++;
+                else if (ch === '}') depth--;
+              }
+              if (depth === 0 && end >= braceCandidate) {
+                cursor = end + 1;
+                break;
+              }
+            }
+          }
+          index = cursor - 1;
+          changed = true;
+          continue;
+        }
+      }
+      out.push(line);
+    }
+    if (changed) writeFileSync(path, out.join('\n'), 'utf8');
   }
 }
 

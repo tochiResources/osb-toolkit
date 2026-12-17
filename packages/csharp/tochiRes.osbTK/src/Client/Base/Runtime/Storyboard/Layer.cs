@@ -1,4 +1,5 @@
 #nullable disable
+#pragma warning disable CS0108, CS0109, CS0114
 using System;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;

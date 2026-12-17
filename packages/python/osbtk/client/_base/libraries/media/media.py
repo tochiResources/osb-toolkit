@@ -13,7 +13,7 @@ from osbtk.models.media.pixel_format import PixelFormat
 from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
 from osbtk.models.media.video_codec import VideoCodec
 from osbtk.client.options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

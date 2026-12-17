@@ -7,7 +7,15 @@
 
 import { join } from 'node:path';
 
-import { OsbLayer, OsbOrigin, Parsing, client } from '@tochii/osb-sdk-js';
+import {
+  Generator,
+  Object2d,
+  OsbLayer,
+  OsbOrigin,
+  Parsing,
+  Scene2d,
+  client,
+} from '@tochii/osb-sdk-js';
 
 import { OSU, createTempRoot } from '../shared/helpers';
 
@@ -31,16 +39,18 @@ async function main(): Promise<void> {
   const activeBeatmap = await client.timelineContext.activeBeatmap({ timeline });
   const info = await client.timelineContext.contextInfo({ timeline, time: 500 });
 
-  const root = await client.scene2d.createNode({
+  const sceneClient = new Scene2d();
+  const root = await sceneClient.createNode({
     name: 'root',
     layer: OsbLayer.Foreground,
   });
-  const backdrop = await client.scene2d.createSprite({
+  const backdrop = await sceneClient.createSprite({
     texturePath: 'sb/bg.png',
     name: 'backdrop',
     origin: OsbOrigin.Centre,
   });
-  backdrop.transform = {
+  const backdropModel = backdrop.value as never as { transform?: unknown };
+  backdropModel.transform = {
     position: {
       keys: [
         { time: 0, value: [427, 240] },
@@ -55,12 +65,13 @@ async function main(): Promise<void> {
     },
     opacity: { keys: [{ time: 0, value: [1] }] },
   };
-  const title = await client.scene2d.createSprite({
+  const title = await sceneClient.createSprite({
     texturePath: 'sb/title.png',
     name: 'title',
     origin: OsbOrigin.Centre,
   });
-  title.transform = {
+  const titleModel = title.value as never as { transform?: unknown };
+  titleModel.transform = {
     position: { keys: [{ time: 0, value: [427, 220] }] },
     opacity: {
       keys: [
@@ -69,44 +80,50 @@ async function main(): Promise<void> {
       ],
     },
   };
-  const scene = await client.scene2d.addChildren([backdrop, title], { root });
+  const rootObject = new Object2d(root.value as never);
+  const withChildren = await rootObject.addChildren([backdropModel, titleModel] as never);
+  rootObject.dispose();
+  sceneClient.dispose();
+  const scene = { root: withChildren.value };
   const timelineWithScene = await client.timelineContext.addScene({
     timeline,
-    scene: { scene2d: scene },
+    scene: { scene2d: scene } as never,
   });
 
-  let world = await client.world.create({ name: 'pipeline-world' });
-  world = await client.world.addTimeline({ world, timeline: timelineWithScene });
-  const storyboard = await client.world.generate({
-    world,
-    options: { startTime: 0, endTime: 1000 },
-  });
-  const report = await client.diagnostics.diagnoseStoryboard({ storyboard });
-  const exported = await client.optimize.optimizeStoryboard({
-    storyboard,
-    options: {},
-    exportSettings: { useFloatForTime: false, numberPrecision: 3 },
-  });
-  const parsed = await Parsing.parseOsb({ text: exported.osb });
+  const generator = new Generator();
+  try {
+    let world = await generator.createWorld({ name: 'pipeline-world' });
+    world = await world.addTimeline({ timeline: timelineWithScene });
+    const storyboard = await world.generate({ options: { startTime: 0, endTime: 1000 } });
+    const report = await client.diagnostics.diagnoseStoryboard({ storyboard });
+    const exported = await client.optimize.optimizeStoryboard({
+      storyboard,
+      options: {},
+      exportSettings: { useFloatForTime: false, numberPrecision: 3 },
+    });
+    const parsed = await Parsing.parseOsb({ text: exported.osb });
 
-  const rootDir = await createTempRoot('full-pipeline');
-  const outputPath = join(rootDir, 'full-pipeline.osb');
-  await client.io.writeString({ path: outputPath, content: exported.osb });
-  const bytes = await client.io.fileSize({ path: outputPath });
-  await client.io.removeDirAll({ path: rootDir });
+    const rootDir = await createTempRoot('full-pipeline');
+    const outputPath = join(rootDir, 'full-pipeline.osb');
+    await client.io.writeString({ path: outputPath, content: exported.osb });
+    const bytes = await client.io.fileSize({ path: outputPath });
+    await client.io.removeDirAll({ path: rootDir });
 
-  console.log({
-    difficulty: info.activeDifficulty,
-    activeBeatmap: activeBeatmap.beatmap?.version,
-    bpm: info.bpm,
-    layers: storyboard.layers.length,
-    sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
-    parsedSprites: parsed.spriteCount,
-    diagnostics: { errors: report.errorCount, warnings: report.warningCount },
-    commandsBefore: exported.stats.commandsBefore,
-    commandsAfter: exported.stats.commandsAfter,
-    bytes,
-  });
+    console.log({
+      difficulty: info.activeDifficulty,
+      activeBeatmap: activeBeatmap.beatmap?.version,
+      bpm: info.bpm,
+      layers: storyboard.layers.length,
+      sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
+      parsedSprites: parsed.spriteCount,
+      diagnostics: { errors: report.errorCount, warnings: report.warningCount },
+      commandsBefore: exported.stats.commandsBefore,
+      commandsAfter: exported.stats.commandsAfter,
+      bytes,
+    });
+  } finally {
+    generator.dispose();
+  }
 }
 
 await main();

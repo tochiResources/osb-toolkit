@@ -30,6 +30,7 @@ import moe.tochi.osbtk.client.GroupAddIndexOptions;
 import moe.tochi.osbtk.client.GroupChangePositionOptions;
 import moe.tochi.osbtk.client.GroupReverseDepthOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Layer` base client.

@@ -3,7 +3,7 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { Stateless } from '../src/runtime/index.js';
+import { Runtime, Stateless } from '../src/runtime/index.js';
 import { IO as IONoun } from '../src/runtime/stateless/index.js';
 /** The corpus is also exercised by the Rust, TS, C#, C++ and Python bindings. */
 const corpusPath = fileURLToPath(
@@ -22,7 +22,7 @@ interface Case {
 
 describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
   it('reports the version', () => {
-    const version = Stateless.Core.version() as { version: string };
+    const version = Stateless.Engine.version() as { version: string };
     expect(version.version).toBeTruthy();
   });
 
@@ -35,16 +35,23 @@ describe('@tochii/osb-sdk-wasm stateless wasm API', () => {
   it('bakes the shared golden corpus', () => {
     const corpus = JSON.parse(readFileSync(corpusPath, 'utf8')) as { cases: Case[] };
     expect(corpus.cases.length).toBeGreaterThan(0);
-    for (const testCase of corpus.cases) {
-      const baked = Stateless.Scene3d.generate({ input: testCase.input }) as {
-        sprites: { spritePath: string }[];
-      };
-      if (testCase.expect.spriteCount !== undefined) {
-        expect(baked.sprites).toHaveLength(testCase.expect.spriteCount);
+    const runtime = new Runtime();
+    try {
+      for (const testCase of corpus.cases) {
+        const baked = runtime.exec({
+          op: 'Generator.generateScene',
+          scene: { scene3d: testCase.input },
+        }) as { layers: { sprites: { texturePath: string }[] }[] };
+        const sprites = baked.layers.flatMap(layer => layer.sprites);
+        if (testCase.expect.spriteCount !== undefined) {
+          expect(sprites).toHaveLength(testCase.expect.spriteCount);
+        }
+        if (testCase.expect.firstSpritePath !== undefined) {
+          expect(sprites[0]?.texturePath).toBe(testCase.expect.firstSpritePath);
+        }
       }
-      if (testCase.expect.firstSpritePath !== undefined) {
-        expect(baked.sprites[0]?.spritePath).toBe(testCase.expect.firstSpritePath);
-      }
+    } finally {
+      runtime.dispose();
     }
   });
 

@@ -110,7 +110,7 @@ classDiagram
         +rotation_x
         +rotation_y
         +rotation_z
-        +rotation_quaternion
+        +orientation
         +pivot
         +z_depth
         +color
@@ -213,7 +213,7 @@ classDiagram
         +rotationX
         +rotationY
         +rotationZ
-        +rotationQuaternion
+        +orientation
         +pivot
         +zDepth
         +color
@@ -383,7 +383,7 @@ classDiagram
 
     note for Object2d "2D scene graph is its own trait and type family: abstract Object2d base -> Node2d and Sprite2d; Sprite2d -> Line2d/Triangle2d/Mesh2d. Leaf objects embed a Node2d transform, with shared Object2d behavior implemented once through base_node() defaults and Deref forwarding. Generic storyboard sprites and layers are converted to 2D sprite/group nodes by addChild/addChildren."
     note for Object3d "3D scene graph: abstract Object3d base -> Node3d and Sprite3d; Sprite3d -> Line3d/Line3dEx/Triangle3d/Mesh3d. Shared Object3d behavior is implemented once through base_node() defaults and Deref forwarding. Wire Node3d also carries an optional embedded Scene2d, a kind enum, sortIndex sort key and read-only collection index. Generic sprites/groups convert to 3D sprite/group nodes and inherit parent transform, color, opacity and layer like Add(children) in the reference toolkit."
-    note for Scene "A Scene is a Scene2d or Scene3d value. Cameras are never stored on scenes or timelines: World is the only camera host. Scene value ops: Scene2d.createNode/createSprite/createLine/createTriangle/createMesh/addChild/addChildren/addTimeline/timeRange/generate; Scene3d.createNode/createSprite/createLine/createTriangle/createMesh/addChild/addChildren/addTimeline/timeRange/generate. addChild/addChildren accept existing nodes plus generic storyboard sprites and layers, converting them to 2D/3D nodes with reindexed children; 3D rejects camera/scene children. Node index is read-only (sibling/collection position); sortIndex is the sorter key."
+    note for Scene "A Scene is a Scene2d or Scene3d value. Cameras are never stored on scenes or timelines: World is the only camera host. Scene2d/Scene3d inherit Object2d/Object3d and expose configure/info/stateAt, createNode/createSprite/createLine/createTriangle/createMesh/createAnimation/createCamera2d/createCamera3d factories plus getters and addTimeline; Object2d/Object3d own addChild/addChildren/removeChild/removeChildren. Child operations accept existing nodes plus generic storyboard sprites and layers, converting them to 2D/3D nodes with reindexed children; 3D rejects camera/scene children. Node index is read-only (sibling/collection position); sortIndex is the sorter key."
     note for World "One world per generator runtime; scenes are plural. World space defaults to 20x a scene (clamped 10x-50x; explicit size is unbounded) and its near/far clips always cover every hosted camera's clips. The world root node transform applies to hosted scenes, timelines, cameras and children without transforming world space or world bounds. Active cameras/scenes/timelines are active-command entries with the largest index."
     note for Sprite2d "Generated clean-client inheritance (non-instantiable abstract bases): Object2d -> Node2d; Object2d -> Sprite2d -> Line2d/Triangle2d/Mesh2d. 2D and 3D dimension bases stay independent so 2D-only operations are never inherited by 3D leaves."
     note for Sprite3d "Generated clean-client inheritance: Object3d -> Node3d; Object3d -> Sprite3d -> Line3d/Triangle3d/Mesh3d. Inherited methods are declared once on the base and reused by every leaf; subclass-specific methods stay on their leaf."

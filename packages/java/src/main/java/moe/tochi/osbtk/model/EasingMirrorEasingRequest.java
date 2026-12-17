@@ -199,7 +199,7 @@ public class EasingMirrorEasingRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!EasingMirrorEasingRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != EasingMirrorEasingRequest.class) {
          return null; // this class only serializes 'EasingMirrorEasingRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

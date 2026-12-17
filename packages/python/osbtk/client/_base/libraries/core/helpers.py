@@ -6,7 +6,7 @@ from osbtk.api.core.helpers_api import HelpersAPI
 from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.models.command.storyboard_command import StoryboardCommand
 from osbtk.client.options import HelperOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

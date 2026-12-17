@@ -5,8 +5,275 @@
 #include <memory>
 #include "../../base.hpp"
 #include "../../options.hpp"
+#include "../../serializers.hpp"
 
 namespace osbtk::osb_client {
+
+/// The osb_client `Object2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Object2d : public detail::Object2dBase {
+public:
+    /// Creates a new `Object2d` client with an empty value model.
+    explicit Object2d(const Object2dModel& value = {})
+        : detail::Object2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Object2d` client bound to a value model and configuration library.
+    Object2d(const Object2dModel& value, const Library& library)
+        : detail::Object2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Object2d` client from a wire value and configuration library.
+    Object2d(const Json& value, const Library& library)
+        : detail::Object2dBase(value, &library) {}
+    /// Creates a new `Object2d` client using the given configuration library.
+    explicit Object2d(const Library& library)
+        : detail::Object2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Object3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Object3d : public detail::Object3dBase {
+public:
+    /// Creates a new `Object3d` client with an empty value model.
+    explicit Object3d(const Object3dModel& value = {})
+        : detail::Object3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Object3d` client bound to a value model and configuration library.
+    Object3d(const Object3dModel& value, const Library& library)
+        : detail::Object3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Object3d` client from a wire value and configuration library.
+    Object3d(const Json& value, const Library& library)
+        : detail::Object3dBase(value, &library) {}
+    /// Creates a new `Object3d` client using the given configuration library.
+    explicit Object3d(const Library& library)
+        : detail::Object3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Node2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Node2d : public detail::Node2dBase {
+public:
+    /// Creates a new `Node2d` client with an empty value model.
+    explicit Node2d(const Node2dModel& value = {})
+        : detail::Node2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Node2d` client bound to a value model and configuration library.
+    Node2d(const Node2dModel& value, const Library& library)
+        : detail::Node2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Node2d` client from a wire value and configuration library.
+    Node2d(const Json& value, const Library& library)
+        : detail::Node2dBase(value, &library) {}
+    /// Creates a new `Node2d` client using the given configuration library.
+    explicit Node2d(const Library& library)
+        : detail::Node2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Node3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Node3d : public detail::Node3dBase {
+public:
+    /// Creates a new `Node3d` client with an empty value model.
+    explicit Node3d(const Node3dModel& value = {})
+        : detail::Node3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Node3d` client bound to a value model and configuration library.
+    Node3d(const Node3dModel& value, const Library& library)
+        : detail::Node3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Node3d` client from a wire value and configuration library.
+    Node3d(const Json& value, const Library& library)
+        : detail::Node3dBase(value, &library) {}
+    /// Creates a new `Node3d` client using the given configuration library.
+    explicit Node3d(const Library& library)
+        : detail::Node3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Sprite2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Sprite2d : public detail::Sprite2dBase {
+public:
+    /// Creates a new `Sprite2d` client with an empty value model.
+    explicit Sprite2d(const Object2dModel& value = {})
+        : detail::Sprite2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Sprite2d` client bound to a value model and configuration library.
+    Sprite2d(const Object2dModel& value, const Library& library)
+        : detail::Sprite2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Sprite2d` client from a wire value and configuration library.
+    Sprite2d(const Json& value, const Library& library)
+        : detail::Sprite2dBase(value, &library) {}
+    /// Creates a new `Sprite2d` client using the given configuration library.
+    explicit Sprite2d(const Library& library)
+        : detail::Sprite2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Sprite3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Sprite3d : public detail::Sprite3dBase {
+public:
+    /// Creates a new `Sprite3d` client with an empty value model.
+    explicit Sprite3d(const Node3dModel& value = {})
+        : detail::Sprite3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Sprite3d` client bound to a value model and configuration library.
+    Sprite3d(const Node3dModel& value, const Library& library)
+        : detail::Sprite3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Sprite3d` client from a wire value and configuration library.
+    Sprite3d(const Json& value, const Library& library)
+        : detail::Sprite3dBase(value, &library) {}
+    /// Creates a new `Sprite3d` client using the given configuration library.
+    explicit Sprite3d(const Library& library)
+        : detail::Sprite3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Line2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Line2d : public detail::Line2dBase {
+public:
+    /// Creates a new `Line2d` client with an empty value model.
+    explicit Line2d(const Object2dModel& value = {})
+        : detail::Line2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Line2d` client bound to a value model and configuration library.
+    Line2d(const Object2dModel& value, const Library& library)
+        : detail::Line2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Line2d` client from a wire value and configuration library.
+    Line2d(const Json& value, const Library& library)
+        : detail::Line2dBase(value, &library) {}
+    /// Creates a new `Line2d` client using the given configuration library.
+    explicit Line2d(const Library& library)
+        : detail::Line2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Line3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Line3d : public detail::Line3dBase {
+public:
+    /// Creates a new `Line3d` client with an empty value model.
+    explicit Line3d(const Node3dModel& value = {})
+        : detail::Line3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Line3d` client bound to a value model and configuration library.
+    Line3d(const Node3dModel& value, const Library& library)
+        : detail::Line3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Line3d` client from a wire value and configuration library.
+    Line3d(const Json& value, const Library& library)
+        : detail::Line3dBase(value, &library) {}
+    /// Creates a new `Line3d` client using the given configuration library.
+    explicit Line3d(const Library& library)
+        : detail::Line3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Triangle2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Triangle2d : public detail::Triangle2dBase {
+public:
+    /// Creates a new `Triangle2d` client with an empty value model.
+    explicit Triangle2d(const Object2dModel& value = {})
+        : detail::Triangle2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Triangle2d` client bound to a value model and configuration library.
+    Triangle2d(const Object2dModel& value, const Library& library)
+        : detail::Triangle2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Triangle2d` client from a wire value and configuration library.
+    Triangle2d(const Json& value, const Library& library)
+        : detail::Triangle2dBase(value, &library) {}
+    /// Creates a new `Triangle2d` client using the given configuration library.
+    explicit Triangle2d(const Library& library)
+        : detail::Triangle2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Triangle3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Triangle3d : public detail::Triangle3dBase {
+public:
+    /// Creates a new `Triangle3d` client with an empty value model.
+    explicit Triangle3d(const Node3dModel& value = {})
+        : detail::Triangle3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Triangle3d` client bound to a value model and configuration library.
+    Triangle3d(const Node3dModel& value, const Library& library)
+        : detail::Triangle3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Triangle3d` client from a wire value and configuration library.
+    Triangle3d(const Json& value, const Library& library)
+        : detail::Triangle3dBase(value, &library) {}
+    /// Creates a new `Triangle3d` client using the given configuration library.
+    explicit Triangle3d(const Library& library)
+        : detail::Triangle3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Mesh2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Mesh2d : public detail::Mesh2dBase {
+public:
+    /// Creates a new `Mesh2d` client with an empty value model.
+    explicit Mesh2d(const Object2dModel& value = {})
+        : detail::Mesh2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Mesh2d` client bound to a value model and configuration library.
+    Mesh2d(const Object2dModel& value, const Library& library)
+        : detail::Mesh2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Mesh2d` client from a wire value and configuration library.
+    Mesh2d(const Json& value, const Library& library)
+        : detail::Mesh2dBase(value, &library) {}
+    /// Creates a new `Mesh2d` client using the given configuration library.
+    explicit Mesh2d(const Library& library)
+        : detail::Mesh2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Mesh3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Mesh3d : public detail::Mesh3dBase {
+public:
+    /// Creates a new `Mesh3d` client with an empty value model.
+    explicit Mesh3d(const Node3dModel& value = {})
+        : detail::Mesh3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Mesh3d` client bound to a value model and configuration library.
+    Mesh3d(const Node3dModel& value, const Library& library)
+        : detail::Mesh3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Mesh3d` client from a wire value and configuration library.
+    Mesh3d(const Json& value, const Library& library)
+        : detail::Mesh3dBase(value, &library) {}
+    /// Creates a new `Mesh3d` client using the given configuration library.
+    explicit Mesh3d(const Library& library)
+        : detail::Mesh3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Animation2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Animation2d : public detail::Animation2dBase {
+public:
+    /// Creates a new `Animation2d` client with an empty value model.
+    explicit Animation2d(const Object2dModel& value = {})
+        : detail::Animation2dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Animation2d` client bound to a value model and configuration library.
+    Animation2d(const Object2dModel& value, const Library& library)
+        : detail::Animation2dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Animation2d` client from a wire value and configuration library.
+    Animation2d(const Json& value, const Library& library)
+        : detail::Animation2dBase(value, &library) {}
+    /// Creates a new `Animation2d` client using the given configuration library.
+    explicit Animation2d(const Library& library)
+        : detail::Animation2dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
+
+/// The osb_client `Animation3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+class Animation3d : public detail::Animation3dBase {
+public:
+    /// Creates a new `Animation3d` client with an empty value model.
+    explicit Animation3d(const Node3dModel& value = {})
+        : detail::Animation3dBase(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new `Animation3d` client bound to a value model and configuration library.
+    Animation3d(const Node3dModel& value, const Library& library)
+        : detail::Animation3dBase(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new `Animation3d` client from a wire value and configuration library.
+    Animation3d(const Json& value, const Library& library)
+        : detail::Animation3dBase(value, &library) {}
+    /// Creates a new `Animation3d` client using the given configuration library.
+    explicit Animation3d(const Library& library)
+        : detail::Animation3dBase(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};
 
 /// The osb_client `Sprite` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
 class Sprite : public detail::SpriteBase {

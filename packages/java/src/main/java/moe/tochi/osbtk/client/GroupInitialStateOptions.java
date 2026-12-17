@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Update a group's initial transform state.

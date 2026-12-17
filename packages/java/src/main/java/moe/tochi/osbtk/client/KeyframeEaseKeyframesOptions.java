@@ -5,6 +5,7 @@ import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Re-ease keyframe spans by inserting intermediate samples for the requested easing.

@@ -12,20 +12,20 @@ inline bool SpriteBase::clear_all_commands(const SpriteClearOptions& options) {
 
 inline bool SpriteBase::clear_all_commands() {
     SpriteClearOptions positional_options;
-    return clear_all_commands(positional_options);
+    return SpriteBase::clear_all_commands(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool SpriteBase::clear_all_commands(T&& value) {
     SpriteClearOptions positional_options;
     positional_options.clean_cut = std::forward<T>(value);
-    return clear_all_commands(positional_options);
+    return SpriteBase::clear_all_commands(positional_options);
 }
 
 inline bool SpriteBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
     SpriteClearOptions positional_options;
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
-    return clear_all_commands(positional_options);
+    return SpriteBase::clear_all_commands(positional_options);
 }
 
 inline bool SpriteBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
@@ -33,7 +33,7 @@ inline bool SpriteBase::clear_all_commands(std::optional<bool> clean_cut, std::o
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
     positional_options.to_time = to_time;
-    return clear_all_commands(positional_options);
+    return SpriteBase::clear_all_commands(positional_options);
 }
 
 inline bool SpriteBase::clear_commands(const SpriteClearCommandsOptions& options) {
@@ -43,14 +43,14 @@ inline bool SpriteBase::clear_commands(const SpriteClearCommandsOptions& options
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool SpriteBase::clear_commands(T&& value) {
     SpriteClearCommandsOptions positional_options;
     positional_options.kind = std::forward<T>(value);
-    return clear_commands(positional_options);
+    return SpriteBase::clear_commands(positional_options);
 }
 
 inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> clean_cut) {
     SpriteClearCommandsOptions positional_options;
     positional_options.kind = kind;
     positional_options.clean_cut = clean_cut;
-    return clear_commands(positional_options);
+    return SpriteBase::clear_commands(positional_options);
 }
 
 inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time) {
@@ -58,7 +58,7 @@ inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> cle
     positional_options.kind = kind;
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
-    return clear_commands(positional_options);
+    return SpriteBase::clear_commands(positional_options);
 }
 
 inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
@@ -67,7 +67,7 @@ inline bool SpriteBase::clear_commands(std::string kind, std::optional<bool> cle
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
     positional_options.to_time = to_time;
-    return clear_commands(positional_options);
+    return SpriteBase::clear_commands(positional_options);
 }
 
 inline void SpriteBase::command(const CommandOptions& options) {
@@ -80,7 +80,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     positional_options.easing = easing;
-    command(positional_options);
+    SpriteBase::command(positional_options);
 }
 
 inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start) {
@@ -90,7 +90,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.end_time = end_time;
     positional_options.easing = easing;
     positional_options.start = start;
-    command(positional_options);
+    SpriteBase::command(positional_options);
 }
 
 inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
@@ -101,7 +101,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.easing = easing;
     positional_options.start = start;
     positional_options.end = end;
-    command(positional_options);
+    SpriteBase::command(positional_options);
 }
 
 inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
@@ -113,7 +113,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.start = start;
     positional_options.end = end;
     positional_options.parameter = parameter;
-    command(positional_options);
+    SpriteBase::command(positional_options);
 }
 
 inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<CubicBezierEasing> cubic_bezier) {
@@ -126,7 +126,7 @@ inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time,
     positional_options.end = end;
     positional_options.parameter = parameter;
     positional_options.cubic_bezier = cubic_bezier;
-    command(positional_options);
+    SpriteBase::command(positional_options);
 }
 
 inline Json SpriteBase::command_stats() {
@@ -149,7 +149,7 @@ inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time) {
     SpriteBoundsOptions positional_options;
     positional_options.size = size;
     positional_options.time = time;
-    return in_screen_bounds(positional_options);
+    return SpriteBase::in_screen_bounds(positional_options);
 }
 
 inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds) {
@@ -157,7 +157,7 @@ inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time, std::op
     positional_options.size = size;
     positional_options.time = time;
     positional_options.bounds = bounds;
-    return in_screen_bounds(positional_options);
+    return SpriteBase::in_screen_bounds(positional_options);
 }
 
 inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset) {
@@ -166,7 +166,7 @@ inline bool SpriteBase::in_screen_bounds(sdk::Vector2 size, double time, std::op
     positional_options.time = time;
     positional_options.bounds = bounds;
     positional_options.origin_offset = origin_offset;
-    return in_screen_bounds(positional_options);
+    return SpriteBase::in_screen_bounds(positional_options);
 }
 
 inline Json SpriteBase::info() {
@@ -180,7 +180,7 @@ inline bool SpriteBase::is_active(const SpriteTimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline bool SpriteBase::is_active(T&& value) {
     SpriteTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return is_active(positional_options);
+    return SpriteBase::is_active(positional_options);
 }
 
 inline void SpriteBase::set_exclude(const SpriteExcludeOptions& options) {
@@ -190,7 +190,7 @@ inline void SpriteBase::set_exclude(const SpriteExcludeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void SpriteBase::set_exclude(T&& value) {
     SpriteExcludeOptions positional_options;
     positional_options.exclude = std::forward<T>(value);
-    set_exclude(positional_options);
+    SpriteBase::set_exclude(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(const SpriteInitialStateOptions& options) {
@@ -199,20 +199,20 @@ inline Json SpriteBase::set_initial_state(const SpriteInitialStateOptions& optio
 
 inline Json SpriteBase::set_initial_state() {
     SpriteInitialStateOptions positional_options;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline Json SpriteBase::set_initial_state(T&& value) {
     SpriteInitialStateOptions positional_options;
     positional_options.additive = std::forward<T>(value);
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color) {
     SpriteInitialStateOptions positional_options;
     positional_options.additive = additive;
     positional_options.color = color;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold) {
@@ -220,7 +220,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.additive = additive;
     positional_options.color = color;
     positional_options.command_split_threshold = command_split_threshold;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude) {
@@ -229,7 +229,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.color = color;
     positional_options.command_split_threshold = command_split_threshold;
     positional_options.exclude = exclude;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h) {
@@ -239,7 +239,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.command_split_threshold = command_split_threshold;
     positional_options.exclude = exclude;
     positional_options.flip_h = flip_h;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v) {
@@ -250,7 +250,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.exclude = exclude;
     positional_options.flip_h = flip_h;
     positional_options.flip_v = flip_v;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name) {
@@ -262,7 +262,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.flip_h = flip_h;
     positional_options.flip_v = flip_v;
     positional_options.name = name;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity) {
@@ -275,7 +275,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.flip_v = flip_v;
     positional_options.name = name;
     positional_options.opacity = opacity;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin) {
@@ -289,7 +289,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.name = name;
     positional_options.opacity = opacity;
     positional_options.origin = origin;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position) {
@@ -304,7 +304,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.opacity = opacity;
     positional_options.origin = origin;
     positional_options.position = position;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
@@ -320,7 +320,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.origin = origin;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
@@ -337,7 +337,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.position = position;
     positional_options.rotation = rotation;
     positional_options.scale = scale;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> exclude, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<std::string> texture_path) {
@@ -355,7 +355,7 @@ inline Json SpriteBase::set_initial_state(std::optional<bool> additive, std::opt
     positional_options.rotation = rotation;
     positional_options.scale = scale;
     positional_options.texture_path = texture_path;
-    return set_initial_state(positional_options);
+    return SpriteBase::set_initial_state(positional_options);
 }
 
 inline void SpriteBase::set_name(const SpriteNameOptions& options) {
@@ -365,7 +365,7 @@ inline void SpriteBase::set_name(const SpriteNameOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void SpriteBase::set_name(T&& value) {
     SpriteNameOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    set_name(positional_options);
+    SpriteBase::set_name(positional_options);
 }
 
 inline void SpriteBase::start_loop_group(const StartLoopGroupOptions& options) {
@@ -376,7 +376,7 @@ inline void SpriteBase::start_loop_group(double start_time, double count) {
     StartLoopGroupOptions positional_options;
     positional_options.start_time = start_time;
     positional_options.count = count;
-    start_loop_group(positional_options);
+    SpriteBase::start_loop_group(positional_options);
 }
 
 inline void SpriteBase::start_trigger_group(const StartTriggerGroupOptions& options) {
@@ -389,7 +389,7 @@ inline void SpriteBase::start_trigger_group(std::string name, double start_time,
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     positional_options.group = group;
-    start_trigger_group(positional_options);
+    SpriteBase::start_trigger_group(positional_options);
 }
 
 inline sdk::SpriteState SpriteBase::state_at(const SpriteTimeOptions& options) {
@@ -399,7 +399,7 @@ inline sdk::SpriteState SpriteBase::state_at(const SpriteTimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline sdk::SpriteState SpriteBase::state_at(T&& value) {
     SpriteTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return state_at(positional_options);
+    return SpriteBase::state_at(positional_options);
 }
 
 inline Json SpriteBase::time_range() {
@@ -412,13 +412,13 @@ inline std::string SpriteBase::write_osb(const SpriteWriteOsbOptions& options) {
 
 inline std::string SpriteBase::write_osb() {
     SpriteWriteOsbOptions positional_options;
-    return write_osb(positional_options);
+    return SpriteBase::write_osb(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int>> inline std::string SpriteBase::write_osb(T&& value) {
     SpriteWriteOsbOptions positional_options;
     positional_options.export_settings = std::forward<T>(value);
-    return write_osb(positional_options);
+    return SpriteBase::write_osb(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

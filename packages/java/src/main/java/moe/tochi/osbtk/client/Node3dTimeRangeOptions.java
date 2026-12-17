@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Node3d;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return the 3D node subtree's keyframed time span.

@@ -265,7 +265,7 @@ public class GeneratorAssignDifficultyRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GeneratorAssignDifficultyRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GeneratorAssignDifficultyRequest.class) {
          return null; // this class only serializes 'GeneratorAssignDifficultyRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

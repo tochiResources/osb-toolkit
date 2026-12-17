@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Add a per-component (x, y, z, w) delta to a color in the chosen color space.

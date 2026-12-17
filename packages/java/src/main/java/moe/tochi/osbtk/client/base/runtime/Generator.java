@@ -7,13 +7,15 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.GeneratorAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BeatmapBreak;
+import moe.tochi.osbtk.model.BeatmapCreateRequest;
 import moe.tochi.osbtk.model.BeatmapNameRequest;
 import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.BitmapInfo;
-import moe.tochi.osbtk.model.Camera2d;
-import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Camera3dKind;
+import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ControlPoint;
+import moe.tochi.osbtk.model.ControlPointCreateRequest;
 import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.Easing;
@@ -33,6 +35,7 @@ import moe.tochi.osbtk.model.GeneratorTimelineCreateRequest;
 import moe.tochi.osbtk.model.GeneratorTimelineInfoRequest;
 import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
+import moe.tochi.osbtk.model.HitObject;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Keyframe1;
@@ -40,26 +43,33 @@ import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Keyframe4;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
+import moe.tochi.osbtk.model.Line2dCreateRequest;
+import moe.tochi.osbtk.model.Line3dCreateRequest;
+import moe.tochi.osbtk.model.Line3dExCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.Mapset;
-import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Mesh2dCreateRequest;
+import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbLoopType;
+import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.RandomIntRequest;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomSeedRequest;
+import moe.tochi.osbtk.model.SampleSet;
 import moe.tochi.osbtk.model.Scene;
-import moe.tochi.osbtk.model.Scene2d;
-import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
 import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SeedResult;
+import moe.tochi.osbtk.model.Sprite2dCreateRequest;
+import moe.tochi.osbtk.model.Sprite3dCreateRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
@@ -69,10 +79,13 @@ import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.TransformTimeline3d;
-import moe.tochi.osbtk.model.World;
+import moe.tochi.osbtk.model.Triangle2dCreateRequest;
+import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 import moe.tochi.osbtk.model.WorldCreateRequest;
 import moe.tochi.osbtk.model.WorldSpace;
+import moe.tochi.osbtk.client.BeatmapCreateOptions;
 import moe.tochi.osbtk.client.BeatmapNameOptions;
+import moe.tochi.osbtk.client.ControlPointCreateOptions;
 import moe.tochi.osbtk.client.FftFrequencyOptions;
 import moe.tochi.osbtk.client.GeneratorAssignDifficultyOptions;
 import moe.tochi.osbtk.client.GeneratorAssignMapsetOptions;
@@ -86,6 +99,11 @@ import moe.tochi.osbtk.client.GeneratorTimelineInfoOptions;
 import moe.tochi.osbtk.client.GeneratorTimelineSelectOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
+import moe.tochi.osbtk.client.Line2dCreateOptions;
+import moe.tochi.osbtk.client.Line3dCreateOptions;
+import moe.tochi.osbtk.client.Line3dExCreateOptions;
+import moe.tochi.osbtk.client.Mesh2dCreateOptions;
+import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node2dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
 import moe.tochi.osbtk.client.PathOptions;
@@ -94,11 +112,16 @@ import moe.tochi.osbtk.client.RandomOptions;
 import moe.tochi.osbtk.client.RandomSeedOptions;
 import moe.tochi.osbtk.client.SceneCreateOptions;
 import moe.tochi.osbtk.client.SceneGenerateOptions;
+import moe.tochi.osbtk.client.Sprite2dCreateOptions;
+import moe.tochi.osbtk.client.Sprite3dCreateOptions;
 import moe.tochi.osbtk.client.TextRequestOptions;
 import moe.tochi.osbtk.client.TimeOptions;
 import moe.tochi.osbtk.client.TimingTickSpanOptions;
+import moe.tochi.osbtk.client.Triangle2dCreateOptions;
+import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import moe.tochi.osbtk.client.WorldCreateOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Generator` base client.
@@ -188,6 +211,16 @@ public abstract class Generator implements AutoCloseable {
      * @return the public audio client
      */
     protected abstract moe.tochi.osbtk.client.runtime.Audio createAudioClient();
+
+    /** Wraps a runtime value factory result as its public client. */
+    protected Object createValueClient(String tag, Object value) {
+        return value;
+    }
+
+    /** Wraps a scene camera lookup result as its public client. */
+    protected Object cameraValueClient(Object value) {
+        return value;
+    }
 
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
@@ -738,6 +771,238 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath, Boolean additive) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath, Boolean additive, Double frameDelay) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath, Boolean additive, Double frameDelay, Integer frames) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 2D anchor origin.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, OsbOrigin origin) throws ApiException {
+        return createAnimation2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D animation object value.
+     *
+     * @param options Create a 2D sprite node value.
+     *
+     * @return Create a 2D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d createAnimation2d(Sprite2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation2d) createValueClient("Animation2d", api.createAnimation2d(new Sprite2dCreateRequest()
+            .additive(options.additive)
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .loopType(options.loopType)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath, Boolean additive) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath, Boolean additive, Double frameDelay) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath, Boolean additive, Double frameDelay, Integer frames) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 3D anchor origin id (`0..8`).
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, Integer origin) throws ApiException {
+        return createAnimation3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D animation object value.
+     *
+     * @param options Create a 3D sprite node value.
+     *
+     * @return Create a 3D animation object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d createAnimation3d(Sprite3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation3d) createValueClient("Animation3d", api.createAnimation3d(new Sprite3dCreateRequest()
+            .additive(options.additive)
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .loopType(options.loopType)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
      * Create an audio client bound to this generator's runtime.
      *
      * @return The audio client is ready
@@ -748,11 +1013,493 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap() throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     * @param sliderMultiplier Slider velocity multiplier.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).sliderMultiplier(sliderMultiplier).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     * @param sliderMultiplier Slider velocity multiplier.
+     * @param sliderTickRate Slider tick rate.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier, Double sliderTickRate) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).sliderMultiplier(sliderMultiplier).sliderTickRate(sliderTickRate).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     * @param sliderMultiplier Slider velocity multiplier.
+     * @param sliderTickRate Slider tick rate.
+     * @param stackLeniency Stack leniency.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier, Double sliderTickRate, Double stackLeniency) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).sliderMultiplier(sliderMultiplier).sliderTickRate(sliderTickRate).stackLeniency(stackLeniency).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     * @param sliderMultiplier Slider velocity multiplier.
+     * @param sliderTickRate Slider tick rate.
+     * @param stackLeniency Stack leniency.
+     * @param timingPoints Timing points.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier, Double sliderTickRate, Double stackLeniency, List<ControlPoint> timingPoints) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).sliderMultiplier(sliderMultiplier).sliderTickRate(sliderTickRate).stackLeniency(stackLeniency).timingPoints(timingPoints).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     * @param sliderMultiplier Slider velocity multiplier.
+     * @param sliderTickRate Slider tick rate.
+     * @param stackLeniency Stack leniency.
+     * @param timingPoints Timing points.
+     * @param title The map title.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier, Double sliderTickRate, Double stackLeniency, List<ControlPoint> timingPoints, String title) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).sliderMultiplier(sliderMultiplier).sliderTickRate(sliderTickRate).stackLeniency(stackLeniency).timingPoints(timingPoints).title(title).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param approachRate Approach rate.
+     * @param artist The map artist.
+     * @param audioFilename The audio filename.
+     * @param backgroundPath The mapset background filename.
+     * @param bookmarks Editor bookmark timestamps.
+     * @param breaks Break intervals.
+     * @param circleSize Circle size.
+     * @param comboColors Combo colors.
+     * @param creator The map creator.
+     * @param formatVersion The `.osu` format version.
+     * @param hitObjects Hit objects.
+     * @param hpDrainRate HP drain rate.
+     * @param id The beatmap id.
+     * @param mode The ruleset mode.
+     * @param overallDifficulty Overall difficulty.
+     * @param sliderMultiplier Slider velocity multiplier.
+     * @param sliderTickRate Slider tick rate.
+     * @param stackLeniency Stack leniency.
+     * @param timingPoints Timing points.
+     * @param title The map title.
+     * @param version The difficulty name.
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(Double approachRate, String artist, String audioFilename, String backgroundPath, List<Double> bookmarks, List<BeatmapBreak> breaks, Double circleSize, List<Color4> comboColors, String creator, Integer formatVersion, List<HitObject> hitObjects, Double hpDrainRate, Long id, Integer mode, Double overallDifficulty, Double sliderMultiplier, Double sliderTickRate, Double stackLeniency, List<ControlPoint> timingPoints, String title, String version) throws ApiException {
+        return createBeatmap(BeatmapCreateOptions.builder().approachRate(approachRate).artist(artist).audioFilename(audioFilename).backgroundPath(backgroundPath).bookmarks(bookmarks).breaks(breaks).circleSize(circleSize).comboColors(comboColors).creator(creator).formatVersion(formatVersion).hitObjects(hitObjects).hpDrainRate(hpDrainRate).id(id).mode(mode).overallDifficulty(overallDifficulty).sliderMultiplier(sliderMultiplier).sliderTickRate(sliderTickRate).stackLeniency(stackLeniency).timingPoints(timingPoints).title(title).version(version).build());
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     *
+     * @param options A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
+     *
+     * @return Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    public moe.tochi.osbtk.client.runtime.Beatmap createBeatmap(BeatmapCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Beatmap) createValueClient("Beatmap", api.createBeatmap(new BeatmapCreateRequest()
+            .approachRate(options.approachRate)
+            .artist(options.artist)
+            .audioFilename(options.audioFilename)
+            .backgroundPath(options.backgroundPath)
+            .bookmarks(options.bookmarks)
+            .breaks(options.breaks)
+            .circleSize(options.circleSize)
+            .comboColors(options.comboColors)
+            .creator(options.creator)
+            .formatVersion(options.formatVersion)
+            .hitObjects(options.hitObjects)
+            .hpDrainRate(options.hpDrainRate)
+            .id(options.id)
+            .mode(options.mode)
+            .overallDifficulty(options.overallDifficulty)
+            .sliderMultiplier(options.sliderMultiplier)
+            .sliderTickRate(options.sliderTickRate)
+            .stackLeniency(options.stackLeniency)
+            .timingPoints(options.timingPoints)
+            .title(options.title)
+            .version(options.version)));
+    }
+
+    /**
      * Create an empty 2D camera value for use in a world.
      *
      * @return A new 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2d createCamera2d() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera2d createCamera2d() throws ApiException {
         return createCamera2d(GeneratorCamera2dCreateOptions.builder().build());
     }
 
@@ -763,7 +1510,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2d createCamera2d(Long index) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera2d createCamera2d(Long index) throws ApiException {
         return createCamera2d(GeneratorCamera2dCreateOptions.builder().index(index).build());
     }
 
@@ -775,7 +1522,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2d createCamera2d(Long index, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera2d createCamera2d(Long index, String name) throws ApiException {
         return createCamera2d(GeneratorCamera2dCreateOptions.builder().index(index).name(name).build());
     }
 
@@ -786,10 +1533,10 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2d createCamera2d(GeneratorCamera2dCreateOptions options) throws ApiException {
-        return api.createCamera2d(new GeneratorCamera2dCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Camera2d createCamera2d(GeneratorCamera2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Camera2d) createValueClient("Camera2d", api.createCamera2d(new GeneratorCamera2dCreateRequest()
             .index(options.index)
-            .name(options.name));
+            .name(options.name)));
     }
 
     /**
@@ -797,7 +1544,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d createCamera3d() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d() throws ApiException {
         return createCamera3d(GeneratorCamera3dCreateOptions.builder().build());
     }
 
@@ -808,7 +1555,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d createCamera3d(Long index) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(Long index) throws ApiException {
         return createCamera3d(GeneratorCamera3dCreateOptions.builder().index(index).build());
     }
 
@@ -820,7 +1567,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d createCamera3d(Long index, Camera3dKind kind) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(Long index, Camera3dKind kind) throws ApiException {
         return createCamera3d(GeneratorCamera3dCreateOptions.builder().index(index).kind(kind).build());
     }
 
@@ -833,7 +1580,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d createCamera3d(Long index, Camera3dKind kind, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(Long index, Camera3dKind kind, String name) throws ApiException {
         return createCamera3d(GeneratorCamera3dCreateOptions.builder().index(index).kind(kind).name(name).build());
     }
 
@@ -844,11 +1591,218 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d createCamera3d(GeneratorCamera3dCreateOptions options) throws ApiException {
-        return api.createCamera3d(new GeneratorCamera3dCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Camera3d createCamera3d(GeneratorCamera3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Camera3d) createValueClient("Camera3d", api.createCamera3d(new GeneratorCamera3dCreateRequest()
             .index(options.index)
             .kind(options.kind)
-            .name(options.name));
+            .name(options.name)));
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint() throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     * @param omitFirstBarLine Whether the first bar line is omitted.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).omitFirstBarLine(omitFirstBarLine).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     * @param omitFirstBarLine Whether the first bar line is omitted.
+     * @param sampleSet The sample set.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine, SampleSet sampleSet) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).omitFirstBarLine(omitFirstBarLine).sampleSet(sampleSet).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     * @param omitFirstBarLine Whether the first bar line is omitted.
+     * @param sampleSet The sample set.
+     * @param speedMultiplier Slider velocity multiplier.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine, SampleSet sampleSet, Double speedMultiplier) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).omitFirstBarLine(omitFirstBarLine).sampleSet(sampleSet).speedMultiplier(speedMultiplier).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     * @param omitFirstBarLine Whether the first bar line is omitted.
+     * @param sampleSet The sample set.
+     * @param speedMultiplier Slider velocity multiplier.
+     * @param time The point's start time in milliseconds.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine, SampleSet sampleSet, Double speedMultiplier, Double time) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).omitFirstBarLine(omitFirstBarLine).sampleSet(sampleSet).speedMultiplier(speedMultiplier).time(time).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     * @param omitFirstBarLine Whether the first bar line is omitted.
+     * @param sampleSet The sample set.
+     * @param speedMultiplier Slider velocity multiplier.
+     * @param time The point's start time in milliseconds.
+     * @param timingChange Whether this is a red line.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine, SampleSet sampleSet, Double speedMultiplier, Double time, Boolean timingChange) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).omitFirstBarLine(omitFirstBarLine).sampleSet(sampleSet).speedMultiplier(speedMultiplier).time(time).timingChange(timingChange).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param beatDuration Beat duration in milliseconds.
+     * @param beatPerMeasure Beats per measure.
+     * @param customSampleSet The custom sample-set index.
+     * @param effectFlags The osu! effect flags bitfield.
+     * @param isKiai Whether kiai time is active.
+     * @param omitFirstBarLine Whether the first bar line is omitted.
+     * @param sampleSet The sample set.
+     * @param speedMultiplier Slider velocity multiplier.
+     * @param time The point's start time in milliseconds.
+     * @param timingChange Whether this is a red line.
+     * @param volume The default sample volume.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(Double beatDuration, Integer beatPerMeasure, Integer customSampleSet, Integer effectFlags, Boolean isKiai, Boolean omitFirstBarLine, SampleSet sampleSet, Double speedMultiplier, Double time, Boolean timingChange, Double volume) throws ApiException {
+        return createControlPoint(ControlPointCreateOptions.builder().beatDuration(beatDuration).beatPerMeasure(beatPerMeasure).customSampleSet(customSampleSet).effectFlags(effectFlags).isKiai(isKiai).omitFirstBarLine(omitFirstBarLine).sampleSet(sampleSet).speedMultiplier(speedMultiplier).time(time).timingChange(timingChange).volume(volume).build());
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     *
+     * @param options A `ControlPoint` create request.
+     *
+     * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint createControlPoint(ControlPointCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.ControlPoint) createValueClient("ControlPoint", api.createControlPoint(new ControlPointCreateRequest()
+            .beatDuration(options.beatDuration)
+            .beatPerMeasure(options.beatPerMeasure)
+            .customSampleSet(options.customSampleSet)
+            .effectFlags(options.effectFlags)
+            .isKiai(options.isKiai)
+            .omitFirstBarLine(options.omitFirstBarLine)
+            .sampleSet(options.sampleSet)
+            .speedMultiplier(options.speedMultiplier)
+            .time(options.time)
+            .timingChange(options.timingChange)
+            .volume(options.volume)));
     }
 
     /**
@@ -925,11 +1879,468 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Create a 2D line object value.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @return Create a 2D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d createLine2d(String texturePath) throws ApiException {
+        return createLine2d(Line2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D line object value.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 2D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d createLine2d(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine2d(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 2D line object value.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     *
+     * @return Create a 2D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d createLine2d(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
+        return createLine2d(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D line object value.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The line anchor origin.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return Create a 2D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d createLine2d(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
+        return createLine2d(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 2D line object value.
+     *
+     * @param options Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @return Create a 2D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d createLine2d(Line2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line2d) createValueClient("Line2d", api.createLine2d(new Line2dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D line object value.
+     *
+     * @param texturePath The line texture path.
+     *
+     * @return Create a 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3d(String texturePath) throws ApiException {
+        return createLine3d(Line3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D line object value.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3d(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine3d(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 3D line object value.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return Create a 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3d(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return createLine3d(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D line object value.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @return Create a 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3d(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return createLine3d(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D line object value.
+     *
+     * @param options Create a 3D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @return Create a 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3d(Line3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.createLine3d(new Line3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     * @param enableEndCap Whether the end cap is enabled.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     * @param enableEndCap Whether the end cap is enabled.
+     * @param enableStartCap Whether the start cap is enabled.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     * @param enableEndCap Whether the end cap is enabled.
+     * @param enableStartCap Whether the start cap is enabled.
+     * @param endThickness Initial end thickness multiplier.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     * @param enableEndCap Whether the end cap is enabled.
+     * @param enableStartCap Whether the start cap is enabled.
+     * @param endThickness Initial end thickness multiplier.
+     * @param orientedCaps Whether caps rotate with the line direction.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     * @param enableEndCap Whether the end cap is enabled.
+     * @param enableStartCap Whether the start cap is enabled.
+     * @param endThickness Initial end thickness multiplier.
+     * @param orientedCaps Whether caps rotate with the line direction.
+     * @param origin The line anchor origin id (`0..8`).
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).origin(origin).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param texturePath The body texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param capOverlap Cap overlap distance.
+     * @param capSprite Optional cap texture path.
+     * @param edgeOverlap Minimum visible edge height.
+     * @param edgeSprite Optional edge texture path.
+     * @param enableEndCap Whether the end cap is enabled.
+     * @param enableStartCap Whether the start cap is enabled.
+     * @param endThickness Initial end thickness multiplier.
+     * @param orientedCaps Whether caps rotate with the line direction.
+     * @param origin The line anchor origin id (`0..8`).
+     * @param startThickness Initial start thickness multiplier.
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin, Double startThickness) throws ApiException {
+        return createLine3dEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).origin(origin).startThickness(startThickness).build());
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     *
+     * @param options A `Line3d.createEx` request (extended line with separate start/end thickness).
+     *
+     * @return Create an extended 3D line object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d createLine3dEx(Line3dExCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.createLine3dEx(new Line3dExCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .capOverlap(options.capOverlap)
+            .capSprite(options.capSprite)
+            .edgeOverlap(options.edgeOverlap)
+            .edgeSprite(options.edgeSprite)
+            .enableEndCap(options.enableEndCap)
+            .enableStartCap(options.enableStartCap)
+            .endThickness(options.endThickness)
+            .orientedCaps(options.orientedCaps)
+            .origin(options.origin)
+            .startThickness(options.startThickness)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     *
+     * @return Create a 2D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh2d() throws ApiException {
+        return createMesh2d(Mesh2dCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 2D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh2d(List<Double> bitmapSize) throws ApiException {
+        return createMesh2d(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     *
+     * @return Create a 2D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh2d(List<Double> bitmapSize, String name) throws ApiException {
+        return createMesh2d(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     * @param origin The texture anchor origin.
+     *
+     * @return Create a 2D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh2d(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
+        return createMesh2d(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     *
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name A label for debugging.
+     * @param origin The texture anchor origin.
+     * @param texturePath The default texture path.
+     *
+     * @return Create a 2D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh2d(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
+        return createMesh2d(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     *
+     * @param options Create a 2D mesh node with optional texture, origin and bitmap size.
+     *
+     * @return Create a 2D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d createMesh2d(Mesh2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh2d) createValueClient("Mesh2d", api.createMesh2d(new Mesh2dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     *
+     * @return Create a 3D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d createMesh3d() throws ApiException {
+        return createMesh3d(Mesh3dCreateOptions.builder().build());
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     *
+     * @param name A label for debugging.
+     *
+     * @return Create a 3D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d createMesh3d(String name) throws ApiException {
+        return createMesh3d(Mesh3dCreateOptions.builder().name(name).build());
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     *
+     * @param options Create a 3D mesh node with optional name, texture, origin and bitmap size.
+     *
+     * @return Create a 3D mesh object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d createMesh3d(Mesh3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh3d) createValueClient("Mesh3d", api.createMesh3d(new Mesh3dCreateRequest()
+            .name(options.name)));
+    }
+
+    /**
      * Create an empty 2D group node with an optional layer and name.
      *
      * @return A new 2D group node value
      */
-    public moe.tochi.osbtk.model.Node2d createNode2d() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Node2d createNode2d() throws ApiException {
         return createNode2d(Node2dCreateOptions.builder().build());
     }
 
@@ -940,7 +2351,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 2D group node value
      */
-    public moe.tochi.osbtk.model.Node2d createNode2d(OsbLayer layer) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Node2d createNode2d(OsbLayer layer) throws ApiException {
         return createNode2d(Node2dCreateOptions.builder().layer(layer).build());
     }
 
@@ -952,7 +2363,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 2D group node value
      */
-    public moe.tochi.osbtk.model.Node2d createNode2d(OsbLayer layer, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Node2d createNode2d(OsbLayer layer, String name) throws ApiException {
         return createNode2d(Node2dCreateOptions.builder().layer(layer).name(name).build());
     }
 
@@ -963,11 +2374,11 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 2D group node value
      */
-    public moe.tochi.osbtk.model.Node2d createNode2d(Node2dCreateOptions options) throws ApiException {
-        return api.createNode2d(new Node2dCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Node2d createNode2d(Node2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node2d) createValueClient("Node2d", api.createNode2d(new Node2dCreateRequest()
             .layer(options.layer)
             .layerHandle(null)
-            .name(options.name));
+            .name(options.name)));
     }
 
     /**
@@ -975,7 +2386,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D group node value
      */
-    public moe.tochi.osbtk.model.Node3d createNode3d() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Node3d createNode3d() throws ApiException {
         return createNode3d(Node3dCreateOptions.builder().build());
     }
 
@@ -986,7 +2397,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D group node value
      */
-    public moe.tochi.osbtk.model.Node3d createNode3d(OsbLayer layer) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Node3d createNode3d(OsbLayer layer) throws ApiException {
         return createNode3d(Node3dCreateOptions.builder().layer(layer).build());
     }
 
@@ -998,7 +2409,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D group node value
      */
-    public moe.tochi.osbtk.model.Node3d createNode3d(OsbLayer layer, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Node3d createNode3d(OsbLayer layer, String name) throws ApiException {
         return createNode3d(Node3dCreateOptions.builder().layer(layer).name(name).build());
     }
 
@@ -1009,11 +2420,103 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D group node value
      */
-    public moe.tochi.osbtk.model.Node3d createNode3d(Node3dCreateOptions options) throws ApiException {
-        return api.createNode3d(new Node3dCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Node3d createNode3d(Node3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.createNode3d(new Node3dCreateRequest()
             .layer(options.layer)
             .layerHandle(null)
-            .name(options.name));
+            .name(options.name)));
+    }
+
+    /**
+     * Create an empty 2D object value.
+     *
+     * @return Create an empty 2D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object2d createObject2d() throws ApiException {
+        return createObject2d(Node2dCreateOptions.builder().build());
+    }
+
+    /**
+     * Create an empty 2D object value.
+     *
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
+     *
+     * @return Create an empty 2D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object2d createObject2d(OsbLayer layer) throws ApiException {
+        return createObject2d(Node2dCreateOptions.builder().layer(layer).build());
+    }
+
+    /**
+     * Create an empty 2D object value.
+     *
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
+     * @param name A label for debugging.
+     *
+     * @return Create an empty 2D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object2d createObject2d(OsbLayer layer, String name) throws ApiException {
+        return createObject2d(Node2dCreateOptions.builder().layer(layer).name(name).build());
+    }
+
+    /**
+     * Create an empty 2D object value.
+     *
+     * @param options Create an empty 2D group node with an optional name and layer.
+     *
+     * @return Create an empty 2D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object2d createObject2d(Node2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Object2d) createValueClient("Object2d", api.createObject2d(new Node2dCreateRequest()
+            .layer(options.layer)
+            .layerHandle(null)
+            .name(options.name)));
+    }
+
+    /**
+     * Create an empty 3D object value.
+     *
+     * @return Create an empty 3D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object3d createObject3d() throws ApiException {
+        return createObject3d(Node3dCreateOptions.builder().build());
+    }
+
+    /**
+     * Create an empty 3D object value.
+     *
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
+     *
+     * @return Create an empty 3D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object3d createObject3d(OsbLayer layer) throws ApiException {
+        return createObject3d(Node3dCreateOptions.builder().layer(layer).build());
+    }
+
+    /**
+     * Create an empty 3D object value.
+     *
+     * @param layer The target layer: an osu! layer assignment or a storyboard layer handle.
+     * @param name A label for debugging.
+     *
+     * @return Create an empty 3D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object3d createObject3d(OsbLayer layer, String name) throws ApiException {
+        return createObject3d(Node3dCreateOptions.builder().layer(layer).name(name).build());
+    }
+
+    /**
+     * Create an empty 3D object value.
+     *
+     * @param options A `Node3d.create` request: an empty group node.
+     *
+     * @return Create an empty 3D object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Object3d createObject3d(Node3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.createObject3d(new Node3dCreateRequest()
+            .layer(options.layer)
+            .layerHandle(null)
+            .name(options.name)));
     }
 
     /**
@@ -1021,7 +2524,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 2D scene value
      */
-    public moe.tochi.osbtk.model.Scene2d createScene2d() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Scene2d createScene2d() throws ApiException {
         return createScene2d(SceneCreateOptions.builder().build());
     }
 
@@ -1032,7 +2535,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 2D scene value
      */
-    public moe.tochi.osbtk.model.Scene2d createScene2d(Long index) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Scene2d createScene2d(Long index) throws ApiException {
         return createScene2d(SceneCreateOptions.builder().index(index).build());
     }
 
@@ -1044,7 +2547,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 2D scene value
      */
-    public moe.tochi.osbtk.model.Scene2d createScene2d(Long index, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Scene2d createScene2d(Long index, String name) throws ApiException {
         return createScene2d(SceneCreateOptions.builder().index(index).name(name).build());
     }
 
@@ -1055,10 +2558,10 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 2D scene value
      */
-    public moe.tochi.osbtk.model.Scene2d createScene2d(SceneCreateOptions options) throws ApiException {
-        return api.createScene2d(new SceneCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Scene2d createScene2d(SceneCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Scene2d) createValueClient("Scene2d", api.createScene2d(new SceneCreateRequest()
             .index(options.index)
-            .name(options.name));
+            .name(options.name)));
     }
 
     /**
@@ -1066,7 +2569,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 3D scene value
      */
-    public moe.tochi.osbtk.model.Scene3d createScene3d() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Scene3d createScene3d() throws ApiException {
         return createScene3d(SceneCreateOptions.builder().build());
     }
 
@@ -1077,7 +2580,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 3D scene value
      */
-    public moe.tochi.osbtk.model.Scene3d createScene3d(Long index) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Scene3d createScene3d(Long index) throws ApiException {
         return createScene3d(SceneCreateOptions.builder().index(index).build());
     }
 
@@ -1089,7 +2592,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 3D scene value
      */
-    public moe.tochi.osbtk.model.Scene3d createScene3d(Long index, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Scene3d createScene3d(Long index, String name) throws ApiException {
         return createScene3d(SceneCreateOptions.builder().index(index).name(name).build());
     }
 
@@ -1100,10 +2603,242 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new empty 3D scene value
      */
-    public moe.tochi.osbtk.model.Scene3d createScene3d(SceneCreateOptions options) throws ApiException {
-        return api.createScene3d(new SceneCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Scene3d createScene3d(SceneCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Scene3d) createValueClient("Scene3d", api.createScene3d(new SceneCreateRequest()
             .index(options.index)
-            .name(options.name));
+            .name(options.name)));
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath, Boolean additive) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath, Boolean additive, Double frameDelay) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath, Boolean additive, Double frameDelay, Integer frames) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 2D anchor origin.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, OsbOrigin origin) throws ApiException {
+        return createSprite2d(Sprite2dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     *
+     * @param options Create a 2D sprite node value.
+     *
+     * @return Create a 2D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d createSprite2d(Sprite2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite2d) createValueClient("Sprite2d", api.createSprite2d(new Sprite2dCreateRequest()
+            .additive(options.additive)
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .loopType(options.loopType)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath, Boolean additive) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath, Boolean additive, Double frameDelay) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath, Boolean additive, Double frameDelay, Integer frames) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param frameDelay Optional animation frame delay in milliseconds.
+     * @param frames Optional animation frame count.
+     * @param loopType Optional animation loop mode.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 3D anchor origin id (`0..8`).
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(String texturePath, Boolean additive, Double frameDelay, Integer frames, OsbLoopType loopType, String name, Integer origin) throws ApiException {
+        return createSprite3d(Sprite3dCreateOptions.builder().texturePath(texturePath).additive(additive).frameDelay(frameDelay).frames(frames).loopType(loopType).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     *
+     * @param options Create a 3D sprite node value.
+     *
+     * @return Create a 3D sprite object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d createSprite3d(Sprite3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite3d) createValueClient("Sprite3d", api.createSprite3d(new Sprite3dCreateRequest()
+            .additive(options.additive)
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .loopType(options.loopType)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
     }
 
     /**
@@ -1152,11 +2887,141 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Create a 2D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return Create a 2D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle2d(String texturePath) throws ApiException {
+        return createTriangle2d(Triangle2dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 2D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle2d(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createTriangle2d(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     *
+     * @return Create a 2D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle2d(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
+        return createTriangle2d(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param origin The triangle anchor origin.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return Create a 2D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle2d(String texturePath, List<Double> bitmapSize, OsbOrigin origin, String name) throws ApiException {
+        return createTriangle2d(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).name(name).build());
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     *
+     * @param options Create a 2D triangle node with optional texture, origin and bitmap size.
+     *
+     * @return Create a 2D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d createTriangle2d(Triangle2dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle2d) createValueClient("Triangle2d", api.createTriangle2d(new Triangle2dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     *
+     * @return Create a 3D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle3d(String texturePath) throws ApiException {
+        return createTriangle3d(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     *
+     * @return Create a 3D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle3d(String texturePath, List<Double> bitmapSize) throws ApiException {
+        return createTriangle3d(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return Create a 3D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle3d(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return createTriangle3d(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
+     * @param origin The triangle anchor origin id (`0..8`).
+     *
+     * @return Create a 3D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle3d(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return createTriangle3d(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     *
+     * @param options Create a 3D triangle node with optional texture, origin and bitmap size.
+     *
+     * @return Create a 3D triangle object value.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d createTriangle3d(Triangle3dCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle3d) createValueClient("Triangle3d", api.createTriangle3d(new Triangle3dCreateRequest()
+            .bitmapSize(options.bitmapSize)
+            .name(options.name)
+            .origin(options.origin)
+            .texturePath(options.texturePath)));
+    }
+
+    /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld() throws ApiException {
+    public moe.tochi.osbtk.client.runtime.World createWorld() throws ApiException {
         return createWorld(WorldCreateOptions.builder().build());
     }
 
@@ -1167,7 +3032,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children) throws ApiException {
         return createWorld(WorldCreateOptions.builder().children(children).build());
     }
 
@@ -1179,7 +3044,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color) throws ApiException {
         return createWorld(WorldCreateOptions.builder().children(children).color(color).build());
     }
 
@@ -1192,7 +3057,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind) throws ApiException {
         return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).build());
     }
 
@@ -1206,7 +3071,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name) throws ApiException {
         return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).build());
     }
 
@@ -1221,7 +3086,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity) throws ApiException {
         return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).build());
     }
 
@@ -1233,12 +3098,12 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).build());
     }
 
     /**
@@ -1249,13 +3114,13 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).build());
     }
 
     /**
@@ -1266,33 +3131,14 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
-     * @param pivot World-root pivot keyframes applied to elements in the world.
-     * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     *
-     * @return The created world value
-     */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).build());
-    }
-
-    /**
-     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-     *
-     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
-     * @param color World-root tint keyframes applied to elements in the world.
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
-     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
-     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).build());
     }
 
     /**
@@ -1303,16 +3149,35 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).build());
     }
 
     /**
@@ -1323,17 +3188,17 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).rotationY(rotationY).build());
     }
 
     /**
@@ -1344,18 +3209,18 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
      * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).build());
     }
 
     /**
@@ -1366,10 +3231,10 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
      * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
@@ -1377,8 +3242,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).build());
     }
 
     /**
@@ -1389,10 +3254,10 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
      * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
@@ -1401,8 +3266,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).build());
     }
 
     /**
@@ -1413,10 +3278,10 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
      * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
@@ -1426,8 +3291,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).timeline(timeline).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).timeline(timeline).build());
     }
 
     /**
@@ -1438,10 +3303,10 @@ public abstract class Generator implements AutoCloseable {
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param orientation World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param pivot World-root pivot keyframes applied to elements in the world.
      * @param position World-root position keyframes applied to elements in the world.
      * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
-     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
      * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
      * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
      * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
@@ -1452,8 +3317,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline, List<Keyframe1> zDepth) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).timeline(timeline).zDepth(zDepth).build());
+    public moe.tochi.osbtk.client.runtime.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe4> orientation, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline, List<Keyframe1> zDepth) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).orientation(orientation).pivot(pivot).position(position).rotation(rotation).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).timeline(timeline).zDepth(zDepth).build());
     }
 
     /**
@@ -1463,24 +3328,24 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(WorldCreateOptions options) throws ApiException {
-        return api.createWorld(new WorldCreateRequest()
+    public moe.tochi.osbtk.client.runtime.World createWorld(WorldCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.World) createValueClient("World", api.createWorld(new WorldCreateRequest()
             .children(options.children)
             .color(options.color)
             .kind(options.kind)
             .name(options.name)
             .opacity(options.opacity)
+            .orientation(options.orientation)
             .pivot(options.pivot)
             .position(options.position)
             .rotation(options.rotation)
-            .rotationQuaternion(options.rotationQuaternion)
             .rotationX(options.rotationX)
             .rotationY(options.rotationY)
             .rotationZ(options.rotationZ)
             .scale(options.scale)
             .space(options.space)
             .timeline(options.timeline)
-            .zDepth(options.zDepth));
+            .zDepth(options.zDepth)));
     }
 
     /**
@@ -1516,13 +3381,57 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Find an animation object in the generator's 2d scene by index or name.
+     *
+     * @param index The Animation2d index to look up.
+     *
+     * @return Find an animation object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d getAnimation2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation2d) createValueClient("Animation2d", api.getAnimation2d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find an animation object in the generator's 2d scene by index or name.
+     *
+     * @param name The Animation2d name to look up.
+     *
+     * @return Find an animation object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation2d getAnimation2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation2d) createValueClient("Animation2d", api.getAnimation2d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find an animation object in the generator's 3d scene by index or name.
+     *
+     * @param index The Animation3d index to look up.
+     *
+     * @return Find an animation object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d getAnimation3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation3d) createValueClient("Animation3d", api.getAnimation3d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find an animation object in the generator's 3d scene by index or name.
+     *
+     * @param name The Animation3d name to look up.
+     *
+     * @return Find an animation object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Animation3d getAnimation3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Animation3d) createValueClient("Animation3d", api.getAnimation3d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
      * Return a loaded beatmap by difficulty name, or null when it is missing.
      *
      * @param name The beatmap difficulty name (`version`).
      *
      * @return The named beatmap, or null
      */
-    public moe.tochi.osbtk.model.Beatmap getBeatmap(String name) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Beatmap getBeatmap(String name) throws ApiException {
         return getBeatmap(BeatmapNameOptions.builder().name(name).build());
     }
 
@@ -1533,9 +3442,9 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The named beatmap, or null
      */
-    public moe.tochi.osbtk.model.Beatmap getBeatmap(BeatmapNameOptions options) throws ApiException {
-        return api.getBeatmap(new BeatmapNameRequest()
-            .name(options.name));
+    public moe.tochi.osbtk.client.runtime.Beatmap getBeatmap(BeatmapNameOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Beatmap) createValueClient("Beatmap", api.getBeatmap(new BeatmapNameRequest()
+            .name(options.name)));
     }
 
     /**
@@ -1568,8 +3477,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching camera value
      */
-    public moe.tochi.osbtk.model.SceneCameraValue getCamera(int index) throws ApiException {
-        return api.getCamera(new GeneratorObjectRequest().index(index));
+    public Object getCamera(int index) throws ApiException {
+        return cameraValueClient(api.getCamera(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -1579,8 +3488,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching camera value
      */
-    public moe.tochi.osbtk.model.SceneCameraValue getCamera(String name) throws ApiException {
-        return api.getCamera(new GeneratorObjectRequest().name(name));
+    public Object getCamera(String name) throws ApiException {
+        return cameraValueClient(api.getCamera(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -1590,8 +3499,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2d getCamera2d(int index) throws ApiException {
-        return api.getCamera2d(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.Camera2d getCamera2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Camera2d) createValueClient("Camera2d", api.getCamera2d(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -1601,8 +3510,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2d getCamera2d(String name) throws ApiException {
-        return api.getCamera2d(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.Camera2d getCamera2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Camera2d) createValueClient("Camera2d", api.getCamera2d(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -1612,8 +3521,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d getCamera3d(int index) throws ApiException {
-        return api.getCamera3d(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.Camera3d getCamera3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Camera3d) createValueClient("Camera3d", api.getCamera3d(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -1623,8 +3532,39 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3d getCamera3d(String name) throws ApiException {
-        return api.getCamera3d(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.Camera3d getCamera3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Camera3d) createValueClient("Camera3d", api.getCamera3d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a control point in the generator's active beatmap by index or name.
+     *
+     * @return Find a control point in the generator's active beatmap by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint getControlPoint() throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.ControlPoint) createValueClient("ControlPoint", api.getControlPoint(new GeneratorObjectRequest()));
+    }
+
+    /**
+     * Find a control point in the generator's active beatmap by index or name.
+     *
+     * @param index The ControlPoint index to look up.
+     *
+     * @return Find a control point in the generator's active beatmap by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint getControlPoint(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.ControlPoint) createValueClient("ControlPoint", api.getControlPoint(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a control point in the generator's active beatmap by index or name.
+     *
+     * @param name The ControlPoint name to look up.
+     *
+     * @return Find a control point in the generator's active beatmap by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.ControlPoint getControlPoint(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.ControlPoint) createValueClient("ControlPoint", api.getControlPoint(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -1923,6 +3863,50 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Find a line object in the generator's 2d scene by index or name.
+     *
+     * @param index The Line2d index to look up.
+     *
+     * @return Find a line object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d getLine2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line2d) createValueClient("Line2d", api.getLine2d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a line object in the generator's 2d scene by index or name.
+     *
+     * @param name The Line2d name to look up.
+     *
+     * @return Find a line object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line2d getLine2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line2d) createValueClient("Line2d", api.getLine2d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a line object in the generator's 3d scene by index or name.
+     *
+     * @param index The Line3d index to look up.
+     *
+     * @return Find a line object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d getLine3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.getLine3d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a line object in the generator's 3d scene by index or name.
+     *
+     * @param name The Line3d name to look up.
+     *
+     * @return Find a line object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Line3d getLine3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Line3d) createValueClient("Line3d", api.getLine3d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
      * Read image dimensions from a path relative to the mapset root.
      *
      * @param path The input file path.
@@ -1946,14 +3930,58 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Find a mesh object in the generator's 2d scene by index or name.
+     *
+     * @param index The Mesh2d index to look up.
+     *
+     * @return Find a mesh object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d getMesh2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh2d) createValueClient("Mesh2d", api.getMesh2d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a mesh object in the generator's 2d scene by index or name.
+     *
+     * @param name The Mesh2d name to look up.
+     *
+     * @return Find a mesh object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh2d getMesh2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh2d) createValueClient("Mesh2d", api.getMesh2d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a mesh object in the generator's 3d scene by index or name.
+     *
+     * @param index The Mesh3d index to look up.
+     *
+     * @return Find a mesh object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d getMesh3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh3d) createValueClient("Mesh3d", api.getMesh3d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a mesh object in the generator's 3d scene by index or name.
+     *
+     * @param name The Mesh3d name to look up.
+     *
+     * @return Find a mesh object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Mesh3d getMesh3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Mesh3d) createValueClient("Mesh3d", api.getMesh3d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
      * Find a generator or scene node by index or name.
      *
      * @param index The Node index to look up.
      *
      * @return The matching node value
      */
-    public moe.tochi.osbtk.model.Node3d getNode(int index) throws ApiException {
-        return api.getNode(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.Node3d getNode(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.getNode(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -1963,8 +3991,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching node value
      */
-    public moe.tochi.osbtk.model.Node3d getNode(String name) throws ApiException {
-        return api.getNode(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.Node3d getNode(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.getNode(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -1974,8 +4002,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 2D node value
      */
-    public moe.tochi.osbtk.model.Node2d getNode2d(int index) throws ApiException {
-        return api.getNode2d(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.Node2d getNode2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node2d) createValueClient("Node2d", api.getNode2d(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -1985,8 +4013,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 2D node value
      */
-    public moe.tochi.osbtk.model.Node2d getNode2d(String name) throws ApiException {
-        return api.getNode2d(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.Node2d getNode2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node2d) createValueClient("Node2d", api.getNode2d(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -1996,8 +4024,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 3D node value
      */
-    public moe.tochi.osbtk.model.Node3d getNode3d(int index) throws ApiException {
-        return api.getNode3d(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.Node3d getNode3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.getNode3d(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -2007,8 +4035,52 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching 3D node value
      */
-    public moe.tochi.osbtk.model.Node3d getNode3d(String name) throws ApiException {
-        return api.getNode3d(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.Node3d getNode3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.getNode3d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a object object in the generator's 2d scene by index or name.
+     *
+     * @param index The Object2d index to look up.
+     *
+     * @return Find a object object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Object2d getObject2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Object2d) createValueClient("Object2d", api.getObject2d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a object object in the generator's 2d scene by index or name.
+     *
+     * @param name The Object2d name to look up.
+     *
+     * @return Find a object object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Object2d getObject2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Object2d) createValueClient("Object2d", api.getObject2d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a object object in the generator's 3d scene by index or name.
+     *
+     * @param index The Object3d index to look up.
+     *
+     * @return Find a object object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Object3d getObject3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.getObject3d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a object object in the generator's 3d scene by index or name.
+     *
+     * @param name The Object3d name to look up.
+     *
+     * @return Find a object object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Object3d getObject3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.getObject3d(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -2041,8 +4113,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching scene value
      */
-    public moe.tochi.osbtk.model.Scene getScene(int index) throws ApiException {
-        return api.getScene(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.Scene2d getScene(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Scene2d) createValueClient("Scene2d", api.getScene(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -2052,8 +4124,96 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching scene value
      */
-    public moe.tochi.osbtk.model.Scene getScene(String name) throws ApiException {
-        return api.getScene(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.Scene2d getScene(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Scene2d) createValueClient("Scene2d", api.getScene(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a sprite object in the generator's 2d scene by index or name.
+     *
+     * @param index The Sprite2d index to look up.
+     *
+     * @return Find a sprite object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d getSprite2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite2d) createValueClient("Sprite2d", api.getSprite2d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a sprite object in the generator's 2d scene by index or name.
+     *
+     * @param name The Sprite2d name to look up.
+     *
+     * @return Find a sprite object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite2d getSprite2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite2d) createValueClient("Sprite2d", api.getSprite2d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a sprite object in the generator's 3d scene by index or name.
+     *
+     * @param index The Sprite3d index to look up.
+     *
+     * @return Find a sprite object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d getSprite3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite3d) createValueClient("Sprite3d", api.getSprite3d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a sprite object in the generator's 3d scene by index or name.
+     *
+     * @param name The Sprite3d name to look up.
+     *
+     * @return Find a sprite object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Sprite3d getSprite3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Sprite3d) createValueClient("Sprite3d", api.getSprite3d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a triangle object in the generator's 2d scene by index or name.
+     *
+     * @param index The Triangle2d index to look up.
+     *
+     * @return Find a triangle object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d getTriangle2d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle2d) createValueClient("Triangle2d", api.getTriangle2d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a triangle object in the generator's 2d scene by index or name.
+     *
+     * @param name The Triangle2d name to look up.
+     *
+     * @return Find a triangle object in the generator's 2d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle2d getTriangle2d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle2d) createValueClient("Triangle2d", api.getTriangle2d(new GeneratorObjectRequest().name(name)));
+    }
+
+    /**
+     * Find a triangle object in the generator's 3d scene by index or name.
+     *
+     * @param index The Triangle3d index to look up.
+     *
+     * @return Find a triangle object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d getTriangle3d(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle3d) createValueClient("Triangle3d", api.getTriangle3d(new GeneratorObjectRequest().index(index)));
+    }
+
+    /**
+     * Find a triangle object in the generator's 3d scene by index or name.
+     *
+     * @param name The Triangle3d name to look up.
+     *
+     * @return Find a triangle object in the generator's 3d scene by index or name.
+     */
+    public moe.tochi.osbtk.client.runtime.Triangle3d getTriangle3d(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Triangle3d) createValueClient("Triangle3d", api.getTriangle3d(new GeneratorObjectRequest().name(name)));
     }
 
     /**
@@ -2061,8 +4221,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching world value
      */
-    public moe.tochi.osbtk.model.World getWorld() throws ApiException {
-        return api.getWorld(new GeneratorObjectRequest());
+    public moe.tochi.osbtk.client.runtime.World getWorld() throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.World) createValueClient("World", api.getWorld(new GeneratorObjectRequest()));
     }
 
     /**
@@ -2072,8 +4232,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching world value
      */
-    public moe.tochi.osbtk.model.World getWorld(int index) throws ApiException {
-        return api.getWorld(new GeneratorObjectRequest().index(index));
+    public moe.tochi.osbtk.client.runtime.World getWorld(int index) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.World) createValueClient("World", api.getWorld(new GeneratorObjectRequest().index(index)));
     }
 
     /**
@@ -2083,8 +4243,8 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching world value
      */
-    public moe.tochi.osbtk.model.World getWorld(String name) throws ApiException {
-        return api.getWorld(new GeneratorObjectRequest().name(name));
+    public moe.tochi.osbtk.client.runtime.World getWorld(String name) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.World) createValueClient("World", api.getWorld(new GeneratorObjectRequest().name(name)));
     }
 
     /**

@@ -38,10 +38,10 @@ namespace tochiRes.osbTK.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteOrientation" /> class
-        /// with the <see cref="SpriteOrientationOneOf" /> class
+        /// with the <see cref="SpriteOrientationLegacy" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteOrientationOneOf.</param>
-        public SpriteOrientation(SpriteOrientationOneOf actualInstance)
+        /// <param name="actualInstance">An instance of SpriteOrientationLegacy.</param>
+        public SpriteOrientation(SpriteOrientationLegacy actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -50,10 +50,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteOrientation" /> class
-        /// with the <see cref="SpriteOrientationOneOf1" /> class
+        /// with the <see cref="SpriteOrientationAutoFlip" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteOrientationOneOf1.</param>
-        public SpriteOrientation(SpriteOrientationOneOf1 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteOrientationAutoFlip.</param>
+        public SpriteOrientation(SpriteOrientationAutoFlip actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -62,10 +62,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteOrientation" /> class
-        /// with the <see cref="SpriteOrientationOneOf2" /> class
+        /// with the <see cref="SpriteOrientationFree" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteOrientationOneOf2.</param>
-        public SpriteOrientation(SpriteOrientationOneOf2 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteOrientationFree.</param>
+        public SpriteOrientation(SpriteOrientationFree actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -74,10 +74,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteOrientation" /> class
-        /// with the <see cref="SpriteOrientationOneOf3" /> class
+        /// with the <see cref="SpriteOrientationMesh" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteOrientationOneOf3.</param>
-        public SpriteOrientation(SpriteOrientationOneOf3 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteOrientationMesh.</param>
+        public SpriteOrientation(SpriteOrientationMesh actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -86,10 +86,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteOrientation" /> class
-        /// with the <see cref="SpriteOrientationOneOf4" /> class
+        /// with the <see cref="SpriteOrientationBillboard" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteOrientationOneOf4.</param>
-        public SpriteOrientation(SpriteOrientationOneOf4 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteOrientationBillboard.</param>
+        public SpriteOrientation(SpriteOrientationBillboard actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -98,10 +98,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteOrientation" /> class
-        /// with the <see cref="SpriteOrientationOneOf5" /> class
+        /// with the <see cref="SpriteOrientationHybrid" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteOrientationOneOf5.</param>
-        public SpriteOrientation(SpriteOrientationOneOf5 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteOrientationHybrid.</param>
+        public SpriteOrientation(SpriteOrientationHybrid actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -122,95 +122,95 @@ namespace tochiRes.osbTK.Model
             }
             set
             {
-                if (value.GetType() == typeof(SpriteOrientationOneOf) || value is SpriteOrientationOneOf)
+                if (value.GetType() == typeof(SpriteOrientationAutoFlip) || value is SpriteOrientationAutoFlip)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteOrientationOneOf1) || value is SpriteOrientationOneOf1)
+                else if (value.GetType() == typeof(SpriteOrientationBillboard) || value is SpriteOrientationBillboard)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteOrientationOneOf2) || value is SpriteOrientationOneOf2)
+                else if (value.GetType() == typeof(SpriteOrientationFree) || value is SpriteOrientationFree)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteOrientationOneOf3) || value is SpriteOrientationOneOf3)
+                else if (value.GetType() == typeof(SpriteOrientationHybrid) || value is SpriteOrientationHybrid)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteOrientationOneOf4) || value is SpriteOrientationOneOf4)
+                else if (value.GetType() == typeof(SpriteOrientationLegacy) || value is SpriteOrientationLegacy)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteOrientationOneOf5) || value is SpriteOrientationOneOf5)
+                else if (value.GetType() == typeof(SpriteOrientationMesh) || value is SpriteOrientationMesh)
                 {
                     this._actualInstance = value;
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh");
                 }
             }
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteOrientationOneOf`. If the actual instance is not `SpriteOrientationOneOf`,
+        /// Get the actual instance of `SpriteOrientationLegacy`. If the actual instance is not `SpriteOrientationLegacy`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteOrientationOneOf</returns>
-        public SpriteOrientationOneOf GetSpriteOrientationOneOf()
+        /// <returns>An instance of SpriteOrientationLegacy</returns>
+        public SpriteOrientationLegacy GetSpriteOrientationLegacy()
         {
-            return (SpriteOrientationOneOf)this.ActualInstance;
+            return (SpriteOrientationLegacy)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteOrientationOneOf1`. If the actual instance is not `SpriteOrientationOneOf1`,
+        /// Get the actual instance of `SpriteOrientationAutoFlip`. If the actual instance is not `SpriteOrientationAutoFlip`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteOrientationOneOf1</returns>
-        public SpriteOrientationOneOf1 GetSpriteOrientationOneOf1()
+        /// <returns>An instance of SpriteOrientationAutoFlip</returns>
+        public SpriteOrientationAutoFlip GetSpriteOrientationAutoFlip()
         {
-            return (SpriteOrientationOneOf1)this.ActualInstance;
+            return (SpriteOrientationAutoFlip)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteOrientationOneOf2`. If the actual instance is not `SpriteOrientationOneOf2`,
+        /// Get the actual instance of `SpriteOrientationFree`. If the actual instance is not `SpriteOrientationFree`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteOrientationOneOf2</returns>
-        public SpriteOrientationOneOf2 GetSpriteOrientationOneOf2()
+        /// <returns>An instance of SpriteOrientationFree</returns>
+        public SpriteOrientationFree GetSpriteOrientationFree()
         {
-            return (SpriteOrientationOneOf2)this.ActualInstance;
+            return (SpriteOrientationFree)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteOrientationOneOf3`. If the actual instance is not `SpriteOrientationOneOf3`,
+        /// Get the actual instance of `SpriteOrientationMesh`. If the actual instance is not `SpriteOrientationMesh`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteOrientationOneOf3</returns>
-        public SpriteOrientationOneOf3 GetSpriteOrientationOneOf3()
+        /// <returns>An instance of SpriteOrientationMesh</returns>
+        public SpriteOrientationMesh GetSpriteOrientationMesh()
         {
-            return (SpriteOrientationOneOf3)this.ActualInstance;
+            return (SpriteOrientationMesh)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteOrientationOneOf4`. If the actual instance is not `SpriteOrientationOneOf4`,
+        /// Get the actual instance of `SpriteOrientationBillboard`. If the actual instance is not `SpriteOrientationBillboard`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteOrientationOneOf4</returns>
-        public SpriteOrientationOneOf4 GetSpriteOrientationOneOf4()
+        /// <returns>An instance of SpriteOrientationBillboard</returns>
+        public SpriteOrientationBillboard GetSpriteOrientationBillboard()
         {
-            return (SpriteOrientationOneOf4)this.ActualInstance;
+            return (SpriteOrientationBillboard)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteOrientationOneOf5`. If the actual instance is not `SpriteOrientationOneOf5`,
+        /// Get the actual instance of `SpriteOrientationHybrid`. If the actual instance is not `SpriteOrientationHybrid`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteOrientationOneOf5</returns>
-        public SpriteOrientationOneOf5 GetSpriteOrientationOneOf5()
+        /// <returns>An instance of SpriteOrientationHybrid</returns>
+        public SpriteOrientationHybrid GetSpriteOrientationHybrid()
         {
-            return (SpriteOrientationOneOf5)this.ActualInstance;
+            return (SpriteOrientationHybrid)this.ActualInstance;
         }
 
         /// <summary>
@@ -254,121 +254,121 @@ namespace tochiRes.osbTK.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationOneOf).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteOrientationAutoFlip).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf>(jsonString, SpriteOrientation.SerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationAutoFlip>(jsonString, SpriteOrientation.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationAutoFlip>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteOrientationOneOf");
+                matchedTypes.Add("SpriteOrientationAutoFlip");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationOneOf: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationAutoFlip: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationOneOf1).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteOrientationBillboard).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf1>(jsonString, SpriteOrientation.SerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationBillboard>(jsonString, SpriteOrientation.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf1>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationBillboard>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteOrientationOneOf1");
+                matchedTypes.Add("SpriteOrientationBillboard");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationOneOf1: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationBillboard: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationOneOf2).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteOrientationFree).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf2>(jsonString, SpriteOrientation.SerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationFree>(jsonString, SpriteOrientation.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf2>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationFree>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteOrientationOneOf2");
+                matchedTypes.Add("SpriteOrientationFree");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationOneOf2: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationFree: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationOneOf3).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteOrientationHybrid).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf3>(jsonString, SpriteOrientation.SerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationHybrid>(jsonString, SpriteOrientation.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf3>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationHybrid>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteOrientationOneOf3");
+                matchedTypes.Add("SpriteOrientationHybrid");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationOneOf3: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationHybrid: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationOneOf4).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteOrientationLegacy).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf4>(jsonString, SpriteOrientation.SerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationLegacy>(jsonString, SpriteOrientation.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf4>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationLegacy>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteOrientationOneOf4");
+                matchedTypes.Add("SpriteOrientationLegacy");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationOneOf4: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationLegacy: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteOrientationOneOf5).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteOrientationMesh).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf5>(jsonString, SpriteOrientation.SerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationMesh>(jsonString, SpriteOrientation.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationOneOf5>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
+                    newSpriteOrientation = new SpriteOrientation(JsonConvert.DeserializeObject<SpriteOrientationMesh>(jsonString, SpriteOrientation.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteOrientationOneOf5");
+                matchedTypes.Add("SpriteOrientationMesh");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationOneOf5: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteOrientationMesh: {1}", jsonString, exception.ToString()));
             }
 
             if (match == 0)

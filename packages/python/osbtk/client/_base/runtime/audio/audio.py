@@ -11,7 +11,7 @@ from osbtk.models.api.audio.get_fft_request import GetFftRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import FftFrequencyOptions, FftOptions, GetFftOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

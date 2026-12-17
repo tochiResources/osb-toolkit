@@ -4,7 +4,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/timeline-context.ts
 
-import { OsbOrigin, Parsing, client } from '@tochii/osb-sdk-js';
+import { Generator, Object2d, OsbOrigin, Parsing, Scene2d, client } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
 
@@ -31,34 +31,45 @@ async function main(): Promise<void> {
   const active = await client.timelineContext.activeBeatmap({ timeline: selected });
   const info = await client.timelineContext.contextInfo({ timeline: selected, time: 1000 });
 
-  const sprite = await client.scene2d.createSprite({
+  const sceneClient = new Scene2d();
+  const root = await sceneClient.createNode();
+  const sprite = await sceneClient.createSprite({
     texturePath: 'sb/dot.png',
     name: 'dot',
     origin: OsbOrigin.Centre,
   });
-  const scene = await client.scene2d.addChild({
-    child: sprite,
-    scene: { name: 'timeline-scene' },
-  });
+  const rootObject = new Object2d(root.value as never);
+  const withChild = await rootObject.addChild(sprite.value as never);
+  rootObject.dispose();
+  sceneClient.dispose();
+  const scene = {
+    name: 'timeline-scene',
+    root: withChild.value,
+  };
   const timelineWithScene = await client.timelineContext.addScene({
     timeline: selected,
-    scene: { scene2d: scene },
+    scene: { scene2d: scene } as never,
   });
 
-  let world = await client.world.create({ name: 'timeline-world' });
-  world = await client.world.addTimeline({ world, timeline: timelineWithScene });
-  const activeTimeline = await client.world.activeTimeline({ world, time: 1000 });
-  const baked = await client.world.generate({ world, options: { startTime: 0, endTime: 0 } });
+  const generator = new Generator();
+  try {
+    let world = await generator.createWorld({ name: 'timeline-world' });
+    world = await world.addTimeline({ timeline: timelineWithScene });
+    const activeTimeline = await world.activeTimeline({ time: 1000 });
+    const baked = await world.generate({ options: { startTime: 0, endTime: 0 } });
 
-  console.log({
-    timeline: timelineWithScene.name,
-    mapset: info.activeMapset,
-    difficulty: info.activeDifficulty,
-    activeBeatmap: active.beatmap?.version,
-    bpm: info.bpm,
-    activeTimeline: { found: activeTimeline.found, name: activeTimeline.name },
-    sprites: baked.layers.reduce((count, layer) => count + layer.sprites.length, 0),
-  });
+    console.log({
+      timeline: timelineWithScene.name,
+      mapset: info.activeMapset,
+      difficulty: info.activeDifficulty,
+      activeBeatmap: active.beatmap?.version,
+      bpm: info.bpm,
+      activeTimeline: { found: activeTimeline.found, name: activeTimeline.name },
+      sprites: baked.layers.reduce((count, layer) => count + layer.sprites.length, 0),
+    });
+  } finally {
+    generator.dispose();
+  }
 }
 
 await main();

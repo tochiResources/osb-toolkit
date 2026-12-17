@@ -696,7 +696,7 @@ public class SpriteCommandStats {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SpriteCommandStats.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SpriteCommandStats.class) {
          return null; // this class only serializes 'SpriteCommandStats' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

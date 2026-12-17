@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.Storyboard;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A live-model optimization/export request.

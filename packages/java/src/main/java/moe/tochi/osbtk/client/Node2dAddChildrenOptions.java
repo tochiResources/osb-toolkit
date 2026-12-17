@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Node2dChild;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Append several child nodes, sprites and sprite groups to a 2D group node and

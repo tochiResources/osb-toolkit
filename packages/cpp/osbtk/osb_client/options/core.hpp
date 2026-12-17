@@ -10,46 +10,6 @@
 
 namespace osbtk::osb_client {
 
-/// An easing evaluation request.
-struct ApplyEasingOptions {
-    /// The easing function.
-    std::string easing = "None";
-    /// The normalized time in `0.0..=1.0`.
-    double t = 0.0;
-};
-
-/// A named-or-custom easing evaluation request.
-struct EasingValueOptions {
-    /// The normalized time in `0.0..=1.0`.
-    double t = 0.0;
-    /// A named easing (used when `cubicBezier` is absent).
-    std::string easing = "None";
-    /// A CSS-style cubic-bezier easing.
-    std::optional<sdk::CubicBezierEasing> cubic_bezier;
-};
-
-/// The anchor offset for an origin.
-struct GetOriginVectorOptions {
-    /// The sprite anchor origin.
-    sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
-    /// The sprite width.
-    double width = 0.0;
-    /// The sprite height.
-    double height = 0.0;
-};
-
-/// Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
-struct InScreenBoundsOptions {
-    /// The sprite centre position.
-    sdk::Vector2 position = {};
-    /// The sprite size.
-    sdk::Vector2 size = {};
-    /// The rotation in radians.
-    double rotation = 0.0;
-    /// The anchor offset (from `GetOriginVector`).
-    sdk::Vector2 origin = {};
-};
-
 /// Return the absolute value.
 struct MathAbsOptions {
     /// The scalar operand.
@@ -776,52 +736,6 @@ struct MathVec4SubtractOptions {
     sdk::Vector4 a = {};
     /// The second 4D vector.
     sdk::Vector4 b = {};
-};
-
-/// Return an anchor origin's offset vector for an image size.
-struct OriginGetOriginVectorOptions {
-    /// The image height.
-    double height = 0.0;
-    /// The anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The image width.
-    double width = 0.0;
-};
-
-/// Check whether a rotated sprite's bounds intersect the screen.
-struct OriginInScreenBoundsOptions {
-    /// The resolved origin offset.
-    sdk::Vector2 origin = {};
-    /// The sprite centre.
-    sdk::Vector2 position = {};
-    /// The rotation in radians.
-    double rotation = 0.0;
-    /// The sprite size.
-    sdk::Vector2 size = {};
-};
-
-/// Resolve a 3D anchor point relative to an image size and origin.
-struct OriginResolveAnchor3dOptions {
-    /// The anchor offset in texture pixels.
-    sdk::Vector3 anchor = {};
-    /// The image height.
-    double height = 0.0;
-    /// The anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The image width.
-    double width = 0.0;
-};
-
-/// Resolve a 2D anchor point relative to an image size and origin.
-struct OriginResolveAnchorOptions {
-    /// The anchor offset in texture pixels.
-    sdk::Vector2 anchor = {};
-    /// The image height.
-    double height = 0.0;
-    /// The anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The image width.
-    double width = 0.0;
 };
 
 } // namespace osbtk::osb_client

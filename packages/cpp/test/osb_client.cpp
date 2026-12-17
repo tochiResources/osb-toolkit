@@ -41,13 +41,13 @@ int main() {
     osbtk::Library lib(path);
     osbtk::osb_client::Client client(lib);
 
-    if (osbtk::osb_client::Core::version().empty()) {
+    if (osbtk::osb_client::Engine::version().empty()) {
         return fail("client version");
     }
-    if (std::abs(osbtk::osb_client::Core::apply_easing({"InQuad", 0.5}) - 0.25) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Easing::apply_easing({"InQuad", 0.5}) - 0.25) > 1e-6) {
         return fail("client easing");
     }
-    if (std::abs(osbtk::osb_client::Core::apply_easing("InQuad", 0.5) - 0.25) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Easing::apply_easing("InQuad", 0.5) - 0.25) > 1e-6) {
         return fail("client easing positional overload");
     }
     if (osbtk::osb_client::Parsing::parse_osu(
@@ -63,7 +63,7 @@ int main() {
     osbtk::osb_client::EasingValueOptions bezier_easing;
     bezier_easing.t = 1.0;
     bezier_easing.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
-    if (std::abs(osbtk::osb_client::Core::easing_value(bezier_easing) - 1.0) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Easing::easing_value(bezier_easing) - 1.0) > 1e-6) {
         return fail("client cubic bezier");
     }
 
@@ -83,13 +83,16 @@ int main() {
         return fail("client curve arc");
     }
 
-    osbtk::sdk::Beatmap beatmap =
+    osbtk::osb_client::BeatmapModel beatmap =
         osbtk::osb_client::Parsing::parse_osu({"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"});
     if (beatmap.audio_filename != "song.mp3") {
         return fail("client parse");
     }
-    osbtk::sdk::Vector2 origin =
-        osbtk::osb_client::Core::get_origin_vector({osbtk::sdk::OsbOrigin::Centre, 100.0, 100.0});
+    osbtk::osb_client::OriginGetOriginVectorOptions origin_options;
+    origin_options.origin = osbtk::sdk::OsbOrigin::Centre;
+    origin_options.width = 100.0;
+    origin_options.height = 100.0;
+    osbtk::sdk::Vector2 origin = osbtk::osb_client::Origin::get_origin_vector(origin_options);
     if (std::abs(origin.x - 50.0) > 1e-6) {
         return fail("client origin");
     }
@@ -272,17 +275,19 @@ int main() {
     control_point.speed_multiplier = 1.0;
     control_point.sample_set = "None";
     control_point.timing_change = true;
-    if (std::abs(osbtk::osb_client::ControlPoint::bpm({control_point}) - 120.0) > 1e-6 ||
-        osbtk::osb_client::ControlPoint::is_inherited({control_point})) {
+    osbtk::osb_client::ControlPoint control_point_client(control_point);
+    if (std::abs(control_point_client.bpm() - 120.0) > 1e-6 ||
+        control_point_client.is_inherited()) {
         return fail("client control point client");
     }
     osbtk::osb_client::BeatmapModel beatmap_model = osbtk::osb_client::Parsing::parse_osu(
         {"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
          "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
          "[HitObjects]\n256,192,1000,1,0\n"});
-    if (std::abs(osbtk::osb_client::Beatmap::beat_duration_at({beatmap_model, 1000.0}) - 500.0) > 1e-6 ||
-        osbtk::osb_client::Beatmap::info({beatmap_model}).audio_filename != "song.mp3" ||
-        osbtk::osb_client::Beatmap::hit_object_count({beatmap_model}) != 1.0) {
+    osbtk::osb_client::Beatmap beatmap_client(beatmap_model);
+    if (std::abs(beatmap_client.beat_duration_at(1000.0) - 500.0) > 1e-6 ||
+        beatmap_client.info().value().at("audioFilename").string() != "song.mp3" ||
+        beatmap_client.hit_object_count() != 1.0) {
         return fail("client beatmap client");
     }
     osbtk::osb_client::Group child = layer.create_group();
@@ -294,31 +299,52 @@ int main() {
         return fail("client runtime discard sprite");
     }
 
-    osbtk::sdk::Json baked = osbtk::osb_client::Scene3d::generate(
-        {"{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"options\":{\"endTime\":0}}"});
-    if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
+    osbtk::osb_client::Scene3dModel baked_scene_model;
+    osbtk::osb_client::Node3dModel baked_node;
+    baked_node.sprite = "sb/dot.png";
+    baked_scene_model.nodes = {baked_node};
+    baked_scene_model.options = osbtk::osb_client::BakeOptions{};
+    baked_scene_model.options->end_time = 0.0;
+    osbtk::osb_client::Scene baked_scene;
+    baked_scene.scene3d = baked_scene_model;
+    osbtk::sdk::Json baked = generator.generate_scene(baked_scene);
+    if (baked.find("layers") == nullptr || baked.at("layers").array().empty()) {
         return fail("client scene3d generate");
     }
 
+    osbtk::osb_client::Scene2d scene2d_client;
     osbtk::osb_client::Sprite2dCreateOptions sprite_options;
     sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
     sprite_options.texture_path = "sb/dot.png";
-    osbtk::sdk::Json sprite_node = osbtk::osb_client::Scene2d::create_sprite(sprite_options);
-    if (sprite_node.find("sprite") == nullptr) {
+    osbtk::osb_client::Sprite2d sprite_node = scene2d_client.create_sprite(sprite_options);
+    if (sprite_node.value().find("sprite") == nullptr) {
         return fail("client scene2d create sprite");
     }
 
-    osbtk::sdk::Json scene2d = osbtk::osb_client::Scene2d::generate(
-        {R"({"root":{"children":[{"sprite":{"texturePath":"sb/dot.png","origin":"Centre"}}]},"startTime":0,"endTime":100})"});
+    osbtk::osb_client::Scene2dModel scene2d_model;
+    osbtk::osb_client::Node2dModel scene2d_root;
+    osbtk::osb_client::Node2dModel scene2d_sprite_node;
+    osbtk::osb_client::Sprite2dModel scene2d_sprite_value;
+    scene2d_sprite_value.texture_path = "sb/dot.png";
+    scene2d_sprite_value.origin = osbtk::sdk::OsbOrigin::Centre;
+    scene2d_sprite_node.sprite = scene2d_sprite_value;
+    scene2d_root.children = {scene2d_sprite_node};
+    scene2d_model.root = scene2d_root;
+    scene2d_model.start_time = 0.0;
+    scene2d_model.end_time = 100.0;
+    osbtk::osb_client::Scene scene2d_scene;
+    scene2d_scene.scene2d = scene2d_model;
+    osbtk::sdk::Json scene2d = generator.generate_scene(scene2d_scene);
     if (scene2d.find("layers") == nullptr) {
         return fail("client scene2d generate");
     }
 
-    osbtk::osb_client::Scene2dCreateNodeOptions node_options;
+    osbtk::osb_client::Node2dCreateOptions node_options;
     node_options.name = "group";
     node_options.layer = osbtk::sdk::OsbLayer::Overlay;
-    osbtk::sdk::Json group = osbtk::osb_client::Scene2d::create_node(node_options);
-    if (group.at("name").string() != "group" || group.at("layer").string() != "Overlay") {
+    osbtk::osb_client::Node2d group = scene2d_client.create_node(node_options);
+    if (group.value().at("name").string() != "group" ||
+        group.value().at("layer").string() != "Overlay") {
         return fail("client scene2d create node");
     }
 
@@ -337,13 +363,12 @@ int main() {
     generic_layer.reverse_depth = true;
     generic_layer.sprites = {generic_sprite, second_sprite};
 
-    osbtk::osb_client::Scene2dAddChildrenOptions scene2d_children;
-    scene2d_children.children = {generic_sprite, generic_layer};
-    scene2d_children.scene.root = osbtk::osb_client::Node2dModel{};
-    osbtk::sdk::Json added_scene2d =
-        osbtk::osb_client::Scene2d::add_children(scene2d_children);
+    osbtk::osb_client::Object2dAddChildrenOptions object2d_children;
+    object2d_children.children = {generic_sprite, generic_layer};
+    osbtk::osb_client::Object2d root_object;
+    osbtk::osb_client::Object2d added_scene2d = root_object.add_children(object2d_children);
     const std::vector<osbtk::sdk::Json>& scene2d_children_json =
-        added_scene2d.at("root").at("children").array();
+        added_scene2d.value().at("children").array();
     if (scene2d_children_json.size() != 2 ||
         scene2d_children_json[0].at("index").number() != 0 ||
         scene2d_children_json[0].at("sprite").at("texturePath").string() != "sb/dot.png" ||
@@ -354,32 +379,30 @@ int main() {
             "sb/second.png") {
         return fail("client scene2d add children conversion");
     }
-    osbtk::osb_client::Node2dAddChildrenOptions node2d_children;
+    osbtk::osb_client::Object2dAddChildrenOptions node2d_children;
     node2d_children.children = {generic_sprite};
-    osbtk::osb_client::Node2dModel node2d_root;
-    node2d_root.name = "root";
-    node2d_children.node = node2d_root;
-    osbtk::sdk::Json added_node2d = osbtk::osb_client::Node2d::add_children(node2d_children);
-    if (added_node2d.at("children").array().size() != 1 ||
-        added_node2d.at("children").array()[0].at("sprite").at("texturePath").string() !=
+    osbtk::osb_client::Object2dModel node2d_root_model;
+    node2d_root_model.name = "root";
+    osbtk::osb_client::Object2d node2d_root_client(node2d_root_model);
+    osbtk::osb_client::Object2d added_node2d = node2d_root_client.add_children(node2d_children);
+    if (added_node2d.value().at("children").array().size() != 1 ||
+        added_node2d.value().at("children").array()[0].at("sprite").at("texturePath").string() !=
             "sb/dot.png") {
         return fail("client node2d add children conversion");
     }
-    osbtk::osb_client::Node2dAddChildOptions node2d_child;
-    node2d_child.child = generic_layer;
-    node2d_child.node = node2d_root;
-    osbtk::sdk::Json added_object2d = osbtk::osb_client::Object2d::add_child(node2d_child);
-    if (added_object2d.at("children").array()[0].at("layer").string() != "Overlay") {
+    osbtk::osb_client::Object2dAddChildOptions object2d_child;
+    object2d_child.child = generic_layer;
+    osbtk::osb_client::Object2d added_object2d = node2d_root_client.add_child(object2d_child);
+    if (added_object2d.value().at("children").array()[0].at("layer").string() != "Overlay") {
         return fail("client object2d add child conversion");
     }
 
-    osbtk::osb_client::Scene3dAddChildrenOptions scene3d_children;
+    osbtk::osb_client::Object3dAddChildrenOptions scene3d_children;
     scene3d_children.children = {generic_sprite, generic_layer};
-    scene3d_children.scene.nodes = {};
-    osbtk::sdk::Json added_scene3d =
-        osbtk::osb_client::Scene3d::add_children(scene3d_children);
+    osbtk::osb_client::Object3d root_object3d;
+    osbtk::osb_client::Object3d added_scene3d = root_object3d.add_children(scene3d_children);
     const std::vector<osbtk::sdk::Json>& scene3d_nodes =
-        added_scene3d.at("nodes").array();
+        added_scene3d.value().at("children").array();
     if (scene3d_nodes.size() != 2 ||
         scene3d_nodes[0].at("kind").string() != "sprite" ||
         scene3d_nodes[0].at("sprite").string() != "sb/dot.png" ||
@@ -390,31 +413,29 @@ int main() {
         scene3d_nodes[1].at("children").array()[0].at("sprite").string() != "sb/second.png") {
         return fail("client scene3d add children conversion");
     }
-    osbtk::osb_client::Node3dAddChildrenOptions node3d_children;
+    osbtk::osb_client::Object3dAddChildrenOptions node3d_children;
     node3d_children.children = {generic_sprite};
-    osbtk::osb_client::Node3dModel node3d_root;
-    node3d_root.kind = "group";
-    node3d_children.node = node3d_root;
-    osbtk::sdk::Json added_node3d = osbtk::osb_client::Node3d::add_children(node3d_children);
-    if (added_node3d.at("children").array().size() != 1 ||
-        added_node3d.at("children").array()[0].at("kind").string() != "sprite") {
+    osbtk::osb_client::Object3dModel object3d_root_model;
+    object3d_root_model.kind = "group";
+    osbtk::osb_client::Object3d object3d_root_client(object3d_root_model);
+    osbtk::osb_client::Object3d added_node3d = object3d_root_client.add_children(node3d_children);
+    if (added_node3d.value().at("children").array().size() != 1 ||
+        added_node3d.value().at("children").array()[0].at("kind").string() != "sprite") {
         return fail("client node3d add children conversion");
     }
-    osbtk::osb_client::Node3dAddChildOptions node3d_child;
+    osbtk::osb_client::Object3dAddChildOptions node3d_child;
     node3d_child.child = generic_layer;
-    node3d_child.node = node3d_root;
-    osbtk::sdk::Json added_object3d = osbtk::osb_client::Object3d::add_child(node3d_child);
-    if (added_object3d.at("children").array()[0].at("kind").string() != "group") {
+    osbtk::osb_client::Object3d added_object3d = object3d_root_client.add_child(node3d_child);
+    if (added_object3d.value().at("children").array()[0].at("kind").string() != "group") {
         return fail("client object3d add child conversion");
     }
     osbtk::osb_client::Node3dModel camera_child;
     camera_child.is_camera = true;
-    osbtk::osb_client::Node3dAddChildrenOptions invalid_children;
+    osbtk::osb_client::Object3dAddChildrenOptions invalid_children;
     invalid_children.children = {camera_child};
-    invalid_children.node = node3d_root;
     bool rejected = false;
     try {
-        osbtk::osb_client::Node3d::add_children(invalid_children);
+        object3d_root_client.add_children(invalid_children);
     } catch (const std::runtime_error&) {
         rejected = true;
     }
@@ -422,27 +443,47 @@ int main() {
         return fail("client node3d add children camera rejection");
     }
 
+    osbtk::osb_client::Scene3d scene3d_client;
     osbtk::osb_client::Sprite3dCreateOptions node3d_options;
     node3d_options.texture_path = "sb/3d.png";
     node3d_options.origin = 4;
     node3d_options.additive = true;
-    osbtk::sdk::Json node3d = osbtk::osb_client::Scene3d::create_sprite(node3d_options);
-    if (node3d.find("sprite") == nullptr) {
+    osbtk::osb_client::Sprite3d node3d_client = scene3d_client.create_sprite(node3d_options);
+    if (node3d_client.value().find("sprite") == nullptr) {
         return fail("client scene3d create sprite");
     }
-    if (node3d.at("sprite").string() != "sb/3d.png" || !node3d.at("additive").boolean()) {
+    if (node3d_client.value().at("sprite").string() != "sb/3d.png" ||
+        !node3d_client.value().at("additive").boolean()) {
         return fail("client scene3d create sprite content");
     }
 
-    osbtk::sdk::Json embedded = osbtk::osb_client::Scene3d::generate(
-        {R"({"nodes":[{"sprite":"sb/3d.png","scene2d":{"root":{"children":[{"sprite":{"texturePath":"sb/2d.png","origin":"Centre"}}]}}}],"options":{"endTime":0}})"});
-    const std::vector<osbtk::sdk::Json>& sprites = embedded.at("sprites").array();
+    osbtk::osb_client::Scene3dModel embedded_scene_model;
+    osbtk::osb_client::Node3dModel embedded_3d_node;
+    embedded_3d_node.sprite = "sb/3d.png";
+    osbtk::osb_client::Scene2dModel embedded_2d;
+    osbtk::osb_client::Node2dModel embedded_root;
+    osbtk::osb_client::Node2dModel embedded_sprite_node;
+    osbtk::osb_client::Sprite2dModel embedded_sprite_value;
+    embedded_sprite_value.texture_path = "sb/2d.png";
+    embedded_sprite_value.origin = osbtk::sdk::OsbOrigin::Centre;
+    embedded_sprite_node.sprite = embedded_sprite_value;
+    embedded_root.children = {embedded_sprite_node};
+    embedded_2d.root = embedded_root;
+    embedded_3d_node.scene2d = embedded_2d;
+    embedded_scene_model.nodes = {embedded_3d_node};
+    embedded_scene_model.options = osbtk::osb_client::BakeOptions{};
+    embedded_scene_model.options->end_time = 0.0;
+    osbtk::osb_client::Scene embedded_scene;
+    embedded_scene.scene3d = embedded_scene_model;
+    osbtk::sdk::Json embedded = generator.generate_scene(embedded_scene);
     bool saw3d = false;
     bool saw2d = false;
-    for (const osbtk::sdk::Json& baked_sprite : sprites) {
-        const std::string& baked_path = baked_sprite.at("spritePath").string();
-        saw3d = saw3d || baked_path == "sb/3d.png";
-        saw2d = saw2d || baked_path == "sb/2d.png";
+    for (const osbtk::sdk::Json& baked_layer : embedded.at("layers").array()) {
+        for (const osbtk::sdk::Json& baked_sprite : baked_layer.at("sprites").array()) {
+            const std::string& baked_path = baked_sprite.at("texturePath").string();
+            saw3d = saw3d || baked_path == "sb/3d.png";
+            saw2d = saw2d || baked_path == "sb/2d.png";
+        }
     }
     if (!saw3d || !saw2d) {
         return fail("client scene3d embeds scene2d");

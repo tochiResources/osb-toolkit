@@ -9,6 +9,11 @@ import {
   osbClientResultInfo,
   clear,
   isBindingProperty,
+  isValueTag,
+  valueRequestBinding,
+  valueBindingKeys,
+  runtimeValueTags,
+  ancestorsOf,
   operationSummary,
   optionFor,
   optionsDescription,
@@ -42,6 +47,9 @@ function goType(property: { name: string; property: any; required: boolean }): {
     base = `osb.${refName(inner)!}`;
   } else if (types.includes('array')) {
     base = `[]${goType({ name: property.name, property: inner.items ?? {}, required: true }).type}`;
+    container = true;
+  } else if (inner.additionalProperties) {
+    base = `map[string]${goType({ name: property.name, property: inner.additionalProperties, required: true }).type}`;
     container = true;
   } else {
     switch (types[0]) {
@@ -180,18 +188,51 @@ function goBinding(tag: string, name: string): string {
   return spriteBound ? 'c.layer' : 'c.handle';
 }
 
-function goRequest(tag: string, source: string, contract: Contract): string[] {
+function goBindingModelType(property: { name: string; property: any }): string {
+  const inner =
+    property.property.oneOf?.find((part: any) => part.type !== 'null') ?? property.property;
+  const ref = refName(inner);
+  if (ref) return `osb.${ref}`;
+  if (inner.type === 'string') return 'string';
+  if (inner.type === 'number' || inner.type === 'integer') return 'float64';
+  if (inner.type === 'boolean') return 'bool';
+  return 'map[string]interface{}';
+}
+
+function goRequest(
+  tag: string,
+  source: string,
+  contract: Contract,
+  valueExpr = 'c.value'
+): string[] {
   if (!requestModelGenerated(contract, source)) return ['body := map[string]interface{}{}'];
+  const binding = isValueTag(tag) ? valueRequestBinding(tag, source, contract) : undefined;
+  const bindingKeys = valueBindingKeys(source, contract);
   const properties = allRequestProperties(source, contract);
   const required = properties.filter(property => property.required);
   const optional = properties.filter(property => !property.required);
+  const bindingArg = (property: { name: string; property: any }) => {
+    if (property.name === binding) {
+      return `runtimeBindingValue[${goBindingModelType(property)}](${valueExpr})`;
+    }
+    return `*new(${goBindingModelType(property)})`;
+  };
   const args = required.map(property =>
-    isBindingProperty(property.name, property.property)
-      ? goBinding(tag, property.name)
-      : `options.${pascal(property.name)}`
+    bindingKeys.has(property.name)
+      ? bindingArg(property)
+      : isBindingProperty(property.name, property.property)
+        ? goBinding(tag, property.name)
+        : `options.${pascal(property.name)}`
   );
   const lines = [`body := osb.New${source}(${args.join(', ')})`];
   for (const property of optional) {
+    if (bindingKeys.has(property.name)) {
+      if (property.name !== binding) continue;
+      lines.push(
+        `if ${valueExpr} != nil {\n\t\tbody.Set${pascal(property.name)}(runtimeBindingValue[${goBindingModelType(property)}](${valueExpr}))\n\t}`
+      );
+      continue;
+    }
     if (isBindingProperty(property.name, property.property)) {
       if (property.name === 'layerHandle' && tag !== 'Layer' && tag !== 'Group') continue;
       lines.push(`body.Set${pascal(property.name)}(${goBinding(tag, property.name)})`);
@@ -251,6 +292,10 @@ function goResult(tag: string, name: string, op: Operation): string {
       return `*osb.${info.raw}`;
     case 'modelArray':
       return `[]osb.${info.raw}`;
+    case 'valueClient':
+      return `*${info.raw}`;
+    case 'sceneCameraClient':
+      return 'any';
     default:
       return info.array ? `[]osb.${info.raw}` : `*osb.${info.raw}`;
   }
@@ -443,6 +488,19 @@ const goGeneratorLookupNames = new Set([
   'getCamera',
   'getCamera2d',
   'getCamera3d',
+  'getObject2d',
+  'getObject3d',
+  'getSprite2d',
+  'getSprite3d',
+  'getLine2d',
+  'getLine3d',
+  'getTriangle2d',
+  'getTriangle3d',
+  'getMesh2d',
+  'getMesh3d',
+  'getAnimation2d',
+  'getAnimation3d',
+  'getControlPoint',
 ]);
 
 function goConstants(constants: TagConstant[], receiver: string): string {
@@ -475,8 +533,9 @@ function emitGo(contract: Contract): void {
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
-    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const operations = ownOperations(contract, tag);
     const parent = parentOf(tag);
+    const valueTag = isValueTag(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
@@ -515,6 +574,14 @@ function emitGo(contract: Contract): void {
           if (info.kind === 'groupClient') {
             statements.push(
               `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newGroupFromSession(c.session, handle.Layer, false), resp, nil`
+            );
+          } else if (info.kind === 'valueClient') {
+            statements.push(
+              `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newRuntimeValueClient(c.session, "${info.raw}", value).(*${info.raw}), resp, nil`
+            );
+          } else if (info.kind === 'sceneCameraClient') {
+            statements.push(
+              `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newSceneCameraClient(c.session, value), resp, nil`
             );
           } else {
             statements.push(`return ${call}`);
@@ -582,6 +649,14 @@ function emitGo(contract: Contract): void {
           );
         } else if (info.kind === 'void') {
           statements.push(`_, resp, err := ${call}\n\treturn resp, err`);
+        } else if (info.kind === 'valueClient') {
+          statements.push(
+            `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newRuntimeValueClient(c.session, "${info.raw}", value).(*${info.raw}), resp, nil`
+          );
+        } else if (info.kind === 'sceneCameraClient') {
+          statements.push(
+            `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newSceneCameraClient(c.session, value), resp, nil`
+          );
         } else if (info.kind === 'raw') {
           statements.push(`return ${call}`);
         } else if (info.kind === 'model') {
@@ -626,21 +701,27 @@ function emitGo(contract: Contract): void {
         ? isSample
           ? `\tapi    *osb.SampleService\n\tlayer  int32\n\tsample int32`
           : `\tapi    *osb.${tag}Service\n\tlayer  int32\n\tsprite int32`
-        : `\tapi *osb.${tag}Service`;
+        : valueTag
+          ? `\tapi *osb.${tag}Service\n\tvalue any`
+          : `\tapi *osb.${tag}Service`;
     const baseInit = isLayer
       ? `api: api, session: session, ownsSession: owns, handle: handle`
       : isBound
         ? isSample
           ? `api: api, session: session, ownsSession: owns, layer: layer, sample: sample`
           : `api: api, session: session, ownsSession: owns, layer: layer, sprite: sprite`
-        : `api: api, session: session, ownsSession: owns`;
+        : valueTag
+          ? `api: api, session: session, ownsSession: owns, value: value`
+          : `api: api, session: session, ownsSession: owns`;
     const baseCtorParams = isLayer
       ? `api *osb.${tag}Service, session *osb.ClientSession, owns bool, handle int32`
       : isBound
         ? isSample
           ? `api *osb.SampleService, session *osb.ClientSession, owns bool, layer, sample int32`
           : `api *osb.${tag}Service, session *osb.ClientSession, owns bool, layer, sprite int32`
-        : `api *osb.${tag}Service, session *osb.ClientSession, owns bool`;
+        : valueTag
+          ? `api *osb.${tag}Service, session *osb.ClientSession, owns bool, values ...any`
+          : `api *osb.${tag}Service, session *osb.ClientSession, owns bool`;
     const accessors = isLayer
       ? `// Handle returns the bound ${tag === 'Group' ? 'group' : 'layer'} handle.\nfunc (c *${baseName}) Handle() int32 {\n\treturn c.handle\n}\n\n`
       : isBound && !isAnimation
@@ -667,7 +748,15 @@ function emitGo(contract: Contract): void {
     } else if (isAnimation) {
       baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"\n' : ''}\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n\t*spriteBase\n\tapi *osb.AnimationService\n}\n\nfunc new${className}Base(api *osb.AnimationService, session *osb.ClientSession, owns bool, layer, sprite int32) *${baseName} {\n\treturn &${baseName}{spriteBase: newSpriteBase(session.API.SpriteAPI, session, owns, layer, sprite), api: api}\n}\n\n${methods}\n`;
     } else {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"\n' : ''}\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osb.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
+      const parentField = parent ? `${parent.charAt(0).toLowerCase()}${parent.slice(1)}Base` : '';
+      const parentInit =
+        parent && valueTag
+          ? `\t${parentField}: *new${parent}Base(session.API.${parent}API, session, false, values...),\n`
+          : '';
+      const valuePrelude = valueTag
+        ? `\tvar value any\n\tif len(values) > 0 {\n\t\tvalue = values[0]\n\t}\n`
+        : '';
+      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"\n' : ''}\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${parentField ? `\t${parentField}\n` : ''}${baseFields}\n\tsession     *osb.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n${valuePrelude}\treturn &${baseName}{${parentInit}\t\t${baseInit},\n\t}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
     }
     writeFileSync(join(outDir, `base_${snake(className)}.go`), baseText, 'utf8');
 
@@ -685,14 +774,18 @@ function emitGo(contract: Contract): void {
         ? isSample
           ? `layer, sample int32, owns bool`
           : `layer, sprite int32, owns bool`
-        : `owns bool`;
+        : valueTag
+          ? `owns bool, values ...any`
+          : `owns bool`;
     const baseArgs = isLayer
       ? `session.API.${tag}API, session, owns, handle`
       : isBound
         ? isSample
           ? `session.API.SampleAPI, session, owns, layer, sample`
           : `session.API.${tag}API, session, owns, layer, sprite`
-        : `session.API.${tag}API, session, owns`;
+        : valueTag
+          ? `session.API.${tag}API, session, owns, values...`
+          : `session.API.${tag}API, session, owns`;
     const internalCtor = isRuntime
       ? `func new${className}FromSession(session *osb.ClientSession, ${fromSessionArgs}) *${className} {\n\treturn &${className}{${baseName}: new${className}Base(${baseArgs})}\n}\n`
       : '';
@@ -751,18 +844,51 @@ func New${className}WithSession(session *osb.ClientSession, owns bool) *${classN
 }
 `;
     }
+    const newValueClientBody = `func new${className}WithValueOptions(value any, options ...osbClientOptions.GeneratorOptions) *${className} {\n\tvar resolved osbClientOptions.GeneratorOptions\n\tif len(options) > 0 {\n\t\tresolved = options[0]\n\t}\n\twidth, heightValue := 640.0, 480.0\n\tif resolved.Width != nil {\n\t\twidth = *resolved.Width\n\t}\n\tif resolved.Height != nil {\n\t\theightValue = *resolved.Height\n\t}\n\tsession, _ := osb.NewRuntimeSession(resolved.Configuration, width, heightValue)\n\tif session == nil {\n\t\treturn nil\n\t}\n\treturn new${className}FromSession(session, true, value)\n}`;
+    const valuePublicCtors = valueTag
+      ? `${newValueClientBody}\n\n// New${className} creates a ${className} client bound to a live native runtime.\nfunc New${className}(options ...osbClientOptions.GeneratorOptions) *${className} {\n\treturn new${className}WithValueOptions(nil, options...)\n}\n\n// New${className}WithValue creates a ${className} client bound to a runtime value.\nfunc New${className}WithValue(value any, options ...osbClientOptions.GeneratorOptions) *${className} {\n\treturn new${className}WithValueOptions(value, options...)\n}\n\n// New${className}WithSession creates a ${className} client sharing an existing bridge session.\nfunc New${className}WithSession(session *osb.ClientSession, owns bool, values ...any) *${className} {\n\treturn new${className}FromSession(session, owns, values...)\n}\n`
+      : '';
     const publicImports = !isRuntime
       ? tag === 'Helpers'
         ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n'
         : ''
       : tag === 'Generator'
-        ? '\nimport (\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n\tosbClientOptions "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"\n)\n'
-        : tag === 'Helpers'
-          ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n'
-          : '\nimport (\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n';
+        ? '\nimport (\n\t"encoding/json"\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n\tosbClientOptions "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"\n)\n'
+        : valueTag
+          ? '\nimport (\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n\tosbClientOptions "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"\n)\n'
+          : tag === 'Helpers'
+            ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n'
+            : '\nimport (\n\tosb "github.com/tochiResources/osb-toolkit/packages/go/osb"\n)\n';
     const extraMethods =
       tag === 'Helpers' ? `\n\n${goTypedHelpers().replace(/c\.api\./g, 'c.api().')}` : '';
-    const publicText = `package ${section}\n${publicImports}\n${publicStruct}\n${internalCtor}${publicCtors}// Is${className} reports whether \`value\` is a \`*${className}\` client.\nfunc Is${className}(value any) bool {\n\t_, ok := value.(*${className})\n\treturn ok\n}${extraMethods}\n`;
+    const valueHelpers =
+      tag === 'Generator'
+        ? `\n\nfunc runtimeBindingValue[T any](value any) T {\n\tvar zero T\n\tif value == nil {\n\t\treturn zero\n\t}\n\tif typed, ok := value.(T); ok {\n\t\treturn typed\n\t}\n\traw, err := json.Marshal(value)\n\tif err != nil {\n\t\treturn zero\n\t}\n\t_ = json.Unmarshal(raw, &zero)\n\treturn zero\n}\n\nfunc newRuntimeValueClient(session *osb.ClientSession, tag string, value any) any {\n\tswitch tag {\n${[
+            ...runtimeValueTags,
+          ]
+            .sort()
+            .map(
+              name => `\tcase "${name}":\n\t\treturn new${name}FromSession(session, false, value)`
+            )
+            .join(
+              '\n'
+            )}\n\tdefault:\n\t\treturn nil\n\t}\n}\n\nfunc newSceneCameraClient(session *osb.ClientSession, value any) any {\n\twrapper, ok := value.(*osb.SceneCameraValue)\n\tif !ok || wrapper == nil {\n\t\treturn nil\n\t}\n\tif camera, ok := wrapper.GetCamera2dOk(); ok && camera != nil {\n\t\treturn newCamera2dFromSession(session, false, camera)\n\t}\n\tif camera, ok := wrapper.GetCamera3dOk(); ok && camera != nil {\n\t\treturn newCamera3dFromSession(session, false, camera)\n\t}\n\treturn nil\n}`
+        : '';
+    const isValueTypes = valueTag
+      ? [...new Set([tag, ...runtimeValueTags])].filter(
+          candidate => candidate === tag || ancestorsOf(candidate).includes(tag)
+        )
+      : [tag];
+    const instanceMethod =
+      valueTag && isValueTypes.length > 1
+        ? `func Is${className}(value any) bool {\n\tswitch value.(type) {\n\tcase ${isValueTypes
+            .map(name => `*${name}`)
+            .join(', ')}:\n\t\treturn true\n\tdefault:\n\t\treturn false\n\t}\n}`
+        : `func Is${className}(value any) bool {\n\t_, ok := value.(*${className})\n\treturn ok\n}`;
+    const valueAccessor = valueTag
+      ? `\n\n// Value returns the bound runtime value model.\nfunc (c *${className}) Value() any {\n\treturn c.value\n}`
+      : '';
+    const publicText = `package ${section}\n${publicImports}\n${publicStruct}\n${internalCtor}${publicCtors}${valuePublicCtors}// Is${className} reports whether \`value\` is a \`*${className}\` client.\n${instanceMethod}${valueAccessor}${valueHelpers}${extraMethods}\n`;
     writeFileSync(join(outDir, `client_${snake(className)}.go`), publicText, 'utf8');
   }
 }
@@ -772,8 +898,8 @@ function emitGoClientkit(contract: Contract): void {
   const tags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
   const runtimeBound = runtimeTags(contract);
   const coreTags = tags.filter(tag => tagSection(tag, runtimeBound.has(tag)) === 'core');
-  const coreExtra = coreTags.filter(tag => tag !== 'Core');
-  const hasCore = coreTags.includes('Core');
+  const coreExtra = coreTags.filter(tag => tag !== 'Engine');
+  const hasCore = coreTags.includes('Engine');
   const libraries = tags.filter(tag => tagSection(tag, runtimeBound.has(tag)) === 'libraries');
 
   const fields: string[] = [
@@ -782,7 +908,7 @@ function emitGoClientkit(contract: Contract): void {
     '',
   ];
   if (coreTags.length > 0) {
-    if (hasCore) fields.push('\t// Core is the Core OsbClient.', '\tCore *core.Core');
+    if (hasCore) fields.push('\t// Engine is the Engine OsbClient.', '\tEngine *core.Engine');
     for (const tag of coreExtra)
       fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *core.${tag}`);
     fields.push('');
@@ -792,7 +918,7 @@ function emitGoClientkit(contract: Contract): void {
 
   const inits: string[] = ['\t\tAPI: session.API,'];
   if (coreTags.length > 0) {
-    if (hasCore) inits.push('\t\tCore: new(core.Core),');
+    if (hasCore) inits.push('\t\tEngine: new(core.Engine),');
     for (const tag of coreExtra) inits.push(`\t\t${tag}: new(core.${tag}),`);
   }
   for (const tag of libraries) inits.push(`\t\t${tag}: new(libraries.${tag}),`);

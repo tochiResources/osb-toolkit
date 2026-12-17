@@ -90,6 +90,46 @@ namespace tochiRes.osbTK.Api
         /// <param name="oszImportRequest"></param>
         /// <returns>ApiResponse of OszManifest</returns>
         /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>Node3d</returns>
+        Node3d ParseGltf(ParseBytesRequest parseBytesRequest);
+
+        /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <returns>Node3d</returns>
+        Node3d ParseObj(ParseObjRequest parseObjRequest);
+
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        /// <summary>
         /// Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <remarks>
@@ -149,6 +189,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>Node3d</returns>
+        Node3d ParseStl(ParseBytesRequest parseBytesRequest);
+
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
@@ -245,6 +305,50 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OszManifest)</returns>
         /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse Wavefront OBJ text into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        /// <summary>
         /// Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <remarks>
@@ -310,6 +414,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <remarks>
+        /// Parse binary or text STL mesh data into a 3D mesh node.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
@@ -897,6 +1023,240 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node. Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>Node3d</returns>
+        public Node3d ParseGltf(ParseBytesRequest parseBytesRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _ParseGltfWithHttpInfo(parseBytesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node. Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _ParseGltfWithHttpInfo(ParseBytesRequest parseBytesRequest)
+        {
+            // verify the required parameter 'parseBytesRequest' is set
+            if (parseBytesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseBytesRequest' when calling ParsingAPI->ParseGltf");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = parseBytesRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Parsing.parseGltf", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParseGltf", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node. Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _ParseGltfWithHttpInfoAsync(parseBytesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Parse a glTF binary or text mesh into a 3D mesh node. Parse a glTF binary or text mesh into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _ParseGltfWithHttpInfoAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'parseBytesRequest' is set
+            if (parseBytesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseBytesRequest' when calling ParsingAPI->ParseGltf");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = parseBytesRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Parsing.parseGltf", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParseGltf", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node. Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <returns>Node3d</returns>
+        public Node3d ParseObj(ParseObjRequest parseObjRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _ParseObjWithHttpInfo(parseObjRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node. Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _ParseObjWithHttpInfo(ParseObjRequest parseObjRequest)
+        {
+            // verify the required parameter 'parseObjRequest' is set
+            if (parseObjRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseObjRequest' when calling ParsingAPI->ParseObj");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = parseObjRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Parsing.parseObj", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParseObj", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node. Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _ParseObjWithHttpInfoAsync(parseObjRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Parse Wavefront OBJ text into a 3D mesh node. Parse Wavefront OBJ text into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseObjRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _ParseObjWithHttpInfoAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'parseObjRequest' is set
+            if (parseObjRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseObjRequest' when calling ParsingAPI->ParseObj");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = parseObjRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Parsing.parseObj", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParseObj", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Parse .osb storyboard text into a sprite-count summary. Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1241,6 +1601,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ParseOsuFile", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node. Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>Node3d</returns>
+        public Node3d ParseStl(ParseBytesRequest parseBytesRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _ParseStlWithHttpInfo(parseBytesRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node. Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _ParseStlWithHttpInfo(ParseBytesRequest parseBytesRequest)
+        {
+            // verify the required parameter 'parseBytesRequest' is set
+            if (parseBytesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseBytesRequest' when calling ParsingAPI->ParseStl");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = parseBytesRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Parsing.parseStl", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParseStl", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node. Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _ParseStlWithHttpInfoAsync(parseBytesRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Parse binary or text STL mesh data into a 3D mesh node. Parse binary or text STL mesh data into a 3D mesh node.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="parseBytesRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _ParseStlWithHttpInfoAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'parseBytesRequest' is set
+            if (parseBytesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'parseBytesRequest' when calling ParsingAPI->ParseStl");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = parseBytesRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Parsing.parseStl", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ParseStl", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

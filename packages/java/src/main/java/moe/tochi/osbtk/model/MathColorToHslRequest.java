@@ -171,7 +171,7 @@ public class MathColorToHslRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathColorToHslRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathColorToHslRequest.class) {
          return null; // this class only serializes 'MathColorToHslRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

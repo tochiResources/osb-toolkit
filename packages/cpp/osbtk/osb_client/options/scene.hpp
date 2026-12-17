@@ -10,18 +10,28 @@
 
 namespace osbtk::osb_client {
 
+/// A 2D camera distance query for DOF/LOD sampling.
+struct Camera2dDistanceOptions {
+    /// The distance in world units.
+    double distance = 0.0;
+};
+
 /// A request to sample a 2D camera.
 struct Camera2dStateOptions {
-    /// The camera to sample.
-    Camera2dModel camera = {};
     /// The sample time in milliseconds.
     double time = 0.0;
 };
 
-/// Create an empty 3D camera value of the requested kind.
-struct Camera3dCreateOptions {
-    /// The camera projection (default perspective).
-    std::optional<std::string> kind;
+/// A 2D camera time request.
+struct Camera2dTimeOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A 3D camera distance query for DOF/LOD sampling.
+struct Camera3dDistanceOptions {
+    /// The distance in world units.
+    double distance = 0.0;
 };
 
 /// Linearize a normalized device depth value through the camera's clip planes.
@@ -32,18 +42,14 @@ struct Camera3dLinearizeZOptions {
     double z = 0.0;
 };
 
-/// Evaluate the camera's near/far distance fade opacity at a depth.
-struct Camera3dOpacityAtOptions {
-    /// The sampled camera state.
-    Camera3dState camera = {};
-    /// The projected `w` distance.
-    double distance = 0.0;
-};
-
 /// A request to sample a 3D camera.
 struct Camera3dStateOptions {
-    /// The camera to sample.
-    Camera3dModel camera = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A 3D camera time request.
+struct Camera3dTimeOptions {
     /// The sample time in milliseconds.
     double time = 0.0;
 };
@@ -82,34 +88,6 @@ struct Line3dCreateOptions {
     std::string texture_path = "";
 };
 
-/// A `Line3d.createEx` request (extended line with separate start/end thickness).
-struct Line3dExCreateOptions {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// Cap overlap distance.
-    std::optional<double> cap_overlap;
-    /// Optional cap texture path.
-    std::optional<std::string> cap_sprite;
-    /// Minimum visible edge height.
-    std::optional<double> edge_overlap;
-    /// Optional edge texture path.
-    std::optional<std::string> edge_sprite;
-    /// Whether the end cap is enabled.
-    std::optional<bool> enable_end_cap;
-    /// Whether the start cap is enabled.
-    std::optional<bool> enable_start_cap;
-    /// Initial end thickness multiplier.
-    std::optional<double> end_thickness;
-    /// Whether caps rotate with the line direction.
-    std::optional<bool> oriented_caps;
-    /// The line anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// Initial start thickness multiplier.
-    std::optional<double> start_thickness;
-    /// The body texture path.
-    std::string texture_path = "";
-};
-
 /// Create a 2D mesh node with optional texture, origin and bitmap size.
 struct Mesh2dCreateOptions {
     /// The texture size used for scale conversion.
@@ -128,50 +106,12 @@ struct Mesh3dCreateOptions {
     std::optional<std::string> name;
 };
 
-/// Append a child node, sprite or sprite group to a 2D group node and return the updated node.
-struct Node2dAddChildOptions {
-    /// The child node, storyboard sprite or storyboard layer/group to append.
-    Node2dChild child = {};
-    /// The node to update.
-    Node2dModel node = {};
-};
-
-/// Append several child nodes, sprites and sprite groups to a 2D group node and return the updated node.
-struct Node2dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    std::vector<Node2dChild> children = {};
-    /// The node to update.
-    Node2dModel node = {};
-};
-
 /// Create an empty 2D group node with an optional name and layer.
 struct Node2dCreateOptions {
     /// The target layer: an osu! layer assignment or a storyboard layer handle.
-    std::optional<sdk::OsbLayer> layer;
+    sdk::OsbLayer layer = {};
     /// A label for debugging.
-    std::optional<std::string> name;
-};
-
-/// Return the 2D node subtree's keyframed time span.
-struct Node2dTimeRangeOptions {
-    /// The node to inspect.
-    Node2dModel node = {};
-};
-
-/// Append a child node, sprite or sprite group to a 3D group node and return the updated node.
-struct Node3dAddChildOptions {
-    /// The child node, storyboard sprite or storyboard layer/group to append.
-    Node3dChild child = {};
-    /// The node to update.
-    Node3dModel node = {};
-};
-
-/// Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
-struct Node3dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    std::vector<Node3dChild> children = {};
-    /// The node to update.
-    Node3dModel node = {};
+    std::string name = "";
 };
 
 /// A `Node3d.create` request: an empty group node.
@@ -182,136 +122,198 @@ struct Node3dCreateOptions {
     std::string name = "";
 };
 
-/// Return the 3D node subtree's keyframed time span.
-struct Node3dTimeRangeOptions {
-    /// The node to inspect.
-    Node3dModel node = {};
+/// Update a 2D object's initial state and flags.
+struct Object2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    std::optional<bool> additive;
+    /// The initial anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// The line end channel.
+    std::optional<Channel2d> end;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFace>> faces;
+    /// Whether the object starts horizontally flipped.
+    std::optional<bool> flip_h;
+    /// Whether the object starts vertically flipped.
+    std::optional<bool> flip_v;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Material name to sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The sprite anchor origin.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The triangle point channels.
+    std::optional<std::vector<Channel2d>> points;
+    /// The initial position.
+    std::optional<sdk::Vector2> position;
+    /// The initial rotation in radians.
+    std::optional<double> rotation;
+    /// The initial scale.
+    std::optional<sdk::Vector2> scale;
+    /// The line start channel.
+    std::optional<Channel2d> start;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The line thickness channel.
+    std::optional<Channel2d> thickness;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector2>> vertices;
 };
 
-/// A request to sample a 2D node.
-struct Object2dStateOptions {
-    /// The node to sample.
-    Node2dModel node = {};
-    /// The sample time in milliseconds.
-    double time = 0.0;
+/// Update a 3D object's initial state and flags.
+struct Object3dConfigureOptions {
+    /// Whether the object starts additive.
+    std::optional<bool> additive;
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The initial tint color.
+    std::optional<sdk::Color4> color;
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// The line end keyframes.
+    std::optional<std::vector<Keyframe3>> end;
+    /// Whether the object is excluded from output.
+    std::optional<bool> exclude;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFace>> faces;
+    /// The osu! layer assignment.
+    std::optional<sdk::OsbLayer> layer;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Material name to sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The orientation quaternion.
+    std::optional<sdk::Vector4> orientation;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot.
+    std::optional<sdk::Vector3> pivot;
+    /// The triangle point channels.
+    std::optional<std::vector<std::vector<Keyframe3>>> points;
+    /// The initial position.
+    std::optional<sdk::Vector3> position;
+    /// The initial rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// The independent X rotation.
+    std::optional<double> rotation_x;
+    /// The independent Y rotation.
+    std::optional<double> rotation_y;
+    /// The independent Z rotation.
+    std::optional<double> rotation_z;
+    /// The initial scale.
+    std::optional<sdk::Vector3> scale;
+    /// The line start keyframes.
+    std::optional<std::vector<Keyframe3>> start;
+    /// The texture path.
+    std::optional<std::string> texture_path;
+    /// The line thickness keyframes.
+    std::optional<std::vector<Keyframe1>> thickness;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector3>> vertices;
+    /// The painter's-algorithm depth.
+    std::optional<double> z_depth;
 };
 
-/// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
-struct Object3dRotationFlipOptions {
-    /// Whether to negate the rotation.
-    std::optional<bool> flip;
-    /// The state to update.
-    Object3dState state = {};
-};
-
-/// A request to sample a 3D node.
-struct Object3dStateOptions {
-    /// The node to sample.
-    Node3dModel node = {};
-    /// The sample time in milliseconds.
-    double time = 0.0;
-};
-
-/// A binary STL/GLB parsing request.
-struct ParseBytesOptions {
-    /// The file bytes.
-    std::vector<int> bytes = {};
-    /// Parsing/material options.
-    std::optional<ObjParseOptions> parse_options;
-};
-
-/// A text-based OBJ parsing request.
-struct ParseObjOptions {
-    /// Parsing/material options.
-    std::optional<ObjParseOptions> parse_options;
-    /// The OBJ text.
-    std::string text = "";
-};
-
-/// A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
-struct Scene2dAddChildOptions {
-    /// The scene as JSON.
-    std::string scene_json = "{}";
-    /// The child node as JSON.
-    std::string child_json = "{}";
-};
-
-/// A `Scene2d.addChildren` request: append several children to a scene's root.
-struct Scene2dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    std::vector<Node2dChild> children = {};
-    /// The scene to update.
-    Scene2dModel scene = {};
+/// A generic object lookup request against a scene or the generator runtime.
+struct RuntimeObjectLookupOptions {
+    /// The object index to look up.
+    std::optional<int> index;
+    /// The object name to look up.
+    std::optional<std::string> name;
 };
 
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
 struct Scene2dAddTimelineOptions {
-    /// The scene to update.
-    Scene2dModel scene = {};
     /// The timeline to add.
     TimelineContextModel timeline = {};
 };
 
-/// A `Scene2d.createNode` request: an empty group node.
-struct Scene2dCreateNodeOptions {
-    /// The target layer: an osu! layer assignment or a storyboard layer handle.
-    sdk::OsbLayer layer = {};
-    /// A label for debugging.
-    std::string name = "";
-};
-
-/// A `Scene2d.generate` request: a plain 2D scene.
-struct Scene2dGenerateOptions {
-    /// The 2D scene as JSON.
-    std::string input_json = "{}";
-};
-
-/// A `Scene2d.timeRange` request: read a scene's keyframed span.
-struct Scene2dTimeRangeOptions {
-    /// The scene as JSON.
-    std::string scene_json = "{}";
-};
-
-/// A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
-struct Scene3dAddChildOptions {
-    /// The scene as JSON.
-    std::string scene_json = "{}";
-    /// The child node as JSON.
-    std::string child_json = "{}";
-};
-
-/// A `Scene3d.addChildren` request: append several children to a scene's root list.
-struct Scene3dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    std::vector<Node3dChild> children = {};
-    /// The scene to update.
-    Scene3dModel scene = {};
+/// A 2D scene sampling request.
+struct Scene2dStateOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
 };
 
 /// Wire request for `Scene3d.addTimeline` with its payload fields.
 struct Scene3dAddTimelineOptions {
-    /// The scene to update.
-    Scene3dModel scene = {};
     /// The timeline to add.
     TimelineContextModel timeline = {};
 };
 
-/// A `Scene3d.generate` request: a plain 3D scene.
-struct Scene3dGenerateOptions {
-    /// The 3D scene as JSON.
-    std::string input_json = "{}";
+/// A 3D scene sampling request.
+struct Scene3dStateOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
 };
 
-/// A `Scene3d.timeRange` request: read a scene's keyframed span.
-struct Scene3dTimeRangeOptions {
-    /// The scene as JSON.
-    std::string scene_json = "{}";
+/// A 3D scene camera factory request.
+struct SceneCamera3dCreateOptions {
+    /// An optional camera selection index.
+    std::optional<int> index;
+    /// The 3D projection kind.
+    std::optional<std::string> kind;
+    /// An optional camera name.
+    std::optional<std::string> name;
+};
+
+/// A 2D scene camera factory request.
+struct SceneCameraCreateOptions {
+    /// An optional camera selection index.
+    std::optional<int> index;
+    /// An optional camera name.
+    std::optional<std::string> name;
+};
+
+/// A scene camera lookup request.
+struct SceneCameraLookupOptions {
+    /// The camera index to look up.
+    std::optional<int> index;
+    /// The camera name to look up.
+    std::optional<std::string> name;
 };
 
 /// Create a 2D sprite node value.
 struct Sprite2dCreateOptions {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
+    /// Optional animation frame delay in milliseconds.
+    std::optional<double> frame_delay;
+    /// Optional animation frame count.
+    std::optional<int> frames;
+    /// Optional animation loop mode.
+    std::optional<sdk::OsbLoopType> loop_type;
     /// An optional sprite node name for generator lookups.
     std::optional<std::string> name;
     /// The 2D anchor origin.
@@ -324,6 +326,12 @@ struct Sprite2dCreateOptions {
 struct Sprite3dCreateOptions {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
+    /// Optional animation frame delay in milliseconds.
+    std::optional<double> frame_delay;
+    /// Optional animation frame count.
+    std::optional<int> frames;
+    /// Optional animation loop mode.
+    std::optional<sdk::OsbLoopType> loop_type;
     /// An optional sprite node name for generator lookups.
     std::optional<std::string> name;
     /// The 3D anchor origin id (`0..8`).
@@ -360,24 +368,18 @@ struct Triangle3dCreateOptions {
 struct WorldAddCameraOptions {
     /// The camera to add.
     SceneCameraValue camera = {};
-    /// The world to update.
-    WorldModel world = {};
 };
 
 /// Wire request for `World.addScene` with its payload fields.
 struct WorldAddSceneOptions {
     /// The scene to add.
     Scene scene = {};
-    /// The world to update.
-    WorldModel world = {};
 };
 
 /// Wire request for `World.addTimeline` with its payload fields.
 struct WorldAddTimelineOptions {
     /// The timeline to add.
     TimelineContextModel timeline = {};
-    /// The world to update.
-    WorldModel world = {};
 };
 
 /// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -392,14 +394,14 @@ struct WorldCreateOptions {
     std::optional<std::string> name;
     /// World-root opacity keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe1>> opacity;
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    std::optional<std::vector<Keyframe4>> orientation;
     /// World-root pivot keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe3>> pivot;
     /// World-root position keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe3>> position;
     /// World-root Euler rotation keyframes in radians applied to elements in the world.
     std::optional<std::vector<Keyframe3>> rotation;
-    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-    std::optional<std::vector<Keyframe4>> rotation_quaternion;
     /// World-root X-axis rotation keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe1>> rotation_x;
     /// World-root Y-axis rotation keyframes applied to elements in the world.
@@ -420,30 +422,18 @@ struct WorldCreateOptions {
 struct WorldDistanceOptions {
     /// The distance in world units.
     double distance = 0.0;
-    /// The world to inspect.
-    WorldModel world = {};
 };
 
 /// Wire request for `World.generate` with its payload fields.
 struct WorldGenerateOptions {
     /// The bake options.
     std::optional<BakeOptions> options;
-    /// The world to bake.
-    WorldModel world = {};
-};
-
-/// A world inspection request.
-struct WorldOptions {
-    /// The world to inspect.
-    WorldModel world = {};
 };
 
 /// A world active-selection query at a time.
 struct WorldTimeOptions {
     /// The query time in milliseconds (any time when omitted).
     std::optional<double> time;
-    /// The world to inspect.
-    WorldModel world = {};
 };
 
 } // namespace osbtk::osb_client

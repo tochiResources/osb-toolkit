@@ -479,7 +479,7 @@ public class ControlPoint {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ControlPoint.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ControlPoint.class) {
          return null; // this class only serializes 'ControlPoint' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

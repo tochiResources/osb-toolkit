@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.PixelFormat;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A storyboard-to-video export request.

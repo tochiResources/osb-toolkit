@@ -9,6 +9,7 @@ import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Helpers` base client.

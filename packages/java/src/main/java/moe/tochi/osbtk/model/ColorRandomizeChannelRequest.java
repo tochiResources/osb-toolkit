@@ -302,7 +302,7 @@ public class ColorRandomizeChannelRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ColorRandomizeChannelRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ColorRandomizeChannelRequest.class) {
          return null; // this class only serializes 'ColorRandomizeChannelRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

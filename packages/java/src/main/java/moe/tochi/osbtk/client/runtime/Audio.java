@@ -33,7 +33,7 @@ public abstract class Audio extends moe.tochi.osbtk.client.base.runtime.Audio im
      * @return true when the value is a `Audio` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Audio;
+        return value instanceof moe.tochi.osbtk.client.base.runtime.Audio;
     }
 
 }

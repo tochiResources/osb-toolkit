@@ -48,6 +48,21 @@ func (c easingBase) AmplifyEasing(ctx context.Context, options osbClient.EasingA
 	return value.Value, resp, nil
 }
 
+// ApplyEasing: Evaluate a named easing function at a normalized time in 0..1.
+//
+// ctx: The request context.
+// options: An easing evaluation request.
+//
+// returns: The eased value at `t`
+func (c easingBase) ApplyEasing(ctx context.Context, options osbClient.ApplyEasingOptions) (float64, *http.Response, error) {
+	body := osb.NewApplyEasingRequest(options.Easing, options.T)
+	value, resp, err := c.api().ApplyEasing(ctx).ApplyEasingRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // BezierValue: Evaluate a cubic-bezier easing curve at normalized time t.
 //
 // ctx: The request context.
@@ -108,6 +123,27 @@ func (c easingBase) Call(ctx context.Context, options osbClient.HelperOptions) (
 func (c easingBase) ComposeEasing(ctx context.Context, options osbClient.EasingComposeEasingOptions) (float64, *http.Response, error) {
 	body := osb.NewEasingComposeEasingRequest(options.Inner, options.Outer, options.T)
 	value, resp, err := c.api().ComposeEasing(ctx).EasingComposeEasingRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// EasingValue: Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+//
+// ctx: The request context.
+// options: A named-or-custom easing evaluation request.
+//
+// returns: The eased value at `t` for the named or cubic-bezier easing
+func (c easingBase) EasingValue(ctx context.Context, options osbClient.EasingValueOptions) (float64, *http.Response, error) {
+	body := osb.NewEasingValueRequest(options.T)
+	if options.CubicBezier != nil {
+		body.SetCubicBezier(*options.CubicBezier)
+	}
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	value, resp, err := c.api().EasingValue(ctx).EasingValueRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
 	}

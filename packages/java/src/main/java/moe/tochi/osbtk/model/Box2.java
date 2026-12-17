@@ -201,7 +201,7 @@ public class Box2 {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Box2.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Box2.class) {
          return null; // this class only serializes 'Box2' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

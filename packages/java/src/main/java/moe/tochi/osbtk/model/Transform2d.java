@@ -319,7 +319,7 @@ public class Transform2d {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Transform2d.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Transform2d.class) {
          return null; // this class only serializes 'Transform2d' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

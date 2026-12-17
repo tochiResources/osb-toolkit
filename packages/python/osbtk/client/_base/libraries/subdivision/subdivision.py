@@ -9,7 +9,7 @@ from osbtk.models.api.subdivision.subdivision_request import SubdivisionRequest
 from osbtk.models.api.subdivision.subdivision_result import SubdivisionResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import SubdivisionOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

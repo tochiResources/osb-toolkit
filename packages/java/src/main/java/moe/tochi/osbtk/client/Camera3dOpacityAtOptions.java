@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Camera3dState;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Evaluate the camera's near/far distance fade opacity at a depth.

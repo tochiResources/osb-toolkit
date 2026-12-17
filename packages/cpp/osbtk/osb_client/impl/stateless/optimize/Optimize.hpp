@@ -13,14 +13,14 @@ inline std::string OptimizeBase::export_osb(const ExportOsbOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string OptimizeBase::export_osb(T&& value) {
     ExportOsbOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return export_osb(positional_options);
+    return OptimizeBase::export_osb(positional_options);
 }
 
 inline std::string OptimizeBase::export_osb(std::string text, std::optional<ExportSettings> export_settings) {
     ExportOsbOptions positional_options;
     positional_options.text = text;
     positional_options.export_settings = export_settings;
-    return export_osb(positional_options);
+    return OptimizeBase::export_osb(positional_options);
 }
 
 inline std::string OptimizeBase::export_storyboard(const ExportStoryboardOptions& options) {
@@ -30,14 +30,14 @@ inline std::string OptimizeBase::export_storyboard(const ExportStoryboardOptions
 template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline std::string OptimizeBase::export_storyboard(T&& value) {
     ExportStoryboardOptions positional_options;
     positional_options.storyboard = std::forward<T>(value);
-    return export_storyboard(positional_options);
+    return OptimizeBase::export_storyboard(positional_options);
 }
 
 inline std::string OptimizeBase::export_storyboard(Storyboard storyboard, std::optional<ExportSettings> export_settings) {
     ExportStoryboardOptions positional_options;
     positional_options.storyboard = storyboard;
     positional_options.export_settings = export_settings;
-    return export_storyboard(positional_options);
+    return OptimizeBase::export_storyboard(positional_options);
 }
 
 inline Json OptimizeBase::optimize_osb(const OptimizeRequestOptions& options) {
@@ -60,7 +60,7 @@ inline Json OptimizeBase::optimize_osu(const OptimizeOsuOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json OptimizeBase::optimize_osu(T&& value) {
     OptimizeOsuOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return optimize_osu(positional_options);
+    return OptimizeBase::optimize_osu(positional_options);
 }
 
 inline Json OptimizeBase::optimize_storyboard(const OptimizeStoryboardOptions& options) {
@@ -71,7 +71,7 @@ inline Json OptimizeBase::optimize_storyboard(std::string options, std::string s
     OptimizeStoryboardOptions positional_options;
     positional_options.options_json = options;
     positional_options.storyboard_json = storyboard;
-    return optimize_storyboard(positional_options);
+    return OptimizeBase::optimize_storyboard(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

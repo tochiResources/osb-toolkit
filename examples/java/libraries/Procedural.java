@@ -12,7 +12,7 @@ import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.SpriteProjection;
-import moe.tochi.osbtk.model.SpriteProjectionOneOf2;
+import moe.tochi.osbtk.model.SpriteProjectionGrid;
 import moe.tochi.osbtk.model.Vector2;
 import shared.Examples;
 
@@ -57,9 +57,9 @@ public final class Procedural {
                                                 .build());
                                 SpriteProjection projection =
                                         new SpriteProjection(
-                                                new SpriteProjectionOneOf2()
+                                                new SpriteProjectionGrid()
                                                         .mode(
-                                                                SpriteProjectionOneOf2.ModeEnum
+                                                                SpriteProjectionGrid.ModeEnum
                                                                         .GRID)
                                                         .slicesX(2)
                                                         .slicesY(2));

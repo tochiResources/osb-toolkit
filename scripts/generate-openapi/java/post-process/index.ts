@@ -68,27 +68,27 @@ export function addCommandValueFactories(modelDir: string): void {
   if (!text.includes(marker)) return;
   const factories = `  /** Creates a scalar command endpoint value. */
   public static CommandValue scalar(double value) {
-    return new CommandValue(new BakedValueOneOf().kind(BakedValueOneOf.KindEnum.SCALAR).value(value));
+    return new CommandValue(new CommandValueScalar().kind(CommandValueScalar.KindEnum.SCALAR).value(value));
   }
 
   /** Creates a 2D vector command endpoint value. */
   public static CommandValue vector2(Vector2 value) {
-    return new CommandValue(new BakedValueOneOf1().kind(BakedValueOneOf1.KindEnum.VECTOR2).value(value));
+    return new CommandValue(new CommandValueVector2().kind(CommandValueVector2.KindEnum.VECTOR2).value(value));
   }
 
   /** Creates a color command endpoint value. */
   public static CommandValue color(Color4 value) {
-    return new CommandValue(new CommandValueOneOf().kind(CommandValueOneOf.KindEnum.COLOR).value(value));
+    return new CommandValue(new CommandValueColor().kind(CommandValueColor.KindEnum.COLOR).value(value));
   }
 
   /** Creates a parameter command endpoint value. */
   public static CommandValue parameter(ParameterValue value) {
-    return new CommandValue(new CommandValueOneOf1().kind(CommandValueOneOf1.KindEnum.PARAMETER).value(value));
+    return new CommandValue(new CommandValueParameter().kind(CommandValueParameter.KindEnum.PARAMETER).value(value));
   }
 
   /** Creates an absent command endpoint value. */
   public static CommandValue none() {
-    return new CommandValue(new CommandValueOneOf2().kind(CommandValueOneOf2.KindEnum.NONE));
+    return new CommandValue(new CommandValueNone().kind(CommandValueNone.KindEnum.NONE));
   }
 
 `;

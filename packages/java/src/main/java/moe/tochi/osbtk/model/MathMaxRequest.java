@@ -196,7 +196,7 @@ public class MathMaxRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMaxRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMaxRequest.class) {
          return null; // this class only serializes 'MathMaxRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

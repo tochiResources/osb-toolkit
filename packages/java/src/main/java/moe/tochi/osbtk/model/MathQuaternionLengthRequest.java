@@ -171,7 +171,7 @@ public class MathQuaternionLengthRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathQuaternionLengthRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathQuaternionLengthRequest.class) {
          return null; // this class only serializes 'MathQuaternionLengthRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

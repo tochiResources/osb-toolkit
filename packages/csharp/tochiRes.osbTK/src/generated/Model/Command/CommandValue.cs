@@ -38,10 +38,10 @@ namespace tochiRes.osbTK.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandValue" /> class
-        /// with the <see cref="BakedValueOneOf" /> class
+        /// with the <see cref="CommandValueScalar" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of BakedValueOneOf.</param>
-        public CommandValue(BakedValueOneOf actualInstance)
+        /// <param name="actualInstance">An instance of CommandValueScalar.</param>
+        public CommandValue(CommandValueScalar actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -50,10 +50,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandValue" /> class
-        /// with the <see cref="BakedValueOneOf1" /> class
+        /// with the <see cref="CommandValueVector2" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of BakedValueOneOf1.</param>
-        public CommandValue(BakedValueOneOf1 actualInstance)
+        /// <param name="actualInstance">An instance of CommandValueVector2.</param>
+        public CommandValue(CommandValueVector2 actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -62,10 +62,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandValue" /> class
-        /// with the <see cref="CommandValueOneOf" /> class
+        /// with the <see cref="CommandValueColor" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of CommandValueOneOf.</param>
-        public CommandValue(CommandValueOneOf actualInstance)
+        /// <param name="actualInstance">An instance of CommandValueColor.</param>
+        public CommandValue(CommandValueColor actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -74,10 +74,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandValue" /> class
-        /// with the <see cref="CommandValueOneOf1" /> class
+        /// with the <see cref="CommandValueParameter" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of CommandValueOneOf1.</param>
-        public CommandValue(CommandValueOneOf1 actualInstance)
+        /// <param name="actualInstance">An instance of CommandValueParameter.</param>
+        public CommandValue(CommandValueParameter actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -86,10 +86,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="CommandValue" /> class
-        /// with the <see cref="CommandValueOneOf2" /> class
+        /// with the <see cref="CommandValueNone" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of CommandValueOneOf2.</param>
-        public CommandValue(CommandValueOneOf2 actualInstance)
+        /// <param name="actualInstance">An instance of CommandValueNone.</param>
+        public CommandValue(CommandValueNone actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -110,81 +110,81 @@ namespace tochiRes.osbTK.Model
             }
             set
             {
-                if (value.GetType() == typeof(BakedValueOneOf) || value is BakedValueOneOf)
+                if (value.GetType() == typeof(CommandValueColor) || value is CommandValueColor)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(BakedValueOneOf1) || value is BakedValueOneOf1)
+                else if (value.GetType() == typeof(CommandValueNone) || value is CommandValueNone)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(CommandValueOneOf) || value is CommandValueOneOf)
+                else if (value.GetType() == typeof(CommandValueParameter) || value is CommandValueParameter)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(CommandValueOneOf1) || value is CommandValueOneOf1)
+                else if (value.GetType() == typeof(CommandValueScalar) || value is CommandValueScalar)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(CommandValueOneOf2) || value is CommandValueOneOf2)
+                else if (value.GetType() == typeof(CommandValueVector2) || value is CommandValueVector2)
                 {
                     this._actualInstance = value;
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2");
                 }
             }
         }
 
         /// <summary>
-        /// Get the actual instance of `BakedValueOneOf`. If the actual instance is not `BakedValueOneOf`,
+        /// Get the actual instance of `CommandValueScalar`. If the actual instance is not `CommandValueScalar`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of BakedValueOneOf</returns>
-        public BakedValueOneOf GetBakedValueOneOf()
+        /// <returns>An instance of CommandValueScalar</returns>
+        public CommandValueScalar GetCommandValueScalar()
         {
-            return (BakedValueOneOf)this.ActualInstance;
+            return (CommandValueScalar)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `BakedValueOneOf1`. If the actual instance is not `BakedValueOneOf1`,
+        /// Get the actual instance of `CommandValueVector2`. If the actual instance is not `CommandValueVector2`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of BakedValueOneOf1</returns>
-        public BakedValueOneOf1 GetBakedValueOneOf1()
+        /// <returns>An instance of CommandValueVector2</returns>
+        public CommandValueVector2 GetCommandValueVector2()
         {
-            return (BakedValueOneOf1)this.ActualInstance;
+            return (CommandValueVector2)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `CommandValueOneOf`. If the actual instance is not `CommandValueOneOf`,
+        /// Get the actual instance of `CommandValueColor`. If the actual instance is not `CommandValueColor`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of CommandValueOneOf</returns>
-        public CommandValueOneOf GetCommandValueOneOf()
+        /// <returns>An instance of CommandValueColor</returns>
+        public CommandValueColor GetCommandValueColor()
         {
-            return (CommandValueOneOf)this.ActualInstance;
+            return (CommandValueColor)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `CommandValueOneOf1`. If the actual instance is not `CommandValueOneOf1`,
+        /// Get the actual instance of `CommandValueParameter`. If the actual instance is not `CommandValueParameter`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of CommandValueOneOf1</returns>
-        public CommandValueOneOf1 GetCommandValueOneOf1()
+        /// <returns>An instance of CommandValueParameter</returns>
+        public CommandValueParameter GetCommandValueParameter()
         {
-            return (CommandValueOneOf1)this.ActualInstance;
+            return (CommandValueParameter)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `CommandValueOneOf2`. If the actual instance is not `CommandValueOneOf2`,
+        /// Get the actual instance of `CommandValueNone`. If the actual instance is not `CommandValueNone`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of CommandValueOneOf2</returns>
-        public CommandValueOneOf2 GetCommandValueOneOf2()
+        /// <returns>An instance of CommandValueNone</returns>
+        public CommandValueNone GetCommandValueNone()
         {
-            return (CommandValueOneOf2)this.ActualInstance;
+            return (CommandValueNone)this.ActualInstance;
         }
 
         /// <summary>
@@ -228,101 +228,101 @@ namespace tochiRes.osbTK.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueOneOf).GetProperty("AdditionalProperties") == null)
+                if (typeof(CommandValueColor).GetProperty("AdditionalProperties") == null)
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<BakedValueOneOf>(jsonString, CommandValue.SerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueColor>(jsonString, CommandValue.SerializerSettings));
                 }
                 else
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<BakedValueOneOf>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueColor>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("BakedValueOneOf");
+                matchedTypes.Add("CommandValueColor");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueOneOf: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueColor: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueOneOf1).GetProperty("AdditionalProperties") == null)
+                if (typeof(CommandValueNone).GetProperty("AdditionalProperties") == null)
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<BakedValueOneOf1>(jsonString, CommandValue.SerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueNone>(jsonString, CommandValue.SerializerSettings));
                 }
                 else
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<BakedValueOneOf1>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueNone>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("BakedValueOneOf1");
+                matchedTypes.Add("CommandValueNone");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueOneOf1: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueNone: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueOneOf).GetProperty("AdditionalProperties") == null)
+                if (typeof(CommandValueParameter).GetProperty("AdditionalProperties") == null)
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueOneOf>(jsonString, CommandValue.SerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueParameter>(jsonString, CommandValue.SerializerSettings));
                 }
                 else
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueOneOf>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueParameter>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("CommandValueOneOf");
+                matchedTypes.Add("CommandValueParameter");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueOneOf: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueParameter: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueOneOf1).GetProperty("AdditionalProperties") == null)
+                if (typeof(CommandValueScalar).GetProperty("AdditionalProperties") == null)
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueOneOf1>(jsonString, CommandValue.SerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueScalar>(jsonString, CommandValue.SerializerSettings));
                 }
                 else
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueOneOf1>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueScalar>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("CommandValueOneOf1");
+                matchedTypes.Add("CommandValueScalar");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueOneOf1: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueScalar: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(CommandValueOneOf2).GetProperty("AdditionalProperties") == null)
+                if (typeof(CommandValueVector2).GetProperty("AdditionalProperties") == null)
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueOneOf2>(jsonString, CommandValue.SerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueVector2>(jsonString, CommandValue.SerializerSettings));
                 }
                 else
                 {
-                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueOneOf2>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
+                    newCommandValue = new CommandValue(JsonConvert.DeserializeObject<CommandValueVector2>(jsonString, CommandValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("CommandValueOneOf2");
+                matchedTypes.Add("CommandValueVector2");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueOneOf2: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into CommandValueVector2: {1}", jsonString, exception.ToString()));
             }
 
             if (match == 0)

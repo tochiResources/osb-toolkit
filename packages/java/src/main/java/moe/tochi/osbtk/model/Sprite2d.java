@@ -23,6 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
+import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -65,6 +66,21 @@ public class Sprite2d {
   @SerializedName(SERIALIZED_NAME_COMMANDS)
   @javax.annotation.Nullable
   private List<StoryboardCommand> commands = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_FRAME_DELAY = "frameDelay";
+  @SerializedName(SERIALIZED_NAME_FRAME_DELAY)
+  @javax.annotation.Nullable
+  private Double frameDelay;
+
+  public static final String SERIALIZED_NAME_FRAMES = "frames";
+  @SerializedName(SERIALIZED_NAME_FRAMES)
+  @javax.annotation.Nullable
+  private Integer frames;
+
+  public static final String SERIALIZED_NAME_LOOP_TYPE = "loopType";
+  @SerializedName(SERIALIZED_NAME_LOOP_TYPE)
+  @javax.annotation.Nullable
+  private OsbLoopType loopType;
 
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
   @SerializedName(SERIALIZED_NAME_ORIGIN)
@@ -136,6 +152,63 @@ public class Sprite2d {
   }
 
 
+  public Sprite2d frameDelay(@javax.annotation.Nullable Double frameDelay) {
+    this.frameDelay = frameDelay;
+    return this;
+  }
+
+  /**
+   * Delay between animation frames in milliseconds.
+   * @return frameDelay
+   */
+  @javax.annotation.Nullable
+  public Double getFrameDelay() {
+    return frameDelay;
+  }
+
+  public void setFrameDelay(@javax.annotation.Nullable Double frameDelay) {
+    this.frameDelay = frameDelay;
+  }
+
+
+  public Sprite2d frames(@javax.annotation.Nullable Integer frames) {
+    this.frames = frames;
+    return this;
+  }
+
+  /**
+   * The number of animation frames, when this sprite is animated.
+   * @return frames
+   */
+  @javax.annotation.Nullable
+  public Integer getFrames() {
+    return frames;
+  }
+
+  public void setFrames(@javax.annotation.Nullable Integer frames) {
+    this.frames = frames;
+  }
+
+
+  public Sprite2d loopType(@javax.annotation.Nullable OsbLoopType loopType) {
+    this.loopType = loopType;
+    return this;
+  }
+
+  /**
+   * How the animation loops.
+   * @return loopType
+   */
+  @javax.annotation.Nullable
+  public OsbLoopType getLoopType() {
+    return loopType;
+  }
+
+  public void setLoopType(@javax.annotation.Nullable OsbLoopType loopType) {
+    this.loopType = loopType;
+  }
+
+
   public Sprite2d origin(@javax.annotation.Nonnull OsbOrigin origin) {
     this.origin = origin;
     return this;
@@ -186,6 +259,9 @@ public class Sprite2d {
     Sprite2d sprite2d = (Sprite2d) o;
     return Objects.equals(this.additive, sprite2d.additive) &&
         Objects.equals(this.commands, sprite2d.commands) &&
+        Objects.equals(this.frameDelay, sprite2d.frameDelay) &&
+        Objects.equals(this.frames, sprite2d.frames) &&
+        Objects.equals(this.loopType, sprite2d.loopType) &&
         Objects.equals(this.origin, sprite2d.origin) &&
         Objects.equals(this.texturePath, sprite2d.texturePath);
   }
@@ -196,7 +272,7 @@ public class Sprite2d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, commands, origin, texturePath);
+    return Objects.hash(additive, commands, frameDelay, frames, loopType, origin, texturePath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -212,6 +288,9 @@ public class Sprite2d {
     sb.append("class Sprite2d {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    commands: ").append(toIndentedString(commands)).append("\n");
+    sb.append("    frameDelay: ").append(toIndentedString(frameDelay)).append("\n");
+    sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
+    sb.append("    loopType: ").append(toIndentedString(loopType)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
     sb.append("}");
@@ -232,7 +311,7 @@ public class Sprite2d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "commands", "origin", "texturePath"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "commands", "frameDelay", "frames", "loopType", "origin", "texturePath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("origin", "texturePath"));
@@ -280,6 +359,10 @@ public class Sprite2d {
           };
         }
       }
+      // validate the optional field `loopType`
+      if (jsonObj.get("loopType") != null && !jsonObj.get("loopType").isJsonNull()) {
+        OsbLoopType.validateJsonElement(jsonObj.get("loopType"));
+      }
       // validate the required field `origin`
       OsbOrigin.validateJsonElement(jsonObj.get("origin"));
       if (!jsonObj.get("texturePath").isJsonPrimitive()) {
@@ -291,7 +374,7 @@ public class Sprite2d {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Sprite2d.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Sprite2d.class) {
          return null; // this class only serializes 'Sprite2d' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

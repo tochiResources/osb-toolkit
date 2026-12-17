@@ -67,33 +67,7 @@ pub struct ParseBytesRequest {
 /// The parsed mesh as a 3D mesh node ready to add to a scene.
 pub type ParsedMeshResult = Node3d;
 
-/// The sampled camera values needed by the orientation/subdivision algorithms.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Camera3dState {
-    /// The camera view-projection matrix.
-    pub view_projection: Matrix4,
-    /// The camera aspect ratio.
-    pub aspect_ratio: f64,
-    /// The focus distance.
-    pub focus_distance: f64,
-    /// Screen pixels per world unit.
-    pub resolution_scale: f64,
-    /// Near clip.
-    pub near_clip: f64,
-    /// Near fade.
-    pub near_fade: f64,
-    /// Far fade.
-    pub far_fade: f64,
-    /// Far clip.
-    pub far_clip: f64,
-    /// DOF focus.
-    pub dof_focus: f64,
-    /// DOF range.
-    pub dof_range: f64,
-    /// DOF max blur.
-    pub dof_max_blur: f64,
-}
+pub use crate::runtime_objects::Camera3dState;
 
 /// The projected sprite context used by subdivision and orientation.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]

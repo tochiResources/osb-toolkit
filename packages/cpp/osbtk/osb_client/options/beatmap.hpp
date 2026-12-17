@@ -10,24 +10,34 @@
 
 namespace osbtk::osb_client {
 
+/// A beatmap update request.
+struct BeatmapConfigureOptions {
+    /// The map artist.
+    std::optional<std::string> artist;
+    /// The audio filename.
+    std::optional<std::string> audio_filename;
+    /// The map creator.
+    std::optional<std::string> creator;
+    /// The map title.
+    std::optional<std::string> title;
+    /// The difficulty name.
+    std::optional<std::string> version;
+};
+
 /// A timing query against a beatmap model.
 struct BeatmapTimeOptions {
-    /// The beatmap model whose timing is queried.
-    BeatmapModel beatmap = {};
     /// The query time in milliseconds.
     double time = 0.0;
 };
 
-/// A request that carries a beatmap model for property inspection.
-struct BeatmapValueOptions {
-    /// The beatmap model.
-    BeatmapModel beatmap = {};
-};
-
-/// A property query against a control point.
-struct ControlPointValueOptions {
-    /// The control point whose properties are queried.
-    ControlPointModel control_point = {};
+/// A control-point update request.
+struct ControlPointConfigureOptions {
+    /// Whether kiai time is active.
+    std::optional<bool> is_kiai;
+    /// The point's start time in milliseconds.
+    std::optional<double> time;
+    /// The default sample volume.
+    std::optional<double> volume;
 };
 
 /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
@@ -44,8 +54,6 @@ struct DifficultyRangeOptions {
 
 /// A stateless `Beatmap.timingTicks` request.
 struct TimingTickOptions {
-    /// The beatmap model.
-    BeatmapModel beatmap = {};
     /// The range end time in milliseconds.
     double end_time = 0.0;
     /// The subdivision count per beat (for example `4` for quarter beats).

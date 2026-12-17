@@ -49,10 +49,11 @@ pub enum CommandValue {
 }
 
 /// The kind of a storyboard command.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub enum StoryboardCommandKind {
     /// A move.
+    #[default]
     Move,
     /// A horizontal move.
     MoveX,

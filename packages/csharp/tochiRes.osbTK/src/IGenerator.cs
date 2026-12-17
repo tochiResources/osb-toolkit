@@ -29,13 +29,13 @@ public interface IGenerator : IDisposable
     Client.Runtime.Layer GetLayer(Client.LayerHandleOptions options);
 
     /// <summary>Finds the generator runtime's world.</summary>
-    World GetWorld();
+    Client.Runtime.World GetWorld();
 
     /// <summary>Finds the generator runtime's world by index.</summary>
-    World GetWorld(int index);
+    Client.Runtime.World GetWorld(int index);
 
     /// <summary>Finds the generator runtime's world by name.</summary>
-    World GetWorld(string name);
+    Client.Runtime.World GetWorld(string name);
 
     /// <summary>Finds a storyboard group by index.</summary>
     Client.Runtime.Group GetGroup(int index);
@@ -44,46 +44,46 @@ public interface IGenerator : IDisposable
     Client.Runtime.Group GetGroup(string name);
 
     /// <summary>Finds a generator or scene node by index.</summary>
-    Node3d GetNode(int index);
+    Client.Runtime.Node3d GetNode(int index);
 
     /// <summary>Finds a generator or scene node by name.</summary>
-    Node3d GetNode(string name);
+    Client.Runtime.Node3d GetNode(string name);
 
     /// <summary>Finds a 2D generator or scene node by index.</summary>
-    Node2d GetNode2d(int index);
+    Client.Runtime.Node2d GetNode2d(int index);
 
     /// <summary>Finds a 2D generator or scene node by name.</summary>
-    Node2d GetNode2d(string name);
+    Client.Runtime.Node2d GetNode2d(string name);
 
     /// <summary>Finds a 3D generator or scene node by index.</summary>
-    Node3d GetNode3d(int index);
+    Client.Runtime.Node3d GetNode3d(int index);
 
     /// <summary>Finds a 3D generator or scene node by name.</summary>
-    Node3d GetNode3d(string name);
+    Client.Runtime.Node3d GetNode3d(string name);
 
     /// <summary>Finds a generator scene by index.</summary>
-    Scene GetScene(int index);
+    Client.Runtime.Scene2d GetScene(int index);
 
     /// <summary>Finds a generator scene by name.</summary>
-    Scene GetScene(string name);
+    Client.Runtime.Scene2d GetScene(string name);
 
     /// <summary>Finds a generator or scene camera by index.</summary>
-    SceneCameraValue GetCamera(int index);
+    object GetCamera(int index);
 
     /// <summary>Finds a generator or scene camera by name.</summary>
-    SceneCameraValue GetCamera(string name);
+    object GetCamera(string name);
 
     /// <summary>Finds a 2D camera by index.</summary>
-    Camera2d GetCamera2d(int index);
+    Client.Runtime.Camera2d GetCamera2d(int index);
 
     /// <summary>Finds a 2D camera by name.</summary>
-    Camera2d GetCamera2d(string name);
+    Client.Runtime.Camera2d GetCamera2d(string name);
 
     /// <summary>Finds a 3D camera by index.</summary>
-    Camera3d GetCamera3d(int index);
+    Client.Runtime.Camera3d GetCamera3d(int index);
 
     /// <summary>Finds a 3D camera by name.</summary>
-    Camera3d GetCamera3d(string name);
+    Client.Runtime.Camera3d GetCamera3d(string name);
 
     /// <summary>The loaded audio duration in milliseconds.</summary>
     double AudioDuration();

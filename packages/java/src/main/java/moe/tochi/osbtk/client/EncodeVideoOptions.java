@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.PixelFormat;
 import moe.tochi.osbtk.model.VideoCodec;
 import java.util.List;
+import java.util.Map;
 
 /**
  * An image-sequence encoding request (frames -> video).

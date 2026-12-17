@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.scene.node3d_child import Node3dChild
+from osbtk.models.storyboard.node3d_child import Node3dChild
 from osbtk.models.scene.scene3d import Scene3d
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,7 +27,7 @@ from pydantic_core import to_jsonable_python
 
 from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
 from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
-from osbtk.models.scene.node3d import Node3d
+from osbtk.models.storyboard.node3d import Node3d
 _MODEL_FIELD_UNSET: Any = object()
 
 

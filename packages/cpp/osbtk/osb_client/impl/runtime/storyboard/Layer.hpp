@@ -13,7 +13,7 @@ inline void LayerBase::add_index(const GroupAddIndexOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline void LayerBase::add_index(T&& value) {
     GroupAddIndexOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    add_index(positional_options);
+    LayerBase::add_index(positional_options);
 }
 
 inline void LayerBase::change_position(const GroupChangePositionOptions& options) {
@@ -23,7 +23,7 @@ inline void LayerBase::change_position(const GroupChangePositionOptions& options
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline void LayerBase::change_position(T&& value) {
     GroupChangePositionOptions positional_options;
     positional_options.osb_layer = std::forward<T>(value);
-    change_position(positional_options);
+    LayerBase::change_position(positional_options);
 }
 
 inline Animation LayerBase::create_animation(const CreateAnimationOptions& options) {
@@ -49,7 +49,7 @@ inline Animation LayerBase::create_animation(std::string path, int frames, doubl
     positional_options.loop_type = loop_type;
     positional_options.origin = origin;
     positional_options.position = position;
-    return create_animation(positional_options);
+    return LayerBase::create_animation(positional_options);
 }
 
 inline Animation LayerBase::create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer) {
@@ -61,7 +61,7 @@ inline Animation LayerBase::create_animation(std::string path, int frames, doubl
     positional_options.origin = origin;
     positional_options.position = position;
     positional_options.layer = layer;
-    return create_animation(positional_options);
+    return LayerBase::create_animation(positional_options);
 }
 
 inline Group LayerBase::create_group() {
@@ -86,7 +86,7 @@ inline Sample LayerBase::create_sample(std::string path, double time) {
     CreateSampleOptions positional_options;
     positional_options.path = path;
     positional_options.time = time;
-    return create_sample(positional_options);
+    return LayerBase::create_sample(positional_options);
 }
 
 inline Sample LayerBase::create_sample(std::string path, double time, double volume) {
@@ -94,7 +94,7 @@ inline Sample LayerBase::create_sample(std::string path, double time, double vol
     positional_options.path = path;
     positional_options.time = time;
     positional_options.volume = volume;
-    return create_sample(positional_options);
+    return LayerBase::create_sample(positional_options);
 }
 
 inline Sample LayerBase::create_sample(std::string path, double time, double volume, std::string layer) {
@@ -103,7 +103,7 @@ inline Sample LayerBase::create_sample(std::string path, double time, double vol
     positional_options.time = time;
     positional_options.volume = volume;
     positional_options.layer = layer;
-    return create_sample(positional_options);
+    return LayerBase::create_sample(positional_options);
 }
 
 inline Sprite LayerBase::create_sprite(const CreateSpriteOptions& options) {
@@ -122,7 +122,7 @@ inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin) 
     CreateSpriteOptions positional_options;
     positional_options.path = path;
     positional_options.origin = origin;
-    return create_sprite(positional_options);
+    return LayerBase::create_sprite(positional_options);
 }
 
 inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position) {
@@ -130,7 +130,7 @@ inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     positional_options.path = path;
     positional_options.origin = origin;
     positional_options.position = position;
-    return create_sprite(positional_options);
+    return LayerBase::create_sprite(positional_options);
 }
 
 inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer) {
@@ -139,7 +139,7 @@ inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     positional_options.origin = origin;
     positional_options.position = position;
     positional_options.layer = layer;
-    return create_sprite(positional_options);
+    return LayerBase::create_sprite(positional_options);
 }
 
 inline int LayerBase::discard() {
@@ -173,7 +173,7 @@ inline void LayerBase::reverse_depth(const GroupReverseDepthOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void LayerBase::reverse_depth(T&& value) {
     GroupReverseDepthOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    reverse_depth(positional_options);
+    LayerBase::reverse_depth(positional_options);
 }
 
 inline Json LayerBase::samples() {

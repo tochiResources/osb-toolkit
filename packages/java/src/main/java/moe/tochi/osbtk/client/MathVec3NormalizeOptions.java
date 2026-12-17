@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Vector3;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Normalize a 3D vector to unit length.

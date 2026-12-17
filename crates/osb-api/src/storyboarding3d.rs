@@ -126,7 +126,7 @@ pub struct TransformTimeline3d {
     pub rotation_z: Timeline,
     /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
     #[serde(default)]
-    pub rotation_quaternion: Timeline,
+    pub orientation: Timeline,
     /// Pivot offset over time.
     #[serde(default)]
     pub pivot: Timeline,
@@ -191,7 +191,7 @@ pub struct Node3d {
     pub rotation_z: Vec<Keyframe1>,
     /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
     #[serde(default)]
-    pub rotation_quaternion: Vec<Keyframe4>,
+    pub orientation: Vec<Keyframe4>,
     /// The local pivot rotation/scale act about.
     #[serde(default)]
     pub pivot: Vec<Keyframe3>,

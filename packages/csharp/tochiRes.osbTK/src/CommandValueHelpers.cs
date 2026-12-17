@@ -9,23 +9,23 @@ public partial class CommandValue
 {
     /// <summary>Creates a scalar command value.</summary>
     public static CommandValue FromScalar(double value) =>
-        new(new BakedValueOneOf(BakedValueOneOf.KindEnum.Scalar, value));
+        new(new CommandValueScalar(CommandValueScalar.KindEnum.Scalar, value));
 
     /// <summary>Creates a 2D vector command value.</summary>
     public static CommandValue FromVector2(Vector2 value) =>
-        new(new BakedValueOneOf1(BakedValueOneOf1.KindEnum.Vector2, value));
+        new(new CommandValueVector2(CommandValueVector2.KindEnum.Vector2, value));
 
     /// <summary>Creates a color command value.</summary>
     public static CommandValue FromColor(Color4 value) =>
-        new(new CommandValueOneOf(CommandValueOneOf.KindEnum.Color, value));
+        new(new CommandValueColor(CommandValueColor.KindEnum.Color, value));
 
     /// <summary>Creates a parameter command value.</summary>
     public static CommandValue FromParameter(ParameterValue value) =>
-        new(new CommandValueOneOf1(CommandValueOneOf1.KindEnum.Parameter, value));
+        new(new CommandValueParameter(CommandValueParameter.KindEnum.Parameter, value));
 
     /// <summary>Creates an absent command value.</summary>
     public static CommandValue None() =>
-        new(new CommandValueOneOf2(CommandValueOneOf2.KindEnum.None));
+        new(new CommandValueNone(CommandValueNone.KindEnum.None));
 
     /// <summary>Converts a scalar into a command value.</summary>
     public static implicit operator CommandValue(double value) => FromScalar(value);

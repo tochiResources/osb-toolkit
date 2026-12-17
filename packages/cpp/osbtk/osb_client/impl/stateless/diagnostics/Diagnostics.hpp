@@ -13,7 +13,7 @@ inline Json DiagnosticsBase::diagnose_beatmap(const DiagnoseBeatmapOptions& opti
 template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json DiagnosticsBase::diagnose_beatmap(T&& value) {
     DiagnoseBeatmapOptions positional_options;
     positional_options.beatmap = std::forward<T>(value);
-    return diagnose_beatmap(positional_options);
+    return DiagnosticsBase::diagnose_beatmap(positional_options);
 }
 
 inline Json DiagnosticsBase::diagnose_osb(const TextRequestOptions& options) {
@@ -23,7 +23,7 @@ inline Json DiagnosticsBase::diagnose_osb(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json DiagnosticsBase::diagnose_osb(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return diagnose_osb(positional_options);
+    return DiagnosticsBase::diagnose_osb(positional_options);
 }
 
 inline Json DiagnosticsBase::diagnose_osu(const TextRequestOptions& options) {
@@ -33,7 +33,7 @@ inline Json DiagnosticsBase::diagnose_osu(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json DiagnosticsBase::diagnose_osu(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return diagnose_osu(positional_options);
+    return DiagnosticsBase::diagnose_osu(positional_options);
 }
 
 inline Json DiagnosticsBase::diagnose_storyboard(const DiagnoseStoryboardOptions& options) {
@@ -43,7 +43,7 @@ inline Json DiagnosticsBase::diagnose_storyboard(const DiagnoseStoryboardOptions
 template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int>> inline Json DiagnosticsBase::diagnose_storyboard(T&& value) {
     DiagnoseStoryboardOptions positional_options;
     positional_options.storyboard = std::forward<T>(value);
-    return diagnose_storyboard(positional_options);
+    return DiagnosticsBase::diagnose_storyboard(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

@@ -14,95 +14,166 @@
 
 import * as runtime from '../../runtime';
 import {
-    type BakedStoryboard,
-    BakedStoryboardFromJSON,
-    BakedStoryboardToJSON,
-} from '../../models/scene/BakedStoryboard';
+    type Camera2d,
+    Camera2dFromJSON,
+    Camera2dToJSON,
+} from '../../models/scene/Camera2d';
+import {
+    type Camera3d,
+    Camera3dFromJSON,
+    Camera3dToJSON,
+} from '../../models/scene/Camera3d';
+import {
+    type ColorResult,
+    ColorResultFromJSON,
+    ColorResultToJSON,
+} from '../../models/api/color/ColorResult';
 import {
     type Line3dCreateRequest,
     Line3dCreateRequestFromJSON,
     Line3dCreateRequestToJSON,
-} from '../../models/api/scene/Line3dCreateRequest';
+} from '../../models/api/storyboard/Line3dCreateRequest';
 import {
     type Mesh3dCreateRequest,
     Mesh3dCreateRequestFromJSON,
     Mesh3dCreateRequestToJSON,
-} from '../../models/api/scene/Mesh3dCreateRequest';
+} from '../../models/api/storyboard/Mesh3dCreateRequest';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/scene/Node3d';
+} from '../../models/storyboard/Node3d';
 import {
     type Node3dCreateRequest,
     Node3dCreateRequestFromJSON,
     Node3dCreateRequestToJSON,
-} from '../../models/api/scene/Node3dCreateRequest';
+} from '../../models/api/storyboard/Node3dCreateRequest';
+import {
+    type Object3d,
+    Object3dFromJSON,
+    Object3dToJSON,
+} from '../../models/storyboard/Object3d';
+import {
+    type Object3dConfigureRequest,
+    Object3dConfigureRequestFromJSON,
+    Object3dConfigureRequestToJSON,
+} from '../../models/api/storyboard/Object3dConfigureRequest';
+import {
+    type RuntimeObjectLookupRequest,
+    RuntimeObjectLookupRequestFromJSON,
+    RuntimeObjectLookupRequestToJSON,
+} from '../../models/api/storyboard/RuntimeObjectLookupRequest';
+import {
+    type ScalarResult,
+    ScalarResultFromJSON,
+    ScalarResultToJSON,
+} from '../../models/api/core/ScalarResult';
 import {
     type Scene3d,
     Scene3dFromJSON,
     Scene3dToJSON,
 } from '../../models/scene/Scene3d';
 import {
-    type Scene3dAddChildRequest,
-    Scene3dAddChildRequestFromJSON,
-    Scene3dAddChildRequestToJSON,
-} from '../../models/api/scene/Scene3dAddChildRequest';
-import {
-    type Scene3dAddChildrenRequest,
-    Scene3dAddChildrenRequestFromJSON,
-    Scene3dAddChildrenRequestToJSON,
-} from '../../models/api/scene/Scene3dAddChildrenRequest';
-import {
     type Scene3dAddTimelineRequest,
     Scene3dAddTimelineRequestFromJSON,
     Scene3dAddTimelineRequestToJSON,
 } from '../../models/api/scene/Scene3dAddTimelineRequest';
 import {
-    type Scene3dGenerateRequest,
-    Scene3dGenerateRequestFromJSON,
-    Scene3dGenerateRequestToJSON,
-} from '../../models/api/scene/Scene3dGenerateRequest';
+    type Scene3dInfo,
+    Scene3dInfoFromJSON,
+    Scene3dInfoToJSON,
+} from '../../models/scene/Scene3dInfo';
 import {
-    type Scene3dTimeRangeRequest,
-    Scene3dTimeRangeRequestFromJSON,
-    Scene3dTimeRangeRequestToJSON,
-} from '../../models/api/scene/Scene3dTimeRangeRequest';
+    type Scene3dRequest,
+    Scene3dRequestFromJSON,
+    Scene3dRequestToJSON,
+} from '../../models/api/scene/Scene3dRequest';
 import {
-    type Scene3dTimeRangeResult,
-    Scene3dTimeRangeResultFromJSON,
-    Scene3dTimeRangeResultToJSON,
-} from '../../models/api/scene/Scene3dTimeRangeResult';
+    type Scene3dState,
+    Scene3dStateFromJSON,
+    Scene3dStateToJSON,
+} from '../../models/scene/Scene3dState';
+import {
+    type Scene3dStateRequest,
+    Scene3dStateRequestFromJSON,
+    Scene3dStateRequestToJSON,
+} from '../../models/api/scene/Scene3dStateRequest';
+import {
+    type SceneCamera3dCreateRequest,
+    SceneCamera3dCreateRequestFromJSON,
+    SceneCamera3dCreateRequestToJSON,
+} from '../../models/api/scene/SceneCamera3dCreateRequest';
+import {
+    type SceneCameraCreateRequest,
+    SceneCameraCreateRequestFromJSON,
+    SceneCameraCreateRequestToJSON,
+} from '../../models/api/scene/SceneCameraCreateRequest';
+import {
+    type SceneCameraLookupRequest,
+    SceneCameraLookupRequestFromJSON,
+    SceneCameraLookupRequestToJSON,
+} from '../../models/api/scene/SceneCameraLookupRequest';
+import {
+    type SceneCameraValue,
+    SceneCameraValueFromJSON,
+    SceneCameraValueToJSON,
+} from '../../models/scene/SceneCameraValue';
 import {
     type Sprite3dCreateRequest,
     Sprite3dCreateRequestFromJSON,
     Sprite3dCreateRequestToJSON,
-} from '../../models/api/scene/Sprite3dCreateRequest';
+} from '../../models/api/storyboard/Sprite3dCreateRequest';
 import {
     type Triangle3dCreateRequest,
     Triangle3dCreateRequestFromJSON,
     Triangle3dCreateRequestToJSON,
-} from '../../models/api/scene/Triangle3dCreateRequest';
-
-export interface ApiScene3dAPIAddChildRequest {
-    /**
-     * 
-     */
-    scene3dAddChildRequest: Scene3dAddChildRequest;
-}
-
-export interface ApiScene3dAPIAddChildrenRequest {
-    /**
-     * 
-     */
-    scene3dAddChildrenRequest: Scene3dAddChildrenRequest;
-}
+} from '../../models/api/storyboard/Triangle3dCreateRequest';
+import {
+    type Vector3Result,
+    Vector3ResultFromJSON,
+    Vector3ResultToJSON,
+} from '../../models/api/core/Vector3Result';
 
 export interface ApiScene3dAPIAddTimelineRequest {
     /**
      * 
      */
     scene3dAddTimelineRequest: Scene3dAddTimelineRequest;
+}
+
+export interface ApiScene3dAPIColorAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIConfigureRequest {
+    /**
+     * 
+     */
+    object3dConfigureRequest: Object3dConfigureRequest;
+}
+
+export interface ApiScene3dAPICreateAnimationRequest {
+    /**
+     * 
+     */
+    sprite3dCreateRequest: Sprite3dCreateRequest;
+}
+
+export interface ApiScene3dAPICreateCamera2dRequest {
+    /**
+     * 
+     */
+    sceneCameraCreateRequest: SceneCameraCreateRequest;
+}
+
+export interface ApiScene3dAPICreateCamera3dRequest {
+    /**
+     * 
+     */
+    sceneCamera3dCreateRequest: SceneCamera3dCreateRequest;
 }
 
 export interface ApiScene3dAPICreateLineRequest {
@@ -140,122 +211,157 @@ export interface ApiScene3dAPICreateTriangleRequest {
     triangle3dCreateRequest: Triangle3dCreateRequest;
 }
 
-export interface ApiScene3dAPIGenerateRequest {
+export interface ApiScene3dAPIGetAnimationRequest {
     /**
      * 
      */
-    scene3dGenerateRequest: Scene3dGenerateRequest;
+    runtimeObjectLookupRequest: RuntimeObjectLookupRequest;
 }
 
-export interface ApiScene3dAPITimeRangeRequest {
+export interface ApiScene3dAPIGetCameraRequest {
     /**
      * 
      */
-    scene3dTimeRangeRequest: Scene3dTimeRangeRequest;
+    sceneCameraLookupRequest: SceneCameraLookupRequest;
+}
+
+export interface ApiScene3dAPIGetCamera2dRequest {
+    /**
+     * 
+     */
+    sceneCameraLookupRequest: SceneCameraLookupRequest;
+}
+
+export interface ApiScene3dAPIGetCamera3dRequest {
+    /**
+     * 
+     */
+    sceneCameraLookupRequest: SceneCameraLookupRequest;
+}
+
+export interface ApiScene3dAPIGetLineRequest {
+    /**
+     * 
+     */
+    runtimeObjectLookupRequest: RuntimeObjectLookupRequest;
+}
+
+export interface ApiScene3dAPIGetMeshRequest {
+    /**
+     * 
+     */
+    runtimeObjectLookupRequest: RuntimeObjectLookupRequest;
+}
+
+export interface ApiScene3dAPIGetNodeRequest {
+    /**
+     * 
+     */
+    runtimeObjectLookupRequest: RuntimeObjectLookupRequest;
+}
+
+export interface ApiScene3dAPIGetSpriteRequest {
+    /**
+     * 
+     */
+    runtimeObjectLookupRequest: RuntimeObjectLookupRequest;
+}
+
+export interface ApiScene3dAPIGetTriangleRequest {
+    /**
+     * 
+     */
+    runtimeObjectLookupRequest: RuntimeObjectLookupRequest;
+}
+
+export interface ApiScene3dAPIInfoRequest {
+    /**
+     * 
+     */
+    scene3dRequest: Scene3dRequest;
+}
+
+export interface ApiScene3dAPIOpacityAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIPositionAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIRotationAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIScaleAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPISetInitialStateRequest {
+    /**
+     * 
+     */
+    object3dConfigureRequest: Object3dConfigureRequest;
+}
+
+export interface ApiScene3dAPIStateAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIWorldColorAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIWorldOpacityAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIWorldPositionAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIWorldRotationAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
+}
+
+export interface ApiScene3dAPIWorldScaleAtRequest {
+    /**
+     * 
+     */
+    scene3dStateRequest: Scene3dStateRequest;
 }
 
 /**
  * 
  */
 export class Scene3dAPI extends runtime.BaseAPI {
-
-    /**
-     * Creates request options for addChild without sending the request
-     */
-    protected async _addChildRequestOpts(requestParameters: ApiScene3dAPIAddChildRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene3dAddChildRequest'] == null) {
-            throw new runtime.RequiredError(
-                'scene3dAddChildRequest',
-                'Required parameter "scene3dAddChildRequest" was null or undefined when calling addChild().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scene3d.addChild`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Scene3dAddChildRequestToJSON(requestParameters['scene3dAddChildRequest']),
-        };
-    }
-
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-     */
-    protected async _addChildRaw(requestParameters: ApiScene3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3d>> {
-        const requestOptions = await this._addChildRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-     * Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-     */
-    async addChild(scene3dAddChildRequest: Scene3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
-        const response = await this._addChildRaw({ scene3dAddChildRequest: scene3dAddChildRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addChildren without sending the request
-     */
-    protected async _addChildrenRequestOpts(requestParameters: ApiScene3dAPIAddChildrenRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene3dAddChildrenRequest'] == null) {
-            throw new runtime.RequiredError(
-                'scene3dAddChildrenRequest',
-                'Required parameter "scene3dAddChildrenRequest" was null or undefined when calling addChildren().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scene3d.addChildren`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Scene3dAddChildrenRequestToJSON(requestParameters['scene3dAddChildrenRequest']),
-        };
-    }
-
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-     */
-    protected async _addChildrenRaw(requestParameters: ApiScene3dAPIAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3d>> {
-        const requestOptions = await this._addChildrenRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-     */
-    async addChildren(scene3dAddChildrenRequest: Scene3dAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
-        const response = await this._addChildrenRaw({ scene3dAddChildrenRequest: scene3dAddChildrenRequest }, initOverrides);
-        return await response.value();
-    }
 
     /**
      * Creates request options for addTimeline without sending the request
@@ -307,6 +413,251 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for colorAt without sending the request
+     */
+    protected async _colorAtRequestOpts(requestParameters: ApiScene3dAPIColorAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling colorAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.colorAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s color at a time.
+     * Sample the 3d scene\'s color at a time.
+     */
+    protected async _colorAtRaw(requestParameters: ApiScene3dAPIColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
+        const requestOptions = await this._colorAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s color at a time.
+     * Sample the 3d scene\'s color at a time.
+     */
+    async colorAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
+        const response = await this._colorAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for configure without sending the request
+     */
+    protected async _configureRequestOpts(requestParameters: ApiScene3dAPIConfigureRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dConfigureRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dConfigureRequest',
+                'Required parameter "object3dConfigureRequest" was null or undefined when calling configure().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.configure`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+        };
+    }
+
+    /**
+     * Configure the 3d scene\'s state and return its information.
+     * Configure the 3d scene\'s state and return its information.
+     */
+    protected async _configureRaw(requestParameters: ApiScene3dAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dInfo>> {
+        const requestOptions = await this._configureRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Configure the 3d scene\'s state and return its information.
+     * Configure the 3d scene\'s state and return its information.
+     */
+    async configure(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInfo> {
+        const response = await this._configureRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createAnimation without sending the request
+     */
+    protected async _createAnimationRequestOpts(requestParameters: ApiScene3dAPICreateAnimationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite3dCreateRequest',
+                'Required parameter "sprite3dCreateRequest" was null or undefined when calling createAnimation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.createAnimation`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite3dCreateRequestToJSON(requestParameters['sprite3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an animation object in the 3d scene.
+     * Create an animation object in the 3d scene.
+     */
+    protected async _createAnimationRaw(requestParameters: ApiScene3dAPICreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createAnimationRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an animation object in the 3d scene.
+     * Create an animation object in the 3d scene.
+     */
+    async createAnimation(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createAnimationRaw({ sprite3dCreateRequest: sprite3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createCamera2d without sending the request
+     */
+    protected async _createCamera2dRequestOpts(requestParameters: ApiScene3dAPICreateCamera2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sceneCameraCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sceneCameraCreateRequest',
+                'Required parameter "sceneCameraCreateRequest" was null or undefined when calling createCamera2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.createCamera2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SceneCameraCreateRequestToJSON(requestParameters['sceneCameraCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D camera value for the 3d scene.
+     * Create a 2D camera value for the 3d scene.
+     */
+    protected async _createCamera2dRaw(requestParameters: ApiScene3dAPICreateCamera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
+        const requestOptions = await this._createCamera2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D camera value for the 3d scene.
+     * Create a 2D camera value for the 3d scene.
+     */
+    async createCamera2d(sceneCameraCreateRequest: SceneCameraCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
+        const response = await this._createCamera2dRaw({ sceneCameraCreateRequest: sceneCameraCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createCamera3d without sending the request
+     */
+    protected async _createCamera3dRequestOpts(requestParameters: ApiScene3dAPICreateCamera3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sceneCamera3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sceneCamera3dCreateRequest',
+                'Required parameter "sceneCamera3dCreateRequest" was null or undefined when calling createCamera3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.createCamera3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SceneCamera3dCreateRequestToJSON(requestParameters['sceneCamera3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D camera value for the 3d scene.
+     * Create a 3D camera value for the 3d scene.
+     */
+    protected async _createCamera3dRaw(requestParameters: ApiScene3dAPICreateCamera3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
+        const requestOptions = await this._createCamera3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D camera value for the 3d scene.
+     * Create a 3D camera value for the 3d scene.
+     */
+    async createCamera3d(sceneCamera3dCreateRequest: SceneCamera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
+        const response = await this._createCamera3dRaw({ sceneCamera3dCreateRequest: sceneCamera3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createLine without sending the request
      */
     protected async _createLineRequestOpts(requestParameters: ApiScene3dAPICreateLineRequest): Promise<runtime.RequestOpts> {
@@ -324,7 +675,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.createLine`;
+        let urlPath = `/runtime/Scene3d.createLine`;
 
         return {
             path: urlPath,
@@ -336,21 +687,21 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create a 3D line node for a scene with optional thickness and bitmap size.
-     * Create a 3D line node for a scene with optional thickness and bitmap size.
+     * Create a line object in the 3d scene.
+     * Create a line object in the 3d scene.
      */
-    protected async _createLineRaw(requestParameters: ApiScene3dAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+    protected async _createLineRaw(requestParameters: ApiScene3dAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._createLineRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
     }
 
     /**
-     * Create a 3D line node for a scene with optional thickness and bitmap size.
-     * Create a 3D line node for a scene with optional thickness and bitmap size.
+     * Create a line object in the 3d scene.
+     * Create a line object in the 3d scene.
      */
-    async createLine(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+    async createLine(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._createLineRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -373,7 +724,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.createMesh`;
+        let urlPath = `/runtime/Scene3d.createMesh`;
 
         return {
             path: urlPath,
@@ -385,21 +736,21 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create a 3D mesh node for a scene with optional texture and bitmap size.
-     * Create a 3D mesh node for a scene with optional texture and bitmap size.
+     * Create a mesh object in the 3d scene.
+     * Create a mesh object in the 3d scene.
      */
-    protected async _createMeshRaw(requestParameters: ApiScene3dAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+    protected async _createMeshRaw(requestParameters: ApiScene3dAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._createMeshRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
     }
 
     /**
-     * Create a 3D mesh node for a scene with optional texture and bitmap size.
-     * Create a 3D mesh node for a scene with optional texture and bitmap size.
+     * Create a mesh object in the 3d scene.
+     * Create a mesh object in the 3d scene.
      */
-    async createMesh(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+    async createMesh(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._createMeshRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -422,7 +773,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.createNode`;
+        let urlPath = `/runtime/Scene3d.createNode`;
 
         return {
             path: urlPath,
@@ -434,8 +785,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 3D group node for a scene with optional layer and name.
-     * Create an empty 3D group node for a scene with optional layer and name.
+     * Create a group node in the 3d scene.
+     * Create a group node in the 3d scene.
      */
     protected async _createNodeRaw(requestParameters: ApiScene3dAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createNodeRequestOpts(requestParameters);
@@ -445,8 +796,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 3D group node for a scene with optional layer and name.
-     * Create an empty 3D group node for a scene with optional layer and name.
+     * Create a group node in the 3d scene.
+     * Create a group node in the 3d scene.
      */
     async createNode(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createNodeRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
@@ -471,7 +822,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.createSprite`;
+        let urlPath = `/runtime/Scene3d.createSprite`;
 
         return {
             path: urlPath,
@@ -483,21 +834,21 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create a 3D sprite node value with a texture path, origin and optional name.
-     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * Create a sprite object in the 3d scene.
+     * Create a sprite object in the 3d scene.
      */
-    protected async _createSpriteRaw(requestParameters: ApiScene3dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+    protected async _createSpriteRaw(requestParameters: ApiScene3dAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._createSpriteRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
     }
 
     /**
-     * Create a 3D sprite node value with a texture path, origin and optional name.
-     * Create a 3D sprite node value with a texture path, origin and optional name.
+     * Create a sprite object in the 3d scene.
+     * Create a sprite object in the 3d scene.
      */
-    async createSprite(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+    async createSprite(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._createSpriteRaw({ sprite3dCreateRequest: sprite3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -520,7 +871,7 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.createTriangle`;
+        let urlPath = `/runtime/Scene3d.createTriangle`;
 
         return {
             path: urlPath,
@@ -532,33 +883,82 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create a 3D triangle node for a scene with a texture path and optional origin.
-     * Create a 3D triangle node for a scene with a texture path and optional origin.
+     * Create a triangle object in the 3d scene.
+     * Create a triangle object in the 3d scene.
      */
-    protected async _createTriangleRaw(requestParameters: ApiScene3dAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+    protected async _createTriangleRaw(requestParameters: ApiScene3dAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._createTriangleRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a triangle object in the 3d scene.
+     * Create a triangle object in the 3d scene.
+     */
+    async createTriangle(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createTriangleRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getAnimation without sending the request
+     */
+    protected async _getAnimationRequestOpts(requestParameters: ApiScene3dAPIGetAnimationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runtimeObjectLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'runtimeObjectLookupRequest',
+                'Required parameter "runtimeObjectLookupRequest" was null or undefined when calling getAnimation().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getAnimation`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+        };
+    }
+
+    /**
+     * Find an animation node in the 3d scene by index or name.
+     * Find an animation node in the 3d scene by index or name.
+     */
+    protected async _getAnimationRaw(requestParameters: ApiScene3dAPIGetAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getAnimationRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
         return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
-     * Create a 3D triangle node for a scene with a texture path and optional origin.
-     * Create a 3D triangle node for a scene with a texture path and optional origin.
+     * Find an animation node in the 3d scene by index or name.
+     * Find an animation node in the 3d scene by index or name.
      */
-    async createTriangle(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
-        const response = await this._createTriangleRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);
+    async getAnimation(runtimeObjectLookupRequest: RuntimeObjectLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getAnimationRaw({ runtimeObjectLookupRequest: runtimeObjectLookupRequest }, initOverrides);
         return await response.value();
     }
 
     /**
-     * Creates request options for generate without sending the request
+     * Creates request options for getCamera without sending the request
      */
-    protected async _generateRequestOpts(requestParameters: ApiScene3dAPIGenerateRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene3dGenerateRequest'] == null) {
+    protected async _getCameraRequestOpts(requestParameters: ApiScene3dAPIGetCameraRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sceneCameraLookupRequest'] == null) {
             throw new runtime.RequiredError(
-                'scene3dGenerateRequest',
-                'Required parameter "scene3dGenerateRequest" was null or undefined when calling generate().'
+                'sceneCameraLookupRequest',
+                'Required parameter "sceneCameraLookupRequest" was null or undefined when calling getCamera().'
             );
         }
 
@@ -569,45 +969,45 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.generate`;
+        let urlPath = `/runtime/Scene3d.getCamera`;
 
         return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Scene3dGenerateRequestToJSON(requestParameters['scene3dGenerateRequest']),
+            body: SceneCameraLookupRequestToJSON(requestParameters['sceneCameraLookupRequest']),
         };
     }
 
     /**
-     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
-     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
+     * Find a camera attached to the 3d scene by index or name.
+     * Find a camera attached to the 3d scene by index or name.
      */
-    protected async _generateRaw(requestParameters: ApiScene3dAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BakedStoryboard>> {
-        const requestOptions = await this._generateRequestOpts(requestParameters);
+    protected async _getCameraRaw(requestParameters: ApiScene3dAPIGetCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneCameraValue>> {
+        const requestOptions = await this._getCameraRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => BakedStoryboardFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SceneCameraValueFromJSON(jsonValue));
     }
 
     /**
-     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
-     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
+     * Find a camera attached to the 3d scene by index or name.
+     * Find a camera attached to the 3d scene by index or name.
      */
-    async generate(scene3dGenerateRequest: Scene3dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakedStoryboard> {
-        const response = await this._generateRaw({ scene3dGenerateRequest: scene3dGenerateRequest }, initOverrides);
+    async getCamera(sceneCameraLookupRequest: SceneCameraLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneCameraValue> {
+        const response = await this._getCameraRaw({ sceneCameraLookupRequest: sceneCameraLookupRequest }, initOverrides);
         return await response.value();
     }
 
     /**
-     * Creates request options for timeRange without sending the request
+     * Creates request options for getCamera2d without sending the request
      */
-    protected async _timeRangeRequestOpts(requestParameters: ApiScene3dAPITimeRangeRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene3dTimeRangeRequest'] == null) {
+    protected async _getCamera2dRequestOpts(requestParameters: ApiScene3dAPIGetCamera2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sceneCameraLookupRequest'] == null) {
             throw new runtime.RequiredError(
-                'scene3dTimeRangeRequest',
-                'Required parameter "scene3dTimeRangeRequest" was null or undefined when calling timeRange().'
+                'sceneCameraLookupRequest',
+                'Required parameter "sceneCameraLookupRequest" was null or undefined when calling getCamera2d().'
             );
         }
 
@@ -618,34 +1018,916 @@ export class Scene3dAPI extends runtime.BaseAPI {
         headerParameters['Content-Type'] = 'application/json';
 
 
-        let urlPath = `/bridge/Scene3d.timeRange`;
+        let urlPath = `/runtime/Scene3d.getCamera2d`;
 
         return {
             path: urlPath,
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: Scene3dTimeRangeRequestToJSON(requestParameters['scene3dTimeRangeRequest']),
+            body: SceneCameraLookupRequestToJSON(requestParameters['sceneCameraLookupRequest']),
         };
     }
 
     /**
-     * Return the 3D scene\'s node and timeline keyframed time span.
-     * Return the 3D scene\'s node and timeline keyframed time span.
+     * Find a 2D camera attached to the 3d scene by index or name.
+     * Find a 2D camera attached to the 3d scene by index or name.
      */
-    protected async _timeRangeRaw(requestParameters: ApiScene3dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dTimeRangeResult>> {
-        const requestOptions = await this._timeRangeRequestOpts(requestParameters);
+    protected async _getCamera2dRaw(requestParameters: ApiScene3dAPIGetCamera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
+        const requestOptions = await this._getCamera2dRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dTimeRangeResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dFromJSON(jsonValue));
     }
 
     /**
-     * Return the 3D scene\'s node and timeline keyframed time span.
-     * Return the 3D scene\'s node and timeline keyframed time span.
+     * Find a 2D camera attached to the 3d scene by index or name.
+     * Find a 2D camera attached to the 3d scene by index or name.
      */
-    async timeRange(scene3dTimeRangeRequest: Scene3dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dTimeRangeResult> {
-        const response = await this._timeRangeRaw({ scene3dTimeRangeRequest: scene3dTimeRangeRequest }, initOverrides);
+    async getCamera2d(sceneCameraLookupRequest: SceneCameraLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
+        const response = await this._getCamera2dRaw({ sceneCameraLookupRequest: sceneCameraLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getCamera3d without sending the request
+     */
+    protected async _getCamera3dRequestOpts(requestParameters: ApiScene3dAPIGetCamera3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sceneCameraLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sceneCameraLookupRequest',
+                'Required parameter "sceneCameraLookupRequest" was null or undefined when calling getCamera3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getCamera3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SceneCameraLookupRequestToJSON(requestParameters['sceneCameraLookupRequest']),
+        };
+    }
+
+    /**
+     * Find a 3D camera attached to the 3d scene by index or name.
+     * Find a 3D camera attached to the 3d scene by index or name.
+     */
+    protected async _getCamera3dRaw(requestParameters: ApiScene3dAPIGetCamera3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
+        const requestOptions = await this._getCamera3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a 3D camera attached to the 3d scene by index or name.
+     * Find a 3D camera attached to the 3d scene by index or name.
+     */
+    async getCamera3d(sceneCameraLookupRequest: SceneCameraLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
+        const response = await this._getCamera3dRaw({ sceneCameraLookupRequest: sceneCameraLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getLine without sending the request
+     */
+    protected async _getLineRequestOpts(requestParameters: ApiScene3dAPIGetLineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runtimeObjectLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'runtimeObjectLookupRequest',
+                'Required parameter "runtimeObjectLookupRequest" was null or undefined when calling getLine().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getLine`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+        };
+    }
+
+    /**
+     * Find a line node in the 3d scene by index or name.
+     * Find a line node in the 3d scene by index or name.
+     */
+    protected async _getLineRaw(requestParameters: ApiScene3dAPIGetLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getLineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a line node in the 3d scene by index or name.
+     * Find a line node in the 3d scene by index or name.
+     */
+    async getLine(runtimeObjectLookupRequest: RuntimeObjectLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getLineRaw({ runtimeObjectLookupRequest: runtimeObjectLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMesh without sending the request
+     */
+    protected async _getMeshRequestOpts(requestParameters: ApiScene3dAPIGetMeshRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runtimeObjectLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'runtimeObjectLookupRequest',
+                'Required parameter "runtimeObjectLookupRequest" was null or undefined when calling getMesh().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getMesh`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+        };
+    }
+
+    /**
+     * Find a mesh node in the 3d scene by index or name.
+     * Find a mesh node in the 3d scene by index or name.
+     */
+    protected async _getMeshRaw(requestParameters: ApiScene3dAPIGetMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getMeshRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a mesh node in the 3d scene by index or name.
+     * Find a mesh node in the 3d scene by index or name.
+     */
+    async getMesh(runtimeObjectLookupRequest: RuntimeObjectLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getMeshRaw({ runtimeObjectLookupRequest: runtimeObjectLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getNode without sending the request
+     */
+    protected async _getNodeRequestOpts(requestParameters: ApiScene3dAPIGetNodeRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runtimeObjectLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'runtimeObjectLookupRequest',
+                'Required parameter "runtimeObjectLookupRequest" was null or undefined when calling getNode().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getNode`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+        };
+    }
+
+    /**
+     * Find a node in the 3d scene by index or name.
+     * Find a node in the 3d scene by index or name.
+     */
+    protected async _getNodeRaw(requestParameters: ApiScene3dAPIGetNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getNodeRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a node in the 3d scene by index or name.
+     * Find a node in the 3d scene by index or name.
+     */
+    async getNode(runtimeObjectLookupRequest: RuntimeObjectLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getNodeRaw({ runtimeObjectLookupRequest: runtimeObjectLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSprite without sending the request
+     */
+    protected async _getSpriteRequestOpts(requestParameters: ApiScene3dAPIGetSpriteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runtimeObjectLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'runtimeObjectLookupRequest',
+                'Required parameter "runtimeObjectLookupRequest" was null or undefined when calling getSprite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getSprite`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+        };
+    }
+
+    /**
+     * Find a sprite node in the 3d scene by index or name.
+     * Find a sprite node in the 3d scene by index or name.
+     */
+    protected async _getSpriteRaw(requestParameters: ApiScene3dAPIGetSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getSpriteRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a sprite node in the 3d scene by index or name.
+     * Find a sprite node in the 3d scene by index or name.
+     */
+    async getSprite(runtimeObjectLookupRequest: RuntimeObjectLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getSpriteRaw({ runtimeObjectLookupRequest: runtimeObjectLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTriangle without sending the request
+     */
+    protected async _getTriangleRequestOpts(requestParameters: ApiScene3dAPIGetTriangleRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['runtimeObjectLookupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'runtimeObjectLookupRequest',
+                'Required parameter "runtimeObjectLookupRequest" was null or undefined when calling getTriangle().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.getTriangle`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: RuntimeObjectLookupRequestToJSON(requestParameters['runtimeObjectLookupRequest']),
+        };
+    }
+
+    /**
+     * Find a triangle node in the 3d scene by index or name.
+     * Find a triangle node in the 3d scene by index or name.
+     */
+    protected async _getTriangleRaw(requestParameters: ApiScene3dAPIGetTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getTriangleRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a triangle node in the 3d scene by index or name.
+     * Find a triangle node in the 3d scene by index or name.
+     */
+    async getTriangle(runtimeObjectLookupRequest: RuntimeObjectLookupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getTriangleRaw({ runtimeObjectLookupRequest: runtimeObjectLookupRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for info without sending the request
+     */
+    protected async _infoRequestOpts(requestParameters: ApiScene3dAPIInfoRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dRequest',
+                'Required parameter "scene3dRequest" was null or undefined when calling info().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.info`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dRequestToJSON(requestParameters['scene3dRequest']),
+        };
+    }
+
+    /**
+     * Return the 3d scene\'s identity, root, timeline and bake information.
+     * Return the 3d scene\'s identity, root, timeline and bake information.
+     */
+    protected async _infoRaw(requestParameters: ApiScene3dAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dInfo>> {
+        const requestOptions = await this._infoRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the 3d scene\'s identity, root, timeline and bake information.
+     * Return the 3d scene\'s identity, root, timeline and bake information.
+     */
+    async info(scene3dRequest: Scene3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInfo> {
+        const response = await this._infoRaw({ scene3dRequest: scene3dRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for opacityAt without sending the request
+     */
+    protected async _opacityAtRequestOpts(requestParameters: ApiScene3dAPIOpacityAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling opacityAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.opacityAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s opacity at a time.
+     * Sample the 3d scene\'s opacity at a time.
+     */
+    protected async _opacityAtRaw(requestParameters: ApiScene3dAPIOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._opacityAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s opacity at a time.
+     * Sample the 3d scene\'s opacity at a time.
+     */
+    async opacityAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._opacityAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for positionAt without sending the request
+     */
+    protected async _positionAtRequestOpts(requestParameters: ApiScene3dAPIPositionAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling positionAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.positionAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s position at a time.
+     * Sample the 3d scene\'s position at a time.
+     */
+    protected async _positionAtRaw(requestParameters: ApiScene3dAPIPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
+        const requestOptions = await this._positionAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s position at a time.
+     * Sample the 3d scene\'s position at a time.
+     */
+    async positionAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
+        const response = await this._positionAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotationAt without sending the request
+     */
+    protected async _rotationAtRequestOpts(requestParameters: ApiScene3dAPIRotationAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling rotationAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.rotationAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s rotation at a time.
+     * Sample the 3d scene\'s rotation at a time.
+     */
+    protected async _rotationAtRaw(requestParameters: ApiScene3dAPIRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._rotationAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s rotation at a time.
+     * Sample the 3d scene\'s rotation at a time.
+     */
+    async rotationAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._rotationAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for scaleAt without sending the request
+     */
+    protected async _scaleAtRequestOpts(requestParameters: ApiScene3dAPIScaleAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling scaleAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.scaleAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s scale at a time.
+     * Sample the 3d scene\'s scale at a time.
+     */
+    protected async _scaleAtRaw(requestParameters: ApiScene3dAPIScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
+        const requestOptions = await this._scaleAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s scale at a time.
+     * Sample the 3d scene\'s scale at a time.
+     */
+    async scaleAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
+        const response = await this._scaleAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for setInitialState without sending the request
+     */
+    protected async _setInitialStateRequestOpts(requestParameters: ApiScene3dAPISetInitialStateRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dConfigureRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dConfigureRequest',
+                'Required parameter "object3dConfigureRequest" was null or undefined when calling setInitialState().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.setInitialState`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dConfigureRequestToJSON(requestParameters['object3dConfigureRequest']),
+        };
+    }
+
+    /**
+     * Update the 3d scene\'s initial state and return its information.
+     * Update the 3d scene\'s initial state and return its information.
+     */
+    protected async _setInitialStateRaw(requestParameters: ApiScene3dAPISetInitialStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dInfo>> {
+        const requestOptions = await this._setInitialStateRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dInfoFromJSON(jsonValue));
+    }
+
+    /**
+     * Update the 3d scene\'s initial state and return its information.
+     * Update the 3d scene\'s initial state and return its information.
+     */
+    async setInitialState(object3dConfigureRequest: Object3dConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dInfo> {
+        const response = await this._setInitialStateRaw({ object3dConfigureRequest: object3dConfigureRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for stateAt without sending the request
+     */
+    protected async _stateAtRequestOpts(requestParameters: ApiScene3dAPIStateAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling stateAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.stateAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s state at a time.
+     * Sample the 3d scene\'s state at a time.
+     */
+    protected async _stateAtRaw(requestParameters: ApiScene3dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dState>> {
+        const requestOptions = await this._stateAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dStateFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s state at a time.
+     * Sample the 3d scene\'s state at a time.
+     */
+    async stateAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dState> {
+        const response = await this._stateAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for worldColorAt without sending the request
+     */
+    protected async _worldColorAtRequestOpts(requestParameters: ApiScene3dAPIWorldColorAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling worldColorAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.worldColorAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s world color at a time.
+     * Sample the 3d scene\'s world color at a time.
+     */
+    protected async _worldColorAtRaw(requestParameters: ApiScene3dAPIWorldColorAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ColorResult>> {
+        const requestOptions = await this._worldColorAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ColorResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s world color at a time.
+     * Sample the 3d scene\'s world color at a time.
+     */
+    async worldColorAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ColorResult> {
+        const response = await this._worldColorAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for worldOpacityAt without sending the request
+     */
+    protected async _worldOpacityAtRequestOpts(requestParameters: ApiScene3dAPIWorldOpacityAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling worldOpacityAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.worldOpacityAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s world opacity at a time.
+     * Sample the 3d scene\'s world opacity at a time.
+     */
+    protected async _worldOpacityAtRaw(requestParameters: ApiScene3dAPIWorldOpacityAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._worldOpacityAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s world opacity at a time.
+     * Sample the 3d scene\'s world opacity at a time.
+     */
+    async worldOpacityAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._worldOpacityAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for worldPositionAt without sending the request
+     */
+    protected async _worldPositionAtRequestOpts(requestParameters: ApiScene3dAPIWorldPositionAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling worldPositionAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.worldPositionAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s world position at a time.
+     * Sample the 3d scene\'s world position at a time.
+     */
+    protected async _worldPositionAtRaw(requestParameters: ApiScene3dAPIWorldPositionAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
+        const requestOptions = await this._worldPositionAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s world position at a time.
+     * Sample the 3d scene\'s world position at a time.
+     */
+    async worldPositionAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
+        const response = await this._worldPositionAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for worldRotationAt without sending the request
+     */
+    protected async _worldRotationAtRequestOpts(requestParameters: ApiScene3dAPIWorldRotationAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling worldRotationAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.worldRotationAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s world rotation at a time.
+     * Sample the 3d scene\'s world rotation at a time.
+     */
+    protected async _worldRotationAtRaw(requestParameters: ApiScene3dAPIWorldRotationAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
+        const requestOptions = await this._worldRotationAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ScalarResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s world rotation at a time.
+     * Sample the 3d scene\'s world rotation at a time.
+     */
+    async worldRotationAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
+        const response = await this._worldRotationAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for worldScaleAt without sending the request
+     */
+    protected async _worldScaleAtRequestOpts(requestParameters: ApiScene3dAPIWorldScaleAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['scene3dStateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'scene3dStateRequest',
+                'Required parameter "scene3dStateRequest" was null or undefined when calling worldScaleAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Scene3d.worldScaleAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Scene3dStateRequestToJSON(requestParameters['scene3dStateRequest']),
+        };
+    }
+
+    /**
+     * Sample the 3d scene\'s world scale at a time.
+     * Sample the 3d scene\'s world scale at a time.
+     */
+    protected async _worldScaleAtRaw(requestParameters: ApiScene3dAPIWorldScaleAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector3Result>> {
+        const requestOptions = await this._worldScaleAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Vector3ResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the 3d scene\'s world scale at a time.
+     * Sample the 3d scene\'s world scale at a time.
+     */
+    async worldScaleAt(scene3dStateRequest: Scene3dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector3Result> {
+        const response = await this._worldScaleAtRaw({ scene3dStateRequest: scene3dStateRequest }, initOverrides);
         return await response.value();
     }
 

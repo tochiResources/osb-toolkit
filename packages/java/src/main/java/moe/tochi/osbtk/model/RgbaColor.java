@@ -256,7 +256,7 @@ public class RgbaColor {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!RgbaColor.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != RgbaColor.class) {
          return null; // this class only serializes 'RgbaColor' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

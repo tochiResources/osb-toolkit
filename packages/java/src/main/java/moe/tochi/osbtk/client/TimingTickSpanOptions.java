@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * A runtime `Generator.timingTicks` request against the active beatmap.

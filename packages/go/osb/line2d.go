@@ -21,31 +21,31 @@ import (
 // Line2dService Line2dAPI service
 type Line2dService service
 
-type Line2dAPICreateRequest struct {
+type Line2dAPIAdditiveAtRequest struct {
 	ctx                 context.Context
 	ApiService          *Line2dService
-	line2dCreateRequest *Line2dCreateRequest
+	object2dTimeRequest *Object2dTimeRequest
 }
 
-func (r Line2dAPICreateRequest) Line2dCreateRequest(line2dCreateRequest Line2dCreateRequest) Line2dAPICreateRequest {
-	r.line2dCreateRequest = &line2dCreateRequest
+func (r Line2dAPIAdditiveAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIAdditiveAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
 	return r
 }
 
-func (r Line2dAPICreateRequest) Execute() (*Node2d, *http.Response, error) {
-	return r.ApiService.createExecute(r)
+func (r Line2dAPIAdditiveAtRequest) Execute() (*BoolResult, *http.Response, error) {
+	return r.ApiService.additiveAtExecute(r)
 }
 
 /*
-Create Create a 2D line node referencing a line texture with optional origin and bitmap size.
+AdditiveAt Return whether the 2d line is additive at a time.
 
-Create a 2D line node referencing a line texture with optional origin and bitmap size.
+Return whether the 2d line is additive at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Line2dAPICreateRequest
+	@return Line2dAPIAdditiveAtRequest
 */
-func (a *Line2dService) Create(ctx context.Context) Line2dAPICreateRequest {
-	return Line2dAPICreateRequest{
+func (a *Line2dService) AdditiveAt(ctx context.Context) Line2dAPIAdditiveAtRequest {
+	return Line2dAPIAdditiveAtRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -53,27 +53,27 @@ func (a *Line2dService) Create(ctx context.Context) Line2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node2d
-func (a *Line2dService) createExecute(r Line2dAPICreateRequest) (*Node2d, *http.Response, error) {
+//	@return BoolResult
+func (a *Line2dService) additiveAtExecute(r Line2dAPIAdditiveAtRequest) (*BoolResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2d
+		localVarReturnValue *BoolResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.Create")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.AdditiveAt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Line2d.create"
+	localVarPath := localBasePath + "/runtime/Line2d.additiveAt"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.line2dCreateRequest == nil {
-		return localVarReturnValue, nil, reportError("line2dCreateRequest is required and must be specified")
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,1783 @@ func (a *Line2dService) createExecute(r Line2dAPICreateRequest) (*Node2d, *http.
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.line2dCreateRequest
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIAnchorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIAnchorAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIAnchorAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIAnchorAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.anchorAtExecute(r)
+}
+
+/*
+AnchorAt Sample the 2d line's local anchor at a time.
+
+Sample the 2d line's local anchor at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIAnchorAtRequest
+*/
+func (a *Line2dService) AnchorAt(ctx context.Context) Line2dAPIAnchorAtRequest {
+	return Line2dAPIAnchorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Line2dService) anchorAtExecute(r Line2dAPIAnchorAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.AnchorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.anchorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIColorAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIColorAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.colorAtExecute(r)
+}
+
+/*
+ColorAt Sample the 2d line's color at a time.
+
+Sample the 2d line's color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIColorAtRequest
+*/
+func (a *Line2dService) ColorAt(ctx context.Context) Line2dAPIColorAtRequest {
+	return Line2dAPIColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Line2dService) colorAtExecute(r Line2dAPIColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.ColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.colorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIConfigureRequest struct {
+	ctx                      context.Context
+	ApiService               *Line2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Line2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Line2dAPIConfigureRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Line2dAPIConfigureRequest) Execute() (*Line2dInfo, *http.Response, error) {
+	return r.ApiService.configureExecute(r)
+}
+
+/*
+Configure Configure the 2d line's state and geometry and return its information.
+
+Configure the 2d line's state and geometry and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIConfigureRequest
+*/
+func (a *Line2dService) Configure(ctx context.Context) Line2dAPIConfigureRequest {
+	return Line2dAPIConfigureRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Line2dInfo
+func (a *Line2dService) configureExecute(r Line2dAPIConfigureRequest) (*Line2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Line2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.Configure")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.configure"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIDofAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIDofAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIDofAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIDofAtRequest) Execute() (*DOFSpriteInfo, *http.Response, error) {
+	return r.ApiService.dofAtExecute(r)
+}
+
+/*
+DofAt Return the 2d line's depth-of-field fallback information at a time.
+
+Return the 2d line's depth-of-field fallback information at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIDofAtRequest
+*/
+func (a *Line2dService) DofAt(ctx context.Context) Line2dAPIDofAtRequest {
+	return Line2dAPIDofAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return DOFSpriteInfo
+func (a *Line2dService) dofAtExecute(r Line2dAPIDofAtRequest) (*DOFSpriteInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *DOFSpriteInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.DofAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.dofAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIEndAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIEndAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIEndAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIEndAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.endAtExecute(r)
+}
+
+/*
+EndAt Sample the 2d line's end point at a time.
+
+Sample the 2d line's end point at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIEndAtRequest
+*/
+func (a *Line2dService) EndAt(ctx context.Context) Line2dAPIEndAtRequest {
+	return Line2dAPIEndAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Line2dService) endAtExecute(r Line2dAPIEndAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.EndAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.endAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIInfoRequest struct {
+	ctx             context.Context
+	ApiService      *Line2dService
+	object2dRequest *Object2dRequest
+}
+
+func (r Line2dAPIInfoRequest) Object2dRequest(object2dRequest Object2dRequest) Line2dAPIInfoRequest {
+	r.object2dRequest = &object2dRequest
+	return r
+}
+
+func (r Line2dAPIInfoRequest) Execute() (*Line2dInfo, *http.Response, error) {
+	return r.ApiService.infoExecute(r)
+}
+
+/*
+Info Return the 2d line's identity, sprite, endpoint and thickness information.
+
+Return the 2d line's identity, sprite, endpoint and thickness information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIInfoRequest
+*/
+func (a *Line2dService) Info(ctx context.Context) Line2dAPIInfoRequest {
+	return Line2dAPIInfoRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Line2dInfo
+func (a *Line2dService) infoExecute(r Line2dAPIInfoRequest) (*Line2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Line2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.Info")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.info"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPILodAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPILodAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPILodAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPILodAtRequest) Execute() (*LODSpriteInfo, *http.Response, error) {
+	return r.ApiService.lodAtExecute(r)
+}
+
+/*
+LodAt Return the 2d line's level-of-detail fallback information at a time.
+
+Return the 2d line's level-of-detail fallback information at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPILodAtRequest
+*/
+func (a *Line2dService) LodAt(ctx context.Context) Line2dAPILodAtRequest {
+	return Line2dAPILodAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LODSpriteInfo
+func (a *Line2dService) lodAtExecute(r Line2dAPILodAtRequest) (*LODSpriteInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LODSpriteInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.LodAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.lodAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIOpacityAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIOpacityAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.opacityAtExecute(r)
+}
+
+/*
+OpacityAt Sample the 2d line's opacity at a time.
+
+Sample the 2d line's opacity at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIOpacityAtRequest
+*/
+func (a *Line2dService) OpacityAt(ctx context.Context) Line2dAPIOpacityAtRequest {
+	return Line2dAPIOpacityAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Line2dService) opacityAtExecute(r Line2dAPIOpacityAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.OpacityAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.opacityAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIPositionAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIPositionAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIPositionAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.positionAtExecute(r)
+}
+
+/*
+PositionAt Sample the 2d line's local position at a time.
+
+Sample the 2d line's local position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIPositionAtRequest
+*/
+func (a *Line2dService) PositionAt(ctx context.Context) Line2dAPIPositionAtRequest {
+	return Line2dAPIPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Line2dService) positionAtExecute(r Line2dAPIPositionAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.PositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.positionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIRotationAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIRotationAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.rotationAtExecute(r)
+}
+
+/*
+RotationAt Sample the 2d line's local rotation at a time.
+
+Sample the 2d line's local rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIRotationAtRequest
+*/
+func (a *Line2dService) RotationAt(ctx context.Context) Line2dAPIRotationAtRequest {
+	return Line2dAPIRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Line2dService) rotationAtExecute(r Line2dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.RotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.rotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIScaleAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIScaleAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIScaleAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIScaleAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.scaleAtExecute(r)
+}
+
+/*
+ScaleAt Sample the 2d line's local scale at a time.
+
+Sample the 2d line's local scale at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIScaleAtRequest
+*/
+func (a *Line2dService) ScaleAt(ctx context.Context) Line2dAPIScaleAtRequest {
+	return Line2dAPIScaleAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Line2dService) scaleAtExecute(r Line2dAPIScaleAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.ScaleAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.scaleAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPISetInitialStateRequest struct {
+	ctx                      context.Context
+	ApiService               *Line2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Line2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Line2dAPISetInitialStateRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Line2dAPISetInitialStateRequest) Execute() (*Line2dInfo, *http.Response, error) {
+	return r.ApiService.setInitialStateExecute(r)
+}
+
+/*
+SetInitialState Update the 2d line's initial state and return its information.
+
+Update the 2d line's initial state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPISetInitialStateRequest
+*/
+func (a *Line2dService) SetInitialState(ctx context.Context) Line2dAPISetInitialStateRequest {
+	return Line2dAPISetInitialStateRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Line2dInfo
+func (a *Line2dService) setInitialStateExecute(r Line2dAPISetInitialStateRequest) (*Line2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Line2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.SetInitialState")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.setInitialState"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIStartAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIStartAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIStartAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIStartAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.startAtExecute(r)
+}
+
+/*
+StartAt Sample the 2d line's start point at a time.
+
+Sample the 2d line's start point at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIStartAtRequest
+*/
+func (a *Line2dService) StartAt(ctx context.Context) Line2dAPIStartAtRequest {
+	return Line2dAPIStartAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Line2dService) startAtExecute(r Line2dAPIStartAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.StartAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.startAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIStateAtRequest struct {
+	ctx                  context.Context
+	ApiService           *Line2dService
+	object2dStateRequest *Object2dStateRequest
+}
+
+func (r Line2dAPIStateAtRequest) Object2dStateRequest(object2dStateRequest Object2dStateRequest) Line2dAPIStateAtRequest {
+	r.object2dStateRequest = &object2dStateRequest
+	return r
+}
+
+func (r Line2dAPIStateAtRequest) Execute() (*Line2dState, *http.Response, error) {
+	return r.ApiService.stateAtExecute(r)
+}
+
+/*
+StateAt Sample the 2d line's full sprite and line state at a time.
+
+Sample the 2d line's full sprite and line state at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIStateAtRequest
+*/
+func (a *Line2dService) StateAt(ctx context.Context) Line2dAPIStateAtRequest {
+	return Line2dAPIStateAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Line2dState
+func (a *Line2dService) stateAtExecute(r Line2dAPIStateAtRequest) (*Line2dState, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Line2dState
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.StateAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.stateAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPITexturePathAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPITexturePathAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPITexturePathAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPITexturePathAtRequest) Execute() (*StringResult, *http.Response, error) {
+	return r.ApiService.texturePathAtExecute(r)
+}
+
+/*
+TexturePathAt Return the 2d line's active texture path at a time.
+
+Return the 2d line's active texture path at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPITexturePathAtRequest
+*/
+func (a *Line2dService) TexturePathAt(ctx context.Context) Line2dAPITexturePathAtRequest {
+	return Line2dAPITexturePathAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return StringResult
+func (a *Line2dService) texturePathAtExecute(r Line2dAPITexturePathAtRequest) (*StringResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *StringResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.TexturePathAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.texturePathAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Line2dAPIThicknessAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Line2dService
+	object2dTimeRequest *Object2dTimeRequest
+}
+
+func (r Line2dAPIThicknessAtRequest) Object2dTimeRequest(object2dTimeRequest Object2dTimeRequest) Line2dAPIThicknessAtRequest {
+	r.object2dTimeRequest = &object2dTimeRequest
+	return r
+}
+
+func (r Line2dAPIThicknessAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.thicknessAtExecute(r)
+}
+
+/*
+ThicknessAt Sample the 2d line's thickness at a time.
+
+Sample the 2d line's thickness at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line2dAPIThicknessAtRequest
+*/
+func (a *Line2dService) ThicknessAt(ctx context.Context) Line2dAPIThicknessAtRequest {
+	return Line2dAPIThicknessAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Line2dService) thicknessAtExecute(r Line2dAPIThicknessAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.ThicknessAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Line2d.thicknessAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -10,11 +10,15 @@ import {
 } from '../layout';
 import { targets } from '../shared';
 import {
+  ancestorsOf,
   clientName,
   osbClientResultInfo,
   clear,
   operationSummary,
   optionFor,
+  isValueTag,
+  valueRequestBinding,
+  runtimeValueTags,
   optionsDescription,
   orderedProperties,
   ownOperations,
@@ -219,11 +223,11 @@ function pythonMethodDoc(
 
 function emitPythonOptions(dir: string, contract: Contract): void {
   const refs = new Set<string>([
-    'BakedValueOneOf',
-    'BakedValueOneOf1',
-    'CommandValueOneOf',
-    'CommandValueOneOf1',
-    'CommandValueOneOf2',
+    'CommandValueScalar',
+    'CommandValueVector2',
+    'CommandValueColor',
+    'CommandValueParameter',
+    'CommandValueNone',
     'ParameterValue',
   ]);
   for (const option of contract.options.values()) {
@@ -288,34 +292,34 @@ def normalize_command_value(value: Any) -> Optional[CommandValue]:
     \"\"\"Coerce a scalar, vector, color, wire mapping or CommandValue into CommandValue.\"\"\"
     if value is None or isinstance(value, CommandValue):
         return value
-    if isinstance(value, BakedValueOneOf):
+    if isinstance(value, CommandValueScalar):
         return CommandValue(value)
-    if isinstance(value, BakedValueOneOf1):
+    if isinstance(value, CommandValueVector2):
         return CommandValue(value)
-    if isinstance(value, CommandValueOneOf):
+    if isinstance(value, CommandValueColor):
         return CommandValue(value)
-    if isinstance(value, CommandValueOneOf1):
+    if isinstance(value, CommandValueParameter):
         return CommandValue(value)
-    if isinstance(value, CommandValueOneOf2):
+    if isinstance(value, CommandValueNone):
         return CommandValue(value)
     if isinstance(value, (bool,)):
-        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+        return CommandValue(CommandValueScalar(kind="scalar", value=float(value)))
     if isinstance(value, (int, float)):
-        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+        return CommandValue(CommandValueScalar(kind="scalar", value=float(value)))
     if isinstance(value, Vector2):
-        return CommandValue(BakedValueOneOf1(kind="vector2", value=value))
+        return CommandValue(CommandValueVector2(kind="vector2", value=value))
     if isinstance(value, Color4):
-        return CommandValue(CommandValueOneOf(kind="color", value=value))
+        return CommandValue(CommandValueColor(kind="color", value=value))
     if isinstance(value, dict):
         if "kind" in value:
             return CommandValue.from_dict(value)
         if "x" in value and "y" in value:
-            return CommandValue(BakedValueOneOf1(kind="vector2", value=Vector2(**value)))
+            return CommandValue(CommandValueVector2(kind="vector2", value=Vector2(**value)))
         if all(channel in value for channel in ("r", "g", "b", "a")):
-            return CommandValue(CommandValueOneOf(kind="color", value=Color4(**value)))
+            return CommandValue(CommandValueColor(kind="color", value=Color4(**value)))
     if isinstance(value, (list, tuple)) and len(value) == 2:
         return CommandValue(
-            BakedValueOneOf1(kind="vector2", value=Vector2(x=value[0], y=value[1]))
+            CommandValueVector2(kind="vector2", value=Vector2(x=value[0], y=value[1]))
         )
     raise TypeError(f"Unsupported command value: {value!r}")
 
@@ -426,14 +430,38 @@ function pythonResult(
       return `${info.raw}${info.nullable ? ' | None' : ''}`;
     case 'modelArray':
       return `List[${info.raw}]`;
+    case 'valueClient':
+      return clientType(info.raw ?? tag);
+    case 'sceneCameraClient':
+      return `Union[${clientType('Camera2d')}, ${clientType('Camera3d')}]`;
     default:
       return info.array ? `List[${info.raw}]` : (info.raw ?? 'None');
   }
 }
 
+function pythonBindingModel(
+  contract: Contract,
+  source: string,
+  binding: string
+): string | undefined {
+  const schema = contract.schemas[source]?.properties?.[binding];
+  const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema;
+  return refName(inner);
+}
+
 function pythonRequest(tag: string, source: string, options: boolean, contract: Contract): string {
   if (!requestModelGenerated(contract, source)) {
     return '{}';
+  }
+  const binding = isValueTag(tag) ? valueRequestBinding(tag, source, contract) : undefined;
+  const bindingModel = binding ? pythonBindingModel(contract, source, binding) : undefined;
+  const bindingModelRef = bindingModel === tag ? `${bindingModel}Model` : bindingModel;
+  const boundValue = bindingModelRef
+    ? `self._bind_value(${bindingModelRef}, self._value)`
+    : 'self._value';
+  const bindingArg = binding ? `${snake(binding)}=${boundValue}` : '';
+  if (isValueTag(tag) && !['Layer', 'Group', 'Sprite', 'Animation', 'Sample'].includes(tag)) {
+    return `${source}(${[options ? '**to_kwargs(options)' : '', bindingArg].filter(Boolean).join(', ')})`;
   }
   if (tag === 'Layer' || tag === 'Group') {
     if (source.startsWith('Create')) {
@@ -626,11 +654,19 @@ ${doc([{ name: 'options', description: optionsDescription(option) }])}        if
         `    @overload\n    def ${method}(self${param ? `, ${param}` : ''}) -> ${result}:\n${doc(docs[index]!)}        ...`
     )
     .join('\n\n');
+  const resultInfo = osbClientResultInfo(tag, op);
   const body =
     op.name === 'getGroup'
       ? `handle = self._api.get_group(request)
         return self._create_group_client(handle.layer)`
-      : `return self._api.${method}(request)`;
+      : resultInfo.kind === 'valueClient'
+        ? `return self._create_value_client("${resultInfo.raw}", self._api.${method}(request))`
+        : resultInfo.kind === 'sceneCameraClient'
+          ? `value = self._api.${method}(request)
+        if getattr(value, "camera2d", None) is not None:
+            return self._create_value_client("Camera2d", value.camera2d)
+        return self._create_value_client("Camera3d", getattr(value, "camera3d", None))`
+          : `return self._api.${method}(request)`;
   return `${overloads}
 
     def ${method}(self, *args: object, **kwargs: object) -> ${result}:
@@ -666,8 +702,22 @@ function emitPython(contract: Contract): void {
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
-    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const operations = ownOperations(contract, tag);
     const parent = parentOf(tag);
+    const valueTag = isValueTag(tag);
+    const valueResultTags = new Set<string>();
+    if (valueTag) valueResultTags.add(tag);
+    if (tag === 'Generator') for (const name of runtimeValueTags) valueResultTags.add(name);
+    for (const owner of [tag, ...ancestorsOf(tag)]) {
+      for (const ownerOp of contract.operations.get(owner) ?? []) {
+        const ownerInfo = osbClientResultInfo(owner, ownerOp);
+        if (ownerInfo.kind === 'valueClient' && ownerInfo.raw) valueResultTags.add(ownerInfo.raw);
+        if (ownerInfo.kind === 'sceneCameraClient') {
+          valueResultTags.add('Camera2d');
+          valueResultTags.add('Camera3d');
+        }
+      }
+    }
     const apiTag = synthetic ? (parent ?? tag) : tag;
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
@@ -708,6 +758,7 @@ function emitPython(contract: Contract): void {
       if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
     }
     const models = new Set<string>();
+    const bindingModels = new Set<string>();
     const optionNames = new Set<string>();
     let hasOverload = false;
     for (const op of operations) {
@@ -733,6 +784,16 @@ function emitPython(contract: Contract): void {
         for (const property of option.properties) {
           for (const ref of property.refs) models.add(ref);
         }
+        if (isValueTag(tag)) {
+          const binding = valueRequestBinding(tag, option.source, contract);
+          const bindingModel = binding
+            ? pythonBindingModel(contract, option.source, binding)
+            : undefined;
+          if (bindingModel) {
+            models.add(bindingModel);
+            bindingModels.add(bindingModel);
+          }
+        }
       }
     }
     const constants = tagConstants(contract, tag);
@@ -747,7 +808,7 @@ function emitPython(contract: Contract): void {
       'from abc import ABC, abstractmethod',
       '',
       `from ${apiModulePath(apiTag)} import ${apiTag}API`,
-      ...(!isRuntime && parent
+      ...((!isRuntime || valueTag) && parent
         ? [`from ${baseModulePath(parent)} import ${parent} as ${parent}Base`]
         : []),
       ...(isAnimation
@@ -756,8 +817,17 @@ function emitPython(contract: Contract): void {
             `from ${baseModulePath('Sprite')} import Sprite`,
           ]
         : []),
-      ...[...models].sort().map(type => `from ${modelModulePath(type)} import ${type}`),
-      ...(isRuntime ? ['from osbtk.client_support import Disposable'] : []),
+      ...[...models]
+        .sort()
+        .map(
+          type =>
+            `from ${modelModulePath(type)} import ${type}${
+              bindingModels.has(type) && type === tag ? ` as ${type}Model` : ''
+            }`
+        ),
+      ...(isRuntime && !(valueTag && parent)
+        ? ['from osbtk.client_support import Disposable']
+        : []),
       ...(isRuntime ? ['from osbtk.api_client import ApiClient'] : []),
       ...(optionNames.size || hasCommand
         ? [
@@ -765,8 +835,8 @@ function emitPython(contract: Contract): void {
           ]
         : []),
       constantsText
-        ? 'from typing import Any, ClassVar, Dict, List, Optional'
-        : 'from typing import Any, Dict, List, Optional',
+        ? 'from typing import Any, ClassVar, Dict, List, Optional, Union'
+        : 'from typing import Any, Dict, List, Optional, Union',
       ...(hasOverload ? ['from typing import overload'] : []),
       ...(baseClientRefs.size
         ? [
@@ -800,7 +870,11 @@ function emitPython(contract: Contract): void {
         }
         const result = pythonResult(tag, op.name, op, clientType);
         const name = snake(op.name);
-        const apiField = isAnimation ? 'self._animation_api' : 'self._api';
+        const apiField = isAnimation
+          ? 'self._animation_api'
+          : valueTag
+            ? `${tag}API(self._configuration)`
+            : 'self._api';
         let body: string;
         if (isLayer && op.name === 'createSprite') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
@@ -826,6 +900,10 @@ function emitPython(contract: Contract): void {
             body = `${commandPrelude}        ${apiField}.${name}(${call})\n        return self._create_audio_client()`;
           } else if (info.kind === 'spriteClient') {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
+          } else if (info.kind === 'valueClient') {
+            body = `${commandPrelude}        return self._create_value_client("${info.raw}", ${apiField}.${name}(${call}))`;
+          } else if (info.kind === 'sceneCameraClient') {
+            body = `${commandPrelude}        value = ${apiField}.${name}(${call})\n        if getattr(value, "camera2d", None) is not None:\n            return self._create_value_client("Camera2d", value.camera2d)\n        return self._create_value_client("Camera3d", getattr(value, "camera3d", None))`;
           } else if (info.kind === 'void') {
             body = `${commandPrelude}        ${apiField}.${name}(${call})`;
           } else if (info.property) {
@@ -834,7 +912,10 @@ function emitPython(contract: Contract): void {
             body = `${commandPrelude}        return ${apiField}.${name}(${call})`;
           }
         }
-        const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
+        const overload =
+          op.name !== 'configure' && option && option.properties.length > 0
+            ? orderedProperties(option)
+            : [];
         const docParams =
           isLayer && op.body === 'HandleRequest'
             ? [{ name: 'sprite', description: 'The sprite handle.' }]
@@ -895,6 +976,8 @@ function emitPython(contract: Contract): void {
       baseConstructor = `    def __init__(self, configuration: ApiClient, api: SampleAPI, layer: int, sample: int) -> None:\n        """Binds this client to a sample handle."""\n        self._configuration = configuration\n        self._api = api\n        self._layer = layer\n        self._sample = sample\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isSprite) {
       baseConstructor = `    def __init__(self, configuration: ApiClient, api: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._configuration = configuration\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite\n        self._client_closed = False\n        self._client_lease = None`;
+    } else if (valueTag) {
+      baseConstructor = `    def __init__(self, configuration: ApiClient, value: Any, api: ${tag}API) -> None:\n        """Binds this client to its generated API client and runtime value."""\n${parent ? '        super().__init__(configuration, value, api)\n' : ''}        self._configuration = configuration\n        self._value = value\n        self._api = api\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isRuntime) {
       baseConstructor = `    def __init__(self, configuration: ApiClient, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._configuration = configuration\n        self._api = api\n        self._client_closed = False\n        self._client_lease = None`;
     } else {
@@ -919,6 +1002,15 @@ function emitPython(contract: Contract): void {
       baseHooks.push(
         '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleRuntime:\n        """Creates the public sample client for a layer/sample handle pair."""'
       );
+    } else if (valueTag) {
+      baseHooks.push(
+        '    def _create_value_client(self, tag: str, value: Any) -> Any:\n        """Wraps an operation result as its public runtime value client."""\n        raise RuntimeError(f"Unsupported runtime value client: {tag}")'
+      );
+      if (!parent) {
+        baseHooks.push(
+          '    @staticmethod\n    def _bind_value(model: Any, value: Any) -> Any:\n        """Coerces the bound runtime value model to a request property model."""\n        if isinstance(value, model):\n            return value\n        data = value.to_dict() if hasattr(value, "to_dict") else value\n        return model.from_dict(data)'
+        );
+      }
     }
     const propertyAccessors = isSprite
       ? `\n    @property\n    def layer(self) -> int:\n        """The sprite's layer handle."""\n        return self._layer\n\n    @property\n    def sprite(self) -> int:\n        """The sprite's index within its layer."""\n        return self._sprite`
@@ -930,7 +1022,9 @@ function emitPython(contract: Contract): void {
     const baseInheritance = isAnimation
       ? '(Sprite)'
       : isRuntime
-        ? '(Disposable, ABC)'
+        ? valueTag && parent
+          ? `(${parent}Base, ABC)`
+          : '(Disposable, ABC)'
         : parent
           ? `(${parent}Base, ABC)`
           : '(ABC)';
@@ -961,7 +1055,7 @@ function emitPython(contract: Contract): void {
       ...(isRuntime
         ? [
             ...(tag === 'Generator' ? ['from typing import overload'] : []),
-            'from typing import Any, Optional',
+            'from typing import Any, Optional, Union',
           ]
         : ['from abc import ABC, abstractmethod', 'from typing import Any']),
       `from ${baseModulePath(tag)} import ${className} as ${className}Base`,
@@ -1022,11 +1116,19 @@ function emitPython(contract: Contract): void {
         super().__init__(lease.api_client, GeneratorAPI(lease.api_client))
         self._configuration = lease.api_client
         self._client_lease = lease`;
+      const valueCases = [...runtimeValueTags]
+        .sort()
+        .map(resultTag => {
+          const module = publicModulePath(resultTag);
+          return `        if tag == "${resultTag}":\n            from ${module} import ${resultTag}Impl\n            return ${resultTag}Impl(self._configuration, value)`;
+        })
+        .join('\n');
       const publicHooks = [
         '    def _create_layer_client(self, handle: int) -> Layer:\n        """Creates the public layer client for a layer handle."""\n        return LayerImpl(self._configuration, handle)',
         '    def _create_group_client(self, handle: int) -> Group:\n        """Creates the public group client for a layer handle."""\n        return GroupImpl(self._configuration, handle)',
         '    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:\n        """Creates the public sprite client for a layer/sprite handle pair."""\n        return SpriteImpl(self._configuration, layer, sprite)',
         '    def _create_audio_client(self) -> Audio:\n        """Creates the public audio client sharing this generator runtime."""\n        return AudioImpl(self._configuration)',
+        `    def _create_value_client(self, tag: str, value: Any) -> Any:\n        """Wraps an operation result as its public runtime value client."""\n${valueCases}\n        raise RuntimeError(f"Unknown runtime value client: {tag}")`,
       ];
       publicText = `${dedupedPublicImports.join('\n')}\n\n\nclass ${className}(${className}Base):\n${classDoc(
         `The osb_client \`Generator\` client. This is the only runtime client initialized explicitly. Remember to close or dispose it after use when you initialize it explicitly.`
@@ -1050,23 +1152,33 @@ function emitPython(contract: Contract): void {
             : isLayer
               ? `super().__init__(configuration, api, handle)`
               : `super().__init__(configuration, api)`;
-      const implParams = isLayer
-        ? 'configuration: ApiClient, handle: int'
-        : isAnimation || isSprite
-          ? 'configuration: ApiClient, layer: int, sprite: int'
-          : isSample
-            ? 'configuration: ApiClient, layer: int, sample: int'
-            : 'configuration: ApiClient';
-      const implInitCall = isAnimation
-        ? 'super().__init__(configuration, AnimationAPI(configuration), SpriteAPI(configuration), layer, sprite)'
-        : isSprite
-          ? 'super().__init__(configuration, SpriteAPI(configuration), layer, sprite)'
-          : isSample
-            ? 'super().__init__(configuration, SampleAPI(configuration), layer, sample)'
-            : isLayer
-              ? `super().__init__(configuration, ${tag}API(configuration), handle)`
-              : `super().__init__(configuration, ${tag}API(configuration))`;
-      const publicConstructor = `    def __init__(self, ${params}) -> None:\n        """Creates a new \`${className}\` client."""\n        lease = ClientSessions.runtime(configuration)\n        ${initCall}\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+      const implParams = valueTag
+        ? 'configuration: ApiClient, value: Any = None'
+        : isLayer
+          ? 'configuration: ApiClient, handle: int'
+          : isAnimation || isSprite
+            ? 'configuration: ApiClient, layer: int, sprite: int'
+            : isSample
+              ? 'configuration: ApiClient, layer: int, sample: int'
+              : 'configuration: ApiClient';
+      const implInitCall = valueTag
+        ? 'super().__init__(value, configuration)'
+        : isAnimation
+          ? 'super().__init__(configuration, AnimationAPI(configuration), SpriteAPI(configuration), layer, sprite)'
+          : isSprite
+            ? 'super().__init__(configuration, SpriteAPI(configuration), layer, sprite)'
+            : isSample
+              ? 'super().__init__(configuration, SampleAPI(configuration), layer, sample)'
+              : isLayer
+                ? `super().__init__(configuration, ${tag}API(configuration), handle)`
+                : `super().__init__(configuration, ${tag}API(configuration))`;
+      const publicParams = valueTag
+        ? `value: Any = None, configuration: ApiClient | None = None`
+        : params;
+      const publicInitCall = valueTag
+        ? `        if configuration is None and isinstance(value, ApiClient):\n            configuration = value\n            value = None\n        if configuration is None:\n            lease = ClientSessions.runtime(None)\n            configuration = lease.api_client\n        else:\n            lease = None\n        resolved_value = {} if value is None else value\n        super().__init__(configuration, resolved_value, ${tag}API(configuration))\n        self._configuration = configuration\n        self._value = resolved_value\n        self._client_lease = lease`
+        : `        lease = ClientSessions.runtime(configuration)\n        ${initCall}\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+      const publicConstructor = `    def __init__(self, ${publicParams}) -> None:\n        """Creates a new \`${className}\` client."""\n${publicInitCall}`;
       const publicHooks: string[] = [];
       if (isLayer) {
         publicHooks.push(
@@ -1079,11 +1191,29 @@ function emitPython(contract: Contract): void {
         publicHooks.push(
           '    def _create_sample_client(self, layer: int, sample: int) -> Sample:\n        """Creates the public sample client for a layer/sample handle pair."""\n        return SampleImpl(self._configuration, layer, sample)'
         );
+      } else if (valueTag) {
+        const valueCases = [...valueResultTags]
+          .sort()
+          .map(resultTag => {
+            if (resultTag === tag)
+              return `        if tag == "${resultTag}":\n            return ${className}Impl(configuration=self._configuration, value=value)`;
+            const module = publicModulePath(resultTag);
+            return `        if tag == "${resultTag}":\n            from ${module} import ${resultTag}Impl\n            return ${resultTag}Impl(self._configuration, value)`;
+          })
+          .join('\n');
+        publicHooks.push(
+          `    def _create_value_client(self, tag: str, value: Any) -> Any:\n        """Wraps an operation result as its public runtime value client."""\n${valueCases}\n        raise RuntimeError(f"Unknown runtime value client: {tag}")`
+        );
       }
       const publicInheritance = isAnimation ? '(Sprite, AnimationBase)' : `(${className}Base)`;
+      const valueAccessor = valueTag
+        ? '\n\n    @property\n    def value(self) -> Any:\n        """Returns the bound runtime value model."""\n        return self._value'
+        : '';
       publicText = `${dedupedPublicImports.join('\n')}\n\n\nclass ${className}${publicInheritance}:\n${classDoc(
-        `The abstract osb_client \`${className}\` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly.`
-      )}\n\n${publicConstructor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"\n\n    @staticmethod\n    @abstractmethod\n    def _runtime_client_marker() -> None:\n        """Marks this runtime client as abstract so it cannot be initialized explicitly."""\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${isSprite ? 'SpriteBase' : className})${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n\n\nclass ${className}Impl(${className}):\n    """Internal concrete \`${className}\` implementation returned by the runtime factories."""\n\n    def __init__(self, ${implParams}) -> None:\n        """Creates a concrete \`${className}\` implementation sharing the runtime configuration."""\n        ${implInitCall}\n\n    @staticmethod\n    def _runtime_client_marker() -> None:\n        """Concrete implementation of the runtime client marker."""\n        return None\n`;
+        valueTag
+          ? `The osb_client \`${className}\` runtime value client. Initialize it directly or obtain it from the Generator factories.`
+          : `The abstract osb_client \`${className}\` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly.`
+      )}\n\n${publicConstructor}${valueAccessor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"${valueTag ? '' : '\n\n    @staticmethod\n    @abstractmethod\n    def _runtime_client_marker() -> None:\n        """Marks this runtime client as abstract so it cannot be initialized explicitly."""'}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${className}Base)${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n\n\nclass ${className}Impl(${className}):\n    """Internal concrete \`${className}\` implementation returned by the runtime factories."""\n\n    def __init__(self, ${implParams}) -> None:\n        """Creates a concrete \`${className}\` implementation sharing the runtime configuration."""\n        ${implInitCall}${valueTag ? '' : '\n\n    @staticmethod\n    def _runtime_client_marker() -> None:\n        """Concrete implementation of the runtime client marker."""\n        return None'}\n`;
     }
     writeFileSync(join(outDir, `${snake(className)}.py`), publicText, 'utf8');
     sections[section].push(className);

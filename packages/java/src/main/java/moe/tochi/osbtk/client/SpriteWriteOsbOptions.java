@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ExportSettings;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Write one sprite to its `.osb` text form with writer settings.

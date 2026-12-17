@@ -36,7 +36,7 @@ public static class LayersAndGroups
                     new Vector2(100, 100)
                 );
                 animation.Fade(Easing.None, 0, 1000, 0, 1);
-                SpriteInfo animationInfo = animation.Info();
+                AnimationInfo animationInfo = animation.Info();
                 foreground.CreateSample("audio/hit.wav", 500, 80);
 
                 SpritesResult sprites = foreground.Sprites();

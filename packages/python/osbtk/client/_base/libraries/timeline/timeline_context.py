@@ -18,7 +18,7 @@ from osbtk.models.api.timeline.timeline_context_select_difficulty_request import
 from osbtk.models.api.timeline.timeline_context_select_mapset_request import TimelineContextSelectMapsetRequest
 from osbtk.models.api.timeline.timeline_context_time_request import TimelineContextTimeRequest
 from osbtk.client.options import TimelineContextAddSceneOptions, TimelineContextAssignDifficultyOptions, TimelineContextAssignMapsetOptions, TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions, TimelineContextSelectMapsetOptions, TimelineContextTimeOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

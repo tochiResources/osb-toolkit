@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return the sign of a value (`-1`, `0` or `1`).

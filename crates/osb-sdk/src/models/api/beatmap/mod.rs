@@ -1,3 +1,7 @@
+mod beatmap_configure_request;
+pub use self::beatmap_configure_request::BeatmapConfigureRequest;
+mod beatmap_create_request;
+pub use self::beatmap_create_request::BeatmapCreateRequest;
 mod beatmap_name_request;
 pub use self::beatmap_name_request::BeatmapNameRequest;
 mod beatmap_time_request;
@@ -6,6 +10,10 @@ mod beatmap_value_request;
 pub use self::beatmap_value_request::BeatmapValueRequest;
 mod beatmaps_result;
 pub use self::beatmaps_result::BeatmapsResult;
+mod control_point_configure_request;
+pub use self::control_point_configure_request::ControlPointConfigureRequest;
+mod control_point_create_request;
+pub use self::control_point_create_request::ControlPointCreateRequest;
 mod control_point_value_request;
 pub use self::control_point_value_request::ControlPointValueRequest;
 mod control_points_result;

@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Vector3;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Resolve a 3D anchor point relative to an image size and origin.

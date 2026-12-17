@@ -125,6 +125,13 @@ def write_wav(path: Path) -> None:
     path.write_bytes(header + bytes(pcm))
 
 
+def as_model(model: type[T], value: object) -> T:
+    """Coerces a runtime client value into a generated model type."""
+    if isinstance(value, model):
+        return value
+    data = value.to_dict() if hasattr(value, "to_dict") else value
+    return model.from_dict(data)
+
 def sb_layer(sb: Generator, name: str):
     """Returns the generated Layer client for a layer name."""
     return sb.get_layer(name)

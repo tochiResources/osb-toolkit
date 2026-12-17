@@ -11,36 +11,87 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera2dState : A sampled 2D camera state.
+/// Camera2dState : Sampled state of a 2D camera.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera2dState {
-    /// Sampled anchor.
-    #[serde(rename = "anchor")]
-    pub anchor: Box<models::Vector2>,
-    /// Sampled camera position.
-    #[serde(rename = "position")]
-    pub position: Box<models::Vector2>,
-    /// Sampled roll.
-    #[serde(rename = "rotation")]
-    pub rotation: f64,
+    /// Sampled anchor offset.
+    #[serde(rename = "anchor", skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<Box<models::Vector2>>,
+    /// Sampled tint.
+    #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
+    pub color: Option<Box<models::Color4>>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(rename = "dofDisabled", skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(rename = "dofLevel", skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(rename = "lodDisabled", skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(rename = "lodLevel", skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Sampled opacity.
+    #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Sampled translation.
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<Box<models::Vector2>>,
+    /// Sampled rotation in radians.
+    #[serde(rename = "rotation", skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// Sampled per-axis scale.
+    #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
+    pub scale: Option<Box<models::Vector2>>,
+    /// The sampled origin anchor.
+    #[serde(rename = "origin", skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The world-space anchor offset.
+    #[serde(rename = "worldAnchor", skip_serializing_if = "Option::is_none")]
+    pub world_anchor: Option<Box<models::Vector2>>,
+    /// The world-space tint.
+    #[serde(rename = "worldColor", skip_serializing_if = "Option::is_none")]
+    pub world_color: Option<Box<models::Color4>>,
+    /// The world-space opacity.
+    #[serde(rename = "worldOpacity", skip_serializing_if = "Option::is_none")]
+    pub world_opacity: Option<f64>,
+    /// The world-space position.
+    #[serde(rename = "worldPosition", skip_serializing_if = "Option::is_none")]
+    pub world_position: Option<Box<models::Vector2>>,
+    /// The world-space rotation in radians.
+    #[serde(rename = "worldRotation", skip_serializing_if = "Option::is_none")]
+    pub world_rotation: Option<f64>,
+    /// The world-space scale.
+    #[serde(rename = "worldScale", skip_serializing_if = "Option::is_none")]
+    pub world_scale: Option<Box<models::Vector2>>,
     /// Sampled zoom.
-    #[serde(rename = "zoom")]
-    pub zoom: Box<models::Vector2>,
+    #[serde(rename = "zoom", skip_serializing_if = "Option::is_none")]
+    pub zoom: Option<Box<models::Vector2>>,
 }
 
 impl Camera2dState {
-    /// A sampled 2D camera state.
-    pub fn new(
-        anchor: models::Vector2,
-        position: models::Vector2,
-        rotation: f64,
-        zoom: models::Vector2,
-    ) -> Camera2dState {
+    /// Sampled state of a 2D camera.
+    pub fn new() -> Camera2dState {
         Camera2dState {
-            anchor: Box::new(anchor),
-            position: Box::new(position),
-            rotation,
-            zoom: Box::new(zoom),
+            anchor: None,
+            color: None,
+            dof_disabled: None,
+            dof_level: None,
+            lod_disabled: None,
+            lod_level: None,
+            opacity: None,
+            position: None,
+            rotation: None,
+            scale: None,
+            origin: None,
+            world_anchor: None,
+            world_color: None,
+            world_opacity: None,
+            world_position: None,
+            world_rotation: None,
+            world_scale: None,
+            zoom: None,
         }
     }
 }

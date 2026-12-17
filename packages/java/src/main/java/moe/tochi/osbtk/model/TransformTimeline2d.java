@@ -307,7 +307,7 @@ public class TransformTimeline2d {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TransformTimeline2d.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TransformTimeline2d.class) {
          return null; // this class only serializes 'TransformTimeline2d' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

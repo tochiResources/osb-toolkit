@@ -171,7 +171,7 @@ public class MathQuaternionConjugateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathQuaternionConjugateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathQuaternionConjugateRequest.class) {
          return null; // this class only serializes 'MathQuaternionConjugateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

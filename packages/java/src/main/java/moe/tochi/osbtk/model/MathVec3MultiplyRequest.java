@@ -201,7 +201,7 @@ public class MathVec3MultiplyRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec3MultiplyRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec3MultiplyRequest.class) {
          return null; // this class only serializes 'MathVec3MultiplyRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

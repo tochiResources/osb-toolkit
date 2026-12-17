@@ -23,14 +23,14 @@ type TransformTimeline3d struct {
 	Color *Timeline `json:"color,omitempty"`
 	// Opacity multiplier over time.
 	Opacity *Timeline `json:"opacity,omitempty"`
+	// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+	Orientation *Timeline `json:"orientation,omitempty"`
 	// Pivot offset over time.
 	Pivot *Timeline `json:"pivot,omitempty"`
 	// Position offset over time.
 	Position *Timeline `json:"position,omitempty"`
 	// Additional rotation over time.
 	Rotation *Timeline `json:"rotation,omitempty"`
-	// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
-	RotationQuaternion *Timeline `json:"rotationQuaternion,omitempty"`
 	// Additional per-axis X rotation over time (overrides `rotation.x`).
 	RotationX *Timeline `json:"rotationX,omitempty"`
 	// Additional per-axis Y rotation over time (overrides `rotation.y`).
@@ -122,6 +122,38 @@ func (o *TransformTimeline3d) HasOpacity() bool {
 // SetOpacity gets a reference to the given Timeline and assigns it to the Opacity field.
 func (o *TransformTimeline3d) SetOpacity(v Timeline) {
 	o.Opacity = &v
+}
+
+// GetOrientation returns the Orientation field value if set, zero value otherwise.
+func (o *TransformTimeline3d) GetOrientation() Timeline {
+	if o == nil || IsNil(o.Orientation) {
+		var ret Timeline
+		return ret
+	}
+	return *o.Orientation
+}
+
+// GetOrientationOk returns a tuple with the Orientation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TransformTimeline3d) GetOrientationOk() (*Timeline, bool) {
+	if o == nil || IsNil(o.Orientation) {
+		return nil, false
+	}
+	return o.Orientation, true
+}
+
+// HasOrientation returns a boolean if a field has been set.
+func (o *TransformTimeline3d) HasOrientation() bool {
+	if o != nil && !IsNil(o.Orientation) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrientation gets a reference to the given Timeline and assigns it to the Orientation field.
+func (o *TransformTimeline3d) SetOrientation(v Timeline) {
+	o.Orientation = &v
 }
 
 // GetPivot returns the Pivot field value if set, zero value otherwise.
@@ -218,38 +250,6 @@ func (o *TransformTimeline3d) HasRotation() bool {
 // SetRotation gets a reference to the given Timeline and assigns it to the Rotation field.
 func (o *TransformTimeline3d) SetRotation(v Timeline) {
 	o.Rotation = &v
-}
-
-// GetRotationQuaternion returns the RotationQuaternion field value if set, zero value otherwise.
-func (o *TransformTimeline3d) GetRotationQuaternion() Timeline {
-	if o == nil || IsNil(o.RotationQuaternion) {
-		var ret Timeline
-		return ret
-	}
-	return *o.RotationQuaternion
-}
-
-// GetRotationQuaternionOk returns a tuple with the RotationQuaternion field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *TransformTimeline3d) GetRotationQuaternionOk() (*Timeline, bool) {
-	if o == nil || IsNil(o.RotationQuaternion) {
-		return nil, false
-	}
-	return o.RotationQuaternion, true
-}
-
-// HasRotationQuaternion returns a boolean if a field has been set.
-func (o *TransformTimeline3d) HasRotationQuaternion() bool {
-	if o != nil && !IsNil(o.RotationQuaternion) {
-		return true
-	}
-
-	return false
-}
-
-// SetRotationQuaternion gets a reference to the given Timeline and assigns it to the RotationQuaternion field.
-func (o *TransformTimeline3d) SetRotationQuaternion(v Timeline) {
-	o.RotationQuaternion = &v
 }
 
 // GetRotationX returns the RotationX field value if set, zero value otherwise.
@@ -428,6 +428,9 @@ func (o TransformTimeline3d) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Opacity) {
 		toSerialize["opacity"] = o.Opacity
 	}
+	if !IsNil(o.Orientation) {
+		toSerialize["orientation"] = o.Orientation
+	}
 	if !IsNil(o.Pivot) {
 		toSerialize["pivot"] = o.Pivot
 	}
@@ -436,9 +439,6 @@ func (o TransformTimeline3d) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Rotation) {
 		toSerialize["rotation"] = o.Rotation
-	}
-	if !IsNil(o.RotationQuaternion) {
-		toSerialize["rotationQuaternion"] = o.RotationQuaternion
 	}
 	if !IsNil(o.RotationX) {
 		toSerialize["rotationX"] = o.RotationX

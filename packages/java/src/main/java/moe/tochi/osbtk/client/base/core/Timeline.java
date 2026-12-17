@@ -42,6 +42,7 @@ import moe.tochi.osbtk.client.TimelineSliceOptions;
 import moe.tochi.osbtk.client.TimelineStaggerOptions;
 import moe.tochi.osbtk.client.TimelineTimeRangeOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Timeline` base client.

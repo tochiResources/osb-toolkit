@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The anchor offset for an origin.

@@ -327,7 +327,7 @@ public class MediaInfo {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MediaInfo.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MediaInfo.class) {
          return null; // this class only serializes 'MediaInfo' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

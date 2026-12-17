@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Generate seeded scattered 3D points around a center with a spread.

@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ProjectionContext;
 import moe.tochi.osbtk.model.SpriteOrientation;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.

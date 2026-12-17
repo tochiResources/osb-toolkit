@@ -199,7 +199,7 @@ public class MathQuaternionFromAxisAngleRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathQuaternionFromAxisAngleRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathQuaternionFromAxisAngleRequest.class) {
          return null; // this class only serializes 'MathQuaternionFromAxisAngleRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

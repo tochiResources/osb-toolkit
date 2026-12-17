@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Map scalar command values through a scale and offset transform.

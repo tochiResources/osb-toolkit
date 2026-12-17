@@ -16,15 +16,15 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum SpriteProjection {
-    SpriteProjectionOneOf(Box<models::SpriteProjectionOneOf>),
-    SpriteProjectionOneOf1(Box<models::SpriteProjectionOneOf1>),
-    SpriteProjectionOneOf2(Box<models::SpriteProjectionOneOf2>),
-    SpriteProjectionOneOf3(Box<models::SpriteProjectionOneOf3>),
+    SpriteProjectionAffine(Box<models::SpriteProjectionAffine>),
+    SpriteProjectionStrips(Box<models::SpriteProjectionStrips>),
+    SpriteProjectionGrid(Box<models::SpriteProjectionGrid>),
+    SpriteProjectionAdaptive(Box<models::SpriteProjectionAdaptive>),
 }
 
 impl Default for SpriteProjection {
     fn default() -> Self {
-        Self::SpriteProjectionOneOf(Default::default())
+        Self::SpriteProjectionAffine(Default::default())
     }
 }
 ///

@@ -201,7 +201,7 @@ public class MathVec2ReflectRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec2ReflectRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec2ReflectRequest.class) {
          return null; // this class only serializes 'MathVec2ReflectRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

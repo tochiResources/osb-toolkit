@@ -46,17 +46,17 @@ public:
 
     /// `OsbSprite.GetOriginVector`.
     Vector2 get_origin_vector(OsbOrigin origin, double width, double height) const {
-        Json json = call("Core.getOriginVector", "{\"origin\":" + detail::quote(to_string(origin))
-                                                + ",\"width\":" + detail::number(width)
-                                                + ",\"height\":" + detail::number(height) + "}");
-        return parse_vec2(json);
+        Json json = call("Origin.getOriginVector", "{\"origin\":" + detail::quote(to_string(origin))
+                                                 + ",\"width\":" + detail::number(width)
+                                                 + ",\"height\":" + detail::number(height) + "}");
+        return parse_vec2(json.find("value") != nullptr ? json.at("value") : json);
     }
 
     /// `OsbSprite.InScreenBounds`.
     bool in_screen_bounds(Vector2 position, Vector2 size, double rotation, Vector2 origin) const {
-        Json json = call("Core.inScreenBounds", "{\"position\":" + vec(position) + ",\"size\":" + vec(size)
-                                               + ",\"rotation\":" + detail::number(rotation)
-                                               + ",\"origin\":" + vec(origin) + "}");
+        Json json = call("Origin.inScreenBounds", "{\"position\":" + vec(position) + ",\"size\":" + vec(size)
+                                                 + ",\"rotation\":" + detail::number(rotation)
+                                                 + ",\"origin\":" + vec(origin) + "}");
         return json.at("value").boolean();
     }
 

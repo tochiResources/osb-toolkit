@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Compute the dot product of two 4D vectors.

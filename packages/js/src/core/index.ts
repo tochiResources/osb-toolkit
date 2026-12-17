@@ -1,7 +1,7 @@
 import {
   Color,
   Command,
-  Core,
+  Engine,
   Curve,
   Easing,
   Keyframe,
@@ -17,12 +17,21 @@ import {
 // the stateless parsers/converters and the pure helper class namespaces. It
 // mirrors the runtime `client` entry and stays disjoint from the runtime by
 // construction (no handles, no storyboard state).
-export { Core, Curve, Math, Parsing, StoryboardField, OsuPlayfield };
+export { Engine, Curve, Math, Parsing, Origin, StoryboardField, OsuPlayfield };
 export * from '../generated/client/options';
 export * from '../generated/models';
 export type { FetchAPI } from '../generated/runtime';
 
 /** The default pure helper classes bound to the stateless native bridge. */
+export const EngineKeyframe = Keyframe;
+export const EngineTimeline = Timeline;
+export const EngineColor = Color;
+export const EngineMath = Math;
+export const EngineCommand = Command;
+export const EngineOrigin = Origin;
+export const EngineEasing = Easing;
+export const EngineStoryboardField = StoryboardField;
+export const EngineOsuPlayfield = OsuPlayfield;
 export const CoreKeyframe = Keyframe;
 export const CoreTimeline = Timeline;
 export const CoreColor = Color;

@@ -21,6 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.OsbLoopType;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -56,6 +57,21 @@ public class Sprite3dCreateRequest {
   @SerializedName(SERIALIZED_NAME_ADDITIVE)
   @javax.annotation.Nullable
   private Boolean additive;
+
+  public static final String SERIALIZED_NAME_FRAME_DELAY = "frameDelay";
+  @SerializedName(SERIALIZED_NAME_FRAME_DELAY)
+  @javax.annotation.Nullable
+  private Double frameDelay;
+
+  public static final String SERIALIZED_NAME_FRAMES = "frames";
+  @SerializedName(SERIALIZED_NAME_FRAMES)
+  @javax.annotation.Nullable
+  private Integer frames;
+
+  public static final String SERIALIZED_NAME_LOOP_TYPE = "loopType";
+  @SerializedName(SERIALIZED_NAME_LOOP_TYPE)
+  @javax.annotation.Nullable
+  private OsbLoopType loopType;
 
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
@@ -100,6 +116,63 @@ public class Sprite3dCreateRequest {
 
   public void setAdditive(@javax.annotation.Nullable Boolean additive) {
     this.additive = additive;
+  }
+
+
+  public Sprite3dCreateRequest frameDelay(@javax.annotation.Nullable Double frameDelay) {
+    this.frameDelay = frameDelay;
+    return this;
+  }
+
+  /**
+   * Optional animation frame delay in milliseconds.
+   * @return frameDelay
+   */
+  @javax.annotation.Nullable
+  public Double getFrameDelay() {
+    return frameDelay;
+  }
+
+  public void setFrameDelay(@javax.annotation.Nullable Double frameDelay) {
+    this.frameDelay = frameDelay;
+  }
+
+
+  public Sprite3dCreateRequest frames(@javax.annotation.Nullable Integer frames) {
+    this.frames = frames;
+    return this;
+  }
+
+  /**
+   * Optional animation frame count.
+   * @return frames
+   */
+  @javax.annotation.Nullable
+  public Integer getFrames() {
+    return frames;
+  }
+
+  public void setFrames(@javax.annotation.Nullable Integer frames) {
+    this.frames = frames;
+  }
+
+
+  public Sprite3dCreateRequest loopType(@javax.annotation.Nullable OsbLoopType loopType) {
+    this.loopType = loopType;
+    return this;
+  }
+
+  /**
+   * Optional animation loop mode.
+   * @return loopType
+   */
+  @javax.annotation.Nullable
+  public OsbLoopType getLoopType() {
+    return loopType;
+  }
+
+  public void setLoopType(@javax.annotation.Nullable OsbLoopType loopType) {
+    this.loopType = loopType;
   }
 
 
@@ -172,6 +245,9 @@ public class Sprite3dCreateRequest {
     }
     Sprite3dCreateRequest sprite3dCreateRequest = (Sprite3dCreateRequest) o;
     return Objects.equals(this.additive, sprite3dCreateRequest.additive) &&
+        Objects.equals(this.frameDelay, sprite3dCreateRequest.frameDelay) &&
+        Objects.equals(this.frames, sprite3dCreateRequest.frames) &&
+        Objects.equals(this.loopType, sprite3dCreateRequest.loopType) &&
         Objects.equals(this.name, sprite3dCreateRequest.name) &&
         Objects.equals(this.origin, sprite3dCreateRequest.origin) &&
         Objects.equals(this.texturePath, sprite3dCreateRequest.texturePath);
@@ -183,7 +259,7 @@ public class Sprite3dCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, name, origin, texturePath);
+    return Objects.hash(additive, frameDelay, frames, loopType, name, origin, texturePath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -198,6 +274,9 @@ public class Sprite3dCreateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class Sprite3dCreateRequest {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
+    sb.append("    frameDelay: ").append(toIndentedString(frameDelay)).append("\n");
+    sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
+    sb.append("    loopType: ").append(toIndentedString(loopType)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
@@ -219,7 +298,7 @@ public class Sprite3dCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "name", "origin", "texturePath"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "frameDelay", "frames", "loopType", "name", "origin", "texturePath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("texturePath"));
@@ -253,6 +332,10 @@ public class Sprite3dCreateRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      // validate the optional field `loopType`
+      if (jsonObj.get("loopType") != null && !jsonObj.get("loopType").isJsonNull()) {
+        OsbLoopType.validateJsonElement(jsonObj.get("loopType"));
+      }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
@@ -265,7 +348,7 @@ public class Sprite3dCreateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Sprite3dCreateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Sprite3dCreateRequest.class) {
          return null; // this class only serializes 'Sprite3dCreateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

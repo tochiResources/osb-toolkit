@@ -10,7 +10,7 @@ from osbtk.models.diagnostics.diagnostic_report import DiagnosticReport
 from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.models.api.text.text_request import TextRequest
 from osbtk.client.options import DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextRequestOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

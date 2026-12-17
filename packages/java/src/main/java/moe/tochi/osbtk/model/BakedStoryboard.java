@@ -189,7 +189,7 @@ public class BakedStoryboard {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!BakedStoryboard.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != BakedStoryboard.class) {
          return null; // this class only serializes 'BakedStoryboard' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

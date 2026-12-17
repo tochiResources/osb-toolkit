@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * An integer random request (`min..max` with an exclusive upper bound).

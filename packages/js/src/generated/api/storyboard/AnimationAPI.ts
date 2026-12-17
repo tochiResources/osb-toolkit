@@ -14,6 +14,16 @@
 
 import * as runtime from '../../runtime';
 import {
+    type AnimationInfo,
+    AnimationInfoFromJSON,
+    AnimationInfoToJSON,
+} from '../../models/storyboard/AnimationInfo';
+import {
+    type AnimationState,
+    AnimationStateFromJSON,
+    AnimationStateToJSON,
+} from '../../models/storyboard/AnimationState';
+import {
     type FrameIndexResult,
     FrameIndexResultFromJSON,
     FrameIndexResultToJSON,
@@ -28,11 +38,6 @@ import {
     ScalarResultFromJSON,
     ScalarResultToJSON,
 } from '../../models/api/core/ScalarResult';
-import {
-    type SpriteInfo,
-    SpriteInfoFromJSON,
-    SpriteInfoToJSON,
-} from '../../models/storyboard/SpriteInfo';
 import {
     type SpriteTimeRequest,
     SpriteTimeRequestFromJSON,
@@ -70,6 +75,13 @@ export interface ApiAnimationAPILoopDurationRequest {
      * 
      */
     handleRequest: HandleRequest;
+}
+
+export interface ApiAnimationAPIStateAtRequest {
+    /**
+     * 
+     */
+    spriteTimeRequest: SpriteTimeRequest;
 }
 
 export interface ApiAnimationAPITexturePathAtRequest {
@@ -215,18 +227,18 @@ export class AnimationAPI extends runtime.BaseAPI {
      * Return the animation sprite\'s initial state and frame metadata.
      * Return the animation sprite\'s initial state and frame metadata.
      */
-    protected async _infoRaw(requestParameters: ApiAnimationAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteInfo>> {
+    protected async _infoRaw(requestParameters: ApiAnimationAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnimationInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SpriteInfoFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => AnimationInfoFromJSON(jsonValue));
     }
 
     /**
      * Return the animation sprite\'s initial state and frame metadata.
      * Return the animation sprite\'s initial state and frame metadata.
      */
-    async info(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteInfo> {
+    async info(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnimationInfo> {
         const response = await this._infoRaw({ handleRequest: handleRequest }, initOverrides);
         return await response.value();
     }
@@ -277,6 +289,55 @@ export class AnimationAPI extends runtime.BaseAPI {
      */
     async loopDuration(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._loopDurationRaw({ handleRequest: handleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for stateAt without sending the request
+     */
+    protected async _stateAtRequestOpts(requestParameters: ApiAnimationAPIStateAtRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['spriteTimeRequest'] == null) {
+            throw new runtime.RequiredError(
+                'spriteTimeRequest',
+                'Required parameter "spriteTimeRequest" was null or undefined when calling stateAt().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Animation.stateAt`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: SpriteTimeRequestToJSON(requestParameters['spriteTimeRequest']),
+        };
+    }
+
+    /**
+     * Sample the animation sprite\'s state at a time.
+     * Sample the animation sprite\'s state at a time.
+     */
+    protected async _stateAtRaw(requestParameters: ApiAnimationAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AnimationState>> {
+        const requestOptions = await this._stateAtRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => AnimationStateFromJSON(jsonValue));
+    }
+
+    /**
+     * Sample the animation sprite\'s state at a time.
+     * Sample the animation sprite\'s state at a time.
+     */
+    async stateAt(spriteTimeRequest: SpriteTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AnimationState> {
+        const response = await this._stateAtRaw({ spriteTimeRequest: spriteTimeRequest }, initOverrides);
         return await response.value();
     }
 

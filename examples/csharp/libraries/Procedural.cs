@@ -51,8 +51,8 @@ public static class Procedural
                             BitmapSize = new Vector2(100, 100),
                             Context = ExampleHelpers.CameraContext(),
                             Projection = new SpriteProjection(
-                                new SpriteProjectionOneOf2(
-                                    mode: SpriteProjectionOneOf2.ModeEnum.Grid,
+                                new SpriteProjectionGrid(
+                                    mode: SpriteProjectionGrid.ModeEnum.Grid,
                                     slicesX: 2,
                                     slicesY: 2
                                 )

@@ -2,12 +2,14 @@ import type { Configuration } from '../../../../runtime';
 import { ParsingAPI } from '../../../../api/parsing/ParsingAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { ExportOsuResult } from '../../../../models/api/parsing/ExportOsuResult';
+import type { Node3d } from '../../../../models/storyboard/Node3d';
+import type { ObjParseOptions } from '../../../../models/parsing/ObjParseOptions';
 import type { OszManifest } from '../../../../models/beatmap/OszManifest';
 import type { ParseOsbResult } from '../../../../models/api/parsing/ParseOsbResult';
 import type { PointListResult } from '../../../../models/api/curve/PointListResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
-import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextRequestOptions } from '../../../options';
-import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextRequestOptions } from '../../../options';
+import type { ExportOsuOptions, OszExportOptions, OszImportOptions, ParseBytesOptions, ParseObjOptions, PathOptions, SimplifyOptions, TextRequestOptions } from '../../../options';
+import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isParseBytesOptions, isParseObjOptions, isPathOptions, isSimplifyOptions, isTextRequestOptions } from '../../../options';
 
 /**
  * The stateless osbClient `Parsing` base client.
@@ -116,6 +118,84 @@ export abstract class Parsing {
     }
 
     /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseGltf(bytes: number[]): Promise<Node3d>;
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     * @param parseOptions Parsing/material options.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseGltf(bytes: number[], parseOptions: ObjParseOptions): Promise<Node3d>;
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseGltf(options: ParseBytesOptions): Promise<Node3d>;
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseGltf(optionsOrBytes?: ParseBytesOptions | number[], parseOptions?: ObjParseOptions): Promise<Node3d> {
+        const options: ParseBytesOptions = isParseBytesOptions(optionsOrBytes)
+            ? optionsOrBytes
+            : ({ bytes: optionsOrBytes, parseOptions: parseOptions } as ParseBytesOptions);
+        return new ParsingAPI(this.configuration).parseGltf(options);
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param text The OBJ text.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseObj(text: string): Promise<Node3d>;
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param text The OBJ text.
+     * @param parseOptions Parsing/material options.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseObj(text: string, parseOptions: ObjParseOptions): Promise<Node3d>;
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param options A text-based OBJ parsing request.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseObj(options: ParseObjOptions): Promise<Node3d>;
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param options A text-based OBJ parsing request.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseObj(optionsOrText?: ParseObjOptions | string, parseOptions?: ObjParseOptions): Promise<Node3d> {
+        const options: ParseObjOptions = isParseObjOptions(optionsOrText)
+            ? optionsOrText
+            : ({ text: optionsOrText, parseOptions: parseOptions } as ParseObjOptions);
+        return new ParsingAPI(this.configuration).parseObj(options);
+    }
+
+    /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
      * @param text The text payload.
@@ -203,6 +283,45 @@ export abstract class Parsing {
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
         return new ParsingAPI(this.configuration).parseOsuFile(options);
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseStl(bytes: number[]): Promise<Node3d>;
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     * @param parseOptions Parsing/material options.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseStl(bytes: number[], parseOptions: ObjParseOptions): Promise<Node3d>;
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseStl(options: ParseBytesOptions): Promise<Node3d>;
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @returns The parsed mesh node
+     */
+    static async parseStl(optionsOrBytes?: ParseBytesOptions | number[], parseOptions?: ObjParseOptions): Promise<Node3d> {
+        const options: ParseBytesOptions = isParseBytesOptions(optionsOrBytes)
+            ? optionsOrBytes
+            : ({ bytes: optionsOrBytes, parseOptions: parseOptions } as ParseBytesOptions);
+        return new ParsingAPI(this.configuration).parseStl(options);
     }
 
     /**

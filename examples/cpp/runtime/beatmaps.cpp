@@ -28,7 +28,7 @@ int main() {
                 osbtk::osb_client::BeatmapNameOptions name_options;
                 name_options.name = "Normal";
                 const bool selected = generator.select_beatmap(name_options);
-                const osbtk::sdk::Beatmap beatmap = generator.get_beatmap(name_options);
+                const osbtk::osb_client::Beatmap beatmap = generator.get_beatmap(name_options);
                 const osbtk::sdk::Beatmap active_beatmap = generator.beatmap();
                 const osbtk::sdk::Json hit_objects = generator.hit_objects();
                 const osbtk::sdk::Json control_points = generator.control_points();
@@ -43,43 +43,39 @@ int main() {
                 const osbtk::sdk::Json control_point_at =
                     generator.control_point_at(osbtk::osb_client::TimeOptions{1000.0});
 
-                const osbtk::sdk::Beatmap parsed = osbtk::osb_client::Parsing::parse_osu(osu_text);
-                osbtk::osb_client::BeatmapModel model = parsed;
-                osbtk::osb_client::BeatmapValueOptions value_options;
-                value_options.beatmap = model;
-                const osbtk::sdk::Beatmap beatmap_info = osbtk::osb_client::Beatmap::info(value_options);
+                osbtk::osb_client::BeatmapModel model = osbtk::osb_client::Parsing::parse_osu(osu_text);
+                osbtk::osb_client::Beatmap beatmap_client(model);
+                const osbtk::osb_client::Beatmap beatmap_info = beatmap_client.info();
 
                 osbtk::osb_client::DifficultyRangeOptions difficulty;
                 difficulty.difficulty = 5.0;
                 difficulty.min = 4.0;
                 difficulty.mid = 6.0;
                 difficulty.max = 10.0;
-                const double beatmap_difficulty = osbtk::osb_client::Beatmap::difficulty_range(difficulty);
+                const double beatmap_difficulty = beatmap_client.difficulty_range(difficulty);
 
                 osbtk::osb_client::BeatmapTimeOptions time_options;
-                time_options.beatmap = model;
                 time_options.time = 1000.0;
-                const double bpm_at = osbtk::osb_client::Beatmap::bpm_at(time_options);
-                const double beat_duration_at = osbtk::osb_client::Beatmap::beat_duration_at(time_options);
-                const osbtk::sdk::Json beatmap_control_point = osbtk::osb_client::Beatmap::control_point_at(time_options);
-                const osbtk::sdk::Json beatmap_control_points = osbtk::osb_client::Beatmap::control_points(value_options);
-                const osbtk::sdk::Json beatmap_timing_point = osbtk::osb_client::Beatmap::timing_point_at(time_options);
-                const osbtk::sdk::Json beatmap_timing_points = osbtk::osb_client::Beatmap::timing_points(value_options);
-                const osbtk::sdk::Json beatmap_hit_objects = osbtk::osb_client::Beatmap::hit_objects(value_options);
-                const double hit_object_count = osbtk::osb_client::Beatmap::hit_object_count(value_options);
+                const double bpm_at = beatmap_client.bpm_at(time_options);
+                const double beat_duration_at = beatmap_client.beat_duration_at(time_options);
+                const osbtk::sdk::Json beatmap_control_point = beatmap_client.control_point_at(time_options);
+                const osbtk::sdk::Json beatmap_control_points = beatmap_client.control_points();
+                const osbtk::osb_client::ControlPoint beatmap_timing_point =
+                    beatmap_client.timing_point_at(time_options);
+                const osbtk::sdk::Json beatmap_timing_points = beatmap_client.timing_points();
+                const osbtk::sdk::Json beatmap_hit_objects = beatmap_client.hit_objects();
+                const double hit_object_count = beatmap_client.hit_object_count();
                 osbtk::osb_client::TimingTickOptions beatmap_ticks_options;
-                beatmap_ticks_options.beatmap = model;
                 beatmap_ticks_options.start_time = 0.0;
                 beatmap_ticks_options.end_time = 1000.0;
                 beatmap_ticks_options.snap_divisor = 4;
                 const osbtk::sdk::Json beatmap_ticks =
-                    osbtk::osb_client::Beatmap::timing_ticks(beatmap_ticks_options);
+                    beatmap_client.timing_ticks(beatmap_ticks_options);
 
-                osbtk::osb_client::ControlPointValueOptions control_point_options;
-                control_point_options.control_point = osbtk::osb_client::ControlPointModel(
-                    parsed.timing_points.at(0));
-                const double cp_bpm = osbtk::osb_client::ControlPoint::bpm(control_point_options);
-                const bool cp_inherited = osbtk::osb_client::ControlPoint::is_inherited(control_point_options);
+                osbtk::osb_client::ControlPoint control_point_client(
+                    osbtk::osb_client::ControlPointModel(model.timing_points.at(0)));
+                const double cp_bpm = control_point_client.bpm();
+                const bool cp_inherited = control_point_client.is_inherited();
 
                 examples::print_field("loaded", loaded.at("hitObjects").number());
                 if (loaded_file.ok) {
@@ -90,7 +86,7 @@ int main() {
                 examples::print_field("beatmapCount", beatmap_count);
                 examples::print_field("beatmaps", beatmaps.at("count").number());
                 examples::print_field("selected", selected);
-                examples::print_field("title", beatmap_info.title);
+                examples::print_field("title", beatmap_info.value().at("title").string());
                 examples::print_field("active", active_beatmap.version);
                 examples::print_field("hitObjects",
                                       static_cast<int>(hit_objects.at("hitObjects").array().size()));
@@ -118,7 +114,8 @@ int main() {
                 examples::print_field(
                     "cpCount",
                     static_cast<int>(beatmap_control_points.at("controlPoints").array().size()));
-                examples::print_field("timingPoint", beatmap_timing_point.at("time").number());
+                examples::print_field("timingPoint",
+                                      beatmap_timing_point.value().at("time").number());
                 examples::print_field(
                     "timingPointCount",
                     static_cast<int>(beatmap_timing_points.at("timingPoints").array().size()));
@@ -130,6 +127,7 @@ int main() {
                                       static_cast<int>(beatmap_ticks.at("ticks").array().size()));
                 examples::print_field("cpBpm", cp_bpm);
                 examples::print_field("cpInherited", cp_inherited);
+                (void)beatmap;
             });
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";

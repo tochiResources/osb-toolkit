@@ -49,10 +49,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="kind">Optionally create an initial empty scene of this dimension in the world..</param>
         /// <param name="name">An optional label for the world..</param>
         /// <param name="opacity">World-root opacity keyframes applied to elements in the world..</param>
+        /// <param name="orientation">World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world..</param>
         /// <param name="pivot">World-root pivot keyframes applied to elements in the world..</param>
         /// <param name="position">World-root position keyframes applied to elements in the world..</param>
         /// <param name="rotation">World-root Euler rotation keyframes in radians applied to elements in the world..</param>
-        /// <param name="rotationQuaternion">World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world..</param>
         /// <param name="rotationX">World-root X-axis rotation keyframes applied to elements in the world..</param>
         /// <param name="rotationY">World-root Y-axis rotation keyframes applied to elements in the world..</param>
         /// <param name="rotationZ">World-root Z-axis rotation keyframes applied to elements in the world..</param>
@@ -60,17 +60,17 @@ namespace tochiRes.osbTK.Model
         /// <param name="space">The world space configuration..</param>
         /// <param name="timeline">The world node&#39;s per-field transform timeline applied to elements in the world..</param>
         /// <param name="zDepth">World-root depth-offset keyframes applied to elements in the world..</param>
-        public WorldCreateRequest(List<Node3d> children = default, List<Keyframe4> color = default, DimensionKind? kind = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, List<Keyframe4> rotationQuaternion = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, WorldSpace space = default, TransformTimeline3d timeline = default, List<Keyframe1> zDepth = default)
+        public WorldCreateRequest(List<Node3d> children = default, List<Keyframe4> color = default, DimensionKind? kind = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe4> orientation = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, WorldSpace space = default, TransformTimeline3d timeline = default, List<Keyframe1> zDepth = default)
         {
             this.Children = children;
             this.Color = color;
             this.Kind = kind;
             this.Name = name;
             this.Opacity = opacity;
+            this.Orientation = orientation;
             this.Pivot = pivot;
             this.Position = position;
             this.Rotation = rotation;
-            this.RotationQuaternion = rotationQuaternion;
             this.RotationX = rotationX;
             this.RotationY = rotationY;
             this.RotationZ = rotationZ;
@@ -109,6 +109,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe1> Opacity { get; set; }
 
         /// <summary>
+        /// World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.
+        /// </summary>
+        /// <value>World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.</value>
+        [DataMember(Name = "orientation", EmitDefaultValue = false)]
+        public List<Keyframe4> Orientation { get; set; }
+
+        /// <summary>
         /// World-root pivot keyframes applied to elements in the world.
         /// </summary>
         /// <value>World-root pivot keyframes applied to elements in the world.</value>
@@ -128,13 +135,6 @@ namespace tochiRes.osbTK.Model
         /// <value>World-root Euler rotation keyframes in radians applied to elements in the world.</value>
         [DataMember(Name = "rotation", EmitDefaultValue = false)]
         public List<Keyframe3> Rotation { get; set; }
-
-        /// <summary>
-        /// World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.
-        /// </summary>
-        /// <value>World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.</value>
-        [DataMember(Name = "rotationQuaternion", EmitDefaultValue = false)]
-        public List<Keyframe4> RotationQuaternion { get; set; }
 
         /// <summary>
         /// World-root X-axis rotation keyframes applied to elements in the world.
@@ -198,10 +198,10 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
+            sb.Append("  Orientation: ").Append(Orientation).Append("\n");
             sb.Append("  Pivot: ").Append(Pivot).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
-            sb.Append("  RotationQuaternion: ").Append(RotationQuaternion).Append("\n");
             sb.Append("  RotationX: ").Append(RotationX).Append("\n");
             sb.Append("  RotationY: ").Append(RotationY).Append("\n");
             sb.Append("  RotationZ: ").Append(RotationZ).Append("\n");

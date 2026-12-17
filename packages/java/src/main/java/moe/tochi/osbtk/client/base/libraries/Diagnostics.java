@@ -15,6 +15,7 @@ import moe.tochi.osbtk.client.DiagnoseBeatmapOptions;
 import moe.tochi.osbtk.client.DiagnoseStoryboardOptions;
 import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Diagnostics` base client.

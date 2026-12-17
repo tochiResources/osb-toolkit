@@ -27,6 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.ApplyEasingRequest;
 import moe.tochi.osbtk.model.EasingAmplifyBezierRequest;
 import moe.tochi.osbtk.model.EasingAmplifyEasingRequest;
 import moe.tochi.osbtk.model.EasingBezierValueRequest;
@@ -42,6 +43,7 @@ import moe.tochi.osbtk.model.EasingSampleBezierRequest;
 import moe.tochi.osbtk.model.EasingSampleEasingRequest;
 import moe.tochi.osbtk.model.EasingStaggerEasingRequest;
 import moe.tochi.osbtk.model.EasingStretchEasingRequest;
+import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
 import moe.tochi.osbtk.model.NumberListResult;
@@ -339,6 +341,133 @@ public class EasingAPI {
     public okhttp3.Call amplifyEasingAsync(@javax.annotation.Nonnull EasingAmplifyEasingRequest easingAmplifyEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = amplifyEasingValidateBeforeCall(easingAmplifyEasingRequest, _callback);
+        Type localVarReturnType = new TypeToken<EasingResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for applyEasing
+     * @param applyEasingRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call applyEasingCall(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = applyEasingRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Easing.applyEasing";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call applyEasingValidateBeforeCall(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'applyEasingRequest' is set
+        if (applyEasingRequest == null) {
+            throw new ApiException("Missing the required parameter 'applyEasingRequest' when calling applyEasing(Async)");
+        }
+
+        return applyEasingCall(applyEasingRequest, _callback);
+
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * @param applyEasingRequest  (required)
+     * @return EasingResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    public EasingResult applyEasing(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest) throws ApiException {
+        ApiResponse<EasingResult> localVarResp = _applyEasingWithHttpInfo(applyEasingRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * @param applyEasingRequest  (required)
+     * @return ApiResponse&lt;EasingResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<EasingResult> _applyEasingWithHttpInfo(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest) throws ApiException {
+        okhttp3.Call localVarCall = applyEasingValidateBeforeCall(applyEasingRequest, null);
+        Type localVarReturnType = new TypeToken<EasingResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1. (asynchronously)
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * @param applyEasingRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call applyEasingAsync(@javax.annotation.Nonnull ApplyEasingRequest applyEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = applyEasingValidateBeforeCall(applyEasingRequest, _callback);
         Type localVarReturnType = new TypeToken<EasingResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -847,6 +976,133 @@ public class EasingAPI {
     public okhttp3.Call composeEasingAsync(@javax.annotation.Nonnull EasingComposeEasingRequest easingComposeEasingRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = composeEasingValidateBeforeCall(easingComposeEasingRequest, _callback);
+        Type localVarReturnType = new TypeToken<EasingResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for easingValue
+     * @param easingValueRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call easingValueCall(@javax.annotation.Nonnull EasingValueRequest easingValueRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = easingValueRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Easing.easingValue";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call easingValueValidateBeforeCall(@javax.annotation.Nonnull EasingValueRequest easingValueRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'easingValueRequest' is set
+        if (easingValueRequest == null) {
+            throw new ApiException("Missing the required parameter 'easingValueRequest' when calling easingValue(Async)");
+        }
+
+        return easingValueCall(easingValueRequest, _callback);
+
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * @param easingValueRequest  (required)
+     * @return EasingResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
+     </table>
+     */
+    public EasingResult easingValue(@javax.annotation.Nonnull EasingValueRequest easingValueRequest) throws ApiException {
+        ApiResponse<EasingResult> localVarResp = _easingValueWithHttpInfo(easingValueRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * @param easingValueRequest  (required)
+     * @return ApiResponse&lt;EasingResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<EasingResult> _easingValueWithHttpInfo(@javax.annotation.Nonnull EasingValueRequest easingValueRequest) throws ApiException {
+        okhttp3.Call localVarCall = easingValueValidateBeforeCall(easingValueRequest, null);
+        Type localVarReturnType = new TypeToken<EasingResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. (asynchronously)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * @param easingValueRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The eased value at &#x60;t&#x60; for the named or cubic-bezier easing </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call easingValueAsync(@javax.annotation.Nonnull EasingValueRequest easingValueRequest, final ApiCallback<EasingResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = easingValueValidateBeforeCall(easingValueRequest, _callback);
         Type localVarReturnType = new TypeToken<EasingResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

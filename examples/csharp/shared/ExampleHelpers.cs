@@ -100,6 +100,12 @@ public static class ExampleHelpers
             )
             .ToObject<List<StoryboardCommand>>()!;
 
+    /// <summary>Converts a runtime client value into the requested generated model type.</summary>
+    public static T AsModel<T>(object value) =>
+        value is T typed
+            ? typed
+            : JsonConvert.DeserializeObject<T>(JsonConvert.SerializeObject(value))!;
+
     /// <summary>Prints a deterministic indented JSON summary.</summary>
     public static void Print(object value) =>
         Console.WriteLine(JsonConvert.SerializeObject(value, Formatting.Indented));

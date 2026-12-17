@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.Storyboard;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A direct `.osb` export request from a storyboard model.

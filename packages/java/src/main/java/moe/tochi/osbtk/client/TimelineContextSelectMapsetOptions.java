@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Wire request for `TimelineContext.selectMapset` with its payload fields.

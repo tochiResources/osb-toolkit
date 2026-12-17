@@ -42,20 +42,29 @@ int main() {
             lib, "TimelineContext.contextInfo",
             "{\"timeline\":" + examples::json_text(timeline) + ",\"time\":1000}");
 
+        osbtk::osb_client::Scene2d scene_factory;
         osbtk::osb_client::Sprite2dCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot.png";
         sprite_options.name = "dot";
         sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-        const osbtk::sdk::Json sprite =
-            osbtk::osb_client::Scene2d::create_sprite(sprite_options);
-        osbtk::osb_client::Scene2dAddChildOptions add_child;
-        add_child.scene_json = "{\"name\":\"timeline-scene\"}";
-        add_child.child_json = examples::json_text(sprite);
-        const osbtk::sdk::Json scene = osbtk::osb_client::Scene2d::add_child(add_child);
+        const osbtk::osb_client::Sprite2d sprite =
+            scene_factory.create_sprite(sprite_options);
+        osbtk::osb_client::Scene2dModel scene_model;
+        scene_model.name = "timeline-scene";
+        osbtk::osb_client::Node2dModel sprite_node;
+        osbtk::osb_client::Sprite2dModel sprite_leaf;
+        sprite_leaf.texture_path = "sb/dot.png";
+        sprite_leaf.origin = osbtk::sdk::OsbOrigin::Centre;
+        sprite_node.sprite = sprite_leaf;
+        osbtk::osb_client::Node2dModel scene_root;
+        scene_root.children = std::vector<osbtk::osb_client::Node2dModel>{sprite_node};
+        scene_model.root = scene_root;
+        const std::string scene_json = osbtk::osb_client::json(scene_model);
         timeline = examples::raw_call(
             lib, "TimelineContext.addScene",
             "{\"timeline\":" + examples::json_text(timeline) +
-                ",\"scene\":{\"scene2d\":" + examples::json_text(scene) + "}}");
+                ",\"scene\":{\"scene2d\":" + scene_json + "}}");
+        (void)sprite;
 
         osbtk::sdk::Json world = examples::raw_call(
             lib, "World.create", "{\"name\":\"timeline-world\"}");

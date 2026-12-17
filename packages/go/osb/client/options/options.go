@@ -53,6 +53,66 @@ func NewAtlasOptions(maxWidth int32, output string, paths []string) AtlasOptions
 	return AtlasOptions{MaxWidth: maxWidth, Output: output, Paths: paths}
 }
 
+// A beatmap update request.
+type BeatmapConfigureOptions struct {
+	// The map artist.
+	Artist *string
+	// The audio filename.
+	AudioFilename *string
+	// The map creator.
+	Creator *string
+	// The map title.
+	Title *string
+	// The difficulty name.
+	Version *string
+}
+
+// A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
+type BeatmapCreateOptions struct {
+	// Approach rate.
+	ApproachRate *float64
+	// The map artist.
+	Artist *string
+	// The audio filename.
+	AudioFilename *string
+	// The mapset background filename.
+	BackgroundPath *string
+	// Editor bookmark timestamps.
+	Bookmarks []float64
+	// Break intervals.
+	Breaks []osb.BeatmapBreak
+	// Circle size.
+	CircleSize *float64
+	// Combo colors.
+	ComboColors []osb.Color4
+	// The map creator.
+	Creator *string
+	// The `.osu` format version.
+	FormatVersion *int32
+	// Hit objects.
+	HitObjects []osb.HitObject
+	// HP drain rate.
+	HpDrainRate *float64
+	// The beatmap id.
+	Id *int64
+	// The ruleset mode.
+	Mode *int32
+	// Overall difficulty.
+	OverallDifficulty *float64
+	// Slider velocity multiplier.
+	SliderMultiplier *float64
+	// Slider tick rate.
+	SliderTickRate *float64
+	// Stack leniency.
+	StackLeniency *float64
+	// Timing points.
+	TimingPoints []osb.ControlPoint
+	// The map title.
+	Title *string
+	// The difficulty name.
+	Version *string
+}
+
 // A request naming a beatmap difficulty.
 type BeatmapNameOptions struct {
 	// The beatmap difficulty name (`version`).
@@ -66,26 +126,13 @@ func NewBeatmapNameOptions(name string) BeatmapNameOptions {
 
 // A timing query against a beatmap model.
 type BeatmapTimeOptions struct {
-	// The beatmap model whose timing is queried.
-	Beatmap osb.Beatmap
 	// The query time in milliseconds.
 	Time float64
 }
 
 // NewBeatmapTimeOptions creates BeatmapTimeOptions with its required fields populated.
-func NewBeatmapTimeOptions(beatmap osb.Beatmap, time float64) BeatmapTimeOptions {
-	return BeatmapTimeOptions{Beatmap: beatmap, Time: time}
-}
-
-// A request that carries a beatmap model for property inspection.
-type BeatmapValueOptions struct {
-	// The beatmap model.
-	Beatmap osb.Beatmap
-}
-
-// NewBeatmapValueOptions creates BeatmapValueOptions with its required fields populated.
-func NewBeatmapValueOptions(beatmap osb.Beatmap) BeatmapValueOptions {
-	return BeatmapValueOptions{Beatmap: beatmap}
+func NewBeatmapTimeOptions(time float64) BeatmapTimeOptions {
+	return BeatmapTimeOptions{Time: time}
 }
 
 // A polygon boolean request.
@@ -103,23 +150,54 @@ func NewBooleanOptions(clip []osb.Vector2, operation osb.BooleanOperation, subje
 	return BooleanOptions{Clip: clip, Operation: operation, Subject: subject}
 }
 
+// A 2D camera distance query for DOF/LOD sampling.
+type Camera2dDistanceOptions struct {
+	// The distance in world units.
+	Distance float64
+}
+
+// NewCamera2dDistanceOptions creates Camera2dDistanceOptions with its required fields populated.
+func NewCamera2dDistanceOptions(distance float64) Camera2dDistanceOptions {
+	return Camera2dDistanceOptions{Distance: distance}
+}
+
 // A request to sample a 2D camera.
 type Camera2dStateOptions struct {
-	// The camera to sample.
-	Camera osb.Camera2d
 	// The sample time in milliseconds.
 	Time float64
 }
 
 // NewCamera2dStateOptions creates Camera2dStateOptions with its required fields populated.
-func NewCamera2dStateOptions(camera osb.Camera2d, time float64) Camera2dStateOptions {
-	return Camera2dStateOptions{Camera: camera, Time: time}
+func NewCamera2dStateOptions(time float64) Camera2dStateOptions {
+	return Camera2dStateOptions{Time: time}
+}
+
+// A 2D camera time request.
+type Camera2dTimeOptions struct {
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewCamera2dTimeOptions creates Camera2dTimeOptions with its required fields populated.
+func NewCamera2dTimeOptions(time float64) Camera2dTimeOptions {
+	return Camera2dTimeOptions{Time: time}
 }
 
 // Create an empty 3D camera value of the requested kind.
 type Camera3dCreateOptions struct {
 	// The camera projection (default perspective).
 	Kind *osb.Camera3dKind
+}
+
+// A 3D camera distance query for DOF/LOD sampling.
+type Camera3dDistanceOptions struct {
+	// The distance in world units.
+	Distance float64
+}
+
+// NewCamera3dDistanceOptions creates Camera3dDistanceOptions with its required fields populated.
+func NewCamera3dDistanceOptions(distance float64) Camera3dDistanceOptions {
+	return Camera3dDistanceOptions{Distance: distance}
 }
 
 // Linearize a normalized device depth value through the camera's clip planes.
@@ -150,15 +228,24 @@ func NewCamera3dOpacityAtOptions(camera osb.Camera3dState, distance float64) Cam
 
 // A request to sample a 3D camera.
 type Camera3dStateOptions struct {
-	// The camera to sample.
-	Camera osb.Camera3d
 	// The sample time in milliseconds.
 	Time float64
 }
 
 // NewCamera3dStateOptions creates Camera3dStateOptions with its required fields populated.
-func NewCamera3dStateOptions(camera osb.Camera3d, time float64) Camera3dStateOptions {
-	return Camera3dStateOptions{Camera: camera, Time: time}
+func NewCamera3dStateOptions(time float64) Camera3dStateOptions {
+	return Camera3dStateOptions{Time: time}
+}
+
+// A 3D camera time request.
+type Camera3dTimeOptions struct {
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewCamera3dTimeOptions creates Camera3dTimeOptions with its required fields populated.
+func NewCamera3dTimeOptions(time float64) Camera3dTimeOptions {
+	return Camera3dTimeOptions{Time: time}
 }
 
 // Project a 3D point through the camera into screen-space x, y, depth and w.
@@ -945,15 +1032,40 @@ func NewCommandSplitCommandsOptions(at float64, commands []osb.StoryboardCommand
 	return CommandSplitCommandsOptions{At: at, Commands: commands}
 }
 
-// A property query against a control point.
-type ControlPointValueOptions struct {
-	// The control point whose properties are queried.
-	ControlPoint osb.ControlPoint
+// A control-point update request.
+type ControlPointConfigureOptions struct {
+	// Whether kiai time is active.
+	IsKiai *bool
+	// The point's start time in milliseconds.
+	Time *float64
+	// The default sample volume.
+	Volume *float64
 }
 
-// NewControlPointValueOptions creates ControlPointValueOptions with its required fields populated.
-func NewControlPointValueOptions(controlPoint osb.ControlPoint) ControlPointValueOptions {
-	return ControlPointValueOptions{ControlPoint: controlPoint}
+// A `ControlPoint` create request.
+type ControlPointCreateOptions struct {
+	// Beat duration in milliseconds.
+	BeatDuration *float64
+	// Beats per measure.
+	BeatPerMeasure *int32
+	// The custom sample-set index.
+	CustomSampleSet *int32
+	// The osu! effect flags bitfield.
+	EffectFlags *int32
+	// Whether kiai time is active.
+	IsKiai *bool
+	// Whether the first bar line is omitted.
+	OmitFirstBarLine *bool
+	// The sample set.
+	SampleSet *osb.SampleSet
+	// Slider velocity multiplier.
+	SpeedMultiplier *float64
+	// The point's start time in milliseconds.
+	Time *float64
+	// Whether this is a red line.
+	TimingChange *bool
+	// The default sample volume.
+	Volume *float64
 }
 
 // Create an animation sprite.
@@ -3519,10 +3631,36 @@ type Mesh2dCreateOptions struct {
 	TexturePath *string
 }
 
+// A request to reflect a 2D mesh state across its local axes.
+type Mesh2dRotationFlipOptions struct {
+	// Whether to negate the rotation.
+	Flip *bool
+	// The state to update.
+	State osb.Object2dState
+}
+
+// NewMesh2dRotationFlipOptions creates Mesh2dRotationFlipOptions with its required fields populated.
+func NewMesh2dRotationFlipOptions(state osb.Object2dState) Mesh2dRotationFlipOptions {
+	return Mesh2dRotationFlipOptions{State: state}
+}
+
 // Create a 3D mesh node with optional name, texture, origin and bitmap size.
 type Mesh3dCreateOptions struct {
 	// A label for debugging.
 	Name *string
+}
+
+// A request to reflect a 3D mesh state across its local axes.
+type Mesh3dRotationFlipOptions struct {
+	// Whether to negate the rotation.
+	Flip *bool
+	// The state to update.
+	State osb.Object3dState
+}
+
+// NewMesh3dRotationFlipOptions creates Mesh3dRotationFlipOptions with its required fields populated.
+func NewMesh3dRotationFlipOptions(state osb.Object3dState) Mesh3dRotationFlipOptions {
+	return Mesh3dRotationFlipOptions{State: state}
 }
 
 // Append a child node, sprite or sprite group to a 2D group node and return
@@ -3553,12 +3691,127 @@ func NewNode2dAddChildrenOptions(children []osb.Node2dChild, node osb.Node2d) No
 	return Node2dAddChildrenOptions{Children: children, Node: node}
 }
 
+// A node screen-bounds query.
+type Node2dBoundsOptions struct {
+	// A custom bounds rectangle.
+	Bounds *osb.Box2
+	// An additional origin offset.
+	OriginOffset *osb.Vector2
+	// The sprite size including depth.
+	Size osb.Vector3
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewNode2dBoundsOptions creates Node2dBoundsOptions with its required fields populated.
+func NewNode2dBoundsOptions(size osb.Vector3, time float64) Node2dBoundsOptions {
+	return Node2dBoundsOptions{Size: size, Time: time}
+}
+
+// A node command-clear request.
+type Node2dClearOptions struct {
+	// Whether overlapping commands are trimmed.
+	CleanCut *bool
+	// The range start in milliseconds.
+	FromTime *float64
+	// The optional command kind to clear.
+	Kind *osb.StoryboardCommandKind
+	// The range end in milliseconds.
+	ToTime *float64
+}
+
+// A 2D node command request (also used by scene-embedded nodes).
+type Node2dCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The command's end value payload.
+	End *osb.CommandValue
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The command kind.
+	Kind *osb.StoryboardCommandKind
+	// The parameter kind for a parameter command.
+	Parameter *osb.ParameterType
+	// The command's start value payload.
+	Start *osb.CommandValue
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
 // Create an empty 2D group node with an optional name and layer.
 type Node2dCreateOptions struct {
 	// The target layer: an osu! layer assignment or a storyboard layer handle.
 	Layer *osb.OsbLayer
 	// A label for debugging.
 	Name *string
+}
+
+// A node loop-group start request.
+type Node2dLoopOptions struct {
+	// The number of iterations.
+	Count *float64
+	// The loop start time in milliseconds.
+	StartTime *float64
+}
+
+// A node name update request.
+type Node2dNameOptions struct {
+	// The new display name.
+	Name *string
+}
+
+// An orientation command request for a 2D node using quaternion interpolation.
+type Node2dOrientationOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending orientation quaternion.
+	End *osb.Vector4
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The axes locked during quaternion interpolation.
+	LockedAxes []osb.ChannelAxis
+	// The starting orientation quaternion.
+	Start *osb.Vector4
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// A parameter command request for a 2D node.
+type Node2dParameterCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending scalar amount.
+	End *float64
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The parameter kind.
+	Parameter *osb.ParameterType
+	// The starting scalar amount.
+	Start *float64
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// A scalar command request for a 2D node.
+type Node2dScalarCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending scalar value.
+	End *float64
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The starting scalar value.
+	Start *float64
+	// The command start time in milliseconds.
+	StartTime *float64
 }
 
 // Return the 2D node subtree's keyframed time span.
@@ -3570,6 +3823,34 @@ type Node2dTimeRangeOptions struct {
 // NewNode2dTimeRangeOptions creates Node2dTimeRangeOptions with its required fields populated.
 func NewNode2dTimeRangeOptions(node osb.Node2d) Node2dTimeRangeOptions {
 	return Node2dTimeRangeOptions{Node: node}
+}
+
+// A node trigger-group start request.
+type Node2dTriggerOptions struct {
+	// The trigger end time in milliseconds.
+	EndTime *float64
+	// The trigger group index.
+	Group *int32
+	// The trigger name.
+	Name *string
+	// The trigger start time in milliseconds.
+	StartTime *float64
+}
+
+// A vector command request for a 2D node.
+type Node2dVectorCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending vector value.
+	End *osb.Vector2
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The starting vector value.
+	Start *osb.Vector2
+	// The command start time in milliseconds.
+	StartTime *float64
 }
 
 // Append a child node, sprite or sprite group to a 3D group node and return
@@ -3600,12 +3881,127 @@ func NewNode3dAddChildrenOptions(children []osb.Node3dChild, node osb.Node3d) No
 	return Node3dAddChildrenOptions{Children: children, Node: node}
 }
 
+// A node screen-bounds query in 3D.
+type Node3dBoundsOptions struct {
+	// A custom bounds rectangle.
+	Bounds *osb.Box2
+	// An additional origin offset.
+	OriginOffset *osb.Vector2
+	// The sprite size including depth.
+	Size osb.Vector3
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewNode3dBoundsOptions creates Node3dBoundsOptions with its required fields populated.
+func NewNode3dBoundsOptions(size osb.Vector3, time float64) Node3dBoundsOptions {
+	return Node3dBoundsOptions{Size: size, Time: time}
+}
+
+// A 3D node command-clear request.
+type Node3dClearOptions struct {
+	// Whether overlapping commands are trimmed.
+	CleanCut *bool
+	// The range start in milliseconds.
+	FromTime *float64
+	// The optional command kind to clear.
+	Kind *osb.StoryboardCommandKind
+	// The range end in milliseconds.
+	ToTime *float64
+}
+
+// A 3D node command request.
+type Node3dCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The command's end value payload.
+	End *osb.CommandValue
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The command kind.
+	Kind *osb.StoryboardCommandKind
+	// The parameter kind for a parameter command.
+	Parameter *osb.ParameterType
+	// The command's start value payload.
+	Start *osb.CommandValue
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
 // A `Node3d.create` request: an empty group node.
 type Node3dCreateOptions struct {
 	// The target layer: an osu! layer assignment or a storyboard layer handle.
 	Layer *osb.OsbLayer
 	// A label for debugging.
 	Name *string
+}
+
+// A 3D node loop-group start request.
+type Node3dLoopOptions struct {
+	// The number of iterations.
+	Count *float64
+	// The loop start time in milliseconds.
+	StartTime *float64
+}
+
+// A 3D node name update request.
+type Node3dNameOptions struct {
+	// The new display name.
+	Name *string
+}
+
+// An orientation command request for a 3D node using quaternion interpolation.
+type Node3dOrientationOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending orientation quaternion.
+	End *osb.Vector4
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The axes locked during quaternion interpolation.
+	LockedAxes []osb.ChannelAxis
+	// The starting orientation quaternion.
+	Start *osb.Vector4
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// A parameter command request for a 3D node.
+type Node3dParameterCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending scalar amount.
+	End *float64
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The parameter kind.
+	Parameter *osb.ParameterType
+	// The starting scalar amount.
+	Start *float64
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// A scalar command request for a 3D node.
+type Node3dScalarCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending scalar value.
+	End *float64
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The starting scalar value.
+	Start *float64
+	// The command start time in milliseconds.
+	StartTime *float64
 }
 
 // Return the 3D node subtree's keyframed time span.
@@ -3619,17 +4015,386 @@ func NewNode3dTimeRangeOptions(node osb.Node3d) Node3dTimeRangeOptions {
 	return Node3dTimeRangeOptions{Node: node}
 }
 
+// A 3D node trigger-group start request.
+type Node3dTriggerOptions struct {
+	// The trigger end time in milliseconds.
+	EndTime *float64
+	// The trigger group index.
+	Group *int32
+	// The trigger name.
+	Name *string
+	// The trigger start time in milliseconds.
+	StartTime *float64
+}
+
+// A vector command request for a 3D node.
+type Node3dVectorCommandOptions struct {
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The ending vector value.
+	End *osb.Vector3
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The starting vector value.
+	Start *osb.Vector3
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// Append a child to a 2D object.
+type Object2dAddChildOptions struct {
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child osb.Node2dChild
+}
+
+// NewObject2dAddChildOptions creates Object2dAddChildOptions with its required fields populated.
+func NewObject2dAddChildOptions(child osb.Node2dChild) Object2dAddChildOptions {
+	return Object2dAddChildOptions{Child: child}
+}
+
+// Append several children to a 2D object.
+type Object2dAddChildrenOptions struct {
+	// The child nodes, storyboard sprites and storyboard layers/groups to append.
+	Children []osb.Node2dChild
+}
+
+// NewObject2dAddChildrenOptions creates Object2dAddChildrenOptions with its required fields populated.
+func NewObject2dAddChildrenOptions(children []osb.Node2dChild) Object2dAddChildrenOptions {
+	return Object2dAddChildrenOptions{Children: children}
+}
+
+// An additive-blend mutation request for a 2D sprite.
+type Object2dAdditiveOptions struct {
+	// Whether additive blending is enabled.
+	Additive *bool
+	// The easing function.
+	Easing *osb.Easing
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// A 2D object color mutation request.
+type Object2dColorOptions struct {
+	// A constant color value.
+	Color *osb.Color4
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The color at the end.
+	End *osb.Color4
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The color at the start.
+	Start *osb.Color4
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// Update a 2D object's initial state and flags.
+type Object2dConfigureOptions struct {
+	// Whether the sprite starts additive.
+	Additive *bool
+	// The initial anchor offset.
+	Anchor *osb.Vector2
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// The line end channel.
+	End *osb.Channel2d
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The mesh faces.
+	Faces []osb.MeshFace
+	// Whether the object starts horizontally flipped.
+	FlipH *bool
+	// Whether the object starts vertically flipped.
+	FlipV *bool
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Material name to sprite path.
+	Materials map[string]string
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The sprite anchor origin.
+	Origin *osb.OsbOrigin
+	// The triangle point channels.
+	Points []osb.Channel2d
+	// The initial position.
+	Position *osb.Vector2
+	// The initial rotation in radians.
+	Rotation *float64
+	// The initial scale.
+	Scale *osb.Vector2
+	// The line start channel.
+	Start *osb.Channel2d
+	// The texture path.
+	TexturePath *string
+	// The line thickness channel.
+	Thickness *osb.Channel2d
+	// The mesh vertices.
+	Vertices []osb.Vector2
+}
+
+// A 2D object exclusion mutation request.
+type Object2dExcludeOptions struct {
+	// Whether the object is excluded from output.
+	Exclude bool
+}
+
+// NewObject2dExcludeOptions creates Object2dExcludeOptions with its required fields populated.
+func NewObject2dExcludeOptions(exclude bool) Object2dExcludeOptions {
+	return Object2dExcludeOptions{Exclude: exclude}
+}
+
+// A 2D object fade-opacity mutation request.
+type Object2dFadeOptions struct {
+	// The easing function.
+	Easing *osb.Easing
+	// The opacity at the end.
+	End *float64
+	// The command end time in milliseconds.
+	EndTime *float64
+	// A constant opacity value.
+	Opacity *float64
+	// The opacity at the start.
+	Start *float64
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// Remove a child from a 2D object by index.
+type Object2dRemoveChildOptions struct {
+	// The zero-based child index.
+	Index int32
+}
+
+// NewObject2dRemoveChildOptions creates Object2dRemoveChildOptions with its required fields populated.
+func NewObject2dRemoveChildOptions(index int32) Object2dRemoveChildOptions {
+	return Object2dRemoveChildOptions{Index: index}
+}
+
+// Remove several children from a 2D object by index.
+type Object2dRemoveChildrenOptions struct {
+	// The zero-based child indexes.
+	Indexes []int32
+}
+
+// NewObject2dRemoveChildrenOptions creates Object2dRemoveChildrenOptions with its required fields populated.
+func NewObject2dRemoveChildrenOptions(indexes []int32) Object2dRemoveChildrenOptions {
+	return Object2dRemoveChildrenOptions{Indexes: indexes}
+}
+
 // A request to sample a 2D node.
 type Object2dStateOptions struct {
-	// The node to sample.
-	Node osb.Node2d
 	// The sample time in milliseconds.
 	Time float64
 }
 
 // NewObject2dStateOptions creates Object2dStateOptions with its required fields populated.
-func NewObject2dStateOptions(node osb.Node2d, time float64) Object2dStateOptions {
-	return Object2dStateOptions{Node: node, Time: time}
+func NewObject2dStateOptions(time float64) Object2dStateOptions {
+	return Object2dStateOptions{Time: time}
+}
+
+// An active-state query for a 2D object.
+type Object2dTimeOptions struct {
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewObject2dTimeOptions creates Object2dTimeOptions with its required fields populated.
+func NewObject2dTimeOptions(time float64) Object2dTimeOptions {
+	return Object2dTimeOptions{Time: time}
+}
+
+// A `.osb` write request for a 2D object.
+type Object2dWriteOsbOptions struct {
+	// Optional writer/export settings.
+	ExportSettings *osb.ExportSettings
+}
+
+// Append a child to a 3D object.
+type Object3dAddChildOptions struct {
+	// The child node, storyboard sprite or storyboard layer/group to append.
+	Child osb.Node3dChild
+}
+
+// NewObject3dAddChildOptions creates Object3dAddChildOptions with its required fields populated.
+func NewObject3dAddChildOptions(child osb.Node3dChild) Object3dAddChildOptions {
+	return Object3dAddChildOptions{Child: child}
+}
+
+// Append several children to a 3D object.
+type Object3dAddChildrenOptions struct {
+	// The child nodes, storyboard sprites and storyboard layers/groups to append.
+	Children []osb.Node3dChild
+}
+
+// NewObject3dAddChildrenOptions creates Object3dAddChildrenOptions with its required fields populated.
+func NewObject3dAddChildrenOptions(children []osb.Node3dChild) Object3dAddChildrenOptions {
+	return Object3dAddChildrenOptions{Children: children}
+}
+
+// An additive-blend mutation request for a 3D sprite.
+type Object3dAdditiveOptions struct {
+	// Whether additive blending is enabled.
+	Additive *bool
+	// The easing function.
+	Easing *osb.Easing
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// A 3D object color mutation request.
+type Object3dColorOptions struct {
+	// A constant color value.
+	Color *osb.Color4
+	// An optional cubic-bezier easing.
+	CubicBezier *osb.CubicBezierEasing
+	// The easing function.
+	Easing *osb.Easing
+	// The color at the end.
+	End *osb.Color4
+	// The command end time in milliseconds.
+	EndTime *float64
+	// The color at the start.
+	Start *osb.Color4
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// Update a 3D object's initial state and flags.
+type Object3dConfigureOptions struct {
+	// Whether the object starts additive.
+	Additive *bool
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// The initial tint color.
+	Color *osb.Color4
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// The object dimensions.
+	Dimensions *osb.Vector3
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool
+	// The active depth-of-field level.
+	DofLevel *int32
+	// The line end keyframes.
+	End []osb.Keyframe3
+	// Whether the object is excluded from output.
+	Exclude *bool
+	// The mesh faces.
+	Faces []osb.MeshFace
+	// The osu! layer assignment.
+	Layer *osb.OsbLayer
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool
+	// The active level-of-detail level.
+	LodLevel *int32
+	// Material name to sprite path.
+	Materials map[string]string
+	// A label for debugging.
+	Name *string
+	// The initial opacity in `0..=1`.
+	Opacity *float64
+	// The orientation quaternion.
+	Orientation *osb.Vector4
+	// The sprite anchor origin id (`0..8`).
+	Origin *int32
+	// The local pivot.
+	Pivot *osb.Vector3
+	// The triangle point channels.
+	Points [][]osb.Keyframe3
+	// The initial position.
+	Position *osb.Vector3
+	// The initial rotation.
+	Rotation *osb.Vector3
+	// The independent X rotation.
+	RotationX *float64
+	// The independent Y rotation.
+	RotationY *float64
+	// The independent Z rotation.
+	RotationZ *float64
+	// The initial scale.
+	Scale *osb.Vector3
+	// The line start keyframes.
+	Start []osb.Keyframe3
+	// The texture path.
+	TexturePath *string
+	// The line thickness keyframes.
+	Thickness []osb.Keyframe1
+	// The mesh vertices.
+	Vertices []osb.Vector3
+	// The painter's-algorithm depth.
+	ZDepth *float64
+}
+
+// A 3D object exclusion mutation request.
+type Object3dExcludeOptions struct {
+	// Whether the object is excluded from output.
+	Exclude bool
+}
+
+// NewObject3dExcludeOptions creates Object3dExcludeOptions with its required fields populated.
+func NewObject3dExcludeOptions(exclude bool) Object3dExcludeOptions {
+	return Object3dExcludeOptions{Exclude: exclude}
+}
+
+// A 3D object fade-opacity mutation request.
+type Object3dFadeOptions struct {
+	// The easing function.
+	Easing *osb.Easing
+	// The opacity at the end.
+	End *float64
+	// The command end time in milliseconds.
+	EndTime *float64
+	// A constant opacity value.
+	Opacity *float64
+	// The opacity at the start.
+	Start *float64
+	// The command start time in milliseconds.
+	StartTime *float64
+}
+
+// Remove a child from a 3D object by index.
+type Object3dRemoveChildOptions struct {
+	// The zero-based child index.
+	Index int32
+}
+
+// NewObject3dRemoveChildOptions creates Object3dRemoveChildOptions with its required fields populated.
+func NewObject3dRemoveChildOptions(index int32) Object3dRemoveChildOptions {
+	return Object3dRemoveChildOptions{Index: index}
+}
+
+// Remove several children from a 3D object by index.
+type Object3dRemoveChildrenOptions struct {
+	// The zero-based child indexes.
+	Indexes []int32
+}
+
+// NewObject3dRemoveChildrenOptions creates Object3dRemoveChildrenOptions with its required fields populated.
+func NewObject3dRemoveChildrenOptions(indexes []int32) Object3dRemoveChildrenOptions {
+	return Object3dRemoveChildrenOptions{Indexes: indexes}
 }
 
 // An `Object3d.rotationFlip` request: optionally negates a state's rotation.
@@ -3647,15 +4412,30 @@ func NewObject3dRotationFlipOptions(state osb.Object3dState) Object3dRotationFli
 
 // A request to sample a 3D node.
 type Object3dStateOptions struct {
-	// The node to sample.
-	Node osb.Node3d
 	// The sample time in milliseconds.
 	Time float64
 }
 
 // NewObject3dStateOptions creates Object3dStateOptions with its required fields populated.
-func NewObject3dStateOptions(node osb.Node3d, time float64) Object3dStateOptions {
-	return Object3dStateOptions{Node: node, Time: time}
+func NewObject3dStateOptions(time float64) Object3dStateOptions {
+	return Object3dStateOptions{Time: time}
+}
+
+// An active-state query for a 3D object.
+type Object3dTimeOptions struct {
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewObject3dTimeOptions creates Object3dTimeOptions with its required fields populated.
+func NewObject3dTimeOptions(time float64) Object3dTimeOptions {
+	return Object3dTimeOptions{Time: time}
+}
+
+// A `.osb` write request for a 3D object.
+type Object3dWriteOsbOptions struct {
+	// Optional writer/export settings.
+	ExportSettings *osb.ExportSettings
 }
 
 // An `.osu` optimization request.
@@ -3804,6 +4584,14 @@ func NewOszImportOptions(outputDir string, path string) OszImportOptions {
 	return OszImportOptions{OutputDir: outputDir, Path: path}
 }
 
+// A request for the current object's parent in a tree.
+type ParentOptions struct {
+	// The root scene, when resolving a scene child parent.
+	Scene *osb.Scene2d
+	// The root 3D scene, when resolving a scene child parent.
+	Scene3d *osb.Scene3d
+}
+
 // A binary STL/GLB parsing request.
 type ParseBytesOptions struct {
 	// The file bytes.
@@ -3899,6 +4687,14 @@ func NewRenderShapesOptions(width int32, height int32, shapes []osb.Shape, outpu
 	return RenderShapesOptions{Width: width, Height: height, Shapes: shapes, Output: output}
 }
 
+// A generic object lookup request against a scene or the generator runtime.
+type RuntimeObjectLookupOptions struct {
+	// The object index to look up.
+	Index *int32
+	// The object name to look up.
+	Name *string
+}
+
 // Set a sample's excluded flag.
 type SampleExcludeOptions struct {
 	// Whether the sample is excluded from output.
@@ -3945,15 +4741,13 @@ func NewScene2dAddChildrenOptions(children []osb.Node2dChild, scene osb.Scene2d)
 
 // Wire request for `Scene2d.addTimeline` with its payload fields.
 type Scene2dAddTimelineOptions struct {
-	// The scene to update.
-	Scene osb.Scene2d
 	// The timeline to add.
 	Timeline osb.TimelineContext
 }
 
 // NewScene2dAddTimelineOptions creates Scene2dAddTimelineOptions with its required fields populated.
-func NewScene2dAddTimelineOptions(scene osb.Scene2d, timeline osb.TimelineContext) Scene2dAddTimelineOptions {
-	return Scene2dAddTimelineOptions{Scene: scene, Timeline: timeline}
+func NewScene2dAddTimelineOptions(timeline osb.TimelineContext) Scene2dAddTimelineOptions {
+	return Scene2dAddTimelineOptions{Timeline: timeline}
 }
 
 // A `Scene2d.createNode` request: an empty group node.
@@ -3973,6 +4767,17 @@ type Scene2dGenerateOptions struct {
 // NewScene2dGenerateOptions creates Scene2dGenerateOptions with its required fields populated.
 func NewScene2dGenerateOptions(input osb.Scene2d) Scene2dGenerateOptions {
 	return Scene2dGenerateOptions{Input: input}
+}
+
+// A 2D scene sampling request.
+type Scene2dStateOptions struct {
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewScene2dStateOptions creates Scene2dStateOptions with its required fields populated.
+func NewScene2dStateOptions(time float64) Scene2dStateOptions {
+	return Scene2dStateOptions{Time: time}
 }
 
 // A `Scene2d.timeRange` request: read a scene's keyframed span.
@@ -4015,15 +4820,13 @@ func NewScene3dAddChildrenOptions(children []osb.Node3dChild, scene osb.Scene3d)
 
 // Wire request for `Scene3d.addTimeline` with its payload fields.
 type Scene3dAddTimelineOptions struct {
-	// The scene to update.
-	Scene osb.Scene3d
 	// The timeline to add.
 	Timeline osb.TimelineContext
 }
 
 // NewScene3dAddTimelineOptions creates Scene3dAddTimelineOptions with its required fields populated.
-func NewScene3dAddTimelineOptions(scene osb.Scene3d, timeline osb.TimelineContext) Scene3dAddTimelineOptions {
-	return Scene3dAddTimelineOptions{Scene: scene, Timeline: timeline}
+func NewScene3dAddTimelineOptions(timeline osb.TimelineContext) Scene3dAddTimelineOptions {
+	return Scene3dAddTimelineOptions{Timeline: timeline}
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
@@ -4037,6 +4840,17 @@ func NewScene3dGenerateOptions(input osb.Scene3d) Scene3dGenerateOptions {
 	return Scene3dGenerateOptions{Input: input}
 }
 
+// A 3D scene sampling request.
+type Scene3dStateOptions struct {
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// NewScene3dStateOptions creates Scene3dStateOptions with its required fields populated.
+func NewScene3dStateOptions(time float64) Scene3dStateOptions {
+	return Scene3dStateOptions{Time: time}
+}
+
 // A `Scene3d.timeRange` request: read a scene's keyframed span.
 type Scene3dTimeRangeOptions struct {
 	// The scene to inspect.
@@ -4046,6 +4860,32 @@ type Scene3dTimeRangeOptions struct {
 // NewScene3dTimeRangeOptions creates Scene3dTimeRangeOptions with its required fields populated.
 func NewScene3dTimeRangeOptions(scene osb.Scene3d) Scene3dTimeRangeOptions {
 	return Scene3dTimeRangeOptions{Scene: scene}
+}
+
+// A 3D scene camera factory request.
+type SceneCamera3dCreateOptions struct {
+	// An optional camera selection index.
+	Index *int64
+	// The 3D projection kind.
+	Kind *osb.Camera3dKind
+	// An optional camera name.
+	Name *string
+}
+
+// A 2D scene camera factory request.
+type SceneCameraCreateOptions struct {
+	// An optional camera selection index.
+	Index *int64
+	// An optional camera name.
+	Name *string
+}
+
+// A scene camera lookup request.
+type SceneCameraLookupOptions struct {
+	// The camera index to look up.
+	Index *int32
+	// The camera name to look up.
+	Name *string
 }
 
 // A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
@@ -4067,6 +4907,18 @@ func NewSceneGenerateOptions(scene osb.Scene) SceneGenerateOptions {
 	return SceneGenerateOptions{Scene: scene}
 }
 
+// A scene object factory request with a target scene.
+type SceneTargetOptions struct {
+	// An optional layer.
+	Layer *osb.OsbLayer
+	// An optional object name.
+	Name *string
+	// The target scene.
+	Scene *osb.Scene2d
+	// The target 3D scene.
+	Scene3d *osb.Scene3d
+}
+
 // A Douglas-Peucker simplification request.
 type SimplifyOptions struct {
 	// The polyline to simplify.
@@ -4084,6 +4936,12 @@ func NewSimplifyOptions(points []osb.Vector2, tolerance float64) SimplifyOptions
 type Sprite2dCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
+	// Optional animation frame delay in milliseconds.
+	FrameDelay *float64
+	// Optional animation frame count.
+	Frames *int32
+	// Optional animation loop mode.
+	LoopType *osb.OsbLoopType
 	// An optional sprite node name for generator lookups.
 	Name *string
 	// The 2D anchor origin.
@@ -4101,6 +4959,12 @@ func NewSprite2dCreateOptions(texturePath string) Sprite2dCreateOptions {
 type Sprite3dCreateOptions struct {
 	// Whether the sprite composites additively.
 	Additive *bool
+	// Optional animation frame delay in milliseconds.
+	FrameDelay *float64
+	// Optional animation frame count.
+	Frames *int32
+	// Optional animation loop mode.
+	LoopType *osb.OsbLoopType
 	// An optional sprite node name for generator lookups.
 	Name *string
 	// The 3D anchor origin id (`0..8`).
@@ -4686,8 +5550,6 @@ func NewTimelineTimeRangeOptions(timeline osb.TimelineTree) TimelineTimeRangeOpt
 
 // A stateless `Beatmap.timingTicks` request.
 type TimingTickOptions struct {
-	// The beatmap model.
-	Beatmap osb.Beatmap
 	// The range end time in milliseconds.
 	EndTime float64
 	// The subdivision count per beat (for example `4` for quarter beats).
@@ -4697,8 +5559,8 @@ type TimingTickOptions struct {
 }
 
 // NewTimingTickOptions creates TimingTickOptions with its required fields populated.
-func NewTimingTickOptions(beatmap osb.Beatmap, endTime float64, snapDivisor int32, startTime float64) TimingTickOptions {
-	return TimingTickOptions{Beatmap: beatmap, EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
+func NewTimingTickOptions(endTime float64, snapDivisor int32, startTime float64) TimingTickOptions {
+	return TimingTickOptions{EndTime: endTime, SnapDivisor: snapDivisor, StartTime: startTime}
 }
 
 // A runtime `Generator.timingTicks` request against the active beatmap.
@@ -4754,39 +5616,33 @@ func NewTriangle3dCreateOptions(texturePath string) Triangle3dCreateOptions {
 type WorldAddCameraOptions struct {
 	// The camera to add.
 	Camera osb.SceneCameraValue
-	// The world to update.
-	World osb.World
 }
 
 // NewWorldAddCameraOptions creates WorldAddCameraOptions with its required fields populated.
-func NewWorldAddCameraOptions(camera osb.SceneCameraValue, world osb.World) WorldAddCameraOptions {
-	return WorldAddCameraOptions{Camera: camera, World: world}
+func NewWorldAddCameraOptions(camera osb.SceneCameraValue) WorldAddCameraOptions {
+	return WorldAddCameraOptions{Camera: camera}
 }
 
 // Wire request for `World.addScene` with its payload fields.
 type WorldAddSceneOptions struct {
 	// The scene to add.
 	Scene osb.Scene
-	// The world to update.
-	World osb.World
 }
 
 // NewWorldAddSceneOptions creates WorldAddSceneOptions with its required fields populated.
-func NewWorldAddSceneOptions(scene osb.Scene, world osb.World) WorldAddSceneOptions {
-	return WorldAddSceneOptions{Scene: scene, World: world}
+func NewWorldAddSceneOptions(scene osb.Scene) WorldAddSceneOptions {
+	return WorldAddSceneOptions{Scene: scene}
 }
 
 // Wire request for `World.addTimeline` with its payload fields.
 type WorldAddTimelineOptions struct {
 	// The timeline to add.
 	Timeline osb.TimelineContext
-	// The world to update.
-	World osb.World
 }
 
 // NewWorldAddTimelineOptions creates WorldAddTimelineOptions with its required fields populated.
-func NewWorldAddTimelineOptions(timeline osb.TimelineContext, world osb.World) WorldAddTimelineOptions {
-	return WorldAddTimelineOptions{Timeline: timeline, World: world}
+func NewWorldAddTimelineOptions(timeline osb.TimelineContext) WorldAddTimelineOptions {
+	return WorldAddTimelineOptions{Timeline: timeline}
 }
 
 // Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -4801,14 +5657,14 @@ type WorldCreateOptions struct {
 	Name *string
 	// World-root opacity keyframes applied to elements in the world.
 	Opacity []osb.Keyframe1
+	// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+	Orientation []osb.Keyframe4
 	// World-root pivot keyframes applied to elements in the world.
 	Pivot []osb.Keyframe3
 	// World-root position keyframes applied to elements in the world.
 	Position []osb.Keyframe3
 	// World-root Euler rotation keyframes in radians applied to elements in the world.
 	Rotation []osb.Keyframe3
-	// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-	RotationQuaternion []osb.Keyframe4
 	// World-root X-axis rotation keyframes applied to elements in the world.
 	RotationX []osb.Keyframe1
 	// World-root Y-axis rotation keyframes applied to elements in the world.
@@ -4829,50 +5685,23 @@ type WorldCreateOptions struct {
 type WorldDistanceOptions struct {
 	// The distance in world units.
 	Distance float64
-	// The world to inspect.
-	World osb.World
 }
 
 // NewWorldDistanceOptions creates WorldDistanceOptions with its required fields populated.
-func NewWorldDistanceOptions(distance float64, world osb.World) WorldDistanceOptions {
-	return WorldDistanceOptions{Distance: distance, World: world}
+func NewWorldDistanceOptions(distance float64) WorldDistanceOptions {
+	return WorldDistanceOptions{Distance: distance}
 }
 
 // Wire request for `World.generate` with its payload fields.
 type WorldGenerateOptions struct {
 	// The bake options.
 	Options *osb.BakeOptions
-	// The world to bake.
-	World osb.World
-}
-
-// NewWorldGenerateOptions creates WorldGenerateOptions with its required fields populated.
-func NewWorldGenerateOptions(world osb.World) WorldGenerateOptions {
-	return WorldGenerateOptions{World: world}
-}
-
-// A world inspection request.
-type WorldOptions struct {
-	// The world to inspect.
-	World osb.World
-}
-
-// NewWorldOptions creates WorldOptions with its required fields populated.
-func NewWorldOptions(world osb.World) WorldOptions {
-	return WorldOptions{World: world}
 }
 
 // A world active-selection query at a time.
 type WorldTimeOptions struct {
 	// The query time in milliseconds (any time when omitted).
 	Time *float64
-	// The world to inspect.
-	World osb.World
-}
-
-// NewWorldTimeOptions creates WorldTimeOptions with its required fields populated.
-func NewWorldTimeOptions(world osb.World) WorldTimeOptions {
-	return WorldTimeOptions{World: world}
 }
 
 // Global options for a Generator runtime.

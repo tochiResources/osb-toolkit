@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.ProjectionContext;
 import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Generate procedural sprite resources and return the manifest of written files.

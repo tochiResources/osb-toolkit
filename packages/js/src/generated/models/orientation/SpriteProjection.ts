@@ -13,41 +13,41 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../../runtime';
-import type { SpriteProjectionOneOf } from './SpriteProjectionOneOf';
+import type { SpriteProjectionAdaptive } from './SpriteProjectionAdaptive';
 import {
-    instanceOfSpriteProjectionOneOf,
-    SpriteProjectionOneOfFromJSON,
-    SpriteProjectionOneOfFromJSONTyped,
-    SpriteProjectionOneOfToJSON,
-} from './SpriteProjectionOneOf';
-import type { SpriteProjectionOneOf1 } from './SpriteProjectionOneOf1';
+    instanceOfSpriteProjectionAdaptive,
+    SpriteProjectionAdaptiveFromJSON,
+    SpriteProjectionAdaptiveFromJSONTyped,
+    SpriteProjectionAdaptiveToJSON,
+} from './SpriteProjectionAdaptive';
+import type { SpriteProjectionAffine } from './SpriteProjectionAffine';
 import {
-    instanceOfSpriteProjectionOneOf1,
-    SpriteProjectionOneOf1FromJSON,
-    SpriteProjectionOneOf1FromJSONTyped,
-    SpriteProjectionOneOf1ToJSON,
-} from './SpriteProjectionOneOf1';
-import type { SpriteProjectionOneOf2 } from './SpriteProjectionOneOf2';
+    instanceOfSpriteProjectionAffine,
+    SpriteProjectionAffineFromJSON,
+    SpriteProjectionAffineFromJSONTyped,
+    SpriteProjectionAffineToJSON,
+} from './SpriteProjectionAffine';
+import type { SpriteProjectionGrid } from './SpriteProjectionGrid';
 import {
-    instanceOfSpriteProjectionOneOf2,
-    SpriteProjectionOneOf2FromJSON,
-    SpriteProjectionOneOf2FromJSONTyped,
-    SpriteProjectionOneOf2ToJSON,
-} from './SpriteProjectionOneOf2';
-import type { SpriteProjectionOneOf3 } from './SpriteProjectionOneOf3';
+    instanceOfSpriteProjectionGrid,
+    SpriteProjectionGridFromJSON,
+    SpriteProjectionGridFromJSONTyped,
+    SpriteProjectionGridToJSON,
+} from './SpriteProjectionGrid';
+import type { SpriteProjectionStrips } from './SpriteProjectionStrips';
 import {
-    instanceOfSpriteProjectionOneOf3,
-    SpriteProjectionOneOf3FromJSON,
-    SpriteProjectionOneOf3FromJSONTyped,
-    SpriteProjectionOneOf3ToJSON,
-} from './SpriteProjectionOneOf3';
+    instanceOfSpriteProjectionStrips,
+    SpriteProjectionStripsFromJSON,
+    SpriteProjectionStripsFromJSONTyped,
+    SpriteProjectionStripsToJSON,
+} from './SpriteProjectionStrips';
 
 /**
  * @type SpriteProjection
  * A sprite subdivision strategy.
  * @export
  */
-export type SpriteProjection = SpriteProjectionOneOf | SpriteProjectionOneOf1 | SpriteProjectionOneOf2 | SpriteProjectionOneOf3;
+export type SpriteProjection = SpriteProjectionAdaptive | SpriteProjectionAffine | SpriteProjectionGrid | SpriteProjectionStrips;
 
 /**
  * Decodes JSON data into `SpriteProjection`.
@@ -66,17 +66,17 @@ export function SpriteProjectionFromJSONTyped(json: any, ignoreDiscriminator: bo
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfSpriteProjectionOneOf(json)) {
-        return SpriteProjectionOneOfFromJSONTyped(json, true);
+    if (instanceOfSpriteProjectionAdaptive(json)) {
+        return SpriteProjectionAdaptiveFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteProjectionOneOf1(json)) {
-        return SpriteProjectionOneOf1FromJSONTyped(json, true);
+    if (instanceOfSpriteProjectionAffine(json)) {
+        return SpriteProjectionAffineFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteProjectionOneOf2(json)) {
-        return SpriteProjectionOneOf2FromJSONTyped(json, true);
+    if (instanceOfSpriteProjectionGrid(json)) {
+        return SpriteProjectionGridFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteProjectionOneOf3(json)) {
-        return SpriteProjectionOneOf3FromJSONTyped(json, true);
+    if (instanceOfSpriteProjectionStrips(json)) {
+        return SpriteProjectionStripsFromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -98,17 +98,17 @@ export function SpriteProjectionToJSONTyped(value?: SpriteProjection | null, ign
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfSpriteProjectionOneOf(value)) {
-        return SpriteProjectionOneOfToJSON(value as SpriteProjectionOneOf);
+    if (instanceOfSpriteProjectionAdaptive(value)) {
+        return SpriteProjectionAdaptiveToJSON(value as SpriteProjectionAdaptive);
     }
-    if (instanceOfSpriteProjectionOneOf1(value)) {
-        return SpriteProjectionOneOf1ToJSON(value as SpriteProjectionOneOf1);
+    if (instanceOfSpriteProjectionAffine(value)) {
+        return SpriteProjectionAffineToJSON(value as SpriteProjectionAffine);
     }
-    if (instanceOfSpriteProjectionOneOf2(value)) {
-        return SpriteProjectionOneOf2ToJSON(value as SpriteProjectionOneOf2);
+    if (instanceOfSpriteProjectionGrid(value)) {
+        return SpriteProjectionGridToJSON(value as SpriteProjectionGrid);
     }
-    if (instanceOfSpriteProjectionOneOf3(value)) {
-        return SpriteProjectionOneOf3ToJSON(value as SpriteProjectionOneOf3);
+    if (instanceOfSpriteProjectionStrips(value)) {
+        return SpriteProjectionStripsToJSON(value as SpriteProjectionStrips);
     }
     return {};
 }

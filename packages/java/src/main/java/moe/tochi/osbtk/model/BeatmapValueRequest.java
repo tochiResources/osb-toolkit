@@ -171,7 +171,7 @@ public class BeatmapValueRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!BeatmapValueRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != BeatmapValueRequest.class) {
          return null; // this class only serializes 'BeatmapValueRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

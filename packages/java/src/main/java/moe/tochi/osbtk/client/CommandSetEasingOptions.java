@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Set the easing function on every command in the set.

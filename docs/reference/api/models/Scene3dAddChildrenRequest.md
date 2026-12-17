@@ -1,5 +1,3 @@
-> osbClient SDK type: `Scene3dAddChildrenOptions` ([`Scene3d`](../libraries/Scene3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
-
 # Scene3dAddChildrenRequest
 ## Properties
 

@@ -240,7 +240,7 @@ public class TimelineContextAssignMapsetRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineContextAssignMapsetRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineContextAssignMapsetRequest.class) {
          return null; // this class only serializes 'TimelineContextAssignMapsetRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

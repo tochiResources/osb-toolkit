@@ -35,9 +35,11 @@ public partial class SdkTests
     [Fact]
     public void ExposesTheGeneratedSceneObjectAndTextSurfaces()
     {
-        Node3d sprite = tochiRes.osbTK.Client.Libraries.Scene3d.CreateSprite(
+        using var scene3d = new tochiRes.osbTK.Client.Runtime.Scene3d();
+        var spriteClient = scene3d.CreateSprite(
             new Sprite3dCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
         );
+        Node3d sprite = AsModel<Node3d>(spriteClient.Value);
         Assert.Equal(Node3dKind.Sprite, sprite.Kind);
         var scene = new Scene
         {
@@ -50,7 +52,7 @@ public partial class SdkTests
         );
         Assert.NotEmpty(storyboard.Layers);
 
-        Node3d mesh = tochiRes.osbTK.Client.Libraries.Object3d.ParseObj(
+        Node3d mesh = tochiRes.osbTK.Client.Core.Parsing.ParseObj(
             "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
         );
         Assert.Equal(Node3dKind.Mesh, mesh.Kind);
@@ -81,7 +83,7 @@ public partial class SdkTests
     }
 
     [Fact]
-    public void AppliesEasing() => Assert.Equal(0.25, tochiRes.osbTK.Client.Core.Core.ApplyEasing(Easing.InQuad, 0.5), 6);
+    public void AppliesEasing() => Assert.Equal(0.25, tochiRes.osbTK.Client.Core.Easing.ApplyEasing(Easing.InQuad, 0.5), 6);
 
     [Fact]
     public void DrivesTheStoryboardThroughTheGeneratedClient()

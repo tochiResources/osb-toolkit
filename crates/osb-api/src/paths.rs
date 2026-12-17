@@ -4,7 +4,7 @@
 //! never called, they exist so `utoipa` can derive the `paths` object.
 //!
 //! Every operation is class-scoped: its `operation_id` prefix is its tag, so
-//! `Core.version`, `Layer.createSprite` and `Helpers.call` map directly to the
+//! `Engine.version`, `Layer.createSprite` and `Helpers.call` map directly to the
 //! generated classes. The stateless surface (version, parsing, easing, curves
 //! and origin math) is the `Core` class.
 
@@ -94,8 +94,8 @@ use crate::media::{
     StoryboardVideoRequest,
 };
 use crate::model::{
-    Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult, SpriteInfo, SpriteState,
-    SpritesResult,
+    AnimationInfo, AnimationState, Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult,
+    SpriteInfo, SpriteState, SpritesResult,
 };
 use crate::object3d::{
     Camera3dState, LoopDetectRequest, LoopDetectResult, OrientationResolveRequest,
@@ -174,9 +174,9 @@ use crate::OszManifest;
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.version",
-    tag = "Core",
-    operation_id = "Core.version",
+    path = "/bridge/Engine.version",
+    tag = "Engine",
+    operation_id = "Engine.version",
     description = "Return the native osbTK engine version string.",
     responses((status = 200, description = "The runtime version", body = VersionResult))
 )]
@@ -1608,9 +1608,9 @@ pub(crate) fn generator_read_mapset_file() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.applyEasing",
-    tag = "Core",
-    operation_id = "Core.applyEasing",
+    path = "/bridge/Easing.applyEasing",
+    tag = "Easing",
+    operation_id = "Easing.applyEasing",
     description = "Evaluate a named easing function at a normalized time in 0..1.",
     request_body = ApplyEasingRequest,
     responses((status = 200, description = "The eased value at `t`", body = EasingResult))
@@ -1620,9 +1620,9 @@ pub(crate) fn apply_easing() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Core.easingValue",
-    tag = "Core",
-    operation_id = "Core.easingValue",
+    path = "/bridge/Easing.easingValue",
+    tag = "Easing",
+    operation_id = "Easing.easingValue",
     description = "Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.",
     request_body = EasingValueRequest,
     responses((status = 200, description = "The eased value at `t` for the named or cubic-bezier easing", body = EasingResult))
@@ -2044,30 +2044,6 @@ pub(crate) fn extract_audio() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn export_storyboard() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Core.getOriginVector",
-    tag = "Core",
-    operation_id = "Core.getOriginVector",
-    description = "Return the anchor offset vector for an osu! origin at the given image size.",
-    request_body = GetOriginVectorRequest,
-    responses((status = 200, description = "The anchor offset for the origin", body = Vector2))
-)]
-#[allow(dead_code)]
-pub(crate) fn get_origin_vector() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Core.inScreenBounds",
-    tag = "Core",
-    operation_id = "Core.inScreenBounds",
-    description = "Check whether a rotated sprite's bounds intersect the screen.",
-    request_body = InScreenBoundsRequest,
-    responses((status = 200, description = "Whether the sprite's bounds intersect the screen", body = BoolResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn in_screen_bounds() {}
 
 #[utoipa::path(
     post,
@@ -4127,9 +4103,9 @@ pub(crate) fn easing_call() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Object3d.parseObj",
-    tag = "Object3d",
-    operation_id = "Object3d.parseObj",
+    path = "/bridge/Parsing.parseObj",
+    tag = "Parsing",
+    operation_id = "Parsing.parseObj",
     description = "Parse Wavefront OBJ text into a 3D mesh node.",
     request_body = ParseObjRequest,
     responses((status = 200, description = "The parsed mesh node", body = Node3d))
@@ -4139,9 +4115,9 @@ pub(crate) fn object3d_parse_obj() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Object3d.parseStl",
-    tag = "Object3d",
-    operation_id = "Object3d.parseStl",
+    path = "/bridge/Parsing.parseStl",
+    tag = "Parsing",
+    operation_id = "Parsing.parseStl",
     description = "Parse binary or text STL mesh data into a 3D mesh node.",
     request_body = ParseBytesRequest,
     responses((status = 200, description = "The parsed mesh node", body = Node3d))
@@ -4151,9 +4127,9 @@ pub(crate) fn object3d_parse_stl() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Object3d.parseGltf",
-    tag = "Object3d",
-    operation_id = "Object3d.parseGltf",
+    path = "/bridge/Parsing.parseGltf",
+    tag = "Parsing",
+    operation_id = "Parsing.parseGltf",
     description = "Parse a glTF binary or text mesh into a 3D mesh node.",
     request_body = ParseBytesRequest,
     responses((status = 200, description = "The parsed mesh node", body = Node3d))
@@ -4240,10 +4216,22 @@ pub(crate) fn text_plane() {}
     operation_id = "Animation.info",
     description = "Return the animation sprite's initial state and frame metadata.",
     request_body = HandleRequest,
-    responses((status = 200, description = "The animation sprite's initial state and animation metadata", body = SpriteInfo))
+    responses((status = 200, description = "The animation sprite's initial state and animation metadata", body = AnimationInfo))
 )]
 #[allow(dead_code)]
 pub(crate) fn animation_info() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Animation.stateAt",
+    tag = "Animation",
+    operation_id = "Animation.stateAt",
+    description = "Sample the animation sprite's state at a time.",
+    request_body = SpriteTimeRequest,
+    responses((status = 200, description = "The sampled animation sprite state", body = AnimationState))
+)]
+#[allow(dead_code)]
+pub(crate) fn animation_state_at() {}
 
 #[utoipa::path(
     post,
@@ -5737,9 +5725,9 @@ pub(crate) fn camera3d_linearize_z() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Camera3d.opacityAt",
+    path = "/bridge/Camera3d.fadeOpacityAt",
     tag = "Camera3d",
-    operation_id = "Camera3d.opacityAt",
+    operation_id = "Camera3d.fadeOpacityAt",
     description = "Evaluate the camera's near/far distance fade opacity at a depth.",
     request_body = Camera3dOpacityAtRequest,
     responses((status = 200, description = "The distance fade opacity", body = ScalarResult))

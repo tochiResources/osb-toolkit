@@ -331,7 +331,7 @@ public class EncodeVideoRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!EncodeVideoRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != EncodeVideoRequest.class) {
          return null; // this class only serializes 'EncodeVideoRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

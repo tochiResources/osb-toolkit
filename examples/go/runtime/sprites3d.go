@@ -1,6 +1,6 @@
 //go:build ignore
 
-// 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
+// 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 //
 // Run from examples/go:
 //   go run ./runtime/sprites3d.go
@@ -24,100 +24,104 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-
 	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
 	defer sb.Close()
 
-	_ = sb
-	sprite3d, _, err := client.Scene3d.CreateSprite(ctx, options.Sprite3dCreateOptions{
+	origin := int32(4)
+	sprite3d, _, err := sb.CreateSprite3d(ctx, options.Sprite3dCreateOptions{
 		TexturePath: "sb/3d.png",
-		Origin:      shared.Ptr(int32(4)),
+		Origin:      &origin,
 	})
 	if err != nil {
 		panic(err)
 	}
-	triangle3d, _, err := client.Triangle3d.Create(ctx, options.Triangle3dCreateOptions{
+	triangle3d, _, err := sb.CreateTriangle3d(ctx, options.Triangle3dCreateOptions{
 		TexturePath: "sb/tri3d.png",
 	})
 	if err != nil {
 		panic(err)
 	}
-	line3dNode, _, err := client.Line3d.Create(ctx, options.Line3dCreateOptions{
+	line3dNode, _, err := sb.CreateLine3d(ctx, options.Line3dCreateOptions{
 		TexturePath: "sb/body3d.png",
 	})
 	if err != nil {
 		panic(err)
 	}
-	line3dEx, _, err := client.Line3d.CreateEx(ctx, options.Line3dExCreateOptions{
+	edge := "sb/edge.png"
+	capSprite := "sb/cap.png"
+	startThickness := 1.0
+	endThickness := 3.0
+	orientedCaps := true
+	line3dEx, _, err := sb.CreateLine3dEx(ctx, options.Line3dExCreateOptions{
 		TexturePath:    "sb/body3d.png",
-		EdgeSprite:     shared.Ptr("sb/edge.png"),
-		CapSprite:      shared.Ptr("sb/cap.png"),
-		StartThickness: shared.Ptr(1.0),
-		EndThickness:   shared.Ptr(3.0),
-		OrientedCaps:   shared.Ptr(true),
+		EdgeSprite:     &edge,
+		CapSprite:      &capSprite,
+		StartThickness: &startThickness,
+		EndThickness:   &endThickness,
+		OrientedCaps:   &orientedCaps,
 	})
 	if err != nil {
 		panic(err)
 	}
-	mesh3d, _, err := client.Mesh3d.Create(ctx, options.Mesh3dCreateOptions{
-		Name: shared.Ptr("mesh"),
+	meshName := "mesh"
+	mesh3d, _, err := sb.CreateMesh3d(ctx, options.Mesh3dCreateOptions{
+		Name: &meshName,
 	})
 	if err != nil {
 		panic(err)
 	}
 
-	node3d, _, err := client.Node3d.Create(ctx, options.Node3dCreateOptions{
-		Name:  shared.Ptr("root3d"),
-		Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND),
+	rootName := "root3d"
+	layer := osb.OSBLAYER_FOREGROUND
+	node3d, _, err := sb.CreateNode3d(ctx, options.Node3dCreateOptions{
+		Name:  &rootName,
+		Layer: &layer,
 	})
 	if err != nil {
 		panic(err)
 	}
-	node3dWithChild, _, err := client.Node3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: osb.Node3dAsNode3dChild(sprite3d),
-		Node:  *node3d,
+
+	spriteModel := shared.AsModel[osb.Node3d](sprite3d.Value())
+	triangleModel := shared.AsModel[osb.Node3d](triangle3d.Value())
+	lineModel := shared.AsModel[osb.Node3d](line3dNode.Value())
+	lineExModel := shared.AsModel[osb.Node3d](line3dEx.Value())
+	meshModel := shared.AsModel[osb.Node3d](mesh3d.Value())
+
+	root := osbClientRuntime.NewObject3dWithValue(shared.AsModel[osb.Object3d](node3d.Value()))
+	defer root.Close()
+	withChild, _, err := root.AddChild(ctx, options.Object3dAddChildOptions{
+		Child: osb.Node3dAsNode3dChild(&spriteModel),
 	})
 	if err != nil {
 		panic(err)
 	}
-	node3dRange, _, err := client.Node3d.TimeRange(ctx, options.Node3dTimeRangeOptions{
-		Node: *node3dWithChild,
-	})
+	node3dRange, _, err := withChild.TimeRange(ctx)
 	if err != nil {
 		panic(err)
 	}
-	object3dWithChild, _, err := client.Object3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: osb.Node3dAsNode3dChild(sprite3d),
-		Node:  *node3d,
-	})
+	object3dState, _, err := withChild.StateAt(ctx, options.Object3dStateOptions{Time: 0})
 	if err != nil {
 		panic(err)
 	}
-	object3dState, _, err := client.Object3d.StateAt(ctx, options.Object3dStateOptions{
-		Node: *object3dWithChild,
-		Time: 0,
-	})
-	if err != nil {
-		panic(err)
-	}
-	flipped, _, err := client.Object3d.RotationFlip(ctx, options.Object3dRotationFlipOptions{
+	flip := true
+	flipped, _, err := mesh3d.RotationFlip(ctx, options.Mesh3dRotationFlipOptions{
 		State: *object3dState,
-		Flip:  shared.Ptr(true),
+		Flip:  &flip,
 	})
 	if err != nil {
 		panic(err)
 	}
-	parsedObj, _, err := client.Object3d.ParseObj(ctx, options.ParseObjOptions{
+	parsedObj, _, err := client.Parsing.ParseObj(ctx, options.ParseObjOptions{
 		Text: "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
 	})
 	if err != nil {
 		panic(err)
 	}
-	parsedStl := shared.Attempt("Object3d.parseStl", func() (*osb.Node3d, error) {
-		value, _, err := client.Object3d.ParseStl(ctx, options.ParseBytesOptions{Bytes: []int32{0}})
+	parsedStl := shared.Attempt("Parsing.parseStl", func() (*osb.Node3d, error) {
+		value, _, err := client.Parsing.ParseStl(ctx, options.ParseBytesOptions{Bytes: []int32{0}})
 		return value, err
 	})
 	gltfJSON := `{"asset":{"version":"2.0"},"scenes":[{"nodes":[0]}],"nodes":[{"mesh":0}],"meshes":[{"primitives":[{"attributes":{"POSITION":0}}]}],"buffers":[{"byteLength":36,"uri":"data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAA=="}],"bufferViews":[{"buffer":0,"byteOffset":0,"byteLength":36}],"accessors":[{"bufferView":0,"componentType":5126,"count":3,"type":"VEC3"}]}`
@@ -125,18 +129,18 @@ func main() {
 	for i := 0; i < len(gltfJSON); i++ {
 		bytes[i] = int32(gltfJSON[i])
 	}
-	parsedGltf := shared.Attempt("Object3d.parseGltf", func() (*osb.Node3d, error) {
-		value, _, err := client.Object3d.ParseGltf(ctx, options.ParseBytesOptions{Bytes: bytes})
+	parsedGltf := shared.Attempt("Parsing.parseGltf", func() (*osb.Node3d, error) {
+		value, _, err := client.Parsing.ParseGltf(ctx, options.ParseBytesOptions{Bytes: bytes})
 		return value, err
 	})
 
 	shared.Print(map[string]any{
 		"created": map[string]any{
-			"sprite":   sprite3d.Kind.IsSet(),
-			"triangle": triangle3d.Kind.IsSet(),
-			"line":     line3dNode.Kind.IsSet(),
-			"lineEx":   line3dEx.Kind.IsSet(),
-			"mesh":     mesh3d.Kind.IsSet(),
+			"sprite":   spriteModel.Kind.IsSet(),
+			"triangle": triangleModel.Kind.IsSet(),
+			"line":     lineModel.Kind.IsSet(),
+			"lineEx":   lineExModel.Kind.IsSet(),
+			"mesh":     meshModel.Kind.IsSet(),
 		},
 		"node3dRange":   node3dRange,
 		"object3dState": object3dState,

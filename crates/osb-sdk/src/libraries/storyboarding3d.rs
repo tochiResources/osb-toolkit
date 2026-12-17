@@ -20,7 +20,7 @@ pub mod helpers {
     pub use crate::helpers::{Channel, ChannelKey};
 }
 
-/// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
-pub fn generate_scene3d(scene: Scene3d) -> Result<crate::models::BakedStoryboard, Error> {
+/// Bakes a 3D scene into a 2D storyboard (`Generator.generateScene`).
+pub fn generate_scene3d(scene: Scene3d) -> Result<crate::models::Storyboard, Error> {
     crate::Client::generate_scene3d(scene)
 }

@@ -12,20 +12,20 @@ inline Json GeneratorBase::active_context(const GeneratorTimelineInfoOptions& op
 
 inline Json GeneratorBase::active_context() {
     GeneratorTimelineInfoOptions positional_options;
-    return active_context(positional_options);
+    return GeneratorBase::active_context(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json GeneratorBase::active_context(T&& value) {
     GeneratorTimelineInfoOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return active_context(positional_options);
+    return GeneratorBase::active_context(positional_options);
 }
 
 inline Json GeneratorBase::active_context(std::optional<double> time, std::optional<int> timeline) {
     GeneratorTimelineInfoOptions positional_options;
     positional_options.time = time;
     positional_options.timeline = timeline;
-    return active_context(positional_options);
+    return GeneratorBase::active_context(positional_options);
 }
 
 inline Json GeneratorBase::active_timeline(const GeneratorTimelineInfoOptions& options) {
@@ -34,20 +34,20 @@ inline Json GeneratorBase::active_timeline(const GeneratorTimelineInfoOptions& o
 
 inline Json GeneratorBase::active_timeline() {
     GeneratorTimelineInfoOptions positional_options;
-    return active_timeline(positional_options);
+    return GeneratorBase::active_timeline(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json GeneratorBase::active_timeline(T&& value) {
     GeneratorTimelineInfoOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return active_timeline(positional_options);
+    return GeneratorBase::active_timeline(positional_options);
 }
 
 inline Json GeneratorBase::active_timeline(std::optional<double> time, std::optional<int> timeline) {
     GeneratorTimelineInfoOptions positional_options;
     positional_options.time = time;
     positional_options.timeline = timeline;
-    return active_timeline(positional_options);
+    return GeneratorBase::active_timeline(positional_options);
 }
 
 inline void GeneratorBase::add_dependency(const PathOptions& options) {
@@ -57,7 +57,7 @@ inline void GeneratorBase::add_dependency(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void GeneratorBase::add_dependency(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    add_dependency(positional_options);
+    GeneratorBase::add_dependency(positional_options);
 }
 
 inline Json GeneratorBase::assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
@@ -67,14 +67,14 @@ inline Json GeneratorBase::assign_difficulty(const GeneratorAssignDifficultyOpti
 template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json GeneratorBase::assign_difficulty(T&& value) {
     GeneratorAssignDifficultyOptions positional_options;
     positional_options.beatmap = std::forward<T>(value);
-    return assign_difficulty(positional_options);
+    return GeneratorBase::assign_difficulty(positional_options);
 }
 
 inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset) {
     GeneratorAssignDifficultyOptions positional_options;
     positional_options.beatmap = beatmap;
     positional_options.mapset = mapset;
-    return assign_difficulty(positional_options);
+    return GeneratorBase::assign_difficulty(positional_options);
 }
 
 inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select) {
@@ -82,7 +82,7 @@ inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional
     positional_options.beatmap = beatmap;
     positional_options.mapset = mapset;
     positional_options.select = select;
-    return assign_difficulty(positional_options);
+    return GeneratorBase::assign_difficulty(positional_options);
 }
 
 inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional<std::string> mapset, std::optional<bool> select, std::optional<int> timeline) {
@@ -91,7 +91,7 @@ inline Json GeneratorBase::assign_difficulty(BeatmapModel beatmap, std::optional
     positional_options.mapset = mapset;
     positional_options.select = select;
     positional_options.timeline = timeline;
-    return assign_difficulty(positional_options);
+    return GeneratorBase::assign_difficulty(positional_options);
 }
 
 inline Json GeneratorBase::assign_mapset(const GeneratorAssignMapsetOptions& options) {
@@ -101,14 +101,14 @@ inline Json GeneratorBase::assign_mapset(const GeneratorAssignMapsetOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<Mapset, T>, int>> inline Json GeneratorBase::assign_mapset(T&& value) {
     GeneratorAssignMapsetOptions positional_options;
     positional_options.mapset = std::forward<T>(value);
-    return assign_mapset(positional_options);
+    return GeneratorBase::assign_mapset(positional_options);
 }
 
 inline Json GeneratorBase::assign_mapset(Mapset mapset, std::optional<bool> select) {
     GeneratorAssignMapsetOptions positional_options;
     positional_options.mapset = mapset;
     positional_options.select = select;
-    return assign_mapset(positional_options);
+    return GeneratorBase::assign_mapset(positional_options);
 }
 
 inline Json GeneratorBase::assign_mapset(Mapset mapset, std::optional<bool> select, std::optional<int> timeline) {
@@ -116,7 +116,7 @@ inline Json GeneratorBase::assign_mapset(Mapset mapset, std::optional<bool> sele
     positional_options.mapset = mapset;
     positional_options.select = select;
     positional_options.timeline = timeline;
-    return assign_mapset(positional_options);
+    return GeneratorBase::assign_mapset(positional_options);
 }
 
 inline double GeneratorBase::audio_duration() {
@@ -130,7 +130,7 @@ inline double GeneratorBase::beat_duration_at(const TimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double GeneratorBase::beat_duration_at(T&& value) {
     TimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return beat_duration_at(positional_options);
+    return GeneratorBase::beat_duration_at(positional_options);
 }
 
 inline sdk::Beatmap GeneratorBase::beatmap() {
@@ -156,7 +156,7 @@ inline double GeneratorBase::bpm_at(const TimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double GeneratorBase::bpm_at(T&& value) {
     TimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return bpm_at(positional_options);
+    return GeneratorBase::bpm_at(positional_options);
 }
 
 inline bool GeneratorBase::commit_transaction() {
@@ -169,20 +169,20 @@ inline Json GeneratorBase::configure_context(const GeneratorContextOptions& opti
 
 inline Json GeneratorBase::configure_context() {
     GeneratorContextOptions positional_options;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_context(T&& value) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = std::forward<T>(value);
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem) {
     GeneratorContextOptions positional_options;
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height) {
@@ -190,7 +190,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.base_name = base_name;
     positional_options.filesystem = filesystem;
     positional_options.height = height;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path) {
@@ -199,7 +199,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.filesystem = filesystem;
     positional_options.height = height;
     positional_options.mapset_path = mapset_path;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded) {
@@ -209,7 +209,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.height = height;
     positional_options.mapset_path = mapset_path;
     positional_options.multithreaded = multithreaded;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name) {
@@ -220,7 +220,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.mapset_path = mapset_path;
     positional_options.multithreaded = multithreaded;
     positional_options.name = name;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path) {
@@ -232,7 +232,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.multithreaded = multithreaded;
     positional_options.name = name;
     positional_options.project_path = project_path;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed) {
@@ -245,7 +245,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.name = name;
     positional_options.project_path = project_path;
     positional_options.random_seed = random_seed;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder) {
@@ -259,7 +259,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.project_path = project_path;
     positional_options.random_seed = random_seed;
     positional_options.storyboard_folder = storyboard_folder;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::configure_context(std::optional<std::string> base_name, std::optional<sdk::FilesystemContext> filesystem, std::optional<double> height, std::optional<std::string> mapset_path, std::optional<bool> multithreaded, std::optional<std::string> name, std::optional<std::string> project_path, std::optional<int> random_seed, std::optional<std::string> storyboard_folder, std::optional<double> width) {
@@ -274,7 +274,7 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     positional_options.random_seed = random_seed;
     positional_options.storyboard_folder = storyboard_folder;
     positional_options.width = width;
-    return configure_context(positional_options);
+    return GeneratorBase::configure_context(positional_options);
 }
 
 inline Json GeneratorBase::context_info() {
@@ -288,11 +288,147 @@ inline Json GeneratorBase::control_point_at(const TimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json GeneratorBase::control_point_at(T&& value) {
     TimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return control_point_at(positional_options);
+    return GeneratorBase::control_point_at(positional_options);
 }
 
 inline Json GeneratorBase::control_points() {
     return sb_->exec("Generator.controlPoints", "{}");
+}
+
+inline Animation2d GeneratorBase::create_animation2d(const Sprite2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createAnimation2d", detail::merge_json("{}", request_json(options)));
+            return Animation2d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Animation2d GeneratorBase::create_animation2d(T&& value) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation2d GeneratorBase::create_animation2d(std::string texture_path, std::optional<bool> additive) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation2d GeneratorBase::create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation2d GeneratorBase::create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation2d GeneratorBase::create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation2d GeneratorBase::create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation2d GeneratorBase::create_animation2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_animation2d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(const Sprite3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createAnimation3d", detail::merge_json("{}", request_json(options)));
+            return Animation3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Animation3d GeneratorBase::create_animation3d(T&& value) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_animation3d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(std::string texture_path, std::optional<bool> additive) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    return GeneratorBase::create_animation3d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    return GeneratorBase::create_animation3d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    return GeneratorBase::create_animation3d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    return GeneratorBase::create_animation3d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    return GeneratorBase::create_animation3d(positional_options);
+}
+
+inline Animation3d GeneratorBase::create_animation3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_animation3d(positional_options);
 }
 
 inline Audio GeneratorBase::create_audio() {
@@ -300,56 +436,535 @@ inline Audio GeneratorBase::create_audio() {
     return Audio(*library_, bridge_);
 }
 
-inline Json GeneratorBase::create_camera2d(const GeneratorCamera2dCreateOptions& options) {
-    return sb_->exec("Generator.createCamera2d", detail::merge_json("{}", request_json(options)));
+inline Beatmap GeneratorBase::create_beatmap(const BeatmapCreateOptions& options) {
+    Json response = sb_->exec("Generator.createBeatmap", detail::merge_json("{}", request_json(options)));
+            return Beatmap(response, *library_);
 }
 
-inline Json GeneratorBase::create_camera2d() {
+inline Beatmap GeneratorBase::create_beatmap() {
+    BeatmapCreateOptions positional_options;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Beatmap GeneratorBase::create_beatmap(T&& value) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = std::forward<T>(value);
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    positional_options.slider_multiplier = slider_multiplier;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    positional_options.slider_multiplier = slider_multiplier;
+    positional_options.slider_tick_rate = slider_tick_rate;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    positional_options.slider_multiplier = slider_multiplier;
+    positional_options.slider_tick_rate = slider_tick_rate;
+    positional_options.stack_leniency = stack_leniency;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency, std::optional<std::vector<ControlPointModel>> timing_points) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    positional_options.slider_multiplier = slider_multiplier;
+    positional_options.slider_tick_rate = slider_tick_rate;
+    positional_options.stack_leniency = stack_leniency;
+    positional_options.timing_points = timing_points;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency, std::optional<std::vector<ControlPointModel>> timing_points, std::optional<std::string> title) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    positional_options.slider_multiplier = slider_multiplier;
+    positional_options.slider_tick_rate = slider_tick_rate;
+    positional_options.stack_leniency = stack_leniency;
+    positional_options.timing_points = timing_points;
+    positional_options.title = title;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Beatmap GeneratorBase::create_beatmap(std::optional<double> approach_rate, std::optional<std::string> artist, std::optional<std::string> audio_filename, std::optional<std::string> background_path, std::optional<std::vector<double>> bookmarks, std::optional<std::vector<BeatmapBreak>> breaks, std::optional<double> circle_size, std::optional<std::vector<sdk::Color4>> combo_colors, std::optional<std::string> creator, std::optional<int> format_version, std::optional<std::vector<HitObject>> hit_objects, std::optional<double> hp_drain_rate, std::optional<int> id, std::optional<int> mode, std::optional<double> overall_difficulty, std::optional<double> slider_multiplier, std::optional<double> slider_tick_rate, std::optional<double> stack_leniency, std::optional<std::vector<ControlPointModel>> timing_points, std::optional<std::string> title, std::optional<std::string> version) {
+    BeatmapCreateOptions positional_options;
+    positional_options.approach_rate = approach_rate;
+    positional_options.artist = artist;
+    positional_options.audio_filename = audio_filename;
+    positional_options.background_path = background_path;
+    positional_options.bookmarks = bookmarks;
+    positional_options.breaks = breaks;
+    positional_options.circle_size = circle_size;
+    positional_options.combo_colors = combo_colors;
+    positional_options.creator = creator;
+    positional_options.format_version = format_version;
+    positional_options.hit_objects = hit_objects;
+    positional_options.hp_drain_rate = hp_drain_rate;
+    positional_options.id = id;
+    positional_options.mode = mode;
+    positional_options.overall_difficulty = overall_difficulty;
+    positional_options.slider_multiplier = slider_multiplier;
+    positional_options.slider_tick_rate = slider_tick_rate;
+    positional_options.stack_leniency = stack_leniency;
+    positional_options.timing_points = timing_points;
+    positional_options.title = title;
+    positional_options.version = version;
+    return GeneratorBase::create_beatmap(positional_options);
+}
+
+inline Camera2d GeneratorBase::create_camera2d(const GeneratorCamera2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createCamera2d", detail::merge_json("{}", request_json(options)));
+            return Camera2d(response, *library_);
+}
+
+inline Camera2d GeneratorBase::create_camera2d() {
     GeneratorCamera2dCreateOptions positional_options;
-    return create_camera2d(positional_options);
+    return GeneratorBase::create_camera2d(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_camera2d(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Camera2d GeneratorBase::create_camera2d(T&& value) {
     GeneratorCamera2dCreateOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    return create_camera2d(positional_options);
+    return GeneratorBase::create_camera2d(positional_options);
 }
 
-inline Json GeneratorBase::create_camera2d(std::optional<int> index, std::optional<std::string> name) {
+inline Camera2d GeneratorBase::create_camera2d(std::optional<int> index, std::optional<std::string> name) {
     GeneratorCamera2dCreateOptions positional_options;
     positional_options.index = index;
     positional_options.name = name;
-    return create_camera2d(positional_options);
+    return GeneratorBase::create_camera2d(positional_options);
 }
 
-inline Json GeneratorBase::create_camera3d(const GeneratorCamera3dCreateOptions& options) {
-    return sb_->exec("Generator.createCamera3d", detail::merge_json("{}", request_json(options)));
+inline Camera3d GeneratorBase::create_camera3d(const GeneratorCamera3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createCamera3d", detail::merge_json("{}", request_json(options)));
+            return Camera3d(response, *library_);
 }
 
-inline Json GeneratorBase::create_camera3d() {
+inline Camera3d GeneratorBase::create_camera3d() {
     GeneratorCamera3dCreateOptions positional_options;
-    return create_camera3d(positional_options);
+    return GeneratorBase::create_camera3d(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_camera3d(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Camera3d GeneratorBase::create_camera3d(T&& value) {
     GeneratorCamera3dCreateOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    return create_camera3d(positional_options);
+    return GeneratorBase::create_camera3d(positional_options);
 }
 
-inline Json GeneratorBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind) {
+inline Camera3d GeneratorBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind) {
     GeneratorCamera3dCreateOptions positional_options;
     positional_options.index = index;
     positional_options.kind = kind;
-    return create_camera3d(positional_options);
+    return GeneratorBase::create_camera3d(positional_options);
 }
 
-inline Json GeneratorBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name) {
+inline Camera3d GeneratorBase::create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name) {
     GeneratorCamera3dCreateOptions positional_options;
     positional_options.index = index;
     positional_options.kind = kind;
     positional_options.name = name;
-    return create_camera3d(positional_options);
+    return GeneratorBase::create_camera3d(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(const ControlPointCreateOptions& options) {
+    Json response = sb_->exec("Generator.createControlPoint", detail::merge_json("{}", request_json(options)));
+            return ControlPoint(response, *library_);
+}
+
+inline ControlPoint GeneratorBase::create_control_point() {
+    ControlPointCreateOptions positional_options;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline ControlPoint GeneratorBase::create_control_point(T&& value) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = std::forward<T>(value);
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    positional_options.omit_first_bar_line = omit_first_bar_line;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    positional_options.omit_first_bar_line = omit_first_bar_line;
+    positional_options.sample_set = sample_set;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    positional_options.omit_first_bar_line = omit_first_bar_line;
+    positional_options.sample_set = sample_set;
+    positional_options.speed_multiplier = speed_multiplier;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier, std::optional<double> time) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    positional_options.omit_first_bar_line = omit_first_bar_line;
+    positional_options.sample_set = sample_set;
+    positional_options.speed_multiplier = speed_multiplier;
+    positional_options.time = time;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier, std::optional<double> time, std::optional<bool> timing_change) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    positional_options.omit_first_bar_line = omit_first_bar_line;
+    positional_options.sample_set = sample_set;
+    positional_options.speed_multiplier = speed_multiplier;
+    positional_options.time = time;
+    positional_options.timing_change = timing_change;
+    return GeneratorBase::create_control_point(positional_options);
+}
+
+inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, std::optional<int> beat_per_measure, std::optional<int> custom_sample_set, std::optional<int> effect_flags, std::optional<bool> is_kiai, std::optional<bool> omit_first_bar_line, std::optional<std::string> sample_set, std::optional<double> speed_multiplier, std::optional<double> time, std::optional<bool> timing_change, std::optional<double> volume) {
+    ControlPointCreateOptions positional_options;
+    positional_options.beat_duration = beat_duration;
+    positional_options.beat_per_measure = beat_per_measure;
+    positional_options.custom_sample_set = custom_sample_set;
+    positional_options.effect_flags = effect_flags;
+    positional_options.is_kiai = is_kiai;
+    positional_options.omit_first_bar_line = omit_first_bar_line;
+    positional_options.sample_set = sample_set;
+    positional_options.speed_multiplier = speed_multiplier;
+    positional_options.time = time;
+    positional_options.timing_change = timing_change;
+    positional_options.volume = volume;
+    return GeneratorBase::create_control_point(positional_options);
 }
 
 inline Group GeneratorBase::create_group(const LayerHandleOptions& options) {
@@ -357,92 +972,547 @@ inline Group GeneratorBase::create_group(const LayerHandleOptions& options) {
     return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Json GeneratorBase::create_node2d(const Node2dCreateOptions& options) {
-    return sb_->exec("Generator.createNode2d", detail::merge_json("{}", request_json(options)));
+inline Line2d GeneratorBase::create_line2d(const Line2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createLine2d", detail::merge_json("{}", request_json(options)));
+            return Line2d(response, *library_);
 }
 
-inline Json GeneratorBase::create_node2d() {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Line2d GeneratorBase::create_line2d(T&& value) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_line2d(positional_options);
+}
+
+inline Line2d GeneratorBase::create_line2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return GeneratorBase::create_line2d(positional_options);
+}
+
+inline Line2d GeneratorBase::create_line2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    return GeneratorBase::create_line2d(positional_options);
+}
+
+inline Line2d GeneratorBase::create_line2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
+    Line2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    positional_options.name = name;
+    return GeneratorBase::create_line2d(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d(const Line3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createLine3d", detail::merge_json("{}", request_json(options)));
+            return Line3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Line3d GeneratorBase::create_line3d(T&& value) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_line3d(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return GeneratorBase::create_line3d(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return GeneratorBase::create_line3d(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin) {
+    Line3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_line3d(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(const Line3dExCreateOptions& options) {
+    Json response = sb_->exec("Generator.createLine3dEx", detail::merge_json("{}", request_json(options)));
+            return Line3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Line3d GeneratorBase::create_line3d_ex(T&& value) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    positional_options.oriented_caps = oriented_caps;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    positional_options.oriented_caps = oriented_caps;
+    positional_options.origin = origin;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Line3d GeneratorBase::create_line3d_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness) {
+    Line3dExCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.cap_overlap = cap_overlap;
+    positional_options.cap_sprite = cap_sprite;
+    positional_options.edge_overlap = edge_overlap;
+    positional_options.edge_sprite = edge_sprite;
+    positional_options.enable_end_cap = enable_end_cap;
+    positional_options.enable_start_cap = enable_start_cap;
+    positional_options.end_thickness = end_thickness;
+    positional_options.oriented_caps = oriented_caps;
+    positional_options.origin = origin;
+    positional_options.start_thickness = start_thickness;
+    return GeneratorBase::create_line3d_ex(positional_options);
+}
+
+inline Mesh2d GeneratorBase::create_mesh2d(const Mesh2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createMesh2d", detail::merge_json("{}", request_json(options)));
+            return Mesh2d(response, *library_);
+}
+
+inline Mesh2d GeneratorBase::create_mesh2d() {
+    Mesh2dCreateOptions positional_options;
+    return GeneratorBase::create_mesh2d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int>> inline Mesh2d GeneratorBase::create_mesh2d(T&& value) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = std::forward<T>(value);
+    return GeneratorBase::create_mesh2d(positional_options);
+}
+
+inline Mesh2d GeneratorBase::create_mesh2d(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return GeneratorBase::create_mesh2d(positional_options);
+}
+
+inline Mesh2d GeneratorBase::create_mesh2d(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_mesh2d(positional_options);
+}
+
+inline Mesh2d GeneratorBase::create_mesh2d(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path) {
+    Mesh2dCreateOptions positional_options;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    positional_options.texture_path = texture_path;
+    return GeneratorBase::create_mesh2d(positional_options);
+}
+
+inline Mesh3d GeneratorBase::create_mesh3d(const Mesh3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createMesh3d", detail::merge_json("{}", request_json(options)));
+            return Mesh3d(response, *library_);
+}
+
+inline Mesh3d GeneratorBase::create_mesh3d() {
+    Mesh3dCreateOptions positional_options;
+    return GeneratorBase::create_mesh3d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Mesh3d GeneratorBase::create_mesh3d(T&& value) {
+    Mesh3dCreateOptions positional_options;
+    positional_options.name = std::forward<T>(value);
+    return GeneratorBase::create_mesh3d(positional_options);
+}
+
+inline Node2d GeneratorBase::create_node2d(const Node2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createNode2d", detail::merge_json("{}", request_json(options)));
+            return Node2d(response, *library_);
+}
+
+inline Node2d GeneratorBase::create_node2d() {
     Node2dCreateOptions positional_options;
-    return create_node2d(positional_options);
+    return GeneratorBase::create_node2d(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int>> inline Json GeneratorBase::create_node2d(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Node2d GeneratorBase::create_node2d(T&& value) {
     Node2dCreateOptions positional_options;
     positional_options.layer = std::forward<T>(value);
-    return create_node2d(positional_options);
+    return GeneratorBase::create_node2d(positional_options);
 }
 
-inline Json GeneratorBase::create_node2d(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name) {
+inline Node2d GeneratorBase::create_node2d(sdk::OsbLayer layer, std::string name) {
     Node2dCreateOptions positional_options;
     positional_options.layer = layer;
     positional_options.name = name;
-    return create_node2d(positional_options);
+    return GeneratorBase::create_node2d(positional_options);
 }
 
-inline Json GeneratorBase::create_node3d(const Node3dCreateOptions& options) {
-    return sb_->exec("Generator.createNode3d", detail::merge_json("{}", request_json(options)));
+inline Node3d GeneratorBase::create_node3d(const Node3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createNode3d", detail::merge_json("{}", request_json(options)));
+            return Node3d(response, *library_);
 }
 
-inline Json GeneratorBase::create_node3d() {
+inline Node3d GeneratorBase::create_node3d() {
     Node3dCreateOptions positional_options;
-    return create_node3d(positional_options);
+    return GeneratorBase::create_node3d(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Json GeneratorBase::create_node3d(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Node3d GeneratorBase::create_node3d(T&& value) {
     Node3dCreateOptions positional_options;
     positional_options.layer = std::forward<T>(value);
-    return create_node3d(positional_options);
+    return GeneratorBase::create_node3d(positional_options);
 }
 
-inline Json GeneratorBase::create_node3d(sdk::OsbLayer layer, std::string name) {
+inline Node3d GeneratorBase::create_node3d(sdk::OsbLayer layer, std::string name) {
     Node3dCreateOptions positional_options;
     positional_options.layer = layer;
     positional_options.name = name;
-    return create_node3d(positional_options);
+    return GeneratorBase::create_node3d(positional_options);
 }
 
-inline Json GeneratorBase::create_scene2d(const SceneCreateOptions& options) {
-    return sb_->exec("Generator.createScene2d", detail::merge_json("{}", request_json(options)));
+inline Object2d GeneratorBase::create_object2d(const Node2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createObject2d", detail::merge_json("{}", request_json(options)));
+            return Object2d(response, *library_);
 }
 
-inline Json GeneratorBase::create_scene2d() {
+inline Object2d GeneratorBase::create_object2d() {
+    Node2dCreateOptions positional_options;
+    return GeneratorBase::create_object2d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Object2d GeneratorBase::create_object2d(T&& value) {
+    Node2dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return GeneratorBase::create_object2d(positional_options);
+}
+
+inline Object2d GeneratorBase::create_object2d(sdk::OsbLayer layer, std::string name) {
+    Node2dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return GeneratorBase::create_object2d(positional_options);
+}
+
+inline Object3d GeneratorBase::create_object3d(const Node3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createObject3d", detail::merge_json("{}", request_json(options)));
+            return Object3d(response, *library_);
+}
+
+inline Object3d GeneratorBase::create_object3d() {
+    Node3dCreateOptions positional_options;
+    return GeneratorBase::create_object3d(positional_options);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline Object3d GeneratorBase::create_object3d(T&& value) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = std::forward<T>(value);
+    return GeneratorBase::create_object3d(positional_options);
+}
+
+inline Object3d GeneratorBase::create_object3d(sdk::OsbLayer layer, std::string name) {
+    Node3dCreateOptions positional_options;
+    positional_options.layer = layer;
+    positional_options.name = name;
+    return GeneratorBase::create_object3d(positional_options);
+}
+
+inline Scene2d GeneratorBase::create_scene2d(const SceneCreateOptions& options) {
+    Json response = sb_->exec("Generator.createScene2d", detail::merge_json("{}", request_json(options)));
+            return Scene2d(response, *library_);
+}
+
+inline Scene2d GeneratorBase::create_scene2d() {
     SceneCreateOptions positional_options;
-    return create_scene2d(positional_options);
+    return GeneratorBase::create_scene2d(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_scene2d(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Scene2d GeneratorBase::create_scene2d(T&& value) {
     SceneCreateOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    return create_scene2d(positional_options);
+    return GeneratorBase::create_scene2d(positional_options);
 }
 
-inline Json GeneratorBase::create_scene2d(std::optional<int> index, std::optional<std::string> name) {
+inline Scene2d GeneratorBase::create_scene2d(std::optional<int> index, std::optional<std::string> name) {
     SceneCreateOptions positional_options;
     positional_options.index = index;
     positional_options.name = name;
-    return create_scene2d(positional_options);
+    return GeneratorBase::create_scene2d(positional_options);
 }
 
-inline Json GeneratorBase::create_scene3d(const SceneCreateOptions& options) {
-    return sb_->exec("Generator.createScene3d", detail::merge_json("{}", request_json(options)));
+inline Scene3d GeneratorBase::create_scene3d(const SceneCreateOptions& options) {
+    Json response = sb_->exec("Generator.createScene3d", detail::merge_json("{}", request_json(options)));
+            return Scene3d(response, *library_);
 }
 
-inline Json GeneratorBase::create_scene3d() {
+inline Scene3d GeneratorBase::create_scene3d() {
     SceneCreateOptions positional_options;
-    return create_scene3d(positional_options);
+    return GeneratorBase::create_scene3d(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_scene3d(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Scene3d GeneratorBase::create_scene3d(T&& value) {
     SceneCreateOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    return create_scene3d(positional_options);
+    return GeneratorBase::create_scene3d(positional_options);
 }
 
-inline Json GeneratorBase::create_scene3d(std::optional<int> index, std::optional<std::string> name) {
+inline Scene3d GeneratorBase::create_scene3d(std::optional<int> index, std::optional<std::string> name) {
     SceneCreateOptions positional_options;
     positional_options.index = index;
     positional_options.name = name;
-    return create_scene3d(positional_options);
+    return GeneratorBase::create_scene3d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(const Sprite2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createSprite2d", detail::merge_json("{}", request_json(options)));
+            return Sprite2d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Sprite2d GeneratorBase::create_sprite2d(T&& value) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(std::string texture_path, std::optional<bool> additive) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite2d GeneratorBase::create_sprite2d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin) {
+    Sprite2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_sprite2d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(const Sprite3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createSprite3d", detail::merge_json("{}", request_json(options)));
+            return Sprite3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Sprite3d GeneratorBase::create_sprite3d(T&& value) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_sprite3d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(std::string texture_path, std::optional<bool> additive) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    return GeneratorBase::create_sprite3d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    return GeneratorBase::create_sprite3d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    return GeneratorBase::create_sprite3d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    return GeneratorBase::create_sprite3d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    return GeneratorBase::create_sprite3d(positional_options);
+}
+
+inline Sprite3d GeneratorBase::create_sprite3d(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin) {
+    Sprite3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.additive = additive;
+    positional_options.frame_delay = frame_delay;
+    positional_options.frames = frames;
+    positional_options.loop_type = loop_type;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_sprite3d(positional_options);
 }
 
 inline Json GeneratorBase::create_timeline(const GeneratorTimelineCreateOptions& options) {
@@ -451,237 +1521,308 @@ inline Json GeneratorBase::create_timeline(const GeneratorTimelineCreateOptions&
 
 inline Json GeneratorBase::create_timeline() {
     GeneratorTimelineCreateOptions positional_options;
-    return create_timeline(positional_options);
+    return GeneratorBase::create_timeline(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json GeneratorBase::create_timeline(T&& value) {
     GeneratorTimelineCreateOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    return create_timeline(positional_options);
+    return GeneratorBase::create_timeline(positional_options);
 }
 
 inline Json GeneratorBase::create_timeline(std::optional<int> index, std::optional<std::string> name) {
     GeneratorTimelineCreateOptions positional_options;
     positional_options.index = index;
     positional_options.name = name;
-    return create_timeline(positional_options);
+    return GeneratorBase::create_timeline(positional_options);
 }
 
-inline Json GeneratorBase::create_world(const WorldCreateOptions& options) {
-    return sb_->exec("Generator.createWorld", detail::merge_json("{}", request_json(options)));
+inline Triangle2d GeneratorBase::create_triangle2d(const Triangle2dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createTriangle2d", detail::merge_json("{}", request_json(options)));
+            return Triangle2d(response, *library_);
 }
 
-inline Json GeneratorBase::create_world() {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Triangle2d GeneratorBase::create_triangle2d(T&& value) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_triangle2d(positional_options);
+}
+
+inline Triangle2d GeneratorBase::create_triangle2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return GeneratorBase::create_triangle2d(positional_options);
+}
+
+inline Triangle2d GeneratorBase::create_triangle2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    return GeneratorBase::create_triangle2d(positional_options);
+}
+
+inline Triangle2d GeneratorBase::create_triangle2d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name) {
+    Triangle2dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.origin = origin;
+    positional_options.name = name;
+    return GeneratorBase::create_triangle2d(positional_options);
+}
+
+inline Triangle3d GeneratorBase::create_triangle3d(const Triangle3dCreateOptions& options) {
+    Json response = sb_->exec("Generator.createTriangle3d", detail::merge_json("{}", request_json(options)));
+            return Triangle3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Triangle3d GeneratorBase::create_triangle3d(T&& value) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = std::forward<T>(value);
+    return GeneratorBase::create_triangle3d(positional_options);
+}
+
+inline Triangle3d GeneratorBase::create_triangle3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    return GeneratorBase::create_triangle3d(positional_options);
+}
+
+inline Triangle3d GeneratorBase::create_triangle3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    return GeneratorBase::create_triangle3d(positional_options);
+}
+
+inline Triangle3d GeneratorBase::create_triangle3d(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin) {
+    Triangle3dCreateOptions positional_options;
+    positional_options.texture_path = texture_path;
+    positional_options.bitmap_size = bitmap_size;
+    positional_options.name = name;
+    positional_options.origin = origin;
+    return GeneratorBase::create_triangle3d(positional_options);
+}
+
+inline World GeneratorBase::create_world(const WorldCreateOptions& options) {
+    Json response = sb_->exec("Generator.createWorld", detail::merge_json("{}", request_json(options)));
+            return World(response, *library_);
+}
+
+inline World GeneratorBase::create_world() {
     WorldCreateOptions positional_options;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int>> inline Json GeneratorBase::create_world(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int>> inline World GeneratorBase::create_world(T&& value) {
     WorldCreateOptions positional_options;
     positional_options.children = std::forward<T>(value);
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    return create_world(positional_options);
-}
-
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
-    positional_options.name = name;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
-    positional_options.opacity = opacity;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    return GeneratorBase::create_world(positional_options);
+}
+
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
+    return GeneratorBase::create_world(positional_options);
+}
+
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    return create_world(positional_options);
-}
-
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
-    positional_options.pivot = pivot;
-    positional_options.position = position;
-    positional_options.rotation = rotation;
-    return create_world(positional_options);
-}
-
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion) {
-    WorldCreateOptions positional_options;
-    positional_options.children = children;
-    positional_options.color = color;
-    positional_options.kind = kind;
-    positional_options.name = name;
-    positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
-    positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
+    return GeneratorBase::create_world(positional_options);
+}
+
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
     positional_options.rotation_x = rotation_x;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
     positional_options.rotation_x = rotation_x;
     positional_options.rotation_y = rotation_y;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
     positional_options.rotation_x = rotation_x;
     positional_options.rotation_y = rotation_y;
     positional_options.rotation_z = rotation_z;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
     positional_options.rotation_x = rotation_x;
     positional_options.rotation_y = rotation_y;
     positional_options.rotation_z = rotation_z;
     positional_options.scale = scale;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
     positional_options.rotation_x = rotation_x;
     positional_options.rotation_y = rotation_y;
     positional_options.rotation_z = rotation_z;
     positional_options.scale = scale;
     positional_options.space = space;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
     positional_options.rotation_x = rotation_x;
     positional_options.rotation_y = rotation_y;
     positional_options.rotation_z = rotation_z;
     positional_options.scale = scale;
     positional_options.space = space;
     positional_options.timeline = timeline;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth) {
+inline World GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth) {
     WorldCreateOptions positional_options;
     positional_options.children = children;
     positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     positional_options.opacity = opacity;
+    positional_options.orientation = orientation;
     positional_options.pivot = pivot;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    positional_options.rotation_quaternion = rotation_quaternion;
     positional_options.rotation_x = rotation_x;
     positional_options.rotation_y = rotation_y;
     positional_options.rotation_z = rotation_z;
@@ -689,7 +1830,7 @@ inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> 
     positional_options.space = space;
     positional_options.timeline = timeline;
     positional_options.z_depth = z_depth;
-    return create_world(positional_options);
+    return GeneratorBase::create_world(positional_options);
 }
 
 inline Json GeneratorBase::generate() {
@@ -703,17 +1844,28 @@ inline Json GeneratorBase::generate_scene(const SceneGenerateOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int>> inline Json GeneratorBase::generate_scene(T&& value) {
     SceneGenerateOptions positional_options;
     positional_options.scene = std::forward<T>(value);
-    return generate_scene(positional_options);
+    return GeneratorBase::generate_scene(positional_options);
 }
 
-inline sdk::Beatmap GeneratorBase::get_beatmap(const BeatmapNameOptions& options) {
-    return sdk::parse_beatmap_json(sb_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
+inline Animation2d GeneratorBase::get_animation2d() {
+    Json response = sb_->exec("Generator.getAnimation2d", "{}");
+            return Animation2d(response, *library_);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline sdk::Beatmap GeneratorBase::get_beatmap(T&& value) {
+inline Animation3d GeneratorBase::get_animation3d() {
+    Json response = sb_->exec("Generator.getAnimation3d", "{}");
+            return Animation3d(response, *library_);
+}
+
+inline Beatmap GeneratorBase::get_beatmap(const BeatmapNameOptions& options) {
+    Json response = sb_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options)));
+            return Beatmap(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Beatmap GeneratorBase::get_beatmap(T&& value) {
     BeatmapNameOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return get_beatmap(positional_options);
+    return GeneratorBase::get_beatmap(positional_options);
 }
 
 inline Json GeneratorBase::get_bitmap(const PathOptions& options) {
@@ -723,7 +1875,12 @@ inline Json GeneratorBase::get_bitmap(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::get_bitmap(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return get_bitmap(positional_options);
+    return GeneratorBase::get_bitmap(positional_options);
+}
+
+inline ControlPoint GeneratorBase::get_control_point() {
+    Json response = sb_->exec("Generator.getControlPoint", "{}");
+            return ControlPoint(response, *library_);
 }
 
 inline Json GeneratorBase::get_fft(const GetFftOptions& options) {
@@ -734,7 +1891,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes) {
     GetFftOptions positional_options;
     positional_options.time = time;
     positional_options.magnitudes = magnitudes;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff) {
@@ -742,7 +1899,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.time = time;
     positional_options.magnitudes = magnitudes;
     positional_options.cutoff = cutoff;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing) {
@@ -751,7 +1908,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.magnitudes = magnitudes;
     positional_options.cutoff = cutoff;
     positional_options.easing = easing;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values) {
@@ -761,7 +1918,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.cutoff = cutoff;
     positional_options.easing = easing;
     positional_options.floating_point_values = floating_point_values;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff) {
@@ -772,7 +1929,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.easing = easing;
     positional_options.floating_point_values = floating_point_values;
     positional_options.frequency_cutoff = frequency_cutoff;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier) {
@@ -784,7 +1941,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.floating_point_values = floating_point_values;
     positional_options.frequency_cutoff = frequency_cutoff;
     positional_options.length_multiplier = length_multiplier;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path) {
@@ -797,7 +1954,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.frequency_cutoff = frequency_cutoff;
     positional_options.length_multiplier = length_multiplier;
     positional_options.path = path;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels) {
@@ -811,7 +1968,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.length_multiplier = length_multiplier;
     positional_options.path = path;
     positional_options.split_channels = split_channels;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch) {
@@ -826,7 +1983,7 @@ inline Json GeneratorBase::get_fft(double time, int magnitudes, std::optional<do
     positional_options.path = path;
     positional_options.split_channels = split_channels;
     positional_options.stretch = stretch;
-    return get_fft(positional_options);
+    return GeneratorBase::get_fft(positional_options);
 }
 
 inline double GeneratorBase::get_fft_frequency(const FftFrequencyOptions& options) {
@@ -835,25 +1992,35 @@ inline double GeneratorBase::get_fft_frequency(const FftFrequencyOptions& option
 
 inline double GeneratorBase::get_fft_frequency() {
     FftFrequencyOptions positional_options;
-    return get_fft_frequency(positional_options);
+    return GeneratorBase::get_fft_frequency(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline double GeneratorBase::get_fft_frequency(T&& value) {
     FftFrequencyOptions positional_options;
     positional_options.custom_frequency = std::forward<T>(value);
-    return get_fft_frequency(positional_options);
+    return GeneratorBase::get_fft_frequency(positional_options);
 }
 
 inline double GeneratorBase::get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path) {
     FftFrequencyOptions positional_options;
     positional_options.custom_frequency = custom_frequency;
     positional_options.path = path;
-    return get_fft_frequency(positional_options);
+    return GeneratorBase::get_fft_frequency(positional_options);
 }
 
 inline Layer GeneratorBase::get_layer(const LayerHandleOptions& options) {
     sdk::Json handle = sb_->exec("Generator.getLayer", detail::merge_json("{}", request_json(options)));
     return create_layer_client(static_cast<int>(handle.at("layer").number()));
+}
+
+inline Line2d GeneratorBase::get_line2d() {
+    Json response = sb_->exec("Generator.getLine2d", "{}");
+            return Line2d(response, *library_);
+}
+
+inline Line3d GeneratorBase::get_line3d() {
+    Json response = sb_->exec("Generator.getLine3d", "{}");
+            return Line3d(response, *library_);
 }
 
 inline Json GeneratorBase::get_mapset_bitmap(const PathOptions& options) {
@@ -863,7 +2030,27 @@ inline Json GeneratorBase::get_mapset_bitmap(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::get_mapset_bitmap(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return get_mapset_bitmap(positional_options);
+    return GeneratorBase::get_mapset_bitmap(positional_options);
+}
+
+inline Mesh2d GeneratorBase::get_mesh2d() {
+    Json response = sb_->exec("Generator.getMesh2d", "{}");
+            return Mesh2d(response, *library_);
+}
+
+inline Mesh3d GeneratorBase::get_mesh3d() {
+    Json response = sb_->exec("Generator.getMesh3d", "{}");
+            return Mesh3d(response, *library_);
+}
+
+inline Object2d GeneratorBase::get_object2d() {
+    Json response = sb_->exec("Generator.getObject2d", "{}");
+            return Object2d(response, *library_);
+}
+
+inline Object3d GeneratorBase::get_object3d() {
+    Json response = sb_->exec("Generator.getObject3d", "{}");
+            return Object3d(response, *library_);
 }
 
 inline Json GeneratorBase::get_project_bitmap(const PathOptions& options) {
@@ -873,7 +2060,27 @@ inline Json GeneratorBase::get_project_bitmap(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::get_project_bitmap(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return get_project_bitmap(positional_options);
+    return GeneratorBase::get_project_bitmap(positional_options);
+}
+
+inline Sprite2d GeneratorBase::get_sprite2d() {
+    Json response = sb_->exec("Generator.getSprite2d", "{}");
+            return Sprite2d(response, *library_);
+}
+
+inline Sprite3d GeneratorBase::get_sprite3d() {
+    Json response = sb_->exec("Generator.getSprite3d", "{}");
+            return Sprite3d(response, *library_);
+}
+
+inline Triangle2d GeneratorBase::get_triangle2d() {
+    Json response = sb_->exec("Generator.getTriangle2d", "{}");
+            return Triangle2d(response, *library_);
+}
+
+inline Triangle3d GeneratorBase::get_triangle3d() {
+    Json response = sb_->exec("Generator.getTriangle3d", "{}");
+            return Triangle3d(response, *library_);
 }
 
 inline Json GeneratorBase::hit_objects() {
@@ -887,7 +2094,7 @@ inline int GeneratorBase::import_osb(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline int GeneratorBase::import_osb(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return import_osb(positional_options);
+    return GeneratorBase::import_osb(positional_options);
 }
 
 inline bool GeneratorBase::is_watched(const PathOptions& options) {
@@ -897,7 +2104,7 @@ inline bool GeneratorBase::is_watched(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::is_watched(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return is_watched(positional_options);
+    return GeneratorBase::is_watched(positional_options);
 }
 
 inline double GeneratorBase::load_audio(const PathOptions& options) {
@@ -907,7 +2114,7 @@ inline double GeneratorBase::load_audio(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline double GeneratorBase::load_audio(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return load_audio(positional_options);
+    return GeneratorBase::load_audio(positional_options);
 }
 
 inline Json GeneratorBase::load_beatmap(const TextRequestOptions& options) {
@@ -917,7 +2124,7 @@ inline Json GeneratorBase::load_beatmap(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::load_beatmap(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return load_beatmap(positional_options);
+    return GeneratorBase::load_beatmap(positional_options);
 }
 
 inline Json GeneratorBase::load_beatmap_file(const PathOptions& options) {
@@ -927,7 +2134,7 @@ inline Json GeneratorBase::load_beatmap_file(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::load_beatmap_file(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return load_beatmap_file(positional_options);
+    return GeneratorBase::load_beatmap_file(positional_options);
 }
 
 inline Json GeneratorBase::load_mapset(const PathOptions& options) {
@@ -937,7 +2144,7 @@ inline Json GeneratorBase::load_mapset(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GeneratorBase::load_mapset(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return load_mapset(positional_options);
+    return GeneratorBase::load_mapset(positional_options);
 }
 
 inline void GeneratorBase::log(const TextRequestOptions& options) {
@@ -947,7 +2154,7 @@ inline void GeneratorBase::log(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void GeneratorBase::log(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    log(positional_options);
+    GeneratorBase::log(positional_options);
 }
 
 inline std::string GeneratorBase::log_text() {
@@ -962,7 +2169,7 @@ inline double GeneratorBase::random(double max, double min) {
     RandomOptions positional_options;
     positional_options.max = max;
     positional_options.min = min;
-    return random(positional_options);
+    return GeneratorBase::random(positional_options);
 }
 
 inline Json GeneratorBase::random_int(const RandomIntOptions& options) {
@@ -973,7 +2180,7 @@ inline Json GeneratorBase::random_int(int max, int min) {
     RandomIntOptions positional_options;
     positional_options.max = max;
     positional_options.min = min;
-    return random_int(positional_options);
+    return GeneratorBase::random_int(positional_options);
 }
 
 inline Json GeneratorBase::random_seed() {
@@ -987,7 +2194,7 @@ inline std::string GeneratorBase::read_mapset_file(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string GeneratorBase::read_mapset_file(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return read_mapset_file(positional_options);
+    return GeneratorBase::read_mapset_file(positional_options);
 }
 
 inline std::string GeneratorBase::read_project_file(const PathOptions& options) {
@@ -997,7 +2204,7 @@ inline std::string GeneratorBase::read_project_file(const PathOptions& options) 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string GeneratorBase::read_project_file(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return read_project_file(positional_options);
+    return GeneratorBase::read_project_file(positional_options);
 }
 
 inline bool GeneratorBase::rollback_transaction() {
@@ -1015,7 +2222,7 @@ inline Json GeneratorBase::seed(const RandomSeedOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Json GeneratorBase::seed(T&& value) {
     RandomSeedOptions positional_options;
     positional_options.seed = std::forward<T>(value);
-    return seed(positional_options);
+    return GeneratorBase::seed(positional_options);
 }
 
 inline bool GeneratorBase::select_beatmap(const BeatmapNameOptions& options) {
@@ -1025,7 +2232,7 @@ inline bool GeneratorBase::select_beatmap(const BeatmapNameOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::select_beatmap(T&& value) {
     BeatmapNameOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return select_beatmap(positional_options);
+    return GeneratorBase::select_beatmap(positional_options);
 }
 
 inline bool GeneratorBase::select_difficulty(const GeneratorSelectDifficultyOptions& options) {
@@ -1035,14 +2242,14 @@ inline bool GeneratorBase::select_difficulty(const GeneratorSelectDifficultyOpti
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::select_difficulty(T&& value) {
     GeneratorSelectDifficultyOptions positional_options;
     positional_options.difficulty = std::forward<T>(value);
-    return select_difficulty(positional_options);
+    return GeneratorBase::select_difficulty(positional_options);
 }
 
 inline bool GeneratorBase::select_difficulty(std::string difficulty, std::optional<std::string> mapset) {
     GeneratorSelectDifficultyOptions positional_options;
     positional_options.difficulty = difficulty;
     positional_options.mapset = mapset;
-    return select_difficulty(positional_options);
+    return GeneratorBase::select_difficulty(positional_options);
 }
 
 inline bool GeneratorBase::select_difficulty(std::string difficulty, std::optional<std::string> mapset, std::optional<int> timeline) {
@@ -1050,7 +2257,7 @@ inline bool GeneratorBase::select_difficulty(std::string difficulty, std::option
     positional_options.difficulty = difficulty;
     positional_options.mapset = mapset;
     positional_options.timeline = timeline;
-    return select_difficulty(positional_options);
+    return GeneratorBase::select_difficulty(positional_options);
 }
 
 inline bool GeneratorBase::select_mapset(const GeneratorSelectMapsetOptions& options) {
@@ -1060,14 +2267,14 @@ inline bool GeneratorBase::select_mapset(const GeneratorSelectMapsetOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GeneratorBase::select_mapset(T&& value) {
     GeneratorSelectMapsetOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return select_mapset(positional_options);
+    return GeneratorBase::select_mapset(positional_options);
 }
 
 inline bool GeneratorBase::select_mapset(std::string name, std::optional<int> timeline) {
     GeneratorSelectMapsetOptions positional_options;
     positional_options.name = name;
     positional_options.timeline = timeline;
-    return select_mapset(positional_options);
+    return GeneratorBase::select_mapset(positional_options);
 }
 
 inline bool GeneratorBase::select_timeline(const GeneratorTimelineSelectOptions& options) {
@@ -1076,20 +2283,20 @@ inline bool GeneratorBase::select_timeline(const GeneratorTimelineSelectOptions&
 
 inline bool GeneratorBase::select_timeline() {
     GeneratorTimelineSelectOptions positional_options;
-    return select_timeline(positional_options);
+    return GeneratorBase::select_timeline(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline bool GeneratorBase::select_timeline(T&& value) {
     GeneratorTimelineSelectOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    return select_timeline(positional_options);
+    return GeneratorBase::select_timeline(positional_options);
 }
 
 inline bool GeneratorBase::select_timeline(std::optional<int> index, std::optional<std::string> name) {
     GeneratorTimelineSelectOptions positional_options;
     positional_options.index = index;
     positional_options.name = name;
-    return select_timeline(positional_options);
+    return GeneratorBase::select_timeline(positional_options);
 }
 
 inline void GeneratorBase::set_log(const TextRequestOptions& options) {
@@ -1099,7 +2306,7 @@ inline void GeneratorBase::set_log(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void GeneratorBase::set_log(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    set_log(positional_options);
+    GeneratorBase::set_log(positional_options);
 }
 
 inline int GeneratorBase::sprite_count() {
@@ -1117,7 +2324,7 @@ inline Json GeneratorBase::timing_point_at(const TimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json GeneratorBase::timing_point_at(T&& value) {
     TimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return timing_point_at(positional_options);
+    return GeneratorBase::timing_point_at(positional_options);
 }
 
 inline Json GeneratorBase::timing_points() {
@@ -1133,7 +2340,7 @@ inline Json GeneratorBase::timing_ticks(double end_time, int snap_divisor, doubl
     positional_options.end_time = end_time;
     positional_options.snap_divisor = snap_divisor;
     positional_options.start_time = start_time;
-    return timing_ticks(positional_options);
+    return GeneratorBase::timing_ticks(positional_options);
 }
 
 inline Json GeneratorBase::world() {
@@ -1180,84 +2387,102 @@ inline Group GeneratorBase::get_group(const std::string& name) {
     return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-inline Json GeneratorBase::get_world(int index) {
+inline World GeneratorBase::get_world(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getWorld", body);
+    Json response = sb_->exec("Generator.getWorld", body);
+    return World(response, *library_);
 }
 
-inline Json GeneratorBase::get_world(const std::string& name) {
+inline World GeneratorBase::get_world(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getWorld", body);
+    Json response = sb_->exec("Generator.getWorld", body);
+    return World(response, *library_);
 }
 
-inline Json GeneratorBase::get_node(int index) {
+inline Node3d GeneratorBase::get_node(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getNode", body);
+    Json response = sb_->exec("Generator.getNode", body);
+    return Node3d(response, *library_);
 }
 
-inline Json GeneratorBase::get_node(const std::string& name) {
+inline Node3d GeneratorBase::get_node(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getNode", body);
+    Json response = sb_->exec("Generator.getNode", body);
+    return Node3d(response, *library_);
 }
 
-inline Json GeneratorBase::get_node2d(int index) {
+inline Node2d GeneratorBase::get_node2d(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getNode2d", body);
+    Json response = sb_->exec("Generator.getNode2d", body);
+    return Node2d(response, *library_);
 }
 
-inline Json GeneratorBase::get_node2d(const std::string& name) {
+inline Node2d GeneratorBase::get_node2d(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getNode2d", body);
+    Json response = sb_->exec("Generator.getNode2d", body);
+    return Node2d(response, *library_);
 }
 
-inline Json GeneratorBase::get_node3d(int index) {
+inline Node3d GeneratorBase::get_node3d(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getNode3d", body);
+    Json response = sb_->exec("Generator.getNode3d", body);
+    return Node3d(response, *library_);
 }
 
-inline Json GeneratorBase::get_node3d(const std::string& name) {
+inline Node3d GeneratorBase::get_node3d(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getNode3d", body);
+    Json response = sb_->exec("Generator.getNode3d", body);
+    return Node3d(response, *library_);
 }
 
-inline Json GeneratorBase::get_scene(int index) {
+inline Scene2d GeneratorBase::get_scene(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getScene", body);
+    Json response = sb_->exec("Generator.getScene", body);
+    if (const Json* nested = response.find("scene2d")) response = *nested;
+    return Scene2d(response, *library_);
 }
 
-inline Json GeneratorBase::get_scene(const std::string& name) {
+inline Scene2d GeneratorBase::get_scene(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getScene", body);
+    Json response = sb_->exec("Generator.getScene", body);
+    if (const Json* nested = response.find("scene2d")) response = *nested;
+    return Scene2d(response, *library_);
 }
 
 inline Json GeneratorBase::get_camera(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getCamera", body);
+    Json response = sb_->exec("Generator.getCamera", body);
+    return response;
 }
 
 inline Json GeneratorBase::get_camera(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getCamera", body);
+    Json response = sb_->exec("Generator.getCamera", body);
+    return response;
 }
 
-inline Json GeneratorBase::get_camera2d(int index) {
+inline Camera2d GeneratorBase::get_camera2d(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getCamera2d", body);
+    Json response = sb_->exec("Generator.getCamera2d", body);
+    return Camera2d(response, *library_);
 }
 
-inline Json GeneratorBase::get_camera2d(const std::string& name) {
+inline Camera2d GeneratorBase::get_camera2d(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getCamera2d", body);
+    Json response = sb_->exec("Generator.getCamera2d", body);
+    return Camera2d(response, *library_);
 }
 
-inline Json GeneratorBase::get_camera3d(int index) {
+inline Camera3d GeneratorBase::get_camera3d(int index) {
     std::string body = "{\"index\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.getCamera3d", body);
+    Json response = sb_->exec("Generator.getCamera3d", body);
+    return Camera3d(response, *library_);
 }
 
-inline Json GeneratorBase::get_camera3d(const std::string& name) {
+inline Camera3d GeneratorBase::get_camera3d(const std::string& name) {
     std::string body = "{\"name\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.getCamera3d", body);
+    Json response = sb_->exec("Generator.getCamera3d", body);
+    return Camera3d(response, *library_);
 }
 
 

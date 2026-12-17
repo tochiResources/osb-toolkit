@@ -171,7 +171,7 @@ public class MathMatrixFromQuaternionRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixFromQuaternionRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixFromQuaternionRequest.class) {
          return null; // this class only serializes 'MathMatrixFromQuaternionRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

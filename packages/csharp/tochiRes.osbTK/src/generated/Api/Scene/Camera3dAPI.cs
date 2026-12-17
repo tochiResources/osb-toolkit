@@ -30,25 +30,105 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>Camera3d</returns>
-        Camera3d Create(Camera3dCreateRequest camera3dCreateRequest);
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>Vector3Result</returns>
+        Vector3Result AnchorAt(Camera3dTimeRequest camera3dTimeRequest);
 
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>ApiResponse of Camera3d</returns>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult ColorAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>Camera3dInfo</returns>
+        Camera3dInfo Configure(Object3dConfigureRequest object3dConfigureRequest);
+
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera3dInfo</returns>
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>WorldDofResult</returns>
+        WorldDofResult DofAt(Camera3dDistanceRequest camera3dDistanceRequest);
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>ApiResponse of WorldDofResult</returns>
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <returns>Camera3dInfo</returns>
+        Camera3dInfo Info(Camera3dRequest camera3dRequest);
+
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <returns>ApiResponse of Camera3dInfo</returns>
         /// <summary>
         /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
@@ -70,25 +150,165 @@ namespace tochiRes.osbTK.Api
         /// <param name="camera3dLinearizeZRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </summary>
         /// <remarks>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
-        /// <returns>ScalarResult</returns>
-        ScalarResult OpacityAt(Camera3dOpacityAtRequest camera3dOpacityAtRequest);
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>LodSampleResult</returns>
+        LodSampleResult LodAt(Camera3dDistanceRequest camera3dDistanceRequest);
 
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </summary>
         /// <remarks>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>ApiResponse of LodSampleResult</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult OpacityAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>Vector3Result</returns>
+        Vector3Result PositionAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationXAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationYAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationZAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>Camera3dInfo</returns>
+        Camera3dInfo SetInitialState(Object3dConfigureRequest object3dConfigureRequest);
+
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera3dInfo</returns>
         /// <summary>
         /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
@@ -129,6 +349,66 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
         /// <returns>ApiResponse of Vector4</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>Vector3Result</returns>
+        Vector3Result WorldPositionAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult WorldRotationAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ZDepthAt(Camera3dTimeRequest camera3dTimeRequest);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -139,27 +419,115 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera3d</returns>
-        System.Threading.Tasks.Task<Camera3d> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> AnchorAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera3d)</returns>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> ColorAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera3dInfo</returns>
+        System.Threading.Tasks.Task<Camera3dInfo> ConfigureAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 3d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera3dInfo)</returns>
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of WorldDofResult</returns>
+        System.Threading.Tasks.Task<WorldDofResult> DofAtAsync(Camera3dDistanceRequest camera3dDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (WorldDofResult)</returns>
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera3dInfo</returns>
+        System.Threading.Tasks.Task<Camera3dInfo> InfoAsync(Camera3dRequest camera3dRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 3d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera3dInfo)</returns>
         /// <summary>
         /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
@@ -183,27 +551,181 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </summary>
         /// <remarks>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
+        /// <param name="camera3dDistanceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ScalarResult</returns>
-        System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera3dOpacityAtRequest camera3dOpacityAtRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of LodSampleResult</returns>
+        System.Threading.Tasks.Task<LodSampleResult> LodAtAsync(Camera3dDistanceRequest camera3dDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </summary>
         /// <remarks>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LodSampleResult)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> PositionAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationXAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s X rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationYAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Y rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationZAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s Z rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera3dInfo</returns>
+        System.Threading.Tasks.Task<Camera3dInfo> SetInitialStateAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 3d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera3dInfo)</returns>
         /// <summary>
         /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
@@ -248,6 +770,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="camera3dToScreenSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector4)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> WorldPositionAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ZDepthAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 3d camera&#39;s depth at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -462,28 +1050,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time. Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>Camera3d</returns>
-        public Camera3d Create(Camera3dCreateRequest camera3dCreateRequest)
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>Vector3Result</returns>
+        public Vector3Result AnchorAt(Camera3dTimeRequest camera3dTimeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera3d> localVarResponse = _CreateWithHttpInfo(camera3dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _AnchorAtWithHttpInfo(camera3dTimeRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time. Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>ApiResponse of Camera3d</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera3d> _CreateWithHttpInfo(Camera3dCreateRequest camera3dCreateRequest)
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _AnchorAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
         {
-            // verify the required parameter 'camera3dCreateRequest' is set
-            if (camera3dCreateRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dCreateRequest' when calling Camera3dAPI->Create");
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->AnchorAt");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -502,15 +1090,15 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = camera3dCreateRequest;
+            localVarRequestOptions.Data = camera3dTimeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera3d>("/bridge/Camera3d.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Camera3d.anchorAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("Create", localVarResponse);
+                Exception _exception = this.ExceptionFactory("AnchorAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -518,30 +1106,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time. Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera3d</returns>
-        public async System.Threading.Tasks.Task<Camera3d> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> AnchorAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera3d> localVarResponse = await _CreateWithHttpInfoAsync(camera3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _AnchorAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
+        /// Sample the 3d camera&#39;s anchor at a time. Sample the 3d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera3d)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3d>> _CreateWithHttpInfoAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _AnchorAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'camera3dCreateRequest' is set
-            if (camera3dCreateRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dCreateRequest' when calling Camera3dAPI->Create");
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->AnchorAt");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -562,16 +1150,484 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = camera3dCreateRequest;
+            localVarRequestOptions.Data = camera3dTimeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3d>("/bridge/Camera3d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Camera3d.anchorAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("Create", localVarResponse);
+                Exception _exception = this.ExceptionFactory("AnchorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time. Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult ColorAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _ColorAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time. Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _ColorAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->ColorAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ColorResult>("/runtime/Camera3d.colorAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time. Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> ColorAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _ColorAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s color at a time. Sample the 3d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _ColorAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->ColorAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/runtime/Camera3d.colorAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information. Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>Camera3dInfo</returns>
+        public Camera3dInfo Configure(Object3dConfigureRequest object3dConfigureRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> localVarResponse = _ConfigureWithHttpInfo(object3dConfigureRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information. Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera3dInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> _ConfigureWithHttpInfo(Object3dConfigureRequest object3dConfigureRequest)
+        {
+            // verify the required parameter 'object3dConfigureRequest' is set
+            if (object3dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Camera3dAPI->Configure");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dConfigureRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Camera3dInfo>("/runtime/Camera3d.configure", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information. Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera3dInfo</returns>
+        public async System.Threading.Tasks.Task<Camera3dInfo> ConfigureAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object3dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Configure the 3d camera&#39;s state and return its information. Configure the 3d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera3dInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3dInfo>> _ConfigureWithHttpInfoAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dConfigureRequest' is set
+            if (object3dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Camera3dAPI->Configure");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dConfigureRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3dInfo>("/runtime/Camera3d.configure", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance. Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>WorldDofResult</returns>
+        public WorldDofResult DofAt(Camera3dDistanceRequest camera3dDistanceRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<WorldDofResult> localVarResponse = _DofAtWithHttpInfo(camera3dDistanceRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance. Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>ApiResponse of WorldDofResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<WorldDofResult> _DofAtWithHttpInfo(Camera3dDistanceRequest camera3dDistanceRequest)
+        {
+            // verify the required parameter 'camera3dDistanceRequest' is set
+            if (camera3dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dDistanceRequest' when calling Camera3dAPI->DofAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dDistanceRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<WorldDofResult>("/runtime/Camera3d.dofAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DofAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance. Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of WorldDofResult</returns>
+        public async System.Threading.Tasks.Task<WorldDofResult> DofAtAsync(Camera3dDistanceRequest camera3dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<WorldDofResult> localVarResponse = await _DofAtWithHttpInfoAsync(camera3dDistanceRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 3d camera distance. Sample depth-of-field opacity and blur for a 3d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (WorldDofResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldDofResult>> _DofAtWithHttpInfoAsync(Camera3dDistanceRequest camera3dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dDistanceRequest' is set
+            if (camera3dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dDistanceRequest' when calling Camera3dAPI->DofAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dDistanceRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldDofResult>("/runtime/Camera3d.dofAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DofAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information. Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <returns>Camera3dInfo</returns>
+        public Camera3dInfo Info(Camera3dRequest camera3dRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> localVarResponse = _InfoWithHttpInfo(camera3dRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information. Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <returns>ApiResponse of Camera3dInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> _InfoWithHttpInfo(Camera3dRequest camera3dRequest)
+        {
+            // verify the required parameter 'camera3dRequest' is set
+            if (camera3dRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dRequest' when calling Camera3dAPI->Info");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Camera3dInfo>("/runtime/Camera3d.info", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Info", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information. Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera3dInfo</returns>
+        public async System.Threading.Tasks.Task<Camera3dInfo> InfoAsync(Camera3dRequest camera3dRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> localVarResponse = await _InfoWithHttpInfoAsync(camera3dRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the 3d camera&#39;s identity, transform and projection information. Return the 3d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera3dInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3dInfo>> _InfoWithHttpInfoAsync(Camera3dRequest camera3dRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dRequest' is set
+            if (camera3dRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dRequest' when calling Camera3dAPI->Info");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3dInfo>("/runtime/Camera3d.info", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Info", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -696,28 +1752,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance. Select the 3d camera LOD level for a distance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
-        /// <returns>ScalarResult</returns>
-        public ScalarResult OpacityAt(Camera3dOpacityAtRequest camera3dOpacityAtRequest)
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>LodSampleResult</returns>
+        public LodSampleResult LodAt(Camera3dDistanceRequest camera3dDistanceRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _OpacityAtWithHttpInfo(camera3dOpacityAtRequest);
+            tochiRes.osbTK.Client.ApiResponse<LodSampleResult> localVarResponse = _LodAtWithHttpInfo(camera3dDistanceRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Select the 3d camera LOD level for a distance. Select the 3d camera LOD level for a distance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
-        /// <returns>ApiResponse of ScalarResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _OpacityAtWithHttpInfo(Camera3dOpacityAtRequest camera3dOpacityAtRequest)
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <returns>ApiResponse of LodSampleResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LodSampleResult> _LodAtWithHttpInfo(Camera3dDistanceRequest camera3dDistanceRequest)
         {
-            // verify the required parameter 'camera3dOpacityAtRequest' is set
-            if (camera3dOpacityAtRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dOpacityAtRequest' when calling Camera3dAPI->OpacityAt");
+            // verify the required parameter 'camera3dDistanceRequest' is set
+            if (camera3dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dDistanceRequest' when calling Camera3dAPI->LodAt");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -736,11 +1792,128 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = camera3dOpacityAtRequest;
+            localVarRequestOptions.Data = camera3dDistanceRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/Camera3d.opacityAt", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<LodSampleResult>("/runtime/Camera3d.lodAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LodAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the 3d camera LOD level for a distance. Select the 3d camera LOD level for a distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LodSampleResult</returns>
+        public async System.Threading.Tasks.Task<LodSampleResult> LodAtAsync(Camera3dDistanceRequest camera3dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LodSampleResult> localVarResponse = await _LodAtWithHttpInfoAsync(camera3dDistanceRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the 3d camera LOD level for a distance. Select the 3d camera LOD level for a distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LodSampleResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LodSampleResult>> _LodAtWithHttpInfoAsync(Camera3dDistanceRequest camera3dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dDistanceRequest' is set
+            if (camera3dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dDistanceRequest' when calling Camera3dAPI->LodAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dDistanceRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LodSampleResult>("/runtime/Camera3d.lodAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LodAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s opacity at a time. Sample the 3d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult OpacityAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _OpacityAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s opacity at a time. Sample the 3d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _OpacityAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->OpacityAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.opacityAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -752,30 +1925,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Sample the 3d camera&#39;s opacity at a time. Sample the 3d camera&#39;s opacity at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ScalarResult</returns>
-        public async System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera3dOpacityAtRequest camera3dOpacityAtRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _OpacityAtWithHttpInfoAsync(camera3dOpacityAtRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _OpacityAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// Sample the 3d camera&#39;s opacity at a time. Sample the 3d camera&#39;s opacity at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dOpacityAtRequest"></param>
+        /// <param name="camera3dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _OpacityAtWithHttpInfoAsync(Camera3dOpacityAtRequest camera3dOpacityAtRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _OpacityAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'camera3dOpacityAtRequest' is set
-            if (camera3dOpacityAtRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dOpacityAtRequest' when calling Camera3dAPI->OpacityAt");
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->OpacityAt");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -796,16 +1969,718 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = camera3dOpacityAtRequest;
+            localVarRequestOptions.Data = camera3dTimeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/Camera3d.opacityAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.opacityAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("OpacityAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time. Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>Vector3Result</returns>
+        public Vector3Result PositionAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _PositionAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time. Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _PositionAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->PositionAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Camera3d.positionAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time. Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> PositionAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _PositionAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s position at a time. Sample the 3d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _PositionAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->PositionAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Camera3d.positionAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time. Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time. Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.rotationAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time. Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s rotation at a time. Sample the 3d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.rotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time. Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationXAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationXAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time. Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationXAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationXAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.rotationXAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time. Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationXAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationXAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s X rotation at a time. Sample the 3d camera&#39;s X rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationXAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationXAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.rotationXAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationXAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time. Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationYAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationYAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time. Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationYAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationYAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.rotationYAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time. Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationYAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationYAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Y rotation at a time. Sample the 3d camera&#39;s Y rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationYAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationYAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.rotationYAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationYAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time. Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationZAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationZAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time. Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationZAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationZAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.rotationZAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time. Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationZAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationZAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s Z rotation at a time. Sample the 3d camera&#39;s Z rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationZAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->RotationZAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.rotationZAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationZAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information. Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>Camera3dInfo</returns>
+        public Camera3dInfo SetInitialState(Object3dConfigureRequest object3dConfigureRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object3dConfigureRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information. Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera3dInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> _SetInitialStateWithHttpInfo(Object3dConfigureRequest object3dConfigureRequest)
+        {
+            // verify the required parameter 'object3dConfigureRequest' is set
+            if (object3dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Camera3dAPI->SetInitialState");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dConfigureRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Camera3dInfo>("/runtime/Camera3d.setInitialState", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information. Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera3dInfo</returns>
+        public async System.Threading.Tasks.Task<Camera3dInfo> SetInitialStateAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera3dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object3dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the 3d camera&#39;s initial state and return its information. Update the 3d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera3dInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3dInfo>> _SetInitialStateWithHttpInfoAsync(Object3dConfigureRequest object3dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dConfigureRequest' is set
+            if (object3dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dConfigureRequest' when calling Camera3dAPI->SetInitialState");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dConfigureRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3dInfo>("/runtime/Camera3d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1040,6 +2915,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ToScreenSpace", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time. Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>Vector3Result</returns>
+        public Vector3Result WorldPositionAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _WorldPositionAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time. Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _WorldPositionAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->WorldPositionAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Vector3Result>("/runtime/Camera3d.worldPositionAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldPositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time. Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> WorldPositionAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _WorldPositionAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world position at a time. Sample the 3d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _WorldPositionAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->WorldPositionAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/runtime/Camera3d.worldPositionAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldPositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time. Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult WorldRotationAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _WorldRotationAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time. Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _WorldRotationAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->WorldRotationAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.worldRotationAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldRotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time. Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _WorldRotationAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s world rotation at a time. Sample the 3d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _WorldRotationAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->WorldRotationAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.worldRotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldRotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time. Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ZDepthAt(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ZDepthAtWithHttpInfo(camera3dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time. Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ZDepthAtWithHttpInfo(Camera3dTimeRequest camera3dTimeRequest)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->ZDepthAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera3d.zDepthAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ZDepthAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time. Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ZDepthAtAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ZDepthAtWithHttpInfoAsync(camera3dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 3d camera&#39;s depth at a time. Sample the 3d camera&#39;s depth at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera3dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ZDepthAtWithHttpInfoAsync(Camera3dTimeRequest camera3dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera3dTimeRequest' is set
+            if (camera3dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dTimeRequest' when calling Camera3dAPI->ZDepthAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera3dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera3d.zDepthAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ZDepthAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

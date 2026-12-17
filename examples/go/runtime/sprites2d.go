@@ -13,98 +13,95 @@ import (
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
 
-	client, err := clientkit.New()
+	scene, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
+	defer scene.Close()
 
-	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
-	if err != nil {
-		panic(err)
-	}
-	defer sb.Close()
+	scene2d := osbClientRuntime.NewScene2d()
+	defer scene2d.Close()
 
-	_ = sb
-	sprite2d, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	centre := osb.OSBORIGIN_CENTRE
+	sprite2d, _, err := scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
-		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
+		Origin:      &centre,
 	})
 	if err != nil {
 		panic(err)
 	}
-	triangle2d, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{
+	topLeft := osb.OSBORIGIN_TOP_LEFT
+	triangle2d, _, err := scene2d.CreateTriangle(ctx, options.Triangle2dCreateOptions{
 		TexturePath: "sb/tri.png",
-		Origin:      shared.Ptr(osb.OSBORIGIN_TOP_LEFT),
+		Origin:      &topLeft,
 		BitmapSize:  []float64{100, 100},
 	})
 	if err != nil {
 		panic(err)
 	}
-	line2d, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{
+	left := osb.OSBORIGIN_CENTRE_LEFT
+	line2d, _, err := scene2d.CreateLine(ctx, options.Line2dCreateOptions{
 		TexturePath: "sb/line.png",
-		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE_LEFT),
+		Origin:      &left,
 		BitmapSize:  []float64{100, 100},
 	})
 	if err != nil {
 		panic(err)
 	}
-	mesh2d, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{
-		TexturePath: shared.Ptr("sb/mesh.png"),
-		Origin:      shared.Ptr(osb.OSBORIGIN_TOP_LEFT),
+	meshPath := "sb/mesh.png"
+	mesh2d, _, err := scene2d.CreateMesh(ctx, options.Mesh2dCreateOptions{
+		TexturePath: &meshPath,
+		Origin:      &topLeft,
 		BitmapSize:  []float64{100, 100},
 	})
 	if err != nil {
 		panic(err)
 	}
 
-	node2d, _, err := client.Node2d.Create(ctx, options.Node2dCreateOptions{
-		Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND),
-		Name:  shared.Ptr("root"),
+	layer := osb.OSBLAYER_FOREGROUND
+	rootName := "root"
+	node2d, _, err := scene2d.CreateNode(ctx, options.Node2dCreateOptions{
+		Layer: &layer,
+		Name:  &rootName,
 	})
 	if err != nil {
 		panic(err)
 	}
-	node2dWithChild, _, err := client.Node2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: osb.Node2dAsNode2dChild(sprite2d),
-		Node:  *node2d,
+
+	spriteModel := shared.AsModel[osb.Node2d](sprite2d.Value())
+	triangleModel := shared.AsModel[osb.Node2d](triangle2d.Value())
+	lineModel := shared.AsModel[osb.Node2d](line2d.Value())
+	meshModel := shared.AsModel[osb.Node2d](mesh2d.Value())
+
+	root := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](node2d.Value()))
+	defer root.Close()
+	withChild, _, err := root.AddChild(ctx, options.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(&spriteModel),
 	})
 	if err != nil {
 		panic(err)
 	}
-	node2dRange, _, err := client.Node2d.TimeRange(ctx, options.Node2dTimeRangeOptions{
-		Node: *node2dWithChild,
-	})
+	node2dRange, _, err := withChild.TimeRange(ctx)
 	if err != nil {
 		panic(err)
 	}
-	object2dWithChild, _, err := client.Object2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: osb.Node2dAsNode2dChild(sprite2d),
-		Node:  *node2d,
-	})
-	if err != nil {
-		panic(err)
-	}
-	object2dState, _, err := client.Object2d.StateAt(ctx, options.Object2dStateOptions{
-		Node: *object2dWithChild,
-		Time: 0,
-	})
+	object2dState, _, err := withChild.StateAt(ctx, options.Object2dStateOptions{Time: 0})
 	if err != nil {
 		panic(err)
 	}
 
 	shared.Print(map[string]any{
 		"created": map[string]any{
-			"sprite":   sprite2d.Sprite.IsSet(),
-			"triangle": triangle2d.Triangle.IsSet(),
-			"line":     line2d.Line.IsSet(),
-			"mesh":     mesh2d.Mesh.IsSet(),
+			"sprite":   spriteModel.Sprite.IsSet(),
+			"triangle": triangleModel.Triangle.IsSet(),
+			"line":     lineModel.Line.IsSet(),
+			"mesh":     meshModel.Mesh.IsSet(),
 		},
 		"node2dRange":   node2dRange,
 		"object2dState": object2dState,

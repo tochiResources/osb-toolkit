@@ -18,29 +18,29 @@ import (
 
 // ParameterValue - A parameter command's numeric payload.
 type ParameterValue struct {
-	ParameterValueOneOf  *ParameterValueOneOf
-	ParameterValueOneOf1 *ParameterValueOneOf1
-	ParameterValueOneOf2 *ParameterValueOneOf2
+	ParameterValueAdditive       *ParameterValueAdditive
+	ParameterValueFlipHorizontal *ParameterValueFlipHorizontal
+	ParameterValueFlipVertical   *ParameterValueFlipVertical
 }
 
-// ParameterValueOneOfAsParameterValue is a convenience function that returns ParameterValueOneOf wrapped in ParameterValue
-func ParameterValueOneOfAsParameterValue(v *ParameterValueOneOf) ParameterValue {
+// ParameterValueAdditiveAsParameterValue is a convenience function that returns ParameterValueAdditive wrapped in ParameterValue
+func ParameterValueAdditiveAsParameterValue(v *ParameterValueAdditive) ParameterValue {
 	return ParameterValue{
-		ParameterValueOneOf: v,
+		ParameterValueAdditive: v,
 	}
 }
 
-// ParameterValueOneOf1AsParameterValue is a convenience function that returns ParameterValueOneOf1 wrapped in ParameterValue
-func ParameterValueOneOf1AsParameterValue(v *ParameterValueOneOf1) ParameterValue {
+// ParameterValueFlipHorizontalAsParameterValue is a convenience function that returns ParameterValueFlipHorizontal wrapped in ParameterValue
+func ParameterValueFlipHorizontalAsParameterValue(v *ParameterValueFlipHorizontal) ParameterValue {
 	return ParameterValue{
-		ParameterValueOneOf1: v,
+		ParameterValueFlipHorizontal: v,
 	}
 }
 
-// ParameterValueOneOf2AsParameterValue is a convenience function that returns ParameterValueOneOf2 wrapped in ParameterValue
-func ParameterValueOneOf2AsParameterValue(v *ParameterValueOneOf2) ParameterValue {
+// ParameterValueFlipVerticalAsParameterValue is a convenience function that returns ParameterValueFlipVertical wrapped in ParameterValue
+func ParameterValueFlipVerticalAsParameterValue(v *ParameterValueFlipVertical) ParameterValue {
 	return ParameterValue{
-		ParameterValueOneOf2: v,
+		ParameterValueFlipVertical: v,
 	}
 }
 
@@ -48,62 +48,62 @@ func ParameterValueOneOf2AsParameterValue(v *ParameterValueOneOf2) ParameterValu
 func (dst *ParameterValue) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into ParameterValueOneOf
-	err = newStrictDecoder(data).Decode(&dst.ParameterValueOneOf)
+	// try to unmarshal data into ParameterValueAdditive
+	err = newStrictDecoder(data).Decode(&dst.ParameterValueAdditive)
 	if err == nil {
-		jsonParameterValueOneOf, _ := json.Marshal(dst.ParameterValueOneOf)
-		if string(jsonParameterValueOneOf) == "{}" { // empty struct
-			dst.ParameterValueOneOf = nil
+		jsonParameterValueAdditive, _ := json.Marshal(dst.ParameterValueAdditive)
+		if string(jsonParameterValueAdditive) == "{}" { // empty struct
+			dst.ParameterValueAdditive = nil
 		} else {
-			if err = validator.Validate(dst.ParameterValueOneOf); err != nil {
-				dst.ParameterValueOneOf = nil
+			if err = validator.Validate(dst.ParameterValueAdditive); err != nil {
+				dst.ParameterValueAdditive = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.ParameterValueOneOf = nil
+		dst.ParameterValueAdditive = nil
 	}
 
-	// try to unmarshal data into ParameterValueOneOf1
-	err = newStrictDecoder(data).Decode(&dst.ParameterValueOneOf1)
+	// try to unmarshal data into ParameterValueFlipHorizontal
+	err = newStrictDecoder(data).Decode(&dst.ParameterValueFlipHorizontal)
 	if err == nil {
-		jsonParameterValueOneOf1, _ := json.Marshal(dst.ParameterValueOneOf1)
-		if string(jsonParameterValueOneOf1) == "{}" { // empty struct
-			dst.ParameterValueOneOf1 = nil
+		jsonParameterValueFlipHorizontal, _ := json.Marshal(dst.ParameterValueFlipHorizontal)
+		if string(jsonParameterValueFlipHorizontal) == "{}" { // empty struct
+			dst.ParameterValueFlipHorizontal = nil
 		} else {
-			if err = validator.Validate(dst.ParameterValueOneOf1); err != nil {
-				dst.ParameterValueOneOf1 = nil
+			if err = validator.Validate(dst.ParameterValueFlipHorizontal); err != nil {
+				dst.ParameterValueFlipHorizontal = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.ParameterValueOneOf1 = nil
+		dst.ParameterValueFlipHorizontal = nil
 	}
 
-	// try to unmarshal data into ParameterValueOneOf2
-	err = newStrictDecoder(data).Decode(&dst.ParameterValueOneOf2)
+	// try to unmarshal data into ParameterValueFlipVertical
+	err = newStrictDecoder(data).Decode(&dst.ParameterValueFlipVertical)
 	if err == nil {
-		jsonParameterValueOneOf2, _ := json.Marshal(dst.ParameterValueOneOf2)
-		if string(jsonParameterValueOneOf2) == "{}" { // empty struct
-			dst.ParameterValueOneOf2 = nil
+		jsonParameterValueFlipVertical, _ := json.Marshal(dst.ParameterValueFlipVertical)
+		if string(jsonParameterValueFlipVertical) == "{}" { // empty struct
+			dst.ParameterValueFlipVertical = nil
 		} else {
-			if err = validator.Validate(dst.ParameterValueOneOf2); err != nil {
-				dst.ParameterValueOneOf2 = nil
+			if err = validator.Validate(dst.ParameterValueFlipVertical); err != nil {
+				dst.ParameterValueFlipVertical = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.ParameterValueOneOf2 = nil
+		dst.ParameterValueFlipVertical = nil
 	}
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.ParameterValueOneOf = nil
-		dst.ParameterValueOneOf1 = nil
-		dst.ParameterValueOneOf2 = nil
+		dst.ParameterValueAdditive = nil
+		dst.ParameterValueFlipHorizontal = nil
+		dst.ParameterValueFlipVertical = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(ParameterValue)")
 	} else if match == 1 {
@@ -119,16 +119,16 @@ func (dst *ParameterValue) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src ParameterValue) MarshalJSON() ([]byte, error) {
-	if src.ParameterValueOneOf != nil {
-		return json.Marshal(&src.ParameterValueOneOf)
+	if src.ParameterValueAdditive != nil {
+		return json.Marshal(&src.ParameterValueAdditive)
 	}
 
-	if src.ParameterValueOneOf1 != nil {
-		return json.Marshal(&src.ParameterValueOneOf1)
+	if src.ParameterValueFlipHorizontal != nil {
+		return json.Marshal(&src.ParameterValueFlipHorizontal)
 	}
 
-	if src.ParameterValueOneOf2 != nil {
-		return json.Marshal(&src.ParameterValueOneOf2)
+	if src.ParameterValueFlipVertical != nil {
+		return json.Marshal(&src.ParameterValueFlipVertical)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -139,16 +139,16 @@ func (obj *ParameterValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
-	if obj.ParameterValueOneOf != nil {
-		return obj.ParameterValueOneOf
+	if obj.ParameterValueAdditive != nil {
+		return obj.ParameterValueAdditive
 	}
 
-	if obj.ParameterValueOneOf1 != nil {
-		return obj.ParameterValueOneOf1
+	if obj.ParameterValueFlipHorizontal != nil {
+		return obj.ParameterValueFlipHorizontal
 	}
 
-	if obj.ParameterValueOneOf2 != nil {
-		return obj.ParameterValueOneOf2
+	if obj.ParameterValueFlipVertical != nil {
+		return obj.ParameterValueFlipVertical
 	}
 
 	// all schemas are nil
@@ -157,16 +157,16 @@ func (obj *ParameterValue) GetActualInstance() interface{} {
 
 // Get the actual instance value
 func (obj ParameterValue) GetActualInstanceValue() interface{} {
-	if obj.ParameterValueOneOf != nil {
-		return *obj.ParameterValueOneOf
+	if obj.ParameterValueAdditive != nil {
+		return *obj.ParameterValueAdditive
 	}
 
-	if obj.ParameterValueOneOf1 != nil {
-		return *obj.ParameterValueOneOf1
+	if obj.ParameterValueFlipHorizontal != nil {
+		return *obj.ParameterValueFlipHorizontal
 	}
 
-	if obj.ParameterValueOneOf2 != nil {
-		return *obj.ParameterValueOneOf2
+	if obj.ParameterValueFlipVertical != nil {
+		return *obj.ParameterValueFlipVertical
 	}
 
 	// all schemas are nil

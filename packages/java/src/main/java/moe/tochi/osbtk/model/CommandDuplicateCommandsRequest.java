@@ -254,7 +254,7 @@ public class CommandDuplicateCommandsRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandDuplicateCommandsRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandDuplicateCommandsRequest.class) {
          return null; // this class only serializes 'CommandDuplicateCommandsRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

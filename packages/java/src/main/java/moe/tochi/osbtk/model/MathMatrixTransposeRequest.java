@@ -171,7 +171,7 @@ public class MathMatrixTransposeRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixTransposeRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixTransposeRequest.class) {
          return null; // this class only serializes 'MathMatrixTransposeRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

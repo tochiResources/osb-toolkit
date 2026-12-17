@@ -1,12 +1,12 @@
 export { Color } from './color/Color';
 export { Command } from './command/Command';
-export { Core } from './core/Core';
 export { Curve } from './curve/Curve';
 export { Easing } from './easing/Easing';
+export { Engine } from './core/Engine';
 export { Keyframe } from './keyframe/Keyframe';
 export { Math } from './core/Math';
-export { Origin } from './core/Origin';
-export { OsuPlayfield } from './core/OsuPlayfield';
+export { Origin } from './storyboarding/Origin';
+export { OsuPlayfield } from './storyboarding/OsuPlayfield';
 export { Parsing } from './parsing/Parsing';
-export { StoryboardField } from './core/StoryboardField';
+export { StoryboardField } from './storyboarding/StoryboardField';
 export { Timeline } from './timeline/Timeline';

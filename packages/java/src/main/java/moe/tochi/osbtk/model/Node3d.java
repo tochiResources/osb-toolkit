@@ -218,6 +218,11 @@ public class Node3d {
   @javax.annotation.Nullable
   private List<Keyframe1> opacity = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_ORIENTATION = "orientation";
+  @SerializedName(SERIALIZED_NAME_ORIENTATION)
+  @javax.annotation.Nullable
+  private List<Keyframe4> orientation = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_ORIENTED_CAPS = "orientedCaps";
   @SerializedName(SERIALIZED_NAME_ORIENTED_CAPS)
   @javax.annotation.Nullable
@@ -252,11 +257,6 @@ public class Node3d {
   @SerializedName(SERIALIZED_NAME_ROTATION_MODE)
   @javax.annotation.Nullable
   private LegacyAxis rotationMode;
-
-  public static final String SERIALIZED_NAME_ROTATION_QUATERNION = "rotationQuaternion";
-  @SerializedName(SERIALIZED_NAME_ROTATION_QUATERNION)
-  @javax.annotation.Nullable
-  private List<Keyframe4> rotationQuaternion = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_ROTATION_X = "rotationX";
   @SerializedName(SERIALIZED_NAME_ROTATION_X)
@@ -991,6 +991,33 @@ public class Node3d {
   }
 
 
+  public Node3d orientation(@javax.annotation.Nullable List<Keyframe4> orientation) {
+    this.orientation = orientation;
+    return this;
+  }
+
+  public Node3d addOrientationItem(Keyframe4 orientationItem) {
+    if (this.orientation == null) {
+      this.orientation = new ArrayList<>();
+    }
+    this.orientation.add(orientationItem);
+    return this;
+  }
+
+  /**
+   * Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty).
+   * @return orientation
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getOrientation() {
+    return orientation;
+  }
+
+  public void setOrientation(@javax.annotation.Nullable List<Keyframe4> orientation) {
+    this.orientation = orientation;
+  }
+
+
   public Node3d orientedCaps(@javax.annotation.Nullable Boolean orientedCaps) {
     this.orientedCaps = orientedCaps;
     return this;
@@ -1154,33 +1181,6 @@ public class Node3d {
 
   public void setRotationMode(@javax.annotation.Nullable LegacyAxis rotationMode) {
     this.rotationMode = rotationMode;
-  }
-
-
-  public Node3d rotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
-    this.rotationQuaternion = rotationQuaternion;
-    return this;
-  }
-
-  public Node3d addRotationQuaternionItem(Keyframe4 rotationQuaternionItem) {
-    if (this.rotationQuaternion == null) {
-      this.rotationQuaternion = new ArrayList<>();
-    }
-    this.rotationQuaternion.add(rotationQuaternionItem);
-    return this;
-  }
-
-  /**
-   * Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty).
-   * @return rotationQuaternion
-   */
-  @javax.annotation.Nullable
-  public List<Keyframe4> getRotationQuaternion() {
-    return rotationQuaternion;
-  }
-
-  public void setRotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
-    this.rotationQuaternion = rotationQuaternion;
   }
 
 
@@ -1673,6 +1673,7 @@ public class Node3d {
         Objects.equals(this.materials, node3d.materials) &&
         Objects.equals(this.name, node3d.name) &&
         Objects.equals(this.opacity, node3d.opacity) &&
+        Objects.equals(this.orientation, node3d.orientation) &&
         Objects.equals(this.orientedCaps, node3d.orientedCaps) &&
         Objects.equals(this.origin, node3d.origin) &&
         Objects.equals(this.pivot, node3d.pivot) &&
@@ -1680,7 +1681,6 @@ public class Node3d {
         Objects.equals(this.position, node3d.position) &&
         Objects.equals(this.rotation, node3d.rotation) &&
         Objects.equals(this.rotationMode, node3d.rotationMode) &&
-        Objects.equals(this.rotationQuaternion, node3d.rotationQuaternion) &&
         Objects.equals(this.rotationX, node3d.rotationX) &&
         Objects.equals(this.rotationY, node3d.rotationY) &&
         Objects.equals(this.rotationZ, node3d.rotationZ) &&
@@ -1708,7 +1708,7 @@ public class Node3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationQuaternion, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
+    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientation, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1752,6 +1752,7 @@ public class Node3d {
     sb.append("    materials: ").append(toIndentedString(materials)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
+    sb.append("    orientation: ").append(toIndentedString(orientation)).append("\n");
     sb.append("    orientedCaps: ").append(toIndentedString(orientedCaps)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
@@ -1759,7 +1760,6 @@ public class Node3d {
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    rotationMode: ").append(toIndentedString(rotationMode)).append("\n");
-    sb.append("    rotationQuaternion: ").append(toIndentedString(rotationQuaternion)).append("\n");
     sb.append("    rotationX: ").append(toIndentedString(rotationX)).append("\n");
     sb.append("    rotationY: ").append(toIndentedString(rotationY)).append("\n");
     sb.append("    rotationZ: ").append(toIndentedString(rotationZ)).append("\n");
@@ -1797,7 +1797,7 @@ public class Node3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientation", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
@@ -1940,6 +1940,20 @@ public class Node3d {
           };
         }
       }
+      if (jsonObj.get("orientation") != null && !jsonObj.get("orientation").isJsonNull()) {
+        JsonArray jsonArrayorientation = jsonObj.getAsJsonArray("orientation");
+        if (jsonArrayorientation != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("orientation").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `orientation` to be an array in the JSON string but got `%s`", jsonObj.get("orientation").toString()));
+          }
+
+          // validate the optional field `orientation` (array)
+          for (int i = 0; i < jsonArrayorientation.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArrayorientation.get(i));
+          };
+        }
+      }
       if (jsonObj.get("pivot") != null && !jsonObj.get("pivot").isJsonNull()) {
         JsonArray jsonArraypivot = jsonObj.getAsJsonArray("pivot");
         if (jsonArraypivot != null) {
@@ -1989,20 +2003,6 @@ public class Node3d {
       // validate the optional field `rotationMode`
       if (jsonObj.get("rotationMode") != null && !jsonObj.get("rotationMode").isJsonNull()) {
         LegacyAxis.validateJsonElement(jsonObj.get("rotationMode"));
-      }
-      if (jsonObj.get("rotationQuaternion") != null && !jsonObj.get("rotationQuaternion").isJsonNull()) {
-        JsonArray jsonArrayrotationQuaternion = jsonObj.getAsJsonArray("rotationQuaternion");
-        if (jsonArrayrotationQuaternion != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("rotationQuaternion").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationQuaternion` to be an array in the JSON string but got `%s`", jsonObj.get("rotationQuaternion").toString()));
-          }
-
-          // validate the optional field `rotationQuaternion` (array)
-          for (int i = 0; i < jsonArrayrotationQuaternion.size(); i++) {
-            Keyframe4.validateJsonElement(jsonArrayrotationQuaternion.get(i));
-          };
-        }
       }
       if (jsonObj.get("rotationX") != null && !jsonObj.get("rotationX").isJsonNull()) {
         JsonArray jsonArrayrotationX = jsonObj.getAsJsonArray("rotationX");
@@ -2179,7 +2179,7 @@ public class Node3d {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Node3d.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Node3d.class) {
          return null; // this class only serializes 'Node3d' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

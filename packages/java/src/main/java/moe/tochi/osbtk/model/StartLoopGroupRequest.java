@@ -254,7 +254,7 @@ public class StartLoopGroupRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!StartLoopGroupRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != StartLoopGroupRequest.class) {
          return null; // this class only serializes 'StartLoopGroupRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

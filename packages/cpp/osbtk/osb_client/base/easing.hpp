@@ -35,6 +35,12 @@ public:
     /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
     static double amplify_easing(double amount, std::string easing, double t);
 
+    /// Evaluate a named easing function at a normalized time in 0..1.
+    static double apply_easing(const ApplyEasingOptions& options);
+
+    /// Evaluate a named easing function at a normalized time in 0..1.
+    static double apply_easing(std::string easing, double t);
+
     /// Evaluate a cubic-bezier easing curve at normalized time t.
     static double bezier_value(const EasingBezierValueOptions& options);
 
@@ -64,6 +70,18 @@ public:
 
     /// Compose two easing functions as outer(inner(t)).
     static double compose_easing(std::string inner, std::string outer, double t);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    static double easing_value(const EasingValueOptions& options);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> static double easing_value(T&& value);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    static double easing_value(double t, std::string easing);
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    static double easing_value(double t, std::string easing, std::optional<sdk::CubicBezierEasing> cubic_bezier);
 
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
     static double mirror_easing(const EasingMirrorEasingOptions& options);

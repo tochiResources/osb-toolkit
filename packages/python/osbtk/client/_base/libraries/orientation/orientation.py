@@ -8,7 +8,7 @@ from osbtk.models.orientation.projection_context import ProjectionContext
 from osbtk.models.procedural.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.orientation.sprite_orientation import SpriteOrientation
 from osbtk.client.options import OrientationResolveOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

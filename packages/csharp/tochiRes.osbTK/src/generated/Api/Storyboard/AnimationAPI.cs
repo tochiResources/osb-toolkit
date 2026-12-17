@@ -77,8 +77,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
-        /// <returns>SpriteInfo</returns>
-        SpriteInfo Info(HandleRequest handleRequest);
+        /// <returns>AnimationInfo</returns>
+        AnimationInfo Info(HandleRequest handleRequest);
 
         /// <summary>
         /// Return the animation sprite&#39;s initial state and frame metadata.
@@ -88,7 +88,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
-        /// <returns>ApiResponse of SpriteInfo</returns>
+        /// <returns>ApiResponse of AnimationInfo</returns>
         /// <summary>
         /// Return the duration of one complete animation loop in milliseconds.
         /// </summary>
@@ -109,6 +109,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>AnimationState</returns>
+        AnimationState StateAt(SpriteTimeRequest spriteTimeRequest);
+
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of AnimationState</returns>
         /// <summary>
         /// Return the frame-numbered texture path active at the requested time.
         /// </summary>
@@ -191,8 +211,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SpriteInfo</returns>
-        System.Threading.Tasks.Task<SpriteInfo> InfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of AnimationInfo</returns>
+        System.Threading.Tasks.Task<AnimationInfo> InfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return the animation sprite&#39;s initial state and frame metadata.
@@ -203,7 +223,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SpriteInfo)</returns>
+        /// <returns>Task of ApiResponse (AnimationInfo)</returns>
         /// <summary>
         /// Return the duration of one complete animation loop in milliseconds.
         /// </summary>
@@ -226,6 +246,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AnimationState</returns>
+        System.Threading.Tasks.Task<AnimationState> StateAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the animation sprite&#39;s state at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AnimationState)</returns>
         /// <summary>
         /// Return the frame-numbered texture path active at the requested time.
         /// </summary>
@@ -700,10 +742,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
-        /// <returns>SpriteInfo</returns>
-        public SpriteInfo Info(HandleRequest handleRequest)
+        /// <returns>AnimationInfo</returns>
+        public AnimationInfo Info(HandleRequest handleRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SpriteInfo> localVarResponse = _InfoWithHttpInfo(handleRequest);
+            tochiRes.osbTK.Client.ApiResponse<AnimationInfo> localVarResponse = _InfoWithHttpInfo(handleRequest);
             return localVarResponse.Data;
         }
 
@@ -712,8 +754,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
-        /// <returns>ApiResponse of SpriteInfo</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SpriteInfo> _InfoWithHttpInfo(HandleRequest handleRequest)
+        /// <returns>ApiResponse of AnimationInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AnimationInfo> _InfoWithHttpInfo(HandleRequest handleRequest)
         {
             // verify the required parameter 'handleRequest' is set
             if (handleRequest == null)
@@ -740,7 +782,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SpriteInfo>("/runtime/Animation.info", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<AnimationInfo>("/runtime/Animation.info", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -757,10 +799,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SpriteInfo</returns>
-        public async System.Threading.Tasks.Task<SpriteInfo> InfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of AnimationInfo</returns>
+        public async System.Threading.Tasks.Task<AnimationInfo> InfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SpriteInfo> localVarResponse = await _InfoWithHttpInfoAsync(handleRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<AnimationInfo> localVarResponse = await _InfoWithHttpInfoAsync(handleRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -770,8 +812,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SpriteInfo)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SpriteInfo>> _InfoWithHttpInfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (AnimationInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AnimationInfo>> _InfoWithHttpInfoAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'handleRequest' is set
             if (handleRequest == null)
@@ -801,7 +843,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SpriteInfo>("/runtime/Animation.info", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AnimationInfo>("/runtime/Animation.info", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -923,6 +965,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("LoopDuration", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time. Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>AnimationState</returns>
+        public AnimationState StateAt(SpriteTimeRequest spriteTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AnimationState> localVarResponse = _StateAtWithHttpInfo(spriteTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time. Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <returns>ApiResponse of AnimationState</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<AnimationState> _StateAtWithHttpInfo(SpriteTimeRequest spriteTimeRequest)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling AnimationAPI->StateAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<AnimationState>("/runtime/Animation.stateAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("StateAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time. Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of AnimationState</returns>
+        public async System.Threading.Tasks.Task<AnimationState> StateAtAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<AnimationState> localVarResponse = await _StateAtWithHttpInfoAsync(spriteTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the animation sprite&#39;s state at a time. Sample the animation sprite&#39;s state at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="spriteTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (AnimationState)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<AnimationState>> _StateAtWithHttpInfoAsync(SpriteTimeRequest spriteTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'spriteTimeRequest' is set
+            if (spriteTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'spriteTimeRequest' when calling AnimationAPI->StateAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = spriteTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<AnimationState>("/runtime/Animation.stateAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("StateAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

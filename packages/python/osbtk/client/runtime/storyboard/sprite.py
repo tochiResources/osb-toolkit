@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.sprite import Sprite as SpriteBase
 
 

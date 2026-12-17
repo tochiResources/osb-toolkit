@@ -171,7 +171,7 @@ public class TimelineFlushRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineFlushRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineFlushRequest.class) {
          return null; // this class only serializes 'TimelineFlushRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

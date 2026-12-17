@@ -606,6 +606,10 @@ public class SpriteInfo {
 
 
 
+  public void setIndex(Integer index) {
+    this.index = index;
+  }
+
   @Override
   public boolean equals(Object o) {
     if (this == o) {
@@ -755,7 +759,7 @@ public class SpriteInfo {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SpriteInfo.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SpriteInfo.class) {
          return null; // this class only serializes 'SpriteInfo' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

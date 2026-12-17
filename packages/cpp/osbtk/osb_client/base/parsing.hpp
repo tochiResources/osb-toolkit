@@ -38,6 +38,24 @@ public:
     /// Extract an .osz archive into a directory and return its manifest.
     static Json import_osz(std::string output_dir, std::string path);
 
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    static Json parse_gltf(const ParseBytesOptions& options);
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_gltf(T&& value);
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    static Json parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    static Json parse_obj(const ParseObjOptions& options);
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_obj(T&& value);
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    static Json parse_obj(std::string text, std::optional<ObjParseOptions> parse_options);
+
     /// Parse .osb storyboard text into a sprite-count summary.
     static Json parse_osb(const TextRequestOptions& options);
 
@@ -55,6 +73,15 @@ public:
 
     /// Parse a .osu beatmap file into the typed beatmap model.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static sdk::Beatmap parse_osu_file(T&& value);
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    static Json parse_stl(const ParseBytesOptions& options);
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_stl(T&& value);
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    static Json parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
 
     /// Simplify a polyline with Douglas-Peucker tolerance.
     static sdk::PointList simplify(const SimplifyOptions& options);

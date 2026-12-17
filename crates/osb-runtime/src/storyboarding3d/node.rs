@@ -303,7 +303,7 @@ pub struct Node3d {
     pub rotation_z: KeyframedValue<f64>,
     /// Optional quaternion rotation channel (`[x, y, z, w]`); when non-empty it
     /// replaces the Euler/per-axis rotation for the local transform.
-    pub rotation_quaternion: KeyframedValue<Quaternion>,
+    pub orientation: KeyframedValue<Quaternion>,
     pub color: KeyframedValue<Color4>,
     pub opacity: KeyframedValue<f64>,
     /// Child ordering strategy (`Default` keeps insertion order).
@@ -346,7 +346,7 @@ impl Default for Node3d {
             rotation_x: KeyframedValue::new(),
             rotation_y: KeyframedValue::new(),
             rotation_z: KeyframedValue::new(),
-            rotation_quaternion: KeyframedValue::new(),
+            orientation: KeyframedValue::new(),
             color: KeyframedValue::new(),
             opacity: KeyframedValue::new(),
             sorter_type: SorterType::Default,
@@ -407,10 +407,10 @@ impl Node3d {
 
     /// The node's rotation quaternion at `time` (from the quaternion channel
     /// when present, otherwise from the Euler/per-axis channels).
-    pub fn rotation_quaternion_at(&self, time: f64) -> Quaternion {
-        if !self.rotation_quaternion.is_empty() {
+    pub fn orientation_at(&self, time: f64) -> Quaternion {
+        if !self.orientation.is_empty() {
             return self
-                .rotation_quaternion
+                .orientation
                 .value_at(time)
                 .unwrap_or(Quaternion::IDENTITY);
         }
@@ -425,7 +425,7 @@ impl Node3d {
         let position = self.position.value_at(time).unwrap_or(Vec3::ZERO);
         let pivot = self.pivot_at(time);
         let base = Matrix4::translation(position)
-            .mul(&self.rotation_quaternion_at(time).to_matrix())
+            .mul(&self.orientation_at(time).to_matrix())
             .mul(&Matrix4::scale(scale))
             .mul(&Matrix4::translation(-pivot));
         match &self.timeline {
@@ -1317,7 +1317,7 @@ mod tests {
         assert!((rotation.y).abs() < 1e-9);
         assert!((rotation.z).abs() < 1e-9);
 
-        node.rotation_quaternion.add(
+        node.orientation.add(
             0.0,
             Quaternion::from_euler_angles(0.0, 0.0, std::f64::consts::FRAC_PI_2),
         );

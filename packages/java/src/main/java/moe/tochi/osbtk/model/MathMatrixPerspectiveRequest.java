@@ -252,7 +252,7 @@ public class MathMatrixPerspectiveRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixPerspectiveRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixPerspectiveRequest.class) {
          return null; // this class only serializes 'MathMatrixPerspectiveRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

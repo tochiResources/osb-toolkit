@@ -41,20 +41,20 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from '../keyframe/Keyframe1';
-import type { TransformTimeline3d } from './TransformTimeline3d';
+import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
 import {
     TransformTimeline3dFromJSON,
     TransformTimeline3dFromJSONTyped,
     TransformTimeline3dToJSON,
     TransformTimeline3dToJSONTyped,
-} from './TransformTimeline3d';
-import type { Node3d } from './Node3d';
+} from '../storyboard/TransformTimeline3d';
+import type { Node3d } from '../storyboard/Node3d';
 import {
     Node3dFromJSON,
     Node3dFromJSONTyped,
     Node3dToJSON,
     Node3dToJSONTyped,
-} from './Node3d';
+} from '../storyboard/Node3d';
 
 /**
  * A keyframed 3D camera node (perspective or orthographic). Cameras extend

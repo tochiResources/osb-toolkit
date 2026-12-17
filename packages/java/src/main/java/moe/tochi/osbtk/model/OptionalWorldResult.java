@@ -169,7 +169,7 @@ public class OptionalWorldResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!OptionalWorldResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != OptionalWorldResult.class) {
          return null; // this class only serializes 'OptionalWorldResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

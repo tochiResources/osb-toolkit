@@ -201,7 +201,7 @@ public class MathMatrixMultiplyRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixMultiplyRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixMultiplyRequest.class) {
          return null; // this class only serializes 'MathMatrixMultiplyRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

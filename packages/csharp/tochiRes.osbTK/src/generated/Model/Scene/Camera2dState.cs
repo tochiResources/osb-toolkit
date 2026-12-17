@@ -29,72 +29,26 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A sampled 2D camera state.
+    /// Sampled state of a 2D camera.
     /// </summary>
     [DataContract(Name = "Camera2dState")]
-    public partial class Camera2dState : IValidatableObject
+    public partial class Camera2dState : Node2dState, IValidatableObject
     {
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Camera2dState" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected Camera2dState() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Camera2dState" /> class.
-        /// </summary>
-        /// <param name="anchor">Sampled anchor. (required).</param>
-        /// <param name="position">Sampled camera position. (required).</param>
-        /// <param name="rotation">Sampled roll. (required).</param>
-        /// <param name="zoom">Sampled zoom. (required).</param>
-        public Camera2dState(Vector2 anchor = default, Vector2 position = default, double rotation = default, Vector2 zoom = default)
+        /// <param name="zoom">Sampled zoom..</param>
+        public Camera2dState(Vector2 zoom = default)
         {
-            // to ensure "anchor" is required (not null)
-            if (anchor == null)
-            {
-                throw new ArgumentNullException("anchor is a required property for Camera2dState and cannot be null");
-            }
-            this.Anchor = anchor;
-            // to ensure "position" is required (not null)
-            if (position == null)
-            {
-                throw new ArgumentNullException("position is a required property for Camera2dState and cannot be null");
-            }
-            this.Position = position;
-            this.Rotation = rotation;
-            // to ensure "zoom" is required (not null)
-            if (zoom == null)
-            {
-                throw new ArgumentNullException("zoom is a required property for Camera2dState and cannot be null");
-            }
             this.Zoom = zoom;
         }
-
-        /// <summary>
-        /// Sampled anchor.
-        /// </summary>
-        /// <value>Sampled anchor.</value>
-        [DataMember(Name = "anchor", IsRequired = true, EmitDefaultValue = true)]
-        public Vector2 Anchor { get; set; }
-
-        /// <summary>
-        /// Sampled camera position.
-        /// </summary>
-        /// <value>Sampled camera position.</value>
-        [DataMember(Name = "position", IsRequired = true, EmitDefaultValue = true)]
-        public Vector2 Position { get; set; }
-
-        /// <summary>
-        /// Sampled roll.
-        /// </summary>
-        /// <value>Sampled roll.</value>
-        [DataMember(Name = "rotation", IsRequired = true, EmitDefaultValue = true)]
-        public double Rotation { get; set; }
 
         /// <summary>
         /// Sampled zoom.
         /// </summary>
         /// <value>Sampled zoom.</value>
-        [DataMember(Name = "zoom", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "zoom", EmitDefaultValue = false)]
         public Vector2 Zoom { get; set; }
 
         /// <summary>
@@ -106,8 +60,22 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Camera2dState {\n");
             sb.Append("  Anchor: ").Append(Anchor).Append("\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
+            sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
+            sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
+            sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
+            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
+            sb.Append("  Scale: ").Append(Scale).Append("\n");
+            sb.Append("  Origin: ").Append(Origin).Append("\n");
+            sb.Append("  WorldAnchor: ").Append(WorldAnchor).Append("\n");
+            sb.Append("  WorldColor: ").Append(WorldColor).Append("\n");
+            sb.Append("  WorldOpacity: ").Append(WorldOpacity).Append("\n");
+            sb.Append("  WorldPosition: ").Append(WorldPosition).Append("\n");
+            sb.Append("  WorldRotation: ").Append(WorldRotation).Append("\n");
+            sb.Append("  WorldScale: ").Append(WorldScale).Append("\n");
             sb.Append("  Zoom: ").Append(Zoom).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
@@ -117,7 +85,7 @@ namespace tochiRes.osbTK.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public virtual string ToJson()
+        public override string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -129,6 +97,18 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // DofLevel (int) minimum
+            if (this.DofLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for DofLevel, must be a value greater than or equal to 0.", new [] { "DofLevel" });
+            }
+
+            // LodLevel (int) minimum
+            if (this.LodLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LodLevel, must be a value greater than or equal to 0.", new [] { "LodLevel" });
+            }
+
             yield break;
         }
     }

@@ -3,34 +3,48 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/scene3d.ts
 
-import { Camera3d, client } from '@tochii/osb-sdk-js';
+import { Generator, Object3d, OsbLayer, Scene3d } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const node = await client.scene3d.createNode({ layer: 'Foreground', name: 'root3d' });
-  const sprite = await client.scene3d.createSprite({
-    texturePath: 'sb/dot3d.png',
-    origin: 4,
-  });
-  const line = await client.scene3d.createLine({ texturePath: 'sb/line3d.png' });
-  const triangle = await client.scene3d.createTriangle({ texturePath: 'sb/tri3d.png' });
-  const mesh = await client.scene3d.createMesh({ name: 'mesh3d' });
-  const camera = await Camera3d.create();
-  camera.position = [{ time: 0, value: [0, 0, 5] }];
+  const generator = new Generator();
+  const sceneClient = new Scene3d();
+  try {
+    const node = await sceneClient.createNode({
+      layer: OsbLayer.Foreground,
+      name: 'root3d',
+    });
+    const sprite = await sceneClient.createSprite({
+      texturePath: 'sb/dot3d.png',
+      origin: 4,
+    });
+    const line = await sceneClient.createLine({ texturePath: 'sb/line3d.png' });
+    const triangle = await sceneClient.createTriangle({ texturePath: 'sb/tri3d.png' });
+    const mesh = await sceneClient.createMesh({ name: 'mesh3d' });
 
-  let scene = await client.scene3d.addChild({
-    child: sprite,
-    scene: { nodes: [node] },
-  });
-  scene = await client.scene3d.addChild({ child: line, scene });
-  scene = await client.scene3d.addChild({ child: triangle, scene });
-  const complete = await client.scene3d.addChild({ child: mesh, scene });
-  let world = await client.world.create({ name: 'scene3d-world' });
-  world = await client.world.addScene({ world, scene: { scene3d: complete } });
-  world = await client.world.addCamera({ world, camera: { camera3d: camera } });
-  const baked = await client.world.generate({ world, options: { endTime: 0 } });
-  const range = await client.scene3d.timeRange(complete);
+    const rootObject = new Object3d({ children: [node.value] } as never);
+    let withChildren = await rootObject.addChild(sprite.value as never);
+    withChildren = await withChildren.addChild(line.value as never);
+    withChildren = await withChildren.addChild(triangle.value as never);
+    withChildren = await withChildren.addChild(mesh.value as never);
+    rootObject.dispose();
+    const nodes = (withChildren.value as never as { children?: unknown[] }).children ?? [];
+    const scene = {
+      nodes,
+      options: { endTime: 100 },
+    };
+    const bound = new Scene3d(scene as never);
+    const range = await bound.timeRange();
+    bound.dispose();
+    const baked = await generator.generateScene({ scene3d: scene } as never);
 
-  console.log({ sprites: baked.layers.length, range });
+    console.log({
+      sprites: baked.layers.reduce((count, layer) => count + layer.sprites.length, 0),
+      range,
+    });
+  } finally {
+    sceneClient.dispose();
+    generator.dispose();
+  }
 }
 
 await main();

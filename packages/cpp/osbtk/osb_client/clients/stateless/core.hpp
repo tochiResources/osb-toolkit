@@ -8,16 +8,16 @@
 
 namespace osbtk::osb_client {
 
-/// The abstract stateless osb_client `Core` client. Call its static methods directly; it cannot be initialized explicitly.
-class Core : public detail::CoreBase {
+/// The abstract stateless osb_client `Engine` client. Call its static methods directly; it cannot be initialized explicitly.
+class Engine : public detail::EngineBase {
 public:
     /// Pure virtual destructor so the stateless client cannot be instantiated.
-    virtual ~Core() = 0;
+    virtual ~Engine() = 0;
 protected:
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
-inline Core::~Core() = default;
+inline Engine::~Engine() = default;
 
 /// The abstract stateless osb_client `Math` client. Call its static methods directly; it cannot be initialized explicitly.
 class Math : public detail::MathBase {
@@ -29,39 +29,6 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline Math::~Math() = default;
-
-/// The abstract stateless osb_client `Origin` client. Call its static methods directly; it cannot be initialized explicitly.
-class Origin : public detail::OriginBase {
-public:
-    /// Pure virtual destructor so the stateless client cannot be instantiated.
-    virtual ~Origin() = 0;
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Origin::~Origin() = default;
-
-/// The abstract stateless osb_client `StoryboardField` client. Call its static methods directly; it cannot be initialized explicitly.
-class StoryboardField : public detail::StoryboardFieldBase {
-public:
-    /// Pure virtual destructor so the stateless client cannot be instantiated.
-    virtual ~StoryboardField() = 0;
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline StoryboardField::~StoryboardField() = default;
-
-/// The abstract stateless osb_client `OsuPlayfield` client. Call its static methods directly; it cannot be initialized explicitly.
-class OsuPlayfield : public detail::OsuPlayfieldBase {
-public:
-    /// Pure virtual destructor so the stateless client cannot be instantiated.
-    virtual ~OsuPlayfield() = 0;
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline OsuPlayfield::~OsuPlayfield() = default;
 
 /// The abstract stateless osb_client `Helpers` client. Call its static methods directly; it cannot be initialized explicitly.
 class Helpers : public detail::HelpersBase {

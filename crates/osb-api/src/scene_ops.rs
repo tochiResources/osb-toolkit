@@ -7,7 +7,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::enums::{OsbLayer, OsbOrigin};
-use crate::math::{Color4, Matrix4, Vector2, Vector3};
+use crate::math::{Matrix4, Vector3};
 use crate::storyboarding2d::{Camera2d, Node2d, Node2dChild, Scene2d};
 use crate::storyboarding3d::{Camera3d, Node3d, Node3dChild, Scene3d};
 
@@ -104,6 +104,15 @@ pub struct Sprite3dCreateRequest {
     /// Whether the sprite composites additively.
     #[serde(default)]
     pub additive: Option<bool>,
+    /// Optional animation frame count.
+    #[serde(default)]
+    pub frames: Option<i32>,
+    /// Optional animation frame delay in milliseconds.
+    #[serde(default)]
+    pub frame_delay: Option<f64>,
+    /// Optional animation loop mode.
+    #[serde(default)]
+    pub loop_type: Option<crate::enums::OsbLoopType>,
 }
 
 /// Create a 2D sprite node value.
@@ -121,6 +130,15 @@ pub struct Sprite2dCreateRequest {
     /// Whether the sprite composites additively.
     #[serde(default)]
     pub additive: Option<bool>,
+    /// Optional animation frame count.
+    #[serde(default)]
+    pub frames: Option<i32>,
+    /// Optional animation frame delay in milliseconds.
+    #[serde(default)]
+    pub frame_delay: Option<f64>,
+    /// Optional animation loop mode.
+    #[serde(default)]
+    pub loop_type: Option<crate::enums::OsbLoopType>,
 }
 
 /// Create a 2D camera value for a generator runtime.
@@ -203,59 +221,7 @@ pub struct TimeRangeResult {
     pub end: Option<f64>,
 }
 
-/// A sampled 3D object state.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Object3dState {
-    /// The accumulated world transform.
-    pub world_transform: Matrix4,
-    /// The inherited tint.
-    pub color: Color4,
-    /// The inherited opacity.
-    pub opacity: f64,
-    /// Accumulated Euler rotation in radians.
-    pub rotation_xyz: Vector3,
-    /// Accumulated painter's-algorithm depth.
-    pub z_depth: f64,
-    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
-    pub rotation_before: Vector3,
-    /// The sample time in milliseconds.
-    pub time: f64,
-    /// The world-transform determinant (negative means mirrored).
-    pub determinant: f64,
-}
-
-/// A sampled 2D object state.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Object2dState {
-    /// Sampled translation.
-    pub position: Vector2,
-    /// Sampled per-axis scale.
-    pub scale: Vector2,
-    /// Sampled rotation in radians.
-    pub rotation: f64,
-    /// Sampled opacity.
-    pub opacity: f64,
-    /// Sampled tint.
-    pub color: Color4,
-    /// Sampled anchor offset.
-    pub anchor: Vector2,
-}
-
-/// A sampled 2D camera state.
-#[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Camera2dState {
-    /// Sampled camera position.
-    pub position: Vector2,
-    /// Sampled zoom.
-    pub zoom: Vector2,
-    /// Sampled roll.
-    pub rotation: f64,
-    /// Sampled anchor.
-    pub anchor: Vector2,
-}
+pub use crate::runtime_objects::{Camera2dState, Object2dState, Object3dState};
 
 /// A request to sample a 3D node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]

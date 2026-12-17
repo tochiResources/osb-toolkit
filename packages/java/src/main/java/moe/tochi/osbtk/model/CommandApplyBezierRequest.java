@@ -371,7 +371,7 @@ public class CommandApplyBezierRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandApplyBezierRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandApplyBezierRequest.class) {
          return null; // this class only serializes 'CommandApplyBezierRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

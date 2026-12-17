@@ -25,7 +25,7 @@ public abstract class Sample : SampleBase, IDisposable
     /// <summary>
     /// Returns whether `value` is a `Sample` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Sample;
+    public static bool InstanceOf(object value) => value is SampleBase;
 
     /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>
     protected override Sample CreateSampleClient(int layer, int sample) => Sample.CreateClient(ClientConfiguration, layer, sample);

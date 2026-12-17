@@ -6,9 +6,9 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
-using BeatmapRuntime = tochiRes.osbTK.Client.Libraries.Beatmap;
+using BeatmapRuntime = tochiRes.osbTK.Client.Runtime.Beatmap;
 using BeatmapModel = tochiRes.osbTK.Model.Beatmap;
-using ControlPointRuntime = tochiRes.osbTK.Client.Libraries.ControlPoint;
+using ControlPointRuntime = tochiRes.osbTK.Client.Runtime.ControlPoint;
 using ControlPointModel = tochiRes.osbTK.Model.ControlPoint;
 
 using OsbExamples.Shared;
@@ -36,7 +36,7 @@ public static class Beatmaps
                     double beatmapCount = sb.BeatmapCount();
                     BeatmapsResult beatmaps = sb.Beatmaps();
                     bool selected = sb.SelectBeatmap("Normal");
-                    BeatmapModel beatmap = sb.GetBeatmap("Normal");
+                    BeatmapRuntime beatmap = sb.GetBeatmap("Normal");
                     BeatmapModel activeBeatmap = sb.Beatmap()!;
                     HitObjectsResult hitObjects = sb.HitObjects();
                     ControlPointsResult controlPoints = sb.ControlPoints();
@@ -52,8 +52,10 @@ public static class Beatmaps
                     ControlPointModel timingPointAt = sb.TimingPointAt(1000);
                     ControlPointModel? controlPointAt = sb.ControlPointAt(1000);
 
-                    BeatmapModel beatmapInfo = BeatmapRuntime.Info(beatmap);
-                    double beatmapDifficulty = BeatmapRuntime.DifficultyRange(
+                    BeatmapModel beatmapInfo = ExampleHelpers.AsModel<BeatmapModel>(
+                        beatmap.Info().Value
+                    );
+                    double beatmapDifficulty = beatmap.DifficultyRange(
                         new DifficultyRangeOptions
                         {
                             Difficulty = 5,
@@ -62,30 +64,27 @@ public static class Beatmaps
                             Min = 4,
                         }
                     );
-                    double bpmAt = BeatmapRuntime.BpmAt(beatmap, 1000);
-                    double beatDurationAt = BeatmapRuntime.BeatDurationAt(beatmap, 1000);
-                    OptionalControlPointResult beatmapControlPoint = BeatmapRuntime.ControlPointAt(
-                        beatmap,
-                        1000
-                    );
-                    ControlPointsResult beatmapControlPoints = BeatmapRuntime.ControlPoints(beatmap);
-                    ControlPointModel beatmapTimingPoint = BeatmapRuntime.TimingPointAt(beatmap, 1000);
-                    TimingPointsResult beatmapTimingPoints = BeatmapRuntime.TimingPoints(beatmap);
-                    HitObjectsResult beatmapHitObjects = BeatmapRuntime.HitObjects(beatmap);
-                    double beatmapHitObjectCount = BeatmapRuntime.HitObjectCount(beatmap);
-                    TimingTicksResult beatmapTicks = BeatmapRuntime.TimingTicks(
+                    double bpmAt = beatmap.BpmAt(1000);
+                    double beatDurationAt = beatmap.BeatDurationAt(1000);
+                    OptionalControlPointResult beatmapControlPoint = beatmap.ControlPointAt(1000);
+                    ControlPointsResult beatmapControlPoints = beatmap.ControlPoints();
+                    ControlPointRuntime beatmapTimingPoint = beatmap.TimingPointAt(1000);
+                    TimingPointsResult beatmapTimingPoints = beatmap.TimingPoints();
+                    HitObjectsResult beatmapHitObjects = beatmap.HitObjects();
+                    double beatmapHitObjectCount = beatmap.HitObjectCount();
+                    TimingTicksResult beatmapTicks = beatmap.TimingTicks(
                         new TimingTickOptions
                         {
-                            Beatmap = beatmap,
                             StartTime = 0,
                             EndTime = 1000,
                             SnapDivisor = 4,
                         }
                     );
 
-                    ControlPointModel controlPoint = beatmap.TimingPoints[0];
-                    double cpBpm = ControlPointRuntime.Bpm(controlPoint);
-                    bool cpInherited = ControlPointRuntime.IsInherited(controlPoint);
+                    ControlPointModel controlPoint = controlPoints.ControlPoints[0];
+                    using ControlPointRuntime cp = new(controlPoint);
+                    double cpBpm = cp.Bpm();
+                    bool cpInherited = cp.IsInherited();
 
                     ExampleHelpers.Print(
                         new
@@ -108,7 +107,9 @@ public static class Beatmaps
                             beatDurationAt,
                             cp = beatmapControlPoint.ControlPoint?.Time,
                             cpCount = beatmapControlPoints.ControlPoints.Count,
-                            timingPoint = beatmapTimingPoint.Time,
+                            timingPoint = ExampleHelpers
+                                .AsModel<ControlPointModel>(beatmapTimingPoint.Value)
+                                .Time,
                             timingPointCount = beatmapTimingPoints.TimingPoints.Count,
                             beatmapHitObjects = beatmapHitObjects.HitObjects.Count,
                             hitObjectCount = beatmapHitObjectCount,

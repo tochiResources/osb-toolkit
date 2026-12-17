@@ -37,10 +37,39 @@ describe('stateless and runtime contract classification', () => {
   it('marks runtime operations explicitly and defaults stateless', () => {
     expect(runtimeTags.has('Generator')).toBe(true);
     expect([...runtimeTags].sort()).toEqual(
-      ['Animation', 'Audio', 'Generator', 'Group', 'Layer', 'Sample', 'Sprite'].sort()
+      [
+        'Animation',
+        'Animation2d',
+        'Animation3d',
+        'Audio',
+        'Beatmap',
+        'Camera2d',
+        'Camera3d',
+        'ControlPoint',
+        'Generator',
+        'Group',
+        'Layer',
+        'Line2d',
+        'Line3d',
+        'Mesh2d',
+        'Mesh3d',
+        'Node2d',
+        'Node3d',
+        'Object2d',
+        'Object3d',
+        'Sample',
+        'Scene2d',
+        'Scene3d',
+        'Sprite',
+        'Sprite2d',
+        'Sprite3d',
+        'Triangle2d',
+        'Triangle3d',
+        'World',
+      ].sort()
     );
     expect(
-      operations.find(op => op.operationId === 'Core.version')?.['x-osbtk-runtime']
+      operations.find(op => op.operationId === 'Engine.version')?.['x-osbtk-runtime']
     ).toBeUndefined();
     expect(operations.filter(op => op['x-osbtk-runtime'] === true).length).toBeGreaterThan(100);
   });
@@ -285,8 +314,9 @@ describe('stateless and runtime contract classification', () => {
     expect(tsScene2d).toContain(
       "import type { Scene2d as Scene2dModel } from '../../../../models/scene/Scene2d';"
     );
-    expect(tsScene2d).toContain('static async addChild(child: Node2dChild, scene: Scene2dModel)');
-    expect(tsScene2d).toContain('static async generate(input: Scene2dModel)');
+    const tsObject2d = readFileSync(tsClientFile('Object2d', true), 'utf8');
+    expect(tsObject2d).toContain('async addChild(');
+    expect(tsObject2d).toContain('async addChildren(');
     const cpp = cppClientSource();
     for (const name of [
       'Camera2d',
@@ -302,14 +332,12 @@ describe('stateless and runtime contract classification', () => {
       expect(cpp, name).toContain(`struct ${name}Model {`);
       expect(cpp, name).toContain(`class ${name} : public`);
     }
-    const javaScene2d = readFileSync(javaClientFile('Scene2d', true), 'utf8');
-    expect(javaScene2d).toContain(
-      'public static moe.tochi.osbtk.model.Scene2d addChild(moe.tochi.osbtk.model.Node2d child, moe.tochi.osbtk.model.Scene2d scene)'
-    );
-    const csharpScene2d = readFileSync(csClientFile('Scene2d', true), 'utf8');
-    expect(csharpScene2d).toContain(
-      'public static Model.Scene2d AddChild(Model.Node2dChild Child, Model.Scene2d Scene)'
-    );
+    const javaObject2d = readFileSync(javaClientFile('Object2d', true), 'utf8');
+    expect(javaObject2d).toContain('addChild(');
+    expect(javaObject2d).toContain('addChildren(');
+    const csharpObject2d = readFileSync(csClientFile('Object2d', true), 'utf8');
+    expect(csharpObject2d).toContain('AddChild(');
+    expect(csharpObject2d).toContain('AddChildren(');
 
     // Request-options names that collided with renamed models are disambiguated.
     const tsOptions = readFileSync(join(root, 'packages/js/src/generated/client/options.ts'), 'utf8');
@@ -323,8 +351,8 @@ describe('stateless and runtime contract classification', () => {
     expect(tsOptions).toContain('layoutOptions?: TextOptions;');
   });
 
-  it('generates static stateless superset classes and abstract runtime children', () => {
-    for (const tag of ['Text', 'Helpers', 'Core', 'Parsing']) {
+  it('generates static stateless superset classes, concrete runtime values and abstract runtime children', () => {
+    for (const tag of ['Text', 'Helpers', 'Engine', 'Parsing', 'Easing', 'Origin']) {
       const publicFile = readFileSync(tsClientFile(tag), 'utf8');
       expect(publicFile).toContain(`export abstract class ${tag}`);
       expect(publicFile).not.toContain('implements Disposable');
@@ -341,13 +369,32 @@ describe('stateless and runtime contract classification', () => {
       const file = readFileSync(tsClientFile(tag), 'utf8');
       expect(file).toContain(`export abstract class ${tag}`);
     }
+    for (const tag of [
+      'Beatmap',
+      'ControlPoint',
+      'World',
+      'Object2d',
+      'Node2d',
+      'Sprite2d',
+      'Line2d',
+      'Triangle2d',
+      'Mesh2d',
+      'Camera2d',
+      'Scene2d',
+    ]) {
+      const file = readFileSync(tsClientFile(tag), 'utf8');
+      expect(file).toContain(`export class ${tag} extends ${tag}Base`);
+      expect(file).toContain(`constructor(`);
+      expect(file).toContain('static instanceOf(');
+      expect(file).toContain(`export class ${tag}Impl extends ${tag}`);
+    }
     const generator = readFileSync(tsClientFile('Generator'), 'utf8');
     expect(generator).toContain('export class Generator');
     expect(generator).toContain('dispose()');
     expect(generator).toContain('createAudio');
     expect(generator).toContain('Remember to dispose');
   });
-  it('generates an abstract inherited scene-object hierarchy across languages', () => {
+  it('generates an inherited runtime scene-object hierarchy across languages', () => {
     expect(readFileSync(tsClientFile('Object2d', true), 'utf8')).toContain(
       'export abstract class Object2d'
     );
@@ -355,13 +402,17 @@ describe('stateless and runtime contract classification', () => {
       'export abstract class Node2d extends Object2dBase'
     );
     expect(readFileSync(tsClientFile('Sprite2d', true), 'utf8')).toContain(
-      'export abstract class Sprite2d extends Object2dBase'
+      'export abstract class Sprite2d extends Node2dBase'
     );
     const tsLine2d = readFileSync(tsClientFile('Line2d', true), 'utf8');
     expect(tsLine2d).toContain('export abstract class Line2d extends Sprite2dBase');
-    expect(tsLine2d).not.toContain('static async addChild(');
-    expect(readFileSync(tsClientFile('Object2d', true), 'utf8')).toContain(
-      'static async addChild('
+    expect(tsLine2d).not.toContain('async addChild(');
+    expect(readFileSync(tsClientFile('Object2d', true), 'utf8')).toContain('async addChild(');
+    expect(readFileSync(tsClientFile('Camera2d', true), 'utf8')).toContain(
+      'export abstract class Camera2d extends Node2dBase'
+    );
+    expect(readFileSync(tsClientFile('Scene2d', true), 'utf8')).toContain(
+      'export abstract class Scene2d extends Object2dBase'
     );
     expect(readFileSync(tsClientFile('Animation', true), 'utf8')).toContain(
       'export abstract class Animation extends Sprite'
@@ -373,23 +424,34 @@ describe('stateless and runtime contract classification', () => {
     expect(readFileSync(csClientFile('Line2d', true), 'utf8')).toContain(
       'public abstract class Line2d : Sprite2d'
     );
+    expect(readFileSync(csClientFile('Camera2d', true), 'utf8')).toContain(
+      'public abstract class Camera2d : Node2d'
+    );
     expect(readFileSync(csClientFile('Animation', true), 'utf8')).toContain(
       'public abstract class Animation : Sprite'
     );
 
+    expect(readFileSync(pyClientFile('Object2d', true), 'utf8')).toContain(
+      'class Object2d(Disposable, ABC):'
+    );
     expect(readFileSync(pyClientFile('Node2d', true), 'utf8')).toContain(
       'class Node2d(Object2dBase, ABC):'
     );
     expect(readFileSync(pyClientFile('Line2d', true), 'utf8')).toContain(
       'class Line2d(Sprite2dBase, ABC):'
     );
-    expect(readFileSync(pyClientFile('Object2d', true), 'utf8')).toContain('class Object2d(ABC):');
+    expect(readFileSync(pyClientFile('Camera2d', true), 'utf8')).toContain(
+      'class Camera2d(Node2dBase, ABC):'
+    );
 
     expect(readFileSync(javaClientFile('Node2d', true), 'utf8')).toContain(
       'public abstract class Node2d extends Object2d'
     );
     expect(readFileSync(javaClientFile('Line2d', true), 'utf8')).toContain(
       'public abstract class Line2d extends Sprite2d'
+    );
+    expect(readFileSync(javaClientFile('Camera2d', true), 'utf8')).toContain(
+      'public abstract class Camera2d extends Node2d'
     );
     expect(readFileSync(javaClientFile('Animation', true), 'utf8')).toContain(
       'public abstract class Animation extends Sprite'
@@ -401,18 +463,23 @@ describe('stateless and runtime contract classification', () => {
     expect(readFileSync(goClientFile('Line2d'), 'utf8')).toMatch(
       /type line2dBase struct \{\s*sprite2dBase/
     );
+    expect(readFileSync(goClientFile('Camera2d'), 'utf8')).toMatch(
+      /type camera2dBase struct \{\s*node2dBase/
+    );
     expect(readFileSync(goClientFile('Animation'), 'utf8')).toContain('*spriteBase');
 
     const cpp = cppClientSource();
     expect(cpp).toContain('class Node2dBase : public Object2dBase {');
     expect(cpp).toContain('class Line2dBase : public Sprite2dBase {');
-    expect(cpp).toContain('virtual ~Object2dBase() = 0;');
+    expect(cpp).toContain('class Camera2dBase : public Node2dBase {');
+    expect(cpp).toContain('class Scene2dBase : public Object2dBase {');
     expect(cpp).toContain('inline Object2dBase::~Object2dBase() = default;');
     expect(cpp).not.toContain('class Object2dBase {\npublic:\n    /// Create');
 
     const rust = readFileSync(join(root, 'crates/osb-sdk/src/osb_client.rs'), 'utf8');
     expect(rust).toContain('pub trait Node2dOps: Object2dOps');
     expect(rust).toContain('pub trait Line2dOps: Sprite2dOps');
+    expect(rust).toContain('pub trait Camera2dOps: Node2dOps');
     expect(rust).toContain('impl Sprite2dOps for Line2d {}');
     expect(rust).toContain("std::ops::Deref for Animation<'a>");
   });
@@ -451,7 +518,9 @@ describe('stateless and runtime contract classification', () => {
     }
     expect(operations.has('World.addCamera')).toBe(true);
     expect(operations.has('World.activeCamera')).toBe(true);
-    expect(operations.has('Camera2d.create')).toBe(true);
-    expect(operations.has('Camera3d.create')).toBe(true);
+    expect(operations.has('Generator.createCamera2d')).toBe(true);
+    expect(operations.has('Generator.createCamera3d')).toBe(true);
+    expect(operations.has('Scene2d.createCamera2d')).toBe(true);
+    expect(operations.has('Scene2d.getCamera2d')).toBe(true);
   });
 });

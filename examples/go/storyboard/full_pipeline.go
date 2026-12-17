@@ -17,6 +17,7 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
@@ -82,14 +83,16 @@ func main() {
 		panic(err)
 	}
 
-	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{
+	sceneClient := osbClientRuntime.NewScene2d()
+	defer sceneClient.Close()
+	root, _, err := sceneClient.CreateNode(ctx, options.Node2dCreateOptions{
 		Name:  shared.Ptr("root"),
 		Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND),
 	})
 	if err != nil {
 		panic(err)
 	}
-	backdrop, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	backdropClient, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/bg.png",
 		Name:        shared.Ptr("backdrop"),
 		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
@@ -97,6 +100,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	backdrop := shared.AsModel[osb.Node2d](backdropClient.Value())
 	backdropTransform := osb.Transform2d{
 		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{427, 240}},
@@ -112,7 +116,7 @@ func main() {
 	}
 	backdrop.SetTransform(backdropTransform)
 
-	title, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	titleClient, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/title.png",
 		Name:        shared.Ptr("title"),
 		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
@@ -120,6 +124,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	title := shared.AsModel[osb.Node2d](titleClient.Value())
 	title.SetTransform(osb.Transform2d{
 		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{427, 220}},
@@ -130,20 +135,22 @@ func main() {
 		}}),
 	})
 
-	var sceneInput osb.Scene2d
-	sceneInput.Root = root
-	scene, _, err := client.Scene2d.AddChildren(ctx, options.Scene2dAddChildrenOptions{
+	rootObject := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](root.Value()))
+	defer rootObject.Close()
+	withChildren, _, err := rootObject.AddChildren(ctx, options.Object2dAddChildrenOptions{
 		Children: []osb.Node2dChild{
-			osb.Node2dAsNode2dChild(backdrop),
-			osb.Node2dAsNode2dChild(title),
+			osb.Node2dAsNode2dChild(&backdrop),
+			osb.Node2dAsNode2dChild(&title),
 		},
-		Scene: sceneInput,
 	})
 	if err != nil {
 		panic(err)
 	}
+	rootModel := shared.AsModel[osb.Node2d](withChildren.Value())
+	var sceneInput osb.Scene2d
+	sceneInput.Root = &rootModel
 	var timelineScene osb.Scene
-	timelineScene.SetScene2d(*scene)
+	timelineScene.SetScene2d(sceneInput)
 	timeline, _, err = client.TimelineContext.AddScene(ctx, options.TimelineContextAddSceneOptions{
 		Timeline: *timeline,
 		Scene:    timelineScene,
@@ -152,12 +159,16 @@ func main() {
 		panic(err)
 	}
 
-	world, _, err := client.World.Create(ctx, options.WorldCreateOptions{Name: shared.Ptr("pipeline-world")})
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
-	world, _, err = client.World.AddTimeline(ctx, options.WorldAddTimelineOptions{
-		World:    *world,
+	defer sb.Close()
+	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{Name: shared.Ptr("pipeline-world")})
+	if err != nil {
+		panic(err)
+	}
+	withTimeline, _, err := world.AddTimeline(ctx, options.WorldAddTimelineOptions{
 		Timeline: *timeline,
 	})
 	if err != nil {
@@ -166,8 +177,7 @@ func main() {
 	bakeOptions := osb.NewBakeOptions()
 	bakeOptions.SetStartTime(0)
 	bakeOptions.SetEndTime(1000)
-	storyboard, _, err := client.World.Generate(ctx, options.WorldGenerateOptions{
-		World:   *world,
+	storyboard, _, err := withTimeline.Generate(ctx, options.WorldGenerateOptions{
 		Options: bakeOptions,
 	})
 	if err != nil {

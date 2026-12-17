@@ -201,7 +201,7 @@ public class MathVec4DotRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec4DotRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec4DotRequest.class) {
          return null; // this class only serializes 'MathVec4DotRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

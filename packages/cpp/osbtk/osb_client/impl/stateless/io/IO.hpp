@@ -14,7 +14,7 @@ inline void IOBase::copy(std::string from, std::string to) {
     IoTransferOptions positional_options;
     positional_options.from = from;
     positional_options.to = to;
-    copy(positional_options);
+    IOBase::copy(positional_options);
 }
 
 inline void IOBase::create_dir_all(const PathOptions& options) {
@@ -24,7 +24,7 @@ inline void IOBase::create_dir_all(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void IOBase::create_dir_all(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    create_dir_all(positional_options);
+    IOBase::create_dir_all(positional_options);
 }
 
 inline std::string IOBase::environment() {
@@ -38,7 +38,7 @@ inline bool IOBase::exists(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool IOBase::exists(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return exists(positional_options);
+    return IOBase::exists(positional_options);
 }
 
 inline double IOBase::file_size(const PathOptions& options) {
@@ -48,7 +48,7 @@ inline double IOBase::file_size(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline double IOBase::file_size(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return file_size(positional_options);
+    return IOBase::file_size(positional_options);
 }
 
 inline std::string IOBase::install_global_host() {
@@ -62,7 +62,7 @@ inline bool IOBase::is_dir(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool IOBase::is_dir(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return is_dir(positional_options);
+    return IOBase::is_dir(positional_options);
 }
 
 inline bool IOBase::is_file(const PathOptions& options) {
@@ -72,7 +72,7 @@ inline bool IOBase::is_file(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool IOBase::is_file(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return is_file(positional_options);
+    return IOBase::is_file(positional_options);
 }
 
 inline Json IOBase::list(const PathOptions& options) {
@@ -82,7 +82,7 @@ inline Json IOBase::list(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json IOBase::list(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return list(positional_options);
+    return IOBase::list(positional_options);
 }
 
 inline Json IOBase::read(const PathOptions& options) {
@@ -92,7 +92,7 @@ inline Json IOBase::read(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json IOBase::read(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return read(positional_options);
+    return IOBase::read(positional_options);
 }
 
 inline std::string IOBase::read_string(const PathOptions& options) {
@@ -102,7 +102,7 @@ inline std::string IOBase::read_string(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline std::string IOBase::read_string(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return read_string(positional_options);
+    return IOBase::read_string(positional_options);
 }
 
 inline void IOBase::remove_dir_all(const PathOptions& options) {
@@ -112,7 +112,7 @@ inline void IOBase::remove_dir_all(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void IOBase::remove_dir_all(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    remove_dir_all(positional_options);
+    IOBase::remove_dir_all(positional_options);
 }
 
 inline void IOBase::remove_file(const PathOptions& options) {
@@ -122,7 +122,7 @@ inline void IOBase::remove_file(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline void IOBase::remove_file(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    remove_file(positional_options);
+    IOBase::remove_file(positional_options);
 }
 
 inline void IOBase::rename(const IoTransferOptions& options) {
@@ -133,7 +133,7 @@ inline void IOBase::rename(std::string from, std::string to) {
     IoTransferOptions positional_options;
     positional_options.from = from;
     positional_options.to = to;
-    rename(positional_options);
+    IOBase::rename(positional_options);
 }
 
 inline Json IOBase::write(const IoWriteOptions& options) {
@@ -144,7 +144,7 @@ inline Json IOBase::write(std::vector<int> content, std::string path) {
     IoWriteOptions positional_options;
     positional_options.content = content;
     positional_options.path = path;
-    return write(positional_options);
+    return IOBase::write(positional_options);
 }
 
 inline Json IOBase::write_string(const IoWriteTextOptions& options) {
@@ -155,7 +155,7 @@ inline Json IOBase::write_string(std::string content, std::string path) {
     IoWriteTextOptions positional_options;
     positional_options.content = content;
     positional_options.path = path;
-    return write_string(positional_options);
+    return IOBase::write_string(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

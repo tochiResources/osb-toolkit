@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Vector2;
 
 import com.google.gson.Gson;
@@ -48,106 +50,104 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A sampled 2D camera state.
+ * Sampled state of a 2D camera.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
-public class Camera2dState {
-  public static final String SERIALIZED_NAME_ANCHOR = "anchor";
-  @SerializedName(SERIALIZED_NAME_ANCHOR)
-  @javax.annotation.Nonnull
-  private Vector2 anchor;
+public class Camera2dState extends Node2dState {
 
-  public static final String SERIALIZED_NAME_POSITION = "position";
-  @SerializedName(SERIALIZED_NAME_POSITION)
-  @javax.annotation.Nonnull
-  private Vector2 position;
 
-  public static final String SERIALIZED_NAME_ROTATION = "rotation";
-  @SerializedName(SERIALIZED_NAME_ROTATION)
-  @javax.annotation.Nonnull
-  private Double rotation;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   public static final String SERIALIZED_NAME_ZOOM = "zoom";
   @SerializedName(SERIALIZED_NAME_ZOOM)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Vector2 zoom;
 
   public Camera2dState() {
   }
 
-  /**
-   * Creates a new {@code Camera2dState} with its required fields populated.
-   *
-   * @param anchor the anchor value
-   * @param position the position value
-   * @param rotation the rotation value
-   * @param zoom the zoom value
-   */
-  public Camera2dState(Vector2 anchor, Vector2 position, Double rotation, Vector2 zoom) {
-    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
-    this.position = java.util.Objects.requireNonNull(position, "position");
-    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
-    this.zoom = java.util.Objects.requireNonNull(zoom, "zoom");
-  }
-
-  public Camera2dState anchor(@javax.annotation.Nonnull Vector2 anchor) {
-    this.anchor = anchor;
-    return this;
-  }
-
-  /**
-   * Sampled anchor.
-   * @return anchor
-   */
-  @javax.annotation.Nonnull
-  public Vector2 getAnchor() {
-    return anchor;
-  }
-
-  public void setAnchor(@javax.annotation.Nonnull Vector2 anchor) {
-    this.anchor = anchor;
-  }
 
 
-  public Camera2dState position(@javax.annotation.Nonnull Vector2 position) {
-    this.position = position;
-    return this;
-  }
-
-  /**
-   * Sampled camera position.
-   * @return position
-   */
-  @javax.annotation.Nonnull
-  public Vector2 getPosition() {
-    return position;
-  }
-
-  public void setPosition(@javax.annotation.Nonnull Vector2 position) {
-    this.position = position;
-  }
 
 
-  public Camera2dState rotation(@javax.annotation.Nonnull Double rotation) {
-    this.rotation = rotation;
-    return this;
-  }
-
-  /**
-   * Sampled roll.
-   * @return rotation
-   */
-  @javax.annotation.Nonnull
-  public Double getRotation() {
-    return rotation;
-  }
-
-  public void setRotation(@javax.annotation.Nonnull Double rotation) {
-    this.rotation = rotation;
-  }
 
 
-  public Camera2dState zoom(@javax.annotation.Nonnull Vector2 zoom) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  public Camera2dState zoom(@javax.annotation.Nullable Vector2 zoom) {
     this.zoom = zoom;
     return this;
   }
@@ -156,12 +156,12 @@ public class Camera2dState {
    * Sampled zoom.
    * @return zoom
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Vector2 getZoom() {
     return zoom;
   }
 
-  public void setZoom(@javax.annotation.Nonnull Vector2 zoom) {
+  public void setZoom(@javax.annotation.Nullable Vector2 zoom) {
     this.zoom = zoom;
   }
 
@@ -176,24 +176,52 @@ public class Camera2dState {
       return false;
     }
     Camera2dState camera2dState = (Camera2dState) o;
-    return Objects.equals(this.anchor, camera2dState.anchor) &&
-        Objects.equals(this.position, camera2dState.position) &&
-        Objects.equals(this.rotation, camera2dState.rotation) &&
+    return Objects.equals(super.getAnchor(), camera2dState.getAnchor()) &&
+        Objects.equals(super.getColor(), camera2dState.getColor()) &&
+        Objects.equals(super.getDofDisabled(), camera2dState.getDofDisabled()) &&
+        Objects.equals(super.getDofLevel(), camera2dState.getDofLevel()) &&
+        Objects.equals(super.getLodDisabled(), camera2dState.getLodDisabled()) &&
+        Objects.equals(super.getLodLevel(), camera2dState.getLodLevel()) &&
+        Objects.equals(super.getOpacity(), camera2dState.getOpacity()) &&
+        Objects.equals(super.getPosition(), camera2dState.getPosition()) &&
+        Objects.equals(super.getRotation(), camera2dState.getRotation()) &&
+        Objects.equals(super.getScale(), camera2dState.getScale()) &&
+        Objects.equals(super.getOrigin(), camera2dState.getOrigin()) &&
+        Objects.equals(super.getWorldAnchor(), camera2dState.getWorldAnchor()) &&
+        Objects.equals(super.getWorldColor(), camera2dState.getWorldColor()) &&
+        Objects.equals(super.getWorldOpacity(), camera2dState.getWorldOpacity()) &&
+        Objects.equals(super.getWorldPosition(), camera2dState.getWorldPosition()) &&
+        Objects.equals(super.getWorldRotation(), camera2dState.getWorldRotation()) &&
+        Objects.equals(super.getWorldScale(), camera2dState.getWorldScale()) &&
         Objects.equals(this.zoom, camera2dState.zoom);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(anchor, position, rotation, zoom);
+    return Objects.hash(super.getAnchor(), super.getColor(), super.getDofDisabled(), super.getDofLevel(), super.getLodDisabled(), super.getLodLevel(), super.getOpacity(), super.getPosition(), super.getRotation(), super.getScale(), super.getOrigin(), super.getWorldAnchor(), super.getWorldColor(), super.getWorldOpacity(), super.getWorldPosition(), super.getWorldRotation(), super.getWorldScale(), zoom);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Camera2dState {\n");
-    sb.append("    anchor: ").append(toIndentedString(anchor)).append("\n");
-    sb.append("    position: ").append(toIndentedString(position)).append("\n");
-    sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
+    sb.append("    anchor: ").append(toIndentedString(super.getAnchor())).append("\n");
+    sb.append("    color: ").append(toIndentedString(super.getColor())).append("\n");
+    sb.append("    dofDisabled: ").append(toIndentedString(super.getDofDisabled())).append("\n");
+    sb.append("    dofLevel: ").append(toIndentedString(super.getDofLevel())).append("\n");
+    sb.append("    lodDisabled: ").append(toIndentedString(super.getLodDisabled())).append("\n");
+    sb.append("    lodLevel: ").append(toIndentedString(super.getLodLevel())).append("\n");
+    sb.append("    opacity: ").append(toIndentedString(super.getOpacity())).append("\n");
+    sb.append("    position: ").append(toIndentedString(super.getPosition())).append("\n");
+    sb.append("    rotation: ").append(toIndentedString(super.getRotation())).append("\n");
+    sb.append("    scale: ").append(toIndentedString(super.getScale())).append("\n");
+    sb.append("    origin: ").append(toIndentedString(super.getOrigin())).append("\n");
+    sb.append("    worldAnchor: ").append(toIndentedString(super.getWorldAnchor())).append("\n");
+    sb.append("    worldColor: ").append(toIndentedString(super.getWorldColor())).append("\n");
+    sb.append("    worldOpacity: ").append(toIndentedString(super.getWorldOpacity())).append("\n");
+    sb.append("    worldPosition: ").append(toIndentedString(super.getWorldPosition())).append("\n");
+    sb.append("    worldRotation: ").append(toIndentedString(super.getWorldRotation())).append("\n");
+    sb.append("    worldScale: ").append(toIndentedString(super.getWorldScale())).append("\n");
     sb.append("    zoom: ").append(toIndentedString(zoom)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -213,10 +241,10 @@ public class Camera2dState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("anchor", "position", "rotation", "zoom"));
+    openapiFields = new HashSet<String>(Arrays.asList("anchor", "color", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "scale", "origin", "worldAnchor", "worldColor", "worldOpacity", "worldPosition", "worldRotation", "worldScale", "zoom"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("anchor", "position", "rotation", "zoom"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -239,27 +267,54 @@ public class Camera2dState {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Camera2dState` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Camera2dState.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `anchor`
-      Vector2.validateJsonElement(jsonObj.get("anchor"));
-      // validate the required field `position`
-      Vector2.validateJsonElement(jsonObj.get("position"));
-      // validate the required field `zoom`
-      Vector2.validateJsonElement(jsonObj.get("zoom"));
+      // validate the optional field `anchor`
+      if (jsonObj.get("anchor") != null && !jsonObj.get("anchor").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("anchor"));
+      }
+      // validate the optional field `color`
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        Color4.validateJsonElement(jsonObj.get("color"));
+      }
+      // validate the optional field `position`
+      if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("position"));
+      }
+      // validate the optional field `scale`
+      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("scale"));
+      }
+      // validate the optional field `origin`
+      if (jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull()) {
+        OsbOrigin.validateJsonElement(jsonObj.get("origin"));
+      }
+      // validate the optional field `worldAnchor`
+      if (jsonObj.get("worldAnchor") != null && !jsonObj.get("worldAnchor").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("worldAnchor"));
+      }
+      // validate the optional field `worldColor`
+      if (jsonObj.get("worldColor") != null && !jsonObj.get("worldColor").isJsonNull()) {
+        Color4.validateJsonElement(jsonObj.get("worldColor"));
+      }
+      // validate the optional field `worldPosition`
+      if (jsonObj.get("worldPosition") != null && !jsonObj.get("worldPosition").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("worldPosition"));
+      }
+      // validate the optional field `worldScale`
+      if (jsonObj.get("worldScale") != null && !jsonObj.get("worldScale").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("worldScale"));
+      }
+      // validate the optional field `zoom`
+      if (jsonObj.get("zoom") != null && !jsonObj.get("zoom").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("zoom"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Camera2dState.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Camera2dState.class) {
          return null; // this class only serializes 'Camera2dState' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

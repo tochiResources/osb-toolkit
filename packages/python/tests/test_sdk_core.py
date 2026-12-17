@@ -23,6 +23,7 @@ from osbtk.client import (
     Animation as OsbClientAnimation,
     Easing as OsbClientEasing,
     Layer as OsbClientLayer,
+    Origin as OsbClientOrigin,
     Sample as OsbClientSample,
     Sprite as OsbClientSprite,
 )
@@ -32,6 +33,8 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
     EasingStretchEasingOptions,
+    OriginGetOriginVectorOptions,
+    OriginInScreenBoundsOptions,
     SpriteTimeOptions,
     to_kwargs,
 )
@@ -81,19 +84,27 @@ class SdkTestsCore(unittest.TestCase):
         self.assertEqual(beatmap.audio_filename, "song.mp3")
 
     def test_computes_origin_vectors_and_screen_bounds(self) -> None:
-        origin = client.core.get_origin_vector("Centre", 100.0, 100.0)
+        origin = OsbClientOrigin.get_origin_vector(
+            OriginGetOriginVectorOptions(
+                origin=OsbOrigin.CENTRE, width=100.0, height=100.0
+            )
+        )
         self.assertAlmostEqual(origin.x, 50.0, places=6)
         self.assertTrue(
-            client.core.in_screen_bounds(
-                {"x": 427.0, "y": 240.0},
-                {"x": 100.0, "y": 100.0},
-                0.0,
-                {"x": 50.0, "y": 50.0},
+            OsbClientOrigin.in_screen_bounds(
+                OriginInScreenBoundsOptions(
+                    position=Vector2(x=427.0, y=240.0),
+                    size=Vector2(x=100.0, y=100.0),
+                    rotation=0.0,
+                    origin=Vector2(x=50.0, y=50.0),
+                )
             )
         )
 
     def test_applies_easing(self) -> None:
-        self.assertAlmostEqual(client.core.apply_easing("InQuad", 0.5), 0.25, places=6)
+        self.assertAlmostEqual(
+            OsbClientEasing.apply_easing("InQuad", 0.5), 0.25, places=6
+        )
 
     def test_drives_the_storyboard_through_the_generated_client(self) -> None:
         sb = Generator()

@@ -18,7 +18,7 @@ inline Json ProceduralBase::generate(std::vector<double> anchor, sdk::Vector2 bi
     positional_options.out_dir = out_dir;
     positional_options.projection = projection;
     positional_options.source_path = source_path;
-    return generate(positional_options);
+    return ProceduralBase::generate(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

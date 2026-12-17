@@ -11,18 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, attempt, create_temp_root, remove_tree, write_text
+from shared.helpers import OSU, as_model, attempt, create_temp_root, remove_tree, write_text
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
-from osbtk.libraries._client import STATELESS
-from osbtk.api import BeatmapAPI
-from osbtk.api import ControlPointAPI
-from osbtk.client import Beatmap, ControlPoint
+from osbtk.client import ControlPoint
 from osbtk.client.options import (
     BeatmapNameOptions,
     BeatmapTimeOptions,
-    BeatmapValueOptions,
-    ControlPointValueOptions,
     DifficultyRangeOptions,
     PathOptions,
     TextRequestOptions,
@@ -30,6 +25,7 @@ from osbtk.client.options import (
     TimingTickOptions,
     TimingTickSpanOptions,
 )
+from osbtk.models import Beatmap as BeatmapModel, ControlPoint as ControlPointModel
 
 
 def main() -> None:
@@ -58,52 +54,28 @@ def main() -> None:
         timing_point_at = generator.timing_point_at(TimeOptions(time=1000))
         control_point_at = generator.control_point_at(TimeOptions(time=1000))
 
-        beatmap_client = Beatmap
-        beatmap_info = beatmap_client.info(BeatmapValueOptions(beatmap=beatmap))
-        beatmap_difficulty = beatmap_client.difficulty_range(
+        beatmap_info = as_model(BeatmapModel, beatmap.info().value)
+        beatmap_difficulty = beatmap.difficulty_range(
             DifficultyRangeOptions(difficulty=5, max=10, mid=6, min=4)
         )
-        bpm_at = beatmap_client.bpm_at(
-            BeatmapTimeOptions(beatmap=beatmap, time=1000)
+        bpm_at = beatmap.bpm_at(BeatmapTimeOptions(time=1000))
+        beat_duration_at = beatmap.beat_duration_at(BeatmapTimeOptions(time=1000))
+        beatmap_control_point = beatmap.control_point_at(
+            BeatmapTimeOptions(time=1000)
         )
-        beat_duration_at = beatmap_client.beat_duration_at(
-            BeatmapTimeOptions(beatmap=beatmap, time=1000)
-        )
-        beatmap_control_point = beatmap_client.control_point_at(
-            BeatmapTimeOptions(beatmap=beatmap, time=1000)
-        )
-        beatmap_control_points = beatmap_client.control_points(
-            BeatmapValueOptions(beatmap=beatmap)
-        )
-        beatmap_timing_point = beatmap_client.timing_point_at(
-            BeatmapTimeOptions(beatmap=beatmap, time=1000)
-        )
-        beatmap_timing_points = beatmap_client.timing_points(
-            BeatmapValueOptions(beatmap=beatmap)
-        )
-        beatmap_hit_objects = beatmap_client.hit_objects(
-            BeatmapValueOptions(beatmap=beatmap)
-        )
-        beatmap_hit_object_count = beatmap_client.hit_object_count(
-            BeatmapValueOptions(beatmap=beatmap)
-        )
-        beatmap_ticks = beatmap_client.timing_ticks(
-            TimingTickOptions(
-                beatmap=beatmap,
-                startTime=0,
-                endTime=1000,
-                snapDivisor=4,
-            )
+        beatmap_control_points = beatmap.control_points()
+        beatmap_timing_point = beatmap.timing_point_at(BeatmapTimeOptions(time=1000))
+        beatmap_timing_points = beatmap.timing_points()
+        beatmap_hit_objects = beatmap.hit_objects()
+        beatmap_hit_object_count = beatmap.hit_object_count()
+        beatmap_ticks = beatmap.timing_ticks(
+            TimingTickOptions(startTime=0, endTime=1000, snapDivisor=4)
         )
 
-        control_point_client = ControlPoint
-        control_point = beatmap.timing_points[0]
-        cp_bpm = control_point_client.bpm(
-            ControlPointValueOptions(controlPoint=control_point)
-        )
-        cp_inherited = control_point_client.is_inherited(
-            ControlPointValueOptions(controlPoint=control_point)
-        )
+        control_point = as_model(BeatmapModel, beatmap.value).timing_points[0]
+        with ControlPoint(control_point) as cp:
+            cp_bpm = cp.bpm()
+            cp_inherited = cp.is_inherited()
 
         print(
             {
@@ -133,7 +105,9 @@ def main() -> None:
                     else None
                 ),
                 "cpCount": len(beatmap_control_points.control_points),
-                "timingPoint": beatmap_timing_point.time,
+                "timingPoint": as_model(
+                    ControlPointModel, beatmap_timing_point.value
+                ).time,
                 "timingPointCount": len(beatmap_timing_points.timing_points),
                 "beatmapHitObjects": len(beatmap_hit_objects.hit_objects),
                 "hitObjectCount": beatmap_hit_object_count,
@@ -144,9 +118,7 @@ def main() -> None:
         )
 
     try:
-        create_storyboard(
-            StoryboardOptions(width=640, height=480), author
-        )
+        create_storyboard(StoryboardOptions(width=640, height=480), author)
     finally:
         remove_tree(root)
 

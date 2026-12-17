@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.layer_api import LayerAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.layer import Layer as LayerBase
 from osbtk.client.runtime.storyboard.animation import Animation, AnimationImpl
 from osbtk.client.runtime.storyboard.group import Group, GroupImpl
@@ -34,7 +34,7 @@ class Layer(LayerBase):
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Layer` client."""
-        return isinstance(value, Layer)
+        return isinstance(value, LayerBase)
 
     def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:
         """Creates the public sprite client for a layer/sprite handle pair."""

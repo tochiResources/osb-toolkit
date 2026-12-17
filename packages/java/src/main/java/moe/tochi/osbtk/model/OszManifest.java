@@ -254,7 +254,7 @@ public class OszManifest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!OszManifest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != OszManifest.class) {
          return null; // this class only serializes 'OszManifest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

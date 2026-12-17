@@ -193,7 +193,7 @@ public class SceneCreateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SceneCreateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SceneCreateRequest.class) {
          return null; // this class only serializes 'SceneCreateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

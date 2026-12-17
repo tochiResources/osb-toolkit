@@ -35,6 +35,7 @@ import moe.tochi.osbtk.client.FitOptions;
 import moe.tochi.osbtk.client.LineIntersectOptions;
 import moe.tochi.osbtk.client.StrokeOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Curve` base client.

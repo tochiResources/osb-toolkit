@@ -7,6 +7,23 @@
 
 namespace osbtk::osb_client {
 
+inline std::string request_json(const BeatmapConfigureOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.artist) add("artist", sdk::detail::quote(*value.artist));
+    if (value.audio_filename) add("audioFilename", sdk::detail::quote(*value.audio_filename));
+    if (value.creator) add("creator", sdk::detail::quote(*value.creator));
+    if (value.title) add("title", sdk::detail::quote(*value.title));
+    if (value.version) add("version", sdk::detail::quote(*value.version));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const BeatmapTimeOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -15,13 +32,12 @@ inline std::string request_json(const BeatmapTimeOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    add("beatmap", json(value.beatmap));
     add("time", sdk::detail::number(value.time));
     body += "}";
     return body;
 }
 
-inline std::string request_json(const BeatmapValueOptions& value) {
+inline std::string request_json(const ControlPointConfigureOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -29,20 +45,9 @@ inline std::string request_json(const BeatmapValueOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    add("beatmap", json(value.beatmap));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const ControlPointValueOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("controlPoint", json(value.control_point));
+    if (value.is_kiai) add("isKiai", (*value.is_kiai ? "true" : "false"));
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    if (value.volume) add("volume", sdk::detail::number(*value.volume));
     body += "}";
     return body;
 }
@@ -71,7 +76,6 @@ inline std::string request_json(const TimingTickOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    add("beatmap", json(value.beatmap));
     add("endTime", sdk::detail::number(value.end_time));
     add("snapDivisor", std::to_string(value.snap_divisor));
     add("startTime", sdk::detail::number(value.start_time));

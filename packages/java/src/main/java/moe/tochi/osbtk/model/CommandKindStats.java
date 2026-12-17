@@ -228,7 +228,7 @@ public class CommandKindStats {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandKindStats.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandKindStats.class) {
          return null; // this class only serializes 'CommandKindStats' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

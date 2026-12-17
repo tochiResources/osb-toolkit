@@ -311,6 +311,64 @@ Return all control points from the loaded beatmap.
 controlPoints(): ControlPointsResult
 ```
 
+### `createAnimation2d`
+
+Create a 2D animation object value.
+
+```ts
+createAnimation2d(texturePath: string): Animation2d
+createAnimation2d(texturePath: string, additive: boolean | null): Animation2d
+createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null): Animation2d
+createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Animation2d
+createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Animation2d
+createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Animation2d
+createAnimation2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: OsbOrigin | null): Animation2d
+createAnimation2d(options: Sprite2dCreateOptions): Animation2d
+```
+
+**Options — `Sprite2dCreateOptions`**
+
+Create a 2D sprite node value.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The sprite texture path. |
+| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `frameDelay` | `number | null` | no | Optional animation frame delay in milliseconds. |
+| `frames` | `number | null` | no | Optional animation frame count. |
+| `loopType` | `OsbLoopType | null` | no | Optional animation loop mode. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
+| `origin` | `OsbOrigin | null` | no | The 2D anchor origin. |
+
+### `createAnimation3d`
+
+Create a 3D animation object value.
+
+```ts
+createAnimation3d(texturePath: string): Animation3d
+createAnimation3d(texturePath: string, additive: boolean | null): Animation3d
+createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null): Animation3d
+createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Animation3d
+createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Animation3d
+createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Animation3d
+createAnimation3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: number | null): Animation3d
+createAnimation3d(options: Sprite3dCreateOptions): Animation3d
+```
+
+**Options — `Sprite3dCreateOptions`**
+
+Create a 3D sprite node value.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The sprite texture path. |
+| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `frameDelay` | `number | null` | no | Optional animation frame delay in milliseconds. |
+| `frames` | `number | null` | no | Optional animation frame count. |
+| `loopType` | `OsbLoopType | null` | no | Optional animation loop mode. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
+| `origin` | `number | null` | no | The 3D anchor origin id (`0..8`). |
+
 ### `createAudio`
 
 Create an audio client bound to this generator's runtime.
@@ -318,6 +376,64 @@ Create an audio client bound to this generator's runtime.
 ```ts
 createAudio(): Audio
 ```
+
+### `createBeatmap`
+
+Create a beatmap value from typed fields and return the runtime Beatmap client.
+
+```ts
+createBeatmap(): Beatmap
+createBeatmap(approachRate: number): Beatmap
+createBeatmap(approachRate: number, artist: string): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[]): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[]): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[]): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[]): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number, timingPoints: ControlPoint[]): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number, timingPoints: ControlPoint[], title: string): Beatmap
+createBeatmap(approachRate: number, artist: string, audioFilename: string, backgroundPath: string | null, bookmarks: number[], breaks: BeatmapBreak[], circleSize: number, comboColors: Color4[], creator: string, formatVersion: number, hitObjects: HitObject[], hpDrainRate: number, id: number, mode: number, overallDifficulty: number, sliderMultiplier: number, sliderTickRate: number, stackLeniency: number, timingPoints: ControlPoint[], title: string, version: string): Beatmap
+createBeatmap(options: BeatmapCreateOptions): Beatmap
+```
+
+**Options — `BeatmapCreateOptions`**
+
+A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `approachRate` | `number` | no | Approach rate. |
+| `artist` | `string` | no | The map artist. |
+| `audioFilename` | `string` | no | The audio filename. |
+| `backgroundPath` | `string | null` | no | The mapset background filename. |
+| `bookmarks` | `number[]` | no | Editor bookmark timestamps. |
+| `breaks` | `BeatmapBreak[]` | no | Break intervals. |
+| `circleSize` | `number` | no | Circle size. |
+| `comboColors` | `Color4[]` | no | Combo colors. |
+| `creator` | `string` | no | The map creator. |
+| `formatVersion` | `number` | no | The `.osu` format version. |
+| `hitObjects` | `HitObject[]` | no | Hit objects. |
+| `hpDrainRate` | `number` | no | HP drain rate. |
+| `id` | `number` | no | The beatmap id. |
+| `mode` | `number` | no | The ruleset mode. |
+| `overallDifficulty` | `number` | no | Overall difficulty. |
+| `sliderMultiplier` | `number` | no | Slider velocity multiplier. |
+| `sliderTickRate` | `number` | no | Slider tick rate. |
+| `stackLeniency` | `number` | no | Stack leniency. |
+| `timingPoints` | `ControlPoint[]` | no | Timing points. |
+| `title` | `string` | no | The map title. |
+| `version` | `string` | no | The difficulty name. |
 
 ### `createCamera2d`
 
@@ -361,6 +477,44 @@ Create a 3D camera value for a generator runtime.
 | `kind` | `Camera3dKind | null` | no | The 3D projection kind (default perspective). |
 | `name` | `string | null` | no | An optional camera name for generator lookups. |
 
+### `createControlPoint`
+
+Create a control-point value from typed fields and return the runtime ControlPoint client.
+
+```ts
+createControlPoint(): ControlPoint
+createControlPoint(beatDuration: number): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number, time: number): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number, time: number, timingChange: boolean): ControlPoint
+createControlPoint(beatDuration: number, beatPerMeasure: number, customSampleSet: number, effectFlags: number, isKiai: boolean, omitFirstBarLine: boolean, sampleSet: SampleSet, speedMultiplier: number, time: number, timingChange: boolean, volume: number): ControlPoint
+createControlPoint(options: ControlPointCreateOptions): ControlPoint
+```
+
+**Options — `ControlPointCreateOptions`**
+
+A `ControlPoint` create request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `beatDuration` | `number` | no | Beat duration in milliseconds. |
+| `beatPerMeasure` | `number` | no | Beats per measure. |
+| `customSampleSet` | `number` | no | The custom sample-set index. |
+| `effectFlags` | `number` | no | The osu! effect flags bitfield. |
+| `isKiai` | `boolean` | no | Whether kiai time is active. |
+| `omitFirstBarLine` | `boolean` | no | Whether the first bar line is omitted. |
+| `sampleSet` | `SampleSet` | no | The sample set. |
+| `speedMultiplier` | `number` | no | Slider velocity multiplier. |
+| `time` | `number` | no | The point's start time in milliseconds. |
+| `timingChange` | `boolean` | no | Whether this is a red line. |
+| `volume` | `number` | no | The default sample volume. |
+
 ### `createGroup`
 
 Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -387,6 +541,133 @@ constrain an index lookup to layers on that osu! layer. When omitted,
 standard layer names keep their matching layer and custom names default
 to `Foreground`. |
 | `index` | `number | null` | no | The layer index to look up, optionally constrained by `osbLayer`. |
+
+### `createLine2d`
+
+Create a 2D line object value.
+
+```ts
+createLine2d(texturePath: string): Line2d
+createLine2d(texturePath: string, bitmapSize: number[] | null): Line2d
+createLine2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Line2d
+createLine2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Line2d
+createLine2d(options: Line2dCreateOptions): Line2d
+```
+
+**Options — `Line2dCreateOptions`**
+
+Create a 2D line node referencing a line texture with optional origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The line texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `origin` | `OsbOrigin | null` | no | The line anchor origin. |
+| `name` | `string | null` | no | An optional line node name for generator lookups. |
+
+### `createLine3d`
+
+Create a 3D line object value.
+
+```ts
+createLine3d(texturePath: string): Line3d
+createLine3d(texturePath: string, bitmapSize: number[] | null): Line3d
+createLine3d(texturePath: string, bitmapSize: number[] | null, name: string | null): Line3d
+createLine3d(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Line3d
+createLine3d(options: Line3dCreateOptions): Line3d
+```
+
+**Options — `Line3dCreateOptions`**
+
+Create a 3D line node referencing a line texture with optional origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The line texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | An optional line node name for generator lookups. |
+| `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
+
+### `createLine3dEx`
+
+Create an extended 3D line object value.
+
+```ts
+createLine3dEx(texturePath: string): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null): Line3d
+createLine3dEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null, startThickness: number | null): Line3d
+createLine3dEx(options: Line3dExCreateOptions): Line3d
+```
+
+**Options — `Line3dExCreateOptions`**
+
+A `Line3d.createEx` request (extended line with separate start/end thickness).
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The body texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `capOverlap` | `number | null` | no | Cap overlap distance. |
+| `capSprite` | `string | null` | no | Optional cap texture path. |
+| `edgeOverlap` | `number | null` | no | Minimum visible edge height. |
+| `edgeSprite` | `string | null` | no | Optional edge texture path. |
+| `enableEndCap` | `boolean | null` | no | Whether the end cap is enabled. |
+| `enableStartCap` | `boolean | null` | no | Whether the start cap is enabled. |
+| `endThickness` | `number | null` | no | Initial end thickness multiplier. |
+| `orientedCaps` | `boolean | null` | no | Whether caps rotate with the line direction. |
+| `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
+| `startThickness` | `number | null` | no | Initial start thickness multiplier. |
+
+### `createMesh2d`
+
+Create a 2D mesh object value.
+
+```ts
+createMesh2d(): Mesh2d
+createMesh2d(bitmapSize: number[] | null): Mesh2d
+createMesh2d(bitmapSize: number[] | null, name: string | null): Mesh2d
+createMesh2d(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Mesh2d
+createMesh2d(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Mesh2d
+createMesh2d(options: Mesh2dCreateOptions): Mesh2d
+```
+
+**Options — `Mesh2dCreateOptions`**
+
+Create a 2D mesh node with optional texture, origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | A label for debugging. |
+| `origin` | `OsbOrigin | null` | no | The texture anchor origin. |
+| `texturePath` | `string | null` | no | The default texture path. |
+
+### `createMesh3d`
+
+Create a 3D mesh object value.
+
+```ts
+createMesh3d(): Mesh3d
+createMesh3d(name: string | null): Mesh3d
+createMesh3d(options: Mesh3dCreateOptions): Mesh3d
+```
+
+**Options — `Mesh3dCreateOptions`**
+
+Create a 3D mesh node with optional name, texture, origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | `string | null` | no | A label for debugging. |
 
 ### `createNode2d`
 
@@ -417,6 +698,46 @@ createNode3d(): Node3d
 createNode3d(layer: OsbLayer | null): Node3d
 createNode3d(layer: OsbLayer | null, name: string | null): Node3d
 createNode3d(options: Node3dCreateOptions): Node3d
+```
+
+**Options — `Node3dCreateOptions`**
+
+A `Node3d.create` request: an empty group node.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `name` | `string | null` | no | A label for debugging. |
+
+### `createObject2d`
+
+Create an empty 2D object value.
+
+```ts
+createObject2d(): Object2d
+createObject2d(layer: OsbLayer | null): Object2d
+createObject2d(layer: OsbLayer | null, name: string | null): Object2d
+createObject2d(options: Node2dCreateOptions): Object2d
+```
+
+**Options — `Node2dCreateOptions`**
+
+Create an empty 2D group node with an optional name and layer.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `layer` | `Layer | OsbLayer | string | null` | no | The target layer: an osu! layer assignment or a storyboard layer handle. |
+| `name` | `string | null` | no | A label for debugging. |
+
+### `createObject3d`
+
+Create an empty 3D object value.
+
+```ts
+createObject3d(): Object3d
+createObject3d(layer: OsbLayer | null): Object3d
+createObject3d(layer: OsbLayer | null, name: string | null): Object3d
+createObject3d(options: Node3dCreateOptions): Object3d
 ```
 
 **Options — `Node3dCreateOptions`**
@@ -468,6 +789,64 @@ A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 | `index` | `number | null` | no | An optional scene selection index. |
 | `name` | `string | null` | no | An optional scene name for generator lookups. |
 
+### `createSprite2d`
+
+Create a 2D sprite object value.
+
+```ts
+createSprite2d(texturePath: string): Sprite2d
+createSprite2d(texturePath: string, additive: boolean | null): Sprite2d
+createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null): Sprite2d
+createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Sprite2d
+createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Sprite2d
+createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Sprite2d
+createSprite2d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: OsbOrigin | null): Sprite2d
+createSprite2d(options: Sprite2dCreateOptions): Sprite2d
+```
+
+**Options — `Sprite2dCreateOptions`**
+
+Create a 2D sprite node value.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The sprite texture path. |
+| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `frameDelay` | `number | null` | no | Optional animation frame delay in milliseconds. |
+| `frames` | `number | null` | no | Optional animation frame count. |
+| `loopType` | `OsbLoopType | null` | no | Optional animation loop mode. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
+| `origin` | `OsbOrigin | null` | no | The 2D anchor origin. |
+
+### `createSprite3d`
+
+Create a 3D sprite object value.
+
+```ts
+createSprite3d(texturePath: string): Sprite3d
+createSprite3d(texturePath: string, additive: boolean | null): Sprite3d
+createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null): Sprite3d
+createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null): Sprite3d
+createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null): Sprite3d
+createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null): Sprite3d
+createSprite3d(texturePath: string, additive: boolean | null, frameDelay: number | null, frames: number | null, loopType: OsbLoopType | null, name: string | null, origin: number | null): Sprite3d
+createSprite3d(options: Sprite3dCreateOptions): Sprite3d
+```
+
+**Options — `Sprite3dCreateOptions`**
+
+Create a 3D sprite node value.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The sprite texture path. |
+| `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `frameDelay` | `number | null` | no | Optional animation frame delay in milliseconds. |
+| `frames` | `number | null` | no | Optional animation frame count. |
+| `loopType` | `OsbLoopType | null` | no | Optional animation loop mode. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
+| `origin` | `number | null` | no | The 3D anchor origin id (`0..8`). |
+
 ### `createTimeline`
 
 Create a timeline context and append it to the runtime's world when one exists.
@@ -488,6 +867,52 @@ Wire request for `Generator.createTimeline` with its payload fields.
 | `index` | `number | null` | no | The timeline's selection index. |
 | `name` | `string | null` | no | An optional label for the timeline. |
 
+### `createTriangle2d`
+
+Create a 2D triangle object value.
+
+```ts
+createTriangle2d(texturePath: string): Triangle2d
+createTriangle2d(texturePath: string, bitmapSize: number[] | null): Triangle2d
+createTriangle2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Triangle2d
+createTriangle2d(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null, name: string | null): Triangle2d
+createTriangle2d(options: Triangle2dCreateOptions): Triangle2d
+```
+
+**Options — `Triangle2dCreateOptions`**
+
+Create a 2D triangle node with optional texture, origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The triangle texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `origin` | `OsbOrigin | null` | no | The triangle anchor origin. |
+| `name` | `string | null` | no | An optional triangle node name for generator lookups. |
+
+### `createTriangle3d`
+
+Create a 3D triangle object value.
+
+```ts
+createTriangle3d(texturePath: string): Triangle3d
+createTriangle3d(texturePath: string, bitmapSize: number[] | null): Triangle3d
+createTriangle3d(texturePath: string, bitmapSize: number[] | null, name: string | null): Triangle3d
+createTriangle3d(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Triangle3d
+createTriangle3d(options: Triangle3dCreateOptions): Triangle3d
+```
+
+**Options — `Triangle3dCreateOptions`**
+
+Create a 3D triangle node with optional texture, origin and bitmap size.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `texturePath` | `string` | yes | The triangle texture path. |
+| `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | An optional triangle node name for generator lookups. |
+| `origin` | `number | null` | no | The triangle anchor origin id (`0..8`). |
+
 ### `createWorld`
 
 Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -499,17 +924,17 @@ createWorld(children: Node3d[], color: Keyframe4[]): World
 createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null): World
 createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null): World
 createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): World
-createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], orientation: Keyframe4[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): World
 createWorld(options: WorldCreateOptions): World
 ```
 
@@ -524,10 +949,10 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 | `kind` | `DimensionKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
 | `name` | `string | null` | no | An optional label for the world. |
 | `opacity` | `Keyframe1[]` | no | World-root opacity keyframes applied to elements in the world. |
+| `orientation` | `Keyframe4[]` | no | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
 | `pivot` | `Keyframe3[]` | no | World-root pivot keyframes applied to elements in the world. |
 | `position` | `Keyframe3[]` | no | World-root position keyframes applied to elements in the world. |
 | `rotation` | `Keyframe3[]` | no | World-root Euler rotation keyframes in radians applied to elements in the world. |
-| `rotationQuaternion` | `Keyframe4[]` | no | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
 | `rotationX` | `Keyframe1[]` | no | World-root X-axis rotation keyframes applied to elements in the world. |
 | `rotationY` | `Keyframe1[]` | no | World-root Y-axis rotation keyframes applied to elements in the world. |
 | `rotationZ` | `Keyframe1[]` | no | World-root Z-axis rotation keyframes applied to elements in the world. |
@@ -560,6 +985,22 @@ A `Generator.generateScene` request: the scene to bake.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `scene` | `Scene` | yes | The 2D or 3D scene. |
+
+### `getAnimation2d`
+
+Find an animation object in the generator's 2d scene by index or name.
+
+```ts
+getAnimation2d(): Animation2d
+```
+
+### `getAnimation3d`
+
+Find an animation object in the generator's 3d scene by index or name.
+
+```ts
+getAnimation3d(): Animation3d
+```
 
 ### `getBeatmap`
 
@@ -600,8 +1041,8 @@ A request carrying a single file path.
 Find a generator or world camera by index or name.
 
 ```ts
-getCamera(index: number): SceneCameraValue
-getCamera(name: string): SceneCameraValue
+getCamera(index: number): Camera2d | Camera3d
+getCamera(name: string): Camera2d | Camera3d
 ```
 
 ### `getCamera2d`
@@ -620,6 +1061,14 @@ Find a 3D generator or world camera by index or name.
 ```ts
 getCamera3d(index: number): Camera3d
 getCamera3d(name: string): Camera3d
+```
+
+### `getControlPoint`
+
+Find a control point in the generator's active beatmap by index or name.
+
+```ts
+getControlPoint(): ControlPoint
 ```
 
 ### `getFft`
@@ -712,6 +1161,22 @@ standard layer names keep their matching layer and custom names default
 to `Foreground`. |
 | `index` | `number | null` | no | The layer index to look up, optionally constrained by `osbLayer`. |
 
+### `getLine2d`
+
+Find a line object in the generator's 2d scene by index or name.
+
+```ts
+getLine2d(): Line2d
+```
+
+### `getLine3d`
+
+Find a line object in the generator's 3d scene by index or name.
+
+```ts
+getLine3d(): Line3d
+```
+
 ### `getMapsetBitmap`
 
 Read image dimensions from a path relative to the mapset root.
@@ -728,6 +1193,22 @@ A request carrying a single file path.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
+
+### `getMesh2d`
+
+Find a mesh object in the generator's 2d scene by index or name.
+
+```ts
+getMesh2d(): Mesh2d
+```
+
+### `getMesh3d`
+
+Find a mesh object in the generator's 3d scene by index or name.
+
+```ts
+getMesh3d(): Mesh3d
+```
 
 ### `getNode`
 
@@ -756,6 +1237,22 @@ getNode3d(index: number): Node3d
 getNode3d(name: string): Node3d
 ```
 
+### `getObject2d`
+
+Find a object object in the generator's 2d scene by index or name.
+
+```ts
+getObject2d(): Object2d
+```
+
+### `getObject3d`
+
+Find a object object in the generator's 3d scene by index or name.
+
+```ts
+getObject3d(): Object3d
+```
+
 ### `getProjectBitmap`
 
 Read image dimensions from a path relative to the project root.
@@ -778,8 +1275,40 @@ A request carrying a single file path.
 Find a generator scene by index or name.
 
 ```ts
-getScene(index: number): Scene
-getScene(name: string): Scene
+getScene(index: number): Scene2d
+getScene(name: string): Scene2d
+```
+
+### `getSprite2d`
+
+Find a sprite object in the generator's 2d scene by index or name.
+
+```ts
+getSprite2d(): Sprite2d
+```
+
+### `getSprite3d`
+
+Find a sprite object in the generator's 3d scene by index or name.
+
+```ts
+getSprite3d(): Sprite3d
+```
+
+### `getTriangle2d`
+
+Find a triangle object in the generator's 2d scene by index or name.
+
+```ts
+getTriangle2d(): Triangle2d
+```
+
+### `getTriangle3d`
+
+Find a triangle object in the generator's 3d scene by index or name.
+
+```ts
+getTriangle3d(): Triangle3d
 ```
 
 ### `getWorld`

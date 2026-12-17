@@ -50,77 +50,89 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A sampled 3D object state.
+ * Sampled state of a 3D object.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Object3dState {
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Color4 color;
 
   public static final String SERIALIZED_NAME_DETERMINANT = "determinant";
   @SerializedName(SERIALIZED_NAME_DETERMINANT)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double determinant;
+
+  public static final String SERIALIZED_NAME_DOF_DISABLED = "dofDisabled";
+  @SerializedName(SERIALIZED_NAME_DOF_DISABLED)
+  @javax.annotation.Nullable
+  private Boolean dofDisabled;
+
+  public static final String SERIALIZED_NAME_DOF_LEVEL = "dofLevel";
+  @SerializedName(SERIALIZED_NAME_DOF_LEVEL)
+  @javax.annotation.Nullable
+  private Integer dofLevel;
+
+  public static final String SERIALIZED_NAME_LOD_DISABLED = "lodDisabled";
+  @SerializedName(SERIALIZED_NAME_LOD_DISABLED)
+  @javax.annotation.Nullable
+  private Boolean lodDisabled;
+
+  public static final String SERIALIZED_NAME_LOD_LEVEL = "lodLevel";
+  @SerializedName(SERIALIZED_NAME_LOD_LEVEL)
+  @javax.annotation.Nullable
+  private Integer lodLevel;
 
   public static final String SERIALIZED_NAME_OPACITY = "opacity";
   @SerializedName(SERIALIZED_NAME_OPACITY)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double opacity;
+
+  public static final String SERIALIZED_NAME_POSITION = "position";
+  @SerializedName(SERIALIZED_NAME_POSITION)
+  @javax.annotation.Nullable
+  private Vector3 position;
+
+  public static final String SERIALIZED_NAME_ROTATION = "rotation";
+  @SerializedName(SERIALIZED_NAME_ROTATION)
+  @javax.annotation.Nullable
+  private Vector3 rotation;
 
   public static final String SERIALIZED_NAME_ROTATION_BEFORE = "rotationBefore";
   @SerializedName(SERIALIZED_NAME_ROTATION_BEFORE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Vector3 rotationBefore;
 
   public static final String SERIALIZED_NAME_ROTATION_XYZ = "rotationXyz";
   @SerializedName(SERIALIZED_NAME_ROTATION_XYZ)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Vector3 rotationXyz;
+
+  public static final String SERIALIZED_NAME_SCALE = "scale";
+  @SerializedName(SERIALIZED_NAME_SCALE)
+  @javax.annotation.Nullable
+  private Vector3 scale;
 
   public static final String SERIALIZED_NAME_TIME = "time";
   @SerializedName(SERIALIZED_NAME_TIME)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double time;
 
   public static final String SERIALIZED_NAME_WORLD_TRANSFORM = "worldTransform";
   @SerializedName(SERIALIZED_NAME_WORLD_TRANSFORM)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Matrix4 worldTransform;
 
   public static final String SERIALIZED_NAME_Z_DEPTH = "zDepth";
   @SerializedName(SERIALIZED_NAME_Z_DEPTH)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double zDepth;
 
   public Object3dState() {
   }
 
-  /**
-   * Creates a new {@code Object3dState} with its required fields populated.
-   *
-   * @param color the color value
-   * @param determinant the determinant value
-   * @param opacity the opacity value
-   * @param rotationBefore the rotationBefore value
-   * @param rotationXyz the rotationXyz value
-   * @param time the time value
-   * @param worldTransform the worldTransform value
-   * @param zDepth the zDepth value
-   */
-  public Object3dState(Color4 color, Double determinant, Double opacity, Vector3 rotationBefore, Vector3 rotationXyz, Double time, Matrix4 worldTransform, Double zDepth) {
-    this.color = java.util.Objects.requireNonNull(color, "color");
-    this.determinant = java.util.Objects.requireNonNull(determinant, "determinant");
-    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
-    this.rotationBefore = java.util.Objects.requireNonNull(rotationBefore, "rotationBefore");
-    this.rotationXyz = java.util.Objects.requireNonNull(rotationXyz, "rotationXyz");
-    this.time = java.util.Objects.requireNonNull(time, "time");
-    this.worldTransform = java.util.Objects.requireNonNull(worldTransform, "worldTransform");
-    this.zDepth = java.util.Objects.requireNonNull(zDepth, "zDepth");
-  }
-
-  public Object3dState color(@javax.annotation.Nonnull Color4 color) {
+  public Object3dState color(@javax.annotation.Nullable Color4 color) {
     this.color = color;
     return this;
   }
@@ -129,17 +141,17 @@ public class Object3dState {
    * The inherited tint.
    * @return color
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Color4 getColor() {
     return color;
   }
 
-  public void setColor(@javax.annotation.Nonnull Color4 color) {
+  public void setColor(@javax.annotation.Nullable Color4 color) {
     this.color = color;
   }
 
 
-  public Object3dState determinant(@javax.annotation.Nonnull Double determinant) {
+  public Object3dState determinant(@javax.annotation.Nullable Double determinant) {
     this.determinant = determinant;
     return this;
   }
@@ -148,17 +160,95 @@ public class Object3dState {
    * The world-transform determinant (negative means mirrored).
    * @return determinant
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getDeterminant() {
     return determinant;
   }
 
-  public void setDeterminant(@javax.annotation.Nonnull Double determinant) {
+  public void setDeterminant(@javax.annotation.Nullable Double determinant) {
     this.determinant = determinant;
   }
 
 
-  public Object3dState opacity(@javax.annotation.Nonnull Double opacity) {
+  public Object3dState dofDisabled(@javax.annotation.Nullable Boolean dofDisabled) {
+    this.dofDisabled = dofDisabled;
+    return this;
+  }
+
+  /**
+   * Whether depth-of-field processing is disabled.
+   * @return dofDisabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getDofDisabled() {
+    return dofDisabled;
+  }
+
+  public void setDofDisabled(@javax.annotation.Nullable Boolean dofDisabled) {
+    this.dofDisabled = dofDisabled;
+  }
+
+
+  public Object3dState dofLevel(@javax.annotation.Nullable Integer dofLevel) {
+    this.dofLevel = dofLevel;
+    return this;
+  }
+
+  /**
+   * The active depth-of-field level.
+   * minimum: 0
+   * @return dofLevel
+   */
+  @javax.annotation.Nullable
+  public Integer getDofLevel() {
+    return dofLevel;
+  }
+
+  public void setDofLevel(@javax.annotation.Nullable Integer dofLevel) {
+    this.dofLevel = dofLevel;
+  }
+
+
+  public Object3dState lodDisabled(@javax.annotation.Nullable Boolean lodDisabled) {
+    this.lodDisabled = lodDisabled;
+    return this;
+  }
+
+  /**
+   * Whether level-of-detail processing is disabled.
+   * @return lodDisabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getLodDisabled() {
+    return lodDisabled;
+  }
+
+  public void setLodDisabled(@javax.annotation.Nullable Boolean lodDisabled) {
+    this.lodDisabled = lodDisabled;
+  }
+
+
+  public Object3dState lodLevel(@javax.annotation.Nullable Integer lodLevel) {
+    this.lodLevel = lodLevel;
+    return this;
+  }
+
+  /**
+   * The active level-of-detail level.
+   * minimum: 0
+   * @return lodLevel
+   */
+  @javax.annotation.Nullable
+  public Integer getLodLevel() {
+    return lodLevel;
+  }
+
+  public void setLodLevel(@javax.annotation.Nullable Integer lodLevel) {
+    this.lodLevel = lodLevel;
+  }
+
+
+  public Object3dState opacity(@javax.annotation.Nullable Double opacity) {
     this.opacity = opacity;
     return this;
   }
@@ -167,17 +257,55 @@ public class Object3dState {
    * The inherited opacity.
    * @return opacity
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getOpacity() {
     return opacity;
   }
 
-  public void setOpacity(@javax.annotation.Nonnull Double opacity) {
+  public void setOpacity(@javax.annotation.Nullable Double opacity) {
     this.opacity = opacity;
   }
 
 
-  public Object3dState rotationBefore(@javax.annotation.Nonnull Vector3 rotationBefore) {
+  public Object3dState position(@javax.annotation.Nullable Vector3 position) {
+    this.position = position;
+    return this;
+  }
+
+  /**
+   * Sampled local position.
+   * @return position
+   */
+  @javax.annotation.Nullable
+  public Vector3 getPosition() {
+    return position;
+  }
+
+  public void setPosition(@javax.annotation.Nullable Vector3 position) {
+    this.position = position;
+  }
+
+
+  public Object3dState rotation(@javax.annotation.Nullable Vector3 rotation) {
+    this.rotation = rotation;
+    return this;
+  }
+
+  /**
+   * Sampled local Euler rotation.
+   * @return rotation
+   */
+  @javax.annotation.Nullable
+  public Vector3 getRotation() {
+    return rotation;
+  }
+
+  public void setRotation(@javax.annotation.Nullable Vector3 rotation) {
+    this.rotation = rotation;
+  }
+
+
+  public Object3dState rotationBefore(@javax.annotation.Nullable Vector3 rotationBefore) {
     this.rotationBefore = rotationBefore;
     return this;
   }
@@ -186,17 +314,17 @@ public class Object3dState {
    * Accumulated Euler rotation sampled one frame earlier (&#x60;time - 33.3&#x60;).
    * @return rotationBefore
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Vector3 getRotationBefore() {
     return rotationBefore;
   }
 
-  public void setRotationBefore(@javax.annotation.Nonnull Vector3 rotationBefore) {
+  public void setRotationBefore(@javax.annotation.Nullable Vector3 rotationBefore) {
     this.rotationBefore = rotationBefore;
   }
 
 
-  public Object3dState rotationXyz(@javax.annotation.Nonnull Vector3 rotationXyz) {
+  public Object3dState rotationXyz(@javax.annotation.Nullable Vector3 rotationXyz) {
     this.rotationXyz = rotationXyz;
     return this;
   }
@@ -205,17 +333,36 @@ public class Object3dState {
    * Accumulated Euler rotation in radians.
    * @return rotationXyz
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Vector3 getRotationXyz() {
     return rotationXyz;
   }
 
-  public void setRotationXyz(@javax.annotation.Nonnull Vector3 rotationXyz) {
+  public void setRotationXyz(@javax.annotation.Nullable Vector3 rotationXyz) {
     this.rotationXyz = rotationXyz;
   }
 
 
-  public Object3dState time(@javax.annotation.Nonnull Double time) {
+  public Object3dState scale(@javax.annotation.Nullable Vector3 scale) {
+    this.scale = scale;
+    return this;
+  }
+
+  /**
+   * Sampled local scale.
+   * @return scale
+   */
+  @javax.annotation.Nullable
+  public Vector3 getScale() {
+    return scale;
+  }
+
+  public void setScale(@javax.annotation.Nullable Vector3 scale) {
+    this.scale = scale;
+  }
+
+
+  public Object3dState time(@javax.annotation.Nullable Double time) {
     this.time = time;
     return this;
   }
@@ -224,17 +371,17 @@ public class Object3dState {
    * The sample time in milliseconds.
    * @return time
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getTime() {
     return time;
   }
 
-  public void setTime(@javax.annotation.Nonnull Double time) {
+  public void setTime(@javax.annotation.Nullable Double time) {
     this.time = time;
   }
 
 
-  public Object3dState worldTransform(@javax.annotation.Nonnull Matrix4 worldTransform) {
+  public Object3dState worldTransform(@javax.annotation.Nullable Matrix4 worldTransform) {
     this.worldTransform = worldTransform;
     return this;
   }
@@ -243,17 +390,17 @@ public class Object3dState {
    * The accumulated world transform.
    * @return worldTransform
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Matrix4 getWorldTransform() {
     return worldTransform;
   }
 
-  public void setWorldTransform(@javax.annotation.Nonnull Matrix4 worldTransform) {
+  public void setWorldTransform(@javax.annotation.Nullable Matrix4 worldTransform) {
     this.worldTransform = worldTransform;
   }
 
 
-  public Object3dState zDepth(@javax.annotation.Nonnull Double zDepth) {
+  public Object3dState zDepth(@javax.annotation.Nullable Double zDepth) {
     this.zDepth = zDepth;
     return this;
   }
@@ -262,12 +409,12 @@ public class Object3dState {
    * Accumulated painter&#39;s-algorithm depth.
    * @return zDepth
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getzDepth() {
     return zDepth;
   }
 
-  public void setzDepth(@javax.annotation.Nonnull Double zDepth) {
+  public void setzDepth(@javax.annotation.Nullable Double zDepth) {
     this.zDepth = zDepth;
   }
 
@@ -284,9 +431,16 @@ public class Object3dState {
     Object3dState object3dState = (Object3dState) o;
     return Objects.equals(this.color, object3dState.color) &&
         Objects.equals(this.determinant, object3dState.determinant) &&
+        Objects.equals(this.dofDisabled, object3dState.dofDisabled) &&
+        Objects.equals(this.dofLevel, object3dState.dofLevel) &&
+        Objects.equals(this.lodDisabled, object3dState.lodDisabled) &&
+        Objects.equals(this.lodLevel, object3dState.lodLevel) &&
         Objects.equals(this.opacity, object3dState.opacity) &&
+        Objects.equals(this.position, object3dState.position) &&
+        Objects.equals(this.rotation, object3dState.rotation) &&
         Objects.equals(this.rotationBefore, object3dState.rotationBefore) &&
         Objects.equals(this.rotationXyz, object3dState.rotationXyz) &&
+        Objects.equals(this.scale, object3dState.scale) &&
         Objects.equals(this.time, object3dState.time) &&
         Objects.equals(this.worldTransform, object3dState.worldTransform) &&
         Objects.equals(this.zDepth, object3dState.zDepth);
@@ -294,7 +448,7 @@ public class Object3dState {
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, determinant, opacity, rotationBefore, rotationXyz, time, worldTransform, zDepth);
+    return Objects.hash(color, determinant, dofDisabled, dofLevel, lodDisabled, lodLevel, opacity, position, rotation, rotationBefore, rotationXyz, scale, time, worldTransform, zDepth);
   }
 
   @Override
@@ -303,9 +457,16 @@ public class Object3dState {
     sb.append("class Object3dState {\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    determinant: ").append(toIndentedString(determinant)).append("\n");
+    sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
+    sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
+    sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
+    sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
+    sb.append("    position: ").append(toIndentedString(position)).append("\n");
+    sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    rotationBefore: ").append(toIndentedString(rotationBefore)).append("\n");
     sb.append("    rotationXyz: ").append(toIndentedString(rotationXyz)).append("\n");
+    sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    time: ").append(toIndentedString(time)).append("\n");
     sb.append("    worldTransform: ").append(toIndentedString(worldTransform)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
@@ -327,10 +488,10 @@ public class Object3dState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "opacity", "rotationBefore", "rotationXyz", "time", "worldTransform", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("color", "determinant", "opacity", "rotationBefore", "rotationXyz", "time", "worldTransform", "zDepth"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -353,29 +514,42 @@ public class Object3dState {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Object3dState` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Object3dState.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `color`
-      Color4.validateJsonElement(jsonObj.get("color"));
-      // validate the required field `rotationBefore`
-      Vector3.validateJsonElement(jsonObj.get("rotationBefore"));
-      // validate the required field `rotationXyz`
-      Vector3.validateJsonElement(jsonObj.get("rotationXyz"));
-      // validate the required field `worldTransform`
-      Matrix4.validateJsonElement(jsonObj.get("worldTransform"));
+      // validate the optional field `color`
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        Color4.validateJsonElement(jsonObj.get("color"));
+      }
+      // validate the optional field `position`
+      if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("position"));
+      }
+      // validate the optional field `rotation`
+      if (jsonObj.get("rotation") != null && !jsonObj.get("rotation").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("rotation"));
+      }
+      // validate the optional field `rotationBefore`
+      if (jsonObj.get("rotationBefore") != null && !jsonObj.get("rotationBefore").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("rotationBefore"));
+      }
+      // validate the optional field `rotationXyz`
+      if (jsonObj.get("rotationXyz") != null && !jsonObj.get("rotationXyz").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("rotationXyz"));
+      }
+      // validate the optional field `scale`
+      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("scale"));
+      }
+      // validate the optional field `worldTransform`
+      if (jsonObj.get("worldTransform") != null && !jsonObj.get("worldTransform").isJsonNull()) {
+        Matrix4.validateJsonElement(jsonObj.get("worldTransform"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Object3dState.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Object3dState.class) {
          return null; // this class only serializes 'Object3dState' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

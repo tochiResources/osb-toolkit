@@ -32,6 +32,22 @@ struct OszImportOptions {
     std::string output_dir = "";
 };
 
+/// A binary STL/GLB parsing request.
+struct ParseBytesOptions {
+    /// The file bytes.
+    std::vector<int> bytes = {};
+    /// Parsing/material options.
+    std::optional<ObjParseOptions> parse_options;
+};
+
+/// A text-based OBJ parsing request.
+struct ParseObjOptions {
+    /// Parsing/material options.
+    std::optional<ObjParseOptions> parse_options;
+    /// The OBJ text.
+    std::string text = "";
+};
+
 /// A Douglas-Peucker simplification request.
 struct SimplifyOptions {
     /// The polyline to simplify.

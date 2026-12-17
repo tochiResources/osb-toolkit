@@ -232,16 +232,12 @@ public partial class SdkTests
     [Fact]
     public void BakesATyped2dScene()
     {
-        Node2d root = tochiRes.osbTK.Client.Libraries.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
-        Node2d sprite = tochiRes.osbTK.Client.Libraries.Scene2d.CreateSprite(
-            new Sprite2dCreateOptions
-            {
-                Origin = OsbOrigin.Centre,
-                TexturePath = "sb/dot.png",
-            }
+        using var sceneClient = new tochiRes.osbTK.Client.Runtime.Scene2d();
+        var rootClient = sceneClient.CreateNode(new Node2dCreateOptions { Name = "root" });
+        var spriteClient = sceneClient.CreateSprite(
+            new Sprite2dCreateOptions { Origin = OsbOrigin.Centre, TexturePath = "sb/dot.png" }
         );
-        Scene2d withSprite = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(sprite, new Scene2d(root: root));
-        Node2d line = tochiRes.osbTK.Client.Libraries.Line2d.Create(
+        var lineClient = sceneClient.CreateLine(
             new Line2dCreateOptions
             {
                 TexturePath = "sb/line.png",
@@ -249,8 +245,7 @@ public partial class SdkTests
                 BitmapSize = [100, 100],
             }
         );
-        Assert.NotNull(line.Line);
-        Node2d triangle = tochiRes.osbTK.Client.Libraries.Triangle2d.Create(
+        var triangleClient = sceneClient.CreateTriangle(
             new Triangle2dCreateOptions
             {
                 TexturePath = "sb/tri.png",
@@ -258,8 +253,7 @@ public partial class SdkTests
                 BitmapSize = [100, 100],
             }
         );
-        Assert.NotNull(triangle.Triangle);
-        Node2d mesh = tochiRes.osbTK.Client.Libraries.Mesh2d.Create(
+        var meshClient = sceneClient.CreateMesh(
             new Mesh2dCreateOptions
             {
                 TexturePath = "sb/mesh.png",
@@ -267,6 +261,12 @@ public partial class SdkTests
                 BitmapSize = [100, 100],
             }
         );
+        Node2d sprite = AsModel<Node2d>(spriteClient.Value);
+        Node2d line = AsModel<Node2d>(lineClient.Value);
+        Node2d triangle = AsModel<Node2d>(triangleClient.Value);
+        Node2d mesh = AsModel<Node2d>(meshClient.Value);
+        Assert.NotNull(line.Line);
+        Assert.NotNull(triangle.Triangle);
         mesh.Mesh.Vertices =
         [
             new Vector2 { X = 0, Y = 0 },
@@ -274,12 +274,17 @@ public partial class SdkTests
             new Vector2 { X = 0, Y = 100 },
         ];
         mesh.Mesh.Faces = [new MeshFace { Indices = [0, 1, 2] }];
-        Scene2d withLine = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(line, withSprite);
-        Scene2d withTriangle = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(triangle, withLine);
-        Scene2d scene = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(mesh, withTriangle);
-        Scene2dTimeRangeResult range = tochiRes.osbTK.Client.Libraries.Scene2d.TimeRange(scene);
-        Assert.NotNull(range);
-        Storyboard storyboard = tochiRes.osbTK.Client.Libraries.Scene2d.Generate(scene);
+        var rootObject = new tochiRes.osbTK.Client.Runtime.Object2d(
+            new tochiRes.osbTK.Model.Object2d(name: "root")
+        );
+        var withSprite = rootObject.AddChild(sprite);
+        var withLine = withSprite.AddChild(line);
+        var withTriangle = withLine.AddChild(triangle);
+        var withMesh = withTriangle.AddChild(mesh);
+        var sceneModel = new Scene2d(root: AsModel<Node2d>(withMesh.Value));
+        Assert.NotNull(new tochiRes.osbTK.Client.Runtime.Scene2d(sceneModel).TimeRange());
+        using Client.Runtime.Generator generator = new();
+        Storyboard storyboard = generator.GenerateScene(new Scene(scene2d: sceneModel));
         Assert.Equal(6, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
     }
 
@@ -291,8 +296,9 @@ public partial class SdkTests
         foreach (JToken testCase in (JArray)corpus["cases"]!)
         {
             Scene3d scene = testCase["input"]!.ToObject<Scene3d>()!;
-            BakedStoryboard baked = tochiRes.osbTK.Client.Libraries.Scene3d.Generate(scene);
-            IReadOnlyList<BakedSprite> sprites = baked.Sprites;
+            using Client.Runtime.Generator generator = new();
+            Storyboard baked = generator.GenerateScene(new Scene(scene3d: scene));
+            List<StoryboardSprite> sprites = baked.Layers.SelectMany(layer => layer.Sprites).ToList();
             JToken expect = testCase["expect"]!;
 
             if (expect["spriteCount"] is not null)
@@ -301,7 +307,7 @@ public partial class SdkTests
             }
             if (expect["firstSpritePath"] is not null)
             {
-                Assert.Equal(expect["firstSpritePath"]!.Value<string>(), sprites[0].SpritePath);
+                Assert.Equal(expect["firstSpritePath"]!.Value<string>(), sprites[0].TexturePath);
             }
             cases++;
         }
@@ -312,29 +318,32 @@ public partial class SdkTests
     [Fact]
     public void BakesATypedSceneAndEvaluatesCustomEasing()
     {
-        Node3d node = tochiRes.osbTK.Client.Libraries.Scene3d.CreateNode();
-        Node3d sprite = tochiRes.osbTK.Client.Libraries.Scene3d.CreateSprite(
-            new Sprite3dCreateOptions
-            {
-                TexturePath = "sb/dot.png",
-                Origin = 4,
-            }
+        using var sceneClient = new tochiRes.osbTK.Client.Runtime.Scene3d();
+        var nodeClient = sceneClient.CreateNode();
+        var spriteClient = sceneClient.CreateSprite(
+            new Sprite3dCreateOptions { TexturePath = "sb/dot.png", Origin = 4 }
         );
+        Node3d spriteModel = AsModel<Node3d>(spriteClient.Value);
         Scene3d scene = new(
-            nodes: [sprite],
+            nodes: [spriteModel],
             options: new BakeOptions(endTime: 0)
         );
-        Assert.NotNull(node);
-        Assert.Single(tochiRes.osbTK.Client.Libraries.Scene3d.AddChild(sprite, new Scene3d(nodes: [])).Nodes);
-        Assert.NotNull(tochiRes.osbTK.Client.Libraries.Scene3d.TimeRange(scene));
-        BakedStoryboard baked = tochiRes.osbTK.Client.Libraries.Scene3d.Generate(scene);
-        Assert.Single(baked.Sprites);
-        Assert.Equal("sb/dot.png", baked.Sprites[0].SpritePath);
-        Assert.NotEmpty(baked.Sprites[0].Commands);
+        Assert.NotNull(nodeClient.Value);
+        var added = new tochiRes.osbTK.Client.Runtime.Object3d(
+            new tochiRes.osbTK.Model.Object3d(kind: Node3dKind.Group)
+        ).AddChild(spriteModel);
+        Assert.Single(AsModel<Node3d>(added.Value).Children ?? []);
+        Assert.NotNull(new tochiRes.osbTK.Client.Runtime.Scene3d(scene).TimeRange());
+        using Client.Runtime.Generator generator = new();
+        Storyboard baked = generator.GenerateScene(new Scene(scene3d: scene));
+        List<StoryboardSprite> sprites = baked.Layers.SelectMany(layer => layer.Sprites).ToList();
+        Assert.Single(sprites);
+        Assert.Equal("sb/dot.png", sprites[0].TexturePath);
+        Assert.NotEmpty(sprites[0].Commands);
 
         CubicBezierEasing ease = new() { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 };
-        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Core.EasingValue(0.0, null, ease), 6);
-        Assert.Equal(1.0, tochiRes.osbTK.Client.Core.Core.EasingValue(1.0, null, ease), 6);
+        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Easing.EasingValue(0.0, null, ease), 6);
+        Assert.Equal(1.0, tochiRes.osbTK.Client.Core.Easing.EasingValue(1.0, null, ease), 6);
     }
 
     [Fact]

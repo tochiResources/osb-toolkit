@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.EasingSegment;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Evaluate a piecewise easing remap defined by segments.

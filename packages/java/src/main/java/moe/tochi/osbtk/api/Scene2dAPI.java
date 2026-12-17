@@ -27,20 +27,30 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Camera2d;
+import moe.tochi.osbtk.model.Camera3d;
+import moe.tochi.osbtk.model.ColorResult;
 import moe.tochi.osbtk.model.Line2dCreateRequest;
 import moe.tochi.osbtk.model.Mesh2dCreateRequest;
 import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Node2dCreateRequest;
+import moe.tochi.osbtk.model.Object2d;
+import moe.tochi.osbtk.model.Object2dConfigureRequest;
+import moe.tochi.osbtk.model.RuntimeObjectLookupRequest;
+import moe.tochi.osbtk.model.ScalarResult;
 import moe.tochi.osbtk.model.Scene2d;
-import moe.tochi.osbtk.model.Scene2dAddChildRequest;
-import moe.tochi.osbtk.model.Scene2dAddChildrenRequest;
 import moe.tochi.osbtk.model.Scene2dAddTimelineRequest;
-import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
-import moe.tochi.osbtk.model.Scene2dGenerateRequest;
-import moe.tochi.osbtk.model.Scene2dTimeRangeRequest;
-import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
+import moe.tochi.osbtk.model.Scene2dInfo;
+import moe.tochi.osbtk.model.Scene2dRequest;
+import moe.tochi.osbtk.model.Scene2dState;
+import moe.tochi.osbtk.model.Scene2dStateRequest;
+import moe.tochi.osbtk.model.SceneCamera3dCreateRequest;
+import moe.tochi.osbtk.model.SceneCameraCreateRequest;
+import moe.tochi.osbtk.model.SceneCameraLookupRequest;
+import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.Sprite2dCreateRequest;
-import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.Triangle2dCreateRequest;
+import moe.tochi.osbtk.model.Vector2Result;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -85,260 +95,6 @@ public class Scene2dAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for addChild
-     * @param scene2dAddChildRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call addChildCall(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = scene2dAddChildRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/Scene2d.addChild";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call addChildValidateBeforeCall(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene2dAddChildRequest' is set
-        if (scene2dAddChildRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene2dAddChildRequest' when calling addChild(Async)");
-        }
-
-        return addChildCall(scene2dAddChildRequest, _callback);
-
-    }
-
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-     * @param scene2dAddChildRequest  (required)
-     * @return Scene2d
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
-     </table>
-     */
-    public Scene2d addChild(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
-        ApiResponse<Scene2d> localVarResp = _addChildWithHttpInfo(scene2dAddChildRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-     * @param scene2dAddChildRequest  (required)
-     * @return ApiResponse&lt;Scene2d&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<Scene2d> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
-        okhttp3.Call localVarCall = addChildValidateBeforeCall(scene2dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node. (asynchronously)
-     * Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-     * @param scene2dAddChildRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback<Scene2d> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = addChildValidateBeforeCall(scene2dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for addChildren
-     * @param scene2dAddChildrenRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call addChildrenCall(@javax.annotation.Nonnull Scene2dAddChildrenRequest scene2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = scene2dAddChildrenRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/Scene2d.addChildren";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call addChildrenValidateBeforeCall(@javax.annotation.Nonnull Scene2dAddChildrenRequest scene2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene2dAddChildrenRequest' is set
-        if (scene2dAddChildrenRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene2dAddChildrenRequest' when calling addChildren(Async)");
-        }
-
-        return addChildrenCall(scene2dAddChildrenRequest, _callback);
-
-    }
-
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-     * @param scene2dAddChildrenRequest  (required)
-     * @return Scene2d
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
-     </table>
-     */
-    public Scene2d addChildren(@javax.annotation.Nonnull Scene2dAddChildrenRequest scene2dAddChildrenRequest) throws ApiException {
-        ApiResponse<Scene2d> localVarResp = _addChildrenWithHttpInfo(scene2dAddChildrenRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-     * @param scene2dAddChildrenRequest  (required)
-     * @return ApiResponse&lt;Scene2d&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<Scene2d> _addChildrenWithHttpInfo(@javax.annotation.Nonnull Scene2dAddChildrenRequest scene2dAddChildrenRequest) throws ApiException {
-        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(scene2dAddChildrenRequest, null);
-        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call. (asynchronously)
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-     * @param scene2dAddChildrenRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated scene with all children appended </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call addChildrenAsync(@javax.annotation.Nonnull Scene2dAddChildrenRequest scene2dAddChildrenRequest, final ApiCallback<Scene2d> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(scene2dAddChildrenRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
     /**
      * Build call for addTimeline
      * @param scene2dAddTimelineRequest  (required)
@@ -467,6 +223,641 @@ public class Scene2dAPI {
         return localVarCall;
     }
     /**
+     * Build call for colorAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.colorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling colorAt(Async)");
+        }
+
+        return colorAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s color at a time.
+     * Sample the 2d scene&#39;s color at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ColorResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ColorResult colorAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _colorAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s color at a time.
+     * Sample the 2d scene&#39;s color at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ColorResult> _colorAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s color at a time. (asynchronously)
+     * Sample the 2d scene&#39;s color at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for configure
+     * @param object2dConfigureRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2d scene&#39;s state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dConfigureRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.configure";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dConfigureRequest' is set
+        if (object2dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling configure(Async)");
+        }
+
+        return configureCall(object2dConfigureRequest, _callback);
+
+    }
+
+    /**
+     * Configure the 2d scene&#39;s state and return its information.
+     * Configure the 2d scene&#39;s state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return Scene2dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2d scene&#39;s state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene2dInfo configure(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        ApiResponse<Scene2dInfo> localVarResp = _configureWithHttpInfo(object2dConfigureRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Configure the 2d scene&#39;s state and return its information.
+     * Configure the 2d scene&#39;s state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return ApiResponse&lt;Scene2dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2d scene&#39;s state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene2dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, null);
+        Type localVarReturnType = new TypeToken<Scene2dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Configure the 2d scene&#39;s state and return its information. (asynchronously)
+     * Configure the 2d scene&#39;s state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2d scene&#39;s state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Scene2dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene2dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createAnimation
+     * @param sprite2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an animation object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAnimationCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sprite2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.createAnimation";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAnimationValidateBeforeCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sprite2dCreateRequest' is set
+        if (sprite2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sprite2dCreateRequest' when calling createAnimation(Async)");
+        }
+
+        return createAnimationCall(sprite2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create an animation object in the 2d scene.
+     * Create an animation object in the 2d scene.
+     * @param sprite2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an animation object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createAnimation(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createAnimationWithHttpInfo(sprite2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an animation object in the 2d scene.
+     * Create an animation object in the 2d scene.
+     * @param sprite2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an animation object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createAnimationWithHttpInfo(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAnimationValidateBeforeCall(sprite2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an animation object in the 2d scene. (asynchronously)
+     * Create an animation object in the 2d scene.
+     * @param sprite2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an animation object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAnimationAsync(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAnimationValidateBeforeCall(sprite2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createCamera2d
+     * @param sceneCameraCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCamera2dCall(@javax.annotation.Nonnull SceneCameraCreateRequest sceneCameraCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sceneCameraCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.createCamera2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCamera2dValidateBeforeCall(@javax.annotation.Nonnull SceneCameraCreateRequest sceneCameraCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCameraCreateRequest' is set
+        if (sceneCameraCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCameraCreateRequest' when calling createCamera2d(Async)");
+        }
+
+        return createCamera2dCall(sceneCameraCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 2D camera value for the 2d scene.
+     * Create a 2D camera value for the 2d scene.
+     * @param sceneCameraCreateRequest  (required)
+     * @return Camera2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Camera2d createCamera2d(@javax.annotation.Nonnull SceneCameraCreateRequest sceneCameraCreateRequest) throws ApiException {
+        ApiResponse<Camera2d> localVarResp = _createCamera2dWithHttpInfo(sceneCameraCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 2D camera value for the 2d scene.
+     * Create a 2D camera value for the 2d scene.
+     * @param sceneCameraCreateRequest  (required)
+     * @return ApiResponse&lt;Camera2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Camera2d> _createCamera2dWithHttpInfo(@javax.annotation.Nonnull SceneCameraCreateRequest sceneCameraCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCamera2dValidateBeforeCall(sceneCameraCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 2D camera value for the 2d scene. (asynchronously)
+     * Create a 2D camera value for the 2d scene.
+     * @param sceneCameraCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCamera2dAsync(@javax.annotation.Nonnull SceneCameraCreateRequest sceneCameraCreateRequest, final ApiCallback<Camera2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCamera2dValidateBeforeCall(sceneCameraCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createCamera3d
+     * @param sceneCamera3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCamera3dCall(@javax.annotation.Nonnull SceneCamera3dCreateRequest sceneCamera3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sceneCamera3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.createCamera3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createCamera3dValidateBeforeCall(@javax.annotation.Nonnull SceneCamera3dCreateRequest sceneCamera3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCamera3dCreateRequest' is set
+        if (sceneCamera3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCamera3dCreateRequest' when calling createCamera3d(Async)");
+        }
+
+        return createCamera3dCall(sceneCamera3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D camera value for the 2d scene.
+     * Create a 3D camera value for the 2d scene.
+     * @param sceneCamera3dCreateRequest  (required)
+     * @return Camera3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Camera3d createCamera3d(@javax.annotation.Nonnull SceneCamera3dCreateRequest sceneCamera3dCreateRequest) throws ApiException {
+        ApiResponse<Camera3d> localVarResp = _createCamera3dWithHttpInfo(sceneCamera3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D camera value for the 2d scene.
+     * Create a 3D camera value for the 2d scene.
+     * @param sceneCamera3dCreateRequest  (required)
+     * @return ApiResponse&lt;Camera3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Camera3d> _createCamera3dWithHttpInfo(@javax.annotation.Nonnull SceneCamera3dCreateRequest sceneCamera3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createCamera3dValidateBeforeCall(sceneCamera3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D camera value for the 2d scene. (asynchronously)
+     * Create a 3D camera value for the 2d scene.
+     * @param sceneCamera3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D camera value for the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createCamera3dAsync(@javax.annotation.Nonnull SceneCamera3dCreateRequest sceneCamera3dCreateRequest, final ApiCallback<Camera3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createCamera3dValidateBeforeCall(sceneCamera3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createLine
      * @param line2dCreateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -476,7 +867,7 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a line object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createLineCall(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest, final ApiCallback _callback) throws ApiException {
@@ -496,7 +887,7 @@ public class Scene2dAPI {
         Object localVarPostBody = line2dCreateRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.createLine";
+        String localVarPath = "/runtime/Scene2d.createLine";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -536,45 +927,45 @@ public class Scene2dAPI {
     }
 
     /**
-     * Create a 2D line node value referencing a line texture.
-     * Create a 2D line node value referencing a line texture.
+     * Create a line object in the 2d scene.
+     * Create a line object in the 2d scene.
      * @param line2dCreateRequest  (required)
-     * @return Node2d
+     * @return Object2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a line object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d createLine(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _createLineWithHttpInfo(line2dCreateRequest);
+    public Object2d createLine(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createLineWithHttpInfo(line2dCreateRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a 2D line node value referencing a line texture.
-     * Create a 2D line node value referencing a line texture.
+     * Create a line object in the 2d scene.
+     * Create a line object in the 2d scene.
      * @param line2dCreateRequest  (required)
-     * @return ApiResponse&lt;Node2d&gt;
+     * @return ApiResponse&lt;Object2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a line object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _createLineWithHttpInfo(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest) throws ApiException {
+    protected ApiResponse<Object2d> _createLineWithHttpInfo(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createLineValidateBeforeCall(line2dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a 2D line node value referencing a line texture. (asynchronously)
-     * Create a 2D line node value referencing a line texture.
+     * Create a line object in the 2d scene. (asynchronously)
+     * Create a line object in the 2d scene.
      * @param line2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -583,13 +974,13 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a line object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createLineValidateBeforeCall(line2dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -603,7 +994,7 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a mesh object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createMeshCall(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback _callback) throws ApiException {
@@ -623,7 +1014,7 @@ public class Scene2dAPI {
         Object localVarPostBody = mesh2dCreateRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.createMesh";
+        String localVarPath = "/runtime/Scene2d.createMesh";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -663,45 +1054,45 @@ public class Scene2dAPI {
     }
 
     /**
-     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
-     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     * Create a mesh object in the 2d scene.
+     * Create a mesh object in the 2d scene.
      * @param mesh2dCreateRequest  (required)
-     * @return Node2d
+     * @return Object2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a mesh object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d createMesh(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _createMeshWithHttpInfo(mesh2dCreateRequest);
+    public Object2d createMesh(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createMeshWithHttpInfo(mesh2dCreateRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
-     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     * Create a mesh object in the 2d scene.
+     * Create a mesh object in the 2d scene.
      * @param mesh2dCreateRequest  (required)
-     * @return ApiResponse&lt;Node2d&gt;
+     * @return ApiResponse&lt;Object2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a mesh object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
+    protected ApiResponse<Object2d> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh2dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a 2D mesh node value with an optional texture, origin and bitmap size. (asynchronously)
-     * Create a 2D mesh node value with an optional texture, origin and bitmap size.
+     * Create a mesh object in the 2d scene. (asynchronously)
+     * Create a mesh object in the 2d scene.
      * @param mesh2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -710,19 +1101,19 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a mesh object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh2dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for createNode
-     * @param scene2dCreateNodeRequest  (required)
+     * @param node2dCreateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -730,10 +1121,10 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a group node in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNodeCall(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call createNodeCall(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -747,10 +1138,10 @@ public class Scene2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = scene2dCreateNodeRequest;
+        Object localVarPostBody = node2dCreateRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.createNode";
+        String localVarPath = "/runtime/Scene2d.createNode";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -779,57 +1170,57 @@ public class Scene2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createNodeValidateBeforeCall(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene2dCreateNodeRequest' is set
-        if (scene2dCreateNodeRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene2dCreateNodeRequest' when calling createNode(Async)");
+    private okhttp3.Call createNodeValidateBeforeCall(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dCreateRequest' is set
+        if (node2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dCreateRequest' when calling createNode(Async)");
         }
 
-        return createNodeCall(scene2dCreateNodeRequest, _callback);
+        return createNodeCall(node2dCreateRequest, _callback);
 
     }
 
     /**
-     * Create a 2D group node for a scene with an optional layer and name.
-     * Create a 2D group node for a scene with an optional layer and name.
-     * @param scene2dCreateNodeRequest  (required)
+     * Create a group node in the 2d scene.
+     * Create a group node in the 2d scene.
+     * @param node2dCreateRequest  (required)
      * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a group node in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d createNode(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _createNodeWithHttpInfo(scene2dCreateNodeRequest);
+    public Node2d createNode(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createNodeWithHttpInfo(node2dCreateRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a 2D group node for a scene with an optional layer and name.
-     * Create a 2D group node for a scene with an optional layer and name.
-     * @param scene2dCreateNodeRequest  (required)
+     * Create a group node in the 2d scene.
+     * Create a group node in the 2d scene.
+     * @param node2dCreateRequest  (required)
      * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a group node in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _createNodeWithHttpInfo(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
-        okhttp3.Call localVarCall = createNodeValidateBeforeCall(scene2dCreateNodeRequest, null);
+    protected ApiResponse<Node2d> _createNodeWithHttpInfo(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(node2dCreateRequest, null);
         Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a 2D group node for a scene with an optional layer and name. (asynchronously)
-     * Create a 2D group node for a scene with an optional layer and name.
-     * @param scene2dCreateNodeRequest  (required)
+     * Create a group node in the 2d scene. (asynchronously)
+     * Create a group node in the 2d scene.
+     * @param node2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -837,12 +1228,12 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a group node in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createNodeValidateBeforeCall(scene2dCreateNodeRequest, _callback);
+        okhttp3.Call localVarCall = createNodeValidateBeforeCall(node2dCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
@@ -857,7 +1248,7 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D sprite node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a sprite object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createSpriteCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
@@ -877,7 +1268,7 @@ public class Scene2dAPI {
         Object localVarPostBody = sprite2dCreateRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.createSprite";
+        String localVarPath = "/runtime/Scene2d.createSprite";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -917,45 +1308,45 @@ public class Scene2dAPI {
     }
 
     /**
-     * Create a 2D sprite node value with a texture path, origin and optional name.
-     * Create a 2D sprite node value with a texture path, origin and optional name.
+     * Create a sprite object in the 2d scene.
+     * Create a sprite object in the 2d scene.
      * @param sprite2dCreateRequest  (required)
-     * @return Node2d
+     * @return Object2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D sprite node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a sprite object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d createSprite(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _createSpriteWithHttpInfo(sprite2dCreateRequest);
+    public Object2d createSprite(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createSpriteWithHttpInfo(sprite2dCreateRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a 2D sprite node value with a texture path, origin and optional name.
-     * Create a 2D sprite node value with a texture path, origin and optional name.
+     * Create a sprite object in the 2d scene.
+     * Create a sprite object in the 2d scene.
      * @param sprite2dCreateRequest  (required)
-     * @return ApiResponse&lt;Node2d&gt;
+     * @return ApiResponse&lt;Object2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D sprite node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a sprite object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _createSpriteWithHttpInfo(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+    protected ApiResponse<Object2d> _createSpriteWithHttpInfo(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createSpriteValidateBeforeCall(sprite2dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a 2D sprite node value with a texture path, origin and optional name. (asynchronously)
-     * Create a 2D sprite node value with a texture path, origin and optional name.
+     * Create a sprite object in the 2d scene. (asynchronously)
+     * Create a sprite object in the 2d scene.
      * @param sprite2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -964,13 +1355,13 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D sprite node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a sprite object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call createSpriteAsync(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSpriteValidateBeforeCall(sprite2dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -984,7 +1375,7 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Create a triangle object in the 2d scene. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createTriangleCall(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback _callback) throws ApiException {
@@ -1004,7 +1395,7 @@ public class Scene2dAPI {
         Object localVarPostBody = triangle2dCreateRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.createTriangle";
+        String localVarPath = "/runtime/Scene2d.createTriangle";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1044,46 +1435,173 @@ public class Scene2dAPI {
     }
 
     /**
-     * Create a 2D triangle node value referencing a triangle texture.
-     * Create a 2D triangle node value referencing a triangle texture.
+     * Create a triangle object in the 2d scene.
+     * Create a triangle object in the 2d scene.
      * @param triangle2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a triangle object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createTriangle(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createTriangleWithHttpInfo(triangle2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a triangle object in the 2d scene.
+     * Create a triangle object in the 2d scene.
+     * @param triangle2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a triangle object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a triangle object in the 2d scene. (asynchronously)
+     * Create a triangle object in the 2d scene.
+     * @param triangle2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a triangle object in the 2d scene. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getAnimation
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAnimationCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runtimeObjectLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getAnimation";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnimationValidateBeforeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runtimeObjectLookupRequest' is set
+        if (runtimeObjectLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'runtimeObjectLookupRequest' when calling getAnimation(Async)");
+        }
+
+        return getAnimationCall(runtimeObjectLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find an animation node in the 2d scene by index or name.
+     * Find an animation node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
      * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find an animation node in the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d createTriangle(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _createTriangleWithHttpInfo(triangle2dCreateRequest);
+    public Node2d getAnimation(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _getAnimationWithHttpInfo(runtimeObjectLookupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a 2D triangle node value referencing a triangle texture.
-     * Create a 2D triangle node value referencing a triangle texture.
-     * @param triangle2dCreateRequest  (required)
+     * Find an animation node in the 2d scene by index or name.
+     * Find an animation node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
      * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find an animation node in the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle2dCreateRequest, null);
+    protected ApiResponse<Node2d> _getAnimationWithHttpInfo(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getAnimationValidateBeforeCall(runtimeObjectLookupRequest, null);
         Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a 2D triangle node value referencing a triangle texture. (asynchronously)
-     * Create a 2D triangle node value referencing a triangle texture.
-     * @param triangle2dCreateRequest  (required)
+     * Find an animation node in the 2d scene by index or name. (asynchronously)
+     * Find an animation node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1091,19 +1609,19 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find an animation node in the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call getAnimationAsync(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle2dCreateRequest, _callback);
+        okhttp3.Call localVarCall = getAnimationValidateBeforeCall(runtimeObjectLookupRequest, _callback);
         Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for generate
-     * @param scene2dGenerateRequest  (required)
+     * Build call for getCamera
+     * @param sceneCameraLookupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1111,10 +1629,10 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The baked 2D storyboard </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call generateCall(@javax.annotation.Nonnull Scene2dGenerateRequest scene2dGenerateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getCameraCall(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1128,10 +1646,10 @@ public class Scene2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = scene2dGenerateRequest;
+        Object localVarPostBody = sceneCameraLookupRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.generate";
+        String localVarPath = "/runtime/Scene2d.getCamera";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1160,57 +1678,57 @@ public class Scene2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call generateValidateBeforeCall(@javax.annotation.Nonnull Scene2dGenerateRequest scene2dGenerateRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene2dGenerateRequest' is set
-        if (scene2dGenerateRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene2dGenerateRequest' when calling generate(Async)");
+    private okhttp3.Call getCameraValidateBeforeCall(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCameraLookupRequest' is set
+        if (sceneCameraLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCameraLookupRequest' when calling getCamera(Async)");
         }
 
-        return generateCall(scene2dGenerateRequest, _callback);
+        return getCameraCall(sceneCameraLookupRequest, _callback);
 
     }
 
     /**
-     * Bake a 2D scene of animated nodes into a storyboard model.
-     * Bake a 2D scene of animated nodes into a storyboard model.
-     * @param scene2dGenerateRequest  (required)
-     * @return Storyboard
+     * Find a camera attached to the 2d scene by index or name.
+     * Find a camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @return SceneCameraValue
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The baked 2D storyboard </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public Storyboard generate(@javax.annotation.Nonnull Scene2dGenerateRequest scene2dGenerateRequest) throws ApiException {
-        ApiResponse<Storyboard> localVarResp = _generateWithHttpInfo(scene2dGenerateRequest);
+    public SceneCameraValue getCamera(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest) throws ApiException {
+        ApiResponse<SceneCameraValue> localVarResp = _getCameraWithHttpInfo(sceneCameraLookupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Bake a 2D scene of animated nodes into a storyboard model.
-     * Bake a 2D scene of animated nodes into a storyboard model.
-     * @param scene2dGenerateRequest  (required)
-     * @return ApiResponse&lt;Storyboard&gt;
+     * Find a camera attached to the 2d scene by index or name.
+     * Find a camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @return ApiResponse&lt;SceneCameraValue&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The baked 2D storyboard </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Storyboard> _generateWithHttpInfo(@javax.annotation.Nonnull Scene2dGenerateRequest scene2dGenerateRequest) throws ApiException {
-        okhttp3.Call localVarCall = generateValidateBeforeCall(scene2dGenerateRequest, null);
-        Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+    protected ApiResponse<SceneCameraValue> _getCameraWithHttpInfo(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getCameraValidateBeforeCall(sceneCameraLookupRequest, null);
+        Type localVarReturnType = new TypeToken<SceneCameraValue>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Bake a 2D scene of animated nodes into a storyboard model. (asynchronously)
-     * Bake a 2D scene of animated nodes into a storyboard model.
-     * @param scene2dGenerateRequest  (required)
+     * Find a camera attached to the 2d scene by index or name. (asynchronously)
+     * Find a camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1218,19 +1736,19 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The baked 2D storyboard </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call generateAsync(@javax.annotation.Nonnull Scene2dGenerateRequest scene2dGenerateRequest, final ApiCallback<Storyboard> _callback) throws ApiException {
+    public okhttp3.Call getCameraAsync(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback<SceneCameraValue> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = generateValidateBeforeCall(scene2dGenerateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        okhttp3.Call localVarCall = getCameraValidateBeforeCall(sceneCameraLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<SceneCameraValue>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for timeRange
-     * @param scene2dTimeRangeRequest  (required)
+     * Build call for getCamera2d
+     * @param sceneCameraLookupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1238,10 +1756,10 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a 2D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getCamera2dCall(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1255,10 +1773,10 @@ public class Scene2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = scene2dTimeRangeRequest;
+        Object localVarPostBody = sceneCameraLookupRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Scene2d.timeRange";
+        String localVarPath = "/runtime/Scene2d.getCamera2d";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -1287,57 +1805,57 @@ public class Scene2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene2dTimeRangeRequest' is set
-        if (scene2dTimeRangeRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene2dTimeRangeRequest' when calling timeRange(Async)");
+    private okhttp3.Call getCamera2dValidateBeforeCall(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCameraLookupRequest' is set
+        if (sceneCameraLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCameraLookupRequest' when calling getCamera2d(Async)");
         }
 
-        return timeRangeCall(scene2dTimeRangeRequest, _callback);
+        return getCamera2dCall(sceneCameraLookupRequest, _callback);
 
     }
 
     /**
-     * Return the 2D scene&#39;s keyframed time span.
-     * Return the 2D scene&#39;s keyframed time span.
-     * @param scene2dTimeRangeRequest  (required)
-     * @return Scene2dTimeRangeResult
+     * Find a 2D camera attached to the 2d scene by index or name.
+     * Find a 2D camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @return Camera2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a 2D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public Scene2dTimeRangeResult timeRange(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest) throws ApiException {
-        ApiResponse<Scene2dTimeRangeResult> localVarResp = _timeRangeWithHttpInfo(scene2dTimeRangeRequest);
+    public Camera2d getCamera2d(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest) throws ApiException {
+        ApiResponse<Camera2d> localVarResp = _getCamera2dWithHttpInfo(sceneCameraLookupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Return the 2D scene&#39;s keyframed time span.
-     * Return the 2D scene&#39;s keyframed time span.
-     * @param scene2dTimeRangeRequest  (required)
-     * @return ApiResponse&lt;Scene2dTimeRangeResult&gt;
+     * Find a 2D camera attached to the 2d scene by index or name.
+     * Find a 2D camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @return ApiResponse&lt;Camera2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a 2D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene2dTimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest) throws ApiException {
-        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(scene2dTimeRangeRequest, null);
-        Type localVarReturnType = new TypeToken<Scene2dTimeRangeResult>(){}.getType();
+    protected ApiResponse<Camera2d> _getCamera2dWithHttpInfo(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getCamera2dValidateBeforeCall(sceneCameraLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Return the 2D scene&#39;s keyframed time span. (asynchronously)
-     * Return the 2D scene&#39;s keyframed time span.
-     * @param scene2dTimeRangeRequest  (required)
+     * Find a 2D camera attached to the 2d scene by index or name. (asynchronously)
+     * Find a 2D camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1345,13 +1863,2299 @@ public class Scene2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene&#39;s keyframed span </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Find a 2D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull Scene2dTimeRangeRequest scene2dTimeRangeRequest, final ApiCallback<Scene2dTimeRangeResult> _callback) throws ApiException {
+    public okhttp3.Call getCamera2dAsync(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback<Camera2d> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(scene2dTimeRangeRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene2dTimeRangeResult>(){}.getType();
+        okhttp3.Call localVarCall = getCamera2dValidateBeforeCall(sceneCameraLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getCamera3d
+     * @param sceneCameraLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a 3D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getCamera3dCall(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sceneCameraLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getCamera3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getCamera3dValidateBeforeCall(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sceneCameraLookupRequest' is set
+        if (sceneCameraLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'sceneCameraLookupRequest' when calling getCamera3d(Async)");
+        }
+
+        return getCamera3dCall(sceneCameraLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find a 3D camera attached to the 2d scene by index or name.
+     * Find a 3D camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @return Camera3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a 3D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Camera3d getCamera3d(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest) throws ApiException {
+        ApiResponse<Camera3d> localVarResp = _getCamera3dWithHttpInfo(sceneCameraLookupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a 3D camera attached to the 2d scene by index or name.
+     * Find a 3D camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @return ApiResponse&lt;Camera3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a 3D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Camera3d> _getCamera3dWithHttpInfo(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getCamera3dValidateBeforeCall(sceneCameraLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a 3D camera attached to the 2d scene by index or name. (asynchronously)
+     * Find a 3D camera attached to the 2d scene by index or name.
+     * @param sceneCameraLookupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a 3D camera attached to the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getCamera3dAsync(@javax.annotation.Nonnull SceneCameraLookupRequest sceneCameraLookupRequest, final ApiCallback<Camera3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getCamera3dValidateBeforeCall(sceneCameraLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getLine
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLineCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runtimeObjectLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getLine";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getLineValidateBeforeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runtimeObjectLookupRequest' is set
+        if (runtimeObjectLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'runtimeObjectLookupRequest' when calling getLine(Async)");
+        }
+
+        return getLineCall(runtimeObjectLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find a line node in the 2d scene by index or name.
+     * Find a line node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d getLine(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _getLineWithHttpInfo(runtimeObjectLookupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a line node in the 2d scene by index or name.
+     * Find a line node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _getLineWithHttpInfo(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getLineValidateBeforeCall(runtimeObjectLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a line node in the 2d scene by index or name. (asynchronously)
+     * Find a line node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLineAsync(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getLineValidateBeforeCall(runtimeObjectLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getMesh
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getMeshCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runtimeObjectLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getMesh";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getMeshValidateBeforeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runtimeObjectLookupRequest' is set
+        if (runtimeObjectLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'runtimeObjectLookupRequest' when calling getMesh(Async)");
+        }
+
+        return getMeshCall(runtimeObjectLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find a mesh node in the 2d scene by index or name.
+     * Find a mesh node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d getMesh(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _getMeshWithHttpInfo(runtimeObjectLookupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a mesh node in the 2d scene by index or name.
+     * Find a mesh node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _getMeshWithHttpInfo(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getMeshValidateBeforeCall(runtimeObjectLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a mesh node in the 2d scene by index or name. (asynchronously)
+     * Find a mesh node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getMeshAsync(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getMeshValidateBeforeCall(runtimeObjectLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getNode
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getNodeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runtimeObjectLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getNode";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getNodeValidateBeforeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runtimeObjectLookupRequest' is set
+        if (runtimeObjectLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'runtimeObjectLookupRequest' when calling getNode(Async)");
+        }
+
+        return getNodeCall(runtimeObjectLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find a node in the 2d scene by index or name.
+     * Find a node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d getNode(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _getNodeWithHttpInfo(runtimeObjectLookupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a node in the 2d scene by index or name.
+     * Find a node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _getNodeWithHttpInfo(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getNodeValidateBeforeCall(runtimeObjectLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a node in the 2d scene by index or name. (asynchronously)
+     * Find a node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getNodeAsync(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getNodeValidateBeforeCall(runtimeObjectLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getSprite
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getSpriteCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runtimeObjectLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getSprite";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSpriteValidateBeforeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runtimeObjectLookupRequest' is set
+        if (runtimeObjectLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'runtimeObjectLookupRequest' when calling getSprite(Async)");
+        }
+
+        return getSpriteCall(runtimeObjectLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find a sprite node in the 2d scene by index or name.
+     * Find a sprite node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d getSprite(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _getSpriteWithHttpInfo(runtimeObjectLookupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a sprite node in the 2d scene by index or name.
+     * Find a sprite node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _getSpriteWithHttpInfo(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getSpriteValidateBeforeCall(runtimeObjectLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a sprite node in the 2d scene by index or name. (asynchronously)
+     * Find a sprite node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getSpriteAsync(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSpriteValidateBeforeCall(runtimeObjectLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getTriangle
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTriangleCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = runtimeObjectLookupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.getTriangle";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTriangleValidateBeforeCall(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'runtimeObjectLookupRequest' is set
+        if (runtimeObjectLookupRequest == null) {
+            throw new ApiException("Missing the required parameter 'runtimeObjectLookupRequest' when calling getTriangle(Async)");
+        }
+
+        return getTriangleCall(runtimeObjectLookupRequest, _callback);
+
+    }
+
+    /**
+     * Find a triangle node in the 2d scene by index or name.
+     * Find a triangle node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d getTriangle(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _getTriangleWithHttpInfo(runtimeObjectLookupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a triangle node in the 2d scene by index or name.
+     * Find a triangle node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _getTriangleWithHttpInfo(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest) throws ApiException {
+        okhttp3.Call localVarCall = getTriangleValidateBeforeCall(runtimeObjectLookupRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a triangle node in the 2d scene by index or name. (asynchronously)
+     * Find a triangle node in the 2d scene by index or name.
+     * @param runtimeObjectLookupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle node in the 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTriangleAsync(@javax.annotation.Nonnull RuntimeObjectLookupRequest runtimeObjectLookupRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTriangleValidateBeforeCall(runtimeObjectLookupRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for info
+     * @param scene2dRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2d scene&#39;s identity, root, timeline and bake information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoCall(@javax.annotation.Nonnull Scene2dRequest scene2dRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.info";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call infoValidateBeforeCall(@javax.annotation.Nonnull Scene2dRequest scene2dRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dRequest' is set
+        if (scene2dRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dRequest' when calling info(Async)");
+        }
+
+        return infoCall(scene2dRequest, _callback);
+
+    }
+
+    /**
+     * Return the 2d scene&#39;s identity, root, timeline and bake information.
+     * Return the 2d scene&#39;s identity, root, timeline and bake information.
+     * @param scene2dRequest  (required)
+     * @return Scene2dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2d scene&#39;s identity, root, timeline and bake information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene2dInfo info(@javax.annotation.Nonnull Scene2dRequest scene2dRequest) throws ApiException {
+        ApiResponse<Scene2dInfo> localVarResp = _infoWithHttpInfo(scene2dRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 2d scene&#39;s identity, root, timeline and bake information.
+     * Return the 2d scene&#39;s identity, root, timeline and bake information.
+     * @param scene2dRequest  (required)
+     * @return ApiResponse&lt;Scene2dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2d scene&#39;s identity, root, timeline and bake information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene2dInfo> _infoWithHttpInfo(@javax.annotation.Nonnull Scene2dRequest scene2dRequest) throws ApiException {
+        okhttp3.Call localVarCall = infoValidateBeforeCall(scene2dRequest, null);
+        Type localVarReturnType = new TypeToken<Scene2dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 2d scene&#39;s identity, root, timeline and bake information. (asynchronously)
+     * Return the 2d scene&#39;s identity, root, timeline and bake information.
+     * @param scene2dRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2d scene&#39;s identity, root, timeline and bake information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoAsync(@javax.annotation.Nonnull Scene2dRequest scene2dRequest, final ApiCallback<Scene2dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = infoValidateBeforeCall(scene2dRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene2dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for opacityAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.opacityAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call opacityAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling opacityAt(Async)");
+        }
+
+        return opacityAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s opacity at a time.
+     * Sample the 2d scene&#39;s opacity at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult opacityAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _opacityAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s opacity at a time.
+     * Sample the 2d scene&#39;s opacity at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _opacityAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s opacity at a time. (asynchronously)
+     * Sample the 2d scene&#39;s opacity at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for positionAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.positionAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call positionAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling positionAt(Async)");
+        }
+
+        return positionAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s position at a time.
+     * Sample the 2d scene&#39;s position at a time.
+     * @param scene2dStateRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result positionAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _positionAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s position at a time.
+     * Sample the 2d scene&#39;s position at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _positionAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = positionAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s position at a time. (asynchronously)
+     * Sample the 2d scene&#39;s position at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = positionAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotationAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.rotationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotationAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling rotationAt(Async)");
+        }
+
+        return rotationAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s rotation at a time.
+     * Sample the 2d scene&#39;s rotation at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotationAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotationAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s rotation at a time.
+     * Sample the 2d scene&#39;s rotation at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotationAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotationAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s rotation at a time. (asynchronously)
+     * Sample the 2d scene&#39;s rotation at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotationAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.scaleAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling scaleAt(Async)");
+        }
+
+        return scaleAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s scale at a time.
+     * Sample the 2d scene&#39;s scale at a time.
+     * @param scene2dStateRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result scaleAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _scaleAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s scale at a time.
+     * Sample the 2d scene&#39;s scale at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _scaleAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s scale at a time. (asynchronously)
+     * Sample the 2d scene&#39;s scale at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setInitialState
+     * @param object2dConfigureRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2d scene&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dConfigureRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.setInitialState";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dConfigureRequest' is set
+        if (object2dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling setInitialState(Async)");
+        }
+
+        return setInitialStateCall(object2dConfigureRequest, _callback);
+
+    }
+
+    /**
+     * Update the 2d scene&#39;s initial state and return its information.
+     * Update the 2d scene&#39;s initial state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return Scene2dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2d scene&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene2dInfo setInitialState(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        ApiResponse<Scene2dInfo> localVarResp = _setInitialStateWithHttpInfo(object2dConfigureRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Update the 2d scene&#39;s initial state and return its information.
+     * Update the 2d scene&#39;s initial state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return ApiResponse&lt;Scene2dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2d scene&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene2dInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, null);
+        Type localVarReturnType = new TypeToken<Scene2dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Update the 2d scene&#39;s initial state and return its information. (asynchronously)
+     * Update the 2d scene&#39;s initial state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2d scene&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Scene2dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene2dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for stateAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call stateAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.stateAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call stateAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling stateAt(Async)");
+        }
+
+        return stateAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s state at a time.
+     * Sample the 2d scene&#39;s state at a time.
+     * @param scene2dStateRequest  (required)
+     * @return Scene2dState
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Scene2dState stateAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<Scene2dState> localVarResp = _stateAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s state at a time.
+     * Sample the 2d scene&#39;s state at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;Scene2dState&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Scene2dState> _stateAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = stateAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<Scene2dState>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s state at a time. (asynchronously)
+     * Sample the 2d scene&#39;s state at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call stateAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<Scene2dState> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = stateAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Scene2dState>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldColorAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldColorAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.worldColorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldColorAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling worldColorAt(Async)");
+        }
+
+        return worldColorAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world color at a time.
+     * Sample the 2d scene&#39;s world color at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ColorResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ColorResult worldColorAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _worldColorAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world color at a time.
+     * Sample the 2d scene&#39;s world color at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ColorResult> _worldColorAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldColorAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world color at a time. (asynchronously)
+     * Sample the 2d scene&#39;s world color at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldColorAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldColorAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldOpacityAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldOpacityAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.worldOpacityAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldOpacityAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling worldOpacityAt(Async)");
+        }
+
+        return worldOpacityAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world opacity at a time.
+     * Sample the 2d scene&#39;s world opacity at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult worldOpacityAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _worldOpacityAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world opacity at a time.
+     * Sample the 2d scene&#39;s world opacity at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _worldOpacityAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldOpacityAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world opacity at a time. (asynchronously)
+     * Sample the 2d scene&#39;s world opacity at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldOpacityAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldOpacityAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldPositionAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldPositionAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.worldPositionAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldPositionAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling worldPositionAt(Async)");
+        }
+
+        return worldPositionAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world position at a time.
+     * Sample the 2d scene&#39;s world position at a time.
+     * @param scene2dStateRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result worldPositionAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _worldPositionAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world position at a time.
+     * Sample the 2d scene&#39;s world position at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _worldPositionAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldPositionAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world position at a time. (asynchronously)
+     * Sample the 2d scene&#39;s world position at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldPositionAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldPositionAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldRotationAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldRotationAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.worldRotationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldRotationAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling worldRotationAt(Async)");
+        }
+
+        return worldRotationAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world rotation at a time.
+     * Sample the 2d scene&#39;s world rotation at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult worldRotationAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _worldRotationAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world rotation at a time.
+     * Sample the 2d scene&#39;s world rotation at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _worldRotationAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldRotationAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world rotation at a time. (asynchronously)
+     * Sample the 2d scene&#39;s world rotation at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldRotationAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldRotationAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldScaleAt
+     * @param scene2dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldScaleAtCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = scene2dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Scene2d.worldScaleAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldScaleAtValidateBeforeCall(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'scene2dStateRequest' is set
+        if (scene2dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'scene2dStateRequest' when calling worldScaleAt(Async)");
+        }
+
+        return worldScaleAtCall(scene2dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world scale at a time.
+     * Sample the 2d scene&#39;s world scale at a time.
+     * @param scene2dStateRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result worldScaleAt(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _worldScaleAtWithHttpInfo(scene2dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world scale at a time.
+     * Sample the 2d scene&#39;s world scale at a time.
+     * @param scene2dStateRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _worldScaleAtWithHttpInfo(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldScaleAtValidateBeforeCall(scene2dStateRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2d scene&#39;s world scale at a time. (asynchronously)
+     * Sample the 2d scene&#39;s world scale at a time.
+     * @param scene2dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2d scene&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldScaleAtAsync(@javax.annotation.Nonnull Scene2dStateRequest scene2dStateRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldScaleAtValidateBeforeCall(scene2dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

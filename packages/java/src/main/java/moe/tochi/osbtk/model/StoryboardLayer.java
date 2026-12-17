@@ -345,7 +345,7 @@ public class StoryboardLayer {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!StoryboardLayer.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != StoryboardLayer.class) {
          return null; // this class only serializes 'StoryboardLayer' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

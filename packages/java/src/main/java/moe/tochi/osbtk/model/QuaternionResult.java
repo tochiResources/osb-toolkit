@@ -171,7 +171,7 @@ public class QuaternionResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!QuaternionResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != QuaternionResult.class) {
          return null; // this class only serializes 'QuaternionResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

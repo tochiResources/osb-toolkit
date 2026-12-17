@@ -56,7 +56,7 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
      * @return true when the value is a `Generator` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Generator;
+        return value instanceof moe.tochi.osbtk.client.base.runtime.Generator;
     }
 
     /**
@@ -101,6 +101,88 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
     @Override
     protected Audio createAudioClient() {
         return Audio.createClient(clientConfiguration);
+    }
+
+    /** Wraps a runtime value factory result as its public client. */
+    @Override
+    protected Object createValueClient(String tag, Object value) {
+        if ("Animation2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Animation2d.createClient(clientConfiguration, value);
+        }
+        if ("Animation3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Animation3d.createClient(clientConfiguration, value);
+        }
+        if ("Beatmap".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Beatmap.createClient(clientConfiguration, value);
+        }
+        if ("Camera2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Camera2d.createClient(clientConfiguration, value);
+        }
+        if ("Camera3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Camera3d.createClient(clientConfiguration, value);
+        }
+        if ("ControlPoint".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.ControlPoint.createClient(clientConfiguration, value);
+        }
+        if ("Line2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Line2d.createClient(clientConfiguration, value);
+        }
+        if ("Line3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Line3d.createClient(clientConfiguration, value);
+        }
+        if ("Mesh2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Mesh2d.createClient(clientConfiguration, value);
+        }
+        if ("Mesh3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Mesh3d.createClient(clientConfiguration, value);
+        }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
+        if ("Object2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Object2d.createClient(clientConfiguration, value);
+        }
+        if ("Object3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Object3d.createClient(clientConfiguration, value);
+        }
+        if ("Scene2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Scene2d.createClient(clientConfiguration, value);
+        }
+        if ("Scene3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Scene3d.createClient(clientConfiguration, value);
+        }
+        if ("Sprite2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Sprite2d.createClient(clientConfiguration, value);
+        }
+        if ("Sprite3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Sprite3d.createClient(clientConfiguration, value);
+        }
+        if ("Triangle2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Triangle2d.createClient(clientConfiguration, value);
+        }
+        if ("Triangle3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Triangle3d.createClient(clientConfiguration, value);
+        }
+        if ("World".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.World.createClient(clientConfiguration, value);
+        }
+        throw new IllegalArgumentException("Unknown runtime value client: " + tag);
+    }
+
+    /** Wraps a scene camera lookup result as its public client. */
+    @Override
+    protected Object cameraValueClient(Object rawValue) {
+        if (rawValue == null) {
+            return null;
+        }
+        moe.tochi.osbtk.model.SceneCameraValue value = (moe.tochi.osbtk.model.SceneCameraValue) rawValue;
+        if (value.getCamera2d() != null) {
+            return Camera2d.createClient(clientConfiguration, value.getCamera2d());
+        }
+        return Camera3d.createClient(clientConfiguration, value.getCamera3d());
     }
 
     /**

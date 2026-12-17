@@ -19,6 +19,11 @@ import {
     BeatmapToJSON,
 } from '../../models/beatmap/Beatmap';
 import {
+    type BeatmapConfigureRequest,
+    BeatmapConfigureRequestFromJSON,
+    BeatmapConfigureRequestToJSON,
+} from '../../models/api/beatmap/BeatmapConfigureRequest';
+import {
     type BeatmapTimeRequest,
     BeatmapTimeRequestFromJSON,
     BeatmapTimeRequestToJSON,
@@ -86,6 +91,13 @@ export interface ApiBeatmapAPIBpmAtRequest {
      * 
      */
     beatmapTimeRequest: BeatmapTimeRequest;
+}
+
+export interface ApiBeatmapAPIConfigureRequest {
+    /**
+     * 
+     */
+    beatmapConfigureRequest: BeatmapConfigureRequest;
 }
 
 export interface ApiBeatmapAPIControlPointAtRequest {
@@ -251,6 +263,55 @@ export class BeatmapAPI extends runtime.BaseAPI {
      */
     async bpmAt(beatmapTimeRequest: BeatmapTimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._bpmAtRaw({ beatmapTimeRequest: beatmapTimeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for configure without sending the request
+     */
+    protected async _configureRequestOpts(requestParameters: ApiBeatmapAPIConfigureRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['beatmapConfigureRequest'] == null) {
+            throw new runtime.RequiredError(
+                'beatmapConfigureRequest',
+                'Required parameter "beatmapConfigureRequest" was null or undefined when calling configure().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Beatmap.configure`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BeatmapConfigureRequestToJSON(requestParameters['beatmapConfigureRequest']),
+        };
+    }
+
+    /**
+     * Update the beatmap runtime value\'s metadata fields and return it.
+     * Update the beatmap runtime value\'s metadata fields and return it.
+     */
+    protected async _configureRaw(requestParameters: ApiBeatmapAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
+        const requestOptions = await this._configureRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
+    }
+
+    /**
+     * Update the beatmap runtime value\'s metadata fields and return it.
+     * Update the beatmap runtime value\'s metadata fields and return it.
+     */
+    async configure(beatmapConfigureRequest: BeatmapConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
+        const response = await this._configureRaw({ beatmapConfigureRequest: beatmapConfigureRequest }, initOverrides);
         return await response.value();
     }
 

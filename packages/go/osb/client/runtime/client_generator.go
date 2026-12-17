@@ -1,6 +1,7 @@
 package runtime
 
 import (
+	"encoding/json"
 	"fmt"
 
 	osb "github.com/tochiResources/osb-toolkit/packages/go/osb"
@@ -72,4 +73,83 @@ func NewGeneratorWithSession(session *osb.ClientSession, owns bool) *Generator {
 func IsGenerator(value any) bool {
 	_, ok := value.(*Generator)
 	return ok
+}
+
+func runtimeBindingValue[T any](value any) T {
+	var zero T
+	if value == nil {
+		return zero
+	}
+	if typed, ok := value.(T); ok {
+		return typed
+	}
+	raw, err := json.Marshal(value)
+	if err != nil {
+		return zero
+	}
+	_ = json.Unmarshal(raw, &zero)
+	return zero
+}
+
+func newRuntimeValueClient(session *osb.ClientSession, tag string, value any) any {
+	switch tag {
+	case "Animation2d":
+		return newAnimation2dFromSession(session, false, value)
+	case "Animation3d":
+		return newAnimation3dFromSession(session, false, value)
+	case "Beatmap":
+		return newBeatmapFromSession(session, false, value)
+	case "Camera2d":
+		return newCamera2dFromSession(session, false, value)
+	case "Camera3d":
+		return newCamera3dFromSession(session, false, value)
+	case "ControlPoint":
+		return newControlPointFromSession(session, false, value)
+	case "Line2d":
+		return newLine2dFromSession(session, false, value)
+	case "Line3d":
+		return newLine3dFromSession(session, false, value)
+	case "Mesh2d":
+		return newMesh2dFromSession(session, false, value)
+	case "Mesh3d":
+		return newMesh3dFromSession(session, false, value)
+	case "Node2d":
+		return newNode2dFromSession(session, false, value)
+	case "Node3d":
+		return newNode3dFromSession(session, false, value)
+	case "Object2d":
+		return newObject2dFromSession(session, false, value)
+	case "Object3d":
+		return newObject3dFromSession(session, false, value)
+	case "Scene2d":
+		return newScene2dFromSession(session, false, value)
+	case "Scene3d":
+		return newScene3dFromSession(session, false, value)
+	case "Sprite2d":
+		return newSprite2dFromSession(session, false, value)
+	case "Sprite3d":
+		return newSprite3dFromSession(session, false, value)
+	case "Triangle2d":
+		return newTriangle2dFromSession(session, false, value)
+	case "Triangle3d":
+		return newTriangle3dFromSession(session, false, value)
+	case "World":
+		return newWorldFromSession(session, false, value)
+	default:
+		return nil
+	}
+}
+
+func newSceneCameraClient(session *osb.ClientSession, value any) any {
+	wrapper, ok := value.(*osb.SceneCameraValue)
+	if !ok || wrapper == nil {
+		return nil
+	}
+	if camera, ok := wrapper.GetCamera2dOk(); ok && camera != nil {
+		return newCamera2dFromSession(session, false, camera)
+	}
+	if camera, ok := wrapper.GetCamera3dOk(); ok && camera != nil {
+		return newCamera3dFromSession(session, false, camera)
+	}
+	return nil
 }

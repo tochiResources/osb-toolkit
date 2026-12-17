@@ -17,25 +17,23 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from osbtk.models.color.color4 import Color4
+from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.core.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-_MODEL_FIELD_UNSET: Any = object()
-
-
-class Camera2dState(BaseModel):
+from osbtk.models.storyboard.node2d_state import Node2dState
+class Camera2dState(Node2dState):
     """
-    A sampled 2D camera state.
+    Sampled state of a 2D camera.
     """ # noqa: E501
-    anchor: Vector2 = Field(description="Sampled anchor.")
-    position: Vector2 = Field(description="Sampled camera position.")
-    rotation: Union[StrictFloat, StrictInt] = Field(description="Sampled roll.")
-    zoom: Vector2 = Field(description="Sampled zoom.")
-    __properties: ClassVar[List[str]] = ["anchor", "position", "rotation", "zoom"]
+    zoom: Optional[Vector2] = Field(default=None, description="Sampled zoom.")
+    __properties: ClassVar[List[str]] = ["anchor", "color", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "scale", "origin", "worldAnchor", "worldColor", "worldOpacity", "worldPosition", "worldRotation", "worldScale", "zoom"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -44,25 +42,6 @@ class Camera2dState(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        anchor: Vector2 = _MODEL_FIELD_UNSET,
-        position: Vector2 = _MODEL_FIELD_UNSET,
-        rotation: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        zoom: Vector2 = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if anchor is not _MODEL_FIELD_UNSET:
-            data["anchor"] = anchor
-        if position is not _MODEL_FIELD_UNSET:
-            data["position"] = position
-        if rotation is not _MODEL_FIELD_UNSET:
-            data["rotation"] = rotation
-        if zoom is not _MODEL_FIELD_UNSET:
-            data["zoom"] = zoom
-        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -98,9 +77,27 @@ class Camera2dState(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of anchor
         if self.anchor:
             _dict['anchor'] = self.anchor.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of color
+        if self.color:
+            _dict['color'] = self.color.to_dict()
         # override the default output from pydantic by calling `to_dict()` of position
         if self.position:
             _dict['position'] = self.position.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of scale
+        if self.scale:
+            _dict['scale'] = self.scale.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_anchor
+        if self.world_anchor:
+            _dict['worldAnchor'] = self.world_anchor.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_color
+        if self.world_color:
+            _dict['worldColor'] = self.world_color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_position
+        if self.world_position:
+            _dict['worldPosition'] = self.world_position.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_scale
+        if self.world_scale:
+            _dict['worldScale'] = self.world_scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of zoom
         if self.zoom:
             _dict['zoom'] = self.zoom.to_dict()
@@ -117,8 +114,22 @@ class Camera2dState(BaseModel):
 
         _obj = cls.model_validate({
             "anchor": Vector2.from_dict(obj["anchor"]) if obj.get("anchor") is not None else None,
+            "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
+            "dofDisabled": obj.get("dofDisabled"),
+            "dofLevel": obj.get("dofLevel"),
+            "lodDisabled": obj.get("lodDisabled"),
+            "lodLevel": obj.get("lodLevel"),
+            "opacity": obj.get("opacity"),
             "position": Vector2.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": obj.get("rotation"),
+            "scale": Vector2.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
+            "origin": obj.get("origin"),
+            "worldAnchor": Vector2.from_dict(obj["worldAnchor"]) if obj.get("worldAnchor") is not None else None,
+            "worldColor": Color4.from_dict(obj["worldColor"]) if obj.get("worldColor") is not None else None,
+            "worldOpacity": obj.get("worldOpacity"),
+            "worldPosition": Vector2.from_dict(obj["worldPosition"]) if obj.get("worldPosition") is not None else None,
+            "worldRotation": obj.get("worldRotation"),
+            "worldScale": Vector2.from_dict(obj["worldScale"]) if obj.get("worldScale") is not None else None,
             "zoom": Vector2.from_dict(obj["zoom"]) if obj.get("zoom") is not None else None
         })
         return _obj

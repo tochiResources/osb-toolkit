@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Clear commands of one kind on a group, optionally within a time range.

@@ -348,7 +348,7 @@ drop it after use when initialized explicitly.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
-is `Scene3d.generate` / `Scene2d.generate`; those return the baked model.
+is `Generator.generateScene` with a `scene2d` or `scene3d` input; it returns the baked model.
 
 ## C# / Java / Python / Go / C++
 
@@ -521,7 +521,7 @@ const scene = await client.scene2d.addChildren([sprite, storyboardLayer], { root
 const scene3d = await client.scene3d.addChildren([sprite, storyboardLayer], { nodes: [] });
 ```
 
-`Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
+`Parsing.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
 `Procedural.generate` and `Text.layout`/`plane` are generated library classes.
 Generator-level helpers are also generated (`getLayer`, `createGroup`,
 `createScene2d`, `createScene3d`, `createWorld`, `createNode2d`,
@@ -591,7 +591,7 @@ const active = await client.world.activeCamera({ world: withCamera, time: 0 });
 ```
 
 Worlds also inherit node transform fields (`position`, `scale`, `rotation`,
-`rotationX`/`rotationY`/`rotationZ`, `rotationQuaternion`, `pivot`, `zDepth`,
+`rotationX`/`rotationY`/`rotationZ`, `orientation`, `pivot`, `zDepth`,
 `color`, `opacity`, `timeline`) and top-level `children` nodes. Those fields
 transform the elements in the world (scenes, timelines and world children) when
 the world is generated; they do not transform world space or the world's bounds

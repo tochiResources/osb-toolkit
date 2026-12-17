@@ -7,7 +7,7 @@ from osbtk.models.api.loops.loop_detect_request import LoopDetectRequest
 from osbtk.models.api.loops.loop_detect_result import LoopDetectResult
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.client.options import LoopDetectOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

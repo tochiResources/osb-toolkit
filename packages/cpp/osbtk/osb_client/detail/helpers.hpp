@@ -2,6 +2,7 @@
 // Generated from the OpenAPI contract by scripts/generate-openapi/osb_client/cpp.ts; do not edit.
 #pragma once
 
+#include <cmath>
 #include <memory>
 #include <optional>
 #include <stdexcept>
@@ -17,6 +18,43 @@ using Json = sdk::Json;
 using Library = osbtk::Library;
 
 namespace detail {
+
+inline std::string encode_number(double value) {
+    if (std::isfinite(value) && std::trunc(value) == value &&
+        value >= -9007199254740992.0 && value <= 9007199254740992.0) {
+        return std::to_string(static_cast<long long>(value));
+    }
+    return sdk::detail::number(value);
+}
+
+inline std::string encode_json(const Json& value) {
+    if (std::holds_alternative<std::nullptr_t>(value.value)) return "null";
+    if (std::holds_alternative<bool>(value.value)) {
+        return std::get<bool>(value.value) ? "true" : "false";
+    }
+    if (std::holds_alternative<double>(value.value)) {
+        return encode_number(std::get<double>(value.value));
+    }
+    if (std::holds_alternative<std::string>(value.value)) {
+        return sdk::detail::quote(std::get<std::string>(value.value));
+    }
+    if (std::holds_alternative<Json::Array>(value.value)) {
+        std::string out = "[";
+        const auto& items = std::get<Json::Array>(value.value);
+        for (std::size_t index = 0; index < items.size(); ++index) {
+            if (index != 0) out += ",";
+            out += encode_json(items[index]);
+        }
+        return out + "]";
+    }
+    std::string out = "{";
+    const auto& entries = std::get<Json::Object>(value.value);
+    for (std::size_t index = 0; index < entries.size(); ++index) {
+        if (index != 0) out += ",";
+        out += sdk::detail::quote(entries[index].first) + ":" + encode_json(entries[index].second);
+    }
+    return out + "}";
+}
 
 inline std::string vec(sdk::Vector2 value) {
     return "{\"x\":" + sdk::detail::number(value.x) + ",\"y\":" + sdk::detail::number(value.y) + "}";

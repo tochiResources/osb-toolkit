@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * Create a 3D line node referencing a line texture with optional origin and bitmap size.

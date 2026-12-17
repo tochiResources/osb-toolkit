@@ -200,7 +200,7 @@ public class SceneCameraValue {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SceneCameraValue.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SceneCameraValue.class) {
          return null; // this class only serializes 'SceneCameraValue' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

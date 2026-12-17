@@ -6,8 +6,13 @@ using tochiRes.osbTK.Model;
 
 using OsbExamples.Shared;
 
+using Object2dModel = tochiRes.osbTK.Model.Object2d;
 using Scene2dModel = tochiRes.osbTK.Model.Scene2d;
+using Scene2dRuntime = tochiRes.osbTK.Client.Runtime.Scene2d;
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
+using Sprite2dRuntime = tochiRes.osbTK.Client.Runtime.Sprite2d;
+using Node2dModel = tochiRes.osbTK.Model.Node2d;
+using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 
 namespace OsbExamples.Libraries;
 
@@ -15,17 +20,17 @@ public static class Scene2d
 {
     public static void Main()
     {
-        Node2d root = tochiRes.osbTK.Client.Libraries.Scene2d.CreateNode(
-            new Scene2dCreateNodeOptions { Layer = OsbLayer.Foreground, Name = "root" }
-        );
-        Node2d sprite = tochiRes.osbTK.Client.Libraries.Scene2d.CreateSprite(
+        using Generator generator = new();
+        using Scene2dRuntime sceneClient = new();
+        var root = sceneClient.CreateNode(OsbLayer.Foreground, "root");
+        Sprite2dRuntime sprite = sceneClient.CreateSprite(
             new Sprite2dCreateOptions
             {
                 TexturePath = "sb/dot.png",
                 Origin = OsbOrigin.Centre,
             }
         );
-        Node2d line = tochiRes.osbTK.Client.Libraries.Line2d.Create(
+        var line = sceneClient.CreateLine(
             new Line2dCreateOptions
             {
                 TexturePath = "sb/line.png",
@@ -33,7 +38,7 @@ public static class Scene2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2d triangle = tochiRes.osbTK.Client.Libraries.Triangle2d.Create(
+        var triangle = sceneClient.CreateTriangle(
             new Triangle2dCreateOptions
             {
                 TexturePath = "sb/tri.png",
@@ -41,7 +46,7 @@ public static class Scene2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2d mesh = tochiRes.osbTK.Client.Libraries.Mesh2d.Create(
+        var mesh = sceneClient.CreateMesh(
             new Mesh2dCreateOptions
             {
                 TexturePath = "sb/mesh.png",
@@ -49,22 +54,29 @@ public static class Scene2d
                 BitmapSize = [100, 100],
             }
         );
-        Scene2dModel withSprite = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(
-            new Scene2dAddChildOptions { Child = sprite, Scene = new Scene2dModel(root: root) }
+
+        using var rootObject = new tochiRes.osbTK.Client.Runtime.Object2d(
+            ExampleHelpers.AsModel<Object2dModel>(root.Value)
         );
-        Scene2dModel withLine = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(
-            new Scene2dAddChildOptions { Child = line, Scene = withSprite }
+        var withChildren = rootObject
+            .AddChild(ExampleHelpers.AsModel<Node2dModel>(sprite.Value))
+            .AddChild(ExampleHelpers.AsModel<Node2dModel>(line.Value))
+            .AddChild(ExampleHelpers.AsModel<Node2dModel>(triangle.Value))
+            .AddChild(ExampleHelpers.AsModel<Node2dModel>(mesh.Value));
+        Scene2dModel scene = new(
+            root: ExampleHelpers.AsModel<Node2dModel>(withChildren.Value)
         );
-        StoryboardModel baked = tochiRes.osbTK.Client.Libraries.Scene2d.Generate(withLine);
-        Scene2dTimeRangeResult range = tochiRes.osbTK.Client.Libraries.Scene2d.TimeRange(withLine);
+        using var bound = new Scene2dRuntime(scene);
+        TimeRangeResult range = bound.TimeRange();
+        StoryboardModel baked = generator.GenerateScene(new Scene(scene2d: scene));
 
         ExampleHelpers.Print(
             new
             {
                 created = new
                 {
-                    triangle = triangle.Triangle is not null,
-                    mesh = mesh.Mesh is not null,
+                    triangle = ExampleHelpers.AsModel<Node2dModel>(triangle.Value).Triangle is not null,
+                    mesh = ExampleHelpers.AsModel<Node2dModel>(mesh.Value).Mesh is not null,
                 },
                 layers = baked.Layers.Count,
                 range,

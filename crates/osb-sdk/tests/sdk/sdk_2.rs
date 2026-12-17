@@ -200,9 +200,14 @@ fn bakes_a_typed_scene_and_evaluates_custom_easing() {
     };
 
     let baked = Client::generate_scene3d(scene).unwrap();
-    assert_eq!(baked.sprites.len(), 1);
-    assert_eq!(baked.sprites[0].sprite_path, "sb/dot.png");
-    assert!(!baked.sprites[0].commands.is_empty());
+    let sprites: Vec<_> = baked
+        .layers
+        .iter()
+        .flat_map(|layer| layer.sprites.iter())
+        .collect();
+    assert_eq!(sprites.len(), 1);
+    assert_eq!(sprites[0].texture_path, "sb/dot.png");
+    assert!(!sprites[0].commands.is_empty());
 
     assert!(
         Client::apply_cubic_bezier(0.42, 0.0, 0.58, 1.0, 0.0)

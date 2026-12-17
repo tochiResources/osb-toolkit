@@ -196,7 +196,7 @@ public class MathHypotRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathHypotRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathHypotRequest.class) {
          return null; // this class only serializes 'MathHypotRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

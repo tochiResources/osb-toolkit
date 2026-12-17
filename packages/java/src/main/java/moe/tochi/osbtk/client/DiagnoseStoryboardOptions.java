@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Storyboard;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A diagnostics request for the storyboard model.

@@ -48,6 +48,34 @@ func (c parsingBase) ImportOsz(ctx context.Context, options osbClient.OszImportO
 	return c.api().ImportOsz(ctx).OszImportRequest(*body).Execute()
 }
 
+// ParseGltf: Parse a glTF binary or text mesh into a 3D mesh node.
+//
+// ctx: The request context.
+// options: A binary STL/GLB parsing request.
+//
+// returns: The parsed mesh node
+func (c parsingBase) ParseGltf(ctx context.Context, options osbClient.ParseBytesOptions) (*osb.Node3d, *http.Response, error) {
+	body := osb.NewParseBytesRequest(options.Bytes)
+	if options.ParseOptions != nil {
+		body.SetParseOptions(*options.ParseOptions)
+	}
+	return c.api().ParseGltf(ctx).ParseBytesRequest(*body).Execute()
+}
+
+// ParseObj: Parse Wavefront OBJ text into a 3D mesh node.
+//
+// ctx: The request context.
+// options: A text-based OBJ parsing request.
+//
+// returns: The parsed mesh node
+func (c parsingBase) ParseObj(ctx context.Context, options osbClient.ParseObjOptions) (*osb.Node3d, *http.Response, error) {
+	body := osb.NewParseObjRequest(options.Text)
+	if options.ParseOptions != nil {
+		body.SetParseOptions(*options.ParseOptions)
+	}
+	return c.api().ParseObj(ctx).ParseObjRequest(*body).Execute()
+}
+
 // ParseOsb: Parse .osb storyboard text into a sprite-count summary.
 //
 // ctx: The request context.
@@ -79,6 +107,20 @@ func (c parsingBase) ParseOsu(ctx context.Context, options osbClient.TextRequest
 func (c parsingBase) ParseOsuFile(ctx context.Context, options osbClient.PathOptions) (*osb.Beatmap, *http.Response, error) {
 	body := osb.NewPathRequest(options.Path)
 	return c.api().ParseOsuFile(ctx).PathRequest(*body).Execute()
+}
+
+// ParseStl: Parse binary or text STL mesh data into a 3D mesh node.
+//
+// ctx: The request context.
+// options: A binary STL/GLB parsing request.
+//
+// returns: The parsed mesh node
+func (c parsingBase) ParseStl(ctx context.Context, options osbClient.ParseBytesOptions) (*osb.Node3d, *http.Response, error) {
+	body := osb.NewParseBytesRequest(options.Bytes)
+	if options.ParseOptions != nil {
+		body.SetParseOptions(*options.ParseOptions)
+	}
+	return c.api().ParseStl(ctx).ParseBytesRequest(*body).Execute()
 }
 
 // Simplify: Simplify a polyline with Douglas-Peucker tolerance.

@@ -11,44 +11,42 @@ API version: 0.11.0
 package osb
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the Object2dState type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Object2dState{}
 
-// Object2dState A sampled 2D object state.
+// Object2dState Sampled state of a 2D object.
 type Object2dState struct {
 	// Sampled anchor offset.
-	Anchor Vector2 `json:"anchor"`
+	Anchor *Vector2 `json:"anchor,omitempty"`
 	// Sampled tint.
-	Color Color4 `json:"color"`
+	Color *Color4 `json:"color,omitempty"`
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool `json:"dofDisabled,omitempty"`
+	// The active depth-of-field level.
+	DofLevel *int32 `json:"dofLevel,omitempty"`
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool `json:"lodDisabled,omitempty"`
+	// The active level-of-detail level.
+	LodLevel *int32 `json:"lodLevel,omitempty"`
 	// Sampled opacity.
-	Opacity float64 `json:"opacity"`
+	Opacity *float64 `json:"opacity,omitempty"`
 	// Sampled translation.
-	Position Vector2 `json:"position"`
+	Position *Vector2 `json:"position,omitempty"`
 	// Sampled rotation in radians.
-	Rotation float64 `json:"rotation"`
+	Rotation *float64 `json:"rotation,omitempty"`
 	// Sampled per-axis scale.
-	Scale Vector2 `json:"scale"`
+	Scale *Vector2 `json:"scale,omitempty"`
 }
-
-type _Object2dState Object2dState
 
 // NewObject2dState instantiates a new Object2dState object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject2dState(anchor Vector2, color Color4, opacity float64, position Vector2, rotation float64, scale Vector2) *Object2dState {
+func NewObject2dState() *Object2dState {
 	this := Object2dState{}
-	this.Anchor = anchor
-	this.Color = color
-	this.Opacity = opacity
-	this.Position = position
-	this.Rotation = rotation
-	this.Scale = scale
 	return &this
 }
 
@@ -60,148 +58,324 @@ func NewObject2dStateWithDefaults() *Object2dState {
 	return &this
 }
 
-// GetAnchor returns the Anchor field value
+// GetAnchor returns the Anchor field value if set, zero value otherwise.
 func (o *Object2dState) GetAnchor() Vector2 {
-	if o == nil {
+	if o == nil || IsNil(o.Anchor) {
 		var ret Vector2
 		return ret
 	}
-
-	return o.Anchor
+	return *o.Anchor
 }
 
-// GetAnchorOk returns a tuple with the Anchor field value
+// GetAnchorOk returns a tuple with the Anchor field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object2dState) GetAnchorOk() (*Vector2, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Anchor) {
 		return nil, false
 	}
-	return &o.Anchor, true
+	return o.Anchor, true
 }
 
-// SetAnchor sets field value
+// HasAnchor returns a boolean if a field has been set.
+func (o *Object2dState) HasAnchor() bool {
+	if o != nil && !IsNil(o.Anchor) {
+		return true
+	}
+
+	return false
+}
+
+// SetAnchor gets a reference to the given Vector2 and assigns it to the Anchor field.
 func (o *Object2dState) SetAnchor(v Vector2) {
-	o.Anchor = v
+	o.Anchor = &v
 }
 
-// GetColor returns the Color field value
+// GetColor returns the Color field value if set, zero value otherwise.
 func (o *Object2dState) GetColor() Color4 {
-	if o == nil {
+	if o == nil || IsNil(o.Color) {
 		var ret Color4
 		return ret
 	}
-
-	return o.Color
+	return *o.Color
 }
 
-// GetColorOk returns a tuple with the Color field value
+// GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object2dState) GetColorOk() (*Color4, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
-	return &o.Color, true
+	return o.Color, true
 }
 
-// SetColor sets field value
+// HasColor returns a boolean if a field has been set.
+func (o *Object2dState) HasColor() bool {
+	if o != nil && !IsNil(o.Color) {
+		return true
+	}
+
+	return false
+}
+
+// SetColor gets a reference to the given Color4 and assigns it to the Color field.
 func (o *Object2dState) SetColor(v Color4) {
-	o.Color = v
+	o.Color = &v
 }
 
-// GetOpacity returns the Opacity field value
+// GetDofDisabled returns the DofDisabled field value if set, zero value otherwise.
+func (o *Object2dState) GetDofDisabled() bool {
+	if o == nil || IsNil(o.DofDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.DofDisabled
+}
+
+// GetDofDisabledOk returns a tuple with the DofDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object2dState) GetDofDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.DofDisabled) {
+		return nil, false
+	}
+	return o.DofDisabled, true
+}
+
+// HasDofDisabled returns a boolean if a field has been set.
+func (o *Object2dState) HasDofDisabled() bool {
+	if o != nil && !IsNil(o.DofDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofDisabled gets a reference to the given bool and assigns it to the DofDisabled field.
+func (o *Object2dState) SetDofDisabled(v bool) {
+	o.DofDisabled = &v
+}
+
+// GetDofLevel returns the DofLevel field value if set, zero value otherwise.
+func (o *Object2dState) GetDofLevel() int32 {
+	if o == nil || IsNil(o.DofLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.DofLevel
+}
+
+// GetDofLevelOk returns a tuple with the DofLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object2dState) GetDofLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.DofLevel) {
+		return nil, false
+	}
+	return o.DofLevel, true
+}
+
+// HasDofLevel returns a boolean if a field has been set.
+func (o *Object2dState) HasDofLevel() bool {
+	if o != nil && !IsNil(o.DofLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofLevel gets a reference to the given int32 and assigns it to the DofLevel field.
+func (o *Object2dState) SetDofLevel(v int32) {
+	o.DofLevel = &v
+}
+
+// GetLodDisabled returns the LodDisabled field value if set, zero value otherwise.
+func (o *Object2dState) GetLodDisabled() bool {
+	if o == nil || IsNil(o.LodDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.LodDisabled
+}
+
+// GetLodDisabledOk returns a tuple with the LodDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object2dState) GetLodDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.LodDisabled) {
+		return nil, false
+	}
+	return o.LodDisabled, true
+}
+
+// HasLodDisabled returns a boolean if a field has been set.
+func (o *Object2dState) HasLodDisabled() bool {
+	if o != nil && !IsNil(o.LodDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodDisabled gets a reference to the given bool and assigns it to the LodDisabled field.
+func (o *Object2dState) SetLodDisabled(v bool) {
+	o.LodDisabled = &v
+}
+
+// GetLodLevel returns the LodLevel field value if set, zero value otherwise.
+func (o *Object2dState) GetLodLevel() int32 {
+	if o == nil || IsNil(o.LodLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.LodLevel
+}
+
+// GetLodLevelOk returns a tuple with the LodLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object2dState) GetLodLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.LodLevel) {
+		return nil, false
+	}
+	return o.LodLevel, true
+}
+
+// HasLodLevel returns a boolean if a field has been set.
+func (o *Object2dState) HasLodLevel() bool {
+	if o != nil && !IsNil(o.LodLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodLevel gets a reference to the given int32 and assigns it to the LodLevel field.
+func (o *Object2dState) SetLodLevel(v int32) {
+	o.LodLevel = &v
+}
+
+// GetOpacity returns the Opacity field value if set, zero value otherwise.
 func (o *Object2dState) GetOpacity() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.Opacity) {
 		var ret float64
 		return ret
 	}
-
-	return o.Opacity
+	return *o.Opacity
 }
 
-// GetOpacityOk returns a tuple with the Opacity field value
+// GetOpacityOk returns a tuple with the Opacity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object2dState) GetOpacityOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Opacity) {
 		return nil, false
 	}
-	return &o.Opacity, true
+	return o.Opacity, true
 }
 
-// SetOpacity sets field value
+// HasOpacity returns a boolean if a field has been set.
+func (o *Object2dState) HasOpacity() bool {
+	if o != nil && !IsNil(o.Opacity) {
+		return true
+	}
+
+	return false
+}
+
+// SetOpacity gets a reference to the given float64 and assigns it to the Opacity field.
 func (o *Object2dState) SetOpacity(v float64) {
-	o.Opacity = v
+	o.Opacity = &v
 }
 
-// GetPosition returns the Position field value
+// GetPosition returns the Position field value if set, zero value otherwise.
 func (o *Object2dState) GetPosition() Vector2 {
-	if o == nil {
+	if o == nil || IsNil(o.Position) {
 		var ret Vector2
 		return ret
 	}
-
-	return o.Position
+	return *o.Position
 }
 
-// GetPositionOk returns a tuple with the Position field value
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object2dState) GetPositionOk() (*Vector2, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Position) {
 		return nil, false
 	}
-	return &o.Position, true
+	return o.Position, true
 }
 
-// SetPosition sets field value
+// HasPosition returns a boolean if a field has been set.
+func (o *Object2dState) HasPosition() bool {
+	if o != nil && !IsNil(o.Position) {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given Vector2 and assigns it to the Position field.
 func (o *Object2dState) SetPosition(v Vector2) {
-	o.Position = v
+	o.Position = &v
 }
 
-// GetRotation returns the Rotation field value
+// GetRotation returns the Rotation field value if set, zero value otherwise.
 func (o *Object2dState) GetRotation() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.Rotation) {
 		var ret float64
 		return ret
 	}
-
-	return o.Rotation
+	return *o.Rotation
 }
 
-// GetRotationOk returns a tuple with the Rotation field value
+// GetRotationOk returns a tuple with the Rotation field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object2dState) GetRotationOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Rotation) {
 		return nil, false
 	}
-	return &o.Rotation, true
+	return o.Rotation, true
 }
 
-// SetRotation sets field value
+// HasRotation returns a boolean if a field has been set.
+func (o *Object2dState) HasRotation() bool {
+	if o != nil && !IsNil(o.Rotation) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotation gets a reference to the given float64 and assigns it to the Rotation field.
 func (o *Object2dState) SetRotation(v float64) {
-	o.Rotation = v
+	o.Rotation = &v
 }
 
-// GetScale returns the Scale field value
+// GetScale returns the Scale field value if set, zero value otherwise.
 func (o *Object2dState) GetScale() Vector2 {
-	if o == nil {
+	if o == nil || IsNil(o.Scale) {
 		var ret Vector2
 		return ret
 	}
-
-	return o.Scale
+	return *o.Scale
 }
 
-// GetScaleOk returns a tuple with the Scale field value
+// GetScaleOk returns a tuple with the Scale field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object2dState) GetScaleOk() (*Vector2, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Scale) {
 		return nil, false
 	}
-	return &o.Scale, true
+	return o.Scale, true
 }
 
-// SetScale sets field value
+// HasScale returns a boolean if a field has been set.
+func (o *Object2dState) HasScale() bool {
+	if o != nil && !IsNil(o.Scale) {
+		return true
+	}
+
+	return false
+}
+
+// SetScale gets a reference to the given Vector2 and assigns it to the Scale field.
 func (o *Object2dState) SetScale(v Vector2) {
-	o.Scale = v
+	o.Scale = &v
 }
 
 func (o Object2dState) MarshalJSON() ([]byte, error) {
@@ -214,55 +388,37 @@ func (o Object2dState) MarshalJSON() ([]byte, error) {
 
 func (o Object2dState) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["anchor"] = o.Anchor
-	toSerialize["color"] = o.Color
-	toSerialize["opacity"] = o.Opacity
-	toSerialize["position"] = o.Position
-	toSerialize["rotation"] = o.Rotation
-	toSerialize["scale"] = o.Scale
+	if !IsNil(o.Anchor) {
+		toSerialize["anchor"] = o.Anchor
+	}
+	if !IsNil(o.Color) {
+		toSerialize["color"] = o.Color
+	}
+	if !IsNil(o.DofDisabled) {
+		toSerialize["dofDisabled"] = o.DofDisabled
+	}
+	if !IsNil(o.DofLevel) {
+		toSerialize["dofLevel"] = o.DofLevel
+	}
+	if !IsNil(o.LodDisabled) {
+		toSerialize["lodDisabled"] = o.LodDisabled
+	}
+	if !IsNil(o.LodLevel) {
+		toSerialize["lodLevel"] = o.LodLevel
+	}
+	if !IsNil(o.Opacity) {
+		toSerialize["opacity"] = o.Opacity
+	}
+	if !IsNil(o.Position) {
+		toSerialize["position"] = o.Position
+	}
+	if !IsNil(o.Rotation) {
+		toSerialize["rotation"] = o.Rotation
+	}
+	if !IsNil(o.Scale) {
+		toSerialize["scale"] = o.Scale
+	}
 	return toSerialize, nil
-}
-
-func (o *Object2dState) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"anchor",
-		"color",
-		"opacity",
-		"position",
-		"rotation",
-		"scale",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varObject2dState := _Object2dState{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varObject2dState)
-
-	if err != nil {
-		return err
-	}
-
-	*o = Object2dState(varObject2dState)
-
-	return err
 }
 
 type NullableObject2dState struct {

@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Easing;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Tile an easing function a number of times across normalized time.

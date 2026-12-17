@@ -197,7 +197,7 @@ pub struct World {
     pub rotation_z: Vec<Keyframe1>,
     /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
     #[serde(default)]
-    pub rotation_quaternion: Vec<Keyframe4>,
+    pub orientation: Vec<Keyframe4>,
     /// World-root pivot keyframes applied to elements in the world.
     #[serde(default)]
     pub pivot: Vec<Keyframe3>,
@@ -357,7 +357,7 @@ pub struct WorldCreateRequest {
     pub rotation_z: Vec<Keyframe1>,
     /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
     #[serde(default)]
-    pub rotation_quaternion: Vec<Keyframe4>,
+    pub orientation: Vec<Keyframe4>,
     /// World-root pivot keyframes applied to elements in the world.
     #[serde(default)]
     pub pivot: Vec<Keyframe3>,

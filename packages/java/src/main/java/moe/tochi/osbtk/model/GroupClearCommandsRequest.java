@@ -290,7 +290,7 @@ public class GroupClearCommandsRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GroupClearCommandsRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GroupClearCommandsRequest.class) {
          return null; // this class only serializes 'GroupClearCommandsRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

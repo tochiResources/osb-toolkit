@@ -33,6 +33,7 @@ export function writeSpec(): void {
     cwd: root,
     encoding: 'utf8',
     shell: true,
+    maxBuffer: 128 * 1024 * 1024,
   });
   // Ensure every operation and schema property has a non-empty description so
   // every generated language has usable API documentation.
@@ -81,6 +82,42 @@ export function writeSpec(): void {
       ].find((part: any) => part && part.type !== 'null' && part.description);
       definition.description = branch?.description ?? `The ${property} field of ${name}.`;
     }
+  }
+  const oneOfTitles: Record<string, string[]> = {
+    BakedValue: ['BakedValueScalar', 'BakedValueVector2', 'BakedValueColor'],
+    CommandValue: [
+      'CommandValueScalar',
+      'CommandValueVector2',
+      'CommandValueColor',
+      'CommandValueParameter',
+      'CommandValueNone',
+    ],
+    ParameterValue: [
+      'ParameterValueFlipHorizontal',
+      'ParameterValueFlipVertical',
+      'ParameterValueAdditive',
+    ],
+    SpriteOrientation: [
+      'SpriteOrientationLegacy',
+      'SpriteOrientationAutoFlip',
+      'SpriteOrientationFree',
+      'SpriteOrientationMesh',
+      'SpriteOrientationBillboard',
+      'SpriteOrientationHybrid',
+    ],
+    SpriteProjection: [
+      'SpriteProjectionAffine',
+      'SpriteProjectionStrips',
+      'SpriteProjectionGrid',
+      'SpriteProjectionAdaptive',
+    ],
+  };
+  for (const [parent, titles] of Object.entries(oneOfTitles)) {
+    const schema = document.components?.schemas?.[parent];
+    if (!schema || !Array.isArray(schema.oneOf)) continue;
+    schema.oneOf.forEach((branch: any, index: number) => {
+      if (titles[index]) branch.title = titles[index];
+    });
   }
   const spec = `${JSON.stringify(document, null, 2)}\n`;
   mkdirSync(dirname(specPath), { recursive: true });

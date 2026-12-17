@@ -233,7 +233,7 @@ public class Camera3dToScreenSpaceRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Camera3dToScreenSpaceRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Camera3dToScreenSpaceRequest.class) {
          return null; // this class only serializes 'Camera3dToScreenSpaceRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

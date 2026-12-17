@@ -1,5 +1,3 @@
-> osbClient SDK type: `Camera3dOpacityAtOptions` ([`Camera3d`](../libraries/Camera3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
-
 # Camera3dOpacityAtRequest
 ## Properties
 

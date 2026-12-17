@@ -9,6 +9,10 @@ import moe.tochi.osbtk.bridge.NativeBridge;
 import okhttp3.OkHttpClient;
 
 final class SdkTestSupport {
+    static <T> T convertModel(Object value, Class<T> model) {
+        return JSON.getGson().fromJson(JSON.getGson().toJson(value), model);
+    }
+
     static final String OSU =
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
                     + "[TimingPoints]\n0,500,4,2,1,100,1,0\n"

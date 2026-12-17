@@ -5,4 +5,6 @@
 // Public runtime osb_client clients grouped by category.
 
 #include "runtime/audio.hpp"
+#include "runtime/beatmap.hpp"
+#include "runtime/scene.hpp"
 #include "runtime/storyboard.hpp"

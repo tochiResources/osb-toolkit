@@ -21,228 +21,6 @@ import (
 // Scene2dService Scene2dAPI service
 type Scene2dService service
 
-type Scene2dAPIAddChildRequest struct {
-	ctx                    context.Context
-	ApiService             *Scene2dService
-	scene2dAddChildRequest *Scene2dAddChildRequest
-}
-
-func (r Scene2dAPIAddChildRequest) Scene2dAddChildRequest(scene2dAddChildRequest Scene2dAddChildRequest) Scene2dAPIAddChildRequest {
-	r.scene2dAddChildRequest = &scene2dAddChildRequest
-	return r
-}
-
-func (r Scene2dAPIAddChildRequest) Execute() (*Scene2d, *http.Response, error) {
-	return r.ApiService.addChildExecute(r)
-}
-
-/*
-AddChild Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-
-Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Scene2dAPIAddChildRequest
-*/
-func (a *Scene2dService) AddChild(ctx context.Context) Scene2dAPIAddChildRequest {
-	return Scene2dAPIAddChildRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Scene2d
-func (a *Scene2dService) addChildExecute(r Scene2dAPIAddChildRequest) (*Scene2d, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Scene2d
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.AddChild")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/bridge/Scene2d.addChild"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.scene2dAddChildRequest == nil {
-		return localVarReturnValue, nil, reportError("scene2dAddChildRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.scene2dAddChildRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
-type Scene2dAPIAddChildrenRequest struct {
-	ctx                       context.Context
-	ApiService                *Scene2dService
-	scene2dAddChildrenRequest *Scene2dAddChildrenRequest
-}
-
-func (r Scene2dAPIAddChildrenRequest) Scene2dAddChildrenRequest(scene2dAddChildrenRequest Scene2dAddChildrenRequest) Scene2dAPIAddChildrenRequest {
-	r.scene2dAddChildrenRequest = &scene2dAddChildrenRequest
-	return r
-}
-
-func (r Scene2dAPIAddChildrenRequest) Execute() (*Scene2d, *http.Response, error) {
-	return r.ApiService.addChildrenExecute(r)
-}
-
-/*
-AddChildren Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-
-Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Scene2dAPIAddChildrenRequest
-*/
-func (a *Scene2dService) AddChildren(ctx context.Context) Scene2dAPIAddChildrenRequest {
-	return Scene2dAPIAddChildrenRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return Scene2d
-func (a *Scene2dService) addChildrenExecute(r Scene2dAPIAddChildrenRequest) (*Scene2d, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *Scene2d
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.AddChildren")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/bridge/Scene2d.addChildren"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.scene2dAddChildrenRequest == nil {
-		return localVarReturnValue, nil, reportError("scene2dAddChildrenRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.scene2dAddChildrenRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type Scene2dAPIAddTimelineRequest struct {
 	ctx                       context.Context
 	ApiService                *Scene2dService
@@ -354,6 +132,561 @@ func (a *Scene2dService) addTimelineExecute(r Scene2dAPIAddTimelineRequest) (*Sc
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Scene2dAPIColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIColorAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIColorAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.colorAtExecute(r)
+}
+
+/*
+ColorAt Sample the 2d scene's color at a time.
+
+Sample the 2d scene's color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIColorAtRequest
+*/
+func (a *Scene2dService) ColorAt(ctx context.Context) Scene2dAPIColorAtRequest {
+	return Scene2dAPIColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Scene2dService) colorAtExecute(r Scene2dAPIColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.ColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.colorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIConfigureRequest struct {
+	ctx                      context.Context
+	ApiService               *Scene2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Scene2dAPIConfigureRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Scene2dAPIConfigureRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Scene2dAPIConfigureRequest) Execute() (*Scene2dInfo, *http.Response, error) {
+	return r.ApiService.configureExecute(r)
+}
+
+/*
+Configure Configure the 2d scene's state and return its information.
+
+Configure the 2d scene's state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIConfigureRequest
+*/
+func (a *Scene2dService) Configure(ctx context.Context) Scene2dAPIConfigureRequest {
+	return Scene2dAPIConfigureRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Scene2dInfo
+func (a *Scene2dService) configureExecute(r Scene2dAPIConfigureRequest) (*Scene2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Scene2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.Configure")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.configure"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPICreateAnimationRequest struct {
+	ctx                   context.Context
+	ApiService            *Scene2dService
+	sprite2dCreateRequest *Sprite2dCreateRequest
+}
+
+func (r Scene2dAPICreateAnimationRequest) Sprite2dCreateRequest(sprite2dCreateRequest Sprite2dCreateRequest) Scene2dAPICreateAnimationRequest {
+	r.sprite2dCreateRequest = &sprite2dCreateRequest
+	return r
+}
+
+func (r Scene2dAPICreateAnimationRequest) Execute() (*Object2d, *http.Response, error) {
+	return r.ApiService.createAnimationExecute(r)
+}
+
+/*
+CreateAnimation Create an animation object in the 2d scene.
+
+Create an animation object in the 2d scene.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPICreateAnimationRequest
+*/
+func (a *Scene2dService) CreateAnimation(ctx context.Context) Scene2dAPICreateAnimationRequest {
+	return Scene2dAPICreateAnimationRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Object2d
+func (a *Scene2dService) createAnimationExecute(r Scene2dAPICreateAnimationRequest) (*Object2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Object2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateAnimation")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.createAnimation"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sprite2dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("sprite2dCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sprite2dCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPICreateCamera2dRequest struct {
+	ctx                      context.Context
+	ApiService               *Scene2dService
+	sceneCameraCreateRequest *SceneCameraCreateRequest
+}
+
+func (r Scene2dAPICreateCamera2dRequest) SceneCameraCreateRequest(sceneCameraCreateRequest SceneCameraCreateRequest) Scene2dAPICreateCamera2dRequest {
+	r.sceneCameraCreateRequest = &sceneCameraCreateRequest
+	return r
+}
+
+func (r Scene2dAPICreateCamera2dRequest) Execute() (*Camera2d, *http.Response, error) {
+	return r.ApiService.createCamera2dExecute(r)
+}
+
+/*
+CreateCamera2d Create a 2D camera value for the 2d scene.
+
+Create a 2D camera value for the 2d scene.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPICreateCamera2dRequest
+*/
+func (a *Scene2dService) CreateCamera2d(ctx context.Context) Scene2dAPICreateCamera2dRequest {
+	return Scene2dAPICreateCamera2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera2d
+func (a *Scene2dService) createCamera2dExecute(r Scene2dAPICreateCamera2dRequest) (*Camera2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateCamera2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.createCamera2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sceneCameraCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("sceneCameraCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sceneCameraCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPICreateCamera3dRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	sceneCamera3dCreateRequest *SceneCamera3dCreateRequest
+}
+
+func (r Scene2dAPICreateCamera3dRequest) SceneCamera3dCreateRequest(sceneCamera3dCreateRequest SceneCamera3dCreateRequest) Scene2dAPICreateCamera3dRequest {
+	r.sceneCamera3dCreateRequest = &sceneCamera3dCreateRequest
+	return r
+}
+
+func (r Scene2dAPICreateCamera3dRequest) Execute() (*Camera3d, *http.Response, error) {
+	return r.ApiService.createCamera3dExecute(r)
+}
+
+/*
+CreateCamera3d Create a 3D camera value for the 2d scene.
+
+Create a 3D camera value for the 2d scene.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPICreateCamera3dRequest
+*/
+func (a *Scene2dService) CreateCamera3d(ctx context.Context) Scene2dAPICreateCamera3dRequest {
+	return Scene2dAPICreateCamera3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera3d
+func (a *Scene2dService) createCamera3dExecute(r Scene2dAPICreateCamera3dRequest) (*Camera3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateCamera3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.createCamera3d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sceneCamera3dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("sceneCamera3dCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sceneCamera3dCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Scene2dAPICreateLineRequest struct {
 	ctx                 context.Context
 	ApiService          *Scene2dService
@@ -365,14 +698,14 @@ func (r Scene2dAPICreateLineRequest) Line2dCreateRequest(line2dCreateRequest Lin
 	return r
 }
 
-func (r Scene2dAPICreateLineRequest) Execute() (*Node2d, *http.Response, error) {
+func (r Scene2dAPICreateLineRequest) Execute() (*Object2d, *http.Response, error) {
 	return r.ApiService.createLineExecute(r)
 }
 
 /*
-CreateLine Create a 2D line node value referencing a line texture.
+CreateLine Create a line object in the 2d scene.
 
-Create a 2D line node value referencing a line texture.
+Create a line object in the 2d scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateLineRequest
@@ -386,13 +719,13 @@ func (a *Scene2dService) CreateLine(ctx context.Context) Scene2dAPICreateLineReq
 
 // Execute executes the request
 //
-//	@return Node2d
-func (a *Scene2dService) createLineExecute(r Scene2dAPICreateLineRequest) (*Node2d, *http.Response, error) {
+//	@return Object2d
+func (a *Scene2dService) createLineExecute(r Scene2dAPICreateLineRequest) (*Object2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2d
+		localVarReturnValue *Object2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateLine")
@@ -400,7 +733,7 @@ func (a *Scene2dService) createLineExecute(r Scene2dAPICreateLineRequest) (*Node
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.createLine"
+	localVarPath := localBasePath + "/runtime/Scene2d.createLine"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -476,14 +809,14 @@ func (r Scene2dAPICreateMeshRequest) Mesh2dCreateRequest(mesh2dCreateRequest Mes
 	return r
 }
 
-func (r Scene2dAPICreateMeshRequest) Execute() (*Node2d, *http.Response, error) {
+func (r Scene2dAPICreateMeshRequest) Execute() (*Object2d, *http.Response, error) {
 	return r.ApiService.createMeshExecute(r)
 }
 
 /*
-CreateMesh Create a 2D mesh node value with an optional texture, origin and bitmap size.
+CreateMesh Create a mesh object in the 2d scene.
 
-Create a 2D mesh node value with an optional texture, origin and bitmap size.
+Create a mesh object in the 2d scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateMeshRequest
@@ -497,13 +830,13 @@ func (a *Scene2dService) CreateMesh(ctx context.Context) Scene2dAPICreateMeshReq
 
 // Execute executes the request
 //
-//	@return Node2d
-func (a *Scene2dService) createMeshExecute(r Scene2dAPICreateMeshRequest) (*Node2d, *http.Response, error) {
+//	@return Object2d
+func (a *Scene2dService) createMeshExecute(r Scene2dAPICreateMeshRequest) (*Object2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2d
+		localVarReturnValue *Object2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateMesh")
@@ -511,7 +844,7 @@ func (a *Scene2dService) createMeshExecute(r Scene2dAPICreateMeshRequest) (*Node
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.createMesh"
+	localVarPath := localBasePath + "/runtime/Scene2d.createMesh"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -577,13 +910,13 @@ func (a *Scene2dService) createMeshExecute(r Scene2dAPICreateMeshRequest) (*Node
 }
 
 type Scene2dAPICreateNodeRequest struct {
-	ctx                      context.Context
-	ApiService               *Scene2dService
-	scene2dCreateNodeRequest *Scene2dCreateNodeRequest
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	node2dCreateRequest *Node2dCreateRequest
 }
 
-func (r Scene2dAPICreateNodeRequest) Scene2dCreateNodeRequest(scene2dCreateNodeRequest Scene2dCreateNodeRequest) Scene2dAPICreateNodeRequest {
-	r.scene2dCreateNodeRequest = &scene2dCreateNodeRequest
+func (r Scene2dAPICreateNodeRequest) Node2dCreateRequest(node2dCreateRequest Node2dCreateRequest) Scene2dAPICreateNodeRequest {
+	r.node2dCreateRequest = &node2dCreateRequest
 	return r
 }
 
@@ -592,9 +925,9 @@ func (r Scene2dAPICreateNodeRequest) Execute() (*Node2d, *http.Response, error) 
 }
 
 /*
-CreateNode Create a 2D group node for a scene with an optional layer and name.
+CreateNode Create a group node in the 2d scene.
 
-Create a 2D group node for a scene with an optional layer and name.
+Create a group node in the 2d scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateNodeRequest
@@ -622,13 +955,13 @@ func (a *Scene2dService) createNodeExecute(r Scene2dAPICreateNodeRequest) (*Node
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.createNode"
+	localVarPath := localBasePath + "/runtime/Scene2d.createNode"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.scene2dCreateNodeRequest == nil {
-		return localVarReturnValue, nil, reportError("scene2dCreateNodeRequest is required and must be specified")
+	if r.node2dCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("node2dCreateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +982,7 @@ func (a *Scene2dService) createNodeExecute(r Scene2dAPICreateNodeRequest) (*Node
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.scene2dCreateNodeRequest
+	localVarPostBody = r.node2dCreateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -698,14 +1031,14 @@ func (r Scene2dAPICreateSpriteRequest) Sprite2dCreateRequest(sprite2dCreateReque
 	return r
 }
 
-func (r Scene2dAPICreateSpriteRequest) Execute() (*Node2d, *http.Response, error) {
+func (r Scene2dAPICreateSpriteRequest) Execute() (*Object2d, *http.Response, error) {
 	return r.ApiService.createSpriteExecute(r)
 }
 
 /*
-CreateSprite Create a 2D sprite node value with a texture path, origin and optional name.
+CreateSprite Create a sprite object in the 2d scene.
 
-Create a 2D sprite node value with a texture path, origin and optional name.
+Create a sprite object in the 2d scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateSpriteRequest
@@ -719,13 +1052,13 @@ func (a *Scene2dService) CreateSprite(ctx context.Context) Scene2dAPICreateSprit
 
 // Execute executes the request
 //
-//	@return Node2d
-func (a *Scene2dService) createSpriteExecute(r Scene2dAPICreateSpriteRequest) (*Node2d, *http.Response, error) {
+//	@return Object2d
+func (a *Scene2dService) createSpriteExecute(r Scene2dAPICreateSpriteRequest) (*Object2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2d
+		localVarReturnValue *Object2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateSprite")
@@ -733,7 +1066,7 @@ func (a *Scene2dService) createSpriteExecute(r Scene2dAPICreateSpriteRequest) (*
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.createSprite"
+	localVarPath := localBasePath + "/runtime/Scene2d.createSprite"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -809,14 +1142,14 @@ func (r Scene2dAPICreateTriangleRequest) Triangle2dCreateRequest(triangle2dCreat
 	return r
 }
 
-func (r Scene2dAPICreateTriangleRequest) Execute() (*Node2d, *http.Response, error) {
+func (r Scene2dAPICreateTriangleRequest) Execute() (*Object2d, *http.Response, error) {
 	return r.ApiService.createTriangleExecute(r)
 }
 
 /*
-CreateTriangle Create a 2D triangle node value referencing a triangle texture.
+CreateTriangle Create a triangle object in the 2d scene.
 
-Create a 2D triangle node value referencing a triangle texture.
+Create a triangle object in the 2d scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateTriangleRequest
@@ -830,13 +1163,13 @@ func (a *Scene2dService) CreateTriangle(ctx context.Context) Scene2dAPICreateTri
 
 // Execute executes the request
 //
-//	@return Node2d
-func (a *Scene2dService) createTriangleExecute(r Scene2dAPICreateTriangleRequest) (*Node2d, *http.Response, error) {
+//	@return Object2d
+func (a *Scene2dService) createTriangleExecute(r Scene2dAPICreateTriangleRequest) (*Object2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2d
+		localVarReturnValue *Object2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateTriangle")
@@ -844,7 +1177,7 @@ func (a *Scene2dService) createTriangleExecute(r Scene2dAPICreateTriangleRequest
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.createTriangle"
+	localVarPath := localBasePath + "/runtime/Scene2d.createTriangle"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
@@ -909,31 +1242,31 @@ func (a *Scene2dService) createTriangleExecute(r Scene2dAPICreateTriangleRequest
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Scene2dAPIGenerateRequest struct {
-	ctx                    context.Context
-	ApiService             *Scene2dService
-	scene2dGenerateRequest *Scene2dGenerateRequest
+type Scene2dAPIGetAnimationRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	runtimeObjectLookupRequest *RuntimeObjectLookupRequest
 }
 
-func (r Scene2dAPIGenerateRequest) Scene2dGenerateRequest(scene2dGenerateRequest Scene2dGenerateRequest) Scene2dAPIGenerateRequest {
-	r.scene2dGenerateRequest = &scene2dGenerateRequest
+func (r Scene2dAPIGetAnimationRequest) RuntimeObjectLookupRequest(runtimeObjectLookupRequest RuntimeObjectLookupRequest) Scene2dAPIGetAnimationRequest {
+	r.runtimeObjectLookupRequest = &runtimeObjectLookupRequest
 	return r
 }
 
-func (r Scene2dAPIGenerateRequest) Execute() (*Storyboard, *http.Response, error) {
-	return r.ApiService.generateExecute(r)
+func (r Scene2dAPIGetAnimationRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getAnimationExecute(r)
 }
 
 /*
-Generate Bake a 2D scene of animated nodes into a storyboard model.
+GetAnimation Find an animation node in the 2d scene by index or name.
 
-Bake a 2D scene of animated nodes into a storyboard model.
+Find an animation node in the 2d scene by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Scene2dAPIGenerateRequest
+	@return Scene2dAPIGetAnimationRequest
 */
-func (a *Scene2dService) Generate(ctx context.Context) Scene2dAPIGenerateRequest {
-	return Scene2dAPIGenerateRequest{
+func (a *Scene2dService) GetAnimation(ctx context.Context) Scene2dAPIGetAnimationRequest {
+	return Scene2dAPIGetAnimationRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -941,27 +1274,27 @@ func (a *Scene2dService) Generate(ctx context.Context) Scene2dAPIGenerateRequest
 
 // Execute executes the request
 //
-//	@return Storyboard
-func (a *Scene2dService) generateExecute(r Scene2dAPIGenerateRequest) (*Storyboard, *http.Response, error) {
+//	@return Node2d
+func (a *Scene2dService) getAnimationExecute(r Scene2dAPIGetAnimationRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Storyboard
+		localVarReturnValue *Node2d
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.Generate")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetAnimation")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.generate"
+	localVarPath := localBasePath + "/runtime/Scene2d.getAnimation"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.scene2dGenerateRequest == nil {
-		return localVarReturnValue, nil, reportError("scene2dGenerateRequest is required and must be specified")
+	if r.runtimeObjectLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("runtimeObjectLookupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +1315,7 @@ func (a *Scene2dService) generateExecute(r Scene2dAPIGenerateRequest) (*Storyboa
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.scene2dGenerateRequest
+	localVarPostBody = r.runtimeObjectLookupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1020,31 +1353,31 @@ func (a *Scene2dService) generateExecute(r Scene2dAPIGenerateRequest) (*Storyboa
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Scene2dAPITimeRangeRequest struct {
-	ctx                     context.Context
-	ApiService              *Scene2dService
-	scene2dTimeRangeRequest *Scene2dTimeRangeRequest
+type Scene2dAPIGetCameraRequest struct {
+	ctx                      context.Context
+	ApiService               *Scene2dService
+	sceneCameraLookupRequest *SceneCameraLookupRequest
 }
 
-func (r Scene2dAPITimeRangeRequest) Scene2dTimeRangeRequest(scene2dTimeRangeRequest Scene2dTimeRangeRequest) Scene2dAPITimeRangeRequest {
-	r.scene2dTimeRangeRequest = &scene2dTimeRangeRequest
+func (r Scene2dAPIGetCameraRequest) SceneCameraLookupRequest(sceneCameraLookupRequest SceneCameraLookupRequest) Scene2dAPIGetCameraRequest {
+	r.sceneCameraLookupRequest = &sceneCameraLookupRequest
 	return r
 }
 
-func (r Scene2dAPITimeRangeRequest) Execute() (*Scene2dTimeRangeResult, *http.Response, error) {
-	return r.ApiService.timeRangeExecute(r)
+func (r Scene2dAPIGetCameraRequest) Execute() (*SceneCameraValue, *http.Response, error) {
+	return r.ApiService.getCameraExecute(r)
 }
 
 /*
-TimeRange Return the 2D scene's keyframed time span.
+GetCamera Find a camera attached to the 2d scene by index or name.
 
-Return the 2D scene's keyframed time span.
+Find a camera attached to the 2d scene by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Scene2dAPITimeRangeRequest
+	@return Scene2dAPIGetCameraRequest
 */
-func (a *Scene2dService) TimeRange(ctx context.Context) Scene2dAPITimeRangeRequest {
-	return Scene2dAPITimeRangeRequest{
+func (a *Scene2dService) GetCamera(ctx context.Context) Scene2dAPIGetCameraRequest {
+	return Scene2dAPIGetCameraRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -1052,27 +1385,27 @@ func (a *Scene2dService) TimeRange(ctx context.Context) Scene2dAPITimeRangeReque
 
 // Execute executes the request
 //
-//	@return Scene2dTimeRangeResult
-func (a *Scene2dService) timeRangeExecute(r Scene2dAPITimeRangeRequest) (*Scene2dTimeRangeResult, *http.Response, error) {
+//	@return SceneCameraValue
+func (a *Scene2dService) getCameraExecute(r Scene2dAPIGetCameraRequest) (*SceneCameraValue, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene2dTimeRangeResult
+		localVarReturnValue *SceneCameraValue
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.TimeRange")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetCamera")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Scene2d.timeRange"
+	localVarPath := localBasePath + "/runtime/Scene2d.getCamera"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.scene2dTimeRangeRequest == nil {
-		return localVarReturnValue, nil, reportError("scene2dTimeRangeRequest is required and must be specified")
+	if r.sceneCameraLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("sceneCameraLookupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1093,7 +1426,2116 @@ func (a *Scene2dService) timeRangeExecute(r Scene2dAPITimeRangeRequest) (*Scene2
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.scene2dTimeRangeRequest
+	localVarPostBody = r.sceneCameraLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetCamera2dRequest struct {
+	ctx                      context.Context
+	ApiService               *Scene2dService
+	sceneCameraLookupRequest *SceneCameraLookupRequest
+}
+
+func (r Scene2dAPIGetCamera2dRequest) SceneCameraLookupRequest(sceneCameraLookupRequest SceneCameraLookupRequest) Scene2dAPIGetCamera2dRequest {
+	r.sceneCameraLookupRequest = &sceneCameraLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetCamera2dRequest) Execute() (*Camera2d, *http.Response, error) {
+	return r.ApiService.getCamera2dExecute(r)
+}
+
+/*
+GetCamera2d Find a 2D camera attached to the 2d scene by index or name.
+
+Find a 2D camera attached to the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetCamera2dRequest
+*/
+func (a *Scene2dService) GetCamera2d(ctx context.Context) Scene2dAPIGetCamera2dRequest {
+	return Scene2dAPIGetCamera2dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera2d
+func (a *Scene2dService) getCamera2dExecute(r Scene2dAPIGetCamera2dRequest) (*Camera2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetCamera2d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getCamera2d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sceneCameraLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("sceneCameraLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sceneCameraLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetCamera3dRequest struct {
+	ctx                      context.Context
+	ApiService               *Scene2dService
+	sceneCameraLookupRequest *SceneCameraLookupRequest
+}
+
+func (r Scene2dAPIGetCamera3dRequest) SceneCameraLookupRequest(sceneCameraLookupRequest SceneCameraLookupRequest) Scene2dAPIGetCamera3dRequest {
+	r.sceneCameraLookupRequest = &sceneCameraLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetCamera3dRequest) Execute() (*Camera3d, *http.Response, error) {
+	return r.ApiService.getCamera3dExecute(r)
+}
+
+/*
+GetCamera3d Find a 3D camera attached to the 2d scene by index or name.
+
+Find a 3D camera attached to the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetCamera3dRequest
+*/
+func (a *Scene2dService) GetCamera3d(ctx context.Context) Scene2dAPIGetCamera3dRequest {
+	return Scene2dAPIGetCamera3dRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Camera3d
+func (a *Scene2dService) getCamera3dExecute(r Scene2dAPIGetCamera3dRequest) (*Camera3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Camera3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetCamera3d")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getCamera3d"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.sceneCameraLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("sceneCameraLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.sceneCameraLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetLineRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	runtimeObjectLookupRequest *RuntimeObjectLookupRequest
+}
+
+func (r Scene2dAPIGetLineRequest) RuntimeObjectLookupRequest(runtimeObjectLookupRequest RuntimeObjectLookupRequest) Scene2dAPIGetLineRequest {
+	r.runtimeObjectLookupRequest = &runtimeObjectLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetLineRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getLineExecute(r)
+}
+
+/*
+GetLine Find a line node in the 2d scene by index or name.
+
+Find a line node in the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetLineRequest
+*/
+func (a *Scene2dService) GetLine(ctx context.Context) Scene2dAPIGetLineRequest {
+	return Scene2dAPIGetLineRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Scene2dService) getLineExecute(r Scene2dAPIGetLineRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetLine")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getLine"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.runtimeObjectLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("runtimeObjectLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.runtimeObjectLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetMeshRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	runtimeObjectLookupRequest *RuntimeObjectLookupRequest
+}
+
+func (r Scene2dAPIGetMeshRequest) RuntimeObjectLookupRequest(runtimeObjectLookupRequest RuntimeObjectLookupRequest) Scene2dAPIGetMeshRequest {
+	r.runtimeObjectLookupRequest = &runtimeObjectLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetMeshRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getMeshExecute(r)
+}
+
+/*
+GetMesh Find a mesh node in the 2d scene by index or name.
+
+Find a mesh node in the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetMeshRequest
+*/
+func (a *Scene2dService) GetMesh(ctx context.Context) Scene2dAPIGetMeshRequest {
+	return Scene2dAPIGetMeshRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Scene2dService) getMeshExecute(r Scene2dAPIGetMeshRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetMesh")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getMesh"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.runtimeObjectLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("runtimeObjectLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.runtimeObjectLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetNodeRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	runtimeObjectLookupRequest *RuntimeObjectLookupRequest
+}
+
+func (r Scene2dAPIGetNodeRequest) RuntimeObjectLookupRequest(runtimeObjectLookupRequest RuntimeObjectLookupRequest) Scene2dAPIGetNodeRequest {
+	r.runtimeObjectLookupRequest = &runtimeObjectLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetNodeRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getNodeExecute(r)
+}
+
+/*
+GetNode Find a node in the 2d scene by index or name.
+
+Find a node in the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetNodeRequest
+*/
+func (a *Scene2dService) GetNode(ctx context.Context) Scene2dAPIGetNodeRequest {
+	return Scene2dAPIGetNodeRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Scene2dService) getNodeExecute(r Scene2dAPIGetNodeRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetNode")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getNode"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.runtimeObjectLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("runtimeObjectLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.runtimeObjectLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetSpriteRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	runtimeObjectLookupRequest *RuntimeObjectLookupRequest
+}
+
+func (r Scene2dAPIGetSpriteRequest) RuntimeObjectLookupRequest(runtimeObjectLookupRequest RuntimeObjectLookupRequest) Scene2dAPIGetSpriteRequest {
+	r.runtimeObjectLookupRequest = &runtimeObjectLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetSpriteRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getSpriteExecute(r)
+}
+
+/*
+GetSprite Find a sprite node in the 2d scene by index or name.
+
+Find a sprite node in the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetSpriteRequest
+*/
+func (a *Scene2dService) GetSprite(ctx context.Context) Scene2dAPIGetSpriteRequest {
+	return Scene2dAPIGetSpriteRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Scene2dService) getSpriteExecute(r Scene2dAPIGetSpriteRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetSprite")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getSprite"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.runtimeObjectLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("runtimeObjectLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.runtimeObjectLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIGetTriangleRequest struct {
+	ctx                        context.Context
+	ApiService                 *Scene2dService
+	runtimeObjectLookupRequest *RuntimeObjectLookupRequest
+}
+
+func (r Scene2dAPIGetTriangleRequest) RuntimeObjectLookupRequest(runtimeObjectLookupRequest RuntimeObjectLookupRequest) Scene2dAPIGetTriangleRequest {
+	r.runtimeObjectLookupRequest = &runtimeObjectLookupRequest
+	return r
+}
+
+func (r Scene2dAPIGetTriangleRequest) Execute() (*Node2d, *http.Response, error) {
+	return r.ApiService.getTriangleExecute(r)
+}
+
+/*
+GetTriangle Find a triangle node in the 2d scene by index or name.
+
+Find a triangle node in the 2d scene by index or name.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIGetTriangleRequest
+*/
+func (a *Scene2dService) GetTriangle(ctx context.Context) Scene2dAPIGetTriangleRequest {
+	return Scene2dAPIGetTriangleRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node2d
+func (a *Scene2dService) getTriangleExecute(r Scene2dAPIGetTriangleRequest) (*Node2d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node2d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.GetTriangle")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.getTriangle"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.runtimeObjectLookupRequest == nil {
+		return localVarReturnValue, nil, reportError("runtimeObjectLookupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.runtimeObjectLookupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIInfoRequest struct {
+	ctx            context.Context
+	ApiService     *Scene2dService
+	scene2dRequest *Scene2dRequest
+}
+
+func (r Scene2dAPIInfoRequest) Scene2dRequest(scene2dRequest Scene2dRequest) Scene2dAPIInfoRequest {
+	r.scene2dRequest = &scene2dRequest
+	return r
+}
+
+func (r Scene2dAPIInfoRequest) Execute() (*Scene2dInfo, *http.Response, error) {
+	return r.ApiService.infoExecute(r)
+}
+
+/*
+Info Return the 2d scene's identity, root, timeline and bake information.
+
+Return the 2d scene's identity, root, timeline and bake information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIInfoRequest
+*/
+func (a *Scene2dService) Info(ctx context.Context) Scene2dAPIInfoRequest {
+	return Scene2dAPIInfoRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Scene2dInfo
+func (a *Scene2dService) infoExecute(r Scene2dAPIInfoRequest) (*Scene2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Scene2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.Info")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.info"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIOpacityAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIOpacityAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.opacityAtExecute(r)
+}
+
+/*
+OpacityAt Sample the 2d scene's opacity at a time.
+
+Sample the 2d scene's opacity at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIOpacityAtRequest
+*/
+func (a *Scene2dService) OpacityAt(ctx context.Context) Scene2dAPIOpacityAtRequest {
+	return Scene2dAPIOpacityAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Scene2dService) opacityAtExecute(r Scene2dAPIOpacityAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.OpacityAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.opacityAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIPositionAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIPositionAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIPositionAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.positionAtExecute(r)
+}
+
+/*
+PositionAt Sample the 2d scene's position at a time.
+
+Sample the 2d scene's position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIPositionAtRequest
+*/
+func (a *Scene2dService) PositionAt(ctx context.Context) Scene2dAPIPositionAtRequest {
+	return Scene2dAPIPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Scene2dService) positionAtExecute(r Scene2dAPIPositionAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.PositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.positionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIRotationAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIRotationAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.rotationAtExecute(r)
+}
+
+/*
+RotationAt Sample the 2d scene's rotation at a time.
+
+Sample the 2d scene's rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIRotationAtRequest
+*/
+func (a *Scene2dService) RotationAt(ctx context.Context) Scene2dAPIRotationAtRequest {
+	return Scene2dAPIRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Scene2dService) rotationAtExecute(r Scene2dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.RotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.rotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIScaleAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIScaleAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIScaleAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIScaleAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.scaleAtExecute(r)
+}
+
+/*
+ScaleAt Sample the 2d scene's scale at a time.
+
+Sample the 2d scene's scale at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIScaleAtRequest
+*/
+func (a *Scene2dService) ScaleAt(ctx context.Context) Scene2dAPIScaleAtRequest {
+	return Scene2dAPIScaleAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Scene2dService) scaleAtExecute(r Scene2dAPIScaleAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.ScaleAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.scaleAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPISetInitialStateRequest struct {
+	ctx                      context.Context
+	ApiService               *Scene2dService
+	object2dConfigureRequest *Object2dConfigureRequest
+}
+
+func (r Scene2dAPISetInitialStateRequest) Object2dConfigureRequest(object2dConfigureRequest Object2dConfigureRequest) Scene2dAPISetInitialStateRequest {
+	r.object2dConfigureRequest = &object2dConfigureRequest
+	return r
+}
+
+func (r Scene2dAPISetInitialStateRequest) Execute() (*Scene2dInfo, *http.Response, error) {
+	return r.ApiService.setInitialStateExecute(r)
+}
+
+/*
+SetInitialState Update the 2d scene's initial state and return its information.
+
+Update the 2d scene's initial state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPISetInitialStateRequest
+*/
+func (a *Scene2dService) SetInitialState(ctx context.Context) Scene2dAPISetInitialStateRequest {
+	return Scene2dAPISetInitialStateRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Scene2dInfo
+func (a *Scene2dService) setInitialStateExecute(r Scene2dAPISetInitialStateRequest) (*Scene2dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Scene2dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.SetInitialState")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.setInitialState"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object2dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object2dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object2dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIStateAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIStateAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIStateAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIStateAtRequest) Execute() (*Scene2dState, *http.Response, error) {
+	return r.ApiService.stateAtExecute(r)
+}
+
+/*
+StateAt Sample the 2d scene's state at a time.
+
+Sample the 2d scene's state at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIStateAtRequest
+*/
+func (a *Scene2dService) StateAt(ctx context.Context) Scene2dAPIStateAtRequest {
+	return Scene2dAPIStateAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Scene2dState
+func (a *Scene2dService) stateAtExecute(r Scene2dAPIStateAtRequest) (*Scene2dState, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Scene2dState
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.StateAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.stateAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIWorldColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIWorldColorAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIWorldColorAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIWorldColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.worldColorAtExecute(r)
+}
+
+/*
+WorldColorAt Sample the 2d scene's world color at a time.
+
+Sample the 2d scene's world color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIWorldColorAtRequest
+*/
+func (a *Scene2dService) WorldColorAt(ctx context.Context) Scene2dAPIWorldColorAtRequest {
+	return Scene2dAPIWorldColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Scene2dService) worldColorAtExecute(r Scene2dAPIWorldColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.WorldColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.worldColorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIWorldOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIWorldOpacityAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIWorldOpacityAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIWorldOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.worldOpacityAtExecute(r)
+}
+
+/*
+WorldOpacityAt Sample the 2d scene's world opacity at a time.
+
+Sample the 2d scene's world opacity at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIWorldOpacityAtRequest
+*/
+func (a *Scene2dService) WorldOpacityAt(ctx context.Context) Scene2dAPIWorldOpacityAtRequest {
+	return Scene2dAPIWorldOpacityAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Scene2dService) worldOpacityAtExecute(r Scene2dAPIWorldOpacityAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.WorldOpacityAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.worldOpacityAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIWorldPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIWorldPositionAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIWorldPositionAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIWorldPositionAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.worldPositionAtExecute(r)
+}
+
+/*
+WorldPositionAt Sample the 2d scene's world position at a time.
+
+Sample the 2d scene's world position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIWorldPositionAtRequest
+*/
+func (a *Scene2dService) WorldPositionAt(ctx context.Context) Scene2dAPIWorldPositionAtRequest {
+	return Scene2dAPIWorldPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Scene2dService) worldPositionAtExecute(r Scene2dAPIWorldPositionAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.WorldPositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.worldPositionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIWorldRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIWorldRotationAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIWorldRotationAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIWorldRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.worldRotationAtExecute(r)
+}
+
+/*
+WorldRotationAt Sample the 2d scene's world rotation at a time.
+
+Sample the 2d scene's world rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIWorldRotationAtRequest
+*/
+func (a *Scene2dService) WorldRotationAt(ctx context.Context) Scene2dAPIWorldRotationAtRequest {
+	return Scene2dAPIWorldRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Scene2dService) worldRotationAtExecute(r Scene2dAPIWorldRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.WorldRotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.worldRotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Scene2dAPIWorldScaleAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Scene2dService
+	scene2dStateRequest *Scene2dStateRequest
+}
+
+func (r Scene2dAPIWorldScaleAtRequest) Scene2dStateRequest(scene2dStateRequest Scene2dStateRequest) Scene2dAPIWorldScaleAtRequest {
+	r.scene2dStateRequest = &scene2dStateRequest
+	return r
+}
+
+func (r Scene2dAPIWorldScaleAtRequest) Execute() (*Vector2Result, *http.Response, error) {
+	return r.ApiService.worldScaleAtExecute(r)
+}
+
+/*
+WorldScaleAt Sample the 2d scene's world scale at a time.
+
+Sample the 2d scene's world scale at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Scene2dAPIWorldScaleAtRequest
+*/
+func (a *Scene2dService) WorldScaleAt(ctx context.Context) Scene2dAPIWorldScaleAtRequest {
+	return Scene2dAPIWorldScaleAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector2Result
+func (a *Scene2dService) worldScaleAtExecute(r Scene2dAPIWorldScaleAtRequest) (*Vector2Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector2Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.WorldScaleAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Scene2d.worldScaleAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.scene2dStateRequest == nil {
+		return localVarReturnValue, nil, reportError("scene2dStateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.scene2dStateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

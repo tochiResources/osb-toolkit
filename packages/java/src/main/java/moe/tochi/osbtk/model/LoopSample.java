@@ -196,7 +196,7 @@ public class LoopSample {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!LoopSample.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != LoopSample.class) {
          return null; // this class only serializes 'LoopSample' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

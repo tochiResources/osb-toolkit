@@ -19,6 +19,16 @@ import {
     BoolResultToJSON,
 } from '../../models/api/core/BoolResult';
 import {
+    type ControlPoint,
+    ControlPointFromJSON,
+    ControlPointToJSON,
+} from '../../models/beatmap/ControlPoint';
+import {
+    type ControlPointConfigureRequest,
+    ControlPointConfigureRequestFromJSON,
+    ControlPointConfigureRequestToJSON,
+} from '../../models/api/beatmap/ControlPointConfigureRequest';
+import {
     type ControlPointValueRequest,
     ControlPointValueRequestFromJSON,
     ControlPointValueRequestToJSON,
@@ -34,6 +44,13 @@ export interface ApiControlPointAPIBpmRequest {
      * 
      */
     controlPointValueRequest: ControlPointValueRequest;
+}
+
+export interface ApiControlPointAPIConfigureRequest {
+    /**
+     * 
+     */
+    controlPointConfigureRequest: ControlPointConfigureRequest;
 }
 
 export interface ApiControlPointAPIIsInheritedRequest {
@@ -94,6 +111,55 @@ export class ControlPointAPI extends runtime.BaseAPI {
      */
     async bpm(controlPointValueRequest: ControlPointValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._bpmRaw({ controlPointValueRequest: controlPointValueRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for configure without sending the request
+     */
+    protected async _configureRequestOpts(requestParameters: ApiControlPointAPIConfigureRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['controlPointConfigureRequest'] == null) {
+            throw new runtime.RequiredError(
+                'controlPointConfigureRequest',
+                'Required parameter "controlPointConfigureRequest" was null or undefined when calling configure().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/ControlPoint.configure`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ControlPointConfigureRequestToJSON(requestParameters['controlPointConfigureRequest']),
+        };
+    }
+
+    /**
+     * Update the control point runtime value\'s fields and return it.
+     * Update the control point runtime value\'s fields and return it.
+     */
+    protected async _configureRaw(requestParameters: ApiControlPointAPIConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
+        const requestOptions = await this._configureRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
+    }
+
+    /**
+     * Update the control point runtime value\'s fields and return it.
+     * Update the control point runtime value\'s fields and return it.
+     */
+    async configure(controlPointConfigureRequest: ControlPointConfigureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
+        const response = await this._configureRaw({ controlPointConfigureRequest: controlPointConfigureRequest }, initOverrides);
         return await response.value();
     }
 

@@ -13,44 +13,42 @@ import (
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
 
-	client, err := clientkit.New()
-	if err != nil {
-		panic(err)
-	}
 	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
 	defer sb.Close()
 
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	centre := osb.OSBORIGIN_CENTRE
+	sprite, _, err := sb.CreateSprite2d(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
-		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
+		Origin:      &centre,
 	})
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := client.Scene2d.CreateLine(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png"})
+	line, _, err := sb.CreateLine2d(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png"})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Scene2d.CreateTriangle(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png"})
+	triangle, _, err := sb.CreateTriangle2d(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png"})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Scene2d.CreateMesh(ctx, options.Mesh2dCreateOptions{Name: shared.Ptr("mesh")})
+	meshName := "mesh"
+	mesh, _, err := sb.CreateMesh2d(ctx, options.Mesh2dCreateOptions{Name: &meshName})
 	if err != nil {
 		panic(err)
 	}
+	rootName := "root"
 	node, _, err := sb.CreateNode3d(ctx, options.Node3dCreateOptions{
-		Name: shared.Ptr("root"),
+		Name: &rootName,
 	})
 	if err != nil {
 		panic(err)
@@ -63,12 +61,21 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	kind := osb.DIMENSIONKIND__3D
 	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{
-		Kind: shared.Ptr(osb.DIMENSIONKIND__3D),
+		Kind: &kind,
 	})
 	if err != nil {
 		panic(err)
 	}
+
+	spriteModel := shared.AsModel[osb.Node2d](sprite.Value())
+	lineModel := shared.AsModel[osb.Node2d](line.Value())
+	triangleModel := shared.AsModel[osb.Node2d](triangle.Value())
+	meshModel := shared.AsModel[osb.Node2d](mesh.Value())
+	nodeModel := shared.AsModel[osb.Node3d](node.Value())
+	scene2dModel := shared.AsModel[osb.Scene2d](scene2d.Value())
+	worldModel := shared.AsModel[osb.World](world.Value())
 
 	var scene osb.Scene
 	var scene2dInput osb.Scene2d
@@ -90,14 +97,14 @@ func main() {
 	}
 
 	shared.Print(map[string]any{
-		"sprite":         sprite.Sprite.IsSet(),
-		"line":           line.Line.IsSet(),
-		"triangle":       triangle.Triangle.IsSet(),
-		"mesh":           mesh.Mesh.IsSet(),
-		"node":           node.Name.IsSet(),
-		"camera":         camera != nil,
-		"scene2d":        scene2d.Root != nil,
-		"world":          world.HasSpace(),
+		"sprite":         spriteModel.Sprite.IsSet(),
+		"line":           lineModel.Line.IsSet(),
+		"triangle":       triangleModel.Triangle.IsSet(),
+		"mesh":           meshModel.Mesh.IsSet(),
+		"node":           nodeModel.HasName(),
+		"camera":         camera.Value() != nil,
+		"scene2d":        scene2dModel.HasRoot(),
+		"world":          worldModel.HasSpace(),
 		"generatedScene": len(generatedScene.Layers),
 	})
 }

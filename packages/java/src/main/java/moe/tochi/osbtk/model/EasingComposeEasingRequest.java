@@ -229,7 +229,7 @@ public class EasingComposeEasingRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!EasingComposeEasingRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != EasingComposeEasingRequest.class) {
          return null; // this class only serializes 'EasingComposeEasingRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

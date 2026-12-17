@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Snap command times to a beat grid and quantize scalar values to a step.

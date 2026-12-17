@@ -20,6 +20,7 @@ import moe.tochi.osbtk.client.ExtractFramesOptions;
 import moe.tochi.osbtk.client.PathOptions;
 import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Media` base client.

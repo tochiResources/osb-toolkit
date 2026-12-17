@@ -7,6 +7,20 @@
 
 namespace osbtk::osb_client {
 
+inline std::string request_json(const ApplyEasingOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("easing", sdk::detail::quote(value.easing));
+    add("t", sdk::detail::number(value.t));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const EasingAmplifyBezierOptions& value) {
     std::string body = "{";
     bool first = true;

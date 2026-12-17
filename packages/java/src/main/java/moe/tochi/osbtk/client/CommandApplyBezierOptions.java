@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Re-ease command spans using a cubic-bezier control curve.

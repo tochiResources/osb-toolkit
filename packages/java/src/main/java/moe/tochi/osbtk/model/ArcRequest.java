@@ -294,7 +294,7 @@ public class ArcRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ArcRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ArcRequest.class) {
          return null; // this class only serializes 'ArcRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

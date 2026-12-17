@@ -6,17 +6,21 @@ from osbtk.api.parsing.parsing_api import ParsingAPI
 from osbtk.models.beatmap.beatmap import Beatmap
 from osbtk.models.api.parsing.export_osu_request import ExportOsuRequest
 from osbtk.models.api.parsing.export_osu_result import ExportOsuResult
+from osbtk.models.storyboard.node3d import Node3d
+from osbtk.models.parsing.obj_parse_options import ObjParseOptions
 from osbtk.models.api.parsing.osz_export_request import OszExportRequest
 from osbtk.models.api.parsing.osz_import_request import OszImportRequest
 from osbtk.models.beatmap.osz_manifest import OszManifest
+from osbtk.models.api.parsing.parse_bytes_request import ParseBytesRequest
+from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
 from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.models.api.curve.point_list_result import PointListResult
 from osbtk.models.api.curve.simplify_request import SimplifyRequest
 from osbtk.models.api.text.text_request import TextRequest
 from osbtk.models.core.vector2 import Vector2
-from osbtk.client.options import ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextRequestOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from osbtk.client.options import ExportOsuOptions, OszExportOptions, OszImportOptions, ParseBytesOptions, ParseObjOptions, PathOptions, SimplifyOptions, TextRequestOptions, to_kwargs
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 
@@ -146,6 +150,106 @@ class Parsing(ABC):
 
     @overload
     @classmethod
+    def parse_gltf(cls, bytes: List[int]) -> Node3d:
+        """Parse a glTF binary or text mesh into a 3D mesh node.
+
+        Args:
+            bytes: The file bytes.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_gltf(cls, bytes: List[int], parseOptions: Optional[ObjParseOptions]) -> Node3d:
+        """Parse a glTF binary or text mesh into a 3D mesh node.
+
+        Args:
+            bytes: The file bytes.
+            parseOptions: Parsing/material options.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_gltf(cls, options: ParseBytesOptions) -> Node3d:
+        """Parse a glTF binary or text mesh into a 3D mesh node.
+
+        Args:
+            options: A binary STL/GLB parsing request.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @classmethod
+    def parse_gltf(cls, *args: object, **kwargs: object) -> Node3d:
+        """Parse a glTF binary or text mesh into a 3D mesh node.
+
+        Returns:
+            The parsed mesh node
+        """
+        options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
+        return ParsingAPI(cls._configuration()).parse_gltf(ParseBytesRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def parse_obj(cls, text: str) -> Node3d:
+        """Parse Wavefront OBJ text into a 3D mesh node.
+
+        Args:
+            text: The OBJ text.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_obj(cls, text: str, parseOptions: Optional[ObjParseOptions]) -> Node3d:
+        """Parse Wavefront OBJ text into a 3D mesh node.
+
+        Args:
+            text: The OBJ text.
+            parseOptions: Parsing/material options.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_obj(cls, options: ParseObjOptions) -> Node3d:
+        """Parse Wavefront OBJ text into a 3D mesh node.
+
+        Args:
+            options: A text-based OBJ parsing request.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @classmethod
+    def parse_obj(cls, *args: object, **kwargs: object) -> Node3d:
+        """Parse Wavefront OBJ text into a 3D mesh node.
+
+        Returns:
+            The parsed mesh node
+        """
+        options = args[0] if args and isinstance(args[0], ParseObjOptions) else ParseObjOptions(*args, **kwargs)
+        return ParsingAPI(cls._configuration()).parse_obj(ParseObjRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
     def parse_osb(cls, text: str) -> ParseOsbResult:
         """Parse .osb storyboard text into a sprite-count summary.
 
@@ -251,6 +355,56 @@ class Parsing(ABC):
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
         return ParsingAPI(cls._configuration()).parse_osu_file(PathRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def parse_stl(cls, bytes: List[int]) -> Node3d:
+        """Parse binary or text STL mesh data into a 3D mesh node.
+
+        Args:
+            bytes: The file bytes.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_stl(cls, bytes: List[int], parseOptions: Optional[ObjParseOptions]) -> Node3d:
+        """Parse binary or text STL mesh data into a 3D mesh node.
+
+        Args:
+            bytes: The file bytes.
+            parseOptions: Parsing/material options.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @overload
+    @classmethod
+    def parse_stl(cls, options: ParseBytesOptions) -> Node3d:
+        """Parse binary or text STL mesh data into a 3D mesh node.
+
+        Args:
+            options: A binary STL/GLB parsing request.
+
+        Returns:
+            The parsed mesh node
+        """
+        ...
+
+    @classmethod
+    def parse_stl(cls, *args: object, **kwargs: object) -> Node3d:
+        """Parse binary or text STL mesh data into a 3D mesh node.
+
+        Returns:
+            The parsed mesh node
+        """
+        options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
+        return ParsingAPI(cls._configuration()).parse_stl(ParseBytesRequest(**to_kwargs(options)))
 
     @overload
     @classmethod

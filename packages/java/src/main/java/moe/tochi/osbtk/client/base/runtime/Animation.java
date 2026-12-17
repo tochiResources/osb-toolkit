@@ -6,12 +6,14 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.AnimationAPI;
 import moe.tochi.osbtk.api.SpriteAPI;
+import moe.tochi.osbtk.model.AnimationInfo;
+import moe.tochi.osbtk.model.AnimationState;
 import moe.tochi.osbtk.model.FrameIndexResult;
 import moe.tochi.osbtk.model.HandleRequest;
-import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Animation` base client.
@@ -74,7 +76,7 @@ public abstract class Animation extends Sprite implements AutoCloseable {
      *
      * @return The animation sprite's initial state and animation metadata
      */
-    public moe.tochi.osbtk.model.SpriteInfo info() throws ApiException {
+    public moe.tochi.osbtk.model.AnimationInfo info() throws ApiException {
         return animationApi.info(new HandleRequest()
             .layer(this.layer)
             .sprite(this.sprite));
@@ -89,6 +91,31 @@ public abstract class Animation extends Sprite implements AutoCloseable {
         return animationApi.loopDuration(new HandleRequest()
             .layer(this.layer)
             .sprite(this.sprite)).getValue();
+    }
+
+    /**
+     * Sample the animation sprite's state at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The sampled animation sprite state
+     */
+    public moe.tochi.osbtk.model.AnimationState stateAt(Double time) throws ApiException {
+        return stateAt(SpriteTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the animation sprite's state at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @return The sampled animation sprite state
+     */
+    public moe.tochi.osbtk.model.AnimationState stateAt(SpriteTimeOptions options) throws ApiException {
+        return animationApi.stateAt(new SpriteTimeRequest()
+            .layer(this.layer)
+            .sprite(this.sprite)
+            .time(options.time));
     }
 
     /**

@@ -17,8 +17,8 @@ from osbtk import client
 from osbtk.client.options import (
     ApplyEasingOptions,
     EasingValueOptions,
-    GetOriginVectorOptions,
-    InScreenBoundsOptions,
+    OriginGetOriginVectorOptions,
+    OriginInScreenBoundsOptions,
     MathClampOptions,
     MathColorLerpOptions,
     MathVec2AddOptions,
@@ -28,15 +28,15 @@ from osbtk.models import Color4, CubicBezierEasing, Easing, OsbOrigin, Vector2
 
 def main() -> None:
     version = client.version()
-    eased = client.core.apply_easing(ApplyEasingOptions(easing=Easing.INQUAD, t=0.5))
-    custom_eased = client.core.easing_value(
+    eased = client.easing.apply_easing(ApplyEasingOptions(easing=Easing.INQUAD, t=0.5))
+    custom_eased = client.easing.easing_value(
         EasingValueOptions(t=0.5, cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1))
     )
-    origin_vector = client.core.get_origin_vector(
-        GetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
+    origin_vector = client.origin.get_origin_vector(
+        OriginGetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
     )
-    in_bounds = client.core.in_screen_bounds(
-        InScreenBoundsOptions(
+    in_bounds = client.origin.in_screen_bounds(
+        OriginInScreenBoundsOptions(
             position=Vector2(x=427, y=240),
             size=Vector2(x=100, y=100),
             rotation=0,

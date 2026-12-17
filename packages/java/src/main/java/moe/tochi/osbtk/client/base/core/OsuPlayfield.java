@@ -9,6 +9,7 @@ import moe.tochi.osbtk.model.Box2;
 import moe.tochi.osbtk.model.Vector2;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `OsuPlayfield` base client.

@@ -70,6 +70,22 @@ public abstract class Easing
     public static double AmplifyEasing(EasingAmplifyEasingOptions options) => Api.AmplifyEasing(new Model.EasingAmplifyEasingRequest(options.Amount, options.Easing, options.T)).Value;
 
     /// <summary>
+    /// Evaluate a named easing function at a normalized time in 0..1.
+    /// </summary>
+    /// <param name="Easing">The easing function.</param>
+    /// <param name="T">The normalized time in `0.0..=1.0`.</param>
+    /// <returns>The eased value at `t`</returns>
+    public static double ApplyEasing(Model.Easing Easing, double T) =>
+        ApplyEasing(new ApplyEasingOptions { Easing = Easing, T = T });
+
+    /// <summary>
+    /// Evaluate a named easing function at a normalized time in 0..1.
+    /// </summary>
+    /// <param name="options">An easing evaluation request.</param>
+    /// <returns>The eased value at `t`</returns>
+    public static double ApplyEasing(ApplyEasingOptions options) => Api.ApplyEasing(new Model.ApplyEasingRequest(options.Easing, options.T)).Value;
+
+    /// <summary>
     /// Evaluate a cubic-bezier easing curve at normalized time t.
     /// </summary>
     /// <param name="T">The normalized time.</param>
@@ -156,6 +172,40 @@ public abstract class Easing
     /// <param name="options">Compose two easing functions as outer(inner(t)).</param>
     /// <returns>The composed easing value</returns>
     public static double ComposeEasing(EasingComposeEasingOptions options) => Api.ComposeEasing(new Model.EasingComposeEasingRequest(options.Inner, options.Outer, options.T)).Value;
+
+    /// <summary>
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    /// </summary>
+    /// <param name="T">The normalized time in `0.0..=1.0`.</param>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
+    public static double EasingValue(double T) =>
+        EasingValue(new EasingValueOptions { T = T });
+
+    /// <summary>
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    /// </summary>
+    /// <param name="T">The normalized time in `0.0..=1.0`.</param>
+    /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
+    public static double EasingValue(double T, Model.Easing? Easing) =>
+        EasingValue(new EasingValueOptions { T = T, Easing = Easing });
+
+    /// <summary>
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    /// </summary>
+    /// <param name="T">The normalized time in `0.0..=1.0`.</param>
+    /// <param name="Easing">A named easing (used when `cubicBezier` is absent).</param>
+    /// <param name="CubicBezier">A CSS-style cubic-bezier easing.</param>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
+    public static double EasingValue(double T, Model.Easing? Easing, Model.CubicBezierEasing CubicBezier) =>
+        EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
+
+    /// <summary>
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    /// </summary>
+    /// <param name="options">A named-or-custom easing evaluation request.</param>
+    /// <returns>The eased value at `t` for the named or cubic-bezier easing</returns>
+    public static double EasingValue(EasingValueOptions options) => Api.EasingValue(new Model.EasingValueRequest(options.CubicBezier, options.Easing, options.T)).Value;
 
     /// <summary>
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.

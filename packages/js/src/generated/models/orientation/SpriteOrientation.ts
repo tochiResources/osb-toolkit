@@ -13,55 +13,55 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../../runtime';
-import type { SpriteOrientationOneOf } from './SpriteOrientationOneOf';
+import type { SpriteOrientationAutoFlip } from './SpriteOrientationAutoFlip';
 import {
-    instanceOfSpriteOrientationOneOf,
-    SpriteOrientationOneOfFromJSON,
-    SpriteOrientationOneOfFromJSONTyped,
-    SpriteOrientationOneOfToJSON,
-} from './SpriteOrientationOneOf';
-import type { SpriteOrientationOneOf1 } from './SpriteOrientationOneOf1';
+    instanceOfSpriteOrientationAutoFlip,
+    SpriteOrientationAutoFlipFromJSON,
+    SpriteOrientationAutoFlipFromJSONTyped,
+    SpriteOrientationAutoFlipToJSON,
+} from './SpriteOrientationAutoFlip';
+import type { SpriteOrientationBillboard } from './SpriteOrientationBillboard';
 import {
-    instanceOfSpriteOrientationOneOf1,
-    SpriteOrientationOneOf1FromJSON,
-    SpriteOrientationOneOf1FromJSONTyped,
-    SpriteOrientationOneOf1ToJSON,
-} from './SpriteOrientationOneOf1';
-import type { SpriteOrientationOneOf2 } from './SpriteOrientationOneOf2';
+    instanceOfSpriteOrientationBillboard,
+    SpriteOrientationBillboardFromJSON,
+    SpriteOrientationBillboardFromJSONTyped,
+    SpriteOrientationBillboardToJSON,
+} from './SpriteOrientationBillboard';
+import type { SpriteOrientationFree } from './SpriteOrientationFree';
 import {
-    instanceOfSpriteOrientationOneOf2,
-    SpriteOrientationOneOf2FromJSON,
-    SpriteOrientationOneOf2FromJSONTyped,
-    SpriteOrientationOneOf2ToJSON,
-} from './SpriteOrientationOneOf2';
-import type { SpriteOrientationOneOf3 } from './SpriteOrientationOneOf3';
+    instanceOfSpriteOrientationFree,
+    SpriteOrientationFreeFromJSON,
+    SpriteOrientationFreeFromJSONTyped,
+    SpriteOrientationFreeToJSON,
+} from './SpriteOrientationFree';
+import type { SpriteOrientationHybrid } from './SpriteOrientationHybrid';
 import {
-    instanceOfSpriteOrientationOneOf3,
-    SpriteOrientationOneOf3FromJSON,
-    SpriteOrientationOneOf3FromJSONTyped,
-    SpriteOrientationOneOf3ToJSON,
-} from './SpriteOrientationOneOf3';
-import type { SpriteOrientationOneOf4 } from './SpriteOrientationOneOf4';
+    instanceOfSpriteOrientationHybrid,
+    SpriteOrientationHybridFromJSON,
+    SpriteOrientationHybridFromJSONTyped,
+    SpriteOrientationHybridToJSON,
+} from './SpriteOrientationHybrid';
+import type { SpriteOrientationLegacy } from './SpriteOrientationLegacy';
 import {
-    instanceOfSpriteOrientationOneOf4,
-    SpriteOrientationOneOf4FromJSON,
-    SpriteOrientationOneOf4FromJSONTyped,
-    SpriteOrientationOneOf4ToJSON,
-} from './SpriteOrientationOneOf4';
-import type { SpriteOrientationOneOf5 } from './SpriteOrientationOneOf5';
+    instanceOfSpriteOrientationLegacy,
+    SpriteOrientationLegacyFromJSON,
+    SpriteOrientationLegacyFromJSONTyped,
+    SpriteOrientationLegacyToJSON,
+} from './SpriteOrientationLegacy';
+import type { SpriteOrientationMesh } from './SpriteOrientationMesh';
 import {
-    instanceOfSpriteOrientationOneOf5,
-    SpriteOrientationOneOf5FromJSON,
-    SpriteOrientationOneOf5FromJSONTyped,
-    SpriteOrientationOneOf5ToJSON,
-} from './SpriteOrientationOneOf5';
+    instanceOfSpriteOrientationMesh,
+    SpriteOrientationMeshFromJSON,
+    SpriteOrientationMeshFromJSONTyped,
+    SpriteOrientationMeshToJSON,
+} from './SpriteOrientationMesh';
 
 /**
  * @type SpriteOrientation
  * A sprite screen-orientation algorithm.
  * @export
  */
-export type SpriteOrientation = SpriteOrientationOneOf | SpriteOrientationOneOf1 | SpriteOrientationOneOf2 | SpriteOrientationOneOf3 | SpriteOrientationOneOf4 | SpriteOrientationOneOf5;
+export type SpriteOrientation = SpriteOrientationAutoFlip | SpriteOrientationBillboard | SpriteOrientationFree | SpriteOrientationHybrid | SpriteOrientationLegacy | SpriteOrientationMesh;
 
 /**
  * Decodes JSON data into `SpriteOrientation`.
@@ -80,23 +80,23 @@ export function SpriteOrientationFromJSONTyped(json: any, ignoreDiscriminator: b
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfSpriteOrientationOneOf(json)) {
-        return SpriteOrientationOneOfFromJSONTyped(json, true);
+    if (instanceOfSpriteOrientationAutoFlip(json)) {
+        return SpriteOrientationAutoFlipFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteOrientationOneOf1(json)) {
-        return SpriteOrientationOneOf1FromJSONTyped(json, true);
+    if (instanceOfSpriteOrientationBillboard(json)) {
+        return SpriteOrientationBillboardFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteOrientationOneOf2(json)) {
-        return SpriteOrientationOneOf2FromJSONTyped(json, true);
+    if (instanceOfSpriteOrientationFree(json)) {
+        return SpriteOrientationFreeFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteOrientationOneOf3(json)) {
-        return SpriteOrientationOneOf3FromJSONTyped(json, true);
+    if (instanceOfSpriteOrientationHybrid(json)) {
+        return SpriteOrientationHybridFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteOrientationOneOf4(json)) {
-        return SpriteOrientationOneOf4FromJSONTyped(json, true);
+    if (instanceOfSpriteOrientationLegacy(json)) {
+        return SpriteOrientationLegacyFromJSONTyped(json, true);
     }
-    if (instanceOfSpriteOrientationOneOf5(json)) {
-        return SpriteOrientationOneOf5FromJSONTyped(json, true);
+    if (instanceOfSpriteOrientationMesh(json)) {
+        return SpriteOrientationMeshFromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -118,23 +118,23 @@ export function SpriteOrientationToJSONTyped(value?: SpriteOrientation | null, i
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfSpriteOrientationOneOf(value)) {
-        return SpriteOrientationOneOfToJSON(value as SpriteOrientationOneOf);
+    if (instanceOfSpriteOrientationAutoFlip(value)) {
+        return SpriteOrientationAutoFlipToJSON(value as SpriteOrientationAutoFlip);
     }
-    if (instanceOfSpriteOrientationOneOf1(value)) {
-        return SpriteOrientationOneOf1ToJSON(value as SpriteOrientationOneOf1);
+    if (instanceOfSpriteOrientationBillboard(value)) {
+        return SpriteOrientationBillboardToJSON(value as SpriteOrientationBillboard);
     }
-    if (instanceOfSpriteOrientationOneOf2(value)) {
-        return SpriteOrientationOneOf2ToJSON(value as SpriteOrientationOneOf2);
+    if (instanceOfSpriteOrientationFree(value)) {
+        return SpriteOrientationFreeToJSON(value as SpriteOrientationFree);
     }
-    if (instanceOfSpriteOrientationOneOf3(value)) {
-        return SpriteOrientationOneOf3ToJSON(value as SpriteOrientationOneOf3);
+    if (instanceOfSpriteOrientationHybrid(value)) {
+        return SpriteOrientationHybridToJSON(value as SpriteOrientationHybrid);
     }
-    if (instanceOfSpriteOrientationOneOf4(value)) {
-        return SpriteOrientationOneOf4ToJSON(value as SpriteOrientationOneOf4);
+    if (instanceOfSpriteOrientationLegacy(value)) {
+        return SpriteOrientationLegacyToJSON(value as SpriteOrientationLegacy);
     }
-    if (instanceOfSpriteOrientationOneOf5(value)) {
-        return SpriteOrientationOneOf5ToJSON(value as SpriteOrientationOneOf5);
+    if (instanceOfSpriteOrientationMesh(value)) {
+        return SpriteOrientationMeshToJSON(value as SpriteOrientationMesh);
     }
     return {};
 }

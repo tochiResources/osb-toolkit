@@ -269,7 +269,7 @@ public class TimelineContextAssignDifficultyRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineContextAssignDifficultyRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineContextAssignDifficultyRequest.class) {
          return null; // this class only serializes 'TimelineContextAssignDifficultyRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -126,58 +126,161 @@ impl From<(i32, String, Vec<String>)> for AtlasOptions {
     }
 }
 
+/// A beatmap update request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BeatmapConfigureOptions {
+    /// The map artist.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub artist: Option<String>,
+    /// The audio filename.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_filename: Option<String>,
+    /// The map creator.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creator: Option<String>,
+    /// The map title.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// The difficulty name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+}
+
+impl BeatmapConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BeatmapCreateOptions {
+    /// Approach rate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub approach_rate: Option<f64>,
+    /// The map artist.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub artist: Option<String>,
+    /// The audio filename.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub audio_filename: Option<String>,
+    /// The mapset background filename.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub background_path: Option<String>,
+    /// Editor bookmark timestamps.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bookmarks: Option<Vec<f64>>,
+    /// Break intervals.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub breaks: Option<Vec<models::BeatmapBreak>>,
+    /// Circle size.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub circle_size: Option<f64>,
+    /// Combo colors.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub combo_colors: Option<Vec<models::Color4>>,
+    /// The map creator.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub creator: Option<String>,
+    /// The `.osu` format version.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub format_version: Option<i32>,
+    /// Hit objects.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hit_objects: Option<Vec<models::HitObject>>,
+    /// HP drain rate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub hp_drain_rate: Option<f64>,
+    /// The beatmap id.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub id: Option<i32>,
+    /// The ruleset mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mode: Option<i32>,
+    /// Overall difficulty.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub overall_difficulty: Option<f64>,
+    /// Slider velocity multiplier.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slider_multiplier: Option<f64>,
+    /// Slider tick rate.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub slider_tick_rate: Option<f64>,
+    /// Stack leniency.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub stack_leniency: Option<f64>,
+    /// Timing points.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timing_points: Option<Vec<models::ControlPoint>>,
+    /// The map title.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub title: Option<String>,
+    /// The difficulty name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub version: Option<String>,
+}
+
+impl BeatmapCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A request naming a beatmap difficulty.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct BeatmapNameOptions {
+    /// The beatmap difficulty name (`version`).
+    pub name: String,
+}
+
+impl BeatmapNameOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(name: String) -> Self {
+        Self { name }
+    }
+}
+
+impl From<String> for BeatmapNameOptions {
+    fn from(value: String) -> Self {
+        Self { name: value }
+    }
+}
+
+impl From<(String,)> for BeatmapNameOptions {
+    fn from(value: (String,)) -> Self {
+        Self { name: value.0 }
+    }
+}
+
 /// A timing query against a beatmap model.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BeatmapTimeOptions {
-    /// The beatmap model whose timing is queried.
-    pub beatmap: models::Beatmap,
     /// The query time in milliseconds.
     pub time: f64,
 }
 
 impl BeatmapTimeOptions {
     /// Creates options with its required fields populated.
-    pub fn new(beatmap: models::Beatmap, time: f64) -> Self {
-        Self { beatmap, time }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<(models::Beatmap, f64)> for BeatmapTimeOptions {
-    fn from(value: (models::Beatmap, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            beatmap: value0,
-            time: value1,
-        }
+impl From<f64> for BeatmapTimeOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
     }
 }
 
-/// A request that carries a beatmap model for property inspection.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct BeatmapValueOptions {
-    /// The beatmap model.
-    pub beatmap: models::Beatmap,
-}
-
-impl BeatmapValueOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(beatmap: models::Beatmap) -> Self {
-        Self { beatmap }
-    }
-}
-
-impl From<models::Beatmap> for BeatmapValueOptions {
-    fn from(value: models::Beatmap) -> Self {
-        Self { beatmap: value }
-    }
-}
-
-impl From<(models::Beatmap,)> for BeatmapValueOptions {
-    fn from(value: (models::Beatmap,)) -> Self {
-        Self { beatmap: value.0 }
+impl From<(f64,)> for BeatmapTimeOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
     }
 }
 
@@ -233,47 +336,111 @@ impl
     }
 }
 
+/// A 2D camera distance query for DOF/LOD sampling.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera2dDistanceOptions {
+    /// The distance in world units.
+    pub distance: f64,
+}
+
+impl Camera2dDistanceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(distance: f64) -> Self {
+        Self { distance }
+    }
+}
+
+impl From<f64> for Camera2dDistanceOptions {
+    fn from(value: f64) -> Self {
+        Self { distance: value }
+    }
+}
+
+impl From<(f64,)> for Camera2dDistanceOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { distance: value.0 }
+    }
+}
+
 /// A request to sample a 2D camera.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera2dStateOptions {
-    /// The camera to sample.
-    pub camera: models::Camera2d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
 
 impl Camera2dStateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(camera: models::Camera2d, time: f64) -> Self {
-        Self { camera, time }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<(models::Camera2d, f64)> for Camera2dStateOptions {
-    fn from(value: (models::Camera2d, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            time: value1,
-        }
+impl From<f64> for Camera2dStateOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
     }
 }
 
-/// Create an empty 3D camera value of the requested kind.
+impl From<(f64,)> for Camera2dStateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// A 2D camera time request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Camera3dCreateOptions {
-    /// The camera projection (default perspective).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub kind: Option<models::Camera3dKind>,
+pub struct Camera2dTimeOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
 }
 
-impl Camera3dCreateOptions {
+impl Camera2dTimeOptions {
     /// Creates options with its required fields populated.
-    pub fn new() -> Self {
-        Self::default()
+    pub fn new(time: f64) -> Self {
+        Self { time }
+    }
+}
+
+impl From<f64> for Camera2dTimeOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
+    }
+}
+
+impl From<(f64,)> for Camera2dTimeOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// A 3D camera distance query for DOF/LOD sampling.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dDistanceOptions {
+    /// The distance in world units.
+    pub distance: f64,
+}
+
+impl Camera3dDistanceOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(distance: f64) -> Self {
+        Self { distance }
+    }
+}
+
+impl From<f64> for Camera3dDistanceOptions {
+    fn from(value: f64) -> Self {
+        Self { distance: value }
+    }
+}
+
+impl From<(f64,)> for Camera3dDistanceOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { distance: value.0 }
     }
 }
 
@@ -305,59 +472,57 @@ impl From<(models::Camera3dState, f64)> for Camera3dLinearizeZOptions {
     }
 }
 
-/// Evaluate the camera's near/far distance fade opacity at a depth.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Camera3dOpacityAtOptions {
-    /// The sampled camera state.
-    pub camera: models::Camera3dState,
-    /// The projected `w` distance.
-    pub distance: f64,
-}
-
-impl Camera3dOpacityAtOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(camera: models::Camera3dState, distance: f64) -> Self {
-        Self { camera, distance }
-    }
-}
-
-impl From<(models::Camera3dState, f64)> for Camera3dOpacityAtOptions {
-    fn from(value: (models::Camera3dState, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            distance: value1,
-        }
-    }
-}
-
 /// A request to sample a 3D camera.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dStateOptions {
-    /// The camera to sample.
-    pub camera: models::Camera3d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
 
 impl Camera3dStateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(camera: models::Camera3d, time: f64) -> Self {
-        Self { camera, time }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<(models::Camera3d, f64)> for Camera3dStateOptions {
-    fn from(value: (models::Camera3d, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            time: value1,
-        }
+impl From<f64> for Camera3dStateOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
+    }
+}
+
+impl From<(f64,)> for Camera3dStateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// A 3D camera time request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dTimeOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
+impl Camera3dTimeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(time: f64) -> Self {
+        Self { time }
+    }
+}
+
+impl From<f64> for Camera3dTimeOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
+    }
+}
+
+impl From<(f64,)> for Camera3dTimeOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
     }
 }
 
@@ -2298,34 +2463,71 @@ impl From<(f64, Vec<models::StoryboardCommand>)> for CommandSplitCommandsOptions
     }
 }
 
-/// A property query against a control point.
+/// A control-point update request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct ControlPointValueOptions {
-    /// The control point whose properties are queried.
-    pub control_point: models::ControlPoint,
+pub struct ControlPointConfigureOptions {
+    /// Whether kiai time is active.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_kiai: Option<bool>,
+    /// The point's start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// The default sample volume.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub volume: Option<f64>,
 }
 
-impl ControlPointValueOptions {
+impl ControlPointConfigureOptions {
     /// Creates options with its required fields populated.
-    pub fn new(control_point: models::ControlPoint) -> Self {
-        Self { control_point }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
-impl From<models::ControlPoint> for ControlPointValueOptions {
-    fn from(value: models::ControlPoint) -> Self {
-        Self {
-            control_point: value,
-        }
-    }
+/// A `ControlPoint` create request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ControlPointCreateOptions {
+    /// Beat duration in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beat_duration: Option<f64>,
+    /// Beats per measure.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub beat_per_measure: Option<i32>,
+    /// The custom sample-set index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub custom_sample_set: Option<i32>,
+    /// The osu! effect flags bitfield.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub effect_flags: Option<i32>,
+    /// Whether kiai time is active.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub is_kiai: Option<bool>,
+    /// Whether the first bar line is omitted.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub omit_first_bar_line: Option<bool>,
+    /// The sample set.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sample_set: Option<models::SampleSet>,
+    /// Slider velocity multiplier.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub speed_multiplier: Option<f64>,
+    /// The point's start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// Whether this is a red line.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timing_change: Option<bool>,
+    /// The default sample volume.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub volume: Option<f64>,
 }
 
-impl From<(models::ControlPoint,)> for ControlPointValueOptions {
-    fn from(value: (models::ControlPoint,)) -> Self {
-        Self {
-            control_point: value.0,
-        }
+impl ControlPointCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -3665,6 +3867,134 @@ impl From<(Vec<models::Vector2>, f64)> for FitOptions {
     }
 }
 
+/// A generator runtime difficulty assignment request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorAssignDifficultyOptions {
+    /// The `.osu` beatmap difficulty to assign.
+    pub beatmap: models::Beatmap,
+    /// The target mapset name (defaults to the active mapset).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset: Option<String>,
+    /// Whether to activate the difficulty (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub select: Option<bool>,
+    /// The target timeline index (defaults to the active timeline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeline: Option<i32>,
+}
+
+impl GeneratorAssignDifficultyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(beatmap: models::Beatmap) -> Self {
+        Self {
+            beatmap,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Beatmap> for GeneratorAssignDifficultyOptions {
+    fn from(value: models::Beatmap) -> Self {
+        Self {
+            beatmap: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Beatmap,)> for GeneratorAssignDifficultyOptions {
+    fn from(value: (models::Beatmap,)) -> Self {
+        Self {
+            beatmap: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A generator runtime mapset assignment request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorAssignMapsetOptions {
+    /// The mapset to assign.
+    pub mapset: models::Mapset,
+    /// Whether to activate the mapset (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub select: Option<bool>,
+    /// The target timeline index (defaults to the active timeline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeline: Option<i32>,
+}
+
+impl GeneratorAssignMapsetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(mapset: models::Mapset) -> Self {
+        Self {
+            mapset,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Mapset> for GeneratorAssignMapsetOptions {
+    fn from(value: models::Mapset) -> Self {
+        Self {
+            mapset: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Mapset,)> for GeneratorAssignMapsetOptions {
+    fn from(value: (models::Mapset,)) -> Self {
+        Self {
+            mapset: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Create a 2D camera value for a generator runtime.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorCamera2dCreateOptions {
+    /// An optional camera selection index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// An optional camera name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl GeneratorCamera2dCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create a 3D camera value for a generator runtime.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorCamera3dCreateOptions {
+    /// An optional camera selection index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// The 3D projection kind (default perspective).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::Camera3dKind>,
+    /// An optional camera name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl GeneratorCamera3dCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Configure generator context paths and metadata.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -3702,6 +4032,144 @@ pub struct GeneratorContextOptions {
 }
 
 impl GeneratorContextOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A generator runtime difficulty selection request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorSelectDifficultyOptions {
+    /// The difficulty name (`.osu` `version`) to activate.
+    pub difficulty: String,
+    /// The mapset name (defaults to the active mapset).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset: Option<String>,
+    /// The target timeline index (defaults to the active timeline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeline: Option<i32>,
+}
+
+impl GeneratorSelectDifficultyOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(difficulty: String) -> Self {
+        Self {
+            difficulty,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for GeneratorSelectDifficultyOptions {
+    fn from(value: String) -> Self {
+        Self {
+            difficulty: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for GeneratorSelectDifficultyOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            difficulty: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A generator runtime mapset selection request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorSelectMapsetOptions {
+    /// The mapset name to activate.
+    pub name: String,
+    /// The target timeline index (defaults to the active timeline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeline: Option<i32>,
+}
+
+impl GeneratorSelectMapsetOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(name: String) -> Self {
+        Self {
+            name,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for GeneratorSelectMapsetOptions {
+    fn from(value: String) -> Self {
+        Self {
+            name: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for GeneratorSelectMapsetOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            name: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Wire request for `Generator.createTimeline` with its payload fields.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorTimelineCreateOptions {
+    /// The timeline's selection index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// An optional label for the timeline.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl GeneratorTimelineCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A generator runtime timeline context info query.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorTimelineInfoOptions {
+    /// The time in milliseconds used for the BPM sample (default `0`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// The target timeline index (defaults to the active timeline).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeline: Option<i32>,
+}
+
+impl GeneratorTimelineInfoOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A generator runtime timeline reference/selection request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorTimelineSelectOptions {
+    /// The timeline index to select (by list position when `name` is absent).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// The timeline name to select.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl GeneratorTimelineSelectOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -3761,42 +4229,6 @@ impl From<(f64, i32)> for GetFftOptions {
             time: value0,
             magnitudes: value1,
             ..Self::default()
-        }
-    }
-}
-
-/// The anchor offset for an origin.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct GetOriginVectorOptions {
-    /// The sprite anchor origin.
-    pub origin: models::OsbOrigin,
-    /// The sprite width.
-    pub width: f64,
-    /// The sprite height.
-    pub height: f64,
-}
-
-impl GetOriginVectorOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(origin: models::OsbOrigin, width: f64, height: f64) -> Self {
-        Self {
-            origin,
-            width,
-            height,
-        }
-    }
-}
-
-impl From<(models::OsbOrigin, f64, f64)> for GetOriginVectorOptions {
-    fn from(value: (models::OsbOrigin, f64, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        let value2 = value.2;
-        Self {
-            origin: value0,
-            width: value1,
-            height: value2,
         }
     }
 }
@@ -4186,52 +4618,6 @@ impl From<(models::ImageOptions, String, String)> for ImageProcessOptions {
             options: value0,
             output: value1,
             path: value2,
-        }
-    }
-}
-
-/// Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct InScreenBoundsOptions {
-    /// The sprite centre position.
-    pub position: models::Vector2,
-    /// The sprite size.
-    pub size: models::Vector2,
-    /// The rotation in radians.
-    pub rotation: f64,
-    /// The anchor offset (from `GetOriginVector`).
-    pub origin: models::Vector2,
-}
-
-impl InScreenBoundsOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(
-        position: models::Vector2,
-        size: models::Vector2,
-        rotation: f64,
-        origin: models::Vector2,
-    ) -> Self {
-        Self {
-            position,
-            size,
-            rotation,
-            origin,
-        }
-    }
-}
-
-impl From<(models::Vector2, models::Vector2, f64, models::Vector2)> for InScreenBoundsOptions {
-    fn from(value: (models::Vector2, models::Vector2, f64, models::Vector2)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        let value2 = value.2;
-        let value3 = value.3;
-        Self {
-            position: value0,
-            size: value1,
-            rotation: value2,
-            origin: value3,
         }
     }
 }
@@ -8064,6 +8450,45 @@ impl Mesh2dCreateOptions {
     }
 }
 
+/// A request to reflect a 2D mesh state across its local axes.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Mesh2dRotationFlipOptions {
+    /// The state to update.
+    pub state: models::Object2dState,
+    /// Whether to negate the rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip: Option<bool>,
+}
+
+impl Mesh2dRotationFlipOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(state: models::Object2dState) -> Self {
+        Self {
+            state,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::Object2dState> for Mesh2dRotationFlipOptions {
+    fn from(value: models::Object2dState) -> Self {
+        Self {
+            state: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Object2dState,)> for Mesh2dRotationFlipOptions {
+    fn from(value: (models::Object2dState,)) -> Self {
+        Self {
+            state: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8080,59 +8505,143 @@ impl Mesh3dCreateOptions {
     }
 }
 
-/// Append a child node, sprite or sprite group to a 2D group node and return the updated node.
+/// A request to reflect a 3D mesh state across its local axes.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Node2dAddChildOptions {
-    /// The child node, storyboard sprite or storyboard layer/group to append.
-    pub child: models::Node2dChild,
-    /// The node to update.
-    pub node: models::Node2d,
+pub struct Mesh3dRotationFlipOptions {
+    /// The state to update.
+    pub state: models::Object3dState,
+    /// Whether to negate the rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip: Option<bool>,
 }
 
-impl Node2dAddChildOptions {
+impl Mesh3dRotationFlipOptions {
     /// Creates options with its required fields populated.
-    pub fn new(child: models::Node2dChild, node: models::Node2d) -> Self {
-        Self { child, node }
-    }
-}
-
-impl From<(models::Node2dChild, models::Node2d)> for Node2dAddChildOptions {
-    fn from(value: (models::Node2dChild, models::Node2d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
+    pub fn new(state: models::Object3dState) -> Self {
         Self {
-            child: value0,
-            node: value1,
+            state,
+            ..Self::default()
         }
     }
 }
 
-/// Append several child nodes, sprites and sprite groups to a 2D group node and return the updated node.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Node2dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    pub children: Vec<models::Node2dChild>,
-    /// The node to update.
-    pub node: models::Node2d,
-}
-
-impl Node2dAddChildrenOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(children: Vec<models::Node2dChild>, node: models::Node2d) -> Self {
-        Self { children, node }
+impl From<models::Object3dState> for Mesh3dRotationFlipOptions {
+    fn from(value: models::Object3dState) -> Self {
+        Self {
+            state: value,
+            ..Self::default()
+        }
     }
 }
 
-impl From<(Vec<models::Node2dChild>, models::Node2d)> for Node2dAddChildrenOptions {
-    fn from(value: (Vec<models::Node2dChild>, models::Node2d)) -> Self {
+impl From<(models::Object3dState,)> for Mesh3dRotationFlipOptions {
+    fn from(value: (models::Object3dState,)) -> Self {
+        Self {
+            state: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// A node screen-bounds query.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dBoundsOptions {
+    /// The sprite size including depth.
+    pub size: models::Vector3,
+    /// The sample time in milliseconds.
+    pub time: f64,
+    /// A custom bounds rectangle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bounds: Option<models::Box2>,
+    /// An additional origin offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin_offset: Option<models::Vector2>,
+}
+
+impl Node2dBoundsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(size: models::Vector3, time: f64) -> Self {
+        Self {
+            size,
+            time,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Vector3, f64)> for Node2dBoundsOptions {
+    fn from(value: (models::Vector3, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
-            children: value0,
-            node: value1,
+            size: value0,
+            time: value1,
+            ..Self::default()
         }
+    }
+}
+
+/// A node command-clear request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dClearOptions {
+    /// Whether overlapping commands are trimmed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clean_cut: Option<bool>,
+    /// The range start in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_time: Option<f64>,
+    /// The optional command kind to clear.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::StoryboardCommandKind>,
+    /// The range end in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_time: Option<f64>,
+}
+
+impl Node2dClearOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 2D node command request (also used by scene-embedded nodes).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The command's end value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::CommandValue>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The command kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::StoryboardCommandKind>,
+    /// The parameter kind for a parameter command.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<models::ParameterType>,
+    /// The command's start value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::CommandValue>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node2dCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -8155,86 +8664,294 @@ impl Node2dCreateOptions {
     }
 }
 
-/// Return the 2D node subtree's keyframed time span.
+/// A node loop-group start request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Node2dTimeRangeOptions {
-    /// The node to inspect.
-    pub node: models::Node2d,
+pub struct Node2dLoopOptions {
+    /// The number of iterations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub count: Option<f64>,
+    /// The loop start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
 }
 
-impl Node2dTimeRangeOptions {
+impl Node2dLoopOptions {
     /// Creates options with its required fields populated.
-    pub fn new(node: models::Node2d) -> Self {
-        Self { node }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
-impl From<models::Node2d> for Node2dTimeRangeOptions {
-    fn from(value: models::Node2d) -> Self {
-        Self { node: value }
-    }
-}
-
-impl From<(models::Node2d,)> for Node2dTimeRangeOptions {
-    fn from(value: (models::Node2d,)) -> Self {
-        Self { node: value.0 }
-    }
-}
-
-/// Append a child node, sprite or sprite group to a 3D group node and return the updated node.
+/// A node name update request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Node3dAddChildOptions {
-    /// The child node, storyboard sprite or storyboard layer/group to append.
-    pub child: models::Node3dChild,
-    /// The node to update.
-    pub node: models::Node3d,
+pub struct Node2dNameOptions {
+    /// The new display name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
-impl Node3dAddChildOptions {
+impl Node2dNameOptions {
     /// Creates options with its required fields populated.
-    pub fn new(child: models::Node3dChild, node: models::Node3d) -> Self {
-        Self { child, node }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
-impl From<(models::Node3dChild, models::Node3d)> for Node3dAddChildOptions {
-    fn from(value: (models::Node3dChild, models::Node3d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
+/// An orientation command request for a 2D node using quaternion interpolation.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dOrientationOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector4>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The axes locked during quaternion interpolation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locked_axes: Option<Vec<models::ChannelAxis>>,
+    /// The starting orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector4>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node2dOrientationOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A parameter command request for a 2D node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dParameterCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending scalar amount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The parameter kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<models::ParameterType>,
+    /// The starting scalar amount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node2dParameterCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A scalar command request for a 2D node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dScalarCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending scalar value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The starting scalar value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node2dScalarCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A node trigger-group start request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dTriggerOptions {
+    /// The trigger end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The trigger group index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub group: Option<i32>,
+    /// The trigger name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The trigger start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node2dTriggerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A vector command request for a 2D node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node2dVectorCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending vector value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector2>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The starting vector value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector2>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node2dVectorCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A node screen-bounds query in 3D.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dBoundsOptions {
+    /// The sprite size including depth.
+    pub size: models::Vector3,
+    /// The sample time in milliseconds.
+    pub time: f64,
+    /// A custom bounds rectangle.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bounds: Option<models::Box2>,
+    /// An additional origin offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin_offset: Option<models::Vector2>,
+}
+
+impl Node3dBoundsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(size: models::Vector3, time: f64) -> Self {
         Self {
-            child: value0,
-            node: value1,
+            size,
+            time,
+            ..Self::default()
         }
     }
 }
 
-/// Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Node3dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    pub children: Vec<models::Node3dChild>,
-    /// The node to update.
-    pub node: models::Node3d,
-}
-
-impl Node3dAddChildrenOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(children: Vec<models::Node3dChild>, node: models::Node3d) -> Self {
-        Self { children, node }
-    }
-}
-
-impl From<(Vec<models::Node3dChild>, models::Node3d)> for Node3dAddChildrenOptions {
-    fn from(value: (Vec<models::Node3dChild>, models::Node3d)) -> Self {
+impl From<(models::Vector3, f64)> for Node3dBoundsOptions {
+    fn from(value: (models::Vector3, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         Self {
-            children: value0,
-            node: value1,
+            size: value0,
+            time: value1,
+            ..Self::default()
         }
+    }
+}
+
+/// A 3D node command-clear request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dClearOptions {
+    /// Whether overlapping commands are trimmed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clean_cut: Option<bool>,
+    /// The range start in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_time: Option<f64>,
+    /// The optional command kind to clear.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::StoryboardCommandKind>,
+    /// The range end in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_time: Option<f64>,
+}
+
+impl Node3dClearOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 3D node command request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The command's end value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::CommandValue>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The command kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::StoryboardCommandKind>,
+    /// The parameter kind for a parameter command.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<models::ParameterType>,
+    /// The command's start value payload.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::CommandValue>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node3dCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -8257,30 +8974,512 @@ impl Node3dCreateOptions {
     }
 }
 
-/// Return the 3D node subtree's keyframed time span.
+/// A 3D node loop-group start request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Node3dTimeRangeOptions {
-    /// The node to inspect.
-    pub node: models::Node3d,
+pub struct Node3dLoopOptions {
+    /// The number of iterations.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub count: Option<f64>,
+    /// The loop start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
 }
 
-impl Node3dTimeRangeOptions {
+impl Node3dLoopOptions {
     /// Creates options with its required fields populated.
-    pub fn new(node: models::Node3d) -> Self {
-        Self { node }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
-impl From<models::Node3d> for Node3dTimeRangeOptions {
-    fn from(value: models::Node3d) -> Self {
-        Self { node: value }
+/// A 3D node name update request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dNameOptions {
+    /// The new display name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Node3dNameOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
-impl From<(models::Node3d,)> for Node3dTimeRangeOptions {
-    fn from(value: (models::Node3d,)) -> Self {
-        Self { node: value.0 }
+/// An orientation command request for a 3D node using quaternion interpolation.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dOrientationOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector4>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The axes locked during quaternion interpolation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub locked_axes: Option<Vec<models::ChannelAxis>>,
+    /// The starting orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector4>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node3dOrientationOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A parameter command request for a 3D node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dParameterCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending scalar amount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The parameter kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub parameter: Option<models::ParameterType>,
+    /// The starting scalar amount.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node3dParameterCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A scalar command request for a 3D node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dScalarCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending scalar value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The starting scalar value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node3dScalarCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 3D node trigger-group start request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dTriggerOptions {
+    /// The trigger end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The trigger group index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub group: Option<i32>,
+    /// The trigger name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The trigger start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node3dTriggerOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A vector command request for a 3D node.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Node3dVectorCommandOptions {
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The ending vector value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Vector3>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The starting vector value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Vector3>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Node3dVectorCommandOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Append a child to a 2D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dAddChildOptions {
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: models::Node2dChild,
+}
+
+impl Object2dAddChildOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(child: models::Node2dChild) -> Self {
+        Self { child }
+    }
+}
+
+impl From<models::Node2dChild> for Object2dAddChildOptions {
+    fn from(value: models::Node2dChild) -> Self {
+        Self { child: value }
+    }
+}
+
+impl From<(models::Node2dChild,)> for Object2dAddChildOptions {
+    fn from(value: (models::Node2dChild,)) -> Self {
+        Self { child: value.0 }
+    }
+}
+
+/// Append several children to a 2D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<models::Node2dChild>,
+}
+
+impl Object2dAddChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(children: Vec<models::Node2dChild>) -> Self {
+        Self { children }
+    }
+}
+
+impl From<Vec<models::Node2dChild>> for Object2dAddChildrenOptions {
+    fn from(value: Vec<models::Node2dChild>) -> Self {
+        Self { children: value }
+    }
+}
+
+impl From<(Vec<models::Node2dChild>,)> for Object2dAddChildrenOptions {
+    fn from(value: (Vec<models::Node2dChild>,)) -> Self {
+        Self { children: value.0 }
+    }
+}
+
+/// An additive-blend mutation request for a 2D sprite.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dAdditiveOptions {
+    /// Whether additive blending is enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Object2dAdditiveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 2D object color mutation request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dColorOptions {
+    /// A constant color value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The color at the end.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Color4>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The color at the start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Color4>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Object2dColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Update a 2D object's initial state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dConfigureOptions {
+    /// Whether the sprite starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The initial anchor offset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::Vector2>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// The line end channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Channel2d>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The mesh faces.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub faces: Option<Vec<models::MeshFace>>,
+    /// Whether the object starts horizontally flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// Whether the object starts vertically flipped.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Material name to sprite path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub materials: Option<serde_json::Value>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The sprite anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The triangle point channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<models::Channel2d>>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The line start channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Channel2d>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The line thickness channel.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<models::Channel2d>,
+    /// The mesh vertices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertices: Option<Vec<models::Vector2>>,
+}
+
+impl Object2dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 2D object exclusion mutation request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dExcludeOptions {
+    /// Whether the object is excluded from output.
+    pub exclude: bool,
+}
+
+impl Object2dExcludeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(exclude: bool) -> Self {
+        Self { exclude }
+    }
+}
+
+impl From<bool> for Object2dExcludeOptions {
+    fn from(value: bool) -> Self {
+        Self { exclude: value }
+    }
+}
+
+impl From<(bool,)> for Object2dExcludeOptions {
+    fn from(value: (bool,)) -> Self {
+        Self { exclude: value.0 }
+    }
+}
+
+/// A 2D object fade-opacity mutation request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dFadeOptions {
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The opacity at the end.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// A constant opacity value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The opacity at the start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Object2dFadeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Remove a child from a 2D object by index.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dRemoveChildOptions {
+    /// The zero-based child index.
+    pub index: i32,
+}
+
+impl Object2dRemoveChildOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for Object2dRemoveChildOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for Object2dRemoveChildOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Remove several children from a 2D object by index.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dRemoveChildrenOptions {
+    /// The zero-based child indexes.
+    pub indexes: Vec<i32>,
+}
+
+impl Object2dRemoveChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(indexes: Vec<i32>) -> Self {
+        Self { indexes }
+    }
+}
+
+impl From<Vec<i32>> for Object2dRemoveChildrenOptions {
+    fn from(value: Vec<i32>) -> Self {
+        Self { indexes: value }
+    }
+}
+
+impl From<(Vec<i32>,)> for Object2dRemoveChildrenOptions {
+    fn from(value: (Vec<i32>,)) -> Self {
+        Self { indexes: value.0 }
     }
 }
 
@@ -8288,66 +9487,400 @@ impl From<(models::Node3d,)> for Node3dTimeRangeOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object2dStateOptions {
-    /// The node to sample.
-    pub node: models::Node2d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
 
 impl Object2dStateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(node: models::Node2d, time: f64) -> Self {
-        Self { node, time }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<(models::Node2d, f64)> for Object2dStateOptions {
-    fn from(value: (models::Node2d, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            node: value0,
-            time: value1,
-        }
+impl From<f64> for Object2dStateOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
     }
 }
 
-/// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+impl From<(f64,)> for Object2dStateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// An active-state query for a 2D object.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Object3dRotationFlipOptions {
-    /// The state to update.
-    pub state: models::Object3dState,
-    /// Whether to negate the rotation.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub flip: Option<bool>,
+pub struct Object2dTimeOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
 }
 
-impl Object3dRotationFlipOptions {
+impl Object2dTimeOptions {
     /// Creates options with its required fields populated.
-    pub fn new(state: models::Object3dState) -> Self {
-        Self {
-            state,
-            ..Self::default()
-        }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<models::Object3dState> for Object3dRotationFlipOptions {
-    fn from(value: models::Object3dState) -> Self {
-        Self {
-            state: value,
-            ..Self::default()
-        }
+impl From<f64> for Object2dTimeOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
     }
 }
 
-impl From<(models::Object3dState,)> for Object3dRotationFlipOptions {
-    fn from(value: (models::Object3dState,)) -> Self {
-        Self {
-            state: value.0,
-            ..Self::default()
-        }
+impl From<(f64,)> for Object2dTimeOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// A `.osb` write request for a 2D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dWriteOsbOptions {
+    /// Optional writer/export settings.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<models::ExportSettings>,
+}
+
+impl Object2dWriteOsbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Append a child to a 3D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dAddChildOptions {
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    pub child: models::Node3dChild,
+}
+
+impl Object3dAddChildOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(child: models::Node3dChild) -> Self {
+        Self { child }
+    }
+}
+
+impl From<models::Node3dChild> for Object3dAddChildOptions {
+    fn from(value: models::Node3dChild) -> Self {
+        Self { child: value }
+    }
+}
+
+impl From<(models::Node3dChild,)> for Object3dAddChildOptions {
+    fn from(value: (models::Node3dChild,)) -> Self {
+        Self { child: value.0 }
+    }
+}
+
+/// Append several children to a 3D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    pub children: Vec<models::Node3dChild>,
+}
+
+impl Object3dAddChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(children: Vec<models::Node3dChild>) -> Self {
+        Self { children }
+    }
+}
+
+impl From<Vec<models::Node3dChild>> for Object3dAddChildrenOptions {
+    fn from(value: Vec<models::Node3dChild>) -> Self {
+        Self { children: value }
+    }
+}
+
+impl From<(Vec<models::Node3dChild>,)> for Object3dAddChildrenOptions {
+    fn from(value: (Vec<models::Node3dChild>,)) -> Self {
+        Self { children: value.0 }
+    }
+}
+
+/// An additive-blend mutation request for a 3D sprite.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dAdditiveOptions {
+    /// Whether additive blending is enabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Object3dAdditiveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 3D object color mutation request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dColorOptions {
+    /// A constant color value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// An optional cubic-bezier easing.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The color at the end.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<models::Color4>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// The color at the start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<models::Color4>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Object3dColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Update a 3D object's initial state and flags.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dConfigureOptions {
+    /// Whether the object starts additive.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The texture size used for scale conversion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bitmap_size: Option<Vec<f64>>,
+    /// The initial tint color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The object dimensions.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<models::Vector3>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// The line end keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<Vec<models::Keyframe3>>,
+    /// Whether the object is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The mesh faces.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub faces: Option<Vec<models::MeshFace>>,
+    /// The osu! layer assignment.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layer: Option<models::OsbLayer>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// Material name to sprite path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub materials: Option<serde_json::Value>,
+    /// A label for debugging.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The orientation quaternion.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<models::Vector4>,
+    /// The sprite anchor origin id (`0..8`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<i32>,
+    /// The local pivot.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<models::Vector3>,
+    /// The triangle point channels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub points: Option<Vec<Vec<models::Keyframe3>>>,
+    /// The initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// The initial rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<models::Vector3>,
+    /// The independent X rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<f64>,
+    /// The independent Y rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<f64>,
+    /// The independent Z rotation.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<f64>,
+    /// The initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector3>,
+    /// The line start keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<Vec<models::Keyframe3>>,
+    /// The texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+    /// The line thickness keyframes.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub thickness: Option<Vec<models::Keyframe1>>,
+    /// The mesh vertices.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub vertices: Option<Vec<models::Vector3>>,
+    /// The painter's-algorithm depth.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+}
+
+impl Object3dConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 3D object exclusion mutation request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dExcludeOptions {
+    /// Whether the object is excluded from output.
+    pub exclude: bool,
+}
+
+impl Object3dExcludeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(exclude: bool) -> Self {
+        Self { exclude }
+    }
+}
+
+impl From<bool> for Object3dExcludeOptions {
+    fn from(value: bool) -> Self {
+        Self { exclude: value }
+    }
+}
+
+impl From<(bool,)> for Object3dExcludeOptions {
+    fn from(value: (bool,)) -> Self {
+        Self { exclude: value.0 }
+    }
+}
+
+/// A 3D object fade-opacity mutation request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dFadeOptions {
+    /// The easing function.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing: Option<models::Easing>,
+    /// The opacity at the end.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end: Option<f64>,
+    /// The command end time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_time: Option<f64>,
+    /// A constant opacity value.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The opacity at the start.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start: Option<f64>,
+    /// The command start time in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+}
+
+impl Object3dFadeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Remove a child from a 3D object by index.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dRemoveChildOptions {
+    /// The zero-based child index.
+    pub index: i32,
+}
+
+impl Object3dRemoveChildOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for Object3dRemoveChildOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for Object3dRemoveChildOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
+    }
+}
+
+/// Remove several children from a 3D object by index.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dRemoveChildrenOptions {
+    /// The zero-based child indexes.
+    pub indexes: Vec<i32>,
+}
+
+impl Object3dRemoveChildrenOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(indexes: Vec<i32>) -> Self {
+        Self { indexes }
+    }
+}
+
+impl From<Vec<i32>> for Object3dRemoveChildrenOptions {
+    fn from(value: Vec<i32>) -> Self {
+        Self { indexes: value }
+    }
+}
+
+impl From<(Vec<i32>,)> for Object3dRemoveChildrenOptions {
+    fn from(value: (Vec<i32>,)) -> Self {
+        Self { indexes: value.0 }
     }
 }
 
@@ -8355,27 +9888,69 @@ impl From<(models::Object3dState,)> for Object3dRotationFlipOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dStateOptions {
-    /// The node to sample.
-    pub node: models::Node3d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
 
 impl Object3dStateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(node: models::Node3d, time: f64) -> Self {
-        Self { node, time }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<(models::Node3d, f64)> for Object3dStateOptions {
-    fn from(value: (models::Node3d, f64)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            node: value0,
-            time: value1,
-        }
+impl From<f64> for Object3dStateOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
+    }
+}
+
+impl From<(f64,)> for Object3dStateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// An active-state query for a 3D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dTimeOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
+impl Object3dTimeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(time: f64) -> Self {
+        Self { time }
+    }
+}
+
+impl From<f64> for Object3dTimeOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
+    }
+}
+
+impl From<(f64,)> for Object3dTimeOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
+    }
+}
+
+/// A `.osb` write request for a 3D object.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dWriteOsbOptions {
+    /// Optional writer/export settings.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<models::ExportSettings>,
+}
+
+impl Object3dWriteOsbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -8741,6 +10316,25 @@ impl From<(String, String)> for OszImportOptions {
     }
 }
 
+/// A request for the current object's parent in a tree.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ParentOptions {
+    /// The root scene, when resolving a scene child parent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene: Option<models::Scene2d>,
+    /// The root 3D scene, when resolving a scene child parent.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scene3d: Option<models::Scene3d>,
+}
+
+impl ParentOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A binary STL/GLB parsing request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8846,6 +10440,34 @@ impl From<(String,)> for PathOptions {
     }
 }
 
+/// An integer random request (`min..max` with an exclusive upper bound).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RandomIntOptions {
+    /// The exclusive upper bound.
+    pub max: i32,
+    /// The inclusive lower bound.
+    pub min: i32,
+}
+
+impl RandomIntOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(max: i32, min: i32) -> Self {
+        Self { max, min }
+    }
+}
+
+impl From<(i32, i32)> for RandomIntOptions {
+    fn from(value: (i32, i32)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            max: value0,
+            min: value1,
+        }
+    }
+}
+
 /// A deterministic random request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8871,6 +10493,33 @@ impl From<(f64, f64)> for RandomOptions {
             max: value0,
             min: value1,
         }
+    }
+}
+
+/// Set the deterministic RNG seed.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RandomSeedOptions {
+    /// The new RNG seed.
+    pub seed: i32,
+}
+
+impl RandomSeedOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(seed: i32) -> Self {
+        Self { seed }
+    }
+}
+
+impl From<i32> for RandomSeedOptions {
+    fn from(value: i32) -> Self {
+        Self { seed: value }
+    }
+}
+
+impl From<(i32,)> for RandomSeedOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { seed: value.0 }
     }
 }
 
@@ -8923,6 +10572,25 @@ impl From<(i32, i32, Vec<models::Shape>, String)> for RenderShapesOptions {
     }
 }
 
+/// A generic object lookup request against a scene or the generator runtime.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct RuntimeObjectLookupOptions {
+    /// The object index to look up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// The object name to look up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl RuntimeObjectLookupOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Set a sample's excluded flag.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -8966,216 +10634,57 @@ impl SampleWriteOsbOptions {
     }
 }
 
-/// A `Scene2d.addChild` request: append a child node, sprite or group to a scene's root.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dAddChildOptions {
-    /// The child node, storyboard sprite or storyboard layer/group to append.
-    pub child: models::Node2dChild,
-    /// The scene to update.
-    pub scene: models::Scene2d,
-}
-
-impl Scene2dAddChildOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(child: models::Node2dChild, scene: models::Scene2d) -> Self {
-        Self { child, scene }
-    }
-}
-
-impl From<(models::Node2dChild, models::Scene2d)> for Scene2dAddChildOptions {
-    fn from(value: (models::Node2dChild, models::Scene2d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            child: value0,
-            scene: value1,
-        }
-    }
-}
-
-/// A `Scene2d.addChildren` request: append several children to a scene's root.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    pub children: Vec<models::Node2dChild>,
-    /// The scene to update.
-    pub scene: models::Scene2d,
-}
-
-impl Scene2dAddChildrenOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(children: Vec<models::Node2dChild>, scene: models::Scene2d) -> Self {
-        Self { children, scene }
-    }
-}
-
-impl From<(Vec<models::Node2dChild>, models::Scene2d)> for Scene2dAddChildrenOptions {
-    fn from(value: (Vec<models::Node2dChild>, models::Scene2d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            children: value0,
-            scene: value1,
-        }
-    }
-}
-
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddTimelineOptions {
-    /// The scene to update.
-    pub scene: models::Scene2d,
     /// The timeline to add.
     pub timeline: models::TimelineContext,
 }
 
 impl Scene2dAddTimelineOptions {
     /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene2d, timeline: models::TimelineContext) -> Self {
-        Self { scene, timeline }
+    pub fn new(timeline: models::TimelineContext) -> Self {
+        Self { timeline }
     }
 }
 
-impl From<(models::Scene2d, models::TimelineContext)> for Scene2dAddTimelineOptions {
-    fn from(value: (models::Scene2d, models::TimelineContext)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            scene: value0,
-            timeline: value1,
-        }
+impl From<models::TimelineContext> for Scene2dAddTimelineOptions {
+    fn from(value: models::TimelineContext) -> Self {
+        Self { timeline: value }
     }
 }
 
-/// A `Scene2d.createNode` request: an empty group node.
+impl From<(models::TimelineContext,)> for Scene2dAddTimelineOptions {
+    fn from(value: (models::TimelineContext,)) -> Self {
+        Self { timeline: value.0 }
+    }
+}
+
+/// A 2D scene sampling request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Scene2dCreateNodeOptions {
-    /// The target layer: an osu! layer assignment or a storyboard layer handle.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub layer: Option<models::OsbLayer>,
-    /// A label for debugging.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub name: Option<String>,
+pub struct Scene2dStateOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
 }
 
-impl Scene2dCreateNodeOptions {
+impl Scene2dStateOptions {
     /// Creates options with its required fields populated.
-    pub fn new() -> Self {
-        Self::default()
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-/// A `Scene2d.generate` request: a plain 2D scene.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dGenerateOptions {
-    /// The 2D scene.
-    pub input: models::Scene2d,
-}
-
-impl Scene2dGenerateOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(input: models::Scene2d) -> Self {
-        Self { input }
+impl From<f64> for Scene2dStateOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
     }
 }
 
-impl From<models::Scene2d> for Scene2dGenerateOptions {
-    fn from(value: models::Scene2d) -> Self {
-        Self { input: value }
-    }
-}
-
-impl From<(models::Scene2d,)> for Scene2dGenerateOptions {
-    fn from(value: (models::Scene2d,)) -> Self {
-        Self { input: value.0 }
-    }
-}
-
-/// A `Scene2d.timeRange` request: read a scene's keyframed span.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dTimeRangeOptions {
-    /// The scene to inspect.
-    pub scene: models::Scene2d,
-}
-
-impl Scene2dTimeRangeOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene2d) -> Self {
-        Self { scene }
-    }
-}
-
-impl From<models::Scene2d> for Scene2dTimeRangeOptions {
-    fn from(value: models::Scene2d) -> Self {
-        Self { scene: value }
-    }
-}
-
-impl From<(models::Scene2d,)> for Scene2dTimeRangeOptions {
-    fn from(value: (models::Scene2d,)) -> Self {
-        Self { scene: value.0 }
-    }
-}
-
-/// A `Scene3d.addChild` request: append a child node, sprite or group to a scene's root list.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene3dAddChildOptions {
-    /// The child node, storyboard sprite or storyboard layer/group to append.
-    pub child: models::Node3dChild,
-    /// The scene to update.
-    pub scene: models::Scene3d,
-}
-
-impl Scene3dAddChildOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(child: models::Node3dChild, scene: models::Scene3d) -> Self {
-        Self { child, scene }
-    }
-}
-
-impl From<(models::Node3dChild, models::Scene3d)> for Scene3dAddChildOptions {
-    fn from(value: (models::Node3dChild, models::Scene3d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            child: value0,
-            scene: value1,
-        }
-    }
-}
-
-/// A `Scene3d.addChildren` request: append several children to a scene's root list.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene3dAddChildrenOptions {
-    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
-    pub children: Vec<models::Node3dChild>,
-    /// The scene to update.
-    pub scene: models::Scene3d,
-}
-
-impl Scene3dAddChildrenOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(children: Vec<models::Node3dChild>, scene: models::Scene3d) -> Self {
-        Self { children, scene }
-    }
-}
-
-impl From<(Vec<models::Node3dChild>, models::Scene3d)> for Scene3dAddChildrenOptions {
-    fn from(value: (Vec<models::Node3dChild>, models::Scene3d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            children: value0,
-            scene: value1,
-        }
+impl From<(f64,)> for Scene2dStateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
     }
 }
 
@@ -9183,80 +10692,158 @@ impl From<(Vec<models::Node3dChild>, models::Scene3d)> for Scene3dAddChildrenOpt
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddTimelineOptions {
-    /// The scene to update.
-    pub scene: models::Scene3d,
     /// The timeline to add.
     pub timeline: models::TimelineContext,
 }
 
 impl Scene3dAddTimelineOptions {
     /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene3d, timeline: models::TimelineContext) -> Self {
-        Self { scene, timeline }
+    pub fn new(timeline: models::TimelineContext) -> Self {
+        Self { timeline }
     }
 }
 
-impl From<(models::Scene3d, models::TimelineContext)> for Scene3dAddTimelineOptions {
-    fn from(value: (models::Scene3d, models::TimelineContext)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            scene: value0,
-            timeline: value1,
-        }
+impl From<models::TimelineContext> for Scene3dAddTimelineOptions {
+    fn from(value: models::TimelineContext) -> Self {
+        Self { timeline: value }
     }
 }
 
-/// A `Scene3d.generate` request: a plain 3D scene.
+impl From<(models::TimelineContext,)> for Scene3dAddTimelineOptions {
+    fn from(value: (models::TimelineContext,)) -> Self {
+        Self { timeline: value.0 }
+    }
+}
+
+/// A 3D scene sampling request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Scene3dGenerateOptions {
-    /// The 3D scene.
-    pub input: models::Scene3d,
+pub struct Scene3dStateOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
 }
 
-impl Scene3dGenerateOptions {
+impl Scene3dStateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(input: models::Scene3d) -> Self {
-        Self { input }
+    pub fn new(time: f64) -> Self {
+        Self { time }
     }
 }
 
-impl From<models::Scene3d> for Scene3dGenerateOptions {
-    fn from(value: models::Scene3d) -> Self {
-        Self { input: value }
+impl From<f64> for Scene3dStateOptions {
+    fn from(value: f64) -> Self {
+        Self { time: value }
     }
 }
 
-impl From<(models::Scene3d,)> for Scene3dGenerateOptions {
-    fn from(value: (models::Scene3d,)) -> Self {
-        Self { input: value.0 }
+impl From<(f64,)> for Scene3dStateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { time: value.0 }
     }
 }
 
-/// A `Scene3d.timeRange` request: read a scene's keyframed span.
+/// A 3D scene camera factory request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct Scene3dTimeRangeOptions {
-    /// The scene to inspect.
-    pub scene: models::Scene3d,
+pub struct SceneCamera3dCreateOptions {
+    /// An optional camera selection index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// The 3D projection kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kind: Option<models::Camera3dKind>,
+    /// An optional camera name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
-impl Scene3dTimeRangeOptions {
+impl SceneCamera3dCreateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene3d) -> Self {
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A 2D scene camera factory request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneCameraCreateOptions {
+    /// An optional camera selection index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// An optional camera name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl SceneCameraCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A scene camera lookup request.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneCameraLookupOptions {
+    /// The camera index to look up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// The camera name to look up.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl SceneCameraLookupOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneCreateOptions {
+    /// An optional scene selection index.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub index: Option<i32>,
+    /// An optional scene name for generator lookups.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl SceneCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// A `Generator.generateScene` request: the scene to bake.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SceneGenerateOptions {
+    /// The 2D or 3D scene.
+    pub scene: models::Scene,
+}
+
+impl SceneGenerateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(scene: models::Scene) -> Self {
         Self { scene }
     }
 }
 
-impl From<models::Scene3d> for Scene3dTimeRangeOptions {
-    fn from(value: models::Scene3d) -> Self {
+impl From<models::Scene> for SceneGenerateOptions {
+    fn from(value: models::Scene) -> Self {
         Self { scene: value }
     }
 }
 
-impl From<(models::Scene3d,)> for Scene3dTimeRangeOptions {
-    fn from(value: (models::Scene3d,)) -> Self {
+impl From<(models::Scene,)> for SceneGenerateOptions {
+    fn from(value: (models::Scene,)) -> Self {
         Self { scene: value.0 }
     }
 }
@@ -9298,6 +10885,15 @@ pub struct Sprite2dCreateOptions {
     /// Whether the sprite composites additively.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub additive: Option<bool>,
+    /// Optional animation frame delay in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_delay: Option<f64>,
+    /// Optional animation frame count.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frames: Option<i32>,
+    /// Optional animation loop mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub loop_type: Option<models::OsbLoopType>,
     /// An optional sprite node name for generator lookups.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -9343,6 +10939,15 @@ pub struct Sprite3dCreateOptions {
     /// Whether the sprite composites additively.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub additive: Option<bool>,
+    /// Optional animation frame delay in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frame_delay: Option<f64>,
+    /// Optional animation frame count.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub frames: Option<i32>,
+    /// Optional animation loop mode.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub loop_type: Option<models::OsbLoopType>,
     /// An optional sprite node name for generator lookups.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
@@ -9376,6 +10981,139 @@ impl From<(String,)> for Sprite3dCreateOptions {
             texture_path: value.0,
             ..Self::default()
         }
+    }
+}
+
+/// An instance screen-bounds query.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteBoundsOptions {
+    /// The sprite's bitmap size in pixels.
+    pub size: models::Vector2,
+    /// The sample time in milliseconds.
+    pub time: f64,
+    /// A custom storyboard bounds rectangle (defaults to the widescreen area).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub bounds: Option<models::Box2>,
+    /// An additional origin offset in texture pixels.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin_offset: Option<models::Vector2>,
+}
+
+impl SpriteBoundsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(size: models::Vector2, time: f64) -> Self {
+        Self {
+            size,
+            time,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::Vector2, f64)> for SpriteBoundsOptions {
+    fn from(value: (models::Vector2, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        Self {
+            size: value0,
+            time: value1,
+            ..Self::default()
+        }
+    }
+}
+
+/// Clear commands of one kind on a sprite, optionally within a time range.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteClearCommandsOptions {
+    /// The command kind to clear.
+    pub kind: models::StoryboardCommandKind,
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clean_cut: Option<bool>,
+    /// The range start in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_time: Option<f64>,
+    /// The range end in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_time: Option<f64>,
+}
+
+impl SpriteClearCommandsOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(kind: models::StoryboardCommandKind) -> Self {
+        Self {
+            kind,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<models::StoryboardCommandKind> for SpriteClearCommandsOptions {
+    fn from(value: models::StoryboardCommandKind) -> Self {
+        Self {
+            kind: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(models::StoryboardCommandKind,)> for SpriteClearCommandsOptions {
+    fn from(value: (models::StoryboardCommandKind,)) -> Self {
+        Self {
+            kind: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Clear all commands on a sprite, optionally within a time range.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteClearOptions {
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub clean_cut: Option<bool>,
+    /// The range start in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub from_time: Option<f64>,
+    /// The range end in milliseconds (unbounded when omitted).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub to_time: Option<f64>,
+}
+
+impl SpriteClearOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Set a sprite's excluded flag.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteExcludeOptions {
+    /// Whether the sprite is excluded from output.
+    pub exclude: bool,
+}
+
+impl SpriteExcludeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(exclude: bool) -> Self {
+        Self { exclude }
+    }
+}
+
+impl From<bool> for SpriteExcludeOptions {
+    fn from(value: bool) -> Self {
+        Self { exclude: value }
+    }
+}
+
+impl From<(bool,)> for SpriteExcludeOptions {
+    fn from(value: (bool,)) -> Self {
+        Self { exclude: value.0 }
     }
 }
 
@@ -9455,6 +11193,85 @@ impl
     }
 }
 
+/// Update a sprite's initial state, name or exclusion flag.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteInitialStateOptions {
+    /// The new initial additive flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub additive: Option<bool>,
+    /// The new initial color.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::Color4>,
+    /// The new command split threshold.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The new excluded flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The new initial horizontal-flip flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_h: Option<bool>,
+    /// The new initial vertical-flip flag.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub flip_v: Option<bool>,
+    /// The new sprite name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The new initial opacity in `0..=1`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// The new anchor origin.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub origin: Option<models::OsbOrigin>,
+    /// The new initial position.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// The new initial rotation in radians.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<f64>,
+    /// The new initial scale.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::Vector2>,
+    /// The new texture path.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_path: Option<String>,
+}
+
+impl SpriteInitialStateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Set a sprite's name.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteNameOptions {
+    /// The new sprite name.
+    pub name: String,
+}
+
+impl SpriteNameOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(name: String) -> Self {
+        Self { name }
+    }
+}
+
+impl From<String> for SpriteNameOptions {
+    fn from(value: String) -> Self {
+        Self { name: value }
+    }
+}
+
+impl From<(String,)> for SpriteNameOptions {
+    fn from(value: (String,)) -> Self {
+        Self { name: value.0 }
+    }
+}
+
 /// A sprite handle pair plus a sample time.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -9479,6 +11296,22 @@ impl From<f64> for SpriteTimeOptions {
 impl From<(f64,)> for SpriteTimeOptions {
     fn from(value: (f64,)) -> Self {
         Self { time: value.0 }
+    }
+}
+
+/// Write one sprite to its `.osb` text form with writer settings.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteWriteOsbOptions {
+    /// Optional writer/export settings.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub export_settings: Option<models::ExportSettings>,
+}
+
+impl SpriteWriteOsbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -10554,8 +12387,6 @@ impl From<(f64,)> for TimeOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimingTickOptions {
-    /// The beatmap model.
-    pub beatmap: models::Beatmap,
     /// The range end time in milliseconds.
     pub end_time: f64,
     /// The subdivision count per beat (for example `4` for quarter beats).
@@ -10566,14 +12397,8 @@ pub struct TimingTickOptions {
 
 impl TimingTickOptions {
     /// Creates options with its required fields populated.
-    pub fn new(
-        beatmap: models::Beatmap,
-        end_time: f64,
-        snap_divisor: i32,
-        start_time: f64,
-    ) -> Self {
+    pub fn new(end_time: f64, snap_divisor: i32, start_time: f64) -> Self {
         Self {
-            beatmap,
             end_time,
             snap_divisor,
             start_time,
@@ -10581,17 +12406,51 @@ impl TimingTickOptions {
     }
 }
 
-impl From<(models::Beatmap, f64, i32, f64)> for TimingTickOptions {
-    fn from(value: (models::Beatmap, f64, i32, f64)) -> Self {
+impl From<(f64, i32, f64)> for TimingTickOptions {
+    fn from(value: (f64, i32, f64)) -> Self {
         let value0 = value.0;
         let value1 = value.1;
         let value2 = value.2;
-        let value3 = value.3;
         Self {
-            beatmap: value0,
-            end_time: value1,
-            snap_divisor: value2,
-            start_time: value3,
+            end_time: value0,
+            snap_divisor: value1,
+            start_time: value2,
+        }
+    }
+}
+
+/// A runtime `Generator.timingTicks` request against the active beatmap.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct TimingTickSpanOptions {
+    /// The range end time in milliseconds.
+    pub end_time: f64,
+    /// The subdivision count per beat (for example `4` for quarter beats).
+    pub snap_divisor: i32,
+    /// The range start time in milliseconds.
+    pub start_time: f64,
+}
+
+impl TimingTickSpanOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(end_time: f64, snap_divisor: i32, start_time: f64) -> Self {
+        Self {
+            end_time,
+            snap_divisor,
+            start_time,
+        }
+    }
+}
+
+impl From<(f64, i32, f64)> for TimingTickSpanOptions {
+    fn from(value: (f64, i32, f64)) -> Self {
+        let value0 = value.0;
+        let value1 = value.1;
+        let value2 = value.2;
+        Self {
+            end_time: value0,
+            snap_divisor: value1,
+            start_time: value2,
         }
     }
 }
@@ -10692,25 +12551,24 @@ impl From<(String,)> for Triangle3dCreateOptions {
 pub struct WorldAddCameraOptions {
     /// The camera to add.
     pub camera: models::SceneCameraValue,
-    /// The world to update.
-    pub world: models::World,
 }
 
 impl WorldAddCameraOptions {
     /// Creates options with its required fields populated.
-    pub fn new(camera: models::SceneCameraValue, world: models::World) -> Self {
-        Self { camera, world }
+    pub fn new(camera: models::SceneCameraValue) -> Self {
+        Self { camera }
     }
 }
 
-impl From<(models::SceneCameraValue, models::World)> for WorldAddCameraOptions {
-    fn from(value: (models::SceneCameraValue, models::World)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            world: value1,
-        }
+impl From<models::SceneCameraValue> for WorldAddCameraOptions {
+    fn from(value: models::SceneCameraValue) -> Self {
+        Self { camera: value }
+    }
+}
+
+impl From<(models::SceneCameraValue,)> for WorldAddCameraOptions {
+    fn from(value: (models::SceneCameraValue,)) -> Self {
+        Self { camera: value.0 }
     }
 }
 
@@ -10720,25 +12578,24 @@ impl From<(models::SceneCameraValue, models::World)> for WorldAddCameraOptions {
 pub struct WorldAddSceneOptions {
     /// The scene to add.
     pub scene: models::Scene,
-    /// The world to update.
-    pub world: models::World,
 }
 
 impl WorldAddSceneOptions {
     /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene, world: models::World) -> Self {
-        Self { scene, world }
+    pub fn new(scene: models::Scene) -> Self {
+        Self { scene }
     }
 }
 
-impl From<(models::Scene, models::World)> for WorldAddSceneOptions {
-    fn from(value: (models::Scene, models::World)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            scene: value0,
-            world: value1,
-        }
+impl From<models::Scene> for WorldAddSceneOptions {
+    fn from(value: models::Scene) -> Self {
+        Self { scene: value }
+    }
+}
+
+impl From<(models::Scene,)> for WorldAddSceneOptions {
+    fn from(value: (models::Scene,)) -> Self {
+        Self { scene: value.0 }
     }
 }
 
@@ -10748,25 +12605,24 @@ impl From<(models::Scene, models::World)> for WorldAddSceneOptions {
 pub struct WorldAddTimelineOptions {
     /// The timeline to add.
     pub timeline: models::TimelineContext,
-    /// The world to update.
-    pub world: models::World,
 }
 
 impl WorldAddTimelineOptions {
     /// Creates options with its required fields populated.
-    pub fn new(timeline: models::TimelineContext, world: models::World) -> Self {
-        Self { timeline, world }
+    pub fn new(timeline: models::TimelineContext) -> Self {
+        Self { timeline }
     }
 }
 
-impl From<(models::TimelineContext, models::World)> for WorldAddTimelineOptions {
-    fn from(value: (models::TimelineContext, models::World)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            timeline: value0,
-            world: value1,
-        }
+impl From<models::TimelineContext> for WorldAddTimelineOptions {
+    fn from(value: models::TimelineContext) -> Self {
+        Self { timeline: value }
+    }
+}
+
+impl From<(models::TimelineContext,)> for WorldAddTimelineOptions {
+    fn from(value: (models::TimelineContext,)) -> Self {
+        Self { timeline: value.0 }
     }
 }
 
@@ -10789,6 +12645,9 @@ pub struct WorldCreateOptions {
     /// World-root opacity keyframes applied to elements in the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub opacity: Option<Vec<models::Keyframe1>>,
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<Vec<models::Keyframe4>>,
     /// World-root pivot keyframes applied to elements in the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<Vec<models::Keyframe3>>,
@@ -10798,9 +12657,6 @@ pub struct WorldCreateOptions {
     /// World-root Euler rotation keyframes in radians applied to elements in the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rotation: Option<Vec<models::Keyframe3>>,
-    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub rotation_quaternion: Option<Vec<models::Keyframe4>>,
     /// World-root X-axis rotation keyframes applied to elements in the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub rotation_x: Option<Vec<models::Keyframe1>>,
@@ -10837,25 +12693,24 @@ impl WorldCreateOptions {
 pub struct WorldDistanceOptions {
     /// The distance in world units.
     pub distance: f64,
-    /// The world to inspect.
-    pub world: models::World,
 }
 
 impl WorldDistanceOptions {
     /// Creates options with its required fields populated.
-    pub fn new(distance: f64, world: models::World) -> Self {
-        Self { distance, world }
+    pub fn new(distance: f64) -> Self {
+        Self { distance }
     }
 }
 
-impl From<(f64, models::World)> for WorldDistanceOptions {
-    fn from(value: (f64, models::World)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            distance: value0,
-            world: value1,
-        }
+impl From<f64> for WorldDistanceOptions {
+    fn from(value: f64) -> Self {
+        Self { distance: value }
+    }
+}
+
+impl From<(f64,)> for WorldDistanceOptions {
+    fn from(value: (f64,)) -> Self {
+        Self { distance: value.0 }
     }
 }
 
@@ -10863,8 +12718,6 @@ impl From<(f64, models::World)> for WorldDistanceOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldGenerateOptions {
-    /// The world to bake.
-    pub world: models::World,
     /// The bake options.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub options: Option<models::BakeOptions>,
@@ -10872,56 +12725,8 @@ pub struct WorldGenerateOptions {
 
 impl WorldGenerateOptions {
     /// Creates options with its required fields populated.
-    pub fn new(world: models::World) -> Self {
-        Self {
-            world,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::World> for WorldGenerateOptions {
-    fn from(value: models::World) -> Self {
-        Self {
-            world: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::World,)> for WorldGenerateOptions {
-    fn from(value: (models::World,)) -> Self {
-        Self {
-            world: value.0,
-            ..Self::default()
-        }
-    }
-}
-
-/// A world inspection request.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct WorldOptions {
-    /// The world to inspect.
-    pub world: models::World,
-}
-
-impl WorldOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(world: models::World) -> Self {
-        Self { world }
-    }
-}
-
-impl From<models::World> for WorldOptions {
-    fn from(value: models::World) -> Self {
-        Self { world: value }
-    }
-}
-
-impl From<(models::World,)> for WorldOptions {
-    fn from(value: (models::World,)) -> Self {
-        Self { world: value.0 }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -10929,8 +12734,6 @@ impl From<(models::World,)> for WorldOptions {
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldTimeOptions {
-    /// The world to inspect.
-    pub world: models::World,
     /// The query time in milliseconds (any time when omitted).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time: Option<f64>,
@@ -10938,29 +12741,8 @@ pub struct WorldTimeOptions {
 
 impl WorldTimeOptions {
     /// Creates options with its required fields populated.
-    pub fn new(world: models::World) -> Self {
-        Self {
-            world,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::World> for WorldTimeOptions {
-    fn from(value: models::World) -> Self {
-        Self {
-            world: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::World,)> for WorldTimeOptions {
-    fn from(value: (models::World,)) -> Self {
-        Self {
-            world: value.0,
-            ..Self::default()
-        }
+    pub fn new() -> Self {
+        Self::default()
     }
 }
 
@@ -11006,272 +12788,5621 @@ impl From<GeneratorContextOptions> for GeneratorOptions {
     }
 }
 
+/// The abstract `Animation2d` scene-object operations shared by its subclasses.
+pub trait Animation2dOps: Sprite2dOps {
+    /// Return the 2d animation's active frame index at a time.
+    fn animation_frame_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.animationFrameAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::IntResult>(request)
+    }
+
+    /// Return the 2d animation's active frame texture path at a time.
+    fn animation_frame_texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::OptionalStringResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert(
+            "op".to_string(),
+            json!("Animation2d.animationFrameTexturePathAt"),
+        );
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::OptionalStringResult>(request)
+    }
+
+    /// Configure the 2d animation sprite's state and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Animation2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation2dInfo>(request)
+    }
+
+    /// Return the effective end time of the 2d animation sprite.
+    fn end_time(&self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.endTime"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the 2d animation frame active at a time.
+    fn frame_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.frameAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::IntResult>(request)
+    }
+
+    /// Return the 2d animation sprite's identity, animation and frame information.
+    fn info(&self) -> Result<models::Animation2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation2dInfo>(request)
+    }
+
+    /// Return one 2d animation loop duration in milliseconds.
+    fn loop_duration(&self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.loopDuration"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Update the 2d animation sprite's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Animation2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation2dInfo>(request)
+    }
+
+    /// Sample the 2d animation sprite's state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Animation2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation2dState>(request)
+    }
+}
+
+/// The abstract `Animation3d` scene-object operations shared by its subclasses.
+pub trait Animation3dOps: Sprite3dOps {
+    /// Return the 3d animation's active frame index at a time.
+    fn animation_frame_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.animationFrameAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::IntResult>(request)
+    }
+
+    /// Return the 3d animation's active frame texture path at a time.
+    fn animation_frame_texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::OptionalStringResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert(
+            "op".to_string(),
+            json!("Animation3d.animationFrameTexturePathAt"),
+        );
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::OptionalStringResult>(request)
+    }
+
+    /// Configure the 3d animation sprite's state and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Animation3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation3dInfo>(request)
+    }
+
+    /// Return the effective end time of the 3d animation sprite.
+    fn end_time(&self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.endTime"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the 3d animation frame active at a time.
+    fn frame_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.frameAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::IntResult>(request)
+    }
+
+    /// Return the 3d animation sprite's identity, animation and frame information.
+    fn info(&self) -> Result<models::Animation3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation3dInfo>(request)
+    }
+
+    /// Return one 3d animation loop duration in milliseconds.
+    fn loop_duration(&self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.loopDuration"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Update the 3d animation sprite's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Animation3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation3dInfo>(request)
+    }
+
+    /// Sample the 3d animation sprite's state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Animation3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Animation3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Animation3dState>(request)
+    }
+}
+
+/// The abstract `Camera2d` scene-object operations shared by its subclasses.
+pub trait Camera2dOps: Node2dOps {
+    /// Sample a 2D camera's position, zoom and rotation at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Camera2dStateOptions>,
+    ) -> Result<models::Camera2dState, Error> {
+        let options: Camera2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera2dState>(request)
+    }
+
+    /// Sample the 2d camera's anchor at a time.
+    fn anchor_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<models::Vector2, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.anchorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2d camera's color at a time.
+    fn color_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<models::Color4, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.colorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Configure the 2d camera's state and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Camera2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera2dInfo>(request)
+    }
+
+    /// Sample depth-of-field opacity and blur for a 2d camera distance.
+    fn dof_at(
+        &self,
+        options: impl Into<Camera2dDistanceOptions>,
+    ) -> Result<models::WorldDofResult, Error> {
+        let options: Camera2dDistanceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.dofAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::WorldDofResult>(request)
+    }
+
+    /// Return the 2d camera's identity, transform and projection information.
+    fn info(&self) -> Result<models::Camera2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera2dInfo>(request)
+    }
+
+    /// Select the 2d camera LOD level for a distance.
+    fn lod_at(
+        &self,
+        options: impl Into<Camera2dDistanceOptions>,
+    ) -> Result<models::LodSampleResult, Error> {
+        let options: Camera2dDistanceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.lodAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::LodSampleResult>(request)
+    }
+
+    /// Sample the 2d camera's opacity at a time.
+    fn opacity_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.opacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2d camera's position at a time.
+    fn position_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.positionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2d camera's rotation at a time.
+    fn rotation_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Update the 2d camera's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Camera2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera2dInfo>(request)
+    }
+
+    /// Sample the 2d camera's world position at a time.
+    fn world_position_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.worldPositionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2d camera's world rotation at a time.
+    fn world_rotation_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.worldRotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2d camera's zoom at a time.
+    fn zoom_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<models::Vector2, Error> {
+        let options: Camera2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera2d.zoomAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+}
+
+/// The abstract `Camera3d` scene-object operations shared by its subclasses.
+pub trait Camera3dOps: Node3dOps {
+    /// Linearize a normalized device depth value through the camera's clip planes.
+    fn linearize_z(&self, options: impl Into<Camera3dLinearizeZOptions>) -> Result<f64, Error> {
+        let options: Camera3dLinearizeZOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Camera3d.linearizeZ"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample a 3D camera's projection and view state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Camera3dStateOptions>,
+    ) -> Result<models::Camera3dState, Error> {
+        let options: Camera3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera3dState>(request)
+    }
+
+    /// Project a 3D point through the camera into screen-space x, y, depth and w.
+    fn to_screen_space(
+        &self,
+        options: impl Into<Camera3dToScreenSpaceOptions>,
+    ) -> Result<models::Vector4, Error> {
+        let options: Camera3dToScreenSpaceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Camera3d.toScreenSpace"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Vector4>(request)
+    }
+
+    /// Sample the 3d camera's anchor at a time.
+    fn anchor_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<models::Vector3, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.anchorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d camera's color at a time.
+    fn color_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<models::Color4, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.colorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Configure the 3d camera's state and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Camera3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera3dInfo>(request)
+    }
+
+    /// Sample depth-of-field opacity and blur for a 3d camera distance.
+    fn dof_at(
+        &self,
+        options: impl Into<Camera3dDistanceOptions>,
+    ) -> Result<models::WorldDofResult, Error> {
+        let options: Camera3dDistanceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.dofAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::WorldDofResult>(request)
+    }
+
+    /// Return the 3d camera's identity, transform and projection information.
+    fn info(&self) -> Result<models::Camera3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera3dInfo>(request)
+    }
+
+    /// Select the 3d camera LOD level for a distance.
+    fn lod_at(
+        &self,
+        options: impl Into<Camera3dDistanceOptions>,
+    ) -> Result<models::LodSampleResult, Error> {
+        let options: Camera3dDistanceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.lodAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::LodSampleResult>(request)
+    }
+
+    /// Sample the 3d camera's opacity at a time.
+    fn opacity_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.opacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d camera's position at a time.
+    fn position_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.positionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d camera's rotation at a time.
+    fn rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d camera's X rotation at a time.
+    fn rotation_x_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.rotationXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d camera's Y rotation at a time.
+    fn rotation_y_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.rotationYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d camera's Z rotation at a time.
+    fn rotation_z_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.rotationZAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Update the 3d camera's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Camera3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Camera3dInfo>(request)
+    }
+
+    /// Sample the 3d camera's world position at a time.
+    fn world_position_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.worldPositionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d camera's world rotation at a time.
+    fn world_rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.worldRotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d camera's depth at a time.
+    fn z_depth_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        let options: Camera3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("camera".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Camera3d.zDepthAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+}
+
 /// The abstract `Line2d` scene-object operations shared by its subclasses.
 pub trait Line2dOps: Sprite2dOps {
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    fn create(options: impl Into<Line2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Line2dCreateOptions = options.into();
-        crate::Client::line2d_create(models::Line2dCreateRequest {
-            texture_path: options.texture_path,
-            origin: options.origin.map(Some),
-            bitmap_size: options.bitmap_size.map(Some),
-            name: Some(options.name),
-        })
+    /// Configure the 2d line's state and geometry and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Line2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line2dInfo>(request)
+    }
+
+    /// Sample the 2d line's end point at a time.
+    fn end_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.endAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Return the 2d line's identity, sprite, endpoint and thickness information.
+    fn info(&self) -> Result<models::Line2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line2dInfo>(request)
+    }
+
+    /// Update the 2d line's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Line2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line2dInfo>(request)
+    }
+
+    /// Sample the 2d line's start point at a time.
+    fn start_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.startAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2d line's full sprite and line state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Line2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line2dState>(request)
+    }
+
+    /// Sample the 2d line's thickness at a time.
+    fn thickness_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line2d.thicknessAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 }
 
 /// The abstract `Line3d` scene-object operations shared by its subclasses.
 pub trait Line3dOps: Sprite3dOps {
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    fn create(options: impl Into<Line3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Line3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Line3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+    /// Configure the 3d line's state and geometry and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Line3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line3dInfo>(request)
     }
 
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    fn create_ex(options: impl Into<Line3dExCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Line3dExCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Line3d.createEx"));
-        }
-        crate::client::call::<models::Node3d>(request)
+    /// Sample the 3d line's end point at a time.
+    fn end_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.endAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Return the 3d line's identity, sprite, endpoint and thickness information.
+    fn info(&self) -> Result<models::Line3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line3dInfo>(request)
+    }
+
+    /// Update the 3d line's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Line3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line3dInfo>(request)
+    }
+
+    /// Sample the 3d line's start point at a time.
+    fn start_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.startAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d line's full sprite and line state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Line3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Line3dState>(request)
+    }
+
+    /// Sample the 3d line's thickness at a time.
+    fn thickness_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Line3d.thicknessAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 }
 
 /// The abstract `Mesh2d` scene-object operations shared by its subclasses.
 pub trait Mesh2dOps: Sprite2dOps {
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    fn create(options: impl Into<Mesh2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Mesh2dCreateOptions = options.into();
-        crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
-            name: options.name.map(Some),
-            texture_path: options.texture_path.map(Some),
-            origin: options.origin.map(Some),
-            bitmap_size: options.bitmap_size.map(Some),
-        })
+    /// Configure the 2d mesh's state and geometry and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Mesh2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh2dInfo>(request)
+    }
+
+    /// Return the 2d mesh's faces at a time.
+    fn faces_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::MeshFacesResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.facesAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::MeshFacesResult>(request)
+    }
+
+    /// Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    fn info(&self) -> Result<models::Mesh2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh2dInfo>(request)
+    }
+
+    /// Return the 2d mesh's material map at a time.
+    fn materials_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::MeshMaterialsResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.materialsAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::MeshMaterialsResult>(request)
+    }
+
+    /// Sample the 2d mesh's points at a time.
+    fn points_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.pointsAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::PointListResult>(request)
+    }
+
+    /// Flip the rotation of a 2d mesh state.
+    fn rotation_flip(
+        &self,
+        options: impl Into<Mesh2dRotationFlipOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        let options: Mesh2dRotationFlipOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Mesh2d.rotationFlip"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object2dState>(request)
+    }
+
+    /// Update the 2d mesh's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Mesh2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh2dInfo>(request)
+    }
+
+    /// Sample the 2d mesh's full sprite and mesh state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Mesh2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh2dState>(request)
+    }
+
+    /// Sample the 2d mesh's vertices at a time.
+    fn vertices_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh2d.verticesAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::PointListResult>(request)
     }
 }
 
 /// The abstract `Mesh3d` scene-object operations shared by its subclasses.
 pub trait Mesh3dOps: Sprite3dOps {
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    fn create(options: impl Into<Mesh3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Mesh3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Mesh3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+    /// Configure the 3d mesh's state and geometry and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Mesh3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh3dInfo>(request)
+    }
+
+    /// Return the 3d mesh's faces at a time.
+    fn faces_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::MeshFacesResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.facesAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::MeshFacesResult>(request)
+    }
+
+    /// Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    fn info(&self) -> Result<models::Mesh3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh3dInfo>(request)
+    }
+
+    /// Return the 3d mesh's material map at a time.
+    fn materials_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::MeshMaterialsResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.materialsAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::MeshMaterialsResult>(request)
+    }
+
+    /// Sample the 3d mesh's points at a time.
+    fn points_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.pointsAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::PointListResult>(request)
+    }
+
+    /// Flip the rotation of a 3d mesh state.
+    fn rotation_flip(
+        &self,
+        options: impl Into<Mesh3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        let options: Mesh3dRotationFlipOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Mesh3d.rotationFlip"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object3dState>(request)
+    }
+
+    /// Update the 3d mesh's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Mesh3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh3dInfo>(request)
+    }
+
+    /// Sample the 3d mesh's full sprite and mesh state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Mesh3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Mesh3dState>(request)
+    }
+
+    /// Sample the 3d mesh's vertices at a time.
+    fn vertices_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<Vec<models::Vector3>, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Mesh3d.verticesAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<Vec<models::Vector3>>(value)?)
     }
 }
 
 /// The abstract `Node2d` scene-object operations shared by its subclasses.
 pub trait Node2dOps: Object2dOps {
-    /// Create an empty 2D group node with an optional name and layer.
-    fn create(options: impl Into<Node2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Node2dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node2d.create"));
-        }
-        crate::client::call::<models::Node2d>(request)
+    /// Append an additive-blend parameter command to the 2d node.
+    fn additive(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node2dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.additive"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
     }
 
-    /// Return the 2D node subtree's keyframed time span.
-    fn time_range(
-        options: impl Into<Node2dTimeRangeOptions>,
-    ) -> Result<models::TimeRangeResult, Error> {
-        let options: Node2dTimeRangeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node2d.timeRange"));
-        }
-        crate::client::call::<models::TimeRangeResult>(request)
+    /// Append an anchor command to the 2d node.
+    fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        let options: Node2dVectorCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.anchor"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Remove all commands from the 2d node.
+    fn clear_all_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        let options: Node2dClearOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.clearAllCommands"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Clear matching commands from the 2d node.
+    fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        let options: Node2dClearOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.clearCommands"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Append a transform command to the 2d node.
+    fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        let options: Node2dCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.command"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return command statistics for the 2d node.
+    fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.commandStats"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::SpriteCommandStats>(request)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.commands"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::SpriteCommandsResult>(request)
+    }
+
+    /// Configure the 2d node's state and flags and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Node2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node2dInfo>(request)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    fn end_group(&self) -> Result<(), Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.endGroup"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node2dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.flipH"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node2dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.flipV"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        let options: Node2dBoundsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.inScreenBounds"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Return the 2d node's identity, hierarchy and transform information.
+    fn info(&self) -> Result<models::Node2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node2dInfo>(request)
+    }
+
+    /// Append a move command to the 2d node.
+    fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        let options: Node2dVectorCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.move"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.moveX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a vertical move command to the 2d node.
+    fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.moveY"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        let options: Node2dOrientationOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.orientation"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a parameter command to the 2d node.
+    fn parameter(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node2dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.parameter"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a rotation command to the 2d node.
+    fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.rotate"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node2dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scale"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        let options: Node2dVectorCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.scaleVec"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Update the 2d node's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Node2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node2dInfo>(request)
+    }
+
+    /// Set the 2d node's display name.
+    fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        let options: Node2dNameOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.setName"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Start a loop command group on the 2d node.
+    fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        let options: Node2dLoopOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.startLoopGroup"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Start a trigger command group on the 2d node.
+    fn start_trigger_group(&self, options: impl Into<Node2dTriggerOptions>) -> Result<(), Error> {
+        let options: Node2dTriggerOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.startTriggerGroup"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 2d node's transform and object state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Node2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node2dState>(request)
     }
 }
 
 /// The abstract `Node3d` scene-object operations shared by its subclasses.
 pub trait Node3dOps: Object3dOps {
-    /// Create an empty 3D group node with an optional name and layer.
-    fn create(options: impl Into<Node3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+    /// Append an additive-blend parameter command to the 3d node.
+    fn additive(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node3dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.additive"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
     }
 
-    /// Return the 3D node subtree's keyframed time span.
-    fn time_range(
-        options: impl Into<Node3dTimeRangeOptions>,
-    ) -> Result<models::TimeRangeResult, Error> {
-        let options: Node3dTimeRangeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node3d.timeRange"));
-        }
-        crate::client::call::<models::TimeRangeResult>(request)
+    /// Append an anchor command to the 3d node.
+    fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        let options: Node3dVectorCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.anchor"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Remove all commands from the 3d node.
+    fn clear_all_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        let options: Node3dClearOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.clearAllCommands"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Clear matching commands from the 3d node.
+    fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        let options: Node3dClearOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.clearCommands"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Append a transform command to the 3d node.
+    fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        let options: Node3dCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.command"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return command statistics for the 3d node.
+    fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.commandStats"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::SpriteCommandStats>(request)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.commands"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::SpriteCommandsResult>(request)
+    }
+
+    /// Configure the 3d node's state and flags and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Node3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node3dInfo>(request)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.dimensionsAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    fn end_group(&self) -> Result<(), Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.endGroup"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node3dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.flipH"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node3dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.flipV"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        let options: Node3dBoundsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.inScreenBounds"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Return the 3d node's identity, hierarchy and transform information.
+    fn info(&self) -> Result<models::Node3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node3dInfo>(request)
+    }
+
+    /// Append a move command to the 3d node.
+    fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        let options: Node3dVectorCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.move"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveX"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a vertical move command to the 3d node.
+    fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.moveY"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        let options: Node3dOrientationOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.orientation"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a parameter command to the 3d node.
+    fn parameter(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        let options: Node3dParameterCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.parameter"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a rotation command to the 3d node.
+    fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotate"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotationXAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotationYAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.rotationZAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        let options: Node3dScalarCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scale"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        let options: Node3dVectorCommandOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.scaleVec"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Update the 3d node's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Node3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node3dInfo>(request)
+    }
+
+    /// Set the 3d node's display name.
+    fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        let options: Node3dNameOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.setName"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Start a loop command group on the 3d node.
+    fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        let options: Node3dLoopOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.startLoopGroup"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Start a trigger command group on the 3d node.
+    fn start_trigger_group(&self, options: impl Into<Node3dTriggerOptions>) -> Result<(), Error> {
+        let options: Node3dTriggerOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.startTriggerGroup"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 3d node's transform and object state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Node3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Node3dState>(request)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.worldDimensionsAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.worldZDepthAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Node3d.zDepthAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 }
 
 /// The abstract `Object2d` scene-object operations shared by its subclasses.
-pub trait Object2dOps {
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        let options: Node2dAddChildOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object2d.addChild"));
-        }
-        crate::client::call::<models::Node2d>(request)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    fn add_children(options: impl Into<Node2dAddChildrenOptions>) -> Result<models::Node2d, Error> {
-        let options: Node2dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object2d.addChildren"));
-        }
-        crate::client::call::<models::Node2d>(request)
-    }
-
+pub trait Object2dOps: Sized + Serialize {
     /// Sample a 2D object node's transform, opacity and color state at a time.
-    fn state_at(options: impl Into<Object2dStateOptions>) -> Result<models::Object2dState, Error> {
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
         let options: Object2dStateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object2d.stateAt"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.stateAt"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::Object2dState>(request)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    fn add_child(&self, options: impl Into<Object2dAddChildOptions>) -> Result<Object2d, Error> {
+        let options: Object2dAddChildOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.addChild"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Object2d::new(value))
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        let options: Object2dAddChildrenOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.addChildren"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Object2d::new(value))
+    }
+
+    /// Sample the 2D object's local anchor at a time.
+    fn anchor_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.anchorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        let options: Object2dColorOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.color"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 2D object's color at a time.
+    fn color_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<models::Color4, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.colorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        let options: Object2dColorOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.colorHsb"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.colorHsbAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Configure the 2D object's state, flags and children and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Object2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object2dInfo>(request)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        let options: Object2dFadeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.fade"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return the 2D object's identity, hierarchy and configuration information.
+    fn info(&self) -> Result<models::Object2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object2dInfo>(request)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.isActive"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Sample the 2D object's opacity at a time.
+    fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.opacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        let options: ParentOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("child".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.parent"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::OptionalObject2dResult>(request)
+    }
+
+    /// Sample the 2D object's local position at a time.
+    fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.positionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        let options: Object2dRemoveChildOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.removeChild"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Object2d::new(value))
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        let options: Object2dRemoveChildrenOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.removeChildren"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Object2d::new(value))
+    }
+
+    /// Sample the 2D object's local rotation at a time.
+    fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's local scale at a time.
+    fn scale_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.scaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        let options: Object2dExcludeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.setExclude"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Update the 2D object's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Object2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object2dInfo>(request)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.timeRange"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::TimeRangeResult>(request)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.worldAnchorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2D object's world color at a time.
+    fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.worldColorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Sample the 2D object's world opacity at a time.
+    fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.worldOpacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's world position at a time.
+    fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.worldPositionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2D object's world rotation at a time.
+    fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.worldRotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D object's world scale at a time.
+    fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.worldScaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
     }
 }
 
 /// The abstract `Object3d` scene-object operations shared by its subclasses.
-pub trait Object3dOps {
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dAddChildOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.addChild"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    fn add_children(options: impl Into<Node3dAddChildrenOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.addChildren"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        let options: ParseBytesOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.parseGltf"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        let options: ParseObjOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.parseObj"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        let options: ParseBytesOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.parseStl"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        let options: Object3dRotationFlipOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.rotationFlip"));
-        }
-        crate::client::call::<models::Object3dState>(request)
-    }
-
+pub trait Object3dOps: Sized + Serialize {
     /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    fn state_at(options: impl Into<Object3dStateOptions>) -> Result<models::Object3dState, Error> {
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
         let options: Object3dStateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.stateAt"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.stateAt"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::Object3dState>(request)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    fn add_child(&self, options: impl Into<Object3dAddChildOptions>) -> Result<Object3d, Error> {
+        let options: Object3dAddChildOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.addChild"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object3d>(request)?;
+        Ok(Object3d::new(value))
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        let options: Object3dAddChildrenOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.addChildren"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object3d>(request)?;
+        Ok(Object3d::new(value))
+    }
+
+    /// Sample the 2D (3D) object's local anchor at a time.
+    fn anchor_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.anchorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        let options: Object3dColorOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.color"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 2D (3D) object's color at a time.
+    fn color_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<models::Color4, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.colorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        let options: Object3dColorOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.colorHsb"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.colorHsbAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Configure the 2D (3D) object's state, flags and children and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Object3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object3dInfo>(request)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        let options: Object3dFadeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.fade"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return the 2D (3D) object's identity, hierarchy and configuration information.
+    fn info(&self) -> Result<models::Object3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object3dInfo>(request)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.isActive"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's opacity at a time.
+    fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.opacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        let options: ParentOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("child3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.parent"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::OptionalObject3dResult>(request)
+    }
+
+    /// Sample the 2D (3D) object's local position at a time.
+    fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.positionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        let options: Object3dRemoveChildOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.removeChild"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object3d>(request)?;
+        Ok(Object3d::new(value))
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        let options: Object3dRemoveChildrenOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.removeChildren"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object3d>(request)?;
+        Ok(Object3d::new(value))
+    }
+
+    /// Sample the 2D (3D) object's local rotation at a time.
+    fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's local scale at a time.
+    fn scale_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.scaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        let options: Object3dExcludeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.setExclude"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Update the 2D (3D) object's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Object3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Object3dInfo>(request)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.timeRange"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::TimeRangeResult>(request)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.worldAnchorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's world color at a time.
+    fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.worldColorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's world opacity at a time.
+    fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.worldOpacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's world position at a time.
+    fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.worldPositionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's world rotation at a time.
+    fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.worldRotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2D (3D) object's world scale at a time.
+    fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.worldScaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+}
+
+/// The abstract `Scene2d` scene-object operations shared by its subclasses.
+pub trait Scene2dOps: Object2dOps {
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    fn add_timeline(
+        &self,
+        options: impl Into<Scene2dAddTimelineOptions>,
+    ) -> Result<Scene2d, Error> {
+        let options: Scene2dAddTimelineOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.addTimeline"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Scene2d>(request)?;
+        Ok(Scene2d::new(value))
+    }
+
+    /// Sample the 2d scene's color at a time.
+    fn color_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<models::Color4, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.colorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Configure the 2d scene's state and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Scene2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene2dInfo>(request)
+    }
+
+    /// Create an animation object in the 2d scene.
+    fn create_animation(
+        &self,
+        options: impl Into<Sprite2dCreateOptions>,
+    ) -> Result<Animation2d, Error> {
+        let options: Sprite2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createAnimation"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Animation2d::new(value))
+    }
+
+    /// Create a 2D camera value for the 2d scene.
+    fn create_camera2d(
+        &self,
+        options: impl Into<SceneCameraCreateOptions>,
+    ) -> Result<Camera2d, Error> {
+        let options: SceneCameraCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createCamera2d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera2d>(request)?;
+        Ok(Camera2d::new(value))
+    }
+
+    /// Create a 3D camera value for the 2d scene.
+    fn create_camera3d(
+        &self,
+        options: impl Into<SceneCamera3dCreateOptions>,
+    ) -> Result<Camera3d, Error> {
+        let options: SceneCamera3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createCamera3d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera3d>(request)?;
+        Ok(Camera3d::new(value))
+    }
+
+    /// Create a line object in the 2d scene.
+    fn create_line(&self, options: impl Into<Line2dCreateOptions>) -> Result<Line2d, Error> {
+        let options: Line2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createLine"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Line2d::new(value))
+    }
+
+    /// Create a mesh object in the 2d scene.
+    fn create_mesh(&self, options: impl Into<Mesh2dCreateOptions>) -> Result<Mesh2d, Error> {
+        let options: Mesh2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createMesh"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Mesh2d::new(value))
+    }
+
+    /// Create a group node in the 2d scene.
+    fn create_node(&self, options: impl Into<Node2dCreateOptions>) -> Result<Node2d, Error> {
+        let options: Node2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createNode"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
+    /// Create a sprite object in the 2d scene.
+    fn create_sprite(&self, options: impl Into<Sprite2dCreateOptions>) -> Result<Sprite2d, Error> {
+        let options: Sprite2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createSprite"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Sprite2d::new(value))
+    }
+
+    /// Create a triangle object in the 2d scene.
+    fn create_triangle(
+        &self,
+        options: impl Into<Triangle2dCreateOptions>,
+    ) -> Result<Triangle2d, Error> {
+        let options: Triangle2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene2d.createTriangle"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Triangle2d::new(value))
+    }
+
+    /// Find an animation node in the 2d scene by index or name.
+    fn get_animation(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Animation2d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getAnimation"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Animation2d::new(value))
+    }
+
+    /// Find a camera attached to the 2d scene by index or name.
+    fn get_camera(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<serde_json::Value, Error> {
+        let options: SceneCameraLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getCamera"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<serde_json::Value>(request)
+    }
+
+    /// Find a 2D camera attached to the 2d scene by index or name.
+    fn get_camera2d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera2d, Error> {
+        let options: SceneCameraLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getCamera2d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera2d>(request)?;
+        Ok(Camera2d::new(value))
+    }
+
+    /// Find a 3D camera attached to the 2d scene by index or name.
+    fn get_camera3d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera3d, Error> {
+        let options: SceneCameraLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getCamera3d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera3d>(request)?;
+        Ok(Camera3d::new(value))
+    }
+
+    /// Find a line node in the 2d scene by index or name.
+    fn get_line(&self, options: impl Into<RuntimeObjectLookupOptions>) -> Result<Line2d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getLine"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Line2d::new(value))
+    }
+
+    /// Find a mesh node in the 2d scene by index or name.
+    fn get_mesh(&self, options: impl Into<RuntimeObjectLookupOptions>) -> Result<Mesh2d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getMesh"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Mesh2d::new(value))
+    }
+
+    /// Find a node in the 2d scene by index or name.
+    fn get_node(&self, options: impl Into<RuntimeObjectLookupOptions>) -> Result<Node2d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getNode"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
+    /// Find a sprite node in the 2d scene by index or name.
+    fn get_sprite(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Sprite2d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getSprite"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Sprite2d::new(value))
+    }
+
+    /// Find a triangle node in the 2d scene by index or name.
+    fn get_triangle(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Triangle2d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.getTriangle"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Object2d>(request)?;
+        Ok(Triangle2d::new(value))
+    }
+
+    /// Return the 2d scene's identity, root, timeline and bake information.
+    fn info(&self) -> Result<models::Scene2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene2dInfo>(request)
+    }
+
+    /// Sample the 2d scene's opacity at a time.
+    fn opacity_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.opacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2d scene's position at a time.
+    fn position_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.positionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2d scene's rotation at a time.
+    fn rotation_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2d scene's scale at a time.
+    fn scale_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<models::Vector2, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.scaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Update the 2d scene's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Scene2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene2dInfo>(request)
+    }
+
+    /// Sample the 2d scene's state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Scene2dState, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene2dState>(request)
+    }
+
+    /// Sample the 2d scene's world color at a time.
+    fn world_color_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.worldColorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Sample the 2d scene's world opacity at a time.
+    fn world_opacity_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.worldOpacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2d scene's world position at a time.
+    fn world_position_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.worldPositionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+
+    /// Sample the 2d scene's world rotation at a time.
+    fn world_rotation_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.worldRotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 2d scene's world scale at a time.
+    fn world_scale_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        let options: Scene2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene2d.worldScaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector2>(value)?)
+    }
+}
+
+/// The abstract `Scene3d` scene-object operations shared by its subclasses.
+pub trait Scene3dOps: Object3dOps {
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    fn add_timeline(
+        &self,
+        options: impl Into<Scene3dAddTimelineOptions>,
+    ) -> Result<Scene3d, Error> {
+        let options: Scene3dAddTimelineOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.addTimeline"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Scene3d>(request)?;
+        Ok(Scene3d::new(value))
+    }
+
+    /// Sample the 3d scene's color at a time.
+    fn color_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<models::Color4, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.colorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Configure the 3d scene's state and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Scene3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene3dInfo>(request)
+    }
+
+    /// Create an animation object in the 3d scene.
+    fn create_animation(
+        &self,
+        options: impl Into<Sprite3dCreateOptions>,
+    ) -> Result<Animation3d, Error> {
+        let options: Sprite3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createAnimation"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Animation3d::new(value))
+    }
+
+    /// Create a 2D camera value for the 3d scene.
+    fn create_camera2d(
+        &self,
+        options: impl Into<SceneCameraCreateOptions>,
+    ) -> Result<Camera2d, Error> {
+        let options: SceneCameraCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createCamera2d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera2d>(request)?;
+        Ok(Camera2d::new(value))
+    }
+
+    /// Create a 3D camera value for the 3d scene.
+    fn create_camera3d(
+        &self,
+        options: impl Into<SceneCamera3dCreateOptions>,
+    ) -> Result<Camera3d, Error> {
+        let options: SceneCamera3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createCamera3d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera3d>(request)?;
+        Ok(Camera3d::new(value))
+    }
+
+    /// Create a line object in the 3d scene.
+    fn create_line(&self, options: impl Into<Line3dCreateOptions>) -> Result<Line3d, Error> {
+        let options: Line3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createLine"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Line3d::new(value))
+    }
+
+    /// Create a mesh object in the 3d scene.
+    fn create_mesh(&self, options: impl Into<Mesh3dCreateOptions>) -> Result<Mesh3d, Error> {
+        let options: Mesh3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createMesh"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Mesh3d::new(value))
+    }
+
+    /// Create a group node in the 3d scene.
+    fn create_node(&self, options: impl Into<Node3dCreateOptions>) -> Result<Node3d, Error> {
+        let options: Node3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createNode"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
+    /// Create a sprite object in the 3d scene.
+    fn create_sprite(&self, options: impl Into<Sprite3dCreateOptions>) -> Result<Sprite3d, Error> {
+        let options: Sprite3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createSprite"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Sprite3d::new(value))
+    }
+
+    /// Create a triangle object in the 3d scene.
+    fn create_triangle(
+        &self,
+        options: impl Into<Triangle3dCreateOptions>,
+    ) -> Result<Triangle3d, Error> {
+        let options: Triangle3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Scene3d.createTriangle"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Triangle3d::new(value))
+    }
+
+    /// Find an animation node in the 3d scene by index or name.
+    fn get_animation(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Animation3d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getAnimation"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Animation3d::new(value))
+    }
+
+    /// Find a camera attached to the 3d scene by index or name.
+    fn get_camera(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<serde_json::Value, Error> {
+        let options: SceneCameraLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getCamera"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<serde_json::Value>(request)
+    }
+
+    /// Find a 2D camera attached to the 3d scene by index or name.
+    fn get_camera2d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera2d, Error> {
+        let options: SceneCameraLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getCamera2d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera2d>(request)?;
+        Ok(Camera2d::new(value))
+    }
+
+    /// Find a 3D camera attached to the 3d scene by index or name.
+    fn get_camera3d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera3d, Error> {
+        let options: SceneCameraLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getCamera3d"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Camera3d>(request)?;
+        Ok(Camera3d::new(value))
+    }
+
+    /// Find a line node in the 3d scene by index or name.
+    fn get_line(&self, options: impl Into<RuntimeObjectLookupOptions>) -> Result<Line3d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getLine"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Line3d::new(value))
+    }
+
+    /// Find a mesh node in the 3d scene by index or name.
+    fn get_mesh(&self, options: impl Into<RuntimeObjectLookupOptions>) -> Result<Mesh3d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getMesh"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Mesh3d::new(value))
+    }
+
+    /// Find a node in the 3d scene by index or name.
+    fn get_node(&self, options: impl Into<RuntimeObjectLookupOptions>) -> Result<Node3d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getNode"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
+    /// Find a sprite node in the 3d scene by index or name.
+    fn get_sprite(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Sprite3d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getSprite"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Sprite3d::new(value))
+    }
+
+    /// Find a triangle node in the 3d scene by index or name.
+    fn get_triangle(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Triangle3d, Error> {
+        let options: RuntimeObjectLookupOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene3d".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.getTriangle"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Triangle3d::new(value))
+    }
+
+    /// Return the 3d scene's identity, root, timeline and bake information.
+    fn info(&self) -> Result<models::Scene3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene3dInfo>(request)
+    }
+
+    /// Sample the 3d scene's opacity at a time.
+    fn opacity_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.opacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d scene's position at a time.
+    fn position_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.positionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d scene's rotation at a time.
+    fn rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.rotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d scene's scale at a time.
+    fn scale_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<models::Vector3, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.scaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Update the 3d scene's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Scene3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene3dInfo>(request)
+    }
+
+    /// Sample the 3d scene's state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Scene3dState, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Scene3dState>(request)
+    }
+
+    /// Sample the 3d scene's world color at a time.
+    fn world_color_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Color4, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.worldColorAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Color4>(value)?)
+    }
+
+    /// Sample the 3d scene's world opacity at a time.
+    fn world_opacity_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.worldOpacityAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d scene's world position at a time.
+    fn world_position_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.worldPositionAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
+    }
+
+    /// Sample the 3d scene's world rotation at a time.
+    fn world_rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.worldRotationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Sample the 3d scene's world scale at a time.
+    fn world_scale_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        let options: Scene3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("scene".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Scene3d.worldScaleAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<models::Vector3>(value)?)
     }
 }
 
 /// The abstract `Sprite2d` scene-object operations shared by its subclasses.
-pub trait Sprite2dOps: Object2dOps {}
+pub trait Sprite2dOps: Node2dOps {
+    /// Apply an additive-blend command to the 2d sprite.
+    fn additive(&self, options: impl Into<Object2dAdditiveOptions>) -> Result<(), Error> {
+        let options: Object2dAdditiveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.additive"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return whether the 2d sprite is additive at a time.
+    fn additive_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.additiveAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Configure the 2d sprite's state and flags and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Sprite2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite2dInfo>(request)
+    }
+
+    /// Return the 2d sprite's depth-of-field fallback information at a time.
+    fn dof_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.dofAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::DofSpriteInfo>(request)
+    }
+
+    /// Return the 2d sprite's identity, transform, texture and fallback information.
+    fn info(&self) -> Result<models::Sprite2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite2dInfo>(request)
+    }
+
+    /// Return the 2d sprite's level-of-detail fallback information at a time.
+    fn lod_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.lodAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::LodSpriteInfo>(request)
+    }
+
+    /// Update the 2d sprite's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Sprite2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite2dInfo>(request)
+    }
+
+    /// Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Sprite2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite2dState>(request)
+    }
+
+    /// Return the 2d sprite's active texture path at a time.
+    fn texture_path_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<String, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.texturePathAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Write the 2d sprite as .osb text.
+    fn write_osb(&self, options: impl Into<Object2dWriteOsbOptions>) -> Result<String, Error> {
+        let options: Object2dWriteOsbOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite2d.writeOsb"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+}
 
 /// The abstract `Sprite3d` scene-object operations shared by its subclasses.
-pub trait Sprite3dOps: Object3dOps {}
+pub trait Sprite3dOps: Node3dOps {
+    /// Apply an additive-blend command to the 3d sprite.
+    fn additive(&self, options: impl Into<Object3dAdditiveOptions>) -> Result<(), Error> {
+        let options: Object3dAdditiveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.additive"));
+        let request = serde_json::Value::Object(request);
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return whether the 3d sprite is additive at a time.
+    fn additive_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.additiveAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Configure the 3d sprite's state and flags and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Sprite3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite3dInfo>(request)
+    }
+
+    /// Return the 3d sprite's depth-of-field fallback information at a time.
+    fn dof_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.dofAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::DofSpriteInfo>(request)
+    }
+
+    /// Return the 3d sprite's identity, transform, texture and fallback information.
+    fn info(&self) -> Result<models::Sprite3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite3dInfo>(request)
+    }
+
+    /// Return the 3d sprite's level-of-detail fallback information at a time.
+    fn lod_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.lodAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::LodSpriteInfo>(request)
+    }
+
+    /// Update the 3d sprite's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Sprite3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite3dInfo>(request)
+    }
+
+    /// Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Sprite3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Sprite3dState>(request)
+    }
+
+    /// Return the 3d sprite's active texture path at a time.
+    fn texture_path_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<String, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.texturePathAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Write the 3d sprite as .osb text.
+    fn write_osb(&self, options: impl Into<Object3dWriteOsbOptions>) -> Result<String, Error> {
+        let options: Object3dWriteOsbOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Sprite3d.writeOsb"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+}
 
 /// The abstract `Triangle2d` scene-object operations shared by its subclasses.
 pub trait Triangle2dOps: Sprite2dOps {
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    fn create(options: impl Into<Triangle2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Triangle2dCreateOptions = options.into();
-        crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
-            texture_path: options.texture_path,
-            origin: options.origin.map(Some),
-            bitmap_size: options.bitmap_size.map(Some),
-            name: Some(options.name),
-        })
+    /// Configure the 2d triangle's state and geometry and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Triangle2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle2d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle2dInfo>(request)
+    }
+
+    /// Return the 2d triangle's identity, sprite, points and bitmap-size information.
+    fn info(&self) -> Result<models::Triangle2dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle2d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle2dInfo>(request)
+    }
+
+    /// Sample the 2d triangle's points at a time.
+    fn points_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        let options: Object2dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle2d.pointsAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::PointListResult>(request)
+    }
+
+    /// Update the 2d triangle's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Triangle2dInfo, Error> {
+        let options: Object2dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle2d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle2dInfo>(request)
+    }
+
+    /// Sample the 2d triangle's full sprite and triangle state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Triangle2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle2d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle2dState>(request)
     }
 }
 
 /// The abstract `Triangle3d` scene-object operations shared by its subclasses.
 pub trait Triangle3dOps: Sprite3dOps {
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    fn create(options: impl Into<Triangle3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Triangle3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Triangle3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+    /// Configure the 3d triangle's state and geometry and return its information.
+    fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Triangle3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle3d.configure"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle3dInfo>(request)
+    }
+
+    /// Return the 3d triangle's identity, sprite, points and bitmap-size information.
+    fn info(&self) -> Result<models::Triangle3dInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle3d.info"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle3dInfo>(request)
+    }
+
+    /// Sample the 3d triangle's points at a time.
+    fn points_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        let options: Object3dTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle3d.pointsAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::PointListResult>(request)
+    }
+
+    /// Update the 3d triangle's initial state and return its information.
+    fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Triangle3dInfo, Error> {
+        let options: Object3dConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle3d.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle3dInfo>(request)
+    }
+
+    /// Sample the 3d triangle's full sprite and triangle state at a time.
+    fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Triangle3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("node".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Triangle3d.stateAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Triangle3dState>(request)
     }
 }
 
-/// The stateless osb_client `Beatmap` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Beatmap;
+/// The osb_client `Animation2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Animation2d {
+    value: models::Object2d,
+}
+
+impl Animation2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object2d {
+        self.value
+    }
+
+    /// Return the 2d animation's active frame index at a time.
+    pub fn animation_frame_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        <Self as Animation2dOps>::animation_frame_at(self, options)
+    }
+
+    /// Return the 2d animation's active frame texture path at a time.
+    pub fn animation_frame_texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::OptionalStringResult, Error> {
+        <Self as Animation2dOps>::animation_frame_texture_path_at(self, options)
+    }
+
+    /// Configure the 2d animation sprite's state and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Animation2dInfo, Error> {
+        <Self as Animation2dOps>::configure(self, options)
+    }
+
+    /// Return the effective end time of the 2d animation sprite.
+    pub fn end_time(&self) -> Result<f64, Error> {
+        <Self as Animation2dOps>::end_time(self)
+    }
+
+    /// Return the 2d animation frame active at a time.
+    pub fn frame_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        <Self as Animation2dOps>::frame_at(self, options)
+    }
+
+    /// Return the 2d animation sprite's identity, animation and frame information.
+    pub fn info(&self) -> Result<models::Animation2dInfo, Error> {
+        <Self as Animation2dOps>::info(self)
+    }
+
+    /// Return one 2d animation loop duration in milliseconds.
+    pub fn loop_duration(&self) -> Result<f64, Error> {
+        <Self as Animation2dOps>::loop_duration(self)
+    }
+
+    /// Update the 2d animation sprite's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Animation2dInfo, Error> {
+        <Self as Animation2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d animation sprite's state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Animation2dState, Error> {
+        <Self as Animation2dOps>::state_at(self, options)
+    }
+
+    /// Return the 2d animation frame texture path active at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite2dOps>::texture_path_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 2d sprite.
+    pub fn additive(&self, options: impl Into<Object2dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite2dOps>::additive(self, options)
+    }
+
+    /// Return whether the 2d sprite is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite2dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 2d sprite's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Return the 2d sprite's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite2dOps>::dof_at(self, options)
+    }
+
+    /// Return the 2d sprite's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite2dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 2d sprite's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 2d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object2dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite2dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Object2d> for Animation2d {
+    fn from(value: models::Object2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Animation2d> for models::Object2d {
+    fn from(value: Animation2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Animation2d {}
+impl Node2dOps for Animation2d {}
+impl Sprite2dOps for Animation2d {}
+impl Animation2dOps for Animation2d {}
+
+/// The osb_client `Animation3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Animation3d {
+    value: models::Node3d,
+}
+
+impl Animation3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node3d {
+        self.value
+    }
+
+    /// Return the 3d animation's active frame index at a time.
+    pub fn animation_frame_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        <Self as Animation3dOps>::animation_frame_at(self, options)
+    }
+
+    /// Return the 3d animation's active frame texture path at a time.
+    pub fn animation_frame_texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::OptionalStringResult, Error> {
+        <Self as Animation3dOps>::animation_frame_texture_path_at(self, options)
+    }
+
+    /// Configure the 3d animation sprite's state and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Animation3dInfo, Error> {
+        <Self as Animation3dOps>::configure(self, options)
+    }
+
+    /// Return the effective end time of the 3d animation sprite.
+    pub fn end_time(&self) -> Result<f64, Error> {
+        <Self as Animation3dOps>::end_time(self)
+    }
+
+    /// Return the 3d animation frame active at a time.
+    pub fn frame_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::IntResult, Error> {
+        <Self as Animation3dOps>::frame_at(self, options)
+    }
+
+    /// Return the 3d animation sprite's identity, animation and frame information.
+    pub fn info(&self) -> Result<models::Animation3dInfo, Error> {
+        <Self as Animation3dOps>::info(self)
+    }
+
+    /// Return one 3d animation loop duration in milliseconds.
+    pub fn loop_duration(&self) -> Result<f64, Error> {
+        <Self as Animation3dOps>::loop_duration(self)
+    }
+
+    /// Update the 3d animation sprite's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Animation3dInfo, Error> {
+        <Self as Animation3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d animation sprite's state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Animation3dState, Error> {
+        <Self as Animation3dOps>::state_at(self, options)
+    }
+
+    /// Return the 3d animation frame texture path active at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite3dOps>::texture_path_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 3d sprite.
+    pub fn additive(&self, options: impl Into<Object3dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite3dOps>::additive(self, options)
+    }
+
+    /// Return whether the 3d sprite is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite3dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3d sprite's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Return the 3d sprite's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite3dOps>::dof_at(self, options)
+    }
+
+    /// Return the 3d sprite's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite3dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 3d sprite's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 3d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object3dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite3dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Node3d> for Animation3d {
+    fn from(value: models::Node3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Animation3d> for models::Node3d {
+    fn from(value: Animation3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Animation3d {}
+impl Node3dOps for Animation3d {}
+impl Sprite3dOps for Animation3d {}
+impl Animation3dOps for Animation3d {}
+
+/// The osb_client `Beatmap` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Beatmap {
+    value: models::Beatmap,
+}
 
 impl Beatmap {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Beatmap) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Beatmap {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Beatmap {
+        self.value
+    }
+
     /// Return the beat duration in milliseconds from the timing point active at a time.
-    pub fn beat_duration_at(options: impl Into<BeatmapTimeOptions>) -> Result<f64, Error> {
+    pub fn beat_duration_at(&self, options: impl Into<BeatmapTimeOptions>) -> Result<f64, Error> {
         let options: BeatmapTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.beatDurationAt"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.beatDurationAt"));
+        let request = serde_json::Value::Object(request);
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
             .get("value")
@@ -11281,12 +18412,15 @@ impl Beatmap {
     }
 
     /// Return the beats per minute from the timing point active at a time.
-    pub fn bpm_at(options: impl Into<BeatmapTimeOptions>) -> Result<f64, Error> {
+    pub fn bpm_at(&self, options: impl Into<BeatmapTimeOptions>) -> Result<f64, Error> {
         let options: BeatmapTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.bpmAt"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.bpmAt"));
+        let request = serde_json::Value::Object(request);
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
             .get("value")
@@ -11297,35 +18431,41 @@ impl Beatmap {
 
     /// Return the control point active at a time, or no result when none applies.
     pub fn control_point_at(
+        &self,
         options: impl Into<BeatmapTimeOptions>,
     ) -> Result<models::OptionalControlPointResult, Error> {
         let options: BeatmapTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.controlPointAt"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.controlPointAt"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::OptionalControlPointResult>(request)
     }
 
     /// Return every timing and inherited control point in playback order.
-    pub fn control_points(
-        options: impl Into<BeatmapValueOptions>,
-    ) -> Result<models::ControlPointsResult, Error> {
-        let options: BeatmapValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.controlPoints"));
-        }
+    pub fn control_points(&self) -> Result<models::ControlPointsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.controlPoints"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::ControlPointsResult>(request)
     }
 
     /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
-    pub fn difficulty_range(options: impl Into<DifficultyRangeOptions>) -> Result<f64, Error> {
+    pub fn difficulty_range(
+        &self,
+        options: impl Into<DifficultyRangeOptions>,
+    ) -> Result<f64, Error> {
         let options: DifficultyRangeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.difficultyRange"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Beatmap.difficultyRange"));
+        let request = serde_json::Value::Object(request);
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
             .get("value")
@@ -11335,12 +18475,11 @@ impl Beatmap {
     }
 
     /// Return the number of hit objects in the beatmap.
-    pub fn hit_object_count(options: impl Into<BeatmapValueOptions>) -> Result<f64, Error> {
-        let options: BeatmapValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.hitObjectCount"));
-        }
+    pub fn hit_object_count(&self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.hitObjectCount"));
+        let request = serde_json::Value::Object(request);
         let value = crate::client::call::<serde_json::Value>(request)?;
         let value = value
             .get("value")
@@ -11350,153 +18489,6480 @@ impl Beatmap {
     }
 
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
-    pub fn hit_objects(
-        options: impl Into<BeatmapValueOptions>,
-    ) -> Result<models::HitObjectsResult, Error> {
-        let options: BeatmapValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.hitObjects"));
-        }
+    pub fn hit_objects(&self) -> Result<models::HitObjectsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.hitObjects"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::HitObjectsResult>(request)
     }
 
     /// Return the beatmap's metadata, timing points and hit objects.
-    pub fn info(options: impl Into<BeatmapValueOptions>) -> Result<models::Beatmap, Error> {
-        let options: BeatmapValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.info"));
-        }
-        crate::client::call::<models::Beatmap>(request)
+    pub fn info(&self) -> Result<Beatmap, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.info"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Beatmap>(request)?;
+        Ok(Beatmap::new(value))
     }
 
     /// Return the red (uninherited) timing point active at a time.
     pub fn timing_point_at(
+        &self,
         options: impl Into<BeatmapTimeOptions>,
-    ) -> Result<models::ControlPoint, Error> {
+    ) -> Result<ControlPoint, Error> {
         let options: BeatmapTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.timingPointAt"));
-        }
-        crate::client::call::<models::ControlPoint>(request)
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.timingPointAt"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::ControlPoint>(request)?;
+        Ok(ControlPoint::new(value))
     }
 
     /// Return all red timing points in the beatmap.
-    pub fn timing_points(
-        options: impl Into<BeatmapValueOptions>,
-    ) -> Result<models::TimingPointsResult, Error> {
-        let options: BeatmapValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.timingPoints"));
-        }
+    pub fn timing_points(&self) -> Result<models::TimingPointsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.timingPoints"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::TimingPointsResult>(request)
     }
 
     /// Generate snap ticks across a time range using the beatmap's timing points.
     pub fn timing_ticks(
+        &self,
         options: impl Into<TimingTickOptions>,
     ) -> Result<models::TimingTicksResult, Error> {
         let options: TimingTickOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Beatmap.timingTicks"));
-        }
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.timingTicks"));
+        let request = serde_json::Value::Object(request);
         crate::client::call::<models::TimingTicksResult>(request)
+    }
+
+    /// Update the beatmap runtime value's metadata fields and return it.
+    pub fn configure(&self, options: impl Into<BeatmapConfigureOptions>) -> Result<Beatmap, Error> {
+        let options: BeatmapConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("beatmap".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Beatmap.configure"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Beatmap>(request)?;
+        Ok(Beatmap::new(value))
     }
 }
 
-/// The stateless osb_client `Camera2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Camera2d;
+impl From<models::Beatmap> for Beatmap {
+    fn from(value: models::Beatmap) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Beatmap> for models::Beatmap {
+    fn from(value: Beatmap) -> Self {
+        value.into_value()
+    }
+}
+
+/// The osb_client `Camera2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Camera2d {
+    value: models::Camera2d,
+}
 
 impl Camera2d {
-    /// Create an empty 2D camera value to add to a world.
-    pub fn create() -> Result<models::Camera2d, Error> {
-        let request = json!({ "op": "Camera2d.create" });
-        crate::client::call::<models::Camera2d>(request)
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Camera2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Camera2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Camera2d {
+        self.value
     }
 
     /// Sample a 2D camera's position, zoom and rotation at a time.
     pub fn state_at(
+        &self,
         options: impl Into<Camera2dStateOptions>,
     ) -> Result<models::Camera2dState, Error> {
-        let options: Camera2dStateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Camera2d.stateAt"));
-        }
-        crate::client::call::<models::Camera2dState>(request)
+        <Self as Camera2dOps>::state_at(self, options)
+    }
+
+    /// Sample the 2d camera's anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Camera2dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 2d camera's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Camera2dOps>::color_at(self, options)
+    }
+
+    /// Configure the 2d camera's state and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Camera2dInfo, Error> {
+        <Self as Camera2dOps>::configure(self, options)
+    }
+
+    /// Sample depth-of-field opacity and blur for a 2d camera distance.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Camera2dDistanceOptions>,
+    ) -> Result<models::WorldDofResult, Error> {
+        <Self as Camera2dOps>::dof_at(self, options)
+    }
+
+    /// Return the 2d camera's identity, transform and projection information.
+    pub fn info(&self) -> Result<models::Camera2dInfo, Error> {
+        <Self as Camera2dOps>::info(self)
+    }
+
+    /// Select the 2d camera LOD level for a distance.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Camera2dDistanceOptions>,
+    ) -> Result<models::LodSampleResult, Error> {
+        <Self as Camera2dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 2d camera's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d camera's position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Camera2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d camera's rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera2dOps>::rotation_at(self, options)
+    }
+
+    /// Update the 2d camera's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Camera2dInfo, Error> {
+        <Self as Camera2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d camera's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Camera2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d camera's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Camera2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d camera's zoom at a time.
+    pub fn zoom_at(
+        &self,
+        options: impl Into<Camera2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Camera2dOps>::zoom_at(self, options)
+    }
+
+    /// Append an additive-blend parameter command to the 2d node.
+    pub fn additive(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::additive(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Sample the 2d node's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 2d node's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d node's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+
+    /// Sample the 2D object's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
     }
 }
 
-/// The stateless osb_client `Camera3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Camera3d;
+impl From<models::Camera2d> for Camera2d {
+    fn from(value: models::Camera2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Camera2d> for models::Camera2d {
+    fn from(value: Camera2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Camera2d {}
+impl Node2dOps for Camera2d {}
+impl Camera2dOps for Camera2d {}
+
+/// The osb_client `Camera3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Camera3d {
+    value: models::Camera3d,
+}
 
 impl Camera3d {
-    /// Create an empty 3D camera value of the requested kind.
-    pub fn create(options: impl Into<Camera3dCreateOptions>) -> Result<models::Camera3d, Error> {
-        let options: Camera3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Camera3d.create"));
-        }
-        crate::client::call::<models::Camera3d>(request)
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Camera3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Camera3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Camera3d {
+        self.value
     }
 
     /// Linearize a normalized device depth value through the camera's clip planes.
-    pub fn linearize_z(options: impl Into<Camera3dLinearizeZOptions>) -> Result<f64, Error> {
-        let options: Camera3dLinearizeZOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Camera3d.linearizeZ"));
-        }
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Evaluate the camera's near/far distance fade opacity at a depth.
-    pub fn opacity_at(options: impl Into<Camera3dOpacityAtOptions>) -> Result<f64, Error> {
-        let options: Camera3dOpacityAtOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Camera3d.opacityAt"));
-        }
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
+    pub fn linearize_z(&self, options: impl Into<Camera3dLinearizeZOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::linearize_z(self, options)
     }
 
     /// Sample a 3D camera's projection and view state at a time.
     pub fn state_at(
+        &self,
         options: impl Into<Camera3dStateOptions>,
     ) -> Result<models::Camera3dState, Error> {
-        let options: Camera3dStateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Camera3d.stateAt"));
-        }
-        crate::client::call::<models::Camera3dState>(request)
+        <Self as Camera3dOps>::state_at(self, options)
     }
 
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
     pub fn to_screen_space(
+        &self,
         options: impl Into<Camera3dToScreenSpaceOptions>,
     ) -> Result<models::Vector4, Error> {
-        let options: Camera3dToScreenSpaceOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Camera3d.toScreenSpace"));
-        }
-        crate::client::call::<models::Vector4>(request)
+        <Self as Camera3dOps>::to_screen_space(self, options)
+    }
+
+    /// Sample the 3d camera's anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Camera3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3d camera's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Camera3dOps>::color_at(self, options)
+    }
+
+    /// Configure the 3d camera's state and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Camera3dInfo, Error> {
+        <Self as Camera3dOps>::configure(self, options)
+    }
+
+    /// Sample depth-of-field opacity and blur for a 3d camera distance.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Camera3dDistanceOptions>,
+    ) -> Result<models::WorldDofResult, Error> {
+        <Self as Camera3dOps>::dof_at(self, options)
+    }
+
+    /// Return the 3d camera's identity, transform and projection information.
+    pub fn info(&self) -> Result<models::Camera3dInfo, Error> {
+        <Self as Camera3dOps>::info(self)
+    }
+
+    /// Select the 3d camera LOD level for a distance.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Camera3dDistanceOptions>,
+    ) -> Result<models::LodSampleResult, Error> {
+        <Self as Camera3dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 3d camera's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d camera's position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Camera3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d camera's rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d camera's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d camera's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d camera's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Update the 3d camera's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Camera3dInfo, Error> {
+        <Self as Camera3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d camera's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Camera3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Camera3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d camera's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d camera's depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Camera3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Camera3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append an additive-blend parameter command to the 3d node.
+    pub fn additive(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::additive(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the 3d node's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d node's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+}
+
+impl From<models::Camera3d> for Camera3d {
+    fn from(value: models::Camera3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Camera3d> for models::Camera3d {
+    fn from(value: Camera3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Camera3d {}
+impl Node3dOps for Camera3d {}
+impl Camera3dOps for Camera3d {}
+
+/// The osb_client `ControlPoint` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct ControlPoint {
+    value: models::ControlPoint,
+}
+
+impl ControlPoint {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::ControlPoint) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::ControlPoint {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::ControlPoint {
+        self.value
+    }
+
+    /// Return the control point's effective beats per minute.
+    pub fn bpm(&self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("controlPoint".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("ControlPoint.bpm"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return whether the control point is inherited rather than a red timing point.
+    pub fn is_inherited(&self) -> Result<bool, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("controlPoint".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("ControlPoint.isInherited"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Update the control point runtime value's fields and return it.
+    pub fn configure(
+        &self,
+        options: impl Into<ControlPointConfigureOptions>,
+    ) -> Result<ControlPoint, Error> {
+        let options: ControlPointConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("controlPoint".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("ControlPoint.configure"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::ControlPoint>(request)?;
+        Ok(ControlPoint::new(value))
+    }
+}
+
+impl From<models::ControlPoint> for ControlPoint {
+    fn from(value: models::ControlPoint) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<ControlPoint> for models::ControlPoint {
+    fn from(value: ControlPoint) -> Self {
+        value.into_value()
+    }
+}
+
+/// The osb_client `Line2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Line2d {
+    value: models::Object2d,
+}
+
+impl Line2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object2d {
+        self.value
+    }
+
+    /// Return whether the 2d line is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite2dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 2d line's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 2d line's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Configure the 2d line's state and geometry and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Line2dInfo, Error> {
+        <Self as Line2dOps>::configure(self, options)
+    }
+
+    /// Return the 2d line's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite2dOps>::dof_at(self, options)
+    }
+
+    /// Sample the 2d line's end point at a time.
+    pub fn end_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Line2dOps>::end_at(self, options)
+    }
+
+    /// Return the 2d line's identity, sprite, endpoint and thickness information.
+    pub fn info(&self) -> Result<models::Line2dInfo, Error> {
+        <Self as Line2dOps>::info(self)
+    }
+
+    /// Return the 2d line's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite2dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 2d line's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d line's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d line's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2d line's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Update the 2d line's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Line2dInfo, Error> {
+        <Self as Line2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d line's start point at a time.
+    pub fn start_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Line2dOps>::start_at(self, options)
+    }
+
+    /// Sample the 2d line's full sprite and line state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Line2dState, Error> {
+        <Self as Line2dOps>::state_at(self, options)
+    }
+
+    /// Return the 2d line's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite2dOps>::texture_path_at(self, options)
+    }
+
+    /// Sample the 2d line's thickness at a time.
+    pub fn thickness_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Line2dOps>::thickness_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 2d sprite.
+    pub fn additive(&self, options: impl Into<Object2dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite2dOps>::additive(self, options)
+    }
+
+    /// Sample the 2d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 2d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object2dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite2dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Object2d> for Line2d {
+    fn from(value: models::Object2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Line2d> for models::Object2d {
+    fn from(value: Line2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Line2d {}
+impl Node2dOps for Line2d {}
+impl Sprite2dOps for Line2d {}
+impl Line2dOps for Line2d {}
+
+/// The osb_client `Line3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Line3d {
+    value: models::Node3d,
+}
+
+impl Line3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node3d {
+        self.value
+    }
+
+    /// Return whether the 3d line is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite3dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 3d line's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3d line's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Configure the 3d line's state and geometry and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Line3dInfo, Error> {
+        <Self as Line3dOps>::configure(self, options)
+    }
+
+    /// Return the 3d line's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite3dOps>::dof_at(self, options)
+    }
+
+    /// Sample the 3d line's end point at a time.
+    pub fn end_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Line3dOps>::end_at(self, options)
+    }
+
+    /// Return the 3d line's identity, sprite, endpoint and thickness information.
+    pub fn info(&self) -> Result<models::Line3dInfo, Error> {
+        <Self as Line3dOps>::info(self)
+    }
+
+    /// Return the 3d line's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite3dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 3d line's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d line's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d line's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d line's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Update the 3d line's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Line3dInfo, Error> {
+        <Self as Line3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d line's start point at a time.
+    pub fn start_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Line3dOps>::start_at(self, options)
+    }
+
+    /// Sample the 3d line's full sprite and line state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Line3dState, Error> {
+        <Self as Line3dOps>::state_at(self, options)
+    }
+
+    /// Return the 3d line's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite3dOps>::texture_path_at(self, options)
+    }
+
+    /// Sample the 3d line's thickness at a time.
+    pub fn thickness_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Line3dOps>::thickness_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 3d sprite.
+    pub fn additive(&self, options: impl Into<Object3dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite3dOps>::additive(self, options)
+    }
+
+    /// Sample the 3d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 3d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object3dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite3dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Node3d> for Line3d {
+    fn from(value: models::Node3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Line3d> for models::Node3d {
+    fn from(value: Line3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Line3d {}
+impl Node3dOps for Line3d {}
+impl Sprite3dOps for Line3d {}
+impl Line3dOps for Line3d {}
+
+/// The osb_client `Mesh2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Mesh2d {
+    value: models::Object2d,
+}
+
+impl Mesh2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object2d {
+        self.value
+    }
+
+    /// Return whether the 2d mesh is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite2dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 2d mesh's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 2d mesh's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Configure the 2d mesh's state and geometry and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Mesh2dInfo, Error> {
+        <Self as Mesh2dOps>::configure(self, options)
+    }
+
+    /// Return the 2d mesh's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite2dOps>::dof_at(self, options)
+    }
+
+    /// Return the 2d mesh's faces at a time.
+    pub fn faces_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::MeshFacesResult, Error> {
+        <Self as Mesh2dOps>::faces_at(self, options)
+    }
+
+    /// Return the 2d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    pub fn info(&self) -> Result<models::Mesh2dInfo, Error> {
+        <Self as Mesh2dOps>::info(self)
+    }
+
+    /// Return the 2d mesh's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite2dOps>::lod_at(self, options)
+    }
+
+    /// Return the 2d mesh's material map at a time.
+    pub fn materials_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::MeshMaterialsResult, Error> {
+        <Self as Mesh2dOps>::materials_at(self, options)
+    }
+
+    /// Sample the 2d mesh's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d mesh's points at a time.
+    pub fn points_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        <Self as Mesh2dOps>::points_at(self, options)
+    }
+
+    /// Sample the 2d mesh's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d mesh's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Flip the rotation of a 2d mesh state.
+    pub fn rotation_flip(
+        &self,
+        options: impl Into<Mesh2dRotationFlipOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Mesh2dOps>::rotation_flip(self, options)
+    }
+
+    /// Sample the 2d mesh's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Update the 2d mesh's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Mesh2dInfo, Error> {
+        <Self as Mesh2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d mesh's full sprite and mesh state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Mesh2dState, Error> {
+        <Self as Mesh2dOps>::state_at(self, options)
+    }
+
+    /// Return the 2d mesh's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite2dOps>::texture_path_at(self, options)
+    }
+
+    /// Sample the 2d mesh's vertices at a time.
+    pub fn vertices_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        <Self as Mesh2dOps>::vertices_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 2d sprite.
+    pub fn additive(&self, options: impl Into<Object2dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite2dOps>::additive(self, options)
+    }
+
+    /// Sample the 2d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 2d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object2dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite2dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Object2d> for Mesh2d {
+    fn from(value: models::Object2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Mesh2d> for models::Object2d {
+    fn from(value: Mesh2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Mesh2d {}
+impl Node2dOps for Mesh2d {}
+impl Sprite2dOps for Mesh2d {}
+impl Mesh2dOps for Mesh2d {}
+
+/// The osb_client `Mesh3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Mesh3d {
+    value: models::Node3d,
+}
+
+impl Mesh3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node3d {
+        self.value
+    }
+
+    /// Return whether the 3d mesh is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite3dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 3d mesh's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3d mesh's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Configure the 3d mesh's state and geometry and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Mesh3dInfo, Error> {
+        <Self as Mesh3dOps>::configure(self, options)
+    }
+
+    /// Return the 3d mesh's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite3dOps>::dof_at(self, options)
+    }
+
+    /// Return the 3d mesh's faces at a time.
+    pub fn faces_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::MeshFacesResult, Error> {
+        <Self as Mesh3dOps>::faces_at(self, options)
+    }
+
+    /// Return the 3d mesh's identity, sprite, vertices, faces, materials, textures, shaders, maps and file-type information.
+    pub fn info(&self) -> Result<models::Mesh3dInfo, Error> {
+        <Self as Mesh3dOps>::info(self)
+    }
+
+    /// Return the 3d mesh's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite3dOps>::lod_at(self, options)
+    }
+
+    /// Return the 3d mesh's material map at a time.
+    pub fn materials_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::MeshMaterialsResult, Error> {
+        <Self as Mesh3dOps>::materials_at(self, options)
+    }
+
+    /// Sample the 3d mesh's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d mesh's points at a time.
+    pub fn points_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        <Self as Mesh3dOps>::points_at(self, options)
+    }
+
+    /// Sample the 3d mesh's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d mesh's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Flip the rotation of a 3d mesh state.
+    pub fn rotation_flip(
+        &self,
+        options: impl Into<Mesh3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Mesh3dOps>::rotation_flip(self, options)
+    }
+
+    /// Sample the 3d mesh's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Update the 3d mesh's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Mesh3dInfo, Error> {
+        <Self as Mesh3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d mesh's full sprite and mesh state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Mesh3dState, Error> {
+        <Self as Mesh3dOps>::state_at(self, options)
+    }
+
+    /// Return the 3d mesh's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite3dOps>::texture_path_at(self, options)
+    }
+
+    /// Sample the 3d mesh's vertices at a time.
+    pub fn vertices_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<Vec<models::Vector3>, Error> {
+        <Self as Mesh3dOps>::vertices_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 3d sprite.
+    pub fn additive(&self, options: impl Into<Object3dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite3dOps>::additive(self, options)
+    }
+
+    /// Sample the 3d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 3d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object3dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite3dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Node3d> for Mesh3d {
+    fn from(value: models::Node3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Mesh3d> for models::Node3d {
+    fn from(value: Mesh3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Mesh3d {}
+impl Node3dOps for Mesh3d {}
+impl Sprite3dOps for Mesh3d {}
+impl Mesh3dOps for Mesh3d {}
+
+/// The osb_client `Node2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Node2d {
+    value: models::Node2d,
+}
+
+impl Node2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node2d {
+        self.value
+    }
+
+    /// Append an additive-blend parameter command to the 2d node.
+    pub fn additive(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::additive(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Sample the 2d node's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Configure the 2d node's state and flags and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Node2dInfo, Error> {
+        <Self as Node2dOps>::configure(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Return the 2d node's identity, hierarchy and transform information.
+    pub fn info(&self) -> Result<models::Node2dInfo, Error> {
+        <Self as Node2dOps>::info(self)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Sample the 2d node's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Sample the 2d node's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Sample the 2d node's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Update the 2d node's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Node2dInfo, Error> {
+        <Self as Node2dOps>::set_initial_state(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 2d node's transform and object state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Node2dState, Error> {
+        <Self as Node2dOps>::state_at(self, options)
+    }
+
+    /// Sample the 2d node's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d node's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d node's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d node's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Sample the 2D object's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Sample the 2D object's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+
+    /// Sample the 2D object's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+}
+
+impl From<models::Node2d> for Node2d {
+    fn from(value: models::Node2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Node2d> for models::Node2d {
+    fn from(value: Node2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Node2d {}
+impl Node2dOps for Node2d {}
+
+/// The osb_client `Node3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Node3d {
+    value: models::Node3d,
+}
+
+impl Node3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node3d {
+        self.value
+    }
+
+    /// Append an additive-blend parameter command to the 3d node.
+    pub fn additive(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::additive(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Sample the 3d node's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Configure the 3d node's state and flags and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Node3dInfo, Error> {
+        <Self as Node3dOps>::configure(self, options)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Return the 3d node's identity, hierarchy and transform information.
+    pub fn info(&self) -> Result<models::Node3dInfo, Error> {
+        <Self as Node3dOps>::info(self)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Sample the 3d node's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the 3d node's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Sample the 3d node's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Update the 3d node's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Node3dInfo, Error> {
+        <Self as Node3dOps>::set_initial_state(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's transform and object state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Node3dState, Error> {
+        <Self as Node3dOps>::state_at(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d node's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d node's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d node's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Sample the 2D (3D) object's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+}
+
+impl From<models::Node3d> for Node3d {
+    fn from(value: models::Node3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Node3d> for models::Node3d {
+    fn from(value: Node3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Node3d {}
+impl Node3dOps for Node3d {}
+
+/// The osb_client `Object2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Object2d {
+    value: models::Object2d,
+}
+
+impl Object2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object2d {
+        self.value
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Object2dOps>::state_at(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Sample the 2D object's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Configure the 2D object's state, flags and children and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Object2dInfo, Error> {
+        <Self as Object2dOps>::configure(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return the 2D object's identity, hierarchy and configuration information.
+    pub fn info(&self) -> Result<models::Object2dInfo, Error> {
+        <Self as Object2dOps>::info(self)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Sample the 2D object's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Sample the 2D object's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D object's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2D object's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Update the 2D object's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Object2dInfo, Error> {
+        <Self as Object2dOps>::set_initial_state(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+
+    /// Sample the 2D object's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2D object's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2D object's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2D object's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2D object's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+}
+
+impl From<models::Object2d> for Object2d {
+    fn from(value: models::Object2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Object2d> for models::Object2d {
+    fn from(value: Object2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Object2d {}
+
+/// The osb_client `Object3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Object3d {
+    value: models::Object3d,
+}
+
+impl Object3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object3d {
+        self.value
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::state_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D (3D) object's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Configure the 2D (3D) object's state, flags and children and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Object3dInfo, Error> {
+        <Self as Object3dOps>::configure(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return the 2D (3D) object's identity, hierarchy and configuration information.
+    pub fn info(&self) -> Result<models::Object3dInfo, Error> {
+        <Self as Object3dOps>::info(self)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Sample the 2D (3D) object's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Sample the 2D (3D) object's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Sample the 2D (3D) object's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Update the 2D (3D) object's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Object3dInfo, Error> {
+        <Self as Object3dOps>::set_initial_state(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2D (3D) object's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+}
+
+impl From<models::Object3d> for Object3d {
+    fn from(value: models::Object3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Object3d> for models::Object3d {
+    fn from(value: Object3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Object3d {}
+
+/// The osb_client `Scene2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Scene2d {
+    value: models::Scene2d,
+}
+
+impl Scene2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Scene2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Scene2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Scene2d {
+        self.value
+    }
+
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    pub fn add_timeline(
+        &self,
+        options: impl Into<Scene2dAddTimelineOptions>,
+    ) -> Result<Scene2d, Error> {
+        <Self as Scene2dOps>::add_timeline(self, options)
+    }
+
+    /// Sample the 2d scene's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Scene2dOps>::color_at(self, options)
+    }
+
+    /// Configure the 2d scene's state and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Scene2dInfo, Error> {
+        <Self as Scene2dOps>::configure(self, options)
+    }
+
+    /// Create an animation object in the 2d scene.
+    pub fn create_animation(
+        &self,
+        options: impl Into<Sprite2dCreateOptions>,
+    ) -> Result<Animation2d, Error> {
+        <Self as Scene2dOps>::create_animation(self, options)
+    }
+
+    /// Create a 2D camera value for the 2d scene.
+    pub fn create_camera2d(
+        &self,
+        options: impl Into<SceneCameraCreateOptions>,
+    ) -> Result<Camera2d, Error> {
+        <Self as Scene2dOps>::create_camera2d(self, options)
+    }
+
+    /// Create a 3D camera value for the 2d scene.
+    pub fn create_camera3d(
+        &self,
+        options: impl Into<SceneCamera3dCreateOptions>,
+    ) -> Result<Camera3d, Error> {
+        <Self as Scene2dOps>::create_camera3d(self, options)
+    }
+
+    /// Create a line object in the 2d scene.
+    pub fn create_line(&self, options: impl Into<Line2dCreateOptions>) -> Result<Line2d, Error> {
+        <Self as Scene2dOps>::create_line(self, options)
+    }
+
+    /// Create a mesh object in the 2d scene.
+    pub fn create_mesh(&self, options: impl Into<Mesh2dCreateOptions>) -> Result<Mesh2d, Error> {
+        <Self as Scene2dOps>::create_mesh(self, options)
+    }
+
+    /// Create a group node in the 2d scene.
+    pub fn create_node(&self, options: impl Into<Node2dCreateOptions>) -> Result<Node2d, Error> {
+        <Self as Scene2dOps>::create_node(self, options)
+    }
+
+    /// Create a sprite object in the 2d scene.
+    pub fn create_sprite(
+        &self,
+        options: impl Into<Sprite2dCreateOptions>,
+    ) -> Result<Sprite2d, Error> {
+        <Self as Scene2dOps>::create_sprite(self, options)
+    }
+
+    /// Create a triangle object in the 2d scene.
+    pub fn create_triangle(
+        &self,
+        options: impl Into<Triangle2dCreateOptions>,
+    ) -> Result<Triangle2d, Error> {
+        <Self as Scene2dOps>::create_triangle(self, options)
+    }
+
+    /// Find an animation node in the 2d scene by index or name.
+    pub fn get_animation(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Animation2d, Error> {
+        <Self as Scene2dOps>::get_animation(self, options)
+    }
+
+    /// Find a camera attached to the 2d scene by index or name.
+    pub fn get_camera(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<serde_json::Value, Error> {
+        <Self as Scene2dOps>::get_camera(self, options)
+    }
+
+    /// Find a 2D camera attached to the 2d scene by index or name.
+    pub fn get_camera2d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera2d, Error> {
+        <Self as Scene2dOps>::get_camera2d(self, options)
+    }
+
+    /// Find a 3D camera attached to the 2d scene by index or name.
+    pub fn get_camera3d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera3d, Error> {
+        <Self as Scene2dOps>::get_camera3d(self, options)
+    }
+
+    /// Find a line node in the 2d scene by index or name.
+    pub fn get_line(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Line2d, Error> {
+        <Self as Scene2dOps>::get_line(self, options)
+    }
+
+    /// Find a mesh node in the 2d scene by index or name.
+    pub fn get_mesh(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Mesh2d, Error> {
+        <Self as Scene2dOps>::get_mesh(self, options)
+    }
+
+    /// Find a node in the 2d scene by index or name.
+    pub fn get_node(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Scene2dOps>::get_node(self, options)
+    }
+
+    /// Find a sprite node in the 2d scene by index or name.
+    pub fn get_sprite(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Sprite2d, Error> {
+        <Self as Scene2dOps>::get_sprite(self, options)
+    }
+
+    /// Find a triangle node in the 2d scene by index or name.
+    pub fn get_triangle(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Triangle2d, Error> {
+        <Self as Scene2dOps>::get_triangle(self, options)
+    }
+
+    /// Return the 2d scene's identity, root, timeline and bake information.
+    pub fn info(&self) -> Result<models::Scene2dInfo, Error> {
+        <Self as Scene2dOps>::info(self)
+    }
+
+    /// Sample the 2d scene's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d scene's position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Scene2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d scene's rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene2dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2d scene's scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Scene2dOps>::scale_at(self, options)
+    }
+
+    /// Update the 2d scene's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Scene2dInfo, Error> {
+        <Self as Scene2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d scene's state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Scene2dState, Error> {
+        <Self as Scene2dOps>::state_at(self, options)
+    }
+
+    /// Sample the 2d scene's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Scene2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2d scene's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d scene's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Scene2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d scene's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Scene2dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d scene's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Scene2dStateOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Scene2dOps>::world_scale_at(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D object's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Scene2d> for Scene2d {
+    fn from(value: models::Scene2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Scene2d> for models::Scene2d {
+    fn from(value: Scene2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Scene2d {}
+impl Scene2dOps for Scene2d {}
+
+/// The osb_client `Scene3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Scene3d {
+    value: models::Scene3d,
+}
+
+impl Scene3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Scene3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Scene3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Scene3d {
+        self.value
+    }
+
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    pub fn add_timeline(
+        &self,
+        options: impl Into<Scene3dAddTimelineOptions>,
+    ) -> Result<Scene3d, Error> {
+        <Self as Scene3dOps>::add_timeline(self, options)
+    }
+
+    /// Sample the 3d scene's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Scene3dOps>::color_at(self, options)
+    }
+
+    /// Configure the 3d scene's state and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Scene3dInfo, Error> {
+        <Self as Scene3dOps>::configure(self, options)
+    }
+
+    /// Create an animation object in the 3d scene.
+    pub fn create_animation(
+        &self,
+        options: impl Into<Sprite3dCreateOptions>,
+    ) -> Result<Animation3d, Error> {
+        <Self as Scene3dOps>::create_animation(self, options)
+    }
+
+    /// Create a 2D camera value for the 3d scene.
+    pub fn create_camera2d(
+        &self,
+        options: impl Into<SceneCameraCreateOptions>,
+    ) -> Result<Camera2d, Error> {
+        <Self as Scene3dOps>::create_camera2d(self, options)
+    }
+
+    /// Create a 3D camera value for the 3d scene.
+    pub fn create_camera3d(
+        &self,
+        options: impl Into<SceneCamera3dCreateOptions>,
+    ) -> Result<Camera3d, Error> {
+        <Self as Scene3dOps>::create_camera3d(self, options)
+    }
+
+    /// Create a line object in the 3d scene.
+    pub fn create_line(&self, options: impl Into<Line3dCreateOptions>) -> Result<Line3d, Error> {
+        <Self as Scene3dOps>::create_line(self, options)
+    }
+
+    /// Create a mesh object in the 3d scene.
+    pub fn create_mesh(&self, options: impl Into<Mesh3dCreateOptions>) -> Result<Mesh3d, Error> {
+        <Self as Scene3dOps>::create_mesh(self, options)
+    }
+
+    /// Create a group node in the 3d scene.
+    pub fn create_node(&self, options: impl Into<Node3dCreateOptions>) -> Result<Node3d, Error> {
+        <Self as Scene3dOps>::create_node(self, options)
+    }
+
+    /// Create a sprite object in the 3d scene.
+    pub fn create_sprite(
+        &self,
+        options: impl Into<Sprite3dCreateOptions>,
+    ) -> Result<Sprite3d, Error> {
+        <Self as Scene3dOps>::create_sprite(self, options)
+    }
+
+    /// Create a triangle object in the 3d scene.
+    pub fn create_triangle(
+        &self,
+        options: impl Into<Triangle3dCreateOptions>,
+    ) -> Result<Triangle3d, Error> {
+        <Self as Scene3dOps>::create_triangle(self, options)
+    }
+
+    /// Find an animation node in the 3d scene by index or name.
+    pub fn get_animation(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Animation3d, Error> {
+        <Self as Scene3dOps>::get_animation(self, options)
+    }
+
+    /// Find a camera attached to the 3d scene by index or name.
+    pub fn get_camera(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<serde_json::Value, Error> {
+        <Self as Scene3dOps>::get_camera(self, options)
+    }
+
+    /// Find a 2D camera attached to the 3d scene by index or name.
+    pub fn get_camera2d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera2d, Error> {
+        <Self as Scene3dOps>::get_camera2d(self, options)
+    }
+
+    /// Find a 3D camera attached to the 3d scene by index or name.
+    pub fn get_camera3d(
+        &self,
+        options: impl Into<SceneCameraLookupOptions>,
+    ) -> Result<Camera3d, Error> {
+        <Self as Scene3dOps>::get_camera3d(self, options)
+    }
+
+    /// Find a line node in the 3d scene by index or name.
+    pub fn get_line(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Line3d, Error> {
+        <Self as Scene3dOps>::get_line(self, options)
+    }
+
+    /// Find a mesh node in the 3d scene by index or name.
+    pub fn get_mesh(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Mesh3d, Error> {
+        <Self as Scene3dOps>::get_mesh(self, options)
+    }
+
+    /// Find a node in the 3d scene by index or name.
+    pub fn get_node(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Scene3dOps>::get_node(self, options)
+    }
+
+    /// Find a sprite node in the 3d scene by index or name.
+    pub fn get_sprite(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Sprite3d, Error> {
+        <Self as Scene3dOps>::get_sprite(self, options)
+    }
+
+    /// Find a triangle node in the 3d scene by index or name.
+    pub fn get_triangle(
+        &self,
+        options: impl Into<RuntimeObjectLookupOptions>,
+    ) -> Result<Triangle3d, Error> {
+        <Self as Scene3dOps>::get_triangle(self, options)
+    }
+
+    /// Return the 3d scene's identity, root, timeline and bake information.
+    pub fn info(&self) -> Result<models::Scene3dInfo, Error> {
+        <Self as Scene3dOps>::info(self)
+    }
+
+    /// Sample the 3d scene's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d scene's position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Scene3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d scene's rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d scene's scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Scene3dOps>::scale_at(self, options)
+    }
+
+    /// Update the 3d scene's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Scene3dInfo, Error> {
+        <Self as Scene3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d scene's state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Scene3dState, Error> {
+        <Self as Scene3dOps>::state_at(self, options)
+    }
+
+    /// Sample the 3d scene's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Scene3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 3d scene's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d scene's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Scene3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d scene's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Scene3dStateOptions>) -> Result<f64, Error> {
+        <Self as Scene3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d scene's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Scene3dStateOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Scene3dOps>::world_scale_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Sample the 2D (3D) object's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Scene3d> for Scene3d {
+    fn from(value: models::Scene3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Scene3d> for models::Scene3d {
+    fn from(value: Scene3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Scene3d {}
+impl Scene3dOps for Scene3d {}
+
+/// The osb_client `Sprite2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Sprite2d {
+    value: models::Object2d,
+}
+
+impl Sprite2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object2d {
+        self.value
+    }
+
+    /// Apply an additive-blend command to the 2d sprite.
+    pub fn additive(&self, options: impl Into<Object2dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite2dOps>::additive(self, options)
+    }
+
+    /// Return whether the 2d sprite is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite2dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 2d sprite's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Configure the 2d sprite's state and flags and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Sprite2dInfo, Error> {
+        <Self as Sprite2dOps>::configure(self, options)
+    }
+
+    /// Return the 2d sprite's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite2dOps>::dof_at(self, options)
+    }
+
+    /// Return the 2d sprite's identity, transform, texture and fallback information.
+    pub fn info(&self) -> Result<models::Sprite2dInfo, Error> {
+        <Self as Sprite2dOps>::info(self)
+    }
+
+    /// Return the 2d sprite's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite2dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 2d sprite's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Update the 2d sprite's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Sprite2dInfo, Error> {
+        <Self as Sprite2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d sprite's full state including texture, additive, animation DOF and LOD at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Sprite2dState, Error> {
+        <Self as Sprite2dOps>::state_at(self, options)
+    }
+
+    /// Return the 2d sprite's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite2dOps>::texture_path_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 2d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object2dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite2dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Object2d> for Sprite2d {
+    fn from(value: models::Object2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Sprite2d> for models::Object2d {
+    fn from(value: Sprite2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Sprite2d {}
+impl Node2dOps for Sprite2d {}
+impl Sprite2dOps for Sprite2d {}
+
+/// The osb_client `Sprite3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Sprite3d {
+    value: models::Node3d,
+}
+
+impl Sprite3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node3d {
+        self.value
+    }
+
+    /// Apply an additive-blend command to the 3d sprite.
+    pub fn additive(&self, options: impl Into<Object3dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite3dOps>::additive(self, options)
+    }
+
+    /// Return whether the 3d sprite is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite3dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3d sprite's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Configure the 3d sprite's state and flags and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Sprite3dInfo, Error> {
+        <Self as Sprite3dOps>::configure(self, options)
+    }
+
+    /// Return the 3d sprite's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite3dOps>::dof_at(self, options)
+    }
+
+    /// Return the 3d sprite's identity, transform, texture and fallback information.
+    pub fn info(&self) -> Result<models::Sprite3dInfo, Error> {
+        <Self as Sprite3dOps>::info(self)
+    }
+
+    /// Return the 3d sprite's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite3dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 3d sprite's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Update the 3d sprite's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Sprite3dInfo, Error> {
+        <Self as Sprite3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d sprite's full state including texture, additive, animation DOF and LOD at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Sprite3dState, Error> {
+        <Self as Sprite3dOps>::state_at(self, options)
+    }
+
+    /// Return the 3d sprite's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite3dOps>::texture_path_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 3d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object3dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite3dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Node3d> for Sprite3d {
+    fn from(value: models::Node3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Sprite3d> for models::Node3d {
+    fn from(value: Sprite3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Sprite3d {}
+impl Node3dOps for Sprite3d {}
+impl Sprite3dOps for Sprite3d {}
+
+/// The osb_client `Triangle2d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Triangle2d {
+    value: models::Object2d,
+}
+
+impl Triangle2d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Object2d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Object2d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Object2d {
+        self.value
+    }
+
+    /// Return whether the 2d triangle is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite2dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 2d triangle's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 2d triangle's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_at(self, options)
+    }
+
+    /// Configure the 2d triangle's state and geometry and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Triangle2dInfo, Error> {
+        <Self as Triangle2dOps>::configure(self, options)
+    }
+
+    /// Return the 2d triangle's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite2dOps>::dof_at(self, options)
+    }
+
+    /// Return the 2d triangle's identity, sprite, points and bitmap-size information.
+    pub fn info(&self) -> Result<models::Triangle2dInfo, Error> {
+        <Self as Triangle2dOps>::info(self)
+    }
+
+    /// Return the 2d triangle's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite2dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 2d triangle's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 2d triangle's points at a time.
+    pub fn points_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        <Self as Triangle2dOps>::points_at(self, options)
+    }
+
+    /// Sample the 2d triangle's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::position_at(self, options)
+    }
+
+    /// Sample the 2d triangle's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 2d triangle's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::scale_at(self, options)
+    }
+
+    /// Update the 2d triangle's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object2dConfigureOptions>,
+    ) -> Result<models::Triangle2dInfo, Error> {
+        <Self as Triangle2dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 2d triangle's full sprite and triangle state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Triangle2dState, Error> {
+        <Self as Triangle2dOps>::state_at(self, options)
+    }
+
+    /// Return the 2d triangle's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite2dOps>::texture_path_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 2d sprite.
+    pub fn additive(&self, options: impl Into<Object2dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite2dOps>::additive(self, options)
+    }
+
+    /// Sample the 2d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object2dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object2dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 2d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 2d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object2dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite2dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 2d node.
+    pub fn anchor(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 2d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node2dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 2d node.
+    pub fn clear_commands(&self, options: impl Into<Node2dClearOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 2d node.
+    pub fn command(&self, options: impl Into<Node2dCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 2d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node2dOps>::command_stats(self)
+    }
+
+    /// Return the 2d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node2dOps>::commands(self)
+    }
+
+    /// Close the most recent loop or trigger command group on the 2d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node2dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 2d node.
+    pub fn flip_h(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 2d node.
+    pub fn flip_v(&self, options: impl Into<Node2dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 2d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node2dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node2dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 2d node.
+    pub fn r#move(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 2d node.
+    pub fn move_x(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 2d node.
+    pub fn move_y(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 2d node.
+    pub fn orientation(&self, options: impl Into<Node2dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 2d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node2dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 2d node.
+    pub fn rotate(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::rotate(self, options)
+    }
+
+    /// Append a uniform scale command to the 2d node.
+    pub fn scale(&self, options: impl Into<Node2dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 2d node.
+    pub fn scale_vec(&self, options: impl Into<Node2dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 2d node's display name.
+    pub fn set_name(&self, options: impl Into<Node2dNameOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 2d node.
+    pub fn start_loop_group(&self, options: impl Into<Node2dLoopOptions>) -> Result<(), Error> {
+        <Self as Node2dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 2d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node2dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node2dOps>::start_trigger_group(self, options)
+    }
+
+    /// Append a child object to a 2D parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object2dAddChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object2dAddChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D object and its descendants.
+    pub fn color(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object2dColorOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object2dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D object and its descendants.
+    pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object2dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject2dResult, Error> {
+        <Self as Object2dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object2dRemoveChildOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object2dRemoveChildrenOptions>,
+    ) -> Result<Object2d, Error> {
+        <Self as Object2dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object2dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object2dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object2dOps>::time_range(self)
+    }
+
+    /// Sample the 2D object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object2dTimeOptions>,
+    ) -> Result<models::Vector2, Error> {
+        <Self as Object2dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Object2d> for Triangle2d {
+    fn from(value: models::Object2d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Triangle2d> for models::Object2d {
+    fn from(value: Triangle2d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object2dOps for Triangle2d {}
+impl Node2dOps for Triangle2d {}
+impl Sprite2dOps for Triangle2d {}
+impl Triangle2dOps for Triangle2d {}
+
+/// The osb_client `Triangle3d` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct Triangle3d {
+    value: models::Node3d,
+}
+
+impl Triangle3d {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::Node3d) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::Node3d {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::Node3d {
+        self.value
+    }
+
+    /// Return whether the 3d triangle is additive at a time.
+    pub fn additive_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Sprite3dOps>::additive_at(self, options)
+    }
+
+    /// Sample the 3d triangle's local anchor at a time.
+    pub fn anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::anchor_at(self, options)
+    }
+
+    /// Sample the 3d triangle's color at a time.
+    pub fn color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_at(self, options)
+    }
+
+    /// Configure the 3d triangle's state and geometry and return its information.
+    pub fn configure(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Triangle3dInfo, Error> {
+        <Self as Triangle3dOps>::configure(self, options)
+    }
+
+    /// Return the 3d triangle's depth-of-field fallback information at a time.
+    pub fn dof_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::DofSpriteInfo, Error> {
+        <Self as Sprite3dOps>::dof_at(self, options)
+    }
+
+    /// Return the 3d triangle's identity, sprite, points and bitmap-size information.
+    pub fn info(&self) -> Result<models::Triangle3dInfo, Error> {
+        <Self as Triangle3dOps>::info(self)
+    }
+
+    /// Return the 3d triangle's level-of-detail fallback information at a time.
+    pub fn lod_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::LodSpriteInfo, Error> {
+        <Self as Sprite3dOps>::lod_at(self, options)
+    }
+
+    /// Sample the 3d triangle's opacity at a time.
+    pub fn opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::opacity_at(self, options)
+    }
+
+    /// Sample the 3d triangle's points at a time.
+    pub fn points_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::PointListResult, Error> {
+        <Self as Triangle3dOps>::points_at(self, options)
+    }
+
+    /// Sample the 3d triangle's local position at a time.
+    pub fn position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::position_at(self, options)
+    }
+
+    /// Sample the 3d triangle's local rotation at a time.
+    pub fn rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::rotation_at(self, options)
+    }
+
+    /// Sample the 3d triangle's local scale at a time.
+    pub fn scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::scale_at(self, options)
+    }
+
+    /// Update the 3d triangle's initial state and return its information.
+    pub fn set_initial_state(
+        &self,
+        options: impl Into<Object3dConfigureOptions>,
+    ) -> Result<models::Triangle3dInfo, Error> {
+        <Self as Triangle3dOps>::set_initial_state(self, options)
+    }
+
+    /// Sample the 3d triangle's full sprite and triangle state at a time.
+    pub fn state_at(
+        &self,
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Triangle3dState, Error> {
+        <Self as Triangle3dOps>::state_at(self, options)
+    }
+
+    /// Return the 3d triangle's active texture path at a time.
+    pub fn texture_path_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<String, Error> {
+        <Self as Sprite3dOps>::texture_path_at(self, options)
+    }
+
+    /// Apply an additive-blend command to the 3d sprite.
+    pub fn additive(&self, options: impl Into<Object3dAdditiveOptions>) -> Result<(), Error> {
+        <Self as Sprite3dOps>::additive(self, options)
+    }
+
+    /// Sample the 3d sprite's world color at a time.
+    pub fn world_color_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::world_color_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world opacity at a time.
+    pub fn world_opacity_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_opacity_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world position at a time.
+    pub fn world_position_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_position_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world rotation at a time.
+    pub fn world_rotation_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Object3dOps>::world_rotation_at(self, options)
+    }
+
+    /// Sample the 3d sprite's world scale at a time.
+    pub fn world_scale_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_scale_at(self, options)
+    }
+
+    /// Write the 3d sprite as .osb text.
+    pub fn write_osb(&self, options: impl Into<Object3dWriteOsbOptions>) -> Result<String, Error> {
+        <Self as Sprite3dOps>::write_osb(self, options)
+    }
+
+    /// Append an anchor command to the 3d node.
+    pub fn anchor(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::anchor(self, options)
+    }
+
+    /// Remove all commands from the 3d node.
+    pub fn clear_all_commands(
+        &self,
+        options: impl Into<Node3dClearOptions>,
+    ) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_all_commands(self, options)
+    }
+
+    /// Clear matching commands from the 3d node.
+    pub fn clear_commands(&self, options: impl Into<Node3dClearOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::clear_commands(self, options)
+    }
+
+    /// Append a transform command to the 3d node.
+    pub fn command(&self, options: impl Into<Node3dCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::command(self, options)
+    }
+
+    /// Return command statistics for the 3d node.
+    pub fn command_stats(&self) -> Result<models::SpriteCommandStats, Error> {
+        <Self as Node3dOps>::command_stats(self)
+    }
+
+    /// Return the 3d node's commands, loops and triggers.
+    pub fn commands(&self) -> Result<models::SpriteCommandsResult, Error> {
+        <Self as Node3dOps>::commands(self)
+    }
+
+    /// Sample the 3d node's dimensions at a time.
+    pub fn dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::dimensions_at(self, options)
+    }
+
+    /// Close the most recent loop or trigger command group on the 3d node.
+    pub fn end_group(&self) -> Result<(), Error> {
+        <Self as Node3dOps>::end_group(self)
+    }
+
+    /// Append a horizontal-flip parameter command to the 3d node.
+    pub fn flip_h(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_h(self, options)
+    }
+
+    /// Append a vertical-flip parameter command to the 3d node.
+    pub fn flip_v(&self, options: impl Into<Node3dParameterCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::flip_v(self, options)
+    }
+
+    /// Check whether the 3d node's sampled bounds intersect the screen.
+    pub fn in_screen_bounds(&self, options: impl Into<Node3dBoundsOptions>) -> Result<bool, Error> {
+        <Self as Node3dOps>::in_screen_bounds(self, options)
+    }
+
+    /// Append a move command to the 3d node.
+    pub fn r#move(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::r#move(self, options)
+    }
+
+    /// Append a horizontal move command to the 3d node.
+    pub fn move_x(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_x(self, options)
+    }
+
+    /// Append a vertical move command to the 3d node.
+    pub fn move_y(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::move_y(self, options)
+    }
+
+    /// Append a quaternion orientation command to the 3d node.
+    pub fn orientation(&self, options: impl Into<Node3dOrientationOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::orientation(self, options)
+    }
+
+    /// Append a parameter command to the 3d node.
+    pub fn parameter(
+        &self,
+        options: impl Into<Node3dParameterCommandOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::parameter(self, options)
+    }
+
+    /// Append a rotation command to the 3d node.
+    pub fn rotate(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::rotate(self, options)
+    }
+
+    /// Sample the 3d node's X rotation at a time.
+    pub fn rotation_x_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_x_at(self, options)
+    }
+
+    /// Sample the 3d node's Y rotation at a time.
+    pub fn rotation_y_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_y_at(self, options)
+    }
+
+    /// Sample the 3d node's Z rotation at a time.
+    pub fn rotation_z_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::rotation_z_at(self, options)
+    }
+
+    /// Append a uniform scale command to the 3d node.
+    pub fn scale(&self, options: impl Into<Node3dScalarCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale(self, options)
+    }
+
+    /// Append a per-axis scale command to the 3d node.
+    pub fn scale_vec(&self, options: impl Into<Node3dVectorCommandOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::scale_vec(self, options)
+    }
+
+    /// Set the 3d node's display name.
+    pub fn set_name(&self, options: impl Into<Node3dNameOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::set_name(self, options)
+    }
+
+    /// Start a loop command group on the 3d node.
+    pub fn start_loop_group(&self, options: impl Into<Node3dLoopOptions>) -> Result<(), Error> {
+        <Self as Node3dOps>::start_loop_group(self, options)
+    }
+
+    /// Start a trigger command group on the 3d node.
+    pub fn start_trigger_group(
+        &self,
+        options: impl Into<Node3dTriggerOptions>,
+    ) -> Result<(), Error> {
+        <Self as Node3dOps>::start_trigger_group(self, options)
+    }
+
+    /// Sample the 3d node's world dimensions at a time.
+    pub fn world_dimensions_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Node3dOps>::world_dimensions_at(self, options)
+    }
+
+    /// Sample the 3d node's world depth at a time.
+    pub fn world_z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::world_z_depth_at(self, options)
+    }
+
+    /// Sample the 3d node's local depth at a time.
+    pub fn z_depth_at(&self, options: impl Into<Object3dTimeOptions>) -> Result<f64, Error> {
+        <Self as Node3dOps>::z_depth_at(self, options)
+    }
+
+    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    pub fn add_child(
+        &self,
+        options: impl Into<Object3dAddChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_child(self, options)
+    }
+
+    /// Append several children to a 2D (3D) parent object and return the updated object.
+    pub fn add_children(
+        &self,
+        options: impl Into<Object3dAddChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::add_children(self, options)
+    }
+
+    /// Apply a color command to the 2D (3D) object and its descendants.
+    pub fn color(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color(self, options)
+    }
+
+    /// Apply a color-HSB command to the 2D (3D) object and its descendants.
+    pub fn color_hsb(&self, options: impl Into<Object3dColorOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::color_hsb(self, options)
+    }
+
+    /// Sample the 2D (3D) object's color-HSB value at a time.
+    pub fn color_hsb_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Color4, Error> {
+        <Self as Object3dOps>::color_hsb_at(self, options)
+    }
+
+    /// Apply an opacity fade command to the 2D (3D) object and its descendants.
+    pub fn fade(&self, options: impl Into<Object3dFadeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::fade(self, options)
+    }
+
+    /// Return whether the 2D (3D) object has active commands at a time.
+    pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
+        <Self as Object3dOps>::is_active(self, options)
+    }
+
+    /// Return the 2D (3D) object's parent in its scene tree, when present.
+    pub fn parent(
+        &self,
+        options: impl Into<ParentOptions>,
+    ) -> Result<models::OptionalObject3dResult, Error> {
+        <Self as Object3dOps>::parent(self, options)
+    }
+
+    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_child(
+        &self,
+        options: impl Into<Object3dRemoveChildOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_child(self, options)
+    }
+
+    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    pub fn remove_children(
+        &self,
+        options: impl Into<Object3dRemoveChildrenOptions>,
+    ) -> Result<Object3d, Error> {
+        <Self as Object3dOps>::remove_children(self, options)
+    }
+
+    /// Set whether the 2D (3D) object is excluded from output.
+    pub fn set_exclude(&self, options: impl Into<Object3dExcludeOptions>) -> Result<(), Error> {
+        <Self as Object3dOps>::set_exclude(self, options)
+    }
+
+    /// Return the 2D (3D) object subtree's keyframed time span.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        <Self as Object3dOps>::time_range(self)
+    }
+
+    /// Sample the 2D (3D) object's world anchor at a time.
+    pub fn world_anchor_at(
+        &self,
+        options: impl Into<Object3dTimeOptions>,
+    ) -> Result<models::Vector3, Error> {
+        <Self as Object3dOps>::world_anchor_at(self, options)
+    }
+}
+
+impl From<models::Node3d> for Triangle3d {
+    fn from(value: models::Node3d) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<Triangle3d> for models::Node3d {
+    fn from(value: Triangle3d) -> Self {
+        value.into_value()
+    }
+}
+
+impl Object3dOps for Triangle3d {}
+impl Node3dOps for Triangle3d {}
+impl Sprite3dOps for Triangle3d {}
+impl Triangle3dOps for Triangle3d {}
+
+/// The osb_client `World` runtime value client. Initialize it directly or obtain it from the `Generator` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct World {
+    value: models::World,
+}
+
+impl World {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: models::World) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &models::World {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> models::World {
+        self.value
+    }
+
+    /// Select the active world camera: the active-command camera with the largest index.
+    pub fn active_camera(
+        &self,
+        options: impl Into<WorldTimeOptions>,
+    ) -> Result<models::ActiveItemResult, Error> {
+        let options: WorldTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.activeCamera"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::ActiveItemResult>(request)
+    }
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    pub fn active_scene(
+        &self,
+        options: impl Into<WorldTimeOptions>,
+    ) -> Result<models::ActiveItemResult, Error> {
+        let options: WorldTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.activeScene"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::ActiveItemResult>(request)
+    }
+
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    pub fn active_timeline(
+        &self,
+        options: impl Into<WorldTimeOptions>,
+    ) -> Result<models::ActiveItemResult, Error> {
+        let options: WorldTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.activeTimeline"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::ActiveItemResult>(request)
+    }
+
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    pub fn add_camera(&self, options: impl Into<WorldAddCameraOptions>) -> Result<World, Error> {
+        let options: WorldAddCameraOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.addCamera"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::World>(request)?;
+        Ok(World::new(value))
+    }
+
+    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+    pub fn add_scene(&self, options: impl Into<WorldAddSceneOptions>) -> Result<World, Error> {
+        let options: WorldAddSceneOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.addScene"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::World>(request)?;
+        Ok(World::new(value))
+    }
+
+    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
+    pub fn add_timeline(
+        &self,
+        options: impl Into<WorldAddTimelineOptions>,
+    ) -> Result<World, Error> {
+        let options: WorldAddTimelineOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.addTimeline"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::World>(request)?;
+        Ok(World::new(value))
+    }
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    pub fn create(&self, options: impl Into<WorldCreateOptions>) -> Result<World, Error> {
+        let options: WorldCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("World.create"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::World>(request)?;
+        Ok(World::new(value))
+    }
+
+    /// Sample world-space depth-of-field opacity and blur for a camera distance.
+    pub fn dof_at(
+        &self,
+        options: impl Into<WorldDistanceOptions>,
+    ) -> Result<models::WorldDofResult, Error> {
+        let options: WorldDistanceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.dofAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::WorldDofResult>(request)
+    }
+
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
+    pub fn generate(
+        &self,
+        options: impl Into<WorldGenerateOptions>,
+    ) -> Result<models::Storyboard, Error> {
+        let options: WorldGenerateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.generate"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::Storyboard>(request)
+    }
+
+    /// Select the world-space LOD level for a distance in world units.
+    pub fn lod_at(
+        &self,
+        options: impl Into<WorldDistanceOptions>,
+    ) -> Result<models::LodSampleResult, Error> {
+        let options: WorldDistanceOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.lodAt"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::LodSampleResult>(request)
+    }
+
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    pub fn space(&self) -> Result<models::WorldSpaceResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.space"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::WorldSpaceResult>(request)
+    }
+
+    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
+    pub fn time_range(&self) -> Result<models::TimeRangeResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("world".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("World.timeRange"));
+        let request = serde_json::Value::Object(request);
+        crate::client::call::<models::TimeRangeResult>(request)
+    }
+}
+
+impl From<models::World> for World {
+    fn from(value: models::World) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<World> for models::World {
+    fn from(value: World) -> Self {
+        value.into_value()
     }
 }
 
@@ -12335,82 +25801,6 @@ impl Command {
     }
 }
 
-/// The stateless osb_client `ControlPoint` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct ControlPoint;
-
-impl ControlPoint {
-    /// Return the control point's effective beats per minute.
-    pub fn bpm(options: impl Into<ControlPointValueOptions>) -> Result<f64, Error> {
-        let options: ControlPointValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("ControlPoint.bpm"));
-        }
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<f64>(value)?)
-    }
-
-    /// Return whether the control point is inherited rather than a red timing point.
-    pub fn is_inherited(options: impl Into<ControlPointValueOptions>) -> Result<bool, Error> {
-        let options: ControlPointValueOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("ControlPoint.isInherited"));
-        }
-        let value = crate::client::call::<serde_json::Value>(request)?;
-        let value = value
-            .get("value")
-            .cloned()
-            .unwrap_or(serde_json::Value::Null);
-        Ok(serde_json::from_value::<bool>(value)?)
-    }
-}
-
-/// The stateless osb_client `Core` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Core;
-
-impl Core {
-    /// Evaluate a named easing function at a normalized time in 0..1.
-    pub fn apply_easing(options: impl Into<ApplyEasingOptions>) -> Result<f64, Error> {
-        let options: ApplyEasingOptions = options.into();
-        crate::Client::apply_easing(options.easing, options.t)
-    }
-
-    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-    pub fn easing_value(options: impl Into<EasingValueOptions>) -> Result<f64, Error> {
-        let options: EasingValueOptions = options.into();
-        crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
-    }
-
-    /// Return the anchor offset vector for an osu! origin at the given image size.
-    pub fn get_origin_vector(
-        options: impl Into<GetOriginVectorOptions>,
-    ) -> Result<models::Vector2, Error> {
-        let options: GetOriginVectorOptions = options.into();
-        crate::Client::get_origin_vector(options.origin, options.width, options.height)
-    }
-
-    /// Check whether a rotated sprite's bounds intersect the screen.
-    pub fn in_screen_bounds(options: impl Into<InScreenBoundsOptions>) -> Result<bool, Error> {
-        let options: InScreenBoundsOptions = options.into();
-        crate::Client::in_screen_bounds(
-            options.position,
-            options.size,
-            options.rotation,
-            options.origin,
-        )
-    }
-
-    /// Return the native osbTK engine version string.
-    pub fn version() -> Result<String, Error> {
-        crate::Client::version()
-    }
-}
-
 /// The stateless osb_client `Curve` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Curve;
 
@@ -12624,6 +26014,12 @@ impl Easing {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
+    /// Evaluate a named easing function at a normalized time in 0..1.
+    pub fn apply_easing(options: impl Into<ApplyEasingOptions>) -> Result<f64, Error> {
+        let options: ApplyEasingOptions = options.into();
+        crate::Client::apply_easing(options.easing, options.t)
+    }
+
     /// Evaluate a cubic-bezier easing curve at normalized time t.
     pub fn bezier_value(options: impl Into<EasingBezierValueOptions>) -> Result<f64, Error> {
         let options: EasingBezierValueOptions = options.into();
@@ -12682,6 +26078,12 @@ impl Easing {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+    pub fn easing_value(options: impl Into<EasingValueOptions>) -> Result<f64, Error> {
+        let options: EasingValueOptions = options.into();
+        crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
     }
 
     /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
@@ -12821,6 +26223,16 @@ impl Easing {
             .cloned()
             .unwrap_or(serde_json::Value::Null);
         Ok(serde_json::from_value::<f64>(value)?)
+    }
+}
+
+/// The stateless osb_client `Engine` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Engine;
+
+impl Engine {
+    /// Return the native osbTK engine version string.
+    pub fn version() -> Result<String, Error> {
+        crate::Client::version()
     }
 }
 
@@ -13428,99 +26840,6 @@ impl Keyframe {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 }
-
-/// The stateless osb_client `Line2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Line2d;
-
-impl Line2d {
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    pub fn create(options: impl Into<Line2dCreateOptions>) -> Result<models::Node2d, Error> {
-        <Self as Line2dOps>::create(options)
-    }
-
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node2dAddChildrenOptions>,
-    ) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_children(options)
-    }
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    pub fn state_at(
-        options: impl Into<Object2dStateOptions>,
-    ) -> Result<models::Object2dState, Error> {
-        <Self as Object2dOps>::state_at(options)
-    }
-}
-
-impl Object2dOps for Line2d {}
-impl Sprite2dOps for Line2d {}
-impl Line2dOps for Line2d {}
-
-/// The stateless osb_client `Line3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Line3d;
-
-impl Line3d {
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    pub fn create(options: impl Into<Line3dCreateOptions>) -> Result<models::Node3d, Error> {
-        <Self as Line3dOps>::create(options)
-    }
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    pub fn create_ex(options: impl Into<Line3dExCreateOptions>) -> Result<models::Node3d, Error> {
-        <Self as Line3dOps>::create_ex(options)
-    }
-
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node3dAddChildrenOptions>,
-    ) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_children(options)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_gltf(options)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_obj(options)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_stl(options)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    pub fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::rotation_flip(options)
-    }
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    pub fn state_at(
-        options: impl Into<Object3dStateOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::state_at(options)
-    }
-}
-
-impl Object3dOps for Line3d {}
-impl Sprite3dOps for Line3d {}
-impl Line3dOps for Line3d {}
 
 /// The stateless osb_client `Loop` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Loop;
@@ -15220,268 +28539,6 @@ impl Media {
     }
 }
 
-/// The stateless osb_client `Mesh2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Mesh2d;
-
-impl Mesh2d {
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    pub fn create(options: impl Into<Mesh2dCreateOptions>) -> Result<models::Node2d, Error> {
-        <Self as Mesh2dOps>::create(options)
-    }
-
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node2dAddChildrenOptions>,
-    ) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_children(options)
-    }
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    pub fn state_at(
-        options: impl Into<Object2dStateOptions>,
-    ) -> Result<models::Object2dState, Error> {
-        <Self as Object2dOps>::state_at(options)
-    }
-}
-
-impl Object2dOps for Mesh2d {}
-impl Sprite2dOps for Mesh2d {}
-impl Mesh2dOps for Mesh2d {}
-
-/// The stateless osb_client `Mesh3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Mesh3d;
-
-impl Mesh3d {
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    pub fn create(options: impl Into<Mesh3dCreateOptions>) -> Result<models::Node3d, Error> {
-        <Self as Mesh3dOps>::create(options)
-    }
-
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node3dAddChildrenOptions>,
-    ) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_children(options)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_gltf(options)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_obj(options)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_stl(options)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    pub fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::rotation_flip(options)
-    }
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    pub fn state_at(
-        options: impl Into<Object3dStateOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::state_at(options)
-    }
-}
-
-impl Object3dOps for Mesh3d {}
-impl Sprite3dOps for Mesh3d {}
-impl Mesh3dOps for Mesh3d {}
-
-/// The stateless osb_client `Node2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Node2d;
-
-impl Node2d {
-    /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
-    pub fn add_children(
-        options: impl Into<Node2dAddChildrenOptions>,
-    ) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_children(options)
-    }
-
-    /// Create an empty 2D group node with an optional name and layer.
-    pub fn create(options: impl Into<Node2dCreateOptions>) -> Result<models::Node2d, Error> {
-        <Self as Node2dOps>::create(options)
-    }
-
-    /// Return the 2D node subtree's keyframed time span.
-    pub fn time_range(
-        options: impl Into<Node2dTimeRangeOptions>,
-    ) -> Result<models::TimeRangeResult, Error> {
-        <Self as Node2dOps>::time_range(options)
-    }
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    pub fn state_at(
-        options: impl Into<Object2dStateOptions>,
-    ) -> Result<models::Object2dState, Error> {
-        <Self as Object2dOps>::state_at(options)
-    }
-}
-
-impl Object2dOps for Node2d {}
-impl Node2dOps for Node2d {}
-
-/// The stateless osb_client `Node3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Node3d;
-
-impl Node3d {
-    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
-    pub fn add_children(
-        options: impl Into<Node3dAddChildrenOptions>,
-    ) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_children(options)
-    }
-
-    /// Create an empty 3D group node with an optional name and layer.
-    pub fn create(options: impl Into<Node3dCreateOptions>) -> Result<models::Node3d, Error> {
-        <Self as Node3dOps>::create(options)
-    }
-
-    /// Return the 3D node subtree's keyframed time span.
-    pub fn time_range(
-        options: impl Into<Node3dTimeRangeOptions>,
-    ) -> Result<models::TimeRangeResult, Error> {
-        <Self as Node3dOps>::time_range(options)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_gltf(options)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_obj(options)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_stl(options)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    pub fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::rotation_flip(options)
-    }
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    pub fn state_at(
-        options: impl Into<Object3dStateOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::state_at(options)
-    }
-}
-
-impl Object3dOps for Node3d {}
-impl Node3dOps for Node3d {}
-
-/// The stateless osb_client `Object2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Object2d;
-
-impl Object2d {
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node2dAddChildrenOptions>,
-    ) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_children(options)
-    }
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    pub fn state_at(
-        options: impl Into<Object2dStateOptions>,
-    ) -> Result<models::Object2dState, Error> {
-        <Self as Object2dOps>::state_at(options)
-    }
-}
-
-impl Object2dOps for Object2d {}
-
-/// The stateless osb_client `Object3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Object3d;
-
-impl Object3d {
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node3dAddChildrenOptions>,
-    ) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_children(options)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_gltf(options)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_obj(options)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_stl(options)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    pub fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::rotation_flip(options)
-    }
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    pub fn state_at(
-        options: impl Into<Object3dStateOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::state_at(options)
-    }
-}
-
-impl Object3dOps for Object3d {}
-
 /// The stateless osb_client `Optimize` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Optimize;
 
@@ -15850,6 +28907,26 @@ impl Parsing {
         crate::Client::import_osz(&options.path, &options.output_dir)
     }
 
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        let options: ParseBytesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Parsing.parseGltf"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        let options: ParseObjOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Parsing.parseObj"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
     /// Parse .osb storyboard text into a sprite-count summary.
     pub fn parse_osb(
         options: impl Into<TextRequestOptions>,
@@ -15872,6 +28949,16 @@ impl Parsing {
             map.insert("op".to_string(), json!("Parsing.parseOsuFile"));
         }
         crate::client::call::<models::Beatmap>(request)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        let options: ParseBytesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Parsing.parseStl"));
+        }
+        crate::client::call::<models::Node3d>(request)
     }
 
     /// Simplify a polyline with Douglas-Peucker tolerance.
@@ -15897,304 +28984,6 @@ impl Procedural {
         crate::client::call::<models::SpriteManifestResult>(request)
     }
 }
-
-/// The stateless osb_client `Scene2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Scene2d;
-
-impl Scene2d {
-    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Scene2dAddChildOptions>) -> Result<models::Scene2d, Error> {
-        let options: Scene2dAddChildOptions = options.into();
-        crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {
-            child: Box::new(options.child),
-            scene: Box::new(options.scene),
-        })
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-    pub fn add_children(
-        options: impl Into<Scene2dAddChildrenOptions>,
-    ) -> Result<models::Scene2d, Error> {
-        let options: Scene2dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.addChildren"));
-        }
-        crate::client::call::<models::Scene2d>(request)
-    }
-
-    /// Add a timeline context to a 2D scene and return the updated scene.
-    pub fn add_timeline(
-        options: impl Into<Scene2dAddTimelineOptions>,
-    ) -> Result<models::Scene2d, Error> {
-        let options: Scene2dAddTimelineOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.addTimeline"));
-        }
-        crate::client::call::<models::Scene2d>(request)
-    }
-
-    /// Create a 2D line node value referencing a line texture.
-    pub fn create_line(options: impl Into<Line2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Line2dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.createLine"));
-        }
-        crate::client::call::<models::Node2d>(request)
-    }
-
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    pub fn create_mesh(options: impl Into<Mesh2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Mesh2dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.createMesh"));
-        }
-        crate::client::call::<models::Node2d>(request)
-    }
-
-    /// Create a 2D group node for a scene with an optional layer and name.
-    pub fn create_node(
-        options: impl Into<Scene2dCreateNodeOptions>,
-    ) -> Result<models::Node2d, Error> {
-        let options: Scene2dCreateNodeOptions = options.into();
-        crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {
-            layer: Some(options.layer),
-            layer_handle: None,
-            name: Some(options.name),
-        })
-    }
-
-    /// Create a 2D sprite node value with a texture path, origin and optional name.
-    pub fn create_sprite(
-        options: impl Into<Sprite2dCreateOptions>,
-    ) -> Result<models::Node2d, Error> {
-        let options: Sprite2dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.createSprite"));
-        }
-        crate::client::call::<models::Node2d>(request)
-    }
-
-    /// Create a 2D triangle node value referencing a triangle texture.
-    pub fn create_triangle(
-        options: impl Into<Triangle2dCreateOptions>,
-    ) -> Result<models::Node2d, Error> {
-        let options: Triangle2dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.createTriangle"));
-        }
-        crate::client::call::<models::Node2d>(request)
-    }
-
-    /// Bake a 2D scene of animated nodes into a storyboard model.
-    pub fn generate(
-        options: impl Into<Scene2dGenerateOptions>,
-    ) -> Result<models::Storyboard, Error> {
-        let options: Scene2dGenerateOptions = options.into();
-        crate::Client::generate_scene2d(options.input)
-    }
-
-    /// Return the 2D scene's keyframed time span.
-    pub fn time_range(
-        options: impl Into<Scene2dTimeRangeOptions>,
-    ) -> Result<models::Scene2dTimeRangeResult, Error> {
-        let options: Scene2dTimeRangeOptions = options.into();
-        crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest {
-            scene: Box::new(options.scene),
-        })
-    }
-}
-
-/// The stateless osb_client `Scene3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Scene3d;
-
-impl Scene3d {
-    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Scene3dAddChildOptions>) -> Result<models::Scene3d, Error> {
-        let options: Scene3dAddChildOptions = options.into();
-        crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {
-            child: Box::new(options.child),
-            scene: Box::new(options.scene),
-        })
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-    pub fn add_children(
-        options: impl Into<Scene3dAddChildrenOptions>,
-    ) -> Result<models::Scene3d, Error> {
-        let options: Scene3dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.addChildren"));
-        }
-        crate::client::call::<models::Scene3d>(request)
-    }
-
-    /// Add a timeline context to a 3D scene and return the updated scene.
-    pub fn add_timeline(
-        options: impl Into<Scene3dAddTimelineOptions>,
-    ) -> Result<models::Scene3d, Error> {
-        let options: Scene3dAddTimelineOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.addTimeline"));
-        }
-        crate::client::call::<models::Scene3d>(request)
-    }
-
-    /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    pub fn create_line(options: impl Into<Line3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Line3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.createLine"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Create a 3D mesh node for a scene with optional texture and bitmap size.
-    pub fn create_mesh(options: impl Into<Mesh3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Mesh3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.createMesh"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Create an empty 3D group node for a scene with optional layer and name.
-    pub fn create_node(options: impl Into<Node3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dCreateOptions = options.into();
-        crate::Client::scene3d_create_node(models::Node3dCreateRequest {
-            layer: options.layer.map(Some),
-            layer_handle: None,
-            name: options.name.map(Some),
-        })
-    }
-
-    /// Create a 3D sprite node value with a texture path, origin and optional name.
-    pub fn create_sprite(
-        options: impl Into<Sprite3dCreateOptions>,
-    ) -> Result<models::Node3d, Error> {
-        let options: Sprite3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.createSprite"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    pub fn create_triangle(
-        options: impl Into<Triangle3dCreateOptions>,
-    ) -> Result<models::Node3d, Error> {
-        let options: Triangle3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.createTriangle"));
-        }
-        crate::client::call::<models::Node3d>(request)
-    }
-
-    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
-    pub fn generate(
-        options: impl Into<Scene3dGenerateOptions>,
-    ) -> Result<models::BakedStoryboard, Error> {
-        let options: Scene3dGenerateOptions = options.into();
-        crate::Client::generate_scene3d(options.input)
-    }
-
-    /// Return the 3D scene's node and timeline keyframed time span.
-    pub fn time_range(
-        options: impl Into<Scene3dTimeRangeOptions>,
-    ) -> Result<models::Scene3dTimeRangeResult, Error> {
-        let options: Scene3dTimeRangeOptions = options.into();
-        crate::Client::scene3d_time_range(models::Scene3dTimeRangeRequest {
-            scene: Box::new(options.scene),
-        })
-    }
-}
-
-/// The stateless osb_client `Sprite2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Sprite2d;
-
-impl Sprite2d {
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node2dAddChildrenOptions>,
-    ) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_children(options)
-    }
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    pub fn state_at(
-        options: impl Into<Object2dStateOptions>,
-    ) -> Result<models::Object2dState, Error> {
-        <Self as Object2dOps>::state_at(options)
-    }
-}
-
-impl Object2dOps for Sprite2d {}
-impl Sprite2dOps for Sprite2d {}
-
-/// The stateless osb_client `Sprite3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Sprite3d;
-
-impl Sprite3d {
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node3dAddChildrenOptions>,
-    ) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_children(options)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_gltf(options)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_obj(options)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_stl(options)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    pub fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::rotation_flip(options)
-    }
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    pub fn state_at(
-        options: impl Into<Object3dStateOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::state_at(options)
-    }
-}
-
-impl Object3dOps for Sprite3d {}
-impl Sprite3dOps for Sprite3d {}
 
 /// The stateless osb_client `StoryboardField` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct StoryboardField;
@@ -16674,231 +29463,6 @@ impl TimelineContext {
     }
 }
 
-/// The stateless osb_client `Triangle2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Triangle2d;
-
-impl Triangle2d {
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    pub fn create(options: impl Into<Triangle2dCreateOptions>) -> Result<models::Node2d, Error> {
-        <Self as Triangle2dOps>::create(options)
-    }
-
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node2dAddChildrenOptions>,
-    ) -> Result<models::Node2d, Error> {
-        <Self as Object2dOps>::add_children(options)
-    }
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    pub fn state_at(
-        options: impl Into<Object2dStateOptions>,
-    ) -> Result<models::Object2dState, Error> {
-        <Self as Object2dOps>::state_at(options)
-    }
-}
-
-impl Object2dOps for Triangle2d {}
-impl Sprite2dOps for Triangle2d {}
-impl Triangle2dOps for Triangle2d {}
-
-/// The stateless osb_client `Triangle3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct Triangle3d;
-
-impl Triangle3d {
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    pub fn create(options: impl Into<Triangle3dCreateOptions>) -> Result<models::Node3d, Error> {
-        <Self as Triangle3dOps>::create(options)
-    }
-
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_child(options)
-    }
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    pub fn add_children(
-        options: impl Into<Node3dAddChildrenOptions>,
-    ) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::add_children(options)
-    }
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_gltf(options)
-    }
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_obj(options)
-    }
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        <Self as Object3dOps>::parse_stl(options)
-    }
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    pub fn rotation_flip(
-        options: impl Into<Object3dRotationFlipOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::rotation_flip(options)
-    }
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    pub fn state_at(
-        options: impl Into<Object3dStateOptions>,
-    ) -> Result<models::Object3dState, Error> {
-        <Self as Object3dOps>::state_at(options)
-    }
-}
-
-impl Object3dOps for Triangle3d {}
-impl Sprite3dOps for Triangle3d {}
-impl Triangle3dOps for Triangle3d {}
-
-/// The stateless osb_client `World` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct World;
-
-impl World {
-    /// Select the active world camera: the active-command camera with the largest index.
-    pub fn active_camera(
-        options: impl Into<WorldTimeOptions>,
-    ) -> Result<models::ActiveItemResult, Error> {
-        let options: WorldTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.activeCamera"));
-        }
-        crate::client::call::<models::ActiveItemResult>(request)
-    }
-
-    /// Select the active world scene: the active-command scene with the largest index.
-    pub fn active_scene(
-        options: impl Into<WorldTimeOptions>,
-    ) -> Result<models::ActiveItemResult, Error> {
-        let options: WorldTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.activeScene"));
-        }
-        crate::client::call::<models::ActiveItemResult>(request)
-    }
-
-    /// Select the active world timeline: the active-command timeline with the largest index.
-    pub fn active_timeline(
-        options: impl Into<WorldTimeOptions>,
-    ) -> Result<models::ActiveItemResult, Error> {
-        let options: WorldTimeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.activeTimeline"));
-        }
-        crate::client::call::<models::ActiveItemResult>(request)
-    }
-
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-    pub fn add_camera(options: impl Into<WorldAddCameraOptions>) -> Result<models::World, Error> {
-        let options: WorldAddCameraOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.addCamera"));
-        }
-        crate::client::call::<models::World>(request)
-    }
-
-    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-    pub fn add_scene(options: impl Into<WorldAddSceneOptions>) -> Result<models::World, Error> {
-        let options: WorldAddSceneOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.addScene"));
-        }
-        crate::client::call::<models::World>(request)
-    }
-
-    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
-    pub fn add_timeline(
-        options: impl Into<WorldAddTimelineOptions>,
-    ) -> Result<models::World, Error> {
-        let options: WorldAddTimelineOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.addTimeline"));
-        }
-        crate::client::call::<models::World>(request)
-    }
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    pub fn create(options: impl Into<WorldCreateOptions>) -> Result<models::World, Error> {
-        let options: WorldCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.create"));
-        }
-        crate::client::call::<models::World>(request)
-    }
-
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    pub fn dof_at(
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::WorldDofResult, Error> {
-        let options: WorldDistanceOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.dofAt"));
-        }
-        crate::client::call::<models::WorldDofResult>(request)
-    }
-
-    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
-    pub fn generate(options: impl Into<WorldGenerateOptions>) -> Result<models::Storyboard, Error> {
-        let options: WorldGenerateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.generate"));
-        }
-        crate::client::call::<models::Storyboard>(request)
-    }
-
-    /// Select the world-space LOD level for a distance in world units.
-    pub fn lod_at(
-        options: impl Into<WorldDistanceOptions>,
-    ) -> Result<models::LodSampleResult, Error> {
-        let options: WorldDistanceOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.lodAt"));
-        }
-        crate::client::call::<models::LodSampleResult>(request)
-    }
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
-    pub fn space(options: impl Into<WorldOptions>) -> Result<models::WorldSpaceResult, Error> {
-        let options: WorldOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.space"));
-        }
-        crate::client::call::<models::WorldSpaceResult>(request)
-    }
-
-    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
-    pub fn time_range(options: impl Into<WorldOptions>) -> Result<models::TimeRangeResult, Error> {
-        let options: WorldOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("World.timeRange"));
-        }
-        crate::client::call::<models::TimeRangeResult>(request)
-    }
-}
-
 /// The osb_client `Audio` client. `fft` is stateless; `get_fft` and
 /// `audio_duration` need a live runtime.
 pub struct Audio<'a> {
@@ -17006,6 +29570,79 @@ impl Generator {
         }
     }
 
+    /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
+    pub fn active_context(
+        &mut self,
+        options: impl Into<GeneratorTimelineInfoOptions>,
+    ) -> Result<models::TimelineContextInfo, Error> {
+        let options: GeneratorTimelineInfoOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.activeContext"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimelineContextInfo>(request)
+    }
+
+    /// Select the active timeline at a time: the active-command timeline with the largest index.
+    pub fn active_timeline(
+        &mut self,
+        options: impl Into<GeneratorTimelineInfoOptions>,
+    ) -> Result<models::ActiveItemResult, Error> {
+        let options: GeneratorTimelineInfoOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.activeTimeline"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::ActiveItemResult>(request)
+    }
+
+    /// Register a project-relative path as a generator dependency for host watching.
+    pub fn add_dependency(&mut self, options: impl Into<PathOptions>) -> Result<(), Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.addDependency"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
+    pub fn assign_difficulty(
+        &mut self,
+        options: impl Into<GeneratorAssignDifficultyOptions>,
+    ) -> Result<models::TimelineContextInfo, Error> {
+        let options: GeneratorAssignDifficultyOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.assignDifficulty"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimelineContextInfo>(request)
+    }
+
+    /// Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
+    pub fn assign_mapset(
+        &mut self,
+        options: impl Into<GeneratorAssignMapsetOptions>,
+    ) -> Result<models::TimelineContextInfo, Error> {
+        let options: GeneratorAssignMapsetOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.assignMapset"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimelineContextInfo>(request)
+    }
+
     /// Return the duration of the runtime's loaded audio in milliseconds.
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
         let result: models::AudioDurationResult =
@@ -17013,9 +29650,47 @@ impl Generator {
         Ok(result.audio_duration)
     }
 
+    /// Return the active beatmap's beat duration at a time, preferring the active timeline difficulty.
+    pub fn beat_duration_at(&mut self, options: impl Into<TimeOptions>) -> Result<f64, Error> {
+        let options: TimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.beatDurationAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Return the currently selected beatmap, or null when none is loaded.
     pub fn beatmap(&mut self) -> Result<Option<models::Beatmap>, Error> {
         self.sb.exec(json!({ "op": "Generator.beatmap" }))
+    }
+
+    /// Return the number of beatmaps loaded into the generator context.
+    pub fn beatmap_count(&mut self) -> Result<f64, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.beatmapCount"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return every beatmap loaded into the generator context.
+    pub fn beatmaps(&mut self) -> Result<models::BeatmapsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.beatmaps"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::BeatmapsResult>(request)
     }
 
     /// Snapshot the current storyboard so later changes can be rolled back.
@@ -17026,12 +29701,52 @@ impl Generator {
         Ok(())
     }
 
+    /// Return the active beatmap's BPM at a time, preferring the active timeline difficulty.
+    pub fn bpm_at(&mut self, options: impl Into<TimeOptions>) -> Result<f64, Error> {
+        let options: TimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.bpmAt"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
     /// Accept the most recent transaction snapshot and keep its changes.
     pub fn commit_transaction(&mut self) -> Result<bool, Error> {
         let result: models::BoolResult = self
             .sb
             .exec(json!({ "op": "Generator.commitTransaction" }))?;
         Ok(result.value)
+    }
+
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    pub fn configure_context(
+        &mut self,
+        options: impl Into<GeneratorContextOptions>,
+    ) -> Result<models::GeneratorContextInfo, Error> {
+        let options: GeneratorContextOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureContext"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::GeneratorContextInfo>(request)
+    }
+
+    /// Return the generator context metadata, log and tracked dependencies.
+    pub fn context_info(&mut self) -> Result<models::GeneratorContextInfo, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.contextInfo"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::GeneratorContextInfo>(request)
     }
 
     /// Return the control point active in the loaded beatmap at a time.
@@ -17044,12 +29759,116 @@ impl Generator {
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
+    /// Return all control points from the loaded beatmap.
+    pub fn control_points(&mut self) -> Result<models::ControlPointsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.controlPoints"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::ControlPointsResult>(request)
+    }
+
+    /// Create a 2D animation object value.
+    pub fn create_animation2d(
+        &mut self,
+        options: impl Into<Sprite2dCreateOptions>,
+    ) -> Result<Animation2d, Error> {
+        let options: Sprite2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createAnimation2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Animation2d::new(value))
+    }
+
+    /// Create a 3D animation object value.
+    pub fn create_animation3d(
+        &mut self,
+        options: impl Into<Sprite3dCreateOptions>,
+    ) -> Result<Animation3d, Error> {
+        let options: Sprite3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createAnimation3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Animation3d::new(value))
+    }
+
     /// Create an audio client bound to this generator's runtime.
     pub fn create_audio(&mut self) -> Result<Audio<'_>, Error> {
         let _: models::OkResult = self.sb.exec(json!({ "op": "Generator.createAudio" }))?;
         Ok(Audio {
             sb: Some(&mut self.sb),
         })
+    }
+
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    pub fn create_beatmap(
+        &mut self,
+        options: impl Into<BeatmapCreateOptions>,
+    ) -> Result<Beatmap, Error> {
+        let options: BeatmapCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createBeatmap"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Beatmap>(request)?;
+        Ok(Beatmap::new(value))
+    }
+
+    /// Create an empty 2D camera value for use in a world.
+    pub fn create_camera2d(
+        &mut self,
+        options: impl Into<GeneratorCamera2dCreateOptions>,
+    ) -> Result<Camera2d, Error> {
+        let options: GeneratorCamera2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createCamera2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Camera2d>(request)?;
+        Ok(Camera2d::new(value))
+    }
+
+    /// Create an empty 3D camera value for use in a world.
+    pub fn create_camera3d(
+        &mut self,
+        options: impl Into<GeneratorCamera3dCreateOptions>,
+    ) -> Result<Camera3d, Error> {
+        let options: GeneratorCamera3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createCamera3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Camera3d>(request)?;
+        Ok(Camera3d::new(value))
+    }
+
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    pub fn create_control_point(
+        &mut self,
+        options: impl Into<ControlPointCreateOptions>,
+    ) -> Result<ControlPoint, Error> {
+        let options: ControlPointCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createControlPoint"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::ControlPoint>(request)?;
+        Ok(ControlPoint::new(value))
     }
 
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -17075,56 +29894,496 @@ impl Generator {
         })
     }
 
+    /// Create a 2D line object value.
+    pub fn create_line2d(
+        &mut self,
+        options: impl Into<Line2dCreateOptions>,
+    ) -> Result<Line2d, Error> {
+        let options: Line2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createLine2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Line2d::new(value))
+    }
+
+    /// Create a 3D line object value.
+    pub fn create_line3d(
+        &mut self,
+        options: impl Into<Line3dCreateOptions>,
+    ) -> Result<Line3d, Error> {
+        let options: Line3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createLine3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Line3d::new(value))
+    }
+
+    /// Create an extended 3D line object value.
+    pub fn create_line3d_ex(
+        &mut self,
+        options: impl Into<Line3dExCreateOptions>,
+    ) -> Result<Line3d, Error> {
+        let options: Line3dExCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createLine3dEx"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Line3d::new(value))
+    }
+
+    /// Create a 2D mesh object value.
+    pub fn create_mesh2d(
+        &mut self,
+        options: impl Into<Mesh2dCreateOptions>,
+    ) -> Result<Mesh2d, Error> {
+        let options: Mesh2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createMesh2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Mesh2d::new(value))
+    }
+
+    /// Create a 3D mesh object value.
+    pub fn create_mesh3d(
+        &mut self,
+        options: impl Into<Mesh3dCreateOptions>,
+    ) -> Result<Mesh3d, Error> {
+        let options: Mesh3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createMesh3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Mesh3d::new(value))
+    }
+
+    /// Create an empty 2D group node with an optional layer and name.
+    pub fn create_node2d(
+        &mut self,
+        options: impl Into<Node2dCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        let options: Node2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createNode2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
+    /// Create an empty 3D group node with an optional layer and name.
+    pub fn create_node3d(
+        &mut self,
+        options: impl Into<Node3dCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        let options: Node3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createNode3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
+    /// Create an empty 2D object value.
+    pub fn create_object2d(
+        &mut self,
+        options: impl Into<Node2dCreateOptions>,
+    ) -> Result<Object2d, Error> {
+        let options: Node2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createObject2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Object2d::new(value))
+    }
+
+    /// Create an empty 3D object value.
+    pub fn create_object3d(
+        &mut self,
+        options: impl Into<Node3dCreateOptions>,
+    ) -> Result<Object3d, Error> {
+        let options: Node3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createObject3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object3d>(request)?;
+        Ok(Object3d::new(value))
+    }
+
+    /// Create an empty 2D scene value for building a baked storyboard.
+    pub fn create_scene2d(
+        &mut self,
+        options: impl Into<SceneCreateOptions>,
+    ) -> Result<Scene2d, Error> {
+        let options: SceneCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createScene2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Scene2d>(request)?;
+        Ok(Scene2d::new(value))
+    }
+
+    /// Create an empty 3D scene value for building a baked storyboard.
+    pub fn create_scene3d(
+        &mut self,
+        options: impl Into<SceneCreateOptions>,
+    ) -> Result<Scene3d, Error> {
+        let options: SceneCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createScene3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Scene3d>(request)?;
+        Ok(Scene3d::new(value))
+    }
+
+    /// Create a 2D sprite object value.
+    pub fn create_sprite2d(
+        &mut self,
+        options: impl Into<Sprite2dCreateOptions>,
+    ) -> Result<Sprite2d, Error> {
+        let options: Sprite2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSprite2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Sprite2d::new(value))
+    }
+
+    /// Create a 3D sprite object value.
+    pub fn create_sprite3d(
+        &mut self,
+        options: impl Into<Sprite3dCreateOptions>,
+    ) -> Result<Sprite3d, Error> {
+        let options: Sprite3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSprite3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Sprite3d::new(value))
+    }
+
+    /// Create a timeline context and append it to the runtime's world when one exists.
+    pub fn create_timeline(
+        &mut self,
+        options: impl Into<GeneratorTimelineCreateOptions>,
+    ) -> Result<models::TimelineContext, Error> {
+        let options: GeneratorTimelineCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createTimeline"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimelineContext>(request)
+    }
+
+    /// Create a 2D triangle object value.
+    pub fn create_triangle2d(
+        &mut self,
+        options: impl Into<Triangle2dCreateOptions>,
+    ) -> Result<Triangle2d, Error> {
+        let options: Triangle2dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createTriangle2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Triangle2d::new(value))
+    }
+
+    /// Create a 3D triangle object value.
+    pub fn create_triangle3d(
+        &mut self,
+        options: impl Into<Triangle3dCreateOptions>,
+    ) -> Result<Triangle3d, Error> {
+        let options: Triangle3dCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createTriangle3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Triangle3d::new(value))
+    }
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    pub fn create_world(&mut self, options: impl Into<WorldCreateOptions>) -> Result<World, Error> {
+        let options: WorldCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createWorld"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::World>(request)?;
+        Ok(World::new(value))
+    }
+
+    /// Build and return the storyboard model authored through the generator runtime.
+    pub fn generate(&mut self) -> Result<models::Storyboard, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.generate"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::Storyboard>(request)
+    }
+
+    /// Bake a 2D or 3D scene into a storyboard model.
+    pub fn generate_scene(
+        &mut self,
+        options: impl Into<SceneGenerateOptions>,
+    ) -> Result<models::Storyboard, Error> {
+        let options: SceneGenerateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.generateScene"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::Storyboard>(request)
+    }
+
+    /// Find an animation object in the generator's 2d scene by index or name.
+    pub fn get_animation2d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<Animation2d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getAnimation2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Animation2d::new(value))
+    }
+
+    /// Find an animation object in the generator's 3d scene by index or name.
+    pub fn get_animation3d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<Animation3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getAnimation3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Animation3d::new(value))
+    }
+
+    /// Return a loaded beatmap by difficulty name, or null when it is missing.
+    pub fn get_beatmap(
+        &mut self,
+        options: impl Into<BeatmapNameOptions>,
+    ) -> Result<Beatmap, Error> {
+        let options: BeatmapNameOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.getBeatmap"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Beatmap>(request)?;
+        Ok(Beatmap::new(value))
+    }
+
+    /// Read image dimensions and metadata from an arbitrary file path.
+    pub fn get_bitmap(
+        &mut self,
+        options: impl Into<PathOptions>,
+    ) -> Result<models::BitmapInfo, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.getBitmap"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::BitmapInfo>(request)
+    }
+
     /// Find a generator or world camera by index or name.
     pub fn get_camera(
         &mut self,
         key: impl crate::IntoObjectLookup,
-    ) -> Result<models::SceneCameraValue, Error> {
+    ) -> Result<serde_json::Value, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getCamera" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getCamera"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<serde_json::Value>(request)
     }
 
     /// Find a 2D generator or world camera by index or name.
-    pub fn get_camera2d(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Camera2d, Error> {
+    pub fn get_camera2d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Camera2d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getCamera2d" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getCamera2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Camera2d>(request)?;
+        Ok(Camera2d::new(value))
     }
 
     /// Find a 3D generator or world camera by index or name.
-    pub fn get_camera3d(
+    pub fn get_camera3d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Camera3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getCamera3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Camera3d>(request)?;
+        Ok(Camera3d::new(value))
+    }
+
+    /// Find a control point in the generator's active beatmap by index or name.
+    pub fn get_control_point(
         &mut self,
         key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Camera3d, Error> {
+    ) -> Result<ControlPoint, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getCamera3d" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getControlPoint"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::ControlPoint>(request)?;
+        Ok(ControlPoint::new(value))
+    }
+
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+    pub fn get_fft(
+        &mut self,
+        options: impl Into<GetFftOptions>,
+    ) -> Result<models::FftResult, Error> {
+        let options: GetFftOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.getFft"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::FftResult>(request)
+    }
+
+    /// Return the dominant or custom FFT frequency for the loaded audio.
+    pub fn get_fft_frequency(
+        &mut self,
+        options: impl Into<FftFrequencyOptions>,
+    ) -> Result<f64, Error> {
+        let options: FftFrequencyOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.getFftFrequency"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Find a storyboard group by index or name.
     pub fn get_group(&mut self, key: impl crate::IntoObjectLookup) -> Result<Group<'_>, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getGroup" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
+        request.insert("op".to_string(), json!("Generator.getGroup"));
+        let request = serde_json::Value::Object(request);
         let handle: models::LayerHandle = self.sb.exec(request)?;
         Ok(Group {
             sb: &mut self.sb,
@@ -17155,65 +30414,322 @@ impl Generator {
         })
     }
 
-    /// Find a generator or scene node by index or name.
-    pub fn get_node(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Node3d, Error> {
+    /// Find a line object in the generator's 2d scene by index or name.
+    pub fn get_line2d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Line2d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getNode" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getLine2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Line2d::new(value))
+    }
+
+    /// Find a line object in the generator's 3d scene by index or name.
+    pub fn get_line3d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Line3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getLine3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Line3d::new(value))
+    }
+
+    /// Read image dimensions from a path relative to the mapset root.
+    pub fn get_mapset_bitmap(
+        &mut self,
+        options: impl Into<PathOptions>,
+    ) -> Result<models::BitmapInfo, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.getMapsetBitmap"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::BitmapInfo>(request)
+    }
+
+    /// Find a mesh object in the generator's 2d scene by index or name.
+    pub fn get_mesh2d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Mesh2d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getMesh2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Mesh2d::new(value))
+    }
+
+    /// Find a mesh object in the generator's 3d scene by index or name.
+    pub fn get_mesh3d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Mesh3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getMesh3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Mesh3d::new(value))
+    }
+
+    /// Find a generator or scene node by index or name.
+    pub fn get_node(&mut self, key: impl crate::IntoObjectLookup) -> Result<Node3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getNode"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
     }
 
     /// Find a generator or 2D scene node by index or name.
-    pub fn get_node2d(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Node2d, Error> {
+    pub fn get_node2d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Node2d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getNode2d" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getNode2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
     }
 
     /// Find a generator or 3D scene node by index or name.
-    pub fn get_node3d(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Node3d, Error> {
+    pub fn get_node3d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Node3d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getNode3d" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getNode3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
+    /// Find a object object in the generator's 2d scene by index or name.
+    pub fn get_object2d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Object2d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getObject2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Object2d::new(value))
+    }
+
+    /// Find a object object in the generator's 3d scene by index or name.
+    pub fn get_object3d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Object3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getObject3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object3d>(request)?;
+        Ok(Object3d::new(value))
+    }
+
+    /// Read image dimensions from a path relative to the project root.
+    pub fn get_project_bitmap(
+        &mut self,
+        options: impl Into<PathOptions>,
+    ) -> Result<models::BitmapInfo, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.getProjectBitmap"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::BitmapInfo>(request)
     }
 
     /// Find a generator scene by index or name.
-    pub fn get_scene(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Scene, Error> {
+    pub fn get_scene(&mut self, key: impl crate::IntoObjectLookup) -> Result<Scene2d, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getScene" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getScene"));
+        let request = serde_json::Value::Object(request);
+        let mut value = self.sb.exec::<serde_json::Value>(request)?;
+        if let Some(scene) = value.get("scene2d") {
+            value = scene.clone();
+        }
+        let value = serde_json::from_value::<models::Scene2d>(value)?;
+        Ok(Scene2d::new(value))
+    }
+
+    /// Find a sprite object in the generator's 2d scene by index or name.
+    pub fn get_sprite2d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Sprite2d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getSprite2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Sprite2d::new(value))
+    }
+
+    /// Find a sprite object in the generator's 3d scene by index or name.
+    pub fn get_sprite3d(&mut self, key: impl crate::IntoObjectLookup) -> Result<Sprite3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getSprite3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Sprite3d::new(value))
+    }
+
+    /// Find a triangle object in the generator's 2d scene by index or name.
+    pub fn get_triangle2d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<Triangle2d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getTriangle2d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Object2d>(request)?;
+        Ok(Triangle2d::new(value))
+    }
+
+    /// Find a triangle object in the generator's 3d scene by index or name.
+    pub fn get_triangle3d(
+        &mut self,
+        key: impl crate::IntoObjectLookup,
+    ) -> Result<Triangle3d, Error> {
+        let lookup = key.into_object_lookup();
+        let mut request = serde_json::Map::new();
+        match lookup {
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
+        }
+        request.insert("op".to_string(), json!("Generator.getTriangle3d"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::Node3d>(request)?;
+        Ok(Triangle3d::new(value))
     }
 
     /// Find the generator runtime's world by index or name.
-    pub fn get_world(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::World, Error> {
+    pub fn get_world(&mut self, key: impl crate::IntoObjectLookup) -> Result<World, Error> {
         let lookup = key.into_object_lookup();
-        let mut request = json!({ "op": "Generator.getWorld" });
+        let mut request = serde_json::Map::new();
         match lookup {
-            crate::ObjectLookup::Index(index) => request["index"] = json!(index),
-            crate::ObjectLookup::Name(name) => request["name"] = json!(name),
+            crate::ObjectLookup::Index(index) => {
+                request.insert("index".to_string(), json!(index));
+            }
+            crate::ObjectLookup::Name(name) => {
+                request.insert("name".to_string(), json!(name));
+            }
         }
-        self.sb.exec(request)
+        request.insert("op".to_string(), json!("Generator.getWorld"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<models::World>(request)?;
+        Ok(World::new(value))
+    }
+
+    /// Return the hit objects from the loaded beatmap.
+    pub fn hit_objects(&mut self) -> Result<models::HitObjectsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.hitObjects"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::HitObjectsResult>(request)
     }
 
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
@@ -17223,6 +30739,40 @@ impl Generator {
             .sb
             .exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;
         Ok(result.sprite_count)
+    }
+
+    /// Return whether a path is registered as a generator dependency.
+    pub fn is_watched(&mut self, options: impl Into<PathOptions>) -> Result<bool, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.isWatched"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Load a WAV audio file into the generator context and return its duration.
+    pub fn load_audio(&mut self, options: impl Into<PathOptions>) -> Result<f64, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.loadAudio"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("audioDuration")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
     }
 
     /// Parse .osu text and make it the active beatmap.
@@ -17235,6 +30785,62 @@ impl Generator {
             .exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))
     }
 
+    /// Parse a .osu file and make it the active beatmap.
+    pub fn load_beatmap_file(
+        &mut self,
+        options: impl Into<PathOptions>,
+    ) -> Result<models::LoadBeatmapResult, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.loadBeatmapFile"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::LoadBeatmapResult>(request)
+    }
+
+    /// Load every .osu file from a mapset directory into the context.
+    pub fn load_mapset(
+        &mut self,
+        options: impl Into<PathOptions>,
+    ) -> Result<models::BeatmapsResult, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.loadMapset"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::BeatmapsResult>(request)
+    }
+
+    /// Append a line to the generator log.
+    pub fn log(&mut self, options: impl Into<TextRequestOptions>) -> Result<(), Error> {
+        let options: TextRequestOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.log"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Return the accumulated generator log text.
+    pub fn log_text(&mut self) -> Result<String, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.logText"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Return a deterministic random number in the requested range.
     pub fn random(&mut self, options: impl Into<RandomOptions>) -> Result<f64, Error> {
         let options: RandomOptions = options.into();
@@ -17244,12 +30850,185 @@ impl Generator {
         Ok(result.value)
     }
 
+    /// Return a deterministic random 64-bit integer in the requested range.
+    pub fn random_int(
+        &mut self,
+        options: impl Into<RandomIntOptions>,
+    ) -> Result<models::IntResult, Error> {
+        let options: RandomIntOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.randomInt"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::IntResult>(request)
+    }
+
+    /// Return the current deterministic RNG seed.
+    pub fn random_seed(&mut self) -> Result<models::SeedResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.randomSeed"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SeedResult>(request)
+    }
+
+    /// Read a text file relative to the mapset root.
+    pub fn read_mapset_file(&mut self, options: impl Into<PathOptions>) -> Result<String, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.readMapsetFile"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
+    /// Read a text file relative to the project root.
+    pub fn read_project_file(&mut self, options: impl Into<PathOptions>) -> Result<String, Error> {
+        let options: PathOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.readProjectFile"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
+    }
+
     /// Restore the storyboard to the most recent transaction snapshot.
     pub fn rollback_transaction(&mut self) -> Result<bool, Error> {
         let result: models::BoolResult = self
             .sb
             .exec(json!({ "op": "Generator.rollbackTransaction" }))?;
         Ok(result.value)
+    }
+
+    /// Return the scenes created in the runtime and their count.
+    pub fn scenes(&mut self) -> Result<models::SceneListResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.scenes"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SceneListResult>(request)
+    }
+
+    /// Set the generator's deterministic RNG seed and return it.
+    pub fn seed(
+        &mut self,
+        options: impl Into<RandomSeedOptions>,
+    ) -> Result<models::SeedResult, Error> {
+        let options: RandomSeedOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.seed"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SeedResult>(request)
+    }
+
+    /// Select a loaded beatmap by difficulty name and report whether it exists.
+    pub fn select_beatmap(
+        &mut self,
+        options: impl Into<BeatmapNameOptions>,
+    ) -> Result<bool, Error> {
+        let options: BeatmapNameOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.selectBeatmap"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Switch the active .osu difficulty of a runtime timeline context by name.
+    pub fn select_difficulty(
+        &mut self,
+        options: impl Into<GeneratorSelectDifficultyOptions>,
+    ) -> Result<bool, Error> {
+        let options: GeneratorSelectDifficultyOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.selectDifficulty"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Switch the active mapset of a runtime timeline context by name.
+    pub fn select_mapset(
+        &mut self,
+        options: impl Into<GeneratorSelectMapsetOptions>,
+    ) -> Result<bool, Error> {
+        let options: GeneratorSelectMapsetOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.selectMapset"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Select the active timeline context by index or name for generator context queries.
+    pub fn select_timeline(
+        &mut self,
+        options: impl Into<GeneratorTimelineSelectOptions>,
+    ) -> Result<bool, Error> {
+        let options: GeneratorTimelineSelectOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.selectTimeline"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Replace the generator log text.
+    pub fn set_log(&mut self, options: impl Into<TextRequestOptions>) -> Result<(), Error> {
+        let options: TextRequestOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.setLog"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
     }
 
     /// Return the number of sprites in the generated storyboard.
@@ -17272,6 +31051,37 @@ impl Generator {
         let options: TimeOptions = options.into();
         self.sb
             .exec(json!({ "op": "Generator.timingPointAt", "time": options.time }))
+    }
+
+    /// Return the red timing points from the loaded beatmap.
+    pub fn timing_points(&mut self) -> Result<models::TimingPointsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.timingPoints"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimingPointsResult>(request)
+    }
+
+    /// Generate timing ticks over a span using the loaded beatmap.
+    pub fn timing_ticks(
+        &mut self,
+        options: impl Into<TimingTickSpanOptions>,
+    ) -> Result<models::TimingTicksResult, Error> {
+        let options: TimingTickSpanOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.timingTicks"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimingTicksResult>(request)
+    }
+
+    /// Return the runtime's single world, or null when no world has been created yet.
+    pub fn world(&mut self) -> Result<models::OptionalWorldResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.world"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::OptionalWorldResult>(request)
     }
 }
 
@@ -17456,6 +31266,24 @@ impl<'a> Layer<'a> {
         let options: GroupReverseDepthOptions = options.into();
         let _: models::OkResult = self.sb.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
         Ok(())
+    }
+
+    /// Return the sound samples attached to the layer or group.
+    pub fn samples(&mut self) -> Result<models::SamplesResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("op".to_string(), json!("Layer.samples"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SamplesResult>(request)
+    }
+
+    /// Return the sprites attached to the layer or group.
+    pub fn sprites(&mut self) -> Result<models::SpritesResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("op".to_string(), json!("Layer.sprites"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SpritesResult>(request)
     }
 }
 
@@ -17829,6 +31657,50 @@ impl<'a> Sprite<'a> {
         self.handle.sprite
     }
 
+    /// Remove all commands from the sprite and report whether any were cleared.
+    pub fn clear_all_commands(
+        &mut self,
+        options: impl Into<SpriteClearOptions>,
+    ) -> Result<bool, Error> {
+        let options: SpriteClearOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.clearAllCommands"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Clear sprite commands matching a kind, time range or selector.
+    pub fn clear_commands(
+        &mut self,
+        options: impl Into<SpriteClearCommandsOptions>,
+    ) -> Result<bool, Error> {
+        let options: SpriteClearCommandsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.clearCommands"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
     /// Append a typed sprite command such as move, scale, fade or parameter.
     pub fn command(&mut self, options: impl Into<CommandOptions>) -> Result<(), Error> {
         let options: CommandOptions = options.into();
@@ -17854,15 +31726,123 @@ impl<'a> Sprite<'a> {
         Ok(())
     }
 
+    /// Return command counts, costs, bounds and diagnostics for the sprite.
+    pub fn command_stats(&mut self) -> Result<models::SpriteCommandStats, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.commandStats"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SpriteCommandStats>(request)
+    }
+
+    /// Return the sprite's top-level commands, loop groups and trigger groups.
+    pub fn commands(&mut self) -> Result<models::SpriteCommandsResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.commands"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SpriteCommandsResult>(request)
+    }
+
     /// Close the most recent loop or trigger command group on the sprite.
     pub fn end_group(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self.sb.exec(json!({ "op": "Sprite.endGroup", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
         Ok(())
     }
 
+    /// Check whether the sprite's sampled bounds intersect the screen at a time.
+    pub fn in_screen_bounds(
+        &mut self,
+        options: impl Into<SpriteBoundsOptions>,
+    ) -> Result<bool, Error> {
+        let options: SpriteBoundsOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.inScreenBounds"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
     /// Return the sprite's identifier, texture, origin and initial state.
     pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
         self.sb.exec(json!({ "op": "Sprite.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
+    }
+
+    /// Return whether any sprite command is active at the requested time.
+    pub fn is_active(&mut self, options: impl Into<SpriteTimeOptions>) -> Result<bool, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.isActive"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<bool>(value)?)
+    }
+
+    /// Set whether the sprite is excluded from storyboard output.
+    pub fn set_exclude(&mut self, options: impl Into<SpriteExcludeOptions>) -> Result<(), Error> {
+        let options: SpriteExcludeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.setExclude"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
+    /// Update the sprite's initial texture, origin, position, transform or flags.
+    pub fn set_initial_state(
+        &mut self,
+        options: impl Into<SpriteInitialStateOptions>,
+    ) -> Result<models::SpriteInfo, Error> {
+        let options: SpriteInitialStateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.setInitialState"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SpriteInfo>(request)
+    }
+
+    /// Set the sprite's display name.
+    pub fn set_name(&mut self, options: impl Into<SpriteNameOptions>) -> Result<(), Error> {
+        let options: SpriteNameOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.setName"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
     }
 
     /// Start a loop command group on the sprite with a count and start time.
@@ -17892,6 +31872,38 @@ impl<'a> Sprite<'a> {
     ) -> Result<models::SpriteState, Error> {
         let options: SpriteTimeOptions = options.into();
         self.sb.exec(json!({ "op": "Sprite.stateAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
+    }
+
+    /// Return the sprite's effective command time span.
+    pub fn time_range(&mut self) -> Result<models::TimeRangeResult, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.timeRange"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::TimeRangeResult>(request)
+    }
+
+    /// Write the sprite as .osb text using optional writer settings.
+    pub fn write_osb(
+        &mut self,
+        options: impl Into<SpriteWriteOsbOptions>,
+    ) -> Result<String, Error> {
+        let options: SpriteWriteOsbOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.writeOsb"));
+        let request = serde_json::Value::Object(request);
+        let value = self.sb.exec::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<String>(value)?)
     }
 }
 
@@ -17933,7 +31945,7 @@ impl<'a> Animation<'a> {
     }
 
     /// Return the animation sprite's initial state and frame metadata.
-    pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
+    pub fn info(&mut self) -> Result<models::AnimationInfo, Error> {
         self.sprite.sb.exec(json!({ "op": "Animation.info", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite }))
     }
 
@@ -17941,6 +31953,23 @@ impl<'a> Animation<'a> {
     pub fn loop_duration(&mut self) -> Result<f64, Error> {
         let result: models::ScalarResult = self.sprite.sb.exec(json!({ "op": "Animation.loopDuration", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite }))?;
         Ok(result.value)
+    }
+
+    /// Sample the animation sprite's state at a time.
+    pub fn state_at(
+        &mut self,
+        options: impl Into<SpriteTimeOptions>,
+    ) -> Result<models::AnimationState, Error> {
+        let options: SpriteTimeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.sprite.handle.layer));
+        request.insert("sprite".to_string(), json!(self.sprite.handle.sprite));
+        request.insert("op".to_string(), json!("Animation.stateAt"));
+        let request = serde_json::Value::Object(request);
+        self.sprite.sb.exec::<models::AnimationState>(request)
     }
 
     /// Return the frame-numbered texture path active at the requested time.
@@ -18109,50 +32138,31 @@ fn helper_command_list(
 
 /// The composed stateless osb_client, mirroring the other SDKs' entry points.
 pub struct Client {
-    pub beatmap: Beatmap,
-    pub camera2d: Camera2d,
-    pub camera3d: Camera3d,
     pub color: Color,
     pub command: Command,
-    pub control_point: ControlPoint,
-    pub core: Core,
     pub curve: Curve,
     pub diagnostics: Diagnostics,
     pub easing: Easing,
+    pub engine: Engine,
     pub helpers: Helpers,
     pub io: IO,
     pub image: Image,
     pub image_gen: ImageGen,
     pub keyframe: Keyframe,
-    pub line2d: Line2d,
-    pub line3d: Line3d,
     pub r#loop: Loop,
     pub math: Math,
     pub media: Media,
-    pub mesh2d: Mesh2d,
-    pub mesh3d: Mesh3d,
-    pub node2d: Node2d,
-    pub node3d: Node3d,
-    pub object2d: Object2d,
-    pub object3d: Object3d,
     pub optimize: Optimize,
     pub orientation: Orientation,
     pub origin: Origin,
     pub osu_playfield: OsuPlayfield,
     pub parsing: Parsing,
     pub procedural: Procedural,
-    pub scene2d: Scene2d,
-    pub scene3d: Scene3d,
-    pub sprite2d: Sprite2d,
-    pub sprite3d: Sprite3d,
     pub storyboard_field: StoryboardField,
     pub subdivision: Subdivision,
     pub text: Text,
     pub timeline: Timeline,
     pub timeline_context: TimelineContext,
-    pub triangle2d: Triangle2d,
-    pub triangle3d: Triangle3d,
-    pub world: World,
 }
 
 impl Default for Client {
@@ -18164,50 +32174,31 @@ impl Default for Client {
 impl Client {
     pub fn new() -> Self {
         Client {
-            beatmap: Beatmap,
-            camera2d: Camera2d,
-            camera3d: Camera3d,
             color: Color,
             command: Command,
-            control_point: ControlPoint,
-            core: Core,
             curve: Curve,
             diagnostics: Diagnostics,
             easing: Easing,
+            engine: Engine,
             helpers: Helpers,
             io: IO,
             image: Image,
             image_gen: ImageGen,
             keyframe: Keyframe,
-            line2d: Line2d,
-            line3d: Line3d,
             r#loop: Loop,
             math: Math,
             media: Media,
-            mesh2d: Mesh2d,
-            mesh3d: Mesh3d,
-            node2d: Node2d,
-            node3d: Node3d,
-            object2d: Object2d,
-            object3d: Object3d,
             optimize: Optimize,
             orientation: Orientation,
             origin: Origin,
             osu_playfield: OsuPlayfield,
             parsing: Parsing,
             procedural: Procedural,
-            scene2d: Scene2d,
-            scene3d: Scene3d,
-            sprite2d: Sprite2d,
-            sprite3d: Sprite3d,
             storyboard_field: StoryboardField,
             subdivision: Subdivision,
             text: Text,
             timeline: Timeline,
             timeline_context: TimelineContext,
-            triangle2d: Triangle2d,
-            triangle3d: Triangle3d,
-            world: World,
         }
     }
 }

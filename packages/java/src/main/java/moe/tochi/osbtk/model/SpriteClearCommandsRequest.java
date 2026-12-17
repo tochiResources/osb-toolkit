@@ -319,7 +319,7 @@ public class SpriteClearCommandsRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SpriteClearCommandsRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SpriteClearCommandsRequest.class) {
          return null; // this class only serializes 'SpriteClearCommandsRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

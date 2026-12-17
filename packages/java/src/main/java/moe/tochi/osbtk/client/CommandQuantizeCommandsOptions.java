@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.StoryboardCommand;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Round command times and scalar values to the requested steps.

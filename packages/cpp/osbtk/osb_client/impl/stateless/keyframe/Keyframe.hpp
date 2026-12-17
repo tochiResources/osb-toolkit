@@ -12,20 +12,20 @@ inline Json KeyframeBase::align_keyframes(const KeyframeAlignKeyframesOptions& o
 
 inline Json KeyframeBase::align_keyframes() {
     KeyframeAlignKeyframesOptions positional_options;
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json KeyframeBase::align_keyframes(T&& value) {
     KeyframeAlignKeyframesOptions positional_options;
     positional_options.beat = std::forward<T>(value);
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel) {
     KeyframeAlignKeyframesOptions positional_options;
     positional_options.beat = beat;
     positional_options.channel = channel;
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -33,7 +33,7 @@ inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optio
     positional_options.beat = beat;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -42,7 +42,7 @@ inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optio
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset) {
@@ -52,7 +52,7 @@ inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optio
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.offset = offset;
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> offset, std::optional<int> subdivision) {
@@ -63,7 +63,7 @@ inline Json KeyframeBase::align_keyframes(std::optional<double> beat, std::optio
     positional_options.kind = kind;
     positional_options.offset = offset;
     positional_options.subdivision = subdivision;
-    return align_keyframes(positional_options);
+    return KeyframeBase::align_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::call(const HelperOptions& options) {
@@ -73,14 +73,14 @@ inline Json KeyframeBase::call(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json KeyframeBase::call(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return call(positional_options);
+    return KeyframeBase::call(positional_options);
 }
 
 inline Json KeyframeBase::call(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return call(positional_options);
+    return KeyframeBase::call(positional_options);
 }
 
 inline Json KeyframeBase::ease_keyframes(const KeyframeEaseKeyframesOptions& options) {
@@ -90,14 +90,14 @@ inline Json KeyframeBase::ease_keyframes(const KeyframeEaseKeyframesOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json KeyframeBase::ease_keyframes(T&& value) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = std::forward<T>(value);
-    return ease_keyframes(positional_options);
+    return KeyframeBase::ease_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel) {
     KeyframeEaseKeyframesOptions positional_options;
     positional_options.easing = easing;
     positional_options.channel = channel;
-    return ease_keyframes(positional_options);
+    return KeyframeBase::ease_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -105,7 +105,7 @@ inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Chann
     positional_options.easing = easing;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return ease_keyframes(positional_options);
+    return KeyframeBase::ease_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -114,7 +114,7 @@ inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Chann
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return ease_keyframes(positional_options);
+    return KeyframeBase::ease_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> samples) {
@@ -124,7 +124,7 @@ inline Json KeyframeBase::ease_keyframes(std::string easing, std::optional<Chann
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.samples = samples;
-    return ease_keyframes(positional_options);
+    return KeyframeBase::ease_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::flatten(const KeyframeFlattenOptions& options) {
@@ -133,20 +133,20 @@ inline Json KeyframeBase::flatten(const KeyframeFlattenOptions& options) {
 
 inline Json KeyframeBase::flatten() {
     KeyframeFlattenOptions positional_options;
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int>> inline Json KeyframeBase::flatten(T&& value) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = std::forward<T>(value);
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel) {
     KeyframeFlattenOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -154,7 +154,7 @@ inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::opt
     positional_options.axis = axis;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -163,7 +163,7 @@ inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::opt
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode) {
@@ -173,7 +173,7 @@ inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::opt
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.mode = mode;
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value) {
@@ -184,7 +184,7 @@ inline Json KeyframeBase::flatten(std::optional<sdk::ChannelAxis> axis, std::opt
     positional_options.kind = kind;
     positional_options.mode = mode;
     positional_options.value = value;
-    return flatten(positional_options);
+    return KeyframeBase::flatten(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(const KeyframeLoopKeyframesOptions& options) {
@@ -193,20 +193,20 @@ inline Json KeyframeBase::loop_keyframes(const KeyframeLoopKeyframesOptions& opt
 
 inline Json KeyframeBase::loop_keyframes() {
     KeyframeLoopKeyframesOptions positional_options;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::loop_keyframes(T&& value) {
     KeyframeLoopKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeLoopKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count) {
@@ -214,7 +214,7 @@ inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.count = count;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end) {
@@ -223,7 +223,7 @@ inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::
     positional_options.commands = commands;
     positional_options.count = count;
     positional_options.end = end;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind) {
@@ -233,7 +233,7 @@ inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::
     positional_options.count = count;
     positional_options.end = end;
     positional_options.kind = kind;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong) {
@@ -244,7 +244,7 @@ inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::
     positional_options.end = end;
     positional_options.kind = kind;
     positional_options.ping_pong = ping_pong;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start) {
@@ -256,7 +256,7 @@ inline Json KeyframeBase::loop_keyframes(std::optional<Channel2d> channel, std::
     positional_options.kind = kind;
     positional_options.ping_pong = ping_pong;
     positional_options.start = start;
-    return loop_keyframes(positional_options);
+    return KeyframeBase::loop_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::merge_keyframes(const KeyframeMergeKeyframesOptions& options) {
@@ -266,14 +266,14 @@ inline Json KeyframeBase::merge_keyframes(const KeyframeMergeKeyframesOptions& o
 template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int>> inline Json KeyframeBase::merge_keyframes(T&& value) {
     KeyframeMergeKeyframesOptions positional_options;
     positional_options.other = std::forward<T>(value);
-    return merge_keyframes(positional_options);
+    return KeyframeBase::merge_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount) {
     KeyframeMergeKeyframesOptions positional_options;
     positional_options.other = other;
     positional_options.amount = amount;
-    return merge_keyframes(positional_options);
+    return KeyframeBase::merge_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel) {
@@ -281,7 +281,7 @@ inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double>
     positional_options.other = other;
     positional_options.amount = amount;
     positional_options.channel = channel;
-    return merge_keyframes(positional_options);
+    return KeyframeBase::merge_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -290,7 +290,7 @@ inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double>
     positional_options.amount = amount;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return merge_keyframes(positional_options);
+    return KeyframeBase::merge_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double> amount, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -300,7 +300,7 @@ inline Json KeyframeBase::merge_keyframes(Channel2d other, std::optional<double>
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return merge_keyframes(positional_options);
+    return KeyframeBase::merge_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::mirror(const KeyframeMirrorOptions& options) {
@@ -309,20 +309,20 @@ inline Json KeyframeBase::mirror(const KeyframeMirrorOptions& options) {
 
 inline Json KeyframeBase::mirror() {
     KeyframeMirrorOptions positional_options;
-    return mirror(positional_options);
+    return KeyframeBase::mirror(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int>> inline Json KeyframeBase::mirror(T&& value) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = std::forward<T>(value);
-    return mirror(positional_options);
+    return KeyframeBase::mirror(positional_options);
 }
 
 inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel) {
     KeyframeMirrorOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
-    return mirror(positional_options);
+    return KeyframeBase::mirror(positional_options);
 }
 
 inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -330,7 +330,7 @@ inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::opti
     positional_options.axis = axis;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return mirror(positional_options);
+    return KeyframeBase::mirror(positional_options);
 }
 
 inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -339,7 +339,7 @@ inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::opti
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return mirror(positional_options);
+    return KeyframeBase::mirror(positional_options);
 }
 
 inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> pivot) {
@@ -349,7 +349,7 @@ inline Json KeyframeBase::mirror(std::optional<sdk::ChannelAxis> axis, std::opti
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.pivot = pivot;
-    return mirror(positional_options);
+    return KeyframeBase::mirror(positional_options);
 }
 
 inline Json KeyframeBase::offset_keyframes(const KeyframeOffsetKeyframesOptions& options) {
@@ -358,20 +358,20 @@ inline Json KeyframeBase::offset_keyframes(const KeyframeOffsetKeyframesOptions&
 
 inline Json KeyframeBase::offset_keyframes() {
     KeyframeOffsetKeyframesOptions positional_options;
-    return offset_keyframes(positional_options);
+    return KeyframeBase::offset_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::offset_keyframes(T&& value) {
     KeyframeOffsetKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return offset_keyframes(positional_options);
+    return KeyframeBase::offset_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeOffsetKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return offset_keyframes(positional_options);
+    return KeyframeBase::offset_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta) {
@@ -379,7 +379,7 @@ inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.delta = delta;
-    return offset_keyframes(positional_options);
+    return KeyframeBase::offset_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel) {
@@ -388,7 +388,7 @@ inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std
     positional_options.commands = commands;
     positional_options.delta = delta;
     positional_options.delta_channel = delta_channel;
-    return offset_keyframes(positional_options);
+    return KeyframeBase::offset_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> delta, std::optional<Channel2d> delta_channel, std::optional<std::string> kind) {
@@ -398,7 +398,7 @@ inline Json KeyframeBase::offset_keyframes(std::optional<Channel2d> channel, std
     positional_options.delta = delta;
     positional_options.delta_channel = delta_channel;
     positional_options.kind = kind;
-    return offset_keyframes(positional_options);
+    return KeyframeBase::offset_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::pulse(const KeyframePulseOptions& options) {
@@ -407,20 +407,20 @@ inline Json KeyframeBase::pulse(const KeyframePulseOptions& options) {
 
 inline Json KeyframeBase::pulse() {
     KeyframePulseOptions positional_options;
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline Json KeyframeBase::pulse(T&& value) {
     KeyframePulseOptions positional_options;
     positional_options.amplitude = std::forward<T>(value);
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base) {
     KeyframePulseOptions positional_options;
     positional_options.amplitude = amplitude;
     positional_options.base = base;
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration) {
@@ -428,7 +428,7 @@ inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<d
     positional_options.amplitude = amplitude;
     positional_options.base = base;
     positional_options.duration = duration;
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency) {
@@ -437,7 +437,7 @@ inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<d
     positional_options.base = base;
     positional_options.duration = duration;
     positional_options.frequency = frequency;
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase) {
@@ -447,7 +447,7 @@ inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<d
     positional_options.duration = duration;
     positional_options.frequency = frequency;
     positional_options.phase = phase;
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<double> base, std::optional<double> duration, std::optional<double> frequency, std::optional<double> phase, std::optional<double> step) {
@@ -458,7 +458,7 @@ inline Json KeyframeBase::pulse(std::optional<double> amplitude, std::optional<d
     positional_options.frequency = frequency;
     positional_options.phase = phase;
     positional_options.step = step;
-    return pulse(positional_options);
+    return KeyframeBase::pulse(positional_options);
 }
 
 inline Json KeyframeBase::randomize(const KeyframeRandomizeOptions& options) {
@@ -467,20 +467,20 @@ inline Json KeyframeBase::randomize(const KeyframeRandomizeOptions& options) {
 
 inline Json KeyframeBase::randomize() {
     KeyframeRandomizeOptions positional_options;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::ChannelAxis>, T>, int>> inline Json KeyframeBase::randomize(T&& value) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = std::forward<T>(value);
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel) {
     KeyframeRandomizeOptions positional_options;
     positional_options.axis = axis;
     positional_options.channel = channel;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -488,7 +488,7 @@ inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::o
     positional_options.axis = axis;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -497,7 +497,7 @@ inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::o
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max) {
@@ -507,7 +507,7 @@ inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::o
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.max = max;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min) {
@@ -518,7 +518,7 @@ inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::o
     positional_options.kind = kind;
     positional_options.max = max;
     positional_options.min = min;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed) {
@@ -530,7 +530,7 @@ inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::o
     positional_options.max = max;
     positional_options.min = min;
     positional_options.seed = seed;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<double> max, std::optional<double> min, std::optional<int> seed, std::optional<double> step) {
@@ -543,7 +543,7 @@ inline Json KeyframeBase::randomize(std::optional<sdk::ChannelAxis> axis, std::o
     positional_options.min = min;
     positional_options.seed = seed;
     positional_options.step = step;
-    return randomize(positional_options);
+    return KeyframeBase::randomize(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(const KeyframeRepeatKeyframesOptions& options) {
@@ -552,20 +552,20 @@ inline Json KeyframeBase::repeat_keyframes(const KeyframeRepeatKeyframesOptions&
 
 inline Json KeyframeBase::repeat_keyframes() {
     KeyframeRepeatKeyframesOptions positional_options;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::repeat_keyframes(T&& value) {
     KeyframeRepeatKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeRepeatKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count) {
@@ -573,7 +573,7 @@ inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.count = count;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end) {
@@ -582,7 +582,7 @@ inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std
     positional_options.commands = commands;
     positional_options.count = count;
     positional_options.end = end;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind) {
@@ -592,7 +592,7 @@ inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std
     positional_options.count = count;
     positional_options.end = end;
     positional_options.kind = kind;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong) {
@@ -603,7 +603,7 @@ inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std
     positional_options.end = end;
     positional_options.kind = kind;
     positional_options.ping_pong = ping_pong;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<double> end, std::optional<std::string> kind, std::optional<bool> ping_pong, std::optional<double> start) {
@@ -615,7 +615,7 @@ inline Json KeyframeBase::repeat_keyframes(std::optional<Channel2d> channel, std
     positional_options.kind = kind;
     positional_options.ping_pong = ping_pong;
     positional_options.start = start;
-    return repeat_keyframes(positional_options);
+    return KeyframeBase::repeat_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::resample_keyframes(const KeyframeResampleKeyframesOptions& options) {
@@ -624,20 +624,20 @@ inline Json KeyframeBase::resample_keyframes(const KeyframeResampleKeyframesOpti
 
 inline Json KeyframeBase::resample_keyframes() {
     KeyframeResampleKeyframesOptions positional_options;
-    return resample_keyframes(positional_options);
+    return KeyframeBase::resample_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::resample_keyframes(T&& value) {
     KeyframeResampleKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return resample_keyframes(positional_options);
+    return KeyframeBase::resample_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeResampleKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return resample_keyframes(positional_options);
+    return KeyframeBase::resample_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count) {
@@ -645,7 +645,7 @@ inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, s
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.count = count;
-    return resample_keyframes(positional_options);
+    return KeyframeBase::resample_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind) {
@@ -654,7 +654,7 @@ inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, s
     positional_options.commands = commands;
     positional_options.count = count;
     positional_options.kind = kind;
-    return resample_keyframes(positional_options);
+    return KeyframeBase::resample_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> count, std::optional<std::string> kind, std::optional<double> step) {
@@ -664,7 +664,7 @@ inline Json KeyframeBase::resample_keyframes(std::optional<Channel2d> channel, s
     positional_options.count = count;
     positional_options.kind = kind;
     positional_options.step = step;
-    return resample_keyframes(positional_options);
+    return KeyframeBase::resample_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::reverse_keyframes(const KeyframeReverseKeyframesOptions& options) {
@@ -673,20 +673,20 @@ inline Json KeyframeBase::reverse_keyframes(const KeyframeReverseKeyframesOption
 
 inline Json KeyframeBase::reverse_keyframes() {
     KeyframeReverseKeyframesOptions positional_options;
-    return reverse_keyframes(positional_options);
+    return KeyframeBase::reverse_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::reverse_keyframes(T&& value) {
     KeyframeReverseKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return reverse_keyframes(positional_options);
+    return KeyframeBase::reverse_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeReverseKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return reverse_keyframes(positional_options);
+    return KeyframeBase::reverse_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end) {
@@ -694,7 +694,7 @@ inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, st
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.end = end;
-    return reverse_keyframes(positional_options);
+    return KeyframeBase::reverse_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind) {
@@ -703,7 +703,7 @@ inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, st
     positional_options.commands = commands;
     positional_options.end = end;
     positional_options.kind = kind;
-    return reverse_keyframes(positional_options);
+    return KeyframeBase::reverse_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
@@ -713,7 +713,7 @@ inline Json KeyframeBase::reverse_keyframes(std::optional<Channel2d> channel, st
     positional_options.end = end;
     positional_options.kind = kind;
     positional_options.start = start;
-    return reverse_keyframes(positional_options);
+    return KeyframeBase::reverse_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::scale_keyframes(const KeyframeScaleKeyframesOptions& options) {
@@ -723,14 +723,14 @@ inline Json KeyframeBase::scale_keyframes(const KeyframeScaleKeyframesOptions& o
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json KeyframeBase::scale_keyframes(T&& value) {
     KeyframeScaleKeyframesOptions positional_options;
     positional_options.factor = std::forward<T>(value);
-    return scale_keyframes(positional_options);
+    return KeyframeBase::scale_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d> channel) {
     KeyframeScaleKeyframesOptions positional_options;
     positional_options.factor = factor;
     positional_options.channel = channel;
-    return scale_keyframes(positional_options);
+    return KeyframeBase::scale_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
@@ -738,7 +738,7 @@ inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d
     positional_options.factor = factor;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return scale_keyframes(positional_options);
+    return KeyframeBase::scale_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -747,7 +747,7 @@ inline Json KeyframeBase::scale_keyframes(double factor, std::optional<Channel2d
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return scale_keyframes(positional_options);
+    return KeyframeBase::scale_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::scatter(const KeyframeScatterOptions& options) {
@@ -756,20 +756,20 @@ inline Json KeyframeBase::scatter(const KeyframeScatterOptions& options) {
 
 inline Json KeyframeBase::scatter() {
     KeyframeScatterOptions positional_options;
-    return scatter(positional_options);
+    return KeyframeBase::scatter(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int>> inline Json KeyframeBase::scatter(T&& value) {
     KeyframeScatterOptions positional_options;
     positional_options.count = std::forward<T>(value);
-    return scatter(positional_options);
+    return KeyframeBase::scatter(positional_options);
 }
 
 inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max) {
     KeyframeScatterOptions positional_options;
     positional_options.count = count;
     positional_options.max = max;
-    return scatter(positional_options);
+    return KeyframeBase::scatter(positional_options);
 }
 
 inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min) {
@@ -777,7 +777,7 @@ inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::V
     positional_options.count = count;
     positional_options.max = max;
     positional_options.min = min;
-    return scatter(positional_options);
+    return KeyframeBase::scatter(positional_options);
 }
 
 inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed) {
@@ -786,7 +786,7 @@ inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::V
     positional_options.max = max;
     positional_options.min = min;
     positional_options.seed = seed;
-    return scatter(positional_options);
+    return KeyframeBase::scatter(positional_options);
 }
 
 inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<double> spread) {
@@ -796,7 +796,7 @@ inline Json KeyframeBase::scatter(std::optional<int> count, std::optional<sdk::V
     positional_options.min = min;
     positional_options.seed = seed;
     positional_options.spread = spread;
-    return scatter(positional_options);
+    return KeyframeBase::scatter(positional_options);
 }
 
 inline Json KeyframeBase::simplify_keyframes(const KeyframeSimplifyKeyframesOptions& options) {
@@ -805,20 +805,20 @@ inline Json KeyframeBase::simplify_keyframes(const KeyframeSimplifyKeyframesOpti
 
 inline Json KeyframeBase::simplify_keyframes() {
     KeyframeSimplifyKeyframesOptions positional_options;
-    return simplify_keyframes(positional_options);
+    return KeyframeBase::simplify_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::simplify_keyframes(T&& value) {
     KeyframeSimplifyKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return simplify_keyframes(positional_options);
+    return KeyframeBase::simplify_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeSimplifyKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return simplify_keyframes(positional_options);
+    return KeyframeBase::simplify_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals) {
@@ -826,7 +826,7 @@ inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, s
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.decimals = decimals;
-    return simplify_keyframes(positional_options);
+    return KeyframeBase::simplify_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind) {
@@ -835,7 +835,7 @@ inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, s
     positional_options.commands = commands;
     positional_options.decimals = decimals;
     positional_options.kind = kind;
-    return simplify_keyframes(positional_options);
+    return KeyframeBase::simplify_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<int> decimals, std::optional<std::string> kind, std::optional<double> tolerance) {
@@ -845,7 +845,7 @@ inline Json KeyframeBase::simplify_keyframes(std::optional<Channel2d> channel, s
     positional_options.decimals = decimals;
     positional_options.kind = kind;
     positional_options.tolerance = tolerance;
-    return simplify_keyframes(positional_options);
+    return KeyframeBase::simplify_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::smooth_keyframes(const KeyframeSmoothKeyframesOptions& options) {
@@ -854,20 +854,20 @@ inline Json KeyframeBase::smooth_keyframes(const KeyframeSmoothKeyframesOptions&
 
 inline Json KeyframeBase::smooth_keyframes() {
     KeyframeSmoothKeyframesOptions positional_options;
-    return smooth_keyframes(positional_options);
+    return KeyframeBase::smooth_keyframes(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<Channel2d>, T>, int>> inline Json KeyframeBase::smooth_keyframes(T&& value) {
     KeyframeSmoothKeyframesOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return smooth_keyframes(positional_options);
+    return KeyframeBase::smooth_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands) {
     KeyframeSmoothKeyframesOptions positional_options;
     positional_options.channel = channel;
     positional_options.commands = commands;
-    return smooth_keyframes(positional_options);
+    return KeyframeBase::smooth_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind) {
@@ -875,7 +875,7 @@ inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std
     positional_options.channel = channel;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return smooth_keyframes(positional_options);
+    return KeyframeBase::smooth_keyframes(positional_options);
 }
 
 inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std::optional<std::vector<StoryboardCommand>> commands, std::optional<std::string> kind, std::optional<int> window) {
@@ -884,7 +884,7 @@ inline Json KeyframeBase::smooth_keyframes(std::optional<Channel2d> channel, std
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.window = window;
-    return smooth_keyframes(positional_options);
+    return KeyframeBase::smooth_keyframes(positional_options);
 }
 
 inline double KeyframeBase::stagger(const KeyframeStaggerOptions& options) {
@@ -895,7 +895,7 @@ inline double KeyframeBase::stagger(int index, double step) {
     KeyframeStaggerOptions positional_options;
     positional_options.index = index;
     positional_options.step = step;
-    return stagger(positional_options);
+    return KeyframeBase::stagger(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

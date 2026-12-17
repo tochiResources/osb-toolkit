@@ -301,7 +301,7 @@ public class Glyph {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Glyph.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Glyph.class) {
          return null; // this class only serializes 'Glyph' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

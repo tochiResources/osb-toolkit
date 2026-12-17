@@ -224,7 +224,7 @@ public class MathLerpRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathLerpRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathLerpRequest.class) {
          return null; // this class only serializes 'MathLerpRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../../runtime';
-import type { Node3dChild } from '../../scene/Node3dChild';
+import type { Node3dChild } from '../../storyboard/Node3dChild';
 import {
     Node3dChildFromJSON,
     Node3dChildFromJSONTyped,
     Node3dChildToJSON,
     Node3dChildToJSONTyped,
-} from '../../scene/Node3dChild';
+} from '../../storyboard/Node3dChild';
 import type { Scene3d } from '../../scene/Scene3d';
 import {
     Scene3dFromJSON,

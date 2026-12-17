@@ -199,7 +199,7 @@ public class ColorDesaturateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ColorDesaturateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ColorDesaturateRequest.class) {
          return null; // this class only serializes 'ColorDesaturateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

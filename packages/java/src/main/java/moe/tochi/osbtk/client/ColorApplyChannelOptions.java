@@ -5,6 +5,7 @@ import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ColorApplyOp;
 import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Apply a named color operation to every keyframe in a color channel.

@@ -171,7 +171,7 @@ public class Scene2dGenerateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Scene2dGenerateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Scene2dGenerateRequest.class) {
          return null; // this class only serializes 'Scene2dGenerateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

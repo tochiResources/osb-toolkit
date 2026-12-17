@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Camera3dKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Create an empty 3D camera value of the requested kind.

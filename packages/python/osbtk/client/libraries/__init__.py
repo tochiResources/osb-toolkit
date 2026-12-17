@@ -1,34 +1,15 @@
-from osbtk.client.libraries.beatmap.beatmap import Beatmap
-from osbtk.client.libraries.scene.camera2d import Camera2d
-from osbtk.client.libraries.scene.camera3d import Camera3d
-from osbtk.client.libraries.beatmap.control_point import ControlPoint
 from osbtk.client.libraries.diagnostics.diagnostics import Diagnostics
 from osbtk.client.libraries.core.helpers import Helpers
 from osbtk.client.libraries.io.io import IO
 from osbtk.client.libraries.image.image import Image
 from osbtk.client.libraries.image.image_gen import ImageGen
-from osbtk.client.libraries.scene.line2d import Line2d
-from osbtk.client.libraries.scene.line3d import Line3d
 from osbtk.client.libraries.loops.loop import Loop
 from osbtk.client.libraries.media.media import Media
-from osbtk.client.libraries.scene.mesh2d import Mesh2d
-from osbtk.client.libraries.scene.mesh3d import Mesh3d
-from osbtk.client.libraries.scene.node2d import Node2d
-from osbtk.client.libraries.scene.node3d import Node3d
-from osbtk.client.libraries.scene.object2d import Object2d
-from osbtk.client.libraries.scene.object3d import Object3d
 from osbtk.client.libraries.optimize.optimize import Optimize
 from osbtk.client.libraries.orientation.orientation import Orientation
 from osbtk.client.libraries.procedural.procedural import Procedural
-from osbtk.client.libraries.scene.scene2d import Scene2d
-from osbtk.client.libraries.scene.scene3d import Scene3d
-from osbtk.client.libraries.scene.sprite2d import Sprite2d
-from osbtk.client.libraries.scene.sprite3d import Sprite3d
 from osbtk.client.libraries.subdivision.subdivision import Subdivision
 from osbtk.client.libraries.text.text import Text
 from osbtk.client.libraries.timeline.timeline_context import TimelineContext
-from osbtk.client.libraries.scene.triangle2d import Triangle2d
-from osbtk.client.libraries.scene.triangle3d import Triangle3d
-from osbtk.client.libraries.scene.world import World
 
-__all__ = ["Beatmap", "Camera2d", "Camera3d", "ControlPoint", "Diagnostics", "Helpers", "IO", "Image", "ImageGen", "Line2d", "Line3d", "Loop", "Media", "Mesh2d", "Mesh3d", "Node2d", "Node3d", "Object2d", "Object3d", "Optimize", "Orientation", "Procedural", "Scene2d", "Scene3d", "Sprite2d", "Sprite3d", "Subdivision", "Text", "TimelineContext", "Triangle2d", "Triangle3d", "World"]
+__all__ = ["Diagnostics", "Helpers", "IO", "Image", "ImageGen", "Loop", "Media", "Optimize", "Orientation", "Procedural", "Subdivision", "Text", "TimelineContext"]

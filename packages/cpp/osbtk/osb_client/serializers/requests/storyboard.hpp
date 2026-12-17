@@ -7,6 +7,39 @@
 
 namespace osbtk::osb_client {
 
+inline std::string request_json(const BeatmapCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.approach_rate) add("approachRate", sdk::detail::number(*value.approach_rate));
+    if (value.artist) add("artist", sdk::detail::quote(*value.artist));
+    if (value.audio_filename) add("audioFilename", sdk::detail::quote(*value.audio_filename));
+    if (value.background_path) add("backgroundPath", sdk::detail::quote(*value.background_path));
+    if (value.bookmarks) add("bookmarks", json(*value.bookmarks));
+    if (value.breaks) add("breaks", json(*value.breaks));
+    if (value.circle_size) add("circleSize", sdk::detail::number(*value.circle_size));
+    if (value.combo_colors) add("comboColors", json(*value.combo_colors));
+    if (value.creator) add("creator", sdk::detail::quote(*value.creator));
+    if (value.format_version) add("formatVersion", std::to_string(*value.format_version));
+    if (value.hit_objects) add("hitObjects", json(*value.hit_objects));
+    if (value.hp_drain_rate) add("hpDrainRate", sdk::detail::number(*value.hp_drain_rate));
+    if (value.id) add("id", std::to_string(*value.id));
+    if (value.mode) add("mode", std::to_string(*value.mode));
+    if (value.overall_difficulty) add("overallDifficulty", sdk::detail::number(*value.overall_difficulty));
+    if (value.slider_multiplier) add("sliderMultiplier", sdk::detail::number(*value.slider_multiplier));
+    if (value.slider_tick_rate) add("sliderTickRate", sdk::detail::number(*value.slider_tick_rate));
+    if (value.stack_leniency) add("stackLeniency", sdk::detail::number(*value.stack_leniency));
+    if (value.timing_points) add("timingPoints", json(*value.timing_points));
+    if (value.title) add("title", sdk::detail::quote(*value.title));
+    if (value.version) add("version", sdk::detail::quote(*value.version));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const BeatmapNameOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -36,6 +69,29 @@ inline std::string request_json(const CommandOptions& value) {
     if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
     if (value.start) add("start", sdk::command_value_json(*value.start));
     add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ControlPointCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beat_duration) add("beatDuration", sdk::detail::number(*value.beat_duration));
+    if (value.beat_per_measure) add("beatPerMeasure", std::to_string(*value.beat_per_measure));
+    if (value.custom_sample_set) add("customSampleSet", std::to_string(*value.custom_sample_set));
+    if (value.effect_flags) add("effectFlags", std::to_string(*value.effect_flags));
+    if (value.is_kiai) add("isKiai", (*value.is_kiai ? "true" : "false"));
+    if (value.omit_first_bar_line) add("omitFirstBarLine", (*value.omit_first_bar_line ? "true" : "false"));
+    if (value.sample_set) add("sampleSet", sdk::detail::quote(*value.sample_set));
+    if (value.speed_multiplier) add("speedMultiplier", sdk::detail::number(*value.speed_multiplier));
+    if (value.time) add("time", sdk::detail::number(*value.time));
+    if (value.timing_change) add("timingChange", (*value.timing_change ? "true" : "false"));
+    if (value.volume) add("volume", sdk::detail::number(*value.volume));
     body += "}";
     return body;
 }
@@ -305,6 +361,724 @@ inline std::string request_json(const LayerHandleOptions& value) {
     if (value.index) add("index", std::to_string(*value.index));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.osb_layer) add("osbLayer", sdk::detail::quote(sdk::to_string(*value.osb_layer)));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Line3dExCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.cap_overlap) add("capOverlap", sdk::detail::number(*value.cap_overlap));
+    if (value.cap_sprite) add("capSprite", sdk::detail::quote(*value.cap_sprite));
+    if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
+    if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
+    if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
+    if (value.end_thickness) add("endThickness", sdk::detail::number(*value.end_thickness));
+    if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.start_thickness) add("startThickness", sdk::detail::number(*value.start_thickness));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Mesh2dRotationFlipOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.flip) add("flip", (*value.flip ? "true" : "false"));
+    add("state", json(value.state));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Mesh3dRotationFlipOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.flip) add("flip", (*value.flip ? "true" : "false"));
+    add("state", json(value.state));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dBoundsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bounds) add("bounds", json(*value.bounds));
+    if (value.origin_offset) add("originOffset", detail::vec(*value.origin_offset));
+    add("size", json(value.size));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dClearOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.clean_cut) add("cleanCut", (*value.clean_cut ? "true" : "false"));
+    if (value.from_time) add("fromTime", sdk::detail::number(*value.from_time));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.to_time) add("toTime", sdk::detail::number(*value.to_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::command_value_json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
+    if (value.start) add("start", sdk::command_value_json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dLoopOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.count) add("count", sdk::detail::number(*value.count));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dNameOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dOrientationOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.locked_axes) add("lockedAxes", json(*value.locked_axes));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dParameterCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dScalarCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dTriggerOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.group) add("group", std::to_string(*value.group));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dVectorCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", detail::vec(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start) add("start", detail::vec(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dBoundsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bounds) add("bounds", json(*value.bounds));
+    if (value.origin_offset) add("originOffset", detail::vec(*value.origin_offset));
+    add("size", json(value.size));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dClearOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.clean_cut) add("cleanCut", (*value.clean_cut ? "true" : "false"));
+    if (value.from_time) add("fromTime", sdk::detail::number(*value.from_time));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.to_time) add("toTime", sdk::detail::number(*value.to_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::command_value_json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
+    if (value.start) add("start", sdk::command_value_json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dLoopOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.count) add("count", sdk::detail::number(*value.count));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dNameOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dOrientationOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.locked_axes) add("lockedAxes", json(*value.locked_axes));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dParameterCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.parameter) add("parameter", sdk::detail::quote(*value.parameter));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dScalarCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dTriggerOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.group) add("group", std::to_string(*value.group));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dVectorCommandOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dAddChildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("child", json(value.child));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dAddChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("children", json(value.children));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dAdditiveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dColorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.color) add("color", json(*value.color));
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dExcludeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("exclude", (value.exclude ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dFadeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.opacity) add("opacity", sdk::detail::number(*value.opacity));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dRemoveChildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dRemoveChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("indexes", json(value.indexes));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dTimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dWriteOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dAddChildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("child", json(value.child));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dAddChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("children", json(value.children));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dAdditiveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dColorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.color) add("color", json(*value.color));
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dExcludeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("exclude", (value.exclude ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dFadeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.opacity) add("opacity", sdk::detail::number(*value.opacity));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dRemoveChildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("index", std::to_string(value.index));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dRemoveChildrenOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("indexes", json(value.indexes));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dTimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dWriteOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ParentOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.scene) add("scene", json(*value.scene));
+    if (value.scene3d) add("scene3d", json(*value.scene3d));
     body += "}";
     return body;
 }

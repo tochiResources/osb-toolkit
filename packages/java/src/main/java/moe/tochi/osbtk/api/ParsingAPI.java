@@ -30,9 +30,12 @@ import java.io.IOException;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.ExportOsuRequest;
 import moe.tochi.osbtk.model.ExportOsuResult;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OszExportRequest;
 import moe.tochi.osbtk.model.OszImportRequest;
 import moe.tochi.osbtk.model.OszManifest;
+import moe.tochi.osbtk.model.ParseBytesRequest;
+import moe.tochi.osbtk.model.ParseObjRequest;
 import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.PointListResult;
@@ -464,6 +467,260 @@ public class ParsingAPI {
         return localVarCall;
     }
     /**
+     * Build call for parseGltf
+     * @param parseBytesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parseGltfCall(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = parseBytesRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Parsing.parseGltf";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parseGltfValidateBeforeCall(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'parseBytesRequest' is set
+        if (parseBytesRequest == null) {
+            throw new ApiException("Missing the required parameter 'parseBytesRequest' when calling parseGltf(Async)");
+        }
+
+        return parseGltfCall(parseBytesRequest, _callback);
+
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * @param parseBytesRequest  (required)
+     * @return Node3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3d parseGltf(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _parseGltfWithHttpInfo(parseBytesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * @param parseBytesRequest  (required)
+     * @return ApiResponse&lt;Node3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3d> _parseGltfWithHttpInfo(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+        okhttp3.Call localVarCall = parseGltfValidateBeforeCall(parseBytesRequest, null);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node. (asynchronously)
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * @param parseBytesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parseGltfAsync(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parseGltfValidateBeforeCall(parseBytesRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for parseObj
+     * @param parseObjRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parseObjCall(@javax.annotation.Nonnull ParseObjRequest parseObjRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = parseObjRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Parsing.parseObj";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parseObjValidateBeforeCall(@javax.annotation.Nonnull ParseObjRequest parseObjRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'parseObjRequest' is set
+        if (parseObjRequest == null) {
+            throw new ApiException("Missing the required parameter 'parseObjRequest' when calling parseObj(Async)");
+        }
+
+        return parseObjCall(parseObjRequest, _callback);
+
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * @param parseObjRequest  (required)
+     * @return Node3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3d parseObj(@javax.annotation.Nonnull ParseObjRequest parseObjRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _parseObjWithHttpInfo(parseObjRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * @param parseObjRequest  (required)
+     * @return ApiResponse&lt;Node3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3d> _parseObjWithHttpInfo(@javax.annotation.Nonnull ParseObjRequest parseObjRequest) throws ApiException {
+        okhttp3.Call localVarCall = parseObjValidateBeforeCall(parseObjRequest, null);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node. (asynchronously)
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * @param parseObjRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parseObjAsync(@javax.annotation.Nonnull ParseObjRequest parseObjRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parseObjValidateBeforeCall(parseObjRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for parseOsb
      * @param textRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -841,6 +1098,133 @@ public class ParsingAPI {
 
         okhttp3.Call localVarCall = parseOsuFileValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<Beatmap>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for parseStl
+     * @param parseBytesRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parseStlCall(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = parseBytesRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Parsing.parseStl";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parseStlValidateBeforeCall(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'parseBytesRequest' is set
+        if (parseBytesRequest == null) {
+            throw new ApiException("Missing the required parameter 'parseBytesRequest' when calling parseStl(Async)");
+        }
+
+        return parseStlCall(parseBytesRequest, _callback);
+
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * @param parseBytesRequest  (required)
+     * @return Node3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3d parseStl(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _parseStlWithHttpInfo(parseBytesRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * @param parseBytesRequest  (required)
+     * @return ApiResponse&lt;Node3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3d> _parseStlWithHttpInfo(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+        okhttp3.Call localVarCall = parseStlValidateBeforeCall(parseBytesRequest, null);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node. (asynchronously)
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * @param parseBytesRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parseStlAsync(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parseStlValidateBeforeCall(parseBytesRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

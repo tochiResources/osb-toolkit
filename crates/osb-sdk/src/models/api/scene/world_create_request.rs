@@ -39,6 +39,9 @@ pub struct WorldCreateRequest {
     /// World-root opacity keyframes applied to elements in the world.
     #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
     pub opacity: Option<Vec<models::Keyframe1>>,
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    #[serde(rename = "orientation", skip_serializing_if = "Option::is_none")]
+    pub orientation: Option<Vec<models::Keyframe4>>,
     /// World-root pivot keyframes applied to elements in the world.
     #[serde(rename = "pivot", skip_serializing_if = "Option::is_none")]
     pub pivot: Option<Vec<models::Keyframe3>>,
@@ -48,9 +51,6 @@ pub struct WorldCreateRequest {
     /// World-root Euler rotation keyframes in radians applied to elements in the world.
     #[serde(rename = "rotation", skip_serializing_if = "Option::is_none")]
     pub rotation: Option<Vec<models::Keyframe3>>,
-    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-    #[serde(rename = "rotationQuaternion", skip_serializing_if = "Option::is_none")]
-    pub rotation_quaternion: Option<Vec<models::Keyframe4>>,
     /// World-root X-axis rotation keyframes applied to elements in the world.
     #[serde(rename = "rotationX", skip_serializing_if = "Option::is_none")]
     pub rotation_x: Option<Vec<models::Keyframe1>>,
@@ -93,10 +93,10 @@ impl WorldCreateRequest {
             kind: None,
             name: None,
             opacity: None,
+            orientation: None,
             pivot: None,
             position: None,
             rotation: None,
-            rotation_quaternion: None,
             rotation_x: None,
             rotation_y: None,
             rotation_z: None,

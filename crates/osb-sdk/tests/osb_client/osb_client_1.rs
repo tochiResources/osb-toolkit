@@ -1,11 +1,36 @@
 use super::*;
 
+fn scene_wrap_2d(scene: models::Scene2d) -> models::Scene {
+    models::Scene {
+        scene2d: Some(Some(Box::new(scene))),
+        scene3d: None,
+    }
+}
+
+fn scene_wrap_3d(scene: models::Scene3d) -> models::Scene {
+    models::Scene {
+        scene2d: None,
+        scene3d: Some(Some(Box::new(scene))),
+    }
+}
+
+fn sprite_node(texture_path: &str) -> models::Node2d {
+    models::Node2d {
+        sprite: Some(Some(Box::new(models::Sprite2d {
+            texture_path: texture_path.to_string(),
+            origin: models::OsbOrigin::Centre,
+            ..Default::default()
+        }))),
+        ..Default::default()
+    }
+}
+
 #[test]
 fn drives_the_osb_client_core_and_library_clients() {
     let _client = Client::new();
-    assert!(!Core::version().unwrap().is_empty());
+    assert!(!Engine::version().unwrap().is_empty());
     assert_eq!(
-        Core::apply_easing(ApplyEasingOptions {
+        Easing::apply_easing(ApplyEasingOptions {
             easing: models::Easing::InQuad,
             t: 0.5,
         })
@@ -13,11 +38,11 @@ fn drives_the_osb_client_core_and_library_clients() {
         0.25
     );
     assert_eq!(
-        Core::apply_easing(ApplyEasingOptions::new(models::Easing::InQuad, 0.5)).unwrap(),
+        Easing::apply_easing(ApplyEasingOptions::new(models::Easing::InQuad, 0.5)).unwrap(),
         0.25
     );
     assert_eq!(
-        Core::apply_easing((models::Easing::InQuad, 0.5)).unwrap(),
+        Easing::apply_easing((models::Easing::InQuad, 0.5)).unwrap(),
         0.25
     );
     assert_eq!(
@@ -67,23 +92,31 @@ fn drives_the_osb_client_core_and_library_clients() {
 #[test]
 fn embeds_a_2d_scene_in_a_3d_scene() {
     let _client = Client::new();
-    let sprite = models::Node2d {
-        sprite: Some(Some(Box::new(models::Sprite2d {
-            texture_path: "sb/2d.png".to_string(),
-            origin: models::OsbOrigin::Centre,
+    let root = Object2d::default();
+    let scene2d = root
+        .add_child(Object2dAddChildOptions::new(
+            sprite_node("sb/2d.png").into(),
+        ))
+        .unwrap();
+    let scene2d_model = models::Scene2d {
+        root: Some(Box::new(models::Node2d {
+            children: Some(vec![sprite_node("sb/2d.png")]),
             ..Default::default()
-        }))),
+        })),
         ..Default::default()
     };
-    let scene2d = Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite.into(),
-        scene: models::Scene2d::default(),
-    })
-    .unwrap();
+    assert_eq!(
+        scene2d
+            .value()
+            .children
+            .as_ref()
+            .map(|children| children.len()),
+        Some(1)
+    );
     let scene3d = models::Scene3d {
         nodes: vec![models::Node3d {
             sprite: Some("sb/3d.png".to_string()),
-            scene2d: Some(Some(Box::new(scene2d))),
+            scene2d: Some(Some(Box::new(scene2d_model))),
             ..Default::default()
         }],
         options: Some(Box::new(models::BakeOptions {
@@ -92,11 +125,15 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
         })),
         ..Default::default()
     };
-    let baked = Scene3d::generate(Scene3dGenerateOptions { input: scene3d }).unwrap();
+    let mut generator = Generator::new((640.0, 480.0));
+    let baked = generator
+        .generate_scene(SceneGenerateOptions::new(scene_wrap_3d(scene3d)))
+        .unwrap();
     let paths: Vec<&str> = baked
-        .sprites
+        .layers
         .iter()
-        .map(|sprite| sprite.sprite_path.as_str())
+        .flat_map(|layer| layer.sprites.iter())
+        .map(|sprite| sprite.texture_path.as_str())
         .collect();
     assert!(paths.contains(&"sb/3d.png"), "paths: {paths:?}");
     assert!(paths.contains(&"sb/2d.png"), "paths: {paths:?}");
@@ -132,12 +169,13 @@ fn adds_generic_storyboard_sprites_and_groups_as_children() {
         .clone();
     let sprite = foreground.sprites[0].clone();
 
-    let scene2d = Scene2d::add_children(Scene2dAddChildrenOptions {
-        children: vec![sprite.clone().into(), foreground.clone().into()],
-        scene: models::Scene2d::default(),
-    })
-    .unwrap();
-    let children = scene2d.root.as_ref().unwrap().children.as_ref().unwrap();
+    let object2d = Object2d::default()
+        .add_children(Object2dAddChildrenOptions::new(vec![
+            sprite.clone().into(),
+            foreground.clone().into(),
+        ]))
+        .unwrap();
+    let children = object2d.value().children.as_ref().unwrap();
     assert_eq!(children.len(), 2);
     assert_eq!(children[0].index, 0);
     assert_eq!(
@@ -158,12 +196,13 @@ fn adds_generic_storyboard_sprites_and_groups_as_children() {
     assert_eq!(children[1].layer, Some(Some(models::OsbLayer::Foreground)));
     assert_eq!(children[1].children.as_ref().unwrap().len(), 1);
 
-    let scene3d = Scene3d::add_children(Scene3dAddChildrenOptions {
-        children: vec![sprite.clone().into(), foreground.clone().into()],
-        scene: models::Scene3d::default(),
-    })
-    .unwrap();
-    let nodes = scene3d.nodes;
+    let object3d = Object3d::default()
+        .add_children(Object3dAddChildrenOptions::new(vec![
+            sprite.clone().into(),
+            foreground.clone().into(),
+        ]))
+        .unwrap();
+    let nodes = object3d.value().children.as_ref().unwrap();
     assert_eq!(nodes.len(), 2);
     assert_eq!(nodes[0].index, 0);
     assert_eq!(nodes[0].kind, Some(Some(models::Node3dKind::Sprite)));
@@ -177,15 +216,17 @@ fn adds_generic_storyboard_sprites_and_groups_as_children() {
     assert_eq!(nodes[1].children.as_ref().unwrap().len(), 1);
     assert_eq!(nodes[1].children_inherit_layer, Some(Some(true)));
 
-    let root2d = Node2d::add_children(Node2dAddChildrenOptions {
-        children: vec![sprite.clone().into(), foreground.clone().into()],
-        node: models::Node2d {
-            name: Some(Some("root".to_string())),
-            ..Default::default()
-        },
-    })
-    .unwrap();
-    let nested2d = root2d.children.unwrap();
+    let root2d = Node2d::new(models::Node2d {
+        name: Some(Some("root".to_string())),
+        ..Default::default()
+    });
+    let nested2d = root2d
+        .add_children(Object2dAddChildrenOptions::new(vec![
+            sprite.clone().into(),
+            foreground.clone().into(),
+        ]))
+        .unwrap();
+    let nested2d = nested2d.value().children.as_ref().unwrap();
     assert_eq!(nested2d.len(), 2);
     assert_eq!(nested2d[0].index, 0);
     assert_eq!(nested2d[1].index, 1);
@@ -200,74 +241,68 @@ fn adds_generic_storyboard_sprites_and_groups_as_children() {
         "sb/dot.png"
     );
 
-    let same_root2d = Object2d::add_children(Node2dAddChildrenOptions {
-        children: vec![sprite.clone().into()],
-        node: models::Node2d::default(),
-    })
-    .unwrap();
-    assert_eq!(same_root2d.children.unwrap().len(), 1);
+    let same_root2d = Object2d::default()
+        .add_children(Object2dAddChildrenOptions::new(vec![sprite.clone().into()]))
+        .unwrap();
+    assert_eq!(same_root2d.value().children.as_ref().unwrap().len(), 1);
 
-    let root3d = Node3d::add_children(Node3dAddChildrenOptions {
-        children: vec![sprite.clone().into(), foreground.clone().into()],
-        node: models::Node3d::default(),
-    })
-    .unwrap();
-    let nested3d = root3d.children.unwrap();
+    let root3d = Node3d::default()
+        .add_children(Object3dAddChildrenOptions::new(vec![
+            sprite.clone().into(),
+            foreground.clone().into(),
+        ]))
+        .unwrap();
+    let nested3d = root3d.value().children.as_ref().unwrap();
     assert_eq!(nested3d.len(), 2);
     assert_eq!(nested3d[0].kind, Some(Some(models::Node3dKind::Sprite)));
     assert_eq!(nested3d[1].kind, Some(Some(models::Node3dKind::Group)));
 
-    let same_root3d = Object3d::add_child(Node3dAddChildOptions {
-        child: sprite.into(),
-        node: models::Node3d::default(),
-    })
-    .unwrap();
-    assert_eq!(same_root3d.children.unwrap().len(), 1);
+    let same_root3d = Object3d::default()
+        .add_child(Object3dAddChildOptions::new(sprite.into()))
+        .unwrap();
+    assert_eq!(same_root3d.value().children.as_ref().unwrap().len(), 1);
 
     let camera = models::Node3d {
         is_camera: Some(Some(true)),
         ..Default::default()
     };
-    let rejected = Node3d::add_children(Node3dAddChildrenOptions {
-        children: vec![camera.into()],
-        node: models::Node3d::default(),
-    });
+    let rejected =
+        Object3d::default().add_children(Object3dAddChildrenOptions::new(vec![camera.into()]));
     assert!(rejected.is_err());
 }
 
 #[test]
 fn builds_a_3d_scene_with_value_ops() {
     let _client = Client::new();
-    let node = Scene3d::create_node(Node3dCreateOptions {
-        layer: None,
-        name: None,
-    })
-    .unwrap();
-    assert!(node.sprite.is_none());
+    let scene = Scene3d::default();
+    let node = scene
+        .create_node(Node3dCreateOptions {
+            layer: None,
+            name: None,
+        })
+        .unwrap();
+    assert!(node.value().sprite.as_deref().unwrap_or("").is_empty());
     let sprite = models::Node3d {
         kind: Some(Some(models::Node3dKind::Sprite)),
         sprite: Some("sb/dot.png".to_string()),
         origin: Some(Some(4)),
         ..Default::default()
     };
-    let scene = Scene3d::add_child(Scene3dAddChildOptions {
-        child: sprite.into(),
-        scene: models::Scene3d::default(),
-    })
-    .unwrap();
-    let scene = models::Scene3d {
+    let model = models::Scene3d {
+        nodes: vec![sprite],
         options: Some(Box::new(models::BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),
-        ..scene
+        ..Default::default()
     };
-    let _ = Scene3d::time_range(Scene3dTimeRangeOptions {
-        scene: scene.clone(),
-    })
-    .unwrap();
-    let baked = Scene3d::generate(Scene3dGenerateOptions { input: scene }).unwrap();
-    assert_eq!(baked.sprites.len(), 1);
+    let _ = Scene3d::new(model.clone()).time_range().unwrap();
+    let mut generator = Generator::new((640.0, 480.0));
+    let baked = generator
+        .generate_scene(SceneGenerateOptions::new(scene_wrap_3d(model)))
+        .unwrap();
+    let sprites: usize = baked.layers.iter().map(|layer| layer.sprites.len()).sum();
+    assert_eq!(sprites, 1);
 }
 
 #[test]
@@ -359,67 +394,110 @@ fn re_eases_and_retimes_a_whole_3d_scene() {
 #[test]
 fn builds_a_2d_scene_with_value_ops() {
     let _client = Client::new();
-    let root = Scene2d::create_node(Scene2dCreateNodeOptions {
-        name: Some("root".to_string()),
-        layer: None,
-    })
-    .unwrap();
-    let sprite = models::Node2d {
-        sprite: Some(Some(Box::new(models::Sprite2d {
+    let scene = Scene2d::default();
+    let root = scene
+        .create_node(Node2dCreateOptions {
+            name: Some("root".to_string()),
+            layer: None,
+        })
+        .unwrap();
+    assert!(root
+        .value()
+        .sprite
+        .as_ref()
+        .map(|value| value.is_none())
+        .unwrap_or(true));
+    let sprite = scene
+        .create_sprite(Sprite2dCreateOptions {
             texture_path: "sb/dot.png".to_string(),
-            origin: models::OsbOrigin::Centre,
+            additive: None,
+            name: None,
+            origin: Some(models::OsbOrigin::Centre),
+            frames: None,
+            frame_delay: None,
+            loop_type: None,
+        })
+        .unwrap();
+    assert!(sprite.value().sprite.is_some());
+    let line = scene
+        .create_line(Line2dCreateOptions {
+            texture_path: "sb/line.png".to_string(),
+            bitmap_size: Some(vec![100.0, 100.0]),
+            origin: Some(models::OsbOrigin::CentreLeft),
+            name: None,
+        })
+        .unwrap();
+    assert!(line.value().line.is_some());
+    let triangle = scene
+        .create_triangle(Triangle2dCreateOptions {
+            texture_path: "sb/tri.png".to_string(),
+            bitmap_size: Some(vec![100.0, 100.0]),
+            origin: Some(models::OsbOrigin::TopLeft),
+            name: None,
+        })
+        .unwrap();
+    assert!(triangle.value().triangle.is_some());
+    let mesh = scene
+        .create_mesh(Mesh2dCreateOptions {
+            bitmap_size: Some(vec![100.0, 100.0]),
+            name: Some("mesh".to_string()),
+            origin: Some(models::OsbOrigin::TopLeft),
+            texture_path: Some("sb/mesh.png".to_string()),
+        })
+        .unwrap();
+    assert!(mesh.value().mesh.is_some());
+    let node2d_from = |value: &models::Object2d| -> models::Node2d {
+        serde_json::from_value(serde_json::to_value(value).unwrap()).unwrap()
+    };
+    let object = Object2d::default()
+        .add_children(Object2dAddChildrenOptions::new(vec![
+            node2d_from(sprite.value()).into(),
+            node2d_from(line.value()).into(),
+            node2d_from(triangle.value()).into(),
+        ]))
+        .unwrap();
+    assert_eq!(
+        object
+            .value()
+            .children
+            .as_ref()
+            .map(|children| children.len()),
+        Some(3)
+    );
+    let model = models::Scene2d {
+        root: Some(Box::new(models::Node2d {
+            children: Some(vec![
+                sprite_node("sb/dot.png"),
+                models::Node2d {
+                    line: Some(Some(Box::new(models::Line2d {
+                        texture_path: "sb/line.png".to_string(),
+                        origin: models::OsbOrigin::CentreLeft,
+                        bitmap_size: Some(Some(vec![100.0, 100.0])),
+                        ..Default::default()
+                    }))),
+                    ..Default::default()
+                },
+                models::Node2d {
+                    triangle: Some(Some(Box::new(models::Triangle2d {
+                        texture_path: "sb/tri.png".to_string(),
+                        origin: models::OsbOrigin::TopLeft,
+                        bitmap_size: Some(Some(vec![100.0, 100.0])),
+                        ..Default::default()
+                    }))),
+                    ..Default::default()
+                },
+            ]),
             ..Default::default()
-        }))),
+        })),
+        start_time: Some(Some(0.0)),
+        end_time: Some(Some(0.0)),
         ..Default::default()
     };
-    let line = Line2d::create(Line2dCreateOptions {
-        texture_path: "sb/line.png".to_string(),
-        bitmap_size: Some(vec![100.0, 100.0]),
-        origin: Some(models::OsbOrigin::CentreLeft),
-        name: None,
-    })
-    .unwrap();
-    assert!(line.line.is_some());
-    let triangle = Triangle2d::create(Triangle2dCreateOptions {
-        texture_path: "sb/tri.png".to_string(),
-        bitmap_size: Some(vec![100.0, 100.0]),
-        origin: Some(models::OsbOrigin::TopLeft),
-        name: None,
-    })
-    .unwrap();
-    assert!(triangle.triangle.is_some());
-    let mesh = Mesh2d::create(Mesh2dCreateOptions {
-        bitmap_size: Some(vec![100.0, 100.0]),
-        name: Some("mesh".to_string()),
-        origin: Some(models::OsbOrigin::TopLeft),
-        texture_path: Some("sb/mesh.png".to_string()),
-    })
-    .unwrap();
-    assert!(mesh.mesh.is_some());
-    let scene = Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite.into(),
-        scene: models::Scene2d {
-            root: Some(Box::new(root)),
-            ..Default::default()
-        },
-    })
-    .unwrap();
-    let scene = Scene2d::add_child(Scene2dAddChildOptions {
-        child: line.into(),
-        scene,
-    })
-    .unwrap();
-    let scene = Scene2d::add_child(Scene2dAddChildOptions {
-        child: triangle.into(),
-        scene,
-    })
-    .unwrap();
-    let range = Scene2d::time_range(Scene2dTimeRangeOptions {
-        scene: scene.clone(),
-    })
-    .unwrap();
-    let _ = range;
-    let storyboard = Scene2d::generate(Scene2dGenerateOptions { input: scene }).unwrap();
+    let _ = Scene2d::new(model.clone()).time_range().unwrap();
+    let mut generator = Generator::new((640.0, 480.0));
+    let storyboard = generator
+        .generate_scene(SceneGenerateOptions::new(scene_wrap_2d(model)))
+        .unwrap();
     let sprites: usize = storyboard
         .layers
         .iter()

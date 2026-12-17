@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Box2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return the center point of a 2D bounding box.

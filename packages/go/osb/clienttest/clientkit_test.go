@@ -2,6 +2,7 @@ package clienttest
 
 import (
 	"context"
+	"encoding/json"
 	"testing"
 
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
@@ -9,6 +10,22 @@ import (
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 )
+
+func node2dFromValue(t *testing.T, value any) *osb.Node2d {
+	t.Helper()
+	if node, ok := value.(*osb.Node2d); ok {
+		return node
+	}
+	raw, err := json.Marshal(value)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var node osb.Node2d
+	if err := json.Unmarshal(raw, &node); err != nil {
+		t.Fatal(err)
+	}
+	return &node
+}
 
 func TestComposedStatelessClient(t *testing.T) {
 	client, err := clientkit.New()
@@ -32,18 +49,12 @@ func TestComposedStatelessClient(t *testing.T) {
 }
 
 func TestComposedScene2dClient(t *testing.T) {
-	client, err := clientkit.New()
-	if err != nil {
-		t.Fatal(err)
-	}
-	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer sb.Close()
+	ctx := context.Background()
+	scene2d := osbClientRuntime.NewScene2d()
+	defer scene2d.Close()
 	origin := osb.OSBORIGIN_CENTRE
-	sprite, _, err := client.Scene2d.CreateSprite(
-		context.Background(),
+	sprite, _, err := scene2d.CreateSprite(
+		ctx,
 		osbClient.Sprite2dCreateOptions{
 			Origin:      &origin,
 			TexturePath: "sb/dot.png",
@@ -52,34 +63,42 @@ func TestComposedScene2dClient(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	_ = sb
 	name := "root"
-	root, _, err := client.Scene2d.CreateNode(
-		context.Background(),
-		osbClient.Scene2dCreateNodeOptions{Name: &name},
+	root, _, err := scene2d.CreateNode(
+		ctx,
+		osbClient.Node2dCreateOptions{Name: &name},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	scene, _, err := client.Scene2d.AddChild(
-		context.Background(),
-		osbClient.Scene2dAddChildOptions{
-			Child: osb.Node2dAsNode2dChild(sprite),
-			Scene: osb.Scene2d{Root: root},
+	child := node2dFromValue(t, sprite.Value())
+	added, _, err := root.AddChild(
+		ctx,
+		osbClient.Object2dAddChildOptions{
+			Child: osb.Node2dAsNode2dChild(child),
 		},
 	)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := client.Scene2d.TimeRange(
-		context.Background(),
-		osbClient.Scene2dTimeRangeOptions{Scene: *scene},
-	); err != nil {
+	sceneModel := osb.Scene2d{
+		Root: node2dFromValue(t, added.Value()),
+	}
+	sceneClient := osbClientRuntime.NewScene2dWithValue(sceneModel)
+	defer sceneClient.Close()
+	if _, _, err := sceneClient.TimeRange(ctx); err != nil {
 		t.Fatal(err)
 	}
-	storyboard, _, err := client.Scene2d.Generate(
-		context.Background(),
-		osbClient.Scene2dGenerateOptions{Input: *scene},
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sb.Close()
+	sceneValue := osb.NewScene()
+	sceneValue.SetScene2d(sceneModel)
+	storyboard, _, err := sb.GenerateScene(
+		ctx,
+		osbClient.SceneGenerateOptions{Scene: *sceneValue},
 	)
 	if err != nil {
 		t.Fatal(err)

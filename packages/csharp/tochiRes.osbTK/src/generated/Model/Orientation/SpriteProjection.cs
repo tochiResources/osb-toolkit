@@ -38,10 +38,10 @@ namespace tochiRes.osbTK.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteProjection" /> class
-        /// with the <see cref="SpriteProjectionOneOf" /> class
+        /// with the <see cref="SpriteProjectionAffine" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteProjectionOneOf.</param>
-        public SpriteProjection(SpriteProjectionOneOf actualInstance)
+        /// <param name="actualInstance">An instance of SpriteProjectionAffine.</param>
+        public SpriteProjection(SpriteProjectionAffine actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -50,10 +50,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteProjection" /> class
-        /// with the <see cref="SpriteProjectionOneOf1" /> class
+        /// with the <see cref="SpriteProjectionStrips" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteProjectionOneOf1.</param>
-        public SpriteProjection(SpriteProjectionOneOf1 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteProjectionStrips.</param>
+        public SpriteProjection(SpriteProjectionStrips actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -62,10 +62,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteProjection" /> class
-        /// with the <see cref="SpriteProjectionOneOf2" /> class
+        /// with the <see cref="SpriteProjectionGrid" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteProjectionOneOf2.</param>
-        public SpriteProjection(SpriteProjectionOneOf2 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteProjectionGrid.</param>
+        public SpriteProjection(SpriteProjectionGrid actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -74,10 +74,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="SpriteProjection" /> class
-        /// with the <see cref="SpriteProjectionOneOf3" /> class
+        /// with the <see cref="SpriteProjectionAdaptive" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of SpriteProjectionOneOf3.</param>
-        public SpriteProjection(SpriteProjectionOneOf3 actualInstance)
+        /// <param name="actualInstance">An instance of SpriteProjectionAdaptive.</param>
+        public SpriteProjection(SpriteProjectionAdaptive actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -98,67 +98,67 @@ namespace tochiRes.osbTK.Model
             }
             set
             {
-                if (value.GetType() == typeof(SpriteProjectionOneOf) || value is SpriteProjectionOneOf)
+                if (value.GetType() == typeof(SpriteProjectionAdaptive) || value is SpriteProjectionAdaptive)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteProjectionOneOf1) || value is SpriteProjectionOneOf1)
+                else if (value.GetType() == typeof(SpriteProjectionAffine) || value is SpriteProjectionAffine)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteProjectionOneOf2) || value is SpriteProjectionOneOf2)
+                else if (value.GetType() == typeof(SpriteProjectionGrid) || value is SpriteProjectionGrid)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(SpriteProjectionOneOf3) || value is SpriteProjectionOneOf3)
+                else if (value.GetType() == typeof(SpriteProjectionStrips) || value is SpriteProjectionStrips)
                 {
                     this._actualInstance = value;
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips");
                 }
             }
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteProjectionOneOf`. If the actual instance is not `SpriteProjectionOneOf`,
+        /// Get the actual instance of `SpriteProjectionAffine`. If the actual instance is not `SpriteProjectionAffine`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteProjectionOneOf</returns>
-        public SpriteProjectionOneOf GetSpriteProjectionOneOf()
+        /// <returns>An instance of SpriteProjectionAffine</returns>
+        public SpriteProjectionAffine GetSpriteProjectionAffine()
         {
-            return (SpriteProjectionOneOf)this.ActualInstance;
+            return (SpriteProjectionAffine)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteProjectionOneOf1`. If the actual instance is not `SpriteProjectionOneOf1`,
+        /// Get the actual instance of `SpriteProjectionStrips`. If the actual instance is not `SpriteProjectionStrips`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteProjectionOneOf1</returns>
-        public SpriteProjectionOneOf1 GetSpriteProjectionOneOf1()
+        /// <returns>An instance of SpriteProjectionStrips</returns>
+        public SpriteProjectionStrips GetSpriteProjectionStrips()
         {
-            return (SpriteProjectionOneOf1)this.ActualInstance;
+            return (SpriteProjectionStrips)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteProjectionOneOf2`. If the actual instance is not `SpriteProjectionOneOf2`,
+        /// Get the actual instance of `SpriteProjectionGrid`. If the actual instance is not `SpriteProjectionGrid`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteProjectionOneOf2</returns>
-        public SpriteProjectionOneOf2 GetSpriteProjectionOneOf2()
+        /// <returns>An instance of SpriteProjectionGrid</returns>
+        public SpriteProjectionGrid GetSpriteProjectionGrid()
         {
-            return (SpriteProjectionOneOf2)this.ActualInstance;
+            return (SpriteProjectionGrid)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `SpriteProjectionOneOf3`. If the actual instance is not `SpriteProjectionOneOf3`,
+        /// Get the actual instance of `SpriteProjectionAdaptive`. If the actual instance is not `SpriteProjectionAdaptive`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of SpriteProjectionOneOf3</returns>
-        public SpriteProjectionOneOf3 GetSpriteProjectionOneOf3()
+        /// <returns>An instance of SpriteProjectionAdaptive</returns>
+        public SpriteProjectionAdaptive GetSpriteProjectionAdaptive()
         {
-            return (SpriteProjectionOneOf3)this.ActualInstance;
+            return (SpriteProjectionAdaptive)this.ActualInstance;
         }
 
         /// <summary>
@@ -202,81 +202,81 @@ namespace tochiRes.osbTK.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionOneOf).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteProjectionAdaptive).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf>(jsonString, SpriteProjection.SerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAdaptive>(jsonString, SpriteProjection.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAdaptive>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteProjectionOneOf");
+                matchedTypes.Add("SpriteProjectionAdaptive");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionOneOf: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionAdaptive: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionOneOf1).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteProjectionAffine).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf1>(jsonString, SpriteProjection.SerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAffine>(jsonString, SpriteProjection.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf1>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionAffine>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteProjectionOneOf1");
+                matchedTypes.Add("SpriteProjectionAffine");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionOneOf1: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionAffine: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionOneOf2).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteProjectionGrid).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf2>(jsonString, SpriteProjection.SerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionGrid>(jsonString, SpriteProjection.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf2>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionGrid>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteProjectionOneOf2");
+                matchedTypes.Add("SpriteProjectionGrid");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionOneOf2: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionGrid: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(SpriteProjectionOneOf3).GetProperty("AdditionalProperties") == null)
+                if (typeof(SpriteProjectionStrips).GetProperty("AdditionalProperties") == null)
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf3>(jsonString, SpriteProjection.SerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionStrips>(jsonString, SpriteProjection.SerializerSettings));
                 }
                 else
                 {
-                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionOneOf3>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
+                    newSpriteProjection = new SpriteProjection(JsonConvert.DeserializeObject<SpriteProjectionStrips>(jsonString, SpriteProjection.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("SpriteProjectionOneOf3");
+                matchedTypes.Add("SpriteProjectionStrips");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionOneOf3: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into SpriteProjectionStrips: {1}", jsonString, exception.ToString()));
             }
 
             if (match == 0)

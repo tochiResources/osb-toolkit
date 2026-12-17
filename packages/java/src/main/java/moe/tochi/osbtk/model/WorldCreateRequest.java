@@ -86,6 +86,11 @@ public class WorldCreateRequest {
   @javax.annotation.Nullable
   private List<Keyframe1> opacity = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_ORIENTATION = "orientation";
+  @SerializedName(SERIALIZED_NAME_ORIENTATION)
+  @javax.annotation.Nullable
+  private List<Keyframe4> orientation = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_PIVOT = "pivot";
   @SerializedName(SERIALIZED_NAME_PIVOT)
   @javax.annotation.Nullable
@@ -100,11 +105,6 @@ public class WorldCreateRequest {
   @SerializedName(SERIALIZED_NAME_ROTATION)
   @javax.annotation.Nullable
   private List<Keyframe3> rotation = new ArrayList<>();
-
-  public static final String SERIALIZED_NAME_ROTATION_QUATERNION = "rotationQuaternion";
-  @SerializedName(SERIALIZED_NAME_ROTATION_QUATERNION)
-  @javax.annotation.Nullable
-  private List<Keyframe4> rotationQuaternion = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_ROTATION_X = "rotationX";
   @SerializedName(SERIALIZED_NAME_ROTATION_X)
@@ -263,6 +263,33 @@ public class WorldCreateRequest {
   }
 
 
+  public WorldCreateRequest orientation(@javax.annotation.Nullable List<Keyframe4> orientation) {
+    this.orientation = orientation;
+    return this;
+  }
+
+  public WorldCreateRequest addOrientationItem(Keyframe4 orientationItem) {
+    if (this.orientation == null) {
+      this.orientation = new ArrayList<>();
+    }
+    this.orientation.add(orientationItem);
+    return this;
+  }
+
+  /**
+   * World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.
+   * @return orientation
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getOrientation() {
+    return orientation;
+  }
+
+  public void setOrientation(@javax.annotation.Nullable List<Keyframe4> orientation) {
+    this.orientation = orientation;
+  }
+
+
   public WorldCreateRequest pivot(@javax.annotation.Nullable List<Keyframe3> pivot) {
     this.pivot = pivot;
     return this;
@@ -341,33 +368,6 @@ public class WorldCreateRequest {
 
   public void setRotation(@javax.annotation.Nullable List<Keyframe3> rotation) {
     this.rotation = rotation;
-  }
-
-
-  public WorldCreateRequest rotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
-    this.rotationQuaternion = rotationQuaternion;
-    return this;
-  }
-
-  public WorldCreateRequest addRotationQuaternionItem(Keyframe4 rotationQuaternionItem) {
-    if (this.rotationQuaternion == null) {
-      this.rotationQuaternion = new ArrayList<>();
-    }
-    this.rotationQuaternion.add(rotationQuaternionItem);
-    return this;
-  }
-
-  /**
-   * World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.
-   * @return rotationQuaternion
-   */
-  @javax.annotation.Nullable
-  public List<Keyframe4> getRotationQuaternion() {
-    return rotationQuaternion;
-  }
-
-  public void setRotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
-    this.rotationQuaternion = rotationQuaternion;
   }
 
 
@@ -559,10 +559,10 @@ public class WorldCreateRequest {
         Objects.equals(this.kind, worldCreateRequest.kind) &&
         Objects.equals(this.name, worldCreateRequest.name) &&
         Objects.equals(this.opacity, worldCreateRequest.opacity) &&
+        Objects.equals(this.orientation, worldCreateRequest.orientation) &&
         Objects.equals(this.pivot, worldCreateRequest.pivot) &&
         Objects.equals(this.position, worldCreateRequest.position) &&
         Objects.equals(this.rotation, worldCreateRequest.rotation) &&
-        Objects.equals(this.rotationQuaternion, worldCreateRequest.rotationQuaternion) &&
         Objects.equals(this.rotationX, worldCreateRequest.rotationX) &&
         Objects.equals(this.rotationY, worldCreateRequest.rotationY) &&
         Objects.equals(this.rotationZ, worldCreateRequest.rotationZ) &&
@@ -578,7 +578,7 @@ public class WorldCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, color, kind, name, opacity, pivot, position, rotation, rotationQuaternion, rotationX, rotationY, rotationZ, scale, space, timeline, zDepth);
+    return Objects.hash(children, color, kind, name, opacity, orientation, pivot, position, rotation, rotationX, rotationY, rotationZ, scale, space, timeline, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -597,10 +597,10 @@ public class WorldCreateRequest {
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
+    sb.append("    orientation: ").append(toIndentedString(orientation)).append("\n");
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
-    sb.append("    rotationQuaternion: ").append(toIndentedString(rotationQuaternion)).append("\n");
     sb.append("    rotationX: ").append(toIndentedString(rotationX)).append("\n");
     sb.append("    rotationY: ").append(toIndentedString(rotationY)).append("\n");
     sb.append("    rotationZ: ").append(toIndentedString(rotationZ)).append("\n");
@@ -626,7 +626,7 @@ public class WorldCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "color", "kind", "name", "opacity", "pivot", "position", "rotation", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "space", "timeline", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "color", "kind", "name", "opacity", "orientation", "pivot", "position", "rotation", "rotationX", "rotationY", "rotationZ", "scale", "space", "timeline", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -702,6 +702,20 @@ public class WorldCreateRequest {
           };
         }
       }
+      if (jsonObj.get("orientation") != null && !jsonObj.get("orientation").isJsonNull()) {
+        JsonArray jsonArrayorientation = jsonObj.getAsJsonArray("orientation");
+        if (jsonArrayorientation != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("orientation").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `orientation` to be an array in the JSON string but got `%s`", jsonObj.get("orientation").toString()));
+          }
+
+          // validate the optional field `orientation` (array)
+          for (int i = 0; i < jsonArrayorientation.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArrayorientation.get(i));
+          };
+        }
+      }
       if (jsonObj.get("pivot") != null && !jsonObj.get("pivot").isJsonNull()) {
         JsonArray jsonArraypivot = jsonObj.getAsJsonArray("pivot");
         if (jsonArraypivot != null) {
@@ -741,20 +755,6 @@ public class WorldCreateRequest {
           // validate the optional field `rotation` (array)
           for (int i = 0; i < jsonArrayrotation.size(); i++) {
             Keyframe3.validateJsonElement(jsonArrayrotation.get(i));
-          };
-        }
-      }
-      if (jsonObj.get("rotationQuaternion") != null && !jsonObj.get("rotationQuaternion").isJsonNull()) {
-        JsonArray jsonArrayrotationQuaternion = jsonObj.getAsJsonArray("rotationQuaternion");
-        if (jsonArrayrotationQuaternion != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("rotationQuaternion").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationQuaternion` to be an array in the JSON string but got `%s`", jsonObj.get("rotationQuaternion").toString()));
-          }
-
-          // validate the optional field `rotationQuaternion` (array)
-          for (int i = 0; i < jsonArrayrotationQuaternion.size(); i++) {
-            Keyframe4.validateJsonElement(jsonArrayrotationQuaternion.get(i));
           };
         }
       }
@@ -842,7 +842,7 @@ public class WorldCreateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!WorldCreateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != WorldCreateRequest.class) {
          return null; // this class only serializes 'WorldCreateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

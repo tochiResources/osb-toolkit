@@ -17,7 +17,7 @@ inline double EasingBase::amplify_bezier(double t, double x1, double x2, double 
     positional_options.x2 = x2;
     positional_options.y1 = y1;
     positional_options.y2 = y2;
-    return amplify_bezier(positional_options);
+    return EasingBase::amplify_bezier(positional_options);
 }
 
 inline double EasingBase::amplify_bezier(double t, double x1, double x2, double y1, double y2, std::optional<double> amount) {
@@ -28,7 +28,7 @@ inline double EasingBase::amplify_bezier(double t, double x1, double x2, double 
     positional_options.y1 = y1;
     positional_options.y2 = y2;
     positional_options.amount = amount;
-    return amplify_bezier(positional_options);
+    return EasingBase::amplify_bezier(positional_options);
 }
 
 inline double EasingBase::amplify_easing(const EasingAmplifyEasingOptions& options) {
@@ -40,7 +40,18 @@ inline double EasingBase::amplify_easing(double amount, std::string easing, doub
     positional_options.amount = amount;
     positional_options.easing = easing;
     positional_options.t = t;
-    return amplify_easing(positional_options);
+    return EasingBase::amplify_easing(positional_options);
+}
+
+inline double EasingBase::apply_easing(const ApplyEasingOptions& options) {
+    return detail::call(configuration(), "Easing.applyEasing", request_json(options)).at("value").number();
+}
+
+inline double EasingBase::apply_easing(std::string easing, double t) {
+    ApplyEasingOptions positional_options;
+    positional_options.easing = easing;
+    positional_options.t = t;
+    return EasingBase::apply_easing(positional_options);
 }
 
 inline double EasingBase::bezier_value(const EasingBezierValueOptions& options) {
@@ -54,7 +65,7 @@ inline double EasingBase::bezier_value(double t, double x1, double x2, double y1
     positional_options.x2 = x2;
     positional_options.y1 = y1;
     positional_options.y2 = y2;
-    return bezier_value(positional_options);
+    return EasingBase::bezier_value(positional_options);
 }
 
 inline double EasingBase::blend_easing(const EasingBlendEasingOptions& options) {
@@ -66,7 +77,7 @@ inline double EasingBase::blend_easing(std::string a, std::string b, double t) {
     positional_options.a = a;
     positional_options.b = b;
     positional_options.t = t;
-    return blend_easing(positional_options);
+    return EasingBase::blend_easing(positional_options);
 }
 
 inline double EasingBase::blend_easing(std::string a, std::string b, double t, std::optional<double> amount) {
@@ -75,7 +86,7 @@ inline double EasingBase::blend_easing(std::string a, std::string b, double t, s
     positional_options.b = b;
     positional_options.t = t;
     positional_options.amount = amount;
-    return blend_easing(positional_options);
+    return EasingBase::blend_easing(positional_options);
 }
 
 inline Json EasingBase::call(const HelperOptions& options) {
@@ -85,14 +96,14 @@ inline Json EasingBase::call(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json EasingBase::call(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return call(positional_options);
+    return EasingBase::call(positional_options);
 }
 
 inline Json EasingBase::call(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return call(positional_options);
+    return EasingBase::call(positional_options);
 }
 
 inline double EasingBase::compose_easing(const EasingComposeEasingOptions& options) {
@@ -104,7 +115,39 @@ inline double EasingBase::compose_easing(std::string inner, std::string outer, d
     positional_options.inner = inner;
     positional_options.outer = outer;
     positional_options.t = t;
-    return compose_easing(positional_options);
+    return EasingBase::compose_easing(positional_options);
+}
+
+inline double EasingBase::easing_value(const EasingValueOptions& options) {
+    std::string body = "{\"t\":" + sdk::detail::number(options.t);
+    if (options.cubic_bezier) {
+        body += ",\"cubicBezier\":" + sdk::cubic_bezier_json(*options.cubic_bezier);
+    } else {
+        body += ",\"easing\":" + sdk::detail::quote(options.easing);
+    }
+    body += "}";
+    return detail::call(configuration(), "Easing.easingValue", body).at("value").number();
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double EasingBase::easing_value(T&& value) {
+    EasingValueOptions positional_options;
+    positional_options.t = std::forward<T>(value);
+    return EasingBase::easing_value(positional_options);
+}
+
+inline double EasingBase::easing_value(double t, std::string easing) {
+    EasingValueOptions positional_options;
+    positional_options.t = t;
+    positional_options.easing = easing;
+    return EasingBase::easing_value(positional_options);
+}
+
+inline double EasingBase::easing_value(double t, std::string easing, std::optional<sdk::CubicBezierEasing> cubic_bezier) {
+    EasingValueOptions positional_options;
+    positional_options.t = t;
+    positional_options.easing = easing;
+    positional_options.cubic_bezier = cubic_bezier;
+    return EasingBase::easing_value(positional_options);
 }
 
 inline double EasingBase::mirror_easing(const EasingMirrorEasingOptions& options) {
@@ -115,7 +158,7 @@ inline double EasingBase::mirror_easing(std::string easing, double t) {
     EasingMirrorEasingOptions positional_options;
     positional_options.easing = easing;
     positional_options.t = t;
-    return mirror_easing(positional_options);
+    return EasingBase::mirror_easing(positional_options);
 }
 
 inline double EasingBase::ping_pong_easing(const EasingPingPongEasingOptions& options) {
@@ -126,7 +169,7 @@ inline double EasingBase::ping_pong_easing(std::string easing, double t) {
     EasingPingPongEasingOptions positional_options;
     positional_options.easing = easing;
     positional_options.t = t;
-    return ping_pong_easing(positional_options);
+    return EasingBase::ping_pong_easing(positional_options);
 }
 
 inline double EasingBase::remap_easing(const EasingRemapEasingOptions& options) {
@@ -137,7 +180,7 @@ inline double EasingBase::remap_easing(std::vector<EasingSegment> segments, doub
     EasingRemapEasingOptions positional_options;
     positional_options.segments = segments;
     positional_options.t = t;
-    return remap_easing(positional_options);
+    return EasingBase::remap_easing(positional_options);
 }
 
 inline double EasingBase::repeat_easing(const EasingRepeatEasingOptions& options) {
@@ -148,7 +191,7 @@ inline double EasingBase::repeat_easing(std::string easing, double t) {
     EasingRepeatEasingOptions positional_options;
     positional_options.easing = easing;
     positional_options.t = t;
-    return repeat_easing(positional_options);
+    return EasingBase::repeat_easing(positional_options);
 }
 
 inline double EasingBase::repeat_easing(std::string easing, double t, std::optional<int> count) {
@@ -156,7 +199,7 @@ inline double EasingBase::repeat_easing(std::string easing, double t, std::optio
     positional_options.easing = easing;
     positional_options.t = t;
     positional_options.count = count;
-    return repeat_easing(positional_options);
+    return EasingBase::repeat_easing(positional_options);
 }
 
 inline double EasingBase::reverse_easing(const EasingReverseEasingOptions& options) {
@@ -167,7 +210,7 @@ inline double EasingBase::reverse_easing(std::string easing, double t) {
     EasingReverseEasingOptions positional_options;
     positional_options.easing = easing;
     positional_options.t = t;
-    return reverse_easing(positional_options);
+    return EasingBase::reverse_easing(positional_options);
 }
 
 inline Json EasingBase::sample_bezier(const EasingSampleBezierOptions& options) {
@@ -180,7 +223,7 @@ inline Json EasingBase::sample_bezier(double x1, double x2, double y1, double y2
     positional_options.x2 = x2;
     positional_options.y1 = y1;
     positional_options.y2 = y2;
-    return sample_bezier(positional_options);
+    return EasingBase::sample_bezier(positional_options);
 }
 
 inline Json EasingBase::sample_bezier(double x1, double x2, double y1, double y2, std::optional<int> count) {
@@ -190,7 +233,7 @@ inline Json EasingBase::sample_bezier(double x1, double x2, double y1, double y2
     positional_options.y1 = y1;
     positional_options.y2 = y2;
     positional_options.count = count;
-    return sample_bezier(positional_options);
+    return EasingBase::sample_bezier(positional_options);
 }
 
 inline Json EasingBase::sample_easing(const EasingSampleEasingOptions& options) {
@@ -200,14 +243,14 @@ inline Json EasingBase::sample_easing(const EasingSampleEasingOptions& options) 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json EasingBase::sample_easing(T&& value) {
     EasingSampleEasingOptions positional_options;
     positional_options.easing = std::forward<T>(value);
-    return sample_easing(positional_options);
+    return EasingBase::sample_easing(positional_options);
 }
 
 inline Json EasingBase::sample_easing(std::string easing, std::optional<int> count) {
     EasingSampleEasingOptions positional_options;
     positional_options.easing = easing;
     positional_options.count = count;
-    return sample_easing(positional_options);
+    return EasingBase::sample_easing(positional_options);
 }
 
 inline double EasingBase::stagger_easing(const EasingStaggerEasingOptions& options) {
@@ -218,7 +261,7 @@ inline double EasingBase::stagger_easing(int index, double step) {
     EasingStaggerEasingOptions positional_options;
     positional_options.index = index;
     positional_options.step = step;
-    return stagger_easing(positional_options);
+    return EasingBase::stagger_easing(positional_options);
 }
 
 inline double EasingBase::stretch_easing(const EasingStretchEasingOptions& options) {
@@ -231,7 +274,7 @@ inline double EasingBase::stretch_easing(std::string easing, double from, double
     positional_options.from = from;
     positional_options.t = t;
     positional_options.to = to;
-    return stretch_easing(positional_options);
+    return EasingBase::stretch_easing(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

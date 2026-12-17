@@ -76,6 +76,7 @@ import moe.tochi.osbtk.client.ColorTransparentizeOptions;
 import moe.tochi.osbtk.client.ColorWithAlphaOptions;
 import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Color` base client.

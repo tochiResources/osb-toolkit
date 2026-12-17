@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.audio.audio_api import AudioAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.audio.audio import Audio as AudioBase
 
 
@@ -30,7 +30,7 @@ class Audio(AudioBase):
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Audio` client."""
-        return isinstance(value, Audio)
+        return isinstance(value, AudioBase)
 
 
 class AudioImpl(Audio):

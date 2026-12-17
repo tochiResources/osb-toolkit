@@ -21,9 +21,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.BakedValueOneOf;
-import moe.tochi.osbtk.model.BakedValueOneOf1;
-import moe.tochi.osbtk.model.BakedValueOneOf2;
+import moe.tochi.osbtk.model.BakedValueColor;
+import moe.tochi.osbtk.model.BakedValueScalar;
+import moe.tochi.osbtk.model.BakedValueVector2;
 import moe.tochi.osbtk.model.Color4;
 
 
@@ -69,13 +69,13 @@ public class BakedValue extends AbstractOpenApiSchema {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!BakedValue.class.isAssignableFrom(type.getRawType())) {
+            if (type.getRawType() != BakedValue.class) {
                 return null; // this class only serializes 'BakedValue' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<BakedValueOneOf> adapterBakedValueOneOf = gson.getDelegateAdapter(this, TypeToken.get(BakedValueOneOf.class));
-            final TypeAdapter<BakedValueOneOf1> adapterBakedValueOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(BakedValueOneOf1.class));
-            final TypeAdapter<BakedValueOneOf2> adapterBakedValueOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(BakedValueOneOf2.class));
+            final TypeAdapter<BakedValueScalar> adapterBakedValueScalar = gson.getDelegateAdapter(this, TypeToken.get(BakedValueScalar.class));
+            final TypeAdapter<BakedValueVector2> adapterBakedValueVector2 = gson.getDelegateAdapter(this, TypeToken.get(BakedValueVector2.class));
+            final TypeAdapter<BakedValueColor> adapterBakedValueColor = gson.getDelegateAdapter(this, TypeToken.get(BakedValueColor.class));
 
             return (TypeAdapter<T>) new TypeAdapter<BakedValue>() {
                 @Override
@@ -85,25 +85,25 @@ public class BakedValue extends AbstractOpenApiSchema {
                         return;
                     }
 
-                    // check if the actual instance is of the type `BakedValueOneOf`
-                    if (value.getActualInstance() instanceof BakedValueOneOf) {
-                        JsonElement element = adapterBakedValueOneOf.toJsonTree((BakedValueOneOf)value.getActualInstance());
+                    // check if the actual instance is of the type `BakedValueScalar`
+                    if (value.getActualInstance() instanceof BakedValueScalar) {
+                        JsonElement element = adapterBakedValueScalar.toJsonTree((BakedValueScalar)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `BakedValueOneOf1`
-                    if (value.getActualInstance() instanceof BakedValueOneOf1) {
-                        JsonElement element = adapterBakedValueOneOf1.toJsonTree((BakedValueOneOf1)value.getActualInstance());
+                    // check if the actual instance is of the type `BakedValueVector2`
+                    if (value.getActualInstance() instanceof BakedValueVector2) {
+                        JsonElement element = adapterBakedValueVector2.toJsonTree((BakedValueVector2)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `BakedValueOneOf2`
-                    if (value.getActualInstance() instanceof BakedValueOneOf2) {
-                        JsonElement element = adapterBakedValueOneOf2.toJsonTree((BakedValueOneOf2)value.getActualInstance());
+                    // check if the actual instance is of the type `BakedValueColor`
+                    if (value.getActualInstance() instanceof BakedValueColor) {
+                        JsonElement element = adapterBakedValueColor.toJsonTree((BakedValueColor)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: BakedValueColor, BakedValueScalar, BakedValueVector2");
                 }
 
                 @Override
@@ -115,41 +115,41 @@ public class BakedValue extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize BakedValueOneOf
+                    // deserialize BakedValueScalar
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BakedValueOneOf.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBakedValueOneOf;
+                        BakedValueScalar.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBakedValueScalar;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'BakedValueOneOf'");
+                        log.log(Level.FINER, "Input data matches schema 'BakedValueScalar'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'BakedValueOneOf'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueScalar failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BakedValueScalar'", e);
                     }
-                    // deserialize BakedValueOneOf1
+                    // deserialize BakedValueVector2
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BakedValueOneOf1.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBakedValueOneOf1;
+                        BakedValueVector2.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBakedValueVector2;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'BakedValueOneOf1'");
+                        log.log(Level.FINER, "Input data matches schema 'BakedValueVector2'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf1 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'BakedValueOneOf1'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueVector2 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BakedValueVector2'", e);
                     }
-                    // deserialize BakedValueOneOf2
+                    // deserialize BakedValueColor
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BakedValueOneOf2.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBakedValueOneOf2;
+                        BakedValueColor.validateJsonElement(jsonElement);
+                        actualAdapter = adapterBakedValueColor;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'BakedValueOneOf2'");
+                        log.log(Level.FINER, "Input data matches schema 'BakedValueColor'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf2 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'BakedValueOneOf2'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueColor failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'BakedValueColor'", e);
                     }
 
                     if (match == 1) {
@@ -177,9 +177,9 @@ public class BakedValue extends AbstractOpenApiSchema {
     }
 
     static {
-        schemas.put("BakedValueOneOf", BakedValueOneOf.class);
-        schemas.put("BakedValueOneOf1", BakedValueOneOf1.class);
-        schemas.put("BakedValueOneOf2", BakedValueOneOf2.class);
+        schemas.put("BakedValueScalar", BakedValueScalar.class);
+        schemas.put("BakedValueVector2", BakedValueVector2.class);
+        schemas.put("BakedValueColor", BakedValueColor.class);
     }
 
     @Override
@@ -190,35 +190,35 @@ public class BakedValue extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2
+     * BakedValueColor, BakedValueScalar, BakedValueVector2
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (instance instanceof BakedValueOneOf) {
+        if (instance instanceof BakedValueScalar) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof BakedValueOneOf1) {
+        if (instance instanceof BakedValueVector2) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof BakedValueOneOf2) {
+        if (instance instanceof BakedValueColor) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2");
+        throw new RuntimeException("Invalid instance type. Must be BakedValueColor, BakedValueScalar, BakedValueVector2");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2
+     * BakedValueColor, BakedValueScalar, BakedValueVector2
      *
-     * @return The actual instance (BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2)
+     * @return The actual instance (BakedValueColor, BakedValueScalar, BakedValueVector2)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -227,39 +227,39 @@ public class BakedValue extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `BakedValueOneOf`. If the actual instance is not `BakedValueOneOf`,
+     * Get the actual instance of `BakedValueScalar`. If the actual instance is not `BakedValueScalar`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `BakedValueOneOf`
-     * @throws ClassCastException if the instance is not `BakedValueOneOf`
+     * @return The actual instance of `BakedValueScalar`
+     * @throws ClassCastException if the instance is not `BakedValueScalar`
      */
     @SuppressWarnings("unchecked")
-    public BakedValueOneOf getBakedValueOneOf() throws ClassCastException {
-        return (BakedValueOneOf)super.getActualInstance();
+    public BakedValueScalar getBakedValueScalar() throws ClassCastException {
+        return (BakedValueScalar)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `BakedValueOneOf1`. If the actual instance is not `BakedValueOneOf1`,
+     * Get the actual instance of `BakedValueVector2`. If the actual instance is not `BakedValueVector2`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `BakedValueOneOf1`
-     * @throws ClassCastException if the instance is not `BakedValueOneOf1`
+     * @return The actual instance of `BakedValueVector2`
+     * @throws ClassCastException if the instance is not `BakedValueVector2`
      */
     @SuppressWarnings("unchecked")
-    public BakedValueOneOf1 getBakedValueOneOf1() throws ClassCastException {
-        return (BakedValueOneOf1)super.getActualInstance();
+    public BakedValueVector2 getBakedValueVector2() throws ClassCastException {
+        return (BakedValueVector2)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `BakedValueOneOf2`. If the actual instance is not `BakedValueOneOf2`,
+     * Get the actual instance of `BakedValueColor`. If the actual instance is not `BakedValueColor`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `BakedValueOneOf2`
-     * @throws ClassCastException if the instance is not `BakedValueOneOf2`
+     * @return The actual instance of `BakedValueColor`
+     * @throws ClassCastException if the instance is not `BakedValueColor`
      */
     @SuppressWarnings("unchecked")
-    public BakedValueOneOf2 getBakedValueOneOf2() throws ClassCastException {
-        return (BakedValueOneOf2)super.getActualInstance();
+    public BakedValueColor getBakedValueColor() throws ClassCastException {
+        return (BakedValueColor)super.getActualInstance();
     }
 
     /**
@@ -272,32 +272,32 @@ public class BakedValue extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with BakedValueOneOf
+        // validate the json string with BakedValueScalar
         try {
-            BakedValueOneOf.validateJsonElement(jsonElement);
+            BakedValueScalar.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueScalar failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with BakedValueOneOf1
+        // validate the json string with BakedValueVector2
         try {
-            BakedValueOneOf1.validateJsonElement(jsonElement);
+            BakedValueVector2.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf1 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueVector2 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with BakedValueOneOf2
+        // validate the json string with BakedValueColor
         try {
-            BakedValueOneOf2.validateJsonElement(jsonElement);
+            BakedValueColor.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf2 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueColor failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for BakedValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for BakedValue with oneOf schemas: BakedValueColor, BakedValueScalar, BakedValueVector2. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

@@ -176,6 +176,22 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.getNode" => generator_get_node(runtime, &value),
         "Generator.getNode2d" => generator_get_node2d(runtime, &value),
         "Generator.getNode3d" => generator_get_node3d(runtime, &value),
+        "Generator.getObject2d"
+        | "Generator.getSprite2d"
+        | "Generator.getLine2d"
+        | "Generator.getTriangle2d"
+        | "Generator.getMesh2d"
+        | "Generator.getAnimation2d" => {
+            generator_get_leaf2d(runtime, &value, &other_op_name(&value))
+        }
+        "Generator.getObject3d"
+        | "Generator.getSprite3d"
+        | "Generator.getLine3d"
+        | "Generator.getTriangle3d"
+        | "Generator.getMesh3d"
+        | "Generator.getAnimation3d" => {
+            generator_get_leaf3d(runtime, &value, &other_op_name(&value))
+        }
         "Generator.getScene" => generator_get_scene(runtime, &value),
         "Generator.getCamera" => generator_get_camera(runtime, &value),
         "Generator.getCamera2d" => generator_get_camera2d(runtime, &value),
@@ -183,11 +199,33 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.generateScene" => crate::scene_ops::generator_generate_scene(&value),
         "Generator.createNode2d" => generator_create_node2d(runtime, &value),
         "Generator.createNode3d" => generator_create_node3d(runtime, &value),
+        "Generator.createObject2d"
+        | "Generator.createSprite2d"
+        | "Generator.createLine2d"
+        | "Generator.createTriangle2d"
+        | "Generator.createMesh2d"
+        | "Generator.createAnimation2d" => {
+            generator_create_value(runtime, &other_op_name(&value), &value)
+        }
+        "Generator.createObject3d"
+        | "Generator.createSprite3d"
+        | "Generator.createLine3d"
+        | "Generator.createLine3dEx"
+        | "Generator.createTriangle3d"
+        | "Generator.createMesh3d"
+        | "Generator.createAnimation3d" => {
+            generator_create_value(runtime, &other_op_name(&value), &value)
+        }
+        "Generator.createBeatmap" | "Generator.createControlPoint" => {
+            crate::runtime_object_ops::dispatch(&other_op_name(&value), &value)
+                .unwrap_or_else(|| error_json("unsupported generator value factory"))
+        }
         "Generator.createCamera2d" => generator_create_camera2d(runtime, &value),
         "Generator.createCamera3d" => generator_create_camera3d(runtime, &value),
         "Generator.createGroup" => generator_create_group(runtime, &value),
         "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
         "Animation.info" => animation_info(runtime, &value),
+        "Animation.stateAt" => animation_state_at(runtime, &value),
         "Animation.frameAt" => animation_frame_at(runtime, &value),
         "Animation.loopDuration" => animation_loop_duration(runtime, &value),
         "Animation.endTime" => animation_end_time(runtime, &value),
@@ -302,7 +340,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.setExclude" => sprite_set_exclude(runtime, &value),
         "Sprite.writeOsb" => sprite_write_osb(runtime, &value),
         "Generator.random" => random(runtime, &value),
-        "Core.applyEasing" => apply_easing(&value),
+        "Easing.applyEasing" => apply_easing(&value),
         "Generator.spriteCount" => to_json(&SpriteCountResult {
             sprite_count: runtime.storyboard.sprite_count(),
         }),
@@ -1260,6 +1298,124 @@ fn generator_get_node3d(runtime: &OsbTKRuntime, value: &Value) -> String {
 
 fn generator_get_node(runtime: &OsbTKRuntime, value: &Value) -> String {
     generator_get_node3d(runtime, value).replacen("getNode3d", "getNode", 1)
+}
+
+fn other_op_name(value: &Value) -> String {
+    value
+        .get("op")
+        .and_then(Value::as_str)
+        .unwrap_or("")
+        .to_string()
+}
+
+fn generator_create_value(runtime: &mut OsbTKRuntime, op: &str, value: &Value) -> String {
+    let response = match crate::runtime_object_ops::dispatch(op, value) {
+        Some(response) => response,
+        None => return error_response(format!("unsupported generator value factory: {op}")),
+    };
+    if response.contains("\"error\"") {
+        return response;
+    }
+    if op.contains("2d") {
+        if let Ok(mut node) = serde_json::from_str::<osb_api::Node2d>(&response) {
+            node.reindex(runtime.generator_nodes2d.len());
+            runtime.generator_nodes2d.push(node);
+        }
+    } else if let Ok(mut node) = serde_json::from_str::<osb_api::Node3d>(&response) {
+        node.reindex(runtime.generator_nodes3d.len());
+        runtime.generator_nodes3d.push(node);
+    }
+    response
+}
+
+fn generator_get_leaf2d(runtime: &OsbTKRuntime, value: &Value, op: &str) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let wanted = op.rsplit('.').next().unwrap_or("");
+    let mut nodes: Vec<&osb_api::Node2d> = runtime.generator_nodes2d.iter().collect();
+    let mut scene_nodes = Vec::new();
+    for scene in runtime.scenes() {
+        if let Some(scene2d) = &scene.scene2d {
+            collect_node2d(&scene2d.root, &mut scene_nodes);
+        }
+    }
+    nodes.extend(scene_nodes);
+    let matches = |node: &osb_api::Node2d| match wanted {
+        "getAnimation2d" => node
+            .sprite
+            .as_ref()
+            .and_then(|sprite| sprite.frames)
+            .is_some(),
+        "getSprite2d" => node.sprite.is_some(),
+        "getLine2d" => node.line.is_some(),
+        "getTriangle2d" => node.triangle.is_some(),
+        "getMesh2d" => node.mesh.is_some(),
+        _ => true,
+    };
+    let nodes: Vec<_> = nodes.into_iter().filter(|node| matches(node)).collect();
+    let found = if let Some(index) = request.index {
+        nodes.get(index).copied()
+    } else if let Some(name) = request.name.as_deref() {
+        nodes
+            .iter()
+            .copied()
+            .find(|node| node.name.as_deref() == Some(name))
+    } else {
+        None
+    };
+    match found {
+        Some(node) => to_json(node),
+        None => error_response(format!("{op}: no matching 2D object")),
+    }
+}
+
+fn generator_get_leaf3d(runtime: &OsbTKRuntime, value: &Value, op: &str) -> String {
+    let request = match object_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let wanted = op.rsplit('.').next().unwrap_or("");
+    let mut nodes: Vec<&osb_api::Node3d> = runtime.generator_nodes3d.iter().collect();
+    let mut scene_nodes = Vec::new();
+    for scene in runtime.scenes() {
+        if let Some(scene3d) = &scene.scene3d {
+            for node in &scene3d.nodes {
+                collect_node3d_all(node, &mut scene_nodes);
+            }
+        }
+    }
+    nodes.extend(scene_nodes);
+    let kind = |node: &osb_api::Node3d| {
+        node.kind
+            .as_ref()
+            .map(|kind| format!("{kind:?}").to_lowercase())
+            .unwrap_or_default()
+    };
+    let matches = |node: &osb_api::Node3d| match wanted {
+        "getAnimation3d" => !node.frames.is_empty(),
+        "getSprite3d" => kind(node).contains("sprite"),
+        "getLine3d" => kind(node).contains("line"),
+        "getTriangle3d" => kind(node).contains("triangle"),
+        "getMesh3d" => kind(node).contains("mesh"),
+        _ => true,
+    };
+    let nodes: Vec<_> = nodes.into_iter().filter(|node| matches(node)).collect();
+    let found = if let Some(index) = request.index {
+        nodes.get(index).copied()
+    } else if let Some(name) = request.name.as_deref() {
+        nodes
+            .iter()
+            .copied()
+            .find(|node| node.name.as_deref() == Some(name))
+    } else {
+        None
+    };
+    match found {
+        Some(node) => to_json(node),
+        None => error_response(format!("{op}: no matching 3D object")),
+    }
 }
 
 fn scene_meta(scene: &Scene) -> (Option<i64>, Option<&str>) {
@@ -2687,7 +2843,22 @@ fn animation_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     if sprite.animation.is_none() {
         return error_json("the sprite is not an animation");
     }
-    to_json(&sprite_info_value(handle.layer, handle.sprite, sprite))
+    to_json(&osb_api::AnimationInfo {
+        sprite: sprite_info_value(handle.layer, handle.sprite, sprite),
+    })
+}
+
+fn animation_state_at(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Animation.stateAt requires `layer`/`sprite`");
+    };
+    let time = scalar(value, "time");
+    let sprite = runtime.storyboard.sprite(handle);
+    to_json(&osb_api::AnimationState {
+        sprite: state_to_api(runtime.storyboard.sprite_state(handle, time)),
+        animation_frame: sprite.animation_frame_at(time),
+        animation_frame_texture_path: sprite.animation_texture_path_at(time),
+    })
 }
 
 fn animation_frame_at(runtime: &OsbTKRuntime, value: &Value) -> String {
@@ -3340,13 +3511,13 @@ mod tests {
         let mut runtime = OsbTKRuntime::new(1.0, 1.0);
         let named = run(
             &mut runtime,
-            serde_json::json!({ "op": "Core.applyEasing", "easing": "InQuad", "t": 0.5 }),
+            serde_json::json!({ "op": "Easing.applyEasing", "easing": "InQuad", "t": 0.5 }),
         );
         assert!((named["value"].as_f64().unwrap() - 0.25).abs() < 1e-6);
 
         let numeric = run(
             &mut runtime,
-            serde_json::json!({ "op": "Core.applyEasing", "id": 3, "t": 0.5 }),
+            serde_json::json!({ "op": "Easing.applyEasing", "id": 3, "t": 0.5 }),
         );
         assert!((numeric["value"].as_f64().unwrap() - 0.25).abs() < 1e-6);
     }

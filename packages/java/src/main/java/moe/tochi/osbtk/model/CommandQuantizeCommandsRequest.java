@@ -253,7 +253,7 @@ public class CommandQuantizeCommandsRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandQuantizeCommandsRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandQuantizeCommandsRequest.class) {
          return null; // this class only serializes 'CommandQuantizeCommandsRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -19,6 +19,7 @@ mod json;
 mod math_ops;
 mod object3d_ops;
 mod runtime;
+mod runtime_object_ops;
 mod scene2d;
 mod scene3d;
 mod scene_ops;

@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.ProjectionContext;
 import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Subdivide a sprite into cells across a grid for rendering or spatial indexing.

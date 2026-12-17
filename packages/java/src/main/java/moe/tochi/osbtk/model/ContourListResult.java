@@ -185,7 +185,7 @@ public class ContourListResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ContourListResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ContourListResult.class) {
          return null; // this class only serializes 'ContourListResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

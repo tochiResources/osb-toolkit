@@ -68,90 +68,134 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(flattened).toHaveLength(1);
   });
 
-  it('bakes a typed 2D scene through Scene2d.generate', async () => {
-    const root = await client.scene2d.createNode({ name: 'root' });
-    const sprite = await client.scene2d.createSprite({
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
-    });
-    const line = await client.line2d.create({
-      texturePath: 'sb/line.png',
-      origin: OsbOrigin.CentreLeft,
-      bitmapSize: [100, 100],
-    });
-    line.line!.start = { keys: [{ time: 0, value: [10, 20] }] };
-    line.line!.end = { keys: [{ time: 0, value: [110, 20] }] };
-    line.line!.thickness = { keys: [{ time: 0, value: [4] }] };
-    const triangle = await client.triangle2d.create({
-      texturePath: 'sb/tri.png',
-      origin: OsbOrigin.TopLeft,
-      bitmapSize: [100, 100],
-    });
-    triangle.triangle!.points = [
-      { keys: [{ time: 0, value: [0, 0] }] },
-      { keys: [{ time: 0, value: [100, 0] }] },
-      { keys: [{ time: 0, value: [0, 100] }] },
-    ];
-    const mesh = await client.mesh2d.create({
-      texturePath: 'sb/mesh.png',
-      origin: OsbOrigin.TopLeft,
-      bitmapSize: [100, 100],
-    });
-    mesh.mesh!.vertices = [
-      { x: 0, y: 0 },
-      { x: 100, y: 0 },
-      { x: 0, y: 100 },
-    ];
-    mesh.mesh!.faces = [{ indices: [0, 1, 2] }];
-    const withSprite = await client.scene2d.addChild(sprite, { root });
-    const withLine = await client.scene2d.addChild(line, { root: withSprite.root });
-    const withTriangle = await client.scene2d.addChild(triangle, { root: withLine.root });
-    const scene = await client.scene2d.addChild(mesh, { root: withTriangle.root });
-    expect(scene.root?.index).toBe(0);
-    expect(scene.root?.children?.map(child => child.index)).toEqual([0, 1, 2, 3]);
-    const range = await client.scene2d.timeRange(scene);
-    expect(range).toBeDefined();
-    const storyboard = await client.scene2d.generate(scene);
-    const total = storyboard.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
-    expect(total).toBe(6);
-    for (const [layerIndex, layer] of storyboard.layers.entries()) {
-      expect(layer.index).toBe(layerIndex);
-      expect(layer.sprites.map(sprite => sprite.index)).toEqual(
-        layer.sprites.map((_, spriteIndex) => spriteIndex)
-      );
+  it('bakes a typed 2D scene through Generator.generateScene', async () => {
+    const generator = new Generator();
+    try {
+      const root = await generator.createObject2d({ name: 'root' });
+      const sprite = await generator.createSprite2d({
+        texturePath: 'sb/dot.png',
+        origin: OsbOrigin.Centre,
+      });
+      const line = await generator.createLine2d({
+        texturePath: 'sb/line.png',
+        origin: OsbOrigin.CentreLeft,
+        bitmapSize: [100, 100],
+      });
+      const lineValue = line.value as unknown as {
+        line: {
+          start?: unknown;
+          end?: unknown;
+          thickness?: unknown;
+        };
+      };
+      lineValue.line.start = { keys: [{ time: 0, value: [10, 20] }] };
+      lineValue.line.end = { keys: [{ time: 0, value: [110, 20] }] };
+      lineValue.line.thickness = { keys: [{ time: 0, value: [4] }] };
+      const triangle = await generator.createTriangle2d({
+        texturePath: 'sb/tri.png',
+        origin: OsbOrigin.TopLeft,
+        bitmapSize: [100, 100],
+      });
+      const triangleValue = triangle.value as unknown as {
+        triangle: { points: unknown };
+      };
+      triangleValue.triangle.points = [
+        { keys: [{ time: 0, value: [0, 0] }] },
+        { keys: [{ time: 0, value: [100, 0] }] },
+        { keys: [{ time: 0, value: [0, 100] }] },
+      ];
+      const mesh = await generator.createMesh2d({
+        texturePath: 'sb/mesh.png',
+        origin: OsbOrigin.TopLeft,
+        bitmapSize: [100, 100],
+      });
+      const meshValue = mesh.value as unknown as {
+        mesh: { vertices: unknown; faces: unknown };
+      };
+      meshValue.mesh.vertices = [
+        { x: 0, y: 0 },
+        { x: 100, y: 0 },
+        { x: 0, y: 100 },
+      ];
+      meshValue.mesh.faces = [{ indices: [0, 1, 2] }];
+      const withSprite = await root.addChild(sprite.value as never);
+      const withLine = await withSprite.addChild(line.value as never);
+      const withTriangle = await withLine.addChild(triangle.value as never);
+      const scene = await withTriangle.addChild(mesh.value as never);
+      expect(scene.value.index).toBe(0);
+      expect(scene.value.children?.map(child => child.index)).toEqual([0, 1, 2, 3]);
+      const range = await scene.timeRange();
+      expect(range).toBeDefined();
+      const storyboard = await generator.generateScene({
+        scene: { scene2d: { root: scene.value as never } },
+      });
+      const total = storyboard.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
+      expect(total).toBe(6);
+      for (const [layerIndex, layer] of storyboard.layers.entries()) {
+        expect(layer.index).toBe(layerIndex);
+        expect(layer.sprites.map(sprite => sprite.index)).toEqual(
+          layer.sprites.map((_, spriteIndex) => spriteIndex)
+        );
+      }
+    } finally {
+      generator.dispose();
     }
   });
 
-  it('builds and bakes a 3D scene through Scene3d value ops', async () => {
-    await client.scene3d.createNode();
-    const sprite = await client.scene3d.createSprite({
-      texturePath: 'sb/3d.png',
-      origin: 4,
-    });
-    const scene = await client.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
-    const range = await client.scene3d.timeRange(scene);
-    expect(range).toBeDefined();
-    const baked = await client.scene3d.generate({
-      ...scene,
-      options: { endTime: 0 },
-    });
-    expect(baked.sprites).toHaveLength(1);
+  it('builds and bakes a 3D scene through Object3d value ops', async () => {
+    const generator = new Generator();
+    try {
+      const root = await generator.createObject3d();
+      const sprite = await generator.createSprite3d({
+        texturePath: 'sb/3d.png',
+        origin: 4,
+      });
+      const scene = await root.addChild(sprite.value as never);
+      const range = await scene.timeRange();
+      expect(range).toBeDefined();
+      const baked = await generator.generateScene({
+        scene: {
+          scene3d: {
+            nodes: [scene.value as never],
+            options: { endTime: 0 },
+          },
+        },
+      });
+      expect(baked.layers.flatMap(layer => layer.sprites)).toHaveLength(1);
+    } finally {
+      generator.dispose();
+    }
   });
 
   it('embeds a 2D scene inside a 3D node', async () => {
-    const leaf = await client.scene2d.createSprite({
-      texturePath: 'sb/2d.png',
-      origin: OsbOrigin.Centre,
-    });
-    const root = await client.scene2d.createNode({ name: 'root' });
-    const scene2d = await client.scene2d.addChild(leaf, { root });
-    expect(scene2d.root?.children?.[0]?.index).toBe(0);
-    const baked = await client.scene3d.generate({
-      nodes: [{ index: 0, sprite: 'sb/3d.png', scene2d }],
-      options: { endTime: 0 },
-    });
-    const paths = baked.sprites.map(sprite => sprite.spritePath);
-    expect(paths).toEqual(expect.arrayContaining(['sb/3d.png', 'sb/2d.png']));
+    const generator = new Generator();
+    try {
+      const leaf = await generator.createSprite2d({
+        texturePath: 'sb/2d.png',
+        origin: OsbOrigin.Centre,
+      });
+      const root = await generator.createObject2d({ name: 'root' });
+      const scene2d = await root.addChild(leaf.value as never);
+      expect(scene2d.value.children?.[0]?.index).toBe(0);
+      const baked = await generator.generateScene({
+        scene: {
+          scene3d: {
+            nodes: [
+              {
+                index: 0,
+                sprite: 'sb/3d.png',
+                scene2d: { root: scene2d.value as never },
+              },
+            ],
+            options: { endTime: 0 },
+          },
+        },
+      });
+      const paths = baked.layers.flatMap(layer => layer.sprites).map(sprite => sprite.texturePath);
+      expect(paths).toEqual(expect.arrayContaining(['sb/3d.png', 'sb/2d.png']));
+    } finally {
+      generator.dispose();
+    }
   });
 
   it('resolves a 2D scene and controls it from the top', async () => {
@@ -309,18 +353,18 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(beatmap.breaks).toHaveLength(1);
     expect(beatmap.timingPoints[0]?.volume).toBe(100);
 
-    expect(await Beatmap.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })).toBeCloseTo(
-      6,
-      6
-    );
-    expect(await Beatmap.bpmAt({ beatmap, time: 100 })).toBeCloseTo(120, 6);
-    expect(await Beatmap.beatDurationAt({ beatmap, time: 100 })).toBeCloseTo(500, 6);
-    expect((await Beatmap.info({ beatmap })).title).toBe('Test');
-    expect((await Beatmap.hitObjects({ beatmap })).hitObjects).toHaveLength(1);
-    expect((await Beatmap.controlPoints({ beatmap })).controlPoints).toHaveLength(2);
-    expect((await Beatmap.timingPoints({ beatmap })).timingPoints).toHaveLength(1);
+    const beatmapClient = new Beatmap(beatmap);
     expect(
-      (await Beatmap.timingTicks({ beatmap, startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
+      await beatmapClient.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })
+    ).toBeCloseTo(6, 6);
+    expect(await beatmapClient.bpmAt(100)).toBeCloseTo(120, 6);
+    expect(await beatmapClient.beatDurationAt(100)).toBeCloseTo(500, 6);
+    expect((await beatmapClient.info()).value.title).toBe('Test');
+    expect((await beatmapClient.hitObjects()).hitObjects).toHaveLength(1);
+    expect((await beatmapClient.controlPoints()).controlPoints).toHaveLength(2);
+    expect((await beatmapClient.timingPoints()).timingPoints).toHaveLength(1);
+    expect(
+      (await beatmapClient.timingTicks({ startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
         .length
     ).toBeGreaterThanOrEqual(5);
 
@@ -330,7 +374,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       expect(loaded.hitObjects).toBe(1);
       expect(await sb.beatmapCount()).toBe(1);
       expect((await sb.beatmaps()).count).toBe(1);
-      expect((await sb.getBeatmap('Hard')).id).toBe(42);
+      expect((await sb.getBeatmap('Hard')).value.id).toBe(42);
       expect((await sb.hitObjects()).hitObjects).toHaveLength(1);
       expect((await sb.controlPoints()).controlPoints).toHaveLength(2);
       expect((await sb.timingPoints()).timingPoints).toHaveLength(1);

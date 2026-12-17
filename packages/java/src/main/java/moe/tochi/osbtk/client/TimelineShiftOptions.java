@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Shift a timeline and its children by a delta in milliseconds.

@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ImageOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * An image processing request: read `path`, apply `options`, write `output`.

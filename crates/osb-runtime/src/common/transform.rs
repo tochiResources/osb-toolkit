@@ -186,7 +186,7 @@ pub struct TransformTimeline3d {
     /// Sequenced per-axis Z rotation clips in radians (overrides `rotation.z`).
     pub rotation_z: Timeline,
     /// Sequenced quaternion rotation clips (4-component channels; overrides Euler).
-    pub rotation_quaternion: Timeline,
+    pub orientation: Timeline,
 }
 
 impl TransformTimeline3d {
@@ -288,8 +288,8 @@ impl TransformTimeline3d {
     }
 
     /// The sampled quaternion rotation, if a quaternion clip is active.
-    pub fn rotation_quaternion_at(&self, time: f64) -> Option<Quaternion> {
-        let channel = self.rotation_quaternion.channel_at(time)?;
+    pub fn orientation_at(&self, time: f64) -> Option<Quaternion> {
+        let channel = self.orientation.channel_at(time)?;
         match channel {
             crate::animations::keyframes::Channel::Color(kv) => kv
                 .value_at(time)
@@ -305,7 +305,7 @@ impl TransformTimeline3d {
     pub fn local_at(&self, time: f64) -> Matrix4 {
         let rotation = self.euler_rotation_at(time);
         let quaternion = self
-            .rotation_quaternion_at(time)
+            .orientation_at(time)
             .unwrap_or_else(|| Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z));
         Matrix4::translation(self.position_at(time))
             .mul(&quaternion.to_matrix())
@@ -326,7 +326,7 @@ impl TransformTimeline3d {
             &self.rotation_x,
             &self.rotation_y,
             &self.rotation_z,
-            &self.rotation_quaternion,
+            &self.orientation,
         ])
     }
 
@@ -348,7 +348,7 @@ impl TransformTimeline3d {
             &self.rotation_x,
             &self.rotation_y,
             &self.rotation_z,
-            &self.rotation_quaternion,
+            &self.orientation,
         ])
     }
 
@@ -366,7 +366,7 @@ impl TransformTimeline3d {
                 &mut self.rotation_x,
                 &mut self.rotation_y,
                 &mut self.rotation_z,
-                &mut self.rotation_quaternion,
+                &mut self.orientation,
             ],
             delta,
         );
@@ -387,7 +387,7 @@ impl TransformTimeline3d {
                 &mut self.rotation_x,
                 &mut self.rotation_y,
                 &mut self.rotation_z,
-                &mut self.rotation_quaternion,
+                &mut self.orientation,
             ],
             factor,
             anchor,
@@ -409,7 +409,7 @@ impl TransformTimeline3d {
                 &mut self.rotation_x,
                 &mut self.rotation_y,
                 &mut self.rotation_z,
-                &mut self.rotation_quaternion,
+                &mut self.orientation,
             ],
             start,
             end,

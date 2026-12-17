@@ -45,6 +45,7 @@ import moe.tochi.osbtk.client.SpriteWriteOsbOptions;
 import moe.tochi.osbtk.client.StartLoopGroupOptions;
 import moe.tochi.osbtk.client.StartTriggerGroupOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Sprite` base client.

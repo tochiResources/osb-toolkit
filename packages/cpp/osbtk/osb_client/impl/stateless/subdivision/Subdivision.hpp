@@ -16,7 +16,7 @@ inline Json SubdivisionBase::sprite(std::vector<double> anchor, sdk::Vector2 bit
     positional_options.bitmap_size = bitmap_size;
     positional_options.context = context;
     positional_options.projection = projection;
-    return sprite(positional_options);
+    return SubdivisionBase::sprite(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

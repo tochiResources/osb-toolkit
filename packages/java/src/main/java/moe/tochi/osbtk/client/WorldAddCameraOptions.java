@@ -1,8 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.World;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Wire request for `World.addCamera` with its payload fields.
@@ -12,24 +12,17 @@ public final class WorldAddCameraOptions {
      * The camera to add.
      */
     public final SceneCameraValue camera;
-    /**
-     * The world to update.
-     */
-    public final World world;
 
     private WorldAddCameraOptions(Builder builder) {
         this.camera = builder.camera;
-        this.world = builder.world;
     }
 
     /**
      * Creates options for `WorldAddCameraOptions` with positional values.
      */
-    public WorldAddCameraOptions(SceneCameraValue camera, World world) {
+    public WorldAddCameraOptions(SceneCameraValue camera) {
         java.util.Objects.requireNonNull(camera, "camera");
-        java.util.Objects.requireNonNull(world, "world");
         this.camera = camera;
-        this.world = world;
     }
 
     /**
@@ -46,7 +39,6 @@ public final class WorldAddCameraOptions {
      */
     public static final class Builder {
         private SceneCameraValue camera;
-        private World world;
 
         /**
          * The camera to add.
@@ -57,21 +49,12 @@ public final class WorldAddCameraOptions {
         }
 
         /**
-         * The world to update.
-         */
-        public Builder world(World value) {
-            this.world = value;
-            return this;
-        }
-
-        /**
          * Builds the options.
          *
          * @return the built options
          */
         public WorldAddCameraOptions build() {
             java.util.Objects.requireNonNull(camera, "camera");
-            java.util.Objects.requireNonNull(world, "world");
             return new WorldAddCameraOptions(this);
         }
     }

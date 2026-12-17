@@ -75,7 +75,8 @@ describe('generated SDK package and category layout', () => {
 
   it('splits generated models and APIs into category folders without changing namespaces', () => {
     for (const [name, category] of [
-      ['Node2d', 'scene'],
+      ['Node2d', 'storyboard'],
+      ['World', 'scene'],
       ['Color4', 'color'],
       ['TimelineTree', 'timeline'],
       ['ImageOptions', 'image'],
@@ -112,23 +113,23 @@ describe('generated SDK package and category layout', () => {
     expect(csharpSourceDirs).not.toContain('generated');
 
     expect(
-      readFileSync(join(bindings, 'js/src/generated/api/scene/Node2dAPI.ts'), 'utf8')
+      readFileSync(join(bindings, 'js/src/generated/api/storyboard/Node2dAPI.ts'), 'utf8')
     ).toContain('export class Node2dAPI');
     const csharpApi = readFileSync(
-      join(bindings, 'csharp/tochiRes.osbTK/src/Generated/Api/Scene/Node2dAPI.cs'),
+      join(bindings, 'csharp/tochiRes.osbTK/src/Generated/Api/Storyboard/Node2dAPI.cs'),
       'utf8'
     );
     expect(csharpApi).toMatch(/namespace tochiRes\.osbTK\.Api\b/);
     const csharpModel = readFileSync(csModelFile('Node2d'), 'utf8');
     expect(csharpModel).toMatch(/namespace tochiRes\.osbTK\.Model\b/);
     expect(
-      readFileSync(join(bindings, 'python/osbtk/api/scene/node2d_api.py'), 'utf8')
+      readFileSync(join(bindings, 'python/osbtk/api/storyboard/node2d_api.py'), 'utf8')
     ).toContain('class Node2dAPI:');
     expect(
-      readFileSync(join(bindings, 'python/osbtk/models/scene/node2d.py'), 'utf8')
+      readFileSync(join(bindings, 'python/osbtk/models/storyboard/node2d.py'), 'utf8')
     ).toContain('class Node2d(BaseModel):');
     expect(readFileSync(join(bindings, 'python/osbtk/models/__init__.py'), 'utf8')).toContain(
-      'from osbtk.models.scene.node2d import Node2d'
+      'from osbtk.models.storyboard.node2d import Node2d'
     );
     expect(readFileSync(join(root, 'crates/osb-sdk/src/models/mod.rs'), 'utf8')).toContain(
       'pub use self::scene::*;'
@@ -153,12 +154,15 @@ describe('generated SDK package and category layout', () => {
       expect(existsSync(javaClientFile(tag)), `Java ${tag}`).toBe(true);
       expect(existsSync(javaClientFile(tag, true)), `Java base ${tag}`).toBe(true);
     }
-    expect(clientSegmentsFor('Scene2d')[0]).toBe('libraries');
+    expect(clientSegmentsFor('Scene2d')[0]).toBe('runtime');
     expect(clientSegmentsFor('Scene2d')[1]).toBe('scene');
     expect(clientSegmentsFor('Generator')[0]).toBe('runtime');
     expect(clientSegmentsFor('Generator')[1]).toBe('storyboard');
+    expect(clientSegmentsFor('Audio')[0]).toBe('runtime');
     expect(clientSegmentsFor('Audio')[1]).toBe('audio');
-    expect(clientSegmentsFor('Core')[0]).toBe('core');
+    expect(clientSegmentsFor('Engine')[0]).toBe('core');
+    expect(clientSegmentsFor('Origin')[0]).toBe('core');
+    expect(clientSegmentsFor('Origin')[1]).toBe('storyboarding');
   });
 
   it('keeps stateless classes abstract and constructor-free while runtime bases receive configuration and api', () => {
@@ -175,10 +179,35 @@ describe('generated SDK package and category layout', () => {
       expect(pyBase, tag).not.toMatch(/def __init__\(/);
     }
 
+    const runtimeValueTags = new Set([
+      'Beatmap',
+      'ControlPoint',
+      'World',
+      'Object2d',
+      'Object3d',
+      'Node2d',
+      'Node3d',
+      'Sprite2d',
+      'Sprite3d',
+      'Line2d',
+      'Line3d',
+      'Triangle2d',
+      'Triangle3d',
+      'Mesh2d',
+      'Mesh3d',
+      'Animation2d',
+      'Animation3d',
+      'Camera2d',
+      'Camera3d',
+      'Scene2d',
+      'Scene3d',
+    ]);
     for (const tag of contractTags.filter(tag => isRuntimeTag(tag))) {
+      const valueTag = runtimeValueTags.has(tag);
       const tsBase = readFileSync(tsClientFile(tag, true), 'utf8');
       expect(tsBase, tag).toContain('configuration: Configuration');
-      expect(tsBase, tag).toMatch(/api: \w+API/);
+      if (valueTag) expect(tsBase, tag).toContain('readonly value:');
+      else expect(tsBase, tag).toMatch(/api: \w+API/);
       const csBase = readFileSync(csClientFile(tag, true), 'utf8');
       expect(csBase, tag).toContain('Configuration configuration');
       expect(csBase, tag).toMatch(/\w+API api/);
@@ -190,8 +219,8 @@ describe('generated SDK package and category layout', () => {
       expect(javaBase, tag).toMatch(/\w+API api/);
 
       const tsPublic = readFileSync(tsClientFile(tag), 'utf8');
-      if (tag === 'Generator') {
-        expect(tsPublic, tag).toContain('export class Generator');
+      if (tag === 'Generator' || valueTag) {
+        expect(tsPublic, tag).toContain(`export class ${tag}`);
       } else {
         expect(tsPublic, tag).toMatch(/export abstract class /);
         expect(tsPublic, tag).toMatch(/protected constructor\([^)]*configuration: Configuration,[^)]*\bapi: /s);

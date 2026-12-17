@@ -12,7 +12,7 @@ from osbtk.models.api.io.io_write_text_request import IoWriteTextRequest
 from osbtk.models.api.io.io_write_text_result import IoWriteTextResult
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.client.options import IoTransferOptions, IoWriteOptions, IoWriteTextOptions, PathOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

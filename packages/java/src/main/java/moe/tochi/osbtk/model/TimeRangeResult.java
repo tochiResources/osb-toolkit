@@ -190,7 +190,7 @@ public class TimeRangeResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimeRangeResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimeRangeResult.class) {
          return null; // this class only serializes 'TimeRangeResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

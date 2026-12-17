@@ -12,6 +12,7 @@ import moe.tochi.osbtk.model.TextLayoutResult;
 import moe.tochi.osbtk.model.TextOptions;
 import moe.tochi.osbtk.client.TextLayoutOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Text` base client.

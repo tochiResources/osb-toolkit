@@ -168,7 +168,7 @@ public class MathCeilRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathCeilRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathCeilRequest.class) {
          return null; // this class only serializes 'MathCeilRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

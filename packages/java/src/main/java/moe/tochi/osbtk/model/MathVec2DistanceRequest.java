@@ -201,7 +201,7 @@ public class MathVec2DistanceRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec2DistanceRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec2DistanceRequest.class) {
          return null; // this class only serializes 'MathVec2DistanceRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

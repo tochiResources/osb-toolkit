@@ -2,12 +2,14 @@ import { describe, expect, it } from 'vitest';
 
 import {
   Animation,
-  Core,
+  CoreEasing,
   createStoryboard,
   CubicBezierEasing,
   Easing,
+  Engine,
   Generator,
   Layer as OsbClientLayer,
+  Origin,
   OsbLayer,
   OsbLoopType,
   OsbOrigin,
@@ -29,50 +31,56 @@ describe('@tochii/osb-sdk-js (core)', () => {
   });
 
   it('exposes the generated scene, object and text surfaces', async () => {
-    const sprite = await client.scene3d.createSprite({
-      texturePath: 'generator/dot.png',
-      origin: 4,
-    });
-    expect(sprite.kind).toBe('sprite');
-    const storyboard = await createStoryboard(async generator =>
-      generator.generateScene({
+    const generator = new Generator();
+    try {
+      const scene = await generator.createScene3d();
+      expect(scene.value.nodes).toEqual([]);
+      const sprite = await generator.createSprite3d({
+        texturePath: 'generator/dot.png',
+        origin: 4,
+      });
+      expect(sprite.value.sprite).toBe('generator/dot.png');
+      const storyboard = await generator.generateScene({
         scene: {
           scene3d: {
-            nodes: [sprite],
+            nodes: [sprite.value],
             options: { endTime: 0 },
           },
         },
-      })
-    );
-    expect(storyboard.layers.length).toBeGreaterThan(0);
+      });
+      expect(storyboard.layers.length).toBeGreaterThan(0);
 
-    const mesh = await client.object3d.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
-    expect(mesh.kind).toBe('mesh');
-    expect(mesh.vertices).toHaveLength(3);
+      const mesh = await Parsing.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
+      expect(mesh.kind).toBe('mesh');
+      expect(mesh.vertices).toHaveLength(3);
 
-    const layout = await client.text.layout({
-      text: 'a',
-      atlas: {
-        lineHeight: 10,
-        glyphs: { a: { sprite: 'generator/a.png', width: 10, height: 10 } },
-      },
-    });
-    expect(layout.glyphs).toHaveLength(1);
+      const layout = await client.text.layout({
+        text: 'a',
+        atlas: {
+          lineHeight: 10,
+          glyphs: { a: { sprite: 'generator/a.png', width: 10, height: 10 } },
+        },
+      });
+      expect(layout.glyphs).toHaveLength(1);
+    } finally {
+      generator.dispose();
+    }
   });
 
-  it('exposes the non-runtime Core subpath', async () => {
+  it('exposes the non-runtime Engine subpath', async () => {
     const beatmap = await Parsing.parseOsu({ text: OSU });
     expect(beatmap.audioFilename).toBe('song.mp3');
+    expect(typeof (await Engine.version())).toBe('string');
   });
 
   it('computes origin vectors and screen bounds', async () => {
-    const origin = await Core.getOriginVector({
+    const origin = await Origin.getOriginVector({
       origin: OsbOrigin.Centre,
       width: 100,
       height: 100,
     });
     expect(origin.x).toBeCloseTo(50, 6);
-    const inBounds = await Core.inScreenBounds({
+    const inBounds = await Origin.inScreenBounds({
       position: { x: 427, y: 240 },
       size: { x: 100, y: 100 },
       rotation: 0,
@@ -82,9 +90,9 @@ describe('@tochii/osb-sdk-js (core)', () => {
   });
 
   it('applies easing', async () => {
-    expect(await Core.applyEasing({ easing: Easing.InQuad, t: 0.5 })).toBeCloseTo(0.25, 6);
+    expect(await CoreEasing.applyEasing({ easing: Easing.InQuad, t: 0.5 })).toBeCloseTo(0.25, 6);
     expect(
-      await Core.easingValue({
+      await CoreEasing.easingValue({
         cubicBezier: CubicBezierEasing(0.42, 0.0, 0.58, 1.0),
         t: 1.0,
       })

@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.TimelineTree;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Scale a timeline in time about an anchor by a factor.

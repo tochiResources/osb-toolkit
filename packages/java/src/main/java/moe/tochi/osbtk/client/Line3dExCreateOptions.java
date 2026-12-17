@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * A `Line3d.createEx` request (extended line with separate start/end thickness).

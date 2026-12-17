@@ -5,7 +5,7 @@ from osbtk.api.storyboard.generator_api import GeneratorAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
 from typing import overload
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.generator import Generator as GeneratorBase
 from osbtk.client.runtime.audio.audio import Audio, AudioImpl
 from osbtk.client.runtime.storyboard.group import Group, GroupImpl
@@ -75,3 +75,70 @@ class Generator(GeneratorBase):
     def _create_audio_client(self) -> Audio:
         """Creates the public audio client sharing this generator runtime."""
         return AudioImpl(self._configuration)
+
+    def _create_value_client(self, tag: str, value: Any) -> Any:
+        """Wraps an operation result as its public runtime value client."""
+        if tag == "Animation2d":
+            from osbtk.client.runtime.storyboard.animation2d import Animation2dImpl
+            return Animation2dImpl(self._configuration, value)
+        if tag == "Animation3d":
+            from osbtk.client.runtime.storyboard.animation3d import Animation3dImpl
+            return Animation3dImpl(self._configuration, value)
+        if tag == "Beatmap":
+            from osbtk.client.runtime.beatmap.beatmap import BeatmapImpl
+            return BeatmapImpl(self._configuration, value)
+        if tag == "Camera2d":
+            from osbtk.client.runtime.scene.camera2d import Camera2dImpl
+            return Camera2dImpl(self._configuration, value)
+        if tag == "Camera3d":
+            from osbtk.client.runtime.scene.camera3d import Camera3dImpl
+            return Camera3dImpl(self._configuration, value)
+        if tag == "ControlPoint":
+            from osbtk.client.runtime.beatmap.control_point import ControlPointImpl
+            return ControlPointImpl(self._configuration, value)
+        if tag == "Line2d":
+            from osbtk.client.runtime.storyboard.line2d import Line2dImpl
+            return Line2dImpl(self._configuration, value)
+        if tag == "Line3d":
+            from osbtk.client.runtime.storyboard.line3d import Line3dImpl
+            return Line3dImpl(self._configuration, value)
+        if tag == "Mesh2d":
+            from osbtk.client.runtime.storyboard.mesh2d import Mesh2dImpl
+            return Mesh2dImpl(self._configuration, value)
+        if tag == "Mesh3d":
+            from osbtk.client.runtime.storyboard.mesh3d import Mesh3dImpl
+            return Mesh3dImpl(self._configuration, value)
+        if tag == "Node2d":
+            from osbtk.client.runtime.storyboard.node2d import Node2dImpl
+            return Node2dImpl(self._configuration, value)
+        if tag == "Node3d":
+            from osbtk.client.runtime.storyboard.node3d import Node3dImpl
+            return Node3dImpl(self._configuration, value)
+        if tag == "Object2d":
+            from osbtk.client.runtime.storyboard.object2d import Object2dImpl
+            return Object2dImpl(self._configuration, value)
+        if tag == "Object3d":
+            from osbtk.client.runtime.storyboard.object3d import Object3dImpl
+            return Object3dImpl(self._configuration, value)
+        if tag == "Scene2d":
+            from osbtk.client.runtime.scene.scene2d import Scene2dImpl
+            return Scene2dImpl(self._configuration, value)
+        if tag == "Scene3d":
+            from osbtk.client.runtime.scene.scene3d import Scene3dImpl
+            return Scene3dImpl(self._configuration, value)
+        if tag == "Sprite2d":
+            from osbtk.client.runtime.storyboard.sprite2d import Sprite2dImpl
+            return Sprite2dImpl(self._configuration, value)
+        if tag == "Sprite3d":
+            from osbtk.client.runtime.storyboard.sprite3d import Sprite3dImpl
+            return Sprite3dImpl(self._configuration, value)
+        if tag == "Triangle2d":
+            from osbtk.client.runtime.storyboard.triangle2d import Triangle2dImpl
+            return Triangle2dImpl(self._configuration, value)
+        if tag == "Triangle3d":
+            from osbtk.client.runtime.storyboard.triangle3d import Triangle3dImpl
+            return Triangle3dImpl(self._configuration, value)
+        if tag == "World":
+            from osbtk.client.runtime.scene.world import WorldImpl
+            return WorldImpl(self._configuration, value)
+        raise RuntimeError(f"Unknown runtime value client: {tag}")

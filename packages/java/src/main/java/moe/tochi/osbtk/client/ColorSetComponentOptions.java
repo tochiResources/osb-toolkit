@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Replace one component of a color in the chosen color space.

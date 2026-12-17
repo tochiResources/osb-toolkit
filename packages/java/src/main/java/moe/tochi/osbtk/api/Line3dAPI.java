@@ -27,9 +27,19 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.Line3dCreateRequest;
-import moe.tochi.osbtk.model.Line3dExCreateRequest;
-import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.BoolResult;
+import moe.tochi.osbtk.model.ColorResult;
+import moe.tochi.osbtk.model.DOFSpriteInfo;
+import moe.tochi.osbtk.model.LODSpriteInfo;
+import moe.tochi.osbtk.model.Line3dInfo;
+import moe.tochi.osbtk.model.Line3dState;
+import moe.tochi.osbtk.model.Object3dConfigureRequest;
+import moe.tochi.osbtk.model.Object3dRequest;
+import moe.tochi.osbtk.model.Object3dStateRequest;
+import moe.tochi.osbtk.model.Object3dTimeRequest;
+import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.StringResult;
+import moe.tochi.osbtk.model.Vector3Result;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -75,8 +85,8 @@ public class Line3dAPI {
     }
 
     /**
-     * Build call for create
-     * @param line3dCreateRequest  (required)
+     * Build call for additiveAt
+     * @param object3dTimeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -84,10 +94,10 @@ public class Line3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Return whether the 3d line is additive at a time. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCall(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call additiveAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -101,10 +111,10 @@ public class Line3dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = line3dCreateRequest;
+        Object localVarPostBody = object3dTimeRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Line3d.create";
+        String localVarPath = "/runtime/Line3d.additiveAt";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -133,57 +143,57 @@ public class Line3dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createValidateBeforeCall(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'line3dCreateRequest' is set
-        if (line3dCreateRequest == null) {
-            throw new ApiException("Missing the required parameter 'line3dCreateRequest' when calling create(Async)");
+    private okhttp3.Call additiveAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling additiveAt(Async)");
         }
 
-        return createCall(line3dCreateRequest, _callback);
+        return additiveAtCall(object3dTimeRequest, _callback);
 
     }
 
     /**
-     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     * @param line3dCreateRequest  (required)
-     * @return Node3d
+     * Return whether the 3d line is additive at a time.
+     * Return whether the 3d line is additive at a time.
+     * @param object3dTimeRequest  (required)
+     * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Return whether the 3d line is additive at a time. </td><td>  -  </td></tr>
      </table>
      */
-    public Node3d create(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
-        ApiResponse<Node3d> localVarResp = _createWithHttpInfo(line3dCreateRequest);
+    public BoolResult additiveAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _additiveAtWithHttpInfo(object3dTimeRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     * @param line3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3d&gt;
+     * Return whether the 3d line is additive at a time.
+     * Return whether the 3d line is additive at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Return whether the 3d line is additive at a time. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3d> _createWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = createValidateBeforeCall(line3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+    protected ApiResponse<BoolResult> _additiveAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = additiveAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a 3D line node referencing a line texture with optional origin and bitmap size. (asynchronously)
-     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
-     * @param line3dCreateRequest  (required)
+     * Return whether the 3d line is additive at a time. (asynchronously)
+     * Return whether the 3d line is additive at a time.
+     * @param object3dTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -191,19 +201,19 @@ public class Line3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Return whether the 3d line is additive at a time. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+    public okhttp3.Call additiveAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createValidateBeforeCall(line3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        okhttp3.Call localVarCall = additiveAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
-     * Build call for createEx
-     * @param line3dExCreateRequest  (required)
+     * Build call for anchorAt
+     * @param object3dTimeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -211,10 +221,10 @@ public class Line3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local anchor at a time. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createExCall(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call anchorAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -228,10 +238,10 @@ public class Line3dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = line3dExCreateRequest;
+        Object localVarPostBody = object3dTimeRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Line3d.createEx";
+        String localVarPath = "/runtime/Line3d.anchorAt";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -260,57 +270,57 @@ public class Line3dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call createExValidateBeforeCall(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'line3dExCreateRequest' is set
-        if (line3dExCreateRequest == null) {
-            throw new ApiException("Missing the required parameter 'line3dExCreateRequest' when calling createEx(Async)");
+    private okhttp3.Call anchorAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling anchorAt(Async)");
         }
 
-        return createExCall(line3dExCreateRequest, _callback);
+        return anchorAtCall(object3dTimeRequest, _callback);
 
     }
 
     /**
-     * Create an extended 3D line node with separate cap, edge and thickness settings.
-     * Create an extended 3D line node with separate cap, edge and thickness settings.
-     * @param line3dExCreateRequest  (required)
-     * @return Node3d
+     * Sample the 3d line&#39;s local anchor at a time.
+     * Sample the 3d line&#39;s local anchor at a time.
+     * @param object3dTimeRequest  (required)
+     * @return Vector3Result
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local anchor at a time. </td><td>  -  </td></tr>
      </table>
      */
-    public Node3d createEx(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
-        ApiResponse<Node3d> localVarResp = _createExWithHttpInfo(line3dExCreateRequest);
+    public Vector3Result anchorAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<Vector3Result> localVarResp = _anchorAtWithHttpInfo(object3dTimeRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create an extended 3D line node with separate cap, edge and thickness settings.
-     * Create an extended 3D line node with separate cap, edge and thickness settings.
-     * @param line3dExCreateRequest  (required)
-     * @return ApiResponse&lt;Node3d&gt;
+     * Sample the 3d line&#39;s local anchor at a time.
+     * Sample the 3d line&#39;s local anchor at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector3Result&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local anchor at a time. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3d> _createExWithHttpInfo(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = createExValidateBeforeCall(line3dExCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+    protected ApiResponse<Vector3Result> _anchorAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create an extended 3D line node with separate cap, edge and thickness settings. (asynchronously)
-     * Create an extended 3D line node with separate cap, edge and thickness settings.
-     * @param line3dExCreateRequest  (required)
+     * Sample the 3d line&#39;s local anchor at a time. (asynchronously)
+     * Sample the 3d line&#39;s local anchor at a time.
+     * @param object3dTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -318,13 +328,1918 @@ public class Line3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local anchor at a time. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createExAsync(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+    public okhttp3.Call anchorAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = createExValidateBeforeCall(line3dExCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        okhttp3.Call localVarCall = anchorAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for colorAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.colorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling colorAt(Async)");
+        }
+
+        return colorAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s color at a time.
+     * Sample the 3d line&#39;s color at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ColorResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ColorResult colorAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _colorAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s color at a time.
+     * Sample the 3d line&#39;s color at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ColorResult> _colorAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s color at a time. (asynchronously)
+     * Sample the 3d line&#39;s color at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for configure
+     * @param object3dConfigureRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 3d line&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureCall(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dConfigureRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.configure";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dConfigureRequest' is set
+        if (object3dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dConfigureRequest' when calling configure(Async)");
+        }
+
+        return configureCall(object3dConfigureRequest, _callback);
+
+    }
+
+    /**
+     * Configure the 3d line&#39;s state and geometry and return its information.
+     * Configure the 3d line&#39;s state and geometry and return its information.
+     * @param object3dConfigureRequest  (required)
+     * @return Line3dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 3d line&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Line3dInfo configure(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest) throws ApiException {
+        ApiResponse<Line3dInfo> localVarResp = _configureWithHttpInfo(object3dConfigureRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Configure the 3d line&#39;s state and geometry and return its information.
+     * Configure the 3d line&#39;s state and geometry and return its information.
+     * @param object3dConfigureRequest  (required)
+     * @return ApiResponse&lt;Line3dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 3d line&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Line3dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = configureValidateBeforeCall(object3dConfigureRequest, null);
+        Type localVarReturnType = new TypeToken<Line3dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Configure the 3d line&#39;s state and geometry and return its information. (asynchronously)
+     * Configure the 3d line&#39;s state and geometry and return its information.
+     * @param object3dConfigureRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 3d line&#39;s state and geometry and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest, final ApiCallback<Line3dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = configureValidateBeforeCall(object3dConfigureRequest, _callback);
+        Type localVarReturnType = new TypeToken<Line3dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for dofAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s depth-of-field fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dofAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.dofAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call dofAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling dofAt(Async)");
+        }
+
+        return dofAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Return the 3d line&#39;s depth-of-field fallback information at a time.
+     * Return the 3d line&#39;s depth-of-field fallback information at a time.
+     * @param object3dTimeRequest  (required)
+     * @return DOFSpriteInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s depth-of-field fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public DOFSpriteInfo dofAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<DOFSpriteInfo> localVarResp = _dofAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 3d line&#39;s depth-of-field fallback information at a time.
+     * Return the 3d line&#39;s depth-of-field fallback information at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;DOFSpriteInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s depth-of-field fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<DOFSpriteInfo> _dofAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = dofAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<DOFSpriteInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 3d line&#39;s depth-of-field fallback information at a time. (asynchronously)
+     * Return the 3d line&#39;s depth-of-field fallback information at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s depth-of-field fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call dofAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<DOFSpriteInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = dofAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<DOFSpriteInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for endAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s end point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call endAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.endAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call endAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling endAt(Async)");
+        }
+
+        return endAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s end point at a time.
+     * Sample the 3d line&#39;s end point at a time.
+     * @param object3dTimeRequest  (required)
+     * @return Vector3Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s end point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector3Result endAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<Vector3Result> localVarResp = _endAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s end point at a time.
+     * Sample the 3d line&#39;s end point at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector3Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s end point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector3Result> _endAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = endAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s end point at a time. (asynchronously)
+     * Sample the 3d line&#39;s end point at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s end point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call endAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = endAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for info
+     * @param object3dRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s identity, sprite, endpoint and thickness information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoCall(@javax.annotation.Nonnull Object3dRequest object3dRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.info";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call infoValidateBeforeCall(@javax.annotation.Nonnull Object3dRequest object3dRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dRequest' is set
+        if (object3dRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dRequest' when calling info(Async)");
+        }
+
+        return infoCall(object3dRequest, _callback);
+
+    }
+
+    /**
+     * Return the 3d line&#39;s identity, sprite, endpoint and thickness information.
+     * Return the 3d line&#39;s identity, sprite, endpoint and thickness information.
+     * @param object3dRequest  (required)
+     * @return Line3dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s identity, sprite, endpoint and thickness information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Line3dInfo info(@javax.annotation.Nonnull Object3dRequest object3dRequest) throws ApiException {
+        ApiResponse<Line3dInfo> localVarResp = _infoWithHttpInfo(object3dRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 3d line&#39;s identity, sprite, endpoint and thickness information.
+     * Return the 3d line&#39;s identity, sprite, endpoint and thickness information.
+     * @param object3dRequest  (required)
+     * @return ApiResponse&lt;Line3dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s identity, sprite, endpoint and thickness information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Line3dInfo> _infoWithHttpInfo(@javax.annotation.Nonnull Object3dRequest object3dRequest) throws ApiException {
+        okhttp3.Call localVarCall = infoValidateBeforeCall(object3dRequest, null);
+        Type localVarReturnType = new TypeToken<Line3dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 3d line&#39;s identity, sprite, endpoint and thickness information. (asynchronously)
+     * Return the 3d line&#39;s identity, sprite, endpoint and thickness information.
+     * @param object3dRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s identity, sprite, endpoint and thickness information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoAsync(@javax.annotation.Nonnull Object3dRequest object3dRequest, final ApiCallback<Line3dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = infoValidateBeforeCall(object3dRequest, _callback);
+        Type localVarReturnType = new TypeToken<Line3dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for lodAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s level-of-detail fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call lodAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.lodAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call lodAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling lodAt(Async)");
+        }
+
+        return lodAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Return the 3d line&#39;s level-of-detail fallback information at a time.
+     * Return the 3d line&#39;s level-of-detail fallback information at a time.
+     * @param object3dTimeRequest  (required)
+     * @return LODSpriteInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s level-of-detail fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public LODSpriteInfo lodAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<LODSpriteInfo> localVarResp = _lodAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 3d line&#39;s level-of-detail fallback information at a time.
+     * Return the 3d line&#39;s level-of-detail fallback information at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;LODSpriteInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s level-of-detail fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LODSpriteInfo> _lodAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = lodAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<LODSpriteInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 3d line&#39;s level-of-detail fallback information at a time. (asynchronously)
+     * Return the 3d line&#39;s level-of-detail fallback information at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s level-of-detail fallback information at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call lodAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<LODSpriteInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = lodAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<LODSpriteInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for opacityAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.opacityAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call opacityAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling opacityAt(Async)");
+        }
+
+        return opacityAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s opacity at a time.
+     * Sample the 3d line&#39;s opacity at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult opacityAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _opacityAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s opacity at a time.
+     * Sample the 3d line&#39;s opacity at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _opacityAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s opacity at a time. (asynchronously)
+     * Sample the 3d line&#39;s opacity at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for positionAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.positionAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call positionAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling positionAt(Async)");
+        }
+
+        return positionAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s local position at a time.
+     * Sample the 3d line&#39;s local position at a time.
+     * @param object3dTimeRequest  (required)
+     * @return Vector3Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector3Result positionAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<Vector3Result> localVarResp = _positionAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s local position at a time.
+     * Sample the 3d line&#39;s local position at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector3Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector3Result> _positionAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = positionAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s local position at a time. (asynchronously)
+     * Sample the 3d line&#39;s local position at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = positionAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotationAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.rotationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotationAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling rotationAt(Async)");
+        }
+
+        return rotationAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s local rotation at a time.
+     * Sample the 3d line&#39;s local rotation at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotationAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotationAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s local rotation at a time.
+     * Sample the 3d line&#39;s local rotation at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotationAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotationAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s local rotation at a time. (asynchronously)
+     * Sample the 3d line&#39;s local rotation at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotationAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.scaleAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling scaleAt(Async)");
+        }
+
+        return scaleAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s local scale at a time.
+     * Sample the 3d line&#39;s local scale at a time.
+     * @param object3dTimeRequest  (required)
+     * @return Vector3Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector3Result scaleAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<Vector3Result> localVarResp = _scaleAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s local scale at a time.
+     * Sample the 3d line&#39;s local scale at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector3Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector3Result> _scaleAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s local scale at a time. (asynchronously)
+     * Sample the 3d line&#39;s local scale at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setInitialState
+     * @param object3dConfigureRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 3d line&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dConfigureRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.setInitialState";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dConfigureRequest' is set
+        if (object3dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dConfigureRequest' when calling setInitialState(Async)");
+        }
+
+        return setInitialStateCall(object3dConfigureRequest, _callback);
+
+    }
+
+    /**
+     * Update the 3d line&#39;s initial state and return its information.
+     * Update the 3d line&#39;s initial state and return its information.
+     * @param object3dConfigureRequest  (required)
+     * @return Line3dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 3d line&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Line3dInfo setInitialState(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest) throws ApiException {
+        ApiResponse<Line3dInfo> localVarResp = _setInitialStateWithHttpInfo(object3dConfigureRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Update the 3d line&#39;s initial state and return its information.
+     * Update the 3d line&#39;s initial state and return its information.
+     * @param object3dConfigureRequest  (required)
+     * @return ApiResponse&lt;Line3dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 3d line&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Line3dInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object3dConfigureRequest, null);
+        Type localVarReturnType = new TypeToken<Line3dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Update the 3d line&#39;s initial state and return its information. (asynchronously)
+     * Update the 3d line&#39;s initial state and return its information.
+     * @param object3dConfigureRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 3d line&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull Object3dConfigureRequest object3dConfigureRequest, final ApiCallback<Line3dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object3dConfigureRequest, _callback);
+        Type localVarReturnType = new TypeToken<Line3dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for startAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s start point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call startAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.startAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call startAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling startAt(Async)");
+        }
+
+        return startAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s start point at a time.
+     * Sample the 3d line&#39;s start point at a time.
+     * @param object3dTimeRequest  (required)
+     * @return Vector3Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s start point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector3Result startAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<Vector3Result> localVarResp = _startAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s start point at a time.
+     * Sample the 3d line&#39;s start point at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector3Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s start point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector3Result> _startAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = startAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s start point at a time. (asynchronously)
+     * Sample the 3d line&#39;s start point at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s start point at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call startAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = startAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for stateAt
+     * @param object3dStateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s full sprite and line state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call stateAtCall(@javax.annotation.Nonnull Object3dStateRequest object3dStateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dStateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.stateAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call stateAtValidateBeforeCall(@javax.annotation.Nonnull Object3dStateRequest object3dStateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dStateRequest' is set
+        if (object3dStateRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dStateRequest' when calling stateAt(Async)");
+        }
+
+        return stateAtCall(object3dStateRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s full sprite and line state at a time.
+     * Sample the 3d line&#39;s full sprite and line state at a time.
+     * @param object3dStateRequest  (required)
+     * @return Line3dState
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s full sprite and line state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Line3dState stateAt(@javax.annotation.Nonnull Object3dStateRequest object3dStateRequest) throws ApiException {
+        ApiResponse<Line3dState> localVarResp = _stateAtWithHttpInfo(object3dStateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s full sprite and line state at a time.
+     * Sample the 3d line&#39;s full sprite and line state at a time.
+     * @param object3dStateRequest  (required)
+     * @return ApiResponse&lt;Line3dState&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s full sprite and line state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Line3dState> _stateAtWithHttpInfo(@javax.annotation.Nonnull Object3dStateRequest object3dStateRequest) throws ApiException {
+        okhttp3.Call localVarCall = stateAtValidateBeforeCall(object3dStateRequest, null);
+        Type localVarReturnType = new TypeToken<Line3dState>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s full sprite and line state at a time. (asynchronously)
+     * Sample the 3d line&#39;s full sprite and line state at a time.
+     * @param object3dStateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s full sprite and line state at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call stateAtAsync(@javax.annotation.Nonnull Object3dStateRequest object3dStateRequest, final ApiCallback<Line3dState> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = stateAtValidateBeforeCall(object3dStateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Line3dState>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for texturePathAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s active texture path at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call texturePathAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.texturePathAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call texturePathAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling texturePathAt(Async)");
+        }
+
+        return texturePathAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Return the 3d line&#39;s active texture path at a time.
+     * Return the 3d line&#39;s active texture path at a time.
+     * @param object3dTimeRequest  (required)
+     * @return StringResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s active texture path at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public StringResult texturePathAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<StringResult> localVarResp = _texturePathAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 3d line&#39;s active texture path at a time.
+     * Return the 3d line&#39;s active texture path at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;StringResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s active texture path at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<StringResult> _texturePathAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = texturePathAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 3d line&#39;s active texture path at a time. (asynchronously)
+     * Return the 3d line&#39;s active texture path at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 3d line&#39;s active texture path at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call texturePathAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<StringResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = texturePathAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<StringResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for thicknessAt
+     * @param object3dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s thickness at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call thicknessAtCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Line3d.thicknessAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call thicknessAtValidateBeforeCall(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dTimeRequest' is set
+        if (object3dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dTimeRequest' when calling thicknessAt(Async)");
+        }
+
+        return thicknessAtCall(object3dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 3d line&#39;s thickness at a time.
+     * Sample the 3d line&#39;s thickness at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s thickness at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult thicknessAt(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _thicknessAtWithHttpInfo(object3dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 3d line&#39;s thickness at a time.
+     * Sample the 3d line&#39;s thickness at a time.
+     * @param object3dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s thickness at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _thicknessAtWithHttpInfo(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = thicknessAtValidateBeforeCall(object3dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 3d line&#39;s thickness at a time. (asynchronously)
+     * Sample the 3d line&#39;s thickness at a time.
+     * @param object3dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 3d line&#39;s thickness at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call thicknessAtAsync(@javax.annotation.Nonnull Object3dTimeRequest object3dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = thicknessAtValidateBeforeCall(object3dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -245,7 +245,7 @@ public class TimelineContextCreateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineContextCreateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineContextCreateRequest.class) {
          return null; // this class only serializes 'TimelineContextCreateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

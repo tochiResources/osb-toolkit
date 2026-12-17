@@ -189,7 +189,7 @@ public class TimelineClipListResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineClipListResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineClipListResult.class) {
          return null; // this class only serializes 'TimelineClipListResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -34,7 +34,7 @@ public abstract class Group extends moe.tochi.osbtk.client.base.runtime.Group im
      * @return true when the value is a `Group` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Group;
+        return value instanceof moe.tochi.osbtk.client.base.runtime.Group;
     }
 
     /**

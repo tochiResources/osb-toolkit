@@ -538,7 +538,7 @@ public class Node2d {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Node2d.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Node2d.class) {
          return null; // this class only serializes 'Node2d' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

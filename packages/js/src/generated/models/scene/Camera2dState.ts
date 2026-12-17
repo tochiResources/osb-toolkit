@@ -12,7 +12,15 @@
  * Do not edit the class manually.
  */
 
+import type { Node2dState } from '../storyboard/Node2dState';
 import { mapValues } from '../../runtime';
+import type { Color4 } from '../color/Color4';
+import {
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
 import type { Vector2 } from '../core/Vector2';
 import {
     Vector2FromJSON,
@@ -20,39 +28,32 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from '../core/Vector2';
+import type { OsbOrigin } from '../core/OsbOrigin';
+import {
+    OsbOriginFromJSON,
+    OsbOriginFromJSONTyped,
+    OsbOriginToJSON,
+    OsbOriginToJSONTyped,
+} from '../core/OsbOrigin';
 
 /**
- * A sampled 2D camera state.
+ * Sampled state of a 2D camera.
  * @export
  * @interface Camera2dState
  */
-export interface Camera2dState {
-    /**
-     * Sampled anchor.
-     */
-    anchor: Vector2;
-    /**
-     * Sampled camera position.
-     */
-    position: Vector2;
-    /**
-     * Sampled roll.
-     */
-    rotation: number;
+export interface Camera2dState extends Node2dState {
     /**
      * Sampled zoom.
      */
-    zoom: Vector2;
+    zoom?: Vector2;
 }
+
+
 
 /**
  * Check if a given object implements the Camera2dState interface.
  */
 export function instanceOfCamera2dState(value: object): value is Camera2dState {
-    if (!('anchor' in value) || value['anchor'] === undefined) return false;
-    if (!('position' in value) || value['position'] === undefined) return false;
-    if (!('rotation' in value) || value['rotation'] === undefined) return false;
-    if (!('zoom' in value) || value['zoom'] === undefined) return false;
     return true;
 }
 
@@ -72,10 +73,24 @@ export function Camera2dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'anchor': Vector2FromJSON(json['anchor']),
-        'position': Vector2FromJSON(json['position']),
-        'rotation': json['rotation'],
-        'zoom': Vector2FromJSON(json['zoom']),
+        'anchor': json['anchor'] == null ? undefined : Vector2FromJSON(json['anchor']),
+        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
+        'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
+        'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
+        'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
+        'opacity': json['opacity'] == null ? undefined : json['opacity'],
+        'position': json['position'] == null ? undefined : Vector2FromJSON(json['position']),
+        'rotation': json['rotation'] == null ? undefined : json['rotation'],
+        'scale': json['scale'] == null ? undefined : Vector2FromJSON(json['scale']),
+        'origin': json['origin'] == null ? undefined : OsbOriginFromJSON(json['origin']),
+        'worldAnchor': json['worldAnchor'] == null ? undefined : Vector2FromJSON(json['worldAnchor']),
+        'worldColor': json['worldColor'] == null ? undefined : Color4FromJSON(json['worldColor']),
+        'worldOpacity': json['worldOpacity'] == null ? undefined : json['worldOpacity'],
+        'worldPosition': json['worldPosition'] == null ? undefined : Vector2FromJSON(json['worldPosition']),
+        'worldRotation': json['worldRotation'] == null ? undefined : json['worldRotation'],
+        'worldScale': json['worldScale'] == null ? undefined : Vector2FromJSON(json['worldScale']),
+        'zoom': json['zoom'] == null ? undefined : Vector2FromJSON(json['zoom']),
     };
 }
 
@@ -97,8 +112,22 @@ export function Camera2dStateToJSONTyped(value?: Camera2dState | null, ignoreDis
     return {
         
         'anchor': Vector2ToJSON(value['anchor']),
+        'color': Color4ToJSON(value['color']),
+        'dofDisabled': value['dofDisabled'],
+        'dofLevel': value['dofLevel'],
+        'lodDisabled': value['lodDisabled'],
+        'lodLevel': value['lodLevel'],
+        'opacity': value['opacity'],
         'position': Vector2ToJSON(value['position']),
         'rotation': value['rotation'],
+        'scale': Vector2ToJSON(value['scale']),
+        'origin': OsbOriginToJSON(value['origin']),
+        'worldAnchor': Vector2ToJSON(value['worldAnchor']),
+        'worldColor': Color4ToJSON(value['worldColor']),
+        'worldOpacity': value['worldOpacity'],
+        'worldPosition': Vector2ToJSON(value['worldPosition']),
+        'worldRotation': value['worldRotation'],
+        'worldScale': Vector2ToJSON(value['worldScale']),
         'zoom': Vector2ToJSON(value['zoom']),
     };
 }

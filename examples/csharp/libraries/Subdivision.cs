@@ -13,8 +13,8 @@ public static class Subdivision
     public static void Main()
     {
         SpriteProjection projection = new(
-            new SpriteProjectionOneOf2(
-                mode: SpriteProjectionOneOf2.ModeEnum.Grid,
+            new SpriteProjectionGrid(
+                mode: SpriteProjectionGrid.ModeEnum.Grid,
                 slicesX: 2,
                 slicesY: 2
             )

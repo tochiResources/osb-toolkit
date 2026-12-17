@@ -6,6 +6,7 @@ import {
   ancestorsOf,
   clientParent,
   inheritedOperationOwner,
+  isGeneratorObjectGetter,
   osbClientResultInfo,
   optionFor,
   orderedProperties,
@@ -13,13 +14,63 @@ import {
   readContract,
   refName,
   snake,
+  runtimeValueTags,
   syntheticClientTags,
   tagConstants,
+  valueModelName,
+  valueRequestBinding,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
 const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
+
+const rustKeywords = new Set([
+  'as',
+  'async',
+  'await',
+  'break',
+  'const',
+  'continue',
+  'crate',
+  'dyn',
+  'else',
+  'enum',
+  'extern',
+  'false',
+  'fn',
+  'for',
+  'if',
+  'impl',
+  'in',
+  'let',
+  'loop',
+  'match',
+  'mod',
+  'move',
+  'mut',
+  'pub',
+  'ref',
+  'return',
+  'self',
+  'Self',
+  'static',
+  'struct',
+  'super',
+  'trait',
+  'true',
+  'type',
+  'unsafe',
+  'use',
+  'where',
+  'while',
+  'yield',
+]);
+
+function rustMethodName(name: string): string {
+  const identifier = snake(name);
+  return rustKeywords.has(identifier) ? `r#${identifier}` : identifier;
+}
 
 /** Every tag whose operations are all stateless, derived from the contract. */
 function rustStatelessTags(contract: Contract): string[] {
@@ -69,11 +120,22 @@ function rustTypeName(property: OptionProperty): string {
 }
 
 function rustModelName(type: string): string {
-  return type === 'unknown' ? 'serde_json::Value' : `models::${type}`;
+  if (type === 'unknown') return 'serde_json::Value';
+  const canonical: Record<string, string> = {
+    DOFSpriteInfo: 'DofSpriteInfo',
+    LODSpriteInfo: 'LodSpriteInfo',
+    Sprite3d: 'Node3d',
+    Line3d: 'Node3d',
+    Triangle3d: 'Node3d',
+    Mesh3d: 'Node3d',
+  };
+  return `models::${canonical[type] ?? type}`;
 }
 
 function rustResultType(tag: string, op: Operation): string {
   const info = osbClientResultInfo(tag, op);
+  if (info.kind === 'valueClient') return info.raw!;
+  if (info.kind === 'sceneCameraClient') return 'serde_json::Value';
   switch (info.kind) {
     case 'void':
       return '()';
@@ -106,18 +168,142 @@ function rustResultType(tag: string, op: Operation): string {
     case 'unknown':
       return 'serde_json::Value';
     case 'modelArray':
-      return `Vec<models::${info.raw}>`;
+      return `Vec<${rustModelName(info.raw ?? '')}>`;
     default:
-      if (info.kind === 'model' && info.nullable) return `Option<models::${info.raw}>`;
+      if (info.kind === 'model' && info.nullable) return `Option<${rustModelName(info.raw ?? '')}>`;
       if (!info.raw) return 'serde_json::Value';
-      return info.array ? `Vec<models::${info.raw}>` : `models::${info.raw}`;
+      return info.array ? `Vec<${rustModelName(info.raw)}>` : rustModelName(info.raw);
   }
+}
+
+/** Generates the result-handling tail of a typed method body. */
+function rustResultBody(
+  tag: string,
+  op: Operation,
+  call: (type: string) => string,
+  indent = '        '
+): string {
+  const info = osbClientResultInfo(tag, op);
+  if (info.kind === 'valueClient') {
+    const raw = info.raw!;
+    const model = rustModelName(valueModelName(raw));
+    return [`${indent}let value = ${call(model)}?;`, `${indent}Ok(${raw}::new(value))`].join('\n');
+  }
+  if (info.kind === 'void') {
+    return [`${indent}let _ = ${call('serde_json::Value')}?;`, `${indent}Ok(())`].join('\n');
+  }
+  if (
+    info.kind === 'raw' ||
+    info.kind === 'point' ||
+    info.kind === 'sceneCameraClient' ||
+    info.kind === 'spriteClient' ||
+    info.kind === 'layerClient' ||
+    info.kind === 'groupClient' ||
+    info.kind === 'audioClient'
+  ) {
+    return `${indent}${call(rustResultType(tag, op))}`;
+  }
+  const resultType = rustResultType(tag, op);
+  const property = info.property ?? 'value';
+  return [
+    `${indent}let value = ${call('serde_json::Value')}?;`,
+    `${indent}let value = value.get("${property}").cloned().unwrap_or(serde_json::Value::Null);`,
+    `${indent}Ok(serde_json::from_value::<${resultType}>(value)?)`,
+  ].join('\n');
+}
+
+/** Builds the JSON request for an operation bound to a runtime value client. */
+function rustValueRequestBlock(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  contract: Contract,
+  indent = '        '
+): string {
+  const binding = op.body ? valueRequestBinding(tag, op.body, contract) : undefined;
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const lines: string[] = [];
+  if (hasOptions) {
+    lines.push(`let options: ${option!.name} = options.into();`);
+    lines.push('let mut request = match serde_json::to_value(options)? {');
+    lines.push('    serde_json::Value::Object(object) => object,');
+    lines.push('    _ => serde_json::Map::new(),');
+    lines.push('};');
+  } else {
+    lines.push('let mut request = serde_json::Map::new();');
+  }
+  if (binding) {
+    lines.push(`request.insert("${binding}".to_string(), serde_json::to_value(self)?);`);
+  }
+  lines.push(`request.insert("op".to_string(), json!("${tag}.${op.name}"));`);
+  lines.push('let request = serde_json::Value::Object(request);');
+  return lines.map(line => `${indent}${line}`).join('\n');
+}
+
+function rustValueTraitMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  contract: Contract
+): string {
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const args = hasOptions ? `&self, options: impl Into<${option!.name}>` : '&self';
+  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
+  const request = rustValueRequestBlock(tag, op, option, contract, '        ');
+  const result = rustResultBody(
+    tag,
+    op,
+    type => `crate::client::call::<${type}>(request)`,
+    '        '
+  );
+  return `${doc}    fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
+    tag,
+    op
+  )}, Error> {\n${request}\n${result}\n    }`;
+}
+
+function rustValueForwardMethod(
+  tag: string,
+  op: Operation,
+  owner: string,
+  option: OptionModel | undefined
+): string {
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const args = hasOptions ? `&self, options: impl Into<${option!.name}>` : '&self';
+  const callArgs = hasOptions ? 'self, options' : 'self';
+  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
+  return `${doc}    pub fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
+    owner,
+    op
+  )}, Error> {\n        <Self as ${owner}Ops>::${rustMethodName(op.name)}(${callArgs})\n    }`;
+}
+
+function rustValueDirectMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  contract: Contract
+): string {
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const args = hasOptions ? `&self, options: impl Into<${option!.name}>` : '&self';
+  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
+  const request = rustValueRequestBlock(tag, op, option, contract, '        ');
+  const result = rustResultBody(
+    tag,
+    op,
+    type => `crate::client::call::<${type}>(request)`,
+    '        '
+  );
+  return `${doc}    pub fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
+    tag,
+    op
+  )}, Error> {\n${request}\n${result}\n    }`;
 }
 
 function rustBody(tag: string, op: Operation): string {
   const key = `${tag}.${op.name}`;
   switch (key) {
-    case 'Core.version':
+    case 'Engine.version':
       return 'crate::Client::version()';
     case 'Curve.length':
       return 'crate::Client::curve_length(options.curve)';
@@ -151,9 +337,9 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::curve_stroke(\n            options.points,\n            options.width,\n            options.closed.unwrap_or(false),\n        )';
     case 'Curve.boolean':
       return 'crate::Client::curve_boolean(options.subject, options.clip, options.operation)';
-    case 'Core.applyEasing':
+    case 'Easing.applyEasing':
       return 'crate::Client::apply_easing(options.easing, options.t)';
-    case 'Core.easingValue':
+    case 'Easing.easingValue':
       return 'crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)';
     case 'Parsing.parseOsu':
       return 'crate::Client::parse_beatmap(&options.text)';
@@ -165,9 +351,9 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::import_osz(&options.path, &options.output_dir)';
     case 'Parsing.exportOsz':
       return 'crate::Client::export_osz(&options.output, options.files)';
-    case 'Core.getOriginVector':
+    case 'Easing.getOriginVector':
       return 'crate::Client::get_origin_vector(options.origin, options.width, options.height)';
-    case 'Core.inScreenBounds':
+    case 'Easing.inScreenBounds':
       return 'crate::Client::in_screen_bounds(\n            options.position,\n            options.size,\n            options.rotation,\n            options.origin,\n        )';
     case 'Audio.fft':
       return 'crate::Client::fft(\n            &options.path,\n            options.time.unwrap_or(0.0),\n            options.magnitudes.unwrap_or(64).max(0) as usize,\n        )';
@@ -234,28 +420,10 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::export_storyboard_video(models::StoryboardVideoRequest {\n            audio_path: options.audio_path.map(Some),\n            crf: options.crf.map(Some),\n            end: options.end.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n            resolution_x: options.resolution_x.map(Some),\n            resolution_y: options.resolution_y.map(Some),\n            resource_dir: options.resource_dir,\n            start: options.start.map(Some),\n            text: options.text,\n            width: options.width,\n        })';
     case 'Media.extractAudio':
       return 'crate::Client::extract_audio(&options.input, &options.output)';
-    case 'Scene2d.generate':
-      return 'crate::Client::generate_scene2d(options.input)';
     case 'Scene2d.createNode':
       return 'crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {\n            layer: Some(options.layer),\n            layer_handle: None,\n            name: Some(options.name),\n        })';
-    case 'Scene2d.addChild':
-      return 'crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
-    case 'Line2d.create':
-      return 'crate::Client::line2d_create(models::Line2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n            name: Some(options.name),\n        })';
-    case 'Triangle2d.create':
-      return 'crate::Client::triangle2d_create(models::Triangle2dCreateRequest {\n            texture_path: options.texture_path,\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n            name: Some(options.name),\n        })';
-    case 'Mesh2d.create':
-      return 'crate::Client::mesh2d_create(models::Mesh2dCreateRequest {\n            name: options.name.map(Some),\n            texture_path: options.texture_path.map(Some),\n            origin: options.origin.map(Some),\n            bitmap_size: options.bitmap_size.map(Some),\n        })';
-    case 'Scene2d.timeRange':
-      return 'crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest { scene: Box::new(options.scene) })';
-    case 'Scene3d.generate':
-      return 'crate::Client::generate_scene3d(options.input)';
     case 'Scene3d.createNode':
       return 'crate::Client::scene3d_create_node(models::Node3dCreateRequest { layer: options.layer.map(Some), layer_handle: None, name: options.name.map(Some) })';
-    case 'Scene3d.addChild':
-      return 'crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {\n            child: Box::new(options.child),\n            scene: Box::new(options.scene),\n        })';
-    case 'Scene3d.timeRange':
-      return 'crate::Client::scene3d_time_range(models::Scene3dTimeRangeRequest { scene: Box::new(options.scene) })';
     case 'Helpers.call':
       return 'helper("Helpers.call", options)';
     case 'Helpers.commands':
@@ -301,7 +469,78 @@ const rustGeneratorLookupNames = new Set([
   'getCamera3d',
 ]);
 
-function rustRuntimeBody(tag: string, op: Operation): string {
+function rustGeneratorLookupBody(tag: string, op: Operation): string {
+  const lines = [
+    '        let lookup = key.into_object_lookup();',
+    '        let mut request = serde_json::Map::new();',
+    '        match lookup {',
+    '            crate::ObjectLookup::Index(index) => { request.insert("index".to_string(), json!(index)); }',
+    '            crate::ObjectLookup::Name(name) => { request.insert("name".to_string(), json!(name)); }',
+    '        }',
+    `        request.insert("op".to_string(), json!("${tag}.${op.name}"));`,
+    '        let request = serde_json::Value::Object(request);',
+  ];
+  if (op.name === 'getScene') {
+    lines.push(
+      '        let mut value = self.sb.exec::<serde_json::Value>(request)?;',
+      '        if let Some(scene) = value.get("scene2d") { value = scene.clone(); }',
+      '        let value = serde_json::from_value::<models::Scene2d>(value)?;',
+      '        Ok(Scene2d::new(value))'
+    );
+    return lines.join('\n');
+  }
+  if (op.name === 'getGroup') {
+    lines.push(
+      '        let handle: models::LayerHandle = self.sb.exec(request)?;',
+      '        Ok(Group { sb: &mut self.sb, handle })'
+    );
+    return lines.join('\n');
+  }
+  lines.push(rustResultBody(tag, op, type => `self.sb.exec::<${type}>(request)`, '        '));
+  return lines.join('\n');
+}
+
+function rustGenericRuntimeBody(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined
+): string {
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const lines: string[] = [];
+  if (hasOptions) {
+    lines.push(`let options: ${option!.name} = options.into();`);
+    lines.push('let mut request = match serde_json::to_value(options)? {');
+    lines.push('    serde_json::Value::Object(object) => object,');
+    lines.push('    _ => serde_json::Map::new(),');
+    lines.push('};');
+  } else {
+    lines.push('let mut request = serde_json::Map::new();');
+  }
+  if (tag === 'Sprite' || tag === 'Animation') {
+    lines.push('request.insert("layer".to_string(), json!(self.handle.layer));');
+    lines.push('request.insert("sprite".to_string(), json!(self.handle.sprite));');
+  } else if (tag === 'Layer' || tag === 'Group') {
+    const layerHandle =
+      op.body === 'CreateSpriteRequest' ||
+      op.body === 'CreateAnimationRequest' ||
+      op.body === 'CreateSampleRequest';
+    lines.push(
+      `request.insert("${layerHandle ? 'layerHandle' : 'layer'}".to_string(), json!(self.handle.layer));`
+    );
+  } else if (tag === 'Sample' && op.name !== 'create') {
+    lines.push('request.insert("layer".to_string(), json!(self.layer));');
+    lines.push('request.insert("sample".to_string(), json!(self.sample));');
+  }
+  lines.push(`request.insert("op".to_string(), json!("${tag}.${op.name}"));`);
+  lines.push('let request = serde_json::Value::Object(request);');
+  lines.push(rustResultBody(tag, op, type => `self.sb.exec::<${type}>(request)`, '        '));
+  return lines.map(line => `        ${line}`).join('\n');
+}
+
+function rustRuntimeBody(tag: string, op: Operation, contract?: Contract): string {
+  if (tag === 'Generator' && isGeneratorObjectGetter(tag, op)) {
+    return rustGeneratorLookupBody(tag, op);
+  }
   const key = `${tag}.${op.name}`;
   switch (key) {
     case 'Generator.beatmap':
@@ -629,7 +868,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
  * osb_client layer is completed in R5; until then unsupported new operations stay in
  * the raw generated client/models rather than breaking the whole SDK pipeline.
  */
-function isRustOsbClientOp(tag: string, op: Operation): boolean {
+function isRustOsbClientOp(tag: string, op: Operation, contract?: Contract): boolean {
+  if (runtimeValueTags.has(tag)) return true;
   try {
     if ((rustRuntimeTags as readonly string[]).includes(tag)) {
       rustRuntimeBody(tag, op);
@@ -638,6 +878,14 @@ function isRustOsbClientOp(tag: string, op: Operation): boolean {
     }
     return true;
   } catch {
+    if ((rustRuntimeTags as readonly string[]).includes(tag)) {
+      try {
+        rustGenericRuntimeBody(tag, op, contract ? optionFor(contract, op) : undefined);
+        return true;
+      } catch {
+        return false;
+      }
+    }
     return false;
   }
 }
@@ -691,7 +939,7 @@ function rustMethod(tag: string, op: Operation, option: OptionModel | undefined)
   const conversion = hasOptions ? `        let options: ${option!.name} = options.into();\n` : '';
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const allow = op.name === 'new' ? '    #[allow(clippy::new_ret_no_self)]\n' : '';
-  return `${doc}${allow}    pub fn ${snake(op.name)}(${args ? args.slice(2) : ''}) -> Result<${rustResultType(
+  return `${doc}${allow}    pub fn ${rustMethodName(op.name)}(${args ? args.slice(2) : ''}) -> Result<${rustResultType(
     tag,
     op
   )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
@@ -711,7 +959,9 @@ function rustSceneOperations(contract: Contract, tag: string): { op: Operation; 
     push(op, inheritedOperationOwner(contract, tag, op.name) ?? tag);
   }
   for (const ancestor of ancestorsOf(tag)) {
-    for (const op of contract.operations.get(ancestor) ?? []) push(op, ancestor);
+    for (const op of contract.operations.get(ancestor) ?? []) {
+      push(op, inheritedOperationOwner(contract, ancestor, op.name) ?? ancestor);
+    }
   }
   return result;
 }
@@ -721,7 +971,7 @@ function rustTraitMethod(tag: string, op: Operation, option: OptionModel | undef
   const args = hasOptions ? `options: impl Into<${option!.name}>` : '';
   const conversion = hasOptions ? `        let options: ${option!.name} = options.into();\n` : '';
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-  return `${doc}    fn ${snake(op.name)}(${args}) -> Result<${rustResultType(
+  return `${doc}    fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
     tag,
     op
   )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
@@ -738,15 +988,20 @@ function rustSceneForward(
   const argsCall = hasOptions ? 'options' : '';
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const allow = op.name === 'new' ? '    #[allow(clippy::new_ret_no_self)]\n' : '';
-  return `${doc}${allow}    pub fn ${snake(op.name)}(${args}) -> Result<${rustResultType(
+  return `${doc}${allow}    pub fn ${rustMethodName(op.name)}(${args}) -> Result<${rustResultType(
     owner,
     op
-  )}, Error> {\n        <Self as ${owner}Ops>::${snake(op.name)}(${argsCall})\n    }`;
+  )}, Error> {\n        <Self as ${owner}Ops>::${rustMethodName(op.name)}(${argsCall})\n    }`;
 }
 
-function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
+function rustRuntimeMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  contract: Contract
+): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
-  const specialLookup = tag === 'Generator' && rustGeneratorLookupNames.has(op.name);
+  const specialLookup = tag === 'Generator' && isGeneratorObjectGetter(tag, op);
   const specialHandle = (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest';
   const usesOptions = hasOptions && !specialLookup && !specialHandle;
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
@@ -757,11 +1012,20 @@ function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | und
       : usesOptions
         ? `, options: impl Into<${option!.name}>`
         : '';
-  const conversion = usesOptions ? `        let options: ${option!.name} = options.into();\n` : '';
-  return `${doc}    pub fn ${snake(op.name)}(&mut self${args}) -> Result<${rustRuntimeResultType(
+  let body: string;
+  try {
+    body = rustRuntimeBody(tag, op, contract);
+  } catch {
+    body = rustGenericRuntimeBody(tag, op, option);
+  }
+  const conversion =
+    usesOptions && !body.includes(`let options: ${option!.name}`)
+      ? `        let options: ${option!.name} = options.into();\n`
+      : '';
+  return `${doc}    pub fn ${rustMethodName(op.name)}(&mut self${args}) -> Result<${rustRuntimeResultType(
     tag,
     op
-  )}, Error> {\n${conversion}        ${rustRuntimeBody(tag, op)}\n    }`;
+  )}, Error> {\n${conversion}        ${body}\n    }`;
 }
 
 function emitAudioClass(operations: Operation[], contract: Contract): string {
@@ -778,7 +1042,7 @@ function emitAudioClass(operations: Operation[], contract: Contract): string {
         op.name === 'getFft' || op.name === 'getFftFrequency' || op.name === 'audioDuration'
           ? '&mut self'
           : '&self';
-      return `${doc}    pub fn ${snake(op.name)}(${mutable}${args}) -> Result<${rustResultType(
+      return `${doc}    pub fn ${rustMethodName(op.name)}(${mutable}${args}) -> Result<${rustResultType(
         'Audio',
         op
       )}, Error> {\n${conversion}        ${rustBody('Audio', op)}\n    }`;
@@ -803,8 +1067,8 @@ impl crate::Disposable for Audio<'_> {
 
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
-    .filter(op => isRustOsbClientOp(tag, op))
-    .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op)))
+    .filter(op => isRustOsbClientOp(tag, op, contract))
+    .map(op => rustRuntimeMethod(tag, op, optionFor(contract, op), contract))
     .join('\n\n');
   if (tag === 'Generator') {
     return `/// The osb_client \`Generator\` client owning a live storyboard runtime.
@@ -1021,12 +1285,14 @@ export function emitRustOsbClient(): void {
   const contract = readContract();
   const statelessTags = rustStatelessTags(contract);
   const options = new Map<string, OptionModel>();
-  for (const tag of [...statelessTags, 'Audio', ...rustRuntimeTags]) {
+  for (const tag of [
+    ...new Set([...statelessTags, 'Audio', ...rustRuntimeTags, ...runtimeValueTags]),
+  ]) {
     for (const op of contract.operations.get(tag) ?? []) {
       if (
         !(statelessTags as readonly string[]).includes(tag) &&
         tag !== 'Audio' &&
-        !isRustOsbClientOp(tag, op)
+        !isRustOsbClientOp(tag, op, contract)
       ) {
         continue;
       }
@@ -1117,33 +1383,73 @@ export function emitRustOsbClient(): void {
     .sort()
     .map(tag => {
       const parent = clientParent[tag] as string | undefined;
-      const methods = ownOperations(contract, tag)
-        .map(op => rustTraitMethod(tag, op, optionFor(contract, op)))
+      const traitOps = ownOperations(contract, tag);
+      const methods = traitOps
+        .map(op => rustValueTraitMethod(tag, op, optionFor(contract, op), contract))
         .join('\n\n');
       return `/// The abstract \`${tag}\` scene-object operations shared by its subclasses.
-pub trait ${tag}Ops${parent ? `: ${parent}Ops` : ''} {${methods ? `\n${methods}\n` : ''}}`;
+pub trait ${tag}Ops${parent ? `: ${parent}Ops` : ': Sized + Serialize'} {${methods ? `\n${methods}\n` : ''}}`;
     })
     .join('\n\n');
 
-  const statelessClasses = statelessTags
+  const valueClasses = [...runtimeValueTags]
+    .sort()
     .map(tag => {
-      if (rustSceneTags.has(tag)) {
-        const methods = rustSceneOperations(contract, tag)
-          .map(({ op, owner }) => rustSceneForward(tag, op, owner, optionFor(contract, op)))
-          .join('\n\n');
-        const traitImpls = [...ancestorsOf(tag).reverse(), tag]
-          .map(name => `impl ${name}Ops for ${tag} {}`)
-          .join('\n');
-        const constants = rustConstants(tagConstants(contract, tag));
-        return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.
-pub struct ${tag};
-
-impl ${tag} {
-${constants ? `${constants}\n\n` : ''}${methods}
+      const model = rustModelName(valueModelName(tag));
+      const sceneClient = rustSceneTags.has(tag);
+      const methods = sceneClient
+        ? rustSceneOperations(contract, tag)
+            .map(({ op, owner }) => rustValueForwardMethod(tag, op, owner, optionFor(contract, op)))
+            .join('\n\n')
+        : (contract.operations.get(tag) ?? [])
+            .map(op => rustValueDirectMethod(tag, op, optionFor(contract, op), contract))
+            .join('\n\n');
+      const traitImpls = sceneClient
+        ? [...ancestorsOf(tag).reverse(), tag]
+            .map(name => `impl ${name}Ops for ${tag} {}`)
+            .join('\n')
+        : '';
+      return `/// The osb_client \`${tag}\` runtime value client. Initialize it directly or obtain it from the \`Generator\` factories.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(transparent)]
+pub struct ${tag} {
+    value: ${model},
 }
 
-${traitImpls}`;
-      }
+impl ${tag} {
+    /// Creates a client bound to the given wire value model.
+    pub fn new(value: ${model}) -> Self {
+        Self { value }
+    }
+
+    /// Returns the bound wire value model.
+    pub fn value(&self) -> &${model} {
+        &self.value
+    }
+
+    /// Consumes the client and returns its bound wire value model.
+    pub fn into_value(self) -> ${model} {
+        self.value
+    }${methods ? `\n\n${methods}` : ''}
+}
+
+impl From<${model}> for ${tag} {
+    fn from(value: ${model}) -> Self {
+        Self::new(value)
+    }
+}
+
+impl From<${tag}> for ${model} {
+    fn from(value: ${tag}) -> Self {
+        value.into_value()
+    }
+}${traitImpls ? `\n\n${traitImpls}` : ''}`;
+    })
+    .join('\n\n');
+
+  const statelessClasses = [...statelessTags]
+    .sort()
+    .map(tag => {
       const methods = (contract.operations.get(tag) ?? [])
         .map(op => rustMethod(tag, op, optionFor(contract, op)))
         .join('\n\n');
@@ -1224,6 +1530,8 @@ ${structs}
 ${customStructs}
 
 ${sceneTraitDefs}
+
+${valueClasses}
 
 ${statelessClasses}
 

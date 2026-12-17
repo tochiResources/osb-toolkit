@@ -29,6 +29,20 @@ export class Parsing {
   }
 
   /**
+   * Parse a glTF binary or text mesh into a 3D mesh node.
+   */
+  static parseGltf(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Parsing.parseGltf' });
+  }
+
+  /**
+   * Parse Wavefront OBJ text into a 3D mesh node.
+   */
+  static parseObj(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Parsing.parseObj' });
+  }
+
+  /**
    * Parse .osb storyboard text into a sprite-count summary.
    */
   static parseOsb(request: StatelessRequest = {}): Json {
@@ -47,6 +61,13 @@ export class Parsing {
    */
   static parseOsuFile(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Parsing.parseOsuFile' });
+  }
+
+  /**
+   * Parse binary or text STL mesh data into a 3D mesh node.
+   */
+  static parseStl(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Parsing.parseStl' });
   }
 
   /**

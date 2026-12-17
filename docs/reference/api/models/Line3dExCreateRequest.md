@@ -1,4 +1,4 @@
-> osbClient SDK type: `Line3dExCreateOptions` ([`Line3d`](../libraries/Line3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Line3dExCreateOptions` ([`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Line3dExCreateRequest
 ## Properties

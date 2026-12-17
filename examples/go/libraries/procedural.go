@@ -37,7 +37,7 @@ func main() {
 		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osb.Shape{shape}}); err != nil {
 			return nil, err
 		}
-		projection := osb.SpriteProjectionOneOf2AsSpriteProjection(&osb.SpriteProjectionOneOf2{
+		projection := osb.SpriteProjectionGridAsSpriteProjection(&osb.SpriteProjectionGrid{
 			Mode:    "grid",
 			SlicesX: shared.Ptr(int32(2)),
 			SlicesY: shared.Ptr(int32(2)),

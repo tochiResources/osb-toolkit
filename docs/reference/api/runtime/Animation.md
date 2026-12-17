@@ -38,7 +38,7 @@ A sprite handle pair plus a sample time.
 Return the animation sprite's initial state and frame metadata.
 
 ```ts
-info(): SpriteInfo
+info(): AnimationInfo
 ```
 
 ### `loopDuration`
@@ -48,6 +48,23 @@ Return the duration of one complete animation loop in milliseconds.
 ```ts
 loopDuration(): number
 ```
+
+### `stateAt`
+
+Sample the animation sprite's state at a time.
+
+```ts
+stateAt(time: number): AnimationState
+stateAt(options: SpriteTimeOptions): AnimationState
+```
+
+**Options — `SpriteTimeOptions`**
+
+A sprite handle pair plus a sample time.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `time` | `number` | yes | The sample time in milliseconds. |
 
 ### `texturePathAt`
 

@@ -171,7 +171,7 @@ public class MathMatrixDeterminantRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixDeterminantRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixDeterminantRequest.class) {
          return null; // this class only serializes 'MathMatrixDeterminantRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

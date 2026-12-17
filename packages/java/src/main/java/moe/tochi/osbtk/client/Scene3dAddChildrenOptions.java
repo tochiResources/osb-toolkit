@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Node3dChild;
 import moe.tochi.osbtk.model.Scene3d;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A `Scene3d.addChildren` request: append several children to a scene's root list.

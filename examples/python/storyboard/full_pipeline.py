@@ -13,15 +13,16 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, create_temp_root, remove_tree, write_text
+from shared.helpers import OSU, as_model, create_temp_root, remove_tree, write_text
 
-from osbtk import client
+from osbtk import Generator, client
+from osbtk.client import Object2d, Scene2d as Scene2dClient
 from osbtk.client.options import (
     ExportSettings,
+    Node2dCreateOptions,
+    Object2dAddChildrenOptions,
     OptimizeOptions,
     OptimizeStoryboardOptions,
-    Scene2dAddChildrenOptions,
-    Scene2dCreateNodeOptions,
     Sprite2dCreateOptions,
     TimelineContextAddSceneOptions,
     TimelineContextAssignMapsetOptions,
@@ -38,6 +39,7 @@ from osbtk.models import (
     ChannelKeyframe,
     Mapset,
     Node2d,
+    Object2d as Object2dModel,
     OsbLayer,
     OsbOrigin,
     Scene,
@@ -74,63 +76,72 @@ def main() -> None:
         TimelineContextTimeOptions(timeline=timeline, time=500)
     )
 
-    root = client.scene2d.create_node(
-        Scene2dCreateNodeOptions(name="root", layer=OsbLayer.FOREGROUND)
-    )
-    backdrop = client.scene2d.create_sprite(
-        Sprite2dCreateOptions(
-            texturePath="sb/bg.png", name="backdrop", origin=OsbOrigin.CENTRE
+    with Scene2dClient() as scene_client:
+        root = scene_client.create_node(
+            Node2dCreateOptions(name="root", layer=OsbLayer.FOREGROUND)
         )
-    )
-    backdrop.transform = Transform2d(
-        position=Channel2d(
-            keys=[
-                ChannelKeyframe(time=0, value=[427, 240]),
-                ChannelKeyframe(time=1000, value=[427, 230]),
-            ]
-        ),
-        scale=Channel2d(
-            keys=[
-                ChannelKeyframe(time=0, value=[1.05, 1.05]),
-                ChannelKeyframe(time=1000, value=[1, 1]),
-            ]
-        ),
-        opacity=Channel2d(keys=[ChannelKeyframe(time=0, value=[1])]),
-    )
-    title = client.scene2d.create_sprite(
-        Sprite2dCreateOptions(
-            texturePath="sb/title.png", name="title", origin=OsbOrigin.CENTRE
+        backdrop = scene_client.create_sprite(
+            Sprite2dCreateOptions(
+                texturePath="sb/bg.png", name="backdrop", origin=OsbOrigin.CENTRE
+            )
         )
-    )
-    title.transform = Transform2d(
-        position=Channel2d(keys=[ChannelKeyframe(time=0, value=[427, 220])]),
-        opacity=Channel2d(
-            keys=[
-                ChannelKeyframe(time=0, value=[0]),
-                ChannelKeyframe(time=500, value=[1]),
-            ]
-        ),
-    )
-    scene = client.scene2d.add_children(
-        Scene2dAddChildrenOptions(
-            children=[backdrop, title], scene=Scene2d(root=root)
+        backdrop_model = as_model(Node2d, backdrop.value)
+        backdrop_model.transform = Transform2d(
+            position=Channel2d(
+                keys=[
+                    ChannelKeyframe(time=0, value=[427, 240]),
+                    ChannelKeyframe(time=1000, value=[427, 230]),
+                ]
+            ),
+            scale=Channel2d(
+                keys=[
+                    ChannelKeyframe(time=0, value=[1.05, 1.05]),
+                    ChannelKeyframe(time=1000, value=[1, 1]),
+                ]
+            ),
+            opacity=Channel2d(keys=[ChannelKeyframe(time=0, value=[1])]),
         )
-    )
+        title = scene_client.create_sprite(
+            Sprite2dCreateOptions(
+                texturePath="sb/title.png", name="title", origin=OsbOrigin.CENTRE
+            )
+        )
+        title_model = as_model(Node2d, title.value)
+        title_model.transform = Transform2d(
+            position=Channel2d(keys=[ChannelKeyframe(time=0, value=[427, 220])]),
+            opacity=Channel2d(
+                keys=[
+                    ChannelKeyframe(time=0, value=[0]),
+                    ChannelKeyframe(time=500, value=[1]),
+                ]
+            ),
+        )
+        with Object2d(as_model(Object2dModel, root.value)) as root_object:
+            with_children = root_object.add_children(
+                Object2dAddChildrenOptions(
+                    children=[backdrop_model, title_model]
+                )
+            )
+            root_model = as_model(Node2d, with_children.value)
+        scene = Scene2d(root=root_model)
     timeline = client.timeline_context.add_scene(
         TimelineContextAddSceneOptions(
             timeline=timeline, scene=Scene(scene2d=scene)
         )
     )
 
-    world = client.world.create(WorldCreateOptions(name="pipeline-world"))
-    world = client.world.add_timeline(
-        WorldAddTimelineOptions(world=world, timeline=timeline)
-    )
-    storyboard = client.world.generate(
-        WorldGenerateOptions(
-            world=world, options=BakeOptions(startTime=0, endTime=1000)
-        )
-    )
+    with Generator() as generator:
+        with generator.create_world(
+            WorldCreateOptions(name="pipeline-world")
+        ) as world:
+            with world.add_timeline(
+                WorldAddTimelineOptions(timeline=timeline)
+            ) as with_timeline:
+                storyboard = with_timeline.generate(
+                    WorldGenerateOptions(
+                        options=BakeOptions(startTime=0, endTime=1000)
+                    )
+                )
     report = client.diagnostics.diagnose_storyboard(storyboard)
     exported = client.optimize.optimize_storyboard(
         OptimizeStoryboardOptions(

@@ -306,7 +306,7 @@ public class CommandAlignCommandsRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandAlignCommandsRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandAlignCommandsRequest.class) {
          return null; // this class only serializes 'CommandAlignCommandsRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

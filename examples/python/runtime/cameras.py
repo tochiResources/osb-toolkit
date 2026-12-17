@@ -13,65 +13,55 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import attempt
 
-from osbtk.libraries._client import STATELESS
-from osbtk.api import Camera2dAPI
-from osbtk.api import Camera3dAPI
-from osbtk.client import Camera2d as Camera2dClient, Camera3d as Camera3dClient
+from osbtk import Generator
+from osbtk.client import Camera2d as Camera2dClient
 from osbtk.client.options import (
     Camera2dStateOptions,
     Camera3dLinearizeZOptions,
-    Camera3dOpacityAtOptions,
     Camera3dStateOptions,
+    Camera3dTimeOptions,
     Camera3dToScreenSpaceOptions,
 )
-from osbtk.models import Camera2d, Vector3
+from osbtk.models import Camera2d, Channel2d, ChannelKeyframe, Vector3
 
 
 def main() -> None:
-    camera2d = Camera2dClient
-    camera2d_value = camera2d.create()
-    camera2d_state = camera2d.state_at(
-        Camera2dStateOptions(
-            camera=Camera2d(
-                position={"keys": [{"time": 0, "value": [0, 0]}]},
-                zoom={"keys": [{"time": 0, "value": [1, 1]}]},
-                rotation={"keys": [{"time": 0, "value": [0]}]},
-                anchor={"keys": [{"time": 0, "value": [0, 0]}]},
-            ),
-            time=0,
+    with Generator() as generator:
+        camera2d_value = generator.create_camera2d()
+        camera2d_input = Camera2d(
+            position=Channel2d(keys=[ChannelKeyframe(time=0, value=[0, 0])]),
+            zoom=Channel2d(keys=[ChannelKeyframe(time=0, value=[1, 1])]),
+            rotation=Channel2d(keys=[ChannelKeyframe(time=0, value=[0])]),
+            anchor=Channel2d(keys=[ChannelKeyframe(time=0, value=[0, 0])]),
         )
-    )
+        with Camera2dClient(camera2d_input) as camera2d_client:
+            camera2d_state = camera2d_client.state_at(Camera2dStateOptions(time=0))
 
-    camera3d = Camera3dClient
-    camera3d_value = camera3d.create()
-    camera3d_state = camera3d.state_at(
-        Camera3dStateOptions(camera=camera3d_value, time=0)
-    )
-    screen = attempt(
-        "Camera3d.toScreenSpace",
-        lambda: camera3d.to_screen_space(
-            Camera3dToScreenSpaceOptions(
-                camera=camera3d_state,
-                point=Vector3(x=0, y=0, z=0),
-                transform=camera3d_state.view_projection,
-            )
-        ),
-    )
-    linear_z = camera3d.linearize_z(
-        Camera3dLinearizeZOptions(camera=camera3d_state, z=0.5)
-    )
-    camera_opacity = camera3d.opacity_at(
-        Camera3dOpacityAtOptions(camera=camera3d_state, distance=5)
-    )
+        camera3d_value = generator.create_camera3d()
+        camera3d_state = camera3d_value.state_at(Camera3dStateOptions(time=0))
+        screen = attempt(
+            "Camera3d.toScreenSpace",
+            lambda: camera3d_value.to_screen_space(
+                Camera3dToScreenSpaceOptions(
+                    camera=camera3d_state,
+                    point=Vector3(x=0, y=0, z=0),
+                    transform=camera3d_state.view_projection,
+                )
+            ),
+        )
+        linear_z = camera3d_value.linearize_z(
+            Camera3dLinearizeZOptions(camera=camera3d_state, z=0.5)
+        )
+        camera_opacity = camera3d_value.opacity_at(Camera3dTimeOptions(time=0))
 
     print(
         {
             "camera2d": {
-                "created": camera2d_value is not None,
+                "created": camera2d_value.value is not None,
                 "state": camera2d_state,
             },
             "camera3d": {
-                "created": camera3d_value is not None,
+                "created": camera3d_value.value is not None,
                 "screen": screen,
                 "linearZ": linear_z,
                 "cameraOpacity": camera_opacity,

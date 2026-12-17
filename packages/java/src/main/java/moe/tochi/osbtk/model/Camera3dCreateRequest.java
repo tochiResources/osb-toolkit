@@ -169,7 +169,7 @@ public class Camera3dCreateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Camera3dCreateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Camera3dCreateRequest.class) {
          return null; // this class only serializes 'Camera3dCreateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

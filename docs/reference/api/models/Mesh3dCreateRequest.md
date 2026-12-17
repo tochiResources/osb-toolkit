@@ -1,4 +1,4 @@
-> osbClient SDK type: `Mesh3dCreateOptions` ([`Mesh3d`](../libraries/Mesh3d.md), [`Scene3d`](../libraries/Scene3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Mesh3dCreateOptions` ([`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Mesh3dCreateRequest
 ## Properties

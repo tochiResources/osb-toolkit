@@ -12,6 +12,7 @@ import moe.tochi.osbtk.model.SubdivisionResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.SubdivisionOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Subdivision` base client.

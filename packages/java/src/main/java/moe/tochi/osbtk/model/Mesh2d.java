@@ -386,7 +386,7 @@ public class Mesh2d {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Mesh2d.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Mesh2d.class) {
          return null; // this class only serializes 'Mesh2d' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

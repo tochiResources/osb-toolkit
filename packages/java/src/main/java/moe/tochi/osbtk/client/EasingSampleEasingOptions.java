@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Easing;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Sample a named easing function into a list of evenly spaced values.

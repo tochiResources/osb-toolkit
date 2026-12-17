@@ -9,7 +9,7 @@ describe('@tochii/osb-sdk-wasm runtime', () => {
   it('defines the wasm exec entry point', () => {
     const wasm = require('../wasm/osb_wasm.js') as { exec?: (request: string) => string };
     expect(typeof wasm.exec).toBe('function');
-    expect(JSON.parse(wasm.exec!(JSON.stringify({ op: 'Core.version' })))).toMatchObject({
+    expect(JSON.parse(wasm.exec!(JSON.stringify({ op: 'Engine.version' })))).toMatchObject({
       version: expect.any(String),
     });
   });

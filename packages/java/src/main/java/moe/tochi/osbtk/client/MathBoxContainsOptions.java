@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Box2;
 import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return whether a point lies inside or on a 2D bounding box.

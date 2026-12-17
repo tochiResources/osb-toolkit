@@ -70,6 +70,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="easingAmplifyEasingRequest"></param>
         /// <returns>ApiResponse of EasingResult</returns>
         /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <returns>EasingResult</returns>
+        EasingResult ApplyEasing(ApplyEasingRequest applyEasingRequest);
+
+        /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <returns>ApiResponse of EasingResult</returns>
+        /// <summary>
         /// Evaluate a cubic-bezier easing curve at normalized time t.
         /// </summary>
         /// <remarks>
@@ -148,6 +168,26 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingComposeEasingRequest"></param>
+        /// <returns>ApiResponse of EasingResult</returns>
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
+        /// <returns>EasingResult</returns>
+        EasingResult EasingValue(EasingValueRequest easingValueRequest);
+
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
         /// <returns>ApiResponse of EasingResult</returns>
         /// <summary>
         /// Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
@@ -383,6 +423,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EasingResult)</returns>
         /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EasingResult</returns>
+        System.Threading.Tasks.Task<EasingResult> ApplyEasingAsync(ApplyEasingRequest applyEasingRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EasingResult)</returns>
+        /// <summary>
         /// Evaluate a cubic-bezier easing curve at normalized time t.
         /// </summary>
         /// <remarks>
@@ -468,6 +530,28 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingComposeEasingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EasingResult)</returns>
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EasingResult</returns>
+        System.Threading.Tasks.Task<EasingResult> EasingValueAsync(EasingValueRequest easingValueRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EasingResult)</returns>
         /// <summary>
@@ -1116,6 +1200,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <returns>EasingResult</returns>
+        public EasingResult ApplyEasing(ApplyEasingRequest applyEasingRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EasingResult> localVarResponse = _ApplyEasingWithHttpInfo(applyEasingRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <returns>ApiResponse of EasingResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<EasingResult> _ApplyEasingWithHttpInfo(ApplyEasingRequest applyEasingRequest)
+        {
+            // verify the required parameter 'applyEasingRequest' is set
+            if (applyEasingRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'applyEasingRequest' when calling EasingAPI->ApplyEasing");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = applyEasingRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<EasingResult>("/bridge/Easing.applyEasing", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ApplyEasing", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EasingResult</returns>
+        public async System.Threading.Tasks.Task<EasingResult> ApplyEasingAsync(ApplyEasingRequest applyEasingRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EasingResult> localVarResponse = await _ApplyEasingWithHttpInfoAsync(applyEasingRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="applyEasingRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EasingResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<EasingResult>> _ApplyEasingWithHttpInfoAsync(ApplyEasingRequest applyEasingRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'applyEasingRequest' is set
+            if (applyEasingRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'applyEasingRequest' when calling EasingAPI->ApplyEasing");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = applyEasingRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<EasingResult>("/bridge/Easing.applyEasing", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ApplyEasing", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Evaluate a cubic-bezier easing curve at normalized time t. Evaluate a cubic-bezier easing curve at normalized time t.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -1577,6 +1778,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ComposeEasing", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
+        /// <returns>EasingResult</returns>
+        public EasingResult EasingValue(EasingValueRequest easingValueRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EasingResult> localVarResponse = _EasingValueWithHttpInfo(easingValueRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
+        /// <returns>ApiResponse of EasingResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<EasingResult> _EasingValueWithHttpInfo(EasingValueRequest easingValueRequest)
+        {
+            // verify the required parameter 'easingValueRequest' is set
+            if (easingValueRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'easingValueRequest' when calling EasingAPI->EasingValue");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = easingValueRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<EasingResult>("/bridge/Easing.easingValue", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EasingValue", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of EasingResult</returns>
+        public async System.Threading.Tasks.Task<EasingResult> EasingValueAsync(EasingValueRequest easingValueRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<EasingResult> localVarResponse = await _EasingValueWithHttpInfoAsync(easingValueRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="easingValueRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (EasingResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<EasingResult>> _EasingValueWithHttpInfoAsync(EasingValueRequest easingValueRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'easingValueRequest' is set
+            if (easingValueRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'easingValueRequest' when calling EasingAPI->EasingValue");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = easingValueRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<EasingResult>("/bridge/Easing.easingValue", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("EasingValue", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

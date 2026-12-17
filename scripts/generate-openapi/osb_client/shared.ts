@@ -47,7 +47,7 @@ export interface Contract {
 }
 
 const core = new Set([
-  'Core',
+  'Engine',
   'Curve',
   'Parsing',
   'Keyframe',
@@ -72,6 +72,8 @@ const runtime = new Set([
   'Scene2d',
   'Scene3d',
   'Animation',
+  'Animation2d',
+  'Animation3d',
   'Sample',
   'Beatmap',
   'ControlPoint',
@@ -92,30 +94,343 @@ const runtime = new Set([
 ]);
 
 /**
- * Stateless classes that are part of the shared scene-object class tree but do
- * not own contract operations. `Sprite2d`/`Sprite3d` are the abstract sprite
- * bases that the concrete line/triangle/mesh factories extend.
+ * The runtime value classes (beatmaps, scenes, cameras, nodes and sprite
+ * leaves) are concrete superset clients: they can be initialized directly or
+ * obtained from the overloaded `Generator` factories.
  */
-export const syntheticClientTags = ['Sprite2d', 'Sprite3d'] as const;
+export const runtimeValueTags = new Set([
+  'Beatmap',
+  'ControlPoint',
+  'World',
+  'Object2d',
+  'Object3d',
+  'Node2d',
+  'Node3d',
+  'Sprite2d',
+  'Sprite3d',
+  'Line2d',
+  'Line3d',
+  'Triangle2d',
+  'Triangle3d',
+  'Mesh2d',
+  'Mesh3d',
+  'Animation2d',
+  'Animation3d',
+  'Camera2d',
+  'Camera3d',
+  'Scene2d',
+  'Scene3d',
+]);
+
+/** Whether a tag is an explicitly initializable runtime value client. */
+export function isValueTag(tag: string): boolean {
+  return runtimeValueTags.has(tag);
+}
 
 /**
- * The inheritance tree for generated stateless scene-object clients.
+ * The wire model backing a runtime value class. The 3D sprite/line/triangle/
+ * mesh classes share the unified `Node3d` wire model.
+ */
+export function valueModelName(tag: string): string {
+  switch (tag) {
+    case 'Sprite2d':
+    case 'Line2d':
+    case 'Triangle2d':
+    case 'Mesh2d':
+    case 'Animation2d':
+      return 'Object2d';
+    case 'Sprite3d':
+    case 'Line3d':
+    case 'Triangle3d':
+    case 'Mesh3d':
+    case 'Animation3d':
+      return 'Node3d';
+    default:
+      return tag;
+  }
+}
+
+/** Whether a public runtime superset is concrete (initializable). */
+export function isConcreteRuntimeTag(tag: string): boolean {
+  return tag === 'Generator' || runtimeValueTags.has(tag);
+}
+
+/**
+ * The tag's bound value property name inside generated request models.
+ * Runtime value clients inject their bound model under this property.
+ */
+export function valueBindingProperty(tag: string): string | undefined {
+  switch (tag) {
+    case 'Beatmap':
+      return 'beatmap';
+    case 'ControlPoint':
+      return 'controlPoint';
+    case 'Camera2d':
+    case 'Camera3d':
+      return 'camera';
+    case 'Scene2d':
+    case 'Scene3d':
+      return 'scene';
+    case 'World':
+      return 'world';
+    case 'Object2d':
+    case 'Object3d':
+    case 'Node2d':
+    case 'Node3d':
+    case 'Sprite2d':
+    case 'Sprite3d':
+    case 'Line2d':
+    case 'Line3d':
+    case 'Triangle2d':
+    case 'Triangle3d':
+    case 'Mesh2d':
+    case 'Mesh3d':
+    case 'Animation2d':
+    case 'Animation3d':
+      return 'object';
+    default:
+      return undefined;
+  }
+}
+
+/** The named model schema referenced by a property, including nullable wrappers. */
+function propertyRefName(schema: any): string | undefined {
+  if (!schema || typeof schema !== 'object') return undefined;
+  if (schema.$ref) return refName(schema);
+  for (const part of [...(schema.oneOf ?? []), ...(schema.anyOf ?? []), ...(schema.allOf ?? [])]) {
+    const ref = propertyRefName(part);
+    if (ref) return ref;
+  }
+  return undefined;
+}
+
+/** Whether a request property's schema can carry the bound value model for `tag`. */
+function bindingAcceptsProperty(tag: string, property: any): boolean {
+  if (!runtimeValueTags.has(tag)) return false;
+  const ref = propertyRefName(property);
+  if (!ref) return true;
+  const model = valueModelName(tag);
+  if (ref === model) return true;
+  const twoD = [
+    'Object2d',
+    'Node2d',
+    'Sprite2d',
+    'Line2d',
+    'Triangle2d',
+    'Mesh2d',
+    'Animation2d',
+    'Camera2d',
+    'Scene2d',
+  ];
+  const threeD = [
+    'Object3d',
+    'Node3d',
+    'Sprite3d',
+    'Line3d',
+    'Triangle3d',
+    'Mesh3d',
+    'Animation3d',
+    'Camera3d',
+    'Scene3d',
+  ];
+  if (twoD.includes(tag) && ['Object2d', 'Node2d'].includes(ref)) return true;
+  if (threeD.includes(tag) && ['Object3d', 'Node3d'].includes(ref)) return true;
+  if (tag === 'Scene2d' && ref === 'Scene2d') return true;
+  if (tag === 'Scene3d' && ref === 'Scene3d') return true;
+  if (tag === 'Camera2d' && ref === 'Camera2d') return true;
+  if (tag === 'Camera3d' && ref === 'Camera3d') return true;
+  return false;
+}
+
+/** The property in a request schema that carries a bound runtime value. */
+export function valueRequestBindingForProps(
+  tag: string,
+  schemaProps: string[],
+  schemaProperties?: Record<string, any>
+): string | undefined {
+  let candidates: string[];
+  if (tag === 'Object2d') candidates = ['object', 'node', 'child'];
+  else if (tag === 'Object3d') candidates = ['object', 'node', 'child3d'];
+  else if (tag === 'Scene2d') candidates = ['scene', 'scene2d', 'object', 'node'];
+  else if (tag === 'Scene3d') candidates = ['scene3d', 'scene', 'object', 'node'];
+  else {
+    const binding = valueBindingProperty(tag);
+    candidates = [
+      ...(binding ? [binding] : []),
+      'object',
+      'node',
+      'camera',
+      'beatmap',
+      'controlPoint',
+      'world',
+      'scene',
+      'scene3d',
+    ];
+  }
+  return candidates.find(
+    name =>
+      schemaProps.includes(name) &&
+      (!schemaProperties || bindingAcceptsProperty(tag, schemaProperties[name]))
+  );
+}
+
+/** The property in a request schema that carries a bound runtime value. */
+export function valueRequestBinding(
+  tag: string,
+  source: string,
+  contract: Contract
+): string | undefined {
+  const properties = contract.schemas[source]?.properties ?? {};
+  return valueRequestBindingForProps(tag, Object.keys(properties), properties);
+}
+
+/** All request properties filtered out of generated options as bound targets. */
+export function valueBindingKeys(source: string, contract: Contract): Set<string> {
+  const properties = contract.schemas[source]?.properties ?? {};
+  const schemaProps = Object.keys(properties);
+  const keys = new Set<string>();
+  for (const operations of contract.operations.values()) {
+    for (const op of operations) {
+      if (op.body !== source || !runtimeValueTags.has(op.tag)) continue;
+      const binding = valueRequestBindingForProps(op.tag, schemaProps, properties);
+      if (binding) keys.add(binding);
+    }
+  }
+  return keys;
+}
+
+/** The runtime value tag produced by a Generator factory operation, if any. */
+export function generatorValueFactoryTag(op: Operation): string | undefined {
+  if (op.tag !== 'Generator' || op.name === 'getCamera') return undefined;
+  const map: Record<string, string> = {
+    createBeatmap: 'Beatmap',
+    getBeatmap: 'Beatmap',
+    createControlPoint: 'ControlPoint',
+    getControlPoint: 'ControlPoint',
+    createObject2d: 'Object2d',
+    getObject2d: 'Object2d',
+    createObject3d: 'Object3d',
+    getObject3d: 'Object3d',
+    createNode2d: 'Node2d',
+    getNode2d: 'Node2d',
+    getNode: 'Node3d',
+    createNode3d: 'Node3d',
+    getNode3d: 'Node3d',
+    createSprite2d: 'Sprite2d',
+    getSprite2d: 'Sprite2d',
+    createSprite3d: 'Sprite3d',
+    getSprite3d: 'Sprite3d',
+    createLine2d: 'Line2d',
+    getLine2d: 'Line2d',
+    createLine3d: 'Line3d',
+    getLine3d: 'Line3d',
+    createLine3dEx: 'Line3d',
+    createTriangle2d: 'Triangle2d',
+    getTriangle2d: 'Triangle2d',
+    createTriangle3d: 'Triangle3d',
+    getTriangle3d: 'Triangle3d',
+    createMesh2d: 'Mesh2d',
+    getMesh2d: 'Mesh2d',
+    createMesh3d: 'Mesh3d',
+    getMesh3d: 'Mesh3d',
+    createAnimation2d: 'Animation2d',
+    getAnimation2d: 'Animation2d',
+    createAnimation3d: 'Animation3d',
+    getAnimation3d: 'Animation3d',
+    createCamera2d: 'Camera2d',
+    getCamera2d: 'Camera2d',
+    createCamera3d: 'Camera3d',
+    getCamera3d: 'Camera3d',
+    getCamera: 'Camera3d',
+    createScene2d: 'Scene2d',
+    getScene: 'Scene2d',
+    createScene3d: 'Scene3d',
+    createWorld: 'World',
+    getWorld: 'World',
+  };
+  return map[op.name];
+}
+
+/** The runtime value tag produced by a Scene factory operation, if any. */
+export function sceneValueFactoryTag(op: Operation): string | undefined {
+  if (op.tag !== 'Scene2d' && op.tag !== 'Scene3d') return undefined;
+  const suffix = op.tag === 'Scene2d' ? '2d' : '3d';
+  const map: Record<string, string> = {
+    createCamera2d: 'Camera2d',
+    getCamera2d: 'Camera2d',
+    createCamera3d: 'Camera3d',
+    getCamera3d: 'Camera3d',
+    createNode: `Node${suffix}`,
+    getNode: `Node${suffix}`,
+    createSprite: `Sprite${suffix}`,
+    getSprite: `Sprite${suffix}`,
+    createLine: `Line${suffix}`,
+    getLine: `Line${suffix}`,
+    createTriangle: `Triangle${suffix}`,
+    getTriangle: `Triangle${suffix}`,
+    createMesh: `Mesh${suffix}`,
+    getMesh: `Mesh${suffix}`,
+    createAnimation: `Animation${suffix}`,
+    getAnimation: `Animation${suffix}`,
+  };
+  return map[op.name];
+}
+
+/** Any runtime value tag produced by a factory-like operation. */
+export function valueFactoryTag(tag: string, op: Operation): string | undefined {
+  return generatorValueFactoryTag(op) ?? sceneValueFactoryTag(op);
+}
+
+/** Whether `getCamera` returns the 2D-or-3D camera union wrapper. */
+export function isSceneCameraLookup(tag: string, op: Operation): boolean {
+  return (tag === 'Generator' || tag === 'Scene2d' || tag === 'Scene3d') && op.name === 'getCamera';
+}
+
+/**
+ * The runtime value tag of an operation result that should be wrapped back
+ * into a runtime client, if any.
+ */
+export function valueResultTag(tag: string, op: Operation): string | undefined {
+  if (isSceneCameraLookup(tag, op)) return undefined;
+  const factory = valueFactoryTag(tag, op);
+  if (factory) return factory;
+  if (runtimeValueTags.has(tag) && op.result && runtimeValueTags.has(op.result)) {
+    return op.result;
+  }
+  return undefined;
+}
+
+/**
+ * Stateless synthetic classes that do not own contract operations. Every
+ * scene-object class now owns contract operations, so this list stays empty
+ * while keeping the shared generator contract.
+ */
+export const syntheticClientTags = [] as const;
+
+/**
+ * The inheritance tree for generated scene-object clients.
  * Every class in the tree is emitted with the same base/superset split and
- * inherits both methods and abstract-class status from its parent.
+ * inherits methods, overrides and class status from its parent.
  */
 export const clientParent: Record<string, string | undefined> = {
   Object2d: undefined,
   Node2d: 'Object2d',
-  Sprite2d: 'Object2d',
+  Sprite2d: 'Node2d',
   Line2d: 'Sprite2d',
   Triangle2d: 'Sprite2d',
   Mesh2d: 'Sprite2d',
+  Camera2d: 'Node2d',
+  Scene2d: 'Object2d',
   Object3d: undefined,
   Node3d: 'Object3d',
-  Sprite3d: 'Object3d',
+  Sprite3d: 'Node3d',
   Line3d: 'Sprite3d',
   Triangle3d: 'Sprite3d',
   Mesh3d: 'Sprite3d',
+  Animation2d: 'Sprite2d',
+  Animation3d: 'Sprite3d',
+  Camera3d: 'Node3d',
+  Scene3d: 'Object3d',
 };
 
 /** The parent class name of a generated client class, if it inherits another. */
@@ -134,20 +449,42 @@ export function ancestorsOf(tag: string): string[] {
   return result;
 }
 
-/** The nearest generated ancestor that has a contract operation with `name`. */
+/** Whether an operation has the same wire signature as another operation. */
+function sameOperationSignature(a: Operation, b: Operation): boolean {
+  return (
+    a.name === b.name &&
+    a.body === b.body &&
+    a.result === b.result &&
+    Boolean(a.resultArray) === Boolean(b.resultArray)
+  );
+}
+
+/** The nearest generated ancestor that declares the same operation without overriding it. */
 export function inheritedOperationOwner(
   contract: Contract,
   tag: string,
   name: string
 ): string | undefined {
+  const operation = (contract.operations.get(tag) ?? []).find(entry => entry.name === name);
+  if (!operation) return undefined;
   for (const ancestor of ancestorsOf(tag)) {
-    const operations = contract.operations.get(ancestor) ?? [];
-    if (operations.some(operation => operation.name === name)) return ancestor;
+    const match = (contract.operations.get(ancestor) ?? []).find(entry =>
+      sameOperationSignature(operation, entry)
+    );
+    if (!match) continue;
+    const parentOwner = inheritedOperationOwner(contract, ancestor, name);
+    if (parentOwner) {
+      const parentMatch = (contract.operations.get(parentOwner) ?? []).find(entry =>
+        sameOperationSignature(operation, entry)
+      );
+      if (parentMatch) return parentOwner;
+    }
+    return ancestor;
   }
   return undefined;
 }
 
-/** The non-runtime operations a class declares itself (inherited ones are omitted). */
+/** The operations a class declares itself (unchanged inherited ones are omitted; overrides stay). */
 export function ownOperations(contract: Contract, tag: string): Operation[] {
   return (contract.operations.get(tag) ?? []).filter(
     operation => !inheritedOperationOwner(contract, tag, operation.name)
@@ -265,9 +602,34 @@ function propertyDescription(property: any): string | undefined {
   );
 }
 
+const valueBindingNames = new Set([
+  'object',
+  'node',
+  'child',
+  'child3d',
+  'scene',
+  'scene2d',
+  'scene3d',
+  'camera',
+  'beatmap',
+  'controlPoint',
+  'world',
+]);
+
 export function readContract(): Contract {
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
   const schemaNames = new Set(Object.keys(spec.components.schemas));
+  const requestTags = new Map<string, Set<string>>();
+  for (const item of Object.values<any>(spec.paths ?? {})) {
+    for (const op of Object.values<any>(item)) {
+      if (!op?.operationId || !op.tags?.length) continue;
+      const body = refName(op.requestBody?.content?.['application/json']?.schema);
+      if (!body) continue;
+      const tags = requestTags.get(body) ?? new Set<string>();
+      tags.add(op.tags[0] as string);
+      requestTags.set(body, tags);
+    }
+  }
   const options = new Map<string, OptionModel>();
   for (const [source, schema] of Object.entries<any>(spec.components.schemas)) {
     if (!source.endsWith('Request')) continue;
@@ -275,8 +637,15 @@ export function readContract(): Contract {
     // a generated Options type; the request model remains available for the API layer.
     if (source === 'GeneratorObjectRequest') continue;
     const required = new Set<string>(schema.required ?? []);
+    const schemaProps = Object.keys(schema.properties ?? {});
+    const boundKeys = new Set<string>();
+    for (const tag of requestTags.get(source) ?? []) {
+      if (!runtimeValueTags.has(tag)) continue;
+      const binding = valueRequestBindingForProps(tag, schemaProps, schema.properties);
+      if (binding) boundKeys.add(binding);
+    }
     const properties = Object.entries<any>(schema.properties ?? {})
-      .filter(([name, property]) => !isBindingProperty(name, property))
+      .filter(([name, property]) => !isBindingProperty(name, property) && !boundKeys.has(name))
       .map(([name, property]) => {
         const type = schemaType(property);
         return {
@@ -384,7 +753,9 @@ export type ResultKind =
   | 'numberArray'
   | 'model'
   | 'modelArray'
-  | 'raw';
+  | 'raw'
+  | 'valueClient'
+  | 'sceneCameraClient';
 
 export interface ResultInfo {
   kind: ResultKind;
@@ -457,6 +828,11 @@ export function isGeneratorObjectGetter(tag: string, op: Operation): boolean {
 
 export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   const layerBound = tag === 'Layer' || tag === 'Group';
+  if (isSceneCameraLookup(tag, op)) return { kind: 'sceneCameraClient' };
+  const factoryValue = valueFactoryTag(tag, op);
+  if (factoryValue) return { kind: 'valueClient', raw: factoryValue };
+  const valueResult = valueResultTag(tag, op);
+  if (valueResult) return { kind: 'valueClient', raw: valueResult };
   if (tag === 'Generator' && op.name === 'getLayer') return { kind: 'layerClient' };
   if (tag === 'Generator' && op.name === 'getGroup') return { kind: 'groupClient' };
   if (tag === 'Generator' && op.name === 'createGroup') return { kind: 'groupClient' };

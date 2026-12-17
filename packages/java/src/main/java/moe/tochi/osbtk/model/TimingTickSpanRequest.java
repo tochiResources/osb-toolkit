@@ -224,7 +224,7 @@ public class TimingTickSpanRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimingTickSpanRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimingTickSpanRequest.class) {
          return null; // this class only serializes 'TimingTickSpanRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

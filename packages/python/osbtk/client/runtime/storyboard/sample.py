@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.sample_api import SampleAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.sample import Sample as SampleBase
 
 
@@ -30,7 +30,7 @@ class Sample(SampleBase):
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Sample` client."""
-        return isinstance(value, Sample)
+        return isinstance(value, SampleBase)
 
     def _create_sample_client(self, layer: int, sample: int) -> Sample:
         """Creates the public sample client for a layer/sample handle pair."""

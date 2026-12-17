@@ -24,7 +24,7 @@ from osbtk.models.api.timeline.timeline_stagger_request import TimelineStaggerRe
 from osbtk.models.api.timeline.timeline_time_range_request import TimelineTimeRangeRequest
 from osbtk.models.timeline.timeline_tree import TimelineTree
 from osbtk.client.options import HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, TimelineChildCountOptions, TimelineClipCountOptions, TimelineDurationOptions, TimelineFlushOptions, TimelineGroupOptions, TimelineMergeOptions, TimelineRepeatOptions, TimelineReverseOptions, TimelineScaleOptions, TimelineShiftOptions, TimelineSliceOptions, TimelineStaggerOptions, TimelineTimeRangeOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

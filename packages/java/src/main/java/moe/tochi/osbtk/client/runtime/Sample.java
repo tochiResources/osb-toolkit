@@ -35,7 +35,7 @@ public abstract class Sample extends moe.tochi.osbtk.client.base.runtime.Sample 
      * @return true when the value is a `Sample` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Sample;
+        return value instanceof moe.tochi.osbtk.client.base.runtime.Sample;
     }
 
     /**

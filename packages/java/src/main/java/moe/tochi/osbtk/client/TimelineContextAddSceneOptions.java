@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Wire request for `TimelineContext.addScene` with its payload fields.

@@ -189,7 +189,7 @@ public class PointListResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!PointListResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != PointListResult.class) {
          return null; // this class only serializes 'PointListResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

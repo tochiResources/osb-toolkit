@@ -1,4 +1,4 @@
-> osbClient SDK type: `WorldAddCameraOptions` ([`World`](../libraries/World.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `WorldAddCameraOptions` ([`World`](../runtime/World.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # WorldAddCameraRequest
 ## Properties

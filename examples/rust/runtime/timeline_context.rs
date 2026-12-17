@@ -8,21 +8,21 @@
 mod helpers;
 
 use helpers::OSU;
-use osb_sdk::models::{BakeOptions, Mapset, OsbOrigin, Scene, Scene2d as Scene2dModel};
+use osb_sdk::models::{BakeOptions, Mapset, Node2d, OsbOrigin, Scene, Scene2d as Scene2dModel};
 use osb_sdk::osb_client::{
-    Scene2d, Sprite2dCreateOptions, TextRequestOptions, TimelineContext,
+    Parsing, Scene2d, Sprite2dCreateOptions, TextRequestOptions, TimelineContext,
     TimelineContextAddSceneOptions, TimelineContextAssignMapsetOptions,
-    TimelineContextCreateOptions, TimelineContextSelectDifficultyOptions,
-    TimelineContextTimeOptions, TimelineContextOptions, World, WorldAddTimelineOptions,
-    WorldCreateOptions, WorldGenerateOptions, WorldTimeOptions,
+    TimelineContextCreateOptions, TimelineContextOptions,
+    TimelineContextSelectDifficultyOptions, TimelineContextTimeOptions, World,
+    WorldAddTimelineOptions, WorldCreateOptions, WorldGenerateOptions, WorldTimeOptions,
 };
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let easy = osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions {
+    let easy = Parsing::parse_osu(TextRequestOptions {
         text: OSU.replace("Version:Normal", "Version:Easy"),
     })?;
-    let hard = osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions {
+    let hard = Parsing::parse_osu(TextRequestOptions {
         text: OSU
             .replace("Version:Normal", "Version:Hard")
             .replace("0,500,4", "0,400,4"),
@@ -55,35 +55,39 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         time: Some(1000.0),
     })?;
 
-    let sprite = Scene2d::create_sprite(Sprite2dCreateOptions {
+    let scene_client = Scene2d::default();
+    let sprite = scene_client.create_sprite(Sprite2dCreateOptions {
         texture_path: "sb/dot.png".to_string(),
         origin: Some(OsbOrigin::Centre),
         name: Some("dot".to_string()),
         ..Default::default()
     })?;
-    let scene = Scene2d::add_child(osb_sdk::osb_client::Scene2dAddChildOptions {
-        child: sprite.into(),
-        scene: Scene2dModel::default(),
-    })?;
+    let sprite_node = Node2d {
+        sprite: sprite.value().sprite.clone(),
+        ..Default::default()
+    };
+    let scene_model = Scene2dModel {
+        root: Some(Box::new(Node2d {
+            children: Some(vec![sprite_node]),
+            ..Default::default()
+        })),
+        ..Default::default()
+    };
     let timeline = TimelineContext::add_scene(TimelineContextAddSceneOptions {
         timeline,
         scene: Scene {
-            scene2d: Some(Some(Box::new(scene))),
+            scene2d: Some(Some(Box::new(scene_model))),
             scene3d: None,
         },
     })?;
 
-    let world = World::create(WorldCreateOptions {
+    let world = World::default().create(WorldCreateOptions {
         name: Some("timeline-world".to_string()),
         ..Default::default()
     })?;
-    let world = World::add_timeline(WorldAddTimelineOptions { timeline, world })?;
-    let active_timeline = World::active_timeline(WorldTimeOptions {
-        world: world.clone(),
-        time: Some(1000.0),
-    })?;
-    let baked = World::generate(WorldGenerateOptions {
-        world,
+    let world = world.add_timeline(WorldAddTimelineOptions::new(timeline))?;
+    let active_timeline = world.active_timeline(WorldTimeOptions { time: Some(1000.0) })?;
+    let baked = world.generate(WorldGenerateOptions {
         options: Some(BakeOptions {
             start_time: Some(Some(0.0)),
             end_time: Some(Some(0.0)),

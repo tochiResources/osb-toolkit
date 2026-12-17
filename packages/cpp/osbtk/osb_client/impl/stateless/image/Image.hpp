@@ -13,7 +13,7 @@ inline Json ImageBase::info(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ImageBase::info(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return info(positional_options);
+    return ImageBase::info(positional_options);
 }
 
 inline Json ImageBase::process(const ImageProcessOptions& options) {
@@ -25,7 +25,7 @@ inline Json ImageBase::process(ImageOptions options, std::string output, std::st
     positional_options.options = options;
     positional_options.output = output;
     positional_options.path = path;
-    return process(positional_options);
+    return ImageBase::process(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

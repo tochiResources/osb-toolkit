@@ -25,7 +25,7 @@ public abstract class Layer : LayerBase, IDisposable
     /// <summary>
     /// Returns whether `value` is a `Layer` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Layer;
+    public static bool InstanceOf(object value) => value is LayerBase;
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
     protected override Sprite CreateSpriteClient(int layer, int sprite) => Sprite.CreateClient(ClientConfiguration, layer, sprite);

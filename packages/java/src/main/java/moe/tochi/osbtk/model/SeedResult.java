@@ -168,7 +168,7 @@ public class SeedResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SeedResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SeedResult.class) {
          return null; // this class only serializes 'SeedResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -1,9 +1,10 @@
 import type { Configuration } from '../../../../runtime';
 import { EasingAPI } from '../../../../api/easing/EasingAPI';
+import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
 import type { Easing as EasingModel } from '../../../../models/easing/Easing';
 import type { EasingSegment } from '../../../../models/easing/EasingSegment';
-import type { EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions } from '../../../options';
-import { isEasingAmplifyBezierOptions, isEasingAmplifyEasingOptions, isEasingBezierValueOptions, isEasingBlendEasingOptions, isEasingComposeEasingOptions, isEasingMirrorEasingOptions, isEasingPingPongEasingOptions, isEasingRemapEasingOptions, isEasingRepeatEasingOptions, isEasingReverseEasingOptions, isEasingSampleBezierOptions, isEasingSampleEasingOptions, isEasingStaggerEasingOptions, isEasingStretchEasingOptions, isHelperOptions } from '../../../options';
+import type { ApplyEasingOptions, EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, EasingValueOptions, HelperOptions } from '../../../options';
+import { isApplyEasingOptions, isEasingAmplifyBezierOptions, isEasingAmplifyEasingOptions, isEasingBezierValueOptions, isEasingBlendEasingOptions, isEasingComposeEasingOptions, isEasingMirrorEasingOptions, isEasingPingPongEasingOptions, isEasingRemapEasingOptions, isEasingRepeatEasingOptions, isEasingReverseEasingOptions, isEasingSampleBezierOptions, isEasingSampleEasingOptions, isEasingStaggerEasingOptions, isEasingStretchEasingOptions, isEasingValueOptions, isHelperOptions } from '../../../options';
 
 /**
  * The stateless osbClient `Easing` base client.
@@ -96,6 +97,37 @@ export abstract class Easing {
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, easing: easing, t: t } as EasingAmplifyEasingOptions);
         return (await new EasingAPI(this.configuration).amplifyEasing(options)).value;
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     *
+     * @param easing The easing function.
+     * @param t The normalized time in `0.0..=1.0`.
+     *
+     * @returns The eased value at `t`
+     */
+    static async applyEasing(easing: EasingModel, t: number): Promise<number>;
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     *
+     * @param options An easing evaluation request.
+     *
+     * @returns The eased value at `t`
+     */
+    static async applyEasing(options: ApplyEasingOptions): Promise<number>;
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     *
+     * @param options An easing evaluation request.
+     *
+     * @returns The eased value at `t`
+     */
+    static async applyEasing(optionsOrEasing?: ApplyEasingOptions | EasingModel, t?: number): Promise<number> {
+        const options: ApplyEasingOptions = isApplyEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, t: t } as ApplyEasingOptions);
+        return (await new EasingAPI(this.configuration).applyEasing(options)).value;
     }
 
     /**
@@ -244,6 +276,55 @@ export abstract class Easing {
             ? optionsOrInner
             : ({ inner: optionsOrInner, outer: outer, t: t } as EasingComposeEasingOptions);
         return (await new EasingAPI(this.configuration).composeEasing(options)).value;
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     *
+     * @returns The eased value at `t` for the named or cubic-bezier easing
+     */
+    static async easingValue(t: number): Promise<number>;
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     * @param easing A named easing (used when `cubicBezier` is absent).
+     *
+     * @returns The eased value at `t` for the named or cubic-bezier easing
+     */
+    static async easingValue(t: number, easing: EasingModel | null): Promise<number>;
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param cubicBezier A CSS-style cubic-bezier easing.
+     *
+     * @returns The eased value at `t` for the named or cubic-bezier easing
+     */
+    static async easingValue(t: number, easing: EasingModel | null, cubicBezier: CubicBezierEasing | null): Promise<number>;
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param options A named-or-custom easing evaluation request.
+     *
+     * @returns The eased value at `t` for the named or cubic-bezier easing
+     */
+    static async easingValue(options: EasingValueOptions): Promise<number>;
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param options A named-or-custom easing evaluation request.
+     *
+     * @returns The eased value at `t` for the named or cubic-bezier easing
+     */
+    static async easingValue(optionsOrT?: EasingValueOptions | number, easing?: EasingModel | null, cubicBezier?: CubicBezierEasing | null): Promise<number> {
+        const options: EasingValueOptions = isEasingValueOptions(optionsOrT)
+            ? optionsOrT
+            : ({ t: optionsOrT, easing: easing, cubicBezier: cubicBezier } as EasingValueOptions);
+        return (await new EasingAPI(this.configuration).easingValue(options)).value;
     }
 
     /**

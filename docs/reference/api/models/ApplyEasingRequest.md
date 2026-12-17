@@ -1,4 +1,4 @@
-> osbClient SDK type: `ApplyEasingOptions` ([`Core`](../core/Core.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `ApplyEasingOptions` ([`Easing`](../core/Easing.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # ApplyEasingRequest
 ## Properties

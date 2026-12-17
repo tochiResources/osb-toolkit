@@ -4,7 +4,6 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 
 import {
   BooleanOperation,
-  Core,
   CoreColor,
   CoreCommand,
   CoreEasing,
@@ -12,6 +11,8 @@ import {
   CoreOrigin,
   CoreTimeline,
   Curve,
+  Engine,
+  Origin,
   CurveKind,
   CubicBezierEasing,
   Easing,
@@ -353,10 +354,10 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
   });
 
   it('unwraps osbClient single-field results', async () => {
-    expect(typeof (await Core.version())).toBe('string');
-    expect(typeof (await Core.applyEasing({ easing: Easing.None, t: 0.5 }))).toBe('number');
+    expect(typeof (await Engine.version())).toBe('string');
+    expect(typeof (await CoreEasing.applyEasing({ easing: Easing.None, t: 0.5 }))).toBe('number');
     expect(
-      typeof (await Core.inScreenBounds({
+      typeof (await Origin.inScreenBounds({
         position: { x: 427, y: 240 },
         size: { x: 100, y: 100 },
         rotation: 0,

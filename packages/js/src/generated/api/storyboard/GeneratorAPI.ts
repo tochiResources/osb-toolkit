@@ -29,6 +29,11 @@ import {
     BeatmapToJSON,
 } from '../../models/beatmap/Beatmap';
 import {
+    type BeatmapCreateRequest,
+    BeatmapCreateRequestFromJSON,
+    BeatmapCreateRequestToJSON,
+} from '../../models/api/beatmap/BeatmapCreateRequest';
+import {
     type BeatmapNameRequest,
     BeatmapNameRequestFromJSON,
     BeatmapNameRequestToJSON,
@@ -63,6 +68,11 @@ import {
     ControlPointFromJSON,
     ControlPointToJSON,
 } from '../../models/beatmap/ControlPoint';
+import {
+    type ControlPointCreateRequest,
+    ControlPointCreateRequestFromJSON,
+    ControlPointCreateRequestToJSON,
+} from '../../models/api/beatmap/ControlPointCreateRequest';
 import {
     type ControlPointsResult,
     ControlPointsResultFromJSON,
@@ -169,30 +179,65 @@ import {
     LayerHandleRequestToJSON,
 } from '../../models/api/storyboard/LayerHandleRequest';
 import {
+    type Line2dCreateRequest,
+    Line2dCreateRequestFromJSON,
+    Line2dCreateRequestToJSON,
+} from '../../models/api/storyboard/Line2dCreateRequest';
+import {
+    type Line3dCreateRequest,
+    Line3dCreateRequestFromJSON,
+    Line3dCreateRequestToJSON,
+} from '../../models/api/storyboard/Line3dCreateRequest';
+import {
+    type Line3dExCreateRequest,
+    Line3dExCreateRequestFromJSON,
+    Line3dExCreateRequestToJSON,
+} from '../../models/api/storyboard/Line3dExCreateRequest';
+import {
     type LoadBeatmapResult,
     LoadBeatmapResultFromJSON,
     LoadBeatmapResultToJSON,
 } from '../../models/api/beatmap/LoadBeatmapResult';
 import {
+    type Mesh2dCreateRequest,
+    Mesh2dCreateRequestFromJSON,
+    Mesh2dCreateRequestToJSON,
+} from '../../models/api/storyboard/Mesh2dCreateRequest';
+import {
+    type Mesh3dCreateRequest,
+    Mesh3dCreateRequestFromJSON,
+    Mesh3dCreateRequestToJSON,
+} from '../../models/api/storyboard/Mesh3dCreateRequest';
+import {
     type Node2d,
     Node2dFromJSON,
     Node2dToJSON,
-} from '../../models/scene/Node2d';
+} from '../../models/storyboard/Node2d';
 import {
     type Node2dCreateRequest,
     Node2dCreateRequestFromJSON,
     Node2dCreateRequestToJSON,
-} from '../../models/api/scene/Node2dCreateRequest';
+} from '../../models/api/storyboard/Node2dCreateRequest';
 import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/scene/Node3d';
+} from '../../models/storyboard/Node3d';
 import {
     type Node3dCreateRequest,
     Node3dCreateRequestFromJSON,
     Node3dCreateRequestToJSON,
-} from '../../models/api/scene/Node3dCreateRequest';
+} from '../../models/api/storyboard/Node3dCreateRequest';
+import {
+    type Object2d,
+    Object2dFromJSON,
+    Object2dToJSON,
+} from '../../models/storyboard/Object2d';
+import {
+    type Object3d,
+    Object3dFromJSON,
+    Object3dToJSON,
+} from '../../models/storyboard/Object3d';
 import {
     type OkResult,
     OkResultFromJSON,
@@ -274,6 +319,16 @@ import {
     SeedResultToJSON,
 } from '../../models/api/core/SeedResult';
 import {
+    type Sprite2dCreateRequest,
+    Sprite2dCreateRequestFromJSON,
+    Sprite2dCreateRequestToJSON,
+} from '../../models/api/storyboard/Sprite2dCreateRequest';
+import {
+    type Sprite3dCreateRequest,
+    Sprite3dCreateRequestFromJSON,
+    Sprite3dCreateRequestToJSON,
+} from '../../models/api/storyboard/Sprite3dCreateRequest';
+import {
     type SpriteCountResult,
     SpriteCountResultFromJSON,
     SpriteCountResultToJSON,
@@ -323,6 +378,16 @@ import {
     TimingTicksResultFromJSON,
     TimingTicksResultToJSON,
 } from '../../models/api/beatmap/TimingTicksResult';
+import {
+    type Triangle2dCreateRequest,
+    Triangle2dCreateRequestFromJSON,
+    Triangle2dCreateRequestToJSON,
+} from '../../models/api/storyboard/Triangle2dCreateRequest';
+import {
+    type Triangle3dCreateRequest,
+    Triangle3dCreateRequestFromJSON,
+    Triangle3dCreateRequestToJSON,
+} from '../../models/api/storyboard/Triangle3dCreateRequest';
 import {
     type World,
     WorldFromJSON,
@@ -397,6 +462,27 @@ export interface ApiGeneratorAPIControlPointAtRequest {
     timeRequest: TimeRequest;
 }
 
+export interface ApiGeneratorAPICreateAnimation2dRequest {
+    /**
+     * 
+     */
+    sprite2dCreateRequest: Sprite2dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateAnimation3dRequest {
+    /**
+     * 
+     */
+    sprite3dCreateRequest: Sprite3dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateBeatmapRequest {
+    /**
+     * 
+     */
+    beatmapCreateRequest: BeatmapCreateRequest;
+}
+
 export interface ApiGeneratorAPICreateCamera2dRequest {
     /**
      * 
@@ -411,11 +497,53 @@ export interface ApiGeneratorAPICreateCamera3dRequest {
     generatorCamera3dCreateRequest: GeneratorCamera3dCreateRequest;
 }
 
+export interface ApiGeneratorAPICreateControlPointRequest {
+    /**
+     * 
+     */
+    controlPointCreateRequest: ControlPointCreateRequest;
+}
+
 export interface ApiGeneratorAPICreateGroupRequest {
     /**
      * 
      */
     layerHandleRequest: LayerHandleRequest;
+}
+
+export interface ApiGeneratorAPICreateLine2dRequest {
+    /**
+     * 
+     */
+    line2dCreateRequest: Line2dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateLine3dRequest {
+    /**
+     * 
+     */
+    line3dCreateRequest: Line3dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateLine3dExRequest {
+    /**
+     * 
+     */
+    line3dExCreateRequest: Line3dExCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateMesh2dRequest {
+    /**
+     * 
+     */
+    mesh2dCreateRequest: Mesh2dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateMesh3dRequest {
+    /**
+     * 
+     */
+    mesh3dCreateRequest: Mesh3dCreateRequest;
 }
 
 export interface ApiGeneratorAPICreateNode2dRequest {
@@ -426,6 +554,20 @@ export interface ApiGeneratorAPICreateNode2dRequest {
 }
 
 export interface ApiGeneratorAPICreateNode3dRequest {
+    /**
+     * 
+     */
+    node3dCreateRequest: Node3dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateObject2dRequest {
+    /**
+     * 
+     */
+    node2dCreateRequest: Node2dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateObject3dRequest {
     /**
      * 
      */
@@ -446,11 +588,39 @@ export interface ApiGeneratorAPICreateScene3dRequest {
     sceneCreateRequest: SceneCreateRequest;
 }
 
+export interface ApiGeneratorAPICreateSprite2dRequest {
+    /**
+     * 
+     */
+    sprite2dCreateRequest: Sprite2dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateSprite3dRequest {
+    /**
+     * 
+     */
+    sprite3dCreateRequest: Sprite3dCreateRequest;
+}
+
 export interface ApiGeneratorAPICreateTimelineRequest {
     /**
      * 
      */
     generatorTimelineCreateRequest: GeneratorTimelineCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateTriangle2dRequest {
+    /**
+     * 
+     */
+    triangle2dCreateRequest: Triangle2dCreateRequest;
+}
+
+export interface ApiGeneratorAPICreateTriangle3dRequest {
+    /**
+     * 
+     */
+    triangle3dCreateRequest: Triangle3dCreateRequest;
 }
 
 export interface ApiGeneratorAPICreateWorldRequest {
@@ -465,6 +635,20 @@ export interface ApiGeneratorAPIGenerateSceneRequest {
      * 
      */
     sceneGenerateRequest: SceneGenerateRequest;
+}
+
+export interface ApiGeneratorAPIGetAnimation2dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetAnimation3dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
 }
 
 export interface ApiGeneratorAPIGetBeatmapRequest {
@@ -502,6 +686,13 @@ export interface ApiGeneratorAPIGetCamera3dRequest {
     generatorObjectRequest: GeneratorObjectRequest;
 }
 
+export interface ApiGeneratorAPIGetControlPointRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
 export interface ApiGeneratorAPIGetFftOperationRequest {
     /**
      * 
@@ -530,11 +721,39 @@ export interface ApiGeneratorAPIGetLayerRequest {
     layerHandleRequest: LayerHandleRequest;
 }
 
+export interface ApiGeneratorAPIGetLine2dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetLine3dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
 export interface ApiGeneratorAPIGetMapsetBitmapRequest {
     /**
      * 
      */
     pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIGetMesh2dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetMesh3dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
 }
 
 export interface ApiGeneratorAPIGetNodeRequest {
@@ -558,6 +777,20 @@ export interface ApiGeneratorAPIGetNode3dRequest {
     generatorObjectRequest: GeneratorObjectRequest;
 }
 
+export interface ApiGeneratorAPIGetObject2dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetObject3dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
 export interface ApiGeneratorAPIGetProjectBitmapRequest {
     /**
      * 
@@ -566,6 +799,34 @@ export interface ApiGeneratorAPIGetProjectBitmapRequest {
 }
 
 export interface ApiGeneratorAPIGetSceneRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetSprite2dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetSprite3dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetTriangle2dRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetTriangle3dRequest {
     /**
      * 
      */
@@ -1471,6 +1732,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createAnimation2d without sending the request
+     */
+    protected async _createAnimation2dRequestOpts(requestParameters: ApiGeneratorAPICreateAnimation2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite2dCreateRequest',
+                'Required parameter "sprite2dCreateRequest" was null or undefined when calling createAnimation2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createAnimation2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite2dCreateRequestToJSON(requestParameters['sprite2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D animation object value.
+     * Create a 2D animation object value.
+     */
+    protected async _createAnimation2dRaw(requestParameters: ApiGeneratorAPICreateAnimation2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._createAnimation2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D animation object value.
+     * Create a 2D animation object value.
+     */
+    async createAnimation2d(sprite2dCreateRequest: Sprite2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._createAnimation2dRaw({ sprite2dCreateRequest: sprite2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createAnimation3d without sending the request
+     */
+    protected async _createAnimation3dRequestOpts(requestParameters: ApiGeneratorAPICreateAnimation3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite3dCreateRequest',
+                'Required parameter "sprite3dCreateRequest" was null or undefined when calling createAnimation3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createAnimation3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite3dCreateRequestToJSON(requestParameters['sprite3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D animation object value.
+     * Create a 3D animation object value.
+     */
+    protected async _createAnimation3dRaw(requestParameters: ApiGeneratorAPICreateAnimation3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createAnimation3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D animation object value.
+     * Create a 3D animation object value.
+     */
+    async createAnimation3d(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createAnimation3dRaw({ sprite3dCreateRequest: sprite3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createAudio without sending the request
      */
     protected async _createAudioRequestOpts(): Promise<runtime.RequestOpts> {
@@ -1506,6 +1865,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async createAudio(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._createAudioRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createBeatmap without sending the request
+     */
+    protected async _createBeatmapRequestOpts(requestParameters: ApiGeneratorAPICreateBeatmapRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['beatmapCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'beatmapCreateRequest',
+                'Required parameter "beatmapCreateRequest" was null or undefined when calling createBeatmap().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createBeatmap`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: BeatmapCreateRequestToJSON(requestParameters['beatmapCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    protected async _createBeatmapRaw(requestParameters: ApiGeneratorAPICreateBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
+        const requestOptions = await this._createBeatmapRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => BeatmapFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     */
+    async createBeatmap(beatmapCreateRequest: BeatmapCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
+        const response = await this._createBeatmapRaw({ beatmapCreateRequest: beatmapCreateRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1608,6 +2016,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createControlPoint without sending the request
+     */
+    protected async _createControlPointRequestOpts(requestParameters: ApiGeneratorAPICreateControlPointRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['controlPointCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'controlPointCreateRequest',
+                'Required parameter "controlPointCreateRequest" was null or undefined when calling createControlPoint().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createControlPoint`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ControlPointCreateRequestToJSON(requestParameters['controlPointCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    protected async _createControlPointRaw(requestParameters: ApiGeneratorAPICreateControlPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
+        const requestOptions = await this._createControlPointRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     */
+    async createControlPoint(controlPointCreateRequest: ControlPointCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
+        const response = await this._createControlPointRaw({ controlPointCreateRequest: controlPointCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createGroup without sending the request
      */
     protected async _createGroupRequestOpts(requestParameters: ApiGeneratorAPICreateGroupRequest): Promise<runtime.RequestOpts> {
@@ -1653,6 +2110,251 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async createGroup(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._createGroupRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createLine2d without sending the request
+     */
+    protected async _createLine2dRequestOpts(requestParameters: ApiGeneratorAPICreateLine2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['line2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'line2dCreateRequest',
+                'Required parameter "line2dCreateRequest" was null or undefined when calling createLine2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createLine2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Line2dCreateRequestToJSON(requestParameters['line2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D line object value.
+     * Create a 2D line object value.
+     */
+    protected async _createLine2dRaw(requestParameters: ApiGeneratorAPICreateLine2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._createLine2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D line object value.
+     * Create a 2D line object value.
+     */
+    async createLine2d(line2dCreateRequest: Line2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._createLine2dRaw({ line2dCreateRequest: line2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createLine3d without sending the request
+     */
+    protected async _createLine3dRequestOpts(requestParameters: ApiGeneratorAPICreateLine3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['line3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'line3dCreateRequest',
+                'Required parameter "line3dCreateRequest" was null or undefined when calling createLine3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createLine3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Line3dCreateRequestToJSON(requestParameters['line3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D line object value.
+     * Create a 3D line object value.
+     */
+    protected async _createLine3dRaw(requestParameters: ApiGeneratorAPICreateLine3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createLine3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D line object value.
+     * Create a 3D line object value.
+     */
+    async createLine3d(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createLine3dRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createLine3dEx without sending the request
+     */
+    protected async _createLine3dExRequestOpts(requestParameters: ApiGeneratorAPICreateLine3dExRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['line3dExCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'line3dExCreateRequest',
+                'Required parameter "line3dExCreateRequest" was null or undefined when calling createLine3dEx().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createLine3dEx`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Line3dExCreateRequestToJSON(requestParameters['line3dExCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     * Create an extended 3D line object value.
+     */
+    protected async _createLine3dExRaw(requestParameters: ApiGeneratorAPICreateLine3dExRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createLine3dExRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     * Create an extended 3D line object value.
+     */
+    async createLine3dEx(line3dExCreateRequest: Line3dExCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createLine3dExRaw({ line3dExCreateRequest: line3dExCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createMesh2d without sending the request
+     */
+    protected async _createMesh2dRequestOpts(requestParameters: ApiGeneratorAPICreateMesh2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['mesh2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'mesh2dCreateRequest',
+                'Required parameter "mesh2dCreateRequest" was null or undefined when calling createMesh2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createMesh2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Mesh2dCreateRequestToJSON(requestParameters['mesh2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     * Create a 2D mesh object value.
+     */
+    protected async _createMesh2dRaw(requestParameters: ApiGeneratorAPICreateMesh2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._createMesh2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     * Create a 2D mesh object value.
+     */
+    async createMesh2d(mesh2dCreateRequest: Mesh2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._createMesh2dRaw({ mesh2dCreateRequest: mesh2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createMesh3d without sending the request
+     */
+    protected async _createMesh3dRequestOpts(requestParameters: ApiGeneratorAPICreateMesh3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['mesh3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'mesh3dCreateRequest',
+                'Required parameter "mesh3dCreateRequest" was null or undefined when calling createMesh3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createMesh3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Mesh3dCreateRequestToJSON(requestParameters['mesh3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     * Create a 3D mesh object value.
+     */
+    protected async _createMesh3dRaw(requestParameters: ApiGeneratorAPICreateMesh3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createMesh3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     * Create a 3D mesh object value.
+     */
+    async createMesh3d(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createMesh3dRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1755,6 +2457,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createObject2d without sending the request
+     */
+    protected async _createObject2dRequestOpts(requestParameters: ApiGeneratorAPICreateObject2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node2dCreateRequest',
+                'Required parameter "node2dCreateRequest" was null or undefined when calling createObject2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createObject2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node2dCreateRequestToJSON(requestParameters['node2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an empty 2D object value.
+     * Create an empty 2D object value.
+     */
+    protected async _createObject2dRaw(requestParameters: ApiGeneratorAPICreateObject2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._createObject2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an empty 2D object value.
+     * Create an empty 2D object value.
+     */
+    async createObject2d(node2dCreateRequest: Node2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._createObject2dRaw({ node2dCreateRequest: node2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createObject3d without sending the request
+     */
+    protected async _createObject3dRequestOpts(requestParameters: ApiGeneratorAPICreateObject3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['node3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'node3dCreateRequest',
+                'Required parameter "node3dCreateRequest" was null or undefined when calling createObject3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createObject3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Node3dCreateRequestToJSON(requestParameters['node3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create an empty 3D object value.
+     * Create an empty 3D object value.
+     */
+    protected async _createObject3dRaw(requestParameters: ApiGeneratorAPICreateObject3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createObject3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an empty 3D object value.
+     * Create an empty 3D object value.
+     */
+    async createObject3d(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createObject3dRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createScene2d without sending the request
      */
     protected async _createScene2dRequestOpts(requestParameters: ApiGeneratorAPICreateScene2dRequest): Promise<runtime.RequestOpts> {
@@ -1853,6 +2653,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createSprite2d without sending the request
+     */
+    protected async _createSprite2dRequestOpts(requestParameters: ApiGeneratorAPICreateSprite2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite2dCreateRequest',
+                'Required parameter "sprite2dCreateRequest" was null or undefined when calling createSprite2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createSprite2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite2dCreateRequestToJSON(requestParameters['sprite2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     * Create a 2D sprite object value.
+     */
+    protected async _createSprite2dRaw(requestParameters: ApiGeneratorAPICreateSprite2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._createSprite2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     * Create a 2D sprite object value.
+     */
+    async createSprite2d(sprite2dCreateRequest: Sprite2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._createSprite2dRaw({ sprite2dCreateRequest: sprite2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createSprite3d without sending the request
+     */
+    protected async _createSprite3dRequestOpts(requestParameters: ApiGeneratorAPICreateSprite3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['sprite3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'sprite3dCreateRequest',
+                'Required parameter "sprite3dCreateRequest" was null or undefined when calling createSprite3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createSprite3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Sprite3dCreateRequestToJSON(requestParameters['sprite3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     * Create a 3D sprite object value.
+     */
+    protected async _createSprite3dRaw(requestParameters: ApiGeneratorAPICreateSprite3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createSprite3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     * Create a 3D sprite object value.
+     */
+    async createSprite3d(sprite3dCreateRequest: Sprite3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createSprite3dRaw({ sprite3dCreateRequest: sprite3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createTimeline without sending the request
      */
     protected async _createTimelineRequestOpts(requestParameters: ApiGeneratorAPICreateTimelineRequest): Promise<runtime.RequestOpts> {
@@ -1898,6 +2796,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async createTimeline(generatorTimelineCreateRequest: GeneratorTimelineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._createTimelineRaw({ generatorTimelineCreateRequest: generatorTimelineCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createTriangle2d without sending the request
+     */
+    protected async _createTriangle2dRequestOpts(requestParameters: ApiGeneratorAPICreateTriangle2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['triangle2dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'triangle2dCreateRequest',
+                'Required parameter "triangle2dCreateRequest" was null or undefined when calling createTriangle2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createTriangle2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Triangle2dCreateRequestToJSON(requestParameters['triangle2dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     * Create a 2D triangle object value.
+     */
+    protected async _createTriangle2dRaw(requestParameters: ApiGeneratorAPICreateTriangle2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._createTriangle2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     * Create a 2D triangle object value.
+     */
+    async createTriangle2d(triangle2dCreateRequest: Triangle2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._createTriangle2dRaw({ triangle2dCreateRequest: triangle2dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createTriangle3d without sending the request
+     */
+    protected async _createTriangle3dRequestOpts(requestParameters: ApiGeneratorAPICreateTriangle3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['triangle3dCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'triangle3dCreateRequest',
+                'Required parameter "triangle3dCreateRequest" was null or undefined when calling createTriangle3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createTriangle3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Triangle3dCreateRequestToJSON(requestParameters['triangle3dCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     * Create a 3D triangle object value.
+     */
+    protected async _createTriangle3dRaw(requestParameters: ApiGeneratorAPICreateTriangle3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._createTriangle3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     * Create a 3D triangle object value.
+     */
+    async createTriangle3d(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._createTriangle3dRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2035,6 +3031,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async generateScene(sceneGenerateRequest: SceneGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._generateSceneRaw({ sceneGenerateRequest: sceneGenerateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getAnimation2d without sending the request
+     */
+    protected async _getAnimation2dRequestOpts(requestParameters: ApiGeneratorAPIGetAnimation2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getAnimation2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getAnimation2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find an animation object in the generator\'s 2d scene by index or name.
+     * Find an animation object in the generator\'s 2d scene by index or name.
+     */
+    protected async _getAnimation2dRaw(requestParameters: ApiGeneratorAPIGetAnimation2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._getAnimation2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find an animation object in the generator\'s 2d scene by index or name.
+     * Find an animation object in the generator\'s 2d scene by index or name.
+     */
+    async getAnimation2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._getAnimation2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getAnimation3d without sending the request
+     */
+    protected async _getAnimation3dRequestOpts(requestParameters: ApiGeneratorAPIGetAnimation3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getAnimation3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getAnimation3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find an animation object in the generator\'s 3d scene by index or name.
+     * Find an animation object in the generator\'s 3d scene by index or name.
+     */
+    protected async _getAnimation3dRaw(requestParameters: ApiGeneratorAPIGetAnimation3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._getAnimation3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find an animation object in the generator\'s 3d scene by index or name.
+     * Find an animation object in the generator\'s 3d scene by index or name.
+     */
+    async getAnimation3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._getAnimation3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2284,6 +3378,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getControlPoint without sending the request
+     */
+    protected async _getControlPointRequestOpts(requestParameters: ApiGeneratorAPIGetControlPointRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getControlPoint().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getControlPoint`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a control point in the generator\'s active beatmap by index or name.
+     * Find a control point in the generator\'s active beatmap by index or name.
+     */
+    protected async _getControlPointRaw(requestParameters: ApiGeneratorAPIGetControlPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
+        const requestOptions = await this._getControlPointRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => ControlPointFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a control point in the generator\'s active beatmap by index or name.
+     * Find a control point in the generator\'s active beatmap by index or name.
+     */
+    async getControlPoint(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
+        const response = await this._getControlPointRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getFft without sending the request
      */
     protected async _getFftRequestOpts(requestParameters: ApiGeneratorAPIGetFftOperationRequest): Promise<runtime.RequestOpts> {
@@ -2480,6 +3623,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getLine2d without sending the request
+     */
+    protected async _getLine2dRequestOpts(requestParameters: ApiGeneratorAPIGetLine2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getLine2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getLine2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a line object in the generator\'s 2d scene by index or name.
+     * Find a line object in the generator\'s 2d scene by index or name.
+     */
+    protected async _getLine2dRaw(requestParameters: ApiGeneratorAPIGetLine2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._getLine2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a line object in the generator\'s 2d scene by index or name.
+     * Find a line object in the generator\'s 2d scene by index or name.
+     */
+    async getLine2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._getLine2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getLine3d without sending the request
+     */
+    protected async _getLine3dRequestOpts(requestParameters: ApiGeneratorAPIGetLine3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getLine3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getLine3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a line object in the generator\'s 3d scene by index or name.
+     * Find a line object in the generator\'s 3d scene by index or name.
+     */
+    protected async _getLine3dRaw(requestParameters: ApiGeneratorAPIGetLine3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._getLine3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a line object in the generator\'s 3d scene by index or name.
+     * Find a line object in the generator\'s 3d scene by index or name.
+     */
+    async getLine3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._getLine3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getMapsetBitmap without sending the request
      */
     protected async _getMapsetBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetMapsetBitmapRequest): Promise<runtime.RequestOpts> {
@@ -2525,6 +3766,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async getMapsetBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
         const response = await this._getMapsetBitmapRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMesh2d without sending the request
+     */
+    protected async _getMesh2dRequestOpts(requestParameters: ApiGeneratorAPIGetMesh2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getMesh2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getMesh2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a mesh object in the generator\'s 2d scene by index or name.
+     * Find a mesh object in the generator\'s 2d scene by index or name.
+     */
+    protected async _getMesh2dRaw(requestParameters: ApiGeneratorAPIGetMesh2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._getMesh2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a mesh object in the generator\'s 2d scene by index or name.
+     * Find a mesh object in the generator\'s 2d scene by index or name.
+     */
+    async getMesh2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._getMesh2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getMesh3d without sending the request
+     */
+    protected async _getMesh3dRequestOpts(requestParameters: ApiGeneratorAPIGetMesh3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getMesh3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getMesh3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a mesh object in the generator\'s 3d scene by index or name.
+     * Find a mesh object in the generator\'s 3d scene by index or name.
+     */
+    protected async _getMesh3dRaw(requestParameters: ApiGeneratorAPIGetMesh3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._getMesh3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a mesh object in the generator\'s 3d scene by index or name.
+     * Find a mesh object in the generator\'s 3d scene by index or name.
+     */
+    async getMesh3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._getMesh3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2676,6 +4015,104 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getObject2d without sending the request
+     */
+    protected async _getObject2dRequestOpts(requestParameters: ApiGeneratorAPIGetObject2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getObject2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getObject2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a object object in the generator\'s 2d scene by index or name.
+     * Find a object object in the generator\'s 2d scene by index or name.
+     */
+    protected async _getObject2dRaw(requestParameters: ApiGeneratorAPIGetObject2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._getObject2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a object object in the generator\'s 2d scene by index or name.
+     * Find a object object in the generator\'s 2d scene by index or name.
+     */
+    async getObject2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._getObject2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getObject3d without sending the request
+     */
+    protected async _getObject3dRequestOpts(requestParameters: ApiGeneratorAPIGetObject3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getObject3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getObject3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a object object in the generator\'s 3d scene by index or name.
+     * Find a object object in the generator\'s 3d scene by index or name.
+     */
+    protected async _getObject3dRaw(requestParameters: ApiGeneratorAPIGetObject3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._getObject3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a object object in the generator\'s 3d scene by index or name.
+     * Find a object object in the generator\'s 3d scene by index or name.
+     */
+    async getObject3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._getObject3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getProjectBitmap without sending the request
      */
     protected async _getProjectBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest): Promise<runtime.RequestOpts> {
@@ -2770,6 +4207,202 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async getScene(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene> {
         const response = await this._getSceneRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSprite2d without sending the request
+     */
+    protected async _getSprite2dRequestOpts(requestParameters: ApiGeneratorAPIGetSprite2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getSprite2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getSprite2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a sprite object in the generator\'s 2d scene by index or name.
+     * Find a sprite object in the generator\'s 2d scene by index or name.
+     */
+    protected async _getSprite2dRaw(requestParameters: ApiGeneratorAPIGetSprite2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._getSprite2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a sprite object in the generator\'s 2d scene by index or name.
+     * Find a sprite object in the generator\'s 2d scene by index or name.
+     */
+    async getSprite2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._getSprite2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSprite3d without sending the request
+     */
+    protected async _getSprite3dRequestOpts(requestParameters: ApiGeneratorAPIGetSprite3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getSprite3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getSprite3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a sprite object in the generator\'s 3d scene by index or name.
+     * Find a sprite object in the generator\'s 3d scene by index or name.
+     */
+    protected async _getSprite3dRaw(requestParameters: ApiGeneratorAPIGetSprite3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._getSprite3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a sprite object in the generator\'s 3d scene by index or name.
+     * Find a sprite object in the generator\'s 3d scene by index or name.
+     */
+    async getSprite3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._getSprite3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTriangle2d without sending the request
+     */
+    protected async _getTriangle2dRequestOpts(requestParameters: ApiGeneratorAPIGetTriangle2dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getTriangle2d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getTriangle2d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a triangle object in the generator\'s 2d scene by index or name.
+     * Find a triangle object in the generator\'s 2d scene by index or name.
+     */
+    protected async _getTriangle2dRaw(requestParameters: ApiGeneratorAPIGetTriangle2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2d>> {
+        const requestOptions = await this._getTriangle2dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a triangle object in the generator\'s 2d scene by index or name.
+     * Find a triangle object in the generator\'s 2d scene by index or name.
+     */
+    async getTriangle2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
+        const response = await this._getTriangle2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTriangle3d without sending the request
+     */
+    protected async _getTriangle3dRequestOpts(requestParameters: ApiGeneratorAPIGetTriangle3dRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getTriangle3d().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getTriangle3d`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a triangle object in the generator\'s 3d scene by index or name.
+     * Find a triangle object in the generator\'s 3d scene by index or name.
+     */
+    protected async _getTriangle3dRaw(requestParameters: ApiGeneratorAPIGetTriangle3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
+        const requestOptions = await this._getTriangle3dRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a triangle object in the generator\'s 3d scene by index or name.
+     * Find a triangle object in the generator\'s 3d scene by index or name.
+     */
+    async getTriangle3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
+        const response = await this._getTriangle3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
 

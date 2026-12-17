@@ -168,7 +168,7 @@ public class EasingResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!EasingResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != EasingResult.class) {
          return null; // this class only serializes 'EasingResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

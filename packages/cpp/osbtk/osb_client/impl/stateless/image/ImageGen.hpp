@@ -15,7 +15,7 @@ inline Json ImageGenBase::pack_atlas(int max_width, std::string output, std::vec
     positional_options.max_width = max_width;
     positional_options.output = output;
     positional_options.paths = paths;
-    return pack_atlas(positional_options);
+    return ImageGenBase::pack_atlas(positional_options);
 }
 
 inline Json ImageGenBase::pack_atlas(int max_width, std::string output, std::vector<std::string> paths, std::optional<int> padding) {
@@ -24,7 +24,7 @@ inline Json ImageGenBase::pack_atlas(int max_width, std::string output, std::vec
     positional_options.output = output;
     positional_options.paths = paths;
     positional_options.padding = padding;
-    return pack_atlas(positional_options);
+    return ImageGenBase::pack_atlas(positional_options);
 }
 
 inline Json ImageGenBase::render_shapes(const RenderShapesOptions& options) {
@@ -37,7 +37,7 @@ inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape
     positional_options.height = height;
     positional_options.shapes = shapes;
     positional_options.output = output;
-    return render_shapes(positional_options);
+    return ImageGenBase::render_shapes(positional_options);
 }
 
 inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background) {
@@ -47,7 +47,7 @@ inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape
     positional_options.shapes = shapes;
     positional_options.output = output;
     positional_options.background = background;
-    return render_shapes(positional_options);
+    return ImageGenBase::render_shapes(positional_options);
 }
 
 inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background, std::optional<int> supersample) {
@@ -58,7 +58,7 @@ inline Json ImageGenBase::render_shapes(int width, int height, std::vector<Shape
     positional_options.output = output;
     positional_options.background = background;
     positional_options.supersample = supersample;
-    return render_shapes(positional_options);
+    return ImageGenBase::render_shapes(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

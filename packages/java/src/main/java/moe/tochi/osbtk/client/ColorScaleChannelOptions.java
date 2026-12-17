@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.Vector4;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Multiply every keyframe of a color channel by a per-component factor.

@@ -184,7 +184,7 @@ public class IoListResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!IoListResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != IoListResult.class) {
          return null; // this class only serializes 'IoListResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

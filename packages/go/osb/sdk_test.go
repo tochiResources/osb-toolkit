@@ -241,19 +241,29 @@ func TestScene3dGenerate(t *testing.T) {
 	scene := Scene3d{
 		Nodes: []Node3d{{Sprite: &sprite}},
 	}
+	sceneValue := NewScene()
+	sceneValue.SetScene3d(scene)
 	client, err := Client()
 	if err != nil {
 		t.Fatal(err)
 	}
-	baked, _, err := client.Scene3dAPI.
-		Generate(context.Background()).
-		Scene3dGenerateRequest(Scene3dGenerateRequest{Input: scene}).
+	baked, _, err := client.GeneratorAPI.
+		GenerateScene(context.Background()).
+		SceneGenerateRequest(SceneGenerateRequest{Scene: *sceneValue}).
 		Execute()
 	if err != nil {
 		t.Fatal(err)
 	}
-	if len(baked.Sprites) != 1 || baked.Sprites[0].SpritePath != "sb/dot.png" {
-		t.Fatalf("baked sprites: %+v", baked.Sprites)
+	found := false
+	for _, layer := range baked.Layers {
+		for _, entry := range layer.Sprites {
+			if entry.TexturePath == "sb/dot.png" {
+				found = true
+			}
+		}
+	}
+	if !found {
+		t.Fatalf("baked sprites: %+v", baked.Layers)
 	}
 }
 

@@ -36,7 +36,7 @@ public abstract class Animation extends moe.tochi.osbtk.client.base.runtime.Anim
      * @return true when the value is a `Animation` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Animation;
+        return value instanceof moe.tochi.osbtk.client.base.runtime.Animation;
     }
 
 }

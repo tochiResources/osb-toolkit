@@ -27,10 +27,11 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.AnimationInfo;
+import moe.tochi.osbtk.model.AnimationState;
 import moe.tochi.osbtk.model.FrameIndexResult;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.ScalarResult;
-import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
 import moe.tochi.osbtk.model.StringResult;
 
@@ -404,7 +405,7 @@ public class AnimationAPI {
      * Return the animation sprite&#39;s initial state and frame metadata.
      * Return the animation sprite&#39;s initial state and frame metadata.
      * @param handleRequest  (required)
-     * @return SpriteInfo
+     * @return AnimationInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -413,8 +414,8 @@ public class AnimationAPI {
         <tr><td> 200 </td><td> The animation sprite&#39;s initial state and animation metadata </td><td>  -  </td></tr>
      </table>
      */
-    public SpriteInfo info(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
-        ApiResponse<SpriteInfo> localVarResp = _infoWithHttpInfo(handleRequest);
+    public AnimationInfo info(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+        ApiResponse<AnimationInfo> localVarResp = _infoWithHttpInfo(handleRequest);
         return localVarResp.getData();
     }
 
@@ -422,7 +423,7 @@ public class AnimationAPI {
      * Return the animation sprite&#39;s initial state and frame metadata.
      * Return the animation sprite&#39;s initial state and frame metadata.
      * @param handleRequest  (required)
-     * @return ApiResponse&lt;SpriteInfo&gt;
+     * @return ApiResponse&lt;AnimationInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -431,9 +432,9 @@ public class AnimationAPI {
         <tr><td> 200 </td><td> The animation sprite&#39;s initial state and animation metadata </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SpriteInfo> _infoWithHttpInfo(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
+    protected ApiResponse<AnimationInfo> _infoWithHttpInfo(@javax.annotation.Nonnull HandleRequest handleRequest) throws ApiException {
         okhttp3.Call localVarCall = infoValidateBeforeCall(handleRequest, null);
-        Type localVarReturnType = new TypeToken<SpriteInfo>(){}.getType();
+        Type localVarReturnType = new TypeToken<AnimationInfo>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -451,10 +452,10 @@ public class AnimationAPI {
         <tr><td> 200 </td><td> The animation sprite&#39;s initial state and animation metadata </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call infoAsync(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback<SpriteInfo> _callback) throws ApiException {
+    public okhttp3.Call infoAsync(@javax.annotation.Nonnull HandleRequest handleRequest, final ApiCallback<AnimationInfo> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = infoValidateBeforeCall(handleRequest, _callback);
-        Type localVarReturnType = new TypeToken<SpriteInfo>(){}.getType();
+        Type localVarReturnType = new TypeToken<AnimationInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -582,6 +583,133 @@ public class AnimationAPI {
 
         okhttp3.Call localVarCall = loopDurationValidateBeforeCall(handleRequest, _callback);
         Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for stateAt
+     * @param spriteTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sampled animation sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call stateAtCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = spriteTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Animation.stateAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call stateAtValidateBeforeCall(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'spriteTimeRequest' is set
+        if (spriteTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'spriteTimeRequest' when calling stateAt(Async)");
+        }
+
+        return stateAtCall(spriteTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the animation sprite&#39;s state at a time.
+     * Sample the animation sprite&#39;s state at a time.
+     * @param spriteTimeRequest  (required)
+     * @return AnimationState
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sampled animation sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    public AnimationState stateAt(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        ApiResponse<AnimationState> localVarResp = _stateAtWithHttpInfo(spriteTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the animation sprite&#39;s state at a time.
+     * Sample the animation sprite&#39;s state at a time.
+     * @param spriteTimeRequest  (required)
+     * @return ApiResponse&lt;AnimationState&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sampled animation sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<AnimationState> _stateAtWithHttpInfo(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = stateAtValidateBeforeCall(spriteTimeRequest, null);
+        Type localVarReturnType = new TypeToken<AnimationState>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the animation sprite&#39;s state at a time. (asynchronously)
+     * Sample the animation sprite&#39;s state at a time.
+     * @param spriteTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The sampled animation sprite state </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call stateAtAsync(@javax.annotation.Nonnull SpriteTimeRequest spriteTimeRequest, final ApiCallback<AnimationState> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = stateAtValidateBeforeCall(spriteTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<AnimationState>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

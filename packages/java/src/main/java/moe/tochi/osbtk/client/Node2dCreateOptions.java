@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.OsbLayer;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Create an empty 2D group node with an optional name and layer.

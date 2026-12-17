@@ -202,7 +202,7 @@ public class IoWriteTextRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!IoWriteTextRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != IoWriteTextRequest.class) {
          return null; // this class only serializes 'IoWriteTextRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

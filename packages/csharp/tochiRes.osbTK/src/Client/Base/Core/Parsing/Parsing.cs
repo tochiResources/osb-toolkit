@@ -68,6 +68,54 @@ public abstract class Parsing
     public static Model.OszManifest ImportOsz(OszImportOptions options) => Api.ImportOsz(new Model.OszImportRequest(options.OutputDir, options.Path));
 
     /// <summary>
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    /// </summary>
+    /// <param name="Bytes">The file bytes.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseGltf(List<int> Bytes) =>
+        ParseGltf(new ParseBytesOptions { Bytes = Bytes });
+
+    /// <summary>
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    /// </summary>
+    /// <param name="Bytes">The file bytes.</param>
+    /// <param name="ParseOptions">Parsing/material options.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseGltf(List<int> Bytes, Model.ObjParseOptions ParseOptions) =>
+        ParseGltf(new ParseBytesOptions { Bytes = Bytes, ParseOptions = ParseOptions });
+
+    /// <summary>
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    /// </summary>
+    /// <param name="options">A binary STL/GLB parsing request.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseGltf(ParseBytesOptions options) => Api.ParseGltf(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
+
+    /// <summary>
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    /// </summary>
+    /// <param name="Text">The OBJ text.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseObj(string Text) =>
+        ParseObj(new ParseObjOptions { Text = Text });
+
+    /// <summary>
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    /// </summary>
+    /// <param name="Text">The OBJ text.</param>
+    /// <param name="ParseOptions">Parsing/material options.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseObj(string Text, Model.ObjParseOptions ParseOptions) =>
+        ParseObj(new ParseObjOptions { Text = Text, ParseOptions = ParseOptions });
+
+    /// <summary>
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    /// </summary>
+    /// <param name="options">A text-based OBJ parsing request.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseObj(ParseObjOptions options) => Api.ParseObj(new Model.ParseObjRequest(options.ParseOptions, options.Text));
+
+    /// <summary>
     /// Parse .osb storyboard text into a sprite-count summary.
     /// </summary>
     /// <param name="Text">The text payload.</param>
@@ -111,6 +159,30 @@ public abstract class Parsing
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The parsed beatmap</returns>
     public static Model.Beatmap ParseOsuFile(PathOptions options) => Api.ParseOsuFile(new Model.PathRequest(options.Path));
+
+    /// <summary>
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    /// </summary>
+    /// <param name="Bytes">The file bytes.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseStl(List<int> Bytes) =>
+        ParseStl(new ParseBytesOptions { Bytes = Bytes });
+
+    /// <summary>
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    /// </summary>
+    /// <param name="Bytes">The file bytes.</param>
+    /// <param name="ParseOptions">Parsing/material options.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseStl(List<int> Bytes, Model.ObjParseOptions ParseOptions) =>
+        ParseStl(new ParseBytesOptions { Bytes = Bytes, ParseOptions = ParseOptions });
+
+    /// <summary>
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    /// </summary>
+    /// <param name="options">A binary STL/GLB parsing request.</param>
+    /// <returns>The parsed mesh node</returns>
+    public static Model.Node3d ParseStl(ParseBytesOptions options) => Api.ParseStl(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
 
     /// <summary>
     /// Simplify a polyline with Douglas-Peucker tolerance.

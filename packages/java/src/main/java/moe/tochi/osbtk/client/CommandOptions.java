@@ -6,6 +6,7 @@ import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.ParameterType;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A sprite command with typed endpoint values.

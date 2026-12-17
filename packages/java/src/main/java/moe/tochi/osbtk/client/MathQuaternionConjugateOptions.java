@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Quaternion;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return the conjugate of a quaternion.

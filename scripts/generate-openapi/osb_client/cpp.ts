@@ -4,8 +4,10 @@ import { dirname, join } from 'node:path';
 import { modelCategory, modelSegments, tagCategory } from '../layout';
 import { root } from '../shared';
 import {
+  ancestorsOf,
   osbClientResultInfo,
   isBindingProperty,
+  isValueTag,
   operationSummary,
   optionFor,
   orderedProperties,
@@ -13,15 +15,19 @@ import {
   parentOf,
   readContract,
   refName,
+  runtimeTags,
+  runtimeValueTags,
   snake,
   syntheticClientTags,
   tagConstants,
+  valueModelName,
+  valueRequestBinding,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
 /** The stateless tags that get an osb_client C++ client. */
 const cppOsbClientTags = [
-  'Core',
+  'Engine',
   'Curve',
   'Parsing',
   'IO',
@@ -50,6 +56,8 @@ const cppOsbClientTags = [
   'Text',
   'Scene2d',
   'Scene3d',
+  'Sprite2d',
+  'Sprite3d',
   'Line2d',
   'Line3d',
   'Mesh2d',
@@ -604,6 +612,8 @@ const cppModelAliases = new Map([
   ['Mesh2d', 'Mesh2dModel'],
   ['Node2d', 'Node2dModel'],
   ['Node3d', 'Node3dModel'],
+  ['Object2d', 'Object2dModel'],
+  ['Object3d', 'Object3dModel'],
   ['Scene2d', 'Scene2dModel'],
   ['Scene3d', 'Scene3dModel'],
   ['Sprite2d', 'Sprite2dModel'],
@@ -669,7 +679,9 @@ function typedType(schema: any, contract: Contract): TypedType {
     if (sdkEnums.has(name)) return { base: `sdk::${name}`, kind: 'enum', model: name };
     if (sdkModels.has(name)) return { base: `sdk::${name}`, kind: 'model', model: name };
     const target = contract.schemas[name];
-    if (target && target.type !== 'object') return { base: 'std::string', kind: 'string' };
+    if (target && target.type !== 'object' && !Array.isArray(target.allOf)) {
+      return { base: 'std::string', kind: 'string' };
+    }
     return { base: cppModelName(name), kind: 'model', model: name };
   }
   const types = Array.isArray(inner.type)
@@ -718,8 +730,29 @@ function typedFields(option: OptionModel, contract: Contract): TypedField[] {
   });
 }
 
-function schemaFields(name: string, contract: Contract): TypedField[] {
+function mergedSchema(name: string, contract: Contract): any {
   const schema = contract.schemas[name] ?? {};
+  if (!Array.isArray(schema.allOf)) return schema;
+  const properties: Record<string, any> = {};
+  const required: string[] = [];
+  for (const part of schema.allOf) {
+    const ref = refName(part);
+    const base = ref ? mergedSchema(ref, contract) : part;
+    Object.assign(properties, base?.properties ?? {});
+    required.push(...(base?.required ?? []));
+  }
+  Object.assign(properties, schema.properties ?? {});
+  required.push(...(schema.required ?? []));
+  return {
+    ...schema,
+    type: schema.type ?? 'object',
+    properties,
+    required: [...new Set(required)],
+  };
+}
+
+function schemaFields(name: string, contract: Contract): TypedField[] {
+  const schema = mergedSchema(name, contract);
   const required = new Set<string>(schema.required ?? []);
   return Object.entries<any>(schema.properties ?? {}).map(([key, property]) => {
     // Scene/timeline containment is mutually recursive (scenes host timelines
@@ -915,12 +948,18 @@ function collectModels(contract: Contract, options: OptionModel[]): string[] {
     const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema;
     if (!inner) return;
     if (inner.$ref) {
-      const name = refName(inner)!;
+      const name = refName(inner)!.split('/').pop()!;
       if (sdkModels.has(name) || seen.has(name) || visiting.has(name)) return;
       const target = contract.schemas[name];
-      if (!target || target.type !== 'object') return;
+      if (!target || (target.type !== 'object' && !Array.isArray(target.allOf))) return;
       visiting.add(name);
-      for (const [key, property] of Object.entries<any>(contract.schemas[name].properties ?? {})) {
+      for (const part of target.allOf ?? []) {
+        const parent = refName(part);
+        if (parent) visit({ $ref: `#/components/schemas/${parent}` });
+      }
+      for (const [key, property] of Object.entries<any>(
+        mergedSchema(name, contract).properties ?? {}
+      )) {
         // The scene/timeline recursive containment fields are emitted as raw
         // JSON strings in the C++ models (see schemaFields), so they do not
         // create a model dependency edge.
@@ -941,6 +980,9 @@ function collectModels(contract: Contract, options: OptionModel[]): string[] {
   for (const option of options) {
     for (const property of option.properties) visit(property.schema);
   }
+  for (const tag of runtimeValueTags) {
+    visit({ $ref: `#/components/schemas/${valueModelName(tag)}` });
+  }
   return order;
 }
 
@@ -954,8 +996,15 @@ function stringEnumDefault(contract: Contract, property: any): string | undefine
 }
 
 function emitModelStruct(name: string, contract: Contract): string {
-  const schema = contract.schemas[name] ?? {};
+  const schema = mergedSchema(name, contract);
+  const parent = (contract.schemas[name]?.allOf ?? [])
+    .map((part: any) => refName(part))
+    .find((ref: string | undefined): ref is string => Boolean(ref));
+  const inherited = new Set(
+    parent ? Object.keys(mergedSchema(parent, contract).properties ?? {}) : []
+  );
   const fields = schemaFields(name, contract)
+    .filter(field => !inherited.has(field.key))
     .map(field => {
       const doc = `    /// ${oneLine(field.doc ?? `The \`${field.name}\` value.`)}\n`;
       let fallback = typedDefault(field);
@@ -978,7 +1027,8 @@ function emitModelStruct(name: string, contract: Contract): string {
   } else if (name === 'Beatmap') {
     extra = `\n\n    /// Default constructor.\n    BeatmapModel() = default;\n    /// Converts from the hand-written SDK beatmap model.\n    BeatmapModel(const sdk::Beatmap& source) {\n        approach_rate = source.approach_rate;\n        artist = source.artist;\n        audio_filename = source.audio_filename;\n        circle_size = source.circle_size;\n        title = source.title;\n        version = source.version;\n        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);\n        for (const sdk::HitObject& source_object : source.hit_objects) {\n            HitObject object;\n            object.start_time = source_object.start_time;\n            object.end_time = source_object.end_time;\n            object.x = source_object.x;\n            object.y = source_object.y;\n            switch (source_object.kind) {\n                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;\n                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;\n                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;\n                default: object.kind = "Circle"; break;\n            }\n            hit_objects.push_back(object);\n        }\n    }`;
   }
-  return `${doc}struct ${cppModelName(name)} {\n${fields}${extra}\n};`;
+  const inheritance = parent ? ` : ${cppModelName(parent)}` : '';
+  return `${doc}struct ${cppModelName(name)}${inheritance} {\n${fields}${extra}\n};`;
 }
 
 function oneLine(text: string): string {
@@ -1117,7 +1167,7 @@ function emitOptions(
 }
 
 function cppResultType(tag: string, op: Operation): string {
-  if (tag === 'Core' && op.name === 'lineIntersect') return 'Json';
+  if (tag === 'Engine' && op.name === 'lineIntersect') return 'Json';
   const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
@@ -1135,6 +1185,8 @@ function cppResultType(tag: string, op: Operation): string {
       return 'Group';
     case 'audioClient':
       return 'Audio';
+    case 'valueClient':
+      return info.raw ?? 'Json';
     case 'void':
       return 'void';
     case 'bool':
@@ -1163,11 +1215,9 @@ function cppResultType(tag: string, op: Operation): string {
 function cppBody(tag: string, op: Operation): string {
   const key = `${tag}.${op.name}`;
   switch (key) {
-    case 'Core.version':
+    case 'Engine.version':
       return 'return impl_.version();';
-    case 'Core.applyEasing':
-      return 'return impl_.apply_easing(options.easing, options.t);';
-    case 'Core.easingValue':
+    case 'Easing.easingValue':
       return [
         'std::string body = "{\\"t\\":" + sdk::detail::number(options.t);',
         'if (options.cubic_bezier) {',
@@ -1176,7 +1226,7 @@ function cppBody(tag: string, op: Operation): string {
         '    body += ",\\"easing\\":" + sdk::detail::quote(options.easing);',
         '}',
         'body += "}";',
-        'return detail::call(*library_, "Core.easingValue", body).at("value").number();',
+        'return detail::call(*library_, "Easing.easingValue", body).at("value").number();',
       ].join('\n');
     case 'Parsing.parseOsu':
       return 'return impl_.parse_beatmap(options.text);';
@@ -1188,10 +1238,6 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.import_osz(request_json(options));';
     case 'Parsing.exportOsz':
       return 'return impl_.export_osz(request_json(options));';
-    case 'Core.getOriginVector':
-      return 'return impl_.get_origin_vector(options.origin, options.width, options.height);';
-    case 'Core.inScreenBounds':
-      return 'return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);';
     case 'Curve.length':
       return 'return impl_.length(options.curve);';
     case 'Curve.boundingBox':
@@ -1425,7 +1471,7 @@ function cppRuntimeBody(tag: string, op: Operation): string {
 
 function cppStatelessImpl(tag: string): { impl?: string; curve?: boolean } {
   switch (tag) {
-    case 'Core':
+    case 'Engine':
       return { impl: 'sdk::Client' };
     case 'Parsing':
       return { impl: 'sdk::Storyboarding', curve: true };
@@ -1445,6 +1491,9 @@ function genericResult(tag: string, op: Operation, callExpression: string): stri
   const result = cppResultType(tag, op);
   const info = osbClientResultInfo(tag, op);
   const property = info.property ?? 'value';
+  if (info.kind === 'valueClient') {
+    return `Json response = ${callExpression};\n        return ${info.raw}(response, *library_);`;
+  }
   if (result === 'void') return `${callExpression};`;
   if (result === 'sdk::Beatmap') return `return sdk::parse_beatmap_json(${callExpression});`;
   if (result === 'sdk::SpriteState') return `return sdk::parse_state(${callExpression});`;
@@ -1486,6 +1535,21 @@ function genericOsbClientBody(tag: string, op: Operation, option: OptionModel | 
     (op.name === 'audioDuration' || op.name === 'getFft' || op.name === 'getFftFrequency')
       ? `detail::call_runtime(sb_, "${tag}.${op.name}", ${genericOptionBody(option)})`
       : `detail::call(*library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
+  return genericResult(tag, op, callExpression);
+}
+
+function genericValueBody(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  contract: Contract
+): string {
+  const binding = op.body ? valueRequestBinding(tag, op.body, contract) : undefined;
+  const optionsExpr = (option?.properties.length ?? 0) > 0 ? 'request_json(options)' : '"{}"';
+  const requestExpr = binding
+    ? `detail::merge_json("{\\"${binding}\\":" + detail::encode_json(value_) + "}", ${optionsExpr})`
+    : optionsExpr;
+  const callExpression = `detail::call(*library_, "${tag}.${op.name}", ${requestExpr})`;
   return genericResult(tag, op, callExpression);
 }
 
@@ -1621,7 +1685,9 @@ function cppPositionalOverloads(
   runtime: boolean,
   useTypedSources: Set<string>
 ): { decls: string[]; defs: string[] } {
-  if (!option || option.properties.length === 0) return { decls: [], defs: [] };
+  if (!option || option.properties.length === 0 || op.name === 'configure') {
+    return { decls: [], defs: [] };
+  }
   if (runtime && tag === 'Generator' && (op.name === 'getLayer' || op.name === 'createGroup')) {
     return { decls: [], defs: [] };
   }
@@ -1652,7 +1718,7 @@ function cppPositionalOverloads(
         `${info.doc}    template <typename T, ${condition} = 0> ${runtime ? '' : 'static '}${info.result} ${info.name}(T&& value);`
       );
       defs.push(
-        `template <typename T, ${condition}> inline ${info.result} ${tag}Base::${info.name}(T&& value) {\n    ${option.name} positional_options;\n    positional_options.${cppIdentifier(field.name)} = std::forward<T>(value);\n    ${info.result === 'void' ? '' : 'return '}${info.name}(positional_options);\n}`
+        `template <typename T, ${condition}> inline ${info.result} ${tag}Base::${info.name}(T&& value) {\n    ${option.name} positional_options;\n    positional_options.${cppIdentifier(field.name)} = std::forward<T>(value);\n    ${info.result === 'void' ? '' : 'return '}${tag}Base::${info.name}(positional_options);\n}`
       );
       continue;
     }
@@ -1662,7 +1728,7 @@ function cppPositionalOverloads(
       line.replace(/\boptions\./, 'positional_options.')
     );
     defs.push(
-      `inline ${info.result} ${tag}Base::${info.name}(${params}) {\n    ${option.name} positional_options;\n${renamedAssignments.join('\n')}${renamedAssignments.length ? '\n' : ''}    ${info.result === 'void' ? '' : 'return '}${info.name}(positional_options);\n}`
+      `inline ${info.result} ${tag}Base::${info.name}(${params}) {\n    ${option.name} positional_options;\n${renamedAssignments.join('\n')}${renamedAssignments.length ? '\n' : ''}    ${info.result === 'void' ? '' : 'return '}${tag}Base::${info.name}(positional_options);\n}`
     );
   }
   return { decls, defs };
@@ -1672,15 +1738,20 @@ function cppMethodInfo(
   tag: string,
   op: Operation,
   option: OptionModel | undefined,
-  runtime: boolean
+  runtime: boolean,
+  contract: Contract
 ): CppMethodInfo {
   const result = cppResultType(tag, op);
   const name = cppIdentifier(snake(op.name));
   let body: string;
-  try {
-    body = runtime ? cppRuntimeBody(tag, op) : cppBody(tag, op);
-  } catch {
-    body = runtime ? genericRuntimeBody(tag, op, option) : genericOsbClientBody(tag, op, option);
+  if (isValueTag(tag)) {
+    body = genericValueBody(tag, op, option, contract);
+  } else {
+    try {
+      body = runtime ? cppRuntimeBody(tag, op) : cppBody(tag, op);
+    } catch {
+      body = runtime ? genericRuntimeBody(tag, op, option) : genericOsbClientBody(tag, op, option);
+    }
   }
   if (!runtime) {
     body = body
@@ -1794,7 +1865,7 @@ function emitBaseClass(
     .filter(op => !isCppGeneratorLookup(tag, op))
     .map(op => {
       const option = optionFor(contract, op);
-      const info = cppMethodInfo(tag, op, option, runtime);
+      const info = cppMethodInfo(tag, op, option, runtime, contract);
       const virtual = runtime && tag === 'Generator' && op.name === 'generate' ? 'virtual ' : '';
       const overloads = cppPositionalOverloads(
         tag,
@@ -1826,41 +1897,41 @@ function emitBaseClass(
     /// Resolve a layer by index and create a nested child group beneath it.
     Group create_group(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt);
     /// Find a generator world by index.
-    Json get_world(int index);
+    World get_world(int index);
     /// Find a generator world by name.
-    Json get_world(const std::string& name);
+    World get_world(const std::string& name);
     /// Find a storyboard group by index.
     Group get_group(int index);
     /// Find a storyboard group by name.
     Group get_group(const std::string& name);
     /// Find a generator node by index.
-    Json get_node(int index);
+    Node3d get_node(int index);
     /// Find a generator node by name.
-    Json get_node(const std::string& name);
+    Node3d get_node(const std::string& name);
     /// Find a 2D generator node by index.
-    Json get_node2d(int index);
+    Node2d get_node2d(int index);
     /// Find a 2D generator node by name.
-    Json get_node2d(const std::string& name);
+    Node2d get_node2d(const std::string& name);
     /// Find a 3D generator node by index.
-    Json get_node3d(int index);
+    Node3d get_node3d(int index);
     /// Find a 3D generator node by name.
-    Json get_node3d(const std::string& name);
+    Node3d get_node3d(const std::string& name);
     /// Find a generator scene by index.
-    Json get_scene(int index);
+    Scene2d get_scene(int index);
     /// Find a generator scene by name.
-    Json get_scene(const std::string& name);
+    Scene2d get_scene(const std::string& name);
     /// Find a generator or scene camera by index.
     Json get_camera(int index);
     /// Find a generator or scene camera by name.
     Json get_camera(const std::string& name);
     /// Find a 2D camera by index.
-    Json get_camera2d(int index);
+    Camera2d get_camera2d(int index);
     /// Find a 2D camera by name.
-    Json get_camera2d(const std::string& name);
+    Camera2d get_camera2d(const std::string& name);
     /// Find a 3D camera by index.
-    Json get_camera3d(int index);
+    Camera3d get_camera3d(int index);
     /// Find a 3D camera by name.
-    Json get_camera3d(const std::string& name);`
+    Camera3d get_camera3d(const std::string& name);`
       : '';
   const accessors =
     tag === 'Sprite' || tag === 'Animation'
@@ -1877,6 +1948,31 @@ function emitBaseClass(
           ? `    /// The layer or group handle index.
     int handle() const { return handle_; }`
           : '';
+  if (isValueTag(tag)) {
+    const parent = parentOf(tag);
+    const inheritance = parent ? ` : public ${parent}Base` : '';
+    const fields = parent ? '' : `\n    Json value_;\n    const Library* library_;`;
+    const initializer = parent
+      ? ` : ${parent}Base(value, library)`
+      : ` : value_(value), library_(library)`;
+    const accessor = parent
+      ? ''
+      : `\n    /// Returns the bound runtime value model.\n    const Json& value() const { return value_; }`;
+    return `/// The abstract osb_client \`${tag}\` base client.
+class ${tag}Base${inheritance} {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~${tag}Base() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;${accessor}
+${methods}
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    ${tag}Base(const Json& value, const Library* library)${initializer} {}${fields}
+};
+inline ${tag}Base::~${tag}Base() = default;`;
+  }
   if (!runtime) {
     const helper = cppStatelessImpl(tag);
     const constants = cppConstants(tagConstants(contract, tag));
@@ -1968,6 +2064,27 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline ${tag}::~${tag}() = default;`;
+  }
+  if (isValueTag(tag)) {
+    const model = cppModelName(valueModelName(tag));
+    return `/// The osb_client \`${tag}\` runtime value client. Initialize it directly or obtain it from the \`Generator\` factories.
+class ${tag} : public detail::${tag}Base {
+public:
+    /// Creates a new \`${tag}\` client with an empty value model.
+    explicit ${tag}(const ${model}& value = {})
+        : detail::${tag}Base(sdk::detail::parse_json(json(value)), &detail::stateless_library()) {}
+    /// Creates a new \`${tag}\` client bound to a value model and configuration library.
+    ${tag}(const ${model}& value, const Library& library)
+        : detail::${tag}Base(sdk::detail::parse_json(json(value)), &library) {}
+    /// Creates a new \`${tag}\` client from a wire value and configuration library.
+    ${tag}(const Json& value, const Library& library)
+        : detail::${tag}Base(value, &library) {}
+    /// Creates a new \`${tag}\` client using the given configuration library.
+    explicit ${tag}(const Library& library)
+        : detail::${tag}Base(sdk::detail::parse_json("{}"), &library) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+};`;
   }
   let ctor: string;
   switch (tag) {
@@ -2095,7 +2212,7 @@ function emitBaseDefinitions(
   const definitions: string[] = [];
   for (const op of operations.filter(op => !isCppGeneratorLookup(tag, op))) {
     const option = optionFor(contract, op);
-    const info = cppMethodInfo(tag, op, option, runtime);
+    const info = cppMethodInfo(tag, op, option, runtime, contract);
     definitions.push(
       `inline ${info.result} ${tag}Base::${info.name}(${info.params})${info.isConst ? ' const' : ''} {\n${indent(info.body, 4)}\n}`
     );
@@ -2113,25 +2230,34 @@ function emitBaseDefinitions(
   const methods = definitions.join('\n\n');
   if (tag !== 'Generator') return methods;
   const lookupOps = [
-    'getWorld',
-    'getNode',
-    'getNode2d',
-    'getNode3d',
-    'getScene',
-    'getCamera',
-    'getCamera2d',
-    'getCamera3d',
+    { name: 'getWorld', result: 'World' },
+    { name: 'getNode', result: 'Node3d' },
+    { name: 'getNode2d', result: 'Node2d' },
+    { name: 'getNode3d', result: 'Node3d' },
+    { name: 'getScene', result: 'Scene2d', unwrapScene: true },
+    { name: 'getCamera', result: 'Json' },
+    { name: 'getCamera2d', result: 'Camera2d' },
+    { name: 'getCamera3d', result: 'Camera3d' },
   ]
-    .map(name => {
+    .map(({ name, result, unwrapScene }) => {
       const snakeName = name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
-      return `inline Json GeneratorBase::${snakeName}(int index) {
+      const wrap = (responseName: string) => {
+        if (result === 'Json') return `return ${responseName};`;
+        if (unwrapScene) {
+          return `if (const Json* nested = ${responseName}.find("scene2d")) ${responseName} = *nested;\n    return ${result}(${responseName}, *library_);`;
+        }
+        return `return ${result}(${responseName}, *library_);`;
+      };
+      return `inline ${result} GeneratorBase::${snakeName}(int index) {
     std::string body = "{\\"index\\":" + std::to_string(index) + "}";
-    return sb_->exec("Generator.${name}", body);
+    Json response = sb_->exec("Generator.${name}", body);
+    ${wrap('response')}
 }
 
-inline Json GeneratorBase::${snakeName}(const std::string& name) {
+inline ${result} GeneratorBase::${snakeName}(const std::string& name) {
     std::string body = "{\\"name\\":" + sdk::detail::quote(name) + "}";
-    return sb_->exec("Generator.${name}", body);
+    Json response = sb_->exec("Generator.${name}", body);
+    ${wrap('response')}
 }`;
     })
     .join('\n\n');
@@ -2225,7 +2351,44 @@ ${includes.map(line => `#include ${line}`).join('\n')}
   writeFileSync(file, text.replace(/\r\n/g, '\n'), 'utf8');
 }
 
-const cppDetailHelpers = `inline std::string vec(sdk::Vector2 value) {
+const cppDetailHelpers = `inline std::string encode_number(double value) {
+    if (std::isfinite(value) && std::trunc(value) == value &&
+        value >= -9007199254740992.0 && value <= 9007199254740992.0) {
+        return std::to_string(static_cast<long long>(value));
+    }
+    return sdk::detail::number(value);
+}
+
+inline std::string encode_json(const Json& value) {
+    if (std::holds_alternative<std::nullptr_t>(value.value)) return "null";
+    if (std::holds_alternative<bool>(value.value)) {
+        return std::get<bool>(value.value) ? "true" : "false";
+    }
+    if (std::holds_alternative<double>(value.value)) {
+        return encode_number(std::get<double>(value.value));
+    }
+    if (std::holds_alternative<std::string>(value.value)) {
+        return sdk::detail::quote(std::get<std::string>(value.value));
+    }
+    if (std::holds_alternative<Json::Array>(value.value)) {
+        std::string out = "[";
+        const auto& items = std::get<Json::Array>(value.value);
+        for (std::size_t index = 0; index < items.size(); ++index) {
+            if (index != 0) out += ",";
+            out += encode_json(items[index]);
+        }
+        return out + "]";
+    }
+    std::string out = "{";
+    const auto& entries = std::get<Json::Object>(value.value);
+    for (std::size_t index = 0; index < entries.size(); ++index) {
+        if (index != 0) out += ",";
+        out += sdk::detail::quote(entries[index].first) + ":" + encode_json(entries[index].second);
+    }
+    return out + "}";
+}
+
+inline std::string vec(sdk::Vector2 value) {
     return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + "}";
 }
 
@@ -2510,6 +2673,7 @@ export function emitCppOsbClient(): void {
   cppWriteClient(
     'detail/helpers.hpp',
     [
+      '<cmath>',
       '<memory>',
       '<optional>',
       '<stdexcept>',
@@ -2718,20 +2882,34 @@ struct StoryboardOptions : GeneratorContextOptions {
 
   // --- forward declarations and client bases ------------------------------
   const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'Audio', 'Generator'];
-  const allStatelessTags: string[] = [...new Set([...cppOsbClientTags, ...syntheticClientTags])];
+  const runtimeBound = runtimeTags(contract);
+  const allStatelessTags: string[] = [
+    ...new Set([...cppOsbClientTags, ...syntheticClientTags]),
+  ].filter(tag => !runtimeBound.has(tag) && !isValueTag(tag));
   const orderedStatelessTags: string[] = [];
   const visitStatelessTag = (tag: string): void => {
-    if (orderedStatelessTags.includes(tag)) return;
+    if (orderedStatelessTags.includes(tag) || !allStatelessTags.includes(tag)) return;
     const parent = parentOf(tag);
     if (parent) visitStatelessTag(parent);
     orderedStatelessTags.push(tag);
   };
   for (const tag of allStatelessTags) visitStatelessTag(tag);
+  const orderedValueTags: string[] = [];
+  const visitValueTag = (tag: string): void => {
+    if (orderedValueTags.includes(tag)) return;
+    const parent = parentOf(tag);
+    if (parent) visitValueTag(parent);
+    orderedValueTags.push(tag);
+  };
+  for (const tag of runtimeValueTags) visitValueTag(tag);
   const allTags = [
     ...orderedStatelessTags.map(tag => ({ tag, runtime: false })),
+    ...orderedValueTags.map(tag => ({ tag, runtime: true })),
     ...runtimeOrder.map(tag => ({ tag, runtime: true })),
   ];
-  const forwardDecls = `${runtimeOrder
+  const forwardDecls = `${orderedValueTags
+    .map(tag => `/// Forward declaration of the public \`${tag}\` client.\nclass ${tag};`)
+    .join('\n')}\n${runtimeOrder
     .map(tag => `/// Forward declaration of the public \`${tag}\` client.\nclass ${tag};`)
     .join(
       '\n'
@@ -2739,18 +2917,29 @@ struct StoryboardOptions : GeneratorContextOptions {
   cppWriteClient('forward.hpp', [], forwardDecls);
 
   const ownTagOps = (tag: string): Operation[] => {
-    const runtime = (cppRuntimeTags as readonly string[]).includes(tag);
-    return runtime ? (contract.operations.get(tag) ?? []) : ownOperations(contract, tag);
+    const runtime = (cppRuntimeTags as readonly string[]).includes(tag) || isValueTag(tag);
+    return ownOperations(contract, tag);
   };
   const baseByCategory = new Map<string, string[]>();
+  const baseCategoryDeps = new Map<string, Set<string>>();
   for (const { tag, runtime } of allTags) {
     const category = tagCategory(tag);
     const list = baseByCategory.get(category) ?? [];
+    const parent = parentOf(tag);
+    if (parent) {
+      const parentCategory = tagCategory(parent);
+      if (parentCategory !== category) {
+        const deps = baseCategoryDeps.get(category) ?? new Set<string>();
+        deps.add(parentCategory);
+        baseCategoryDeps.set(category, deps);
+      }
+    }
     list.push(emitBaseClass(tag, ownTagOps(tag), contract, runtime, useTypedSources));
     baseByCategory.set(category, list);
   }
   const baseCategories = [...baseByCategory.keys()].sort();
   for (const category of baseCategories) {
+    const deps = [...(baseCategoryDeps.get(category) ?? [])].sort();
     cppWriteClient(
       `base/${category}.hpp`,
       [
@@ -2758,6 +2947,7 @@ struct StoryboardOptions : GeneratorContextOptions {
         '<optional>',
         '<string>',
         '<vector>',
+        ...deps.map(dep => `"${dep}.hpp"`),
         '"../detail/helpers.hpp"',
         '"../forward.hpp"',
         '"../models.hpp"',
@@ -2825,7 +3015,7 @@ public:
   );
 
   const runtimeClassesByCategory = new Map<string, string[]>();
-  for (const tag of runtimeOrder) {
+  for (const tag of [...orderedValueTags, ...runtimeOrder]) {
     const category = tagCategory(tag);
     const list = runtimeClassesByCategory.get(category) ?? [];
     list.push(emitPublicClass(tag, true));
@@ -2840,7 +3030,7 @@ public:
   for (const category of runtimeClientCategories) {
     cppWriteClient(
       `clients/runtime/${category}.hpp`,
-      ['<memory>', '"../../base.hpp"', '"../../options.hpp"'],
+      ['<memory>', '"../../base.hpp"', '"../../options.hpp"', '"../../serializers.hpp"'],
       runtimeClassesByCategory.get(category)!.join('\n\n')
     );
   }

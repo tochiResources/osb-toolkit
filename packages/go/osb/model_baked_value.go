@@ -18,29 +18,29 @@ import (
 
 // BakedValue - A baked command's endpoint value.
 type BakedValue struct {
-	BakedValueOneOf  *BakedValueOneOf
-	BakedValueOneOf1 *BakedValueOneOf1
-	BakedValueOneOf2 *BakedValueOneOf2
+	BakedValueColor   *BakedValueColor
+	BakedValueScalar  *BakedValueScalar
+	BakedValueVector2 *BakedValueVector2
 }
 
-// BakedValueOneOfAsBakedValue is a convenience function that returns BakedValueOneOf wrapped in BakedValue
-func BakedValueOneOfAsBakedValue(v *BakedValueOneOf) BakedValue {
+// BakedValueColorAsBakedValue is a convenience function that returns BakedValueColor wrapped in BakedValue
+func BakedValueColorAsBakedValue(v *BakedValueColor) BakedValue {
 	return BakedValue{
-		BakedValueOneOf: v,
+		BakedValueColor: v,
 	}
 }
 
-// BakedValueOneOf1AsBakedValue is a convenience function that returns BakedValueOneOf1 wrapped in BakedValue
-func BakedValueOneOf1AsBakedValue(v *BakedValueOneOf1) BakedValue {
+// BakedValueScalarAsBakedValue is a convenience function that returns BakedValueScalar wrapped in BakedValue
+func BakedValueScalarAsBakedValue(v *BakedValueScalar) BakedValue {
 	return BakedValue{
-		BakedValueOneOf1: v,
+		BakedValueScalar: v,
 	}
 }
 
-// BakedValueOneOf2AsBakedValue is a convenience function that returns BakedValueOneOf2 wrapped in BakedValue
-func BakedValueOneOf2AsBakedValue(v *BakedValueOneOf2) BakedValue {
+// BakedValueVector2AsBakedValue is a convenience function that returns BakedValueVector2 wrapped in BakedValue
+func BakedValueVector2AsBakedValue(v *BakedValueVector2) BakedValue {
 	return BakedValue{
-		BakedValueOneOf2: v,
+		BakedValueVector2: v,
 	}
 }
 
@@ -48,62 +48,62 @@ func BakedValueOneOf2AsBakedValue(v *BakedValueOneOf2) BakedValue {
 func (dst *BakedValue) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into BakedValueOneOf
-	err = newStrictDecoder(data).Decode(&dst.BakedValueOneOf)
+	// try to unmarshal data into BakedValueColor
+	err = newStrictDecoder(data).Decode(&dst.BakedValueColor)
 	if err == nil {
-		jsonBakedValueOneOf, _ := json.Marshal(dst.BakedValueOneOf)
-		if string(jsonBakedValueOneOf) == "{}" { // empty struct
-			dst.BakedValueOneOf = nil
+		jsonBakedValueColor, _ := json.Marshal(dst.BakedValueColor)
+		if string(jsonBakedValueColor) == "{}" { // empty struct
+			dst.BakedValueColor = nil
 		} else {
-			if err = validator.Validate(dst.BakedValueOneOf); err != nil {
-				dst.BakedValueOneOf = nil
+			if err = validator.Validate(dst.BakedValueColor); err != nil {
+				dst.BakedValueColor = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.BakedValueOneOf = nil
+		dst.BakedValueColor = nil
 	}
 
-	// try to unmarshal data into BakedValueOneOf1
-	err = newStrictDecoder(data).Decode(&dst.BakedValueOneOf1)
+	// try to unmarshal data into BakedValueScalar
+	err = newStrictDecoder(data).Decode(&dst.BakedValueScalar)
 	if err == nil {
-		jsonBakedValueOneOf1, _ := json.Marshal(dst.BakedValueOneOf1)
-		if string(jsonBakedValueOneOf1) == "{}" { // empty struct
-			dst.BakedValueOneOf1 = nil
+		jsonBakedValueScalar, _ := json.Marshal(dst.BakedValueScalar)
+		if string(jsonBakedValueScalar) == "{}" { // empty struct
+			dst.BakedValueScalar = nil
 		} else {
-			if err = validator.Validate(dst.BakedValueOneOf1); err != nil {
-				dst.BakedValueOneOf1 = nil
+			if err = validator.Validate(dst.BakedValueScalar); err != nil {
+				dst.BakedValueScalar = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.BakedValueOneOf1 = nil
+		dst.BakedValueScalar = nil
 	}
 
-	// try to unmarshal data into BakedValueOneOf2
-	err = newStrictDecoder(data).Decode(&dst.BakedValueOneOf2)
+	// try to unmarshal data into BakedValueVector2
+	err = newStrictDecoder(data).Decode(&dst.BakedValueVector2)
 	if err == nil {
-		jsonBakedValueOneOf2, _ := json.Marshal(dst.BakedValueOneOf2)
-		if string(jsonBakedValueOneOf2) == "{}" { // empty struct
-			dst.BakedValueOneOf2 = nil
+		jsonBakedValueVector2, _ := json.Marshal(dst.BakedValueVector2)
+		if string(jsonBakedValueVector2) == "{}" { // empty struct
+			dst.BakedValueVector2 = nil
 		} else {
-			if err = validator.Validate(dst.BakedValueOneOf2); err != nil {
-				dst.BakedValueOneOf2 = nil
+			if err = validator.Validate(dst.BakedValueVector2); err != nil {
+				dst.BakedValueVector2 = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.BakedValueOneOf2 = nil
+		dst.BakedValueVector2 = nil
 	}
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.BakedValueOneOf = nil
-		dst.BakedValueOneOf1 = nil
-		dst.BakedValueOneOf2 = nil
+		dst.BakedValueColor = nil
+		dst.BakedValueScalar = nil
+		dst.BakedValueVector2 = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(BakedValue)")
 	} else if match == 1 {
@@ -119,16 +119,16 @@ func (dst *BakedValue) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src BakedValue) MarshalJSON() ([]byte, error) {
-	if src.BakedValueOneOf != nil {
-		return json.Marshal(&src.BakedValueOneOf)
+	if src.BakedValueColor != nil {
+		return json.Marshal(&src.BakedValueColor)
 	}
 
-	if src.BakedValueOneOf1 != nil {
-		return json.Marshal(&src.BakedValueOneOf1)
+	if src.BakedValueScalar != nil {
+		return json.Marshal(&src.BakedValueScalar)
 	}
 
-	if src.BakedValueOneOf2 != nil {
-		return json.Marshal(&src.BakedValueOneOf2)
+	if src.BakedValueVector2 != nil {
+		return json.Marshal(&src.BakedValueVector2)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -139,16 +139,16 @@ func (obj *BakedValue) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
-	if obj.BakedValueOneOf != nil {
-		return obj.BakedValueOneOf
+	if obj.BakedValueColor != nil {
+		return obj.BakedValueColor
 	}
 
-	if obj.BakedValueOneOf1 != nil {
-		return obj.BakedValueOneOf1
+	if obj.BakedValueScalar != nil {
+		return obj.BakedValueScalar
 	}
 
-	if obj.BakedValueOneOf2 != nil {
-		return obj.BakedValueOneOf2
+	if obj.BakedValueVector2 != nil {
+		return obj.BakedValueVector2
 	}
 
 	// all schemas are nil
@@ -157,16 +157,16 @@ func (obj *BakedValue) GetActualInstance() interface{} {
 
 // Get the actual instance value
 func (obj BakedValue) GetActualInstanceValue() interface{} {
-	if obj.BakedValueOneOf != nil {
-		return *obj.BakedValueOneOf
+	if obj.BakedValueColor != nil {
+		return *obj.BakedValueColor
 	}
 
-	if obj.BakedValueOneOf1 != nil {
-		return *obj.BakedValueOneOf1
+	if obj.BakedValueScalar != nil {
+		return *obj.BakedValueScalar
 	}
 
-	if obj.BakedValueOneOf2 != nil {
-		return *obj.BakedValueOneOf2
+	if obj.BakedValueVector2 != nil {
+		return *obj.BakedValueVector2
 	}
 
 	// all schemas are nil

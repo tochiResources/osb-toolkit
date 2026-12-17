@@ -70,6 +70,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapTimeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <returns>Beatmap</returns>
+        Beatmap Configure(BeatmapConfigureRequest beatmapConfigureRequest);
+
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <returns>ApiResponse of Beatmap</returns>
+        /// <summary>
         /// Return the control point active at a time, or no result when none applies.
         /// </summary>
         /// <remarks>
@@ -302,6 +322,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="beatmapTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Beatmap</returns>
+        System.Threading.Tasks.Task<Beatmap> ConfigureAsync(BeatmapConfigureRequest beatmapConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
         /// Return the control point active at a time, or no result when none applies.
         /// </summary>
@@ -941,6 +983,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("BpmAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it. Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <returns>Beatmap</returns>
+        public Beatmap Configure(BeatmapConfigureRequest beatmapConfigureRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Beatmap> localVarResponse = _ConfigureWithHttpInfo(beatmapConfigureRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it. Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <returns>ApiResponse of Beatmap</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Beatmap> _ConfigureWithHttpInfo(BeatmapConfigureRequest beatmapConfigureRequest)
+        {
+            // verify the required parameter 'beatmapConfigureRequest' is set
+            if (beatmapConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'beatmapConfigureRequest' when calling BeatmapAPI->Configure");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = beatmapConfigureRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Beatmap>("/runtime/Beatmap.configure", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it. Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Beatmap</returns>
+        public async System.Threading.Tasks.Task<Beatmap> ConfigureAsync(BeatmapConfigureRequest beatmapConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Beatmap> localVarResponse = await _ConfigureWithHttpInfoAsync(beatmapConfigureRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the beatmap runtime value&#39;s metadata fields and return it. Update the beatmap runtime value&#39;s metadata fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="beatmapConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Beatmap)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Beatmap>> _ConfigureWithHttpInfoAsync(BeatmapConfigureRequest beatmapConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'beatmapConfigureRequest' is set
+            if (beatmapConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'beatmapConfigureRequest' when calling BeatmapAPI->Configure");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = beatmapConfigureRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Beatmap>("/runtime/Beatmap.configure", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

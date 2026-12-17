@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export { protectTransport as protectPythonTransport } from './accessors';
@@ -160,6 +160,78 @@ function snake(name: string): string {
     .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
     .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
     .toLowerCase();
+}
+
+/** Adds real Pydantic inheritance for allOf Info/State models and prunes inherited fields. */
+export function addAllOfModelInheritance(modelsDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<
+        string,
+        {
+          allOf?: Array<{ $ref?: string; properties?: Record<string, unknown> }>;
+          properties?: Record<string, unknown>;
+        }
+      >;
+    };
+  };
+  const schemas = spec.components.schemas;
+  const collect = (name: string, seen = new Set<string>()): string[] => {
+    if (seen.has(name)) return [];
+    seen.add(name);
+    const schema = schemas[name];
+    if (!schema) return [];
+    const properties = new Set(Object.keys(schema.properties ?? {}).map(snake));
+    for (const part of schema.allOf ?? []) {
+      for (const property of Object.keys(part.properties ?? {}).map(snake))
+        properties.add(property);
+      const ref = part.$ref?.split('/').pop();
+      if (!ref) continue;
+      for (const property of collect(ref, seen)) properties.add(property);
+    }
+    return [...properties];
+  };
+  for (const [name, schema] of Object.entries(schemas)) {
+    if (!/(?:Info|State)$/.test(name) || !schema.allOf) continue;
+    const ref = schema.allOf.find(part => part.$ref)?.$ref;
+    if (!ref) continue;
+    const parent = ref.split('/').pop()!;
+    const path = join(modelsDir, `${snake(name)}.py`);
+    if (!existsSync(path)) continue;
+    const inherited = new Set(collect(parent));
+    const classMarker = `class ${name}(BaseModel):`;
+    const parentMarker = `class ${name}(${parent}):`;
+    const lines = readFileSync(path, 'utf8').split('\n');
+    const out: string[] = [];
+    let inClass = false;
+    let changed = false;
+    for (const line of lines) {
+      if (line === classMarker) {
+        out.push(parentMarker);
+        inClass = true;
+        changed = true;
+        continue;
+      }
+      if (inClass && line.startsWith('    __properties:')) {
+        inClass = false;
+      }
+      if (inClass) {
+        const field = /^    ([a-z_][a-z0-9_]*): /.exec(line)?.[1];
+        if (field && inherited.has(field)) {
+          changed = true;
+          continue;
+        }
+      }
+      out.push(line);
+    }
+    if (!changed) continue;
+    let text = out.join('\n');
+    const importLine = `from osbtk.models.${snake(parent)} import ${parent}`;
+    if (!text.includes(importLine)) {
+      text = text.replace(/\nclass /, `\n${importLine}\nclass `);
+    }
+    writeFileSync(path, text, 'utf8');
+  }
 }
 
 /** Gives read-only fields a default so request models can be constructed without them. */

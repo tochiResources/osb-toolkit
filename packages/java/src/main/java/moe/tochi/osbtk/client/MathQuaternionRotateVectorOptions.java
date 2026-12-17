@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Quaternion;
 import moe.tochi.osbtk.model.Vector3;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Rotate a 3D vector by a quaternion.

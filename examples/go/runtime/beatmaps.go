@@ -28,12 +28,6 @@ func main() {
 	}
 
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
-
-		client, err := clientkit.New()
-		if err != nil {
-			panic(err)
-		}
-
 		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
@@ -89,69 +83,64 @@ func main() {
 			panic(err)
 		}
 
-		beatmapInfo, _, err := client.Beatmap.Info(ctx, options.BeatmapValueOptions{Beatmap: *beatmap})
+		beatmapInfoClient, _, err := beatmap.Info(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmapDifficulty, _, err := client.Beatmap.DifficultyRange(ctx, options.DifficultyRangeOptions{
+		beatmapInfo := shared.AsModel[osb.Beatmap](beatmapInfoClient.Value())
+		beatmapDifficulty, _, err := beatmap.DifficultyRange(ctx, options.DifficultyRangeOptions{
 			Difficulty: 5, Max: 10, Mid: 6, Min: 4,
 		})
 		if err != nil {
 			panic(err)
 		}
-		bpmAt, _, err := client.Beatmap.BpmAt(ctx, options.BeatmapTimeOptions{Beatmap: *beatmap, Time: 1000})
+		bpmAt, _, err := beatmap.BpmAt(ctx, options.BeatmapTimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}
-		beatDurationAt, _, err := client.Beatmap.BeatDurationAt(ctx, options.BeatmapTimeOptions{
-			Beatmap: *beatmap, Time: 1000,
-		})
+		beatDurationAt, _, err := beatmap.BeatDurationAt(ctx, options.BeatmapTimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}
-		beatmapControlPoint, _, err := client.Beatmap.ControlPointAt(ctx, options.BeatmapTimeOptions{
-			Beatmap: *beatmap, Time: 1000,
-		})
+		beatmapControlPoint, _, err := beatmap.ControlPointAt(ctx, options.BeatmapTimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}
-		beatmapControlPoints, _, err := client.Beatmap.ControlPoints(ctx, options.BeatmapValueOptions{Beatmap: *beatmap})
+		beatmapControlPoints, _, err := beatmap.ControlPoints(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmapTimingPoint, _, err := client.Beatmap.TimingPointAt(ctx, options.BeatmapTimeOptions{
-			Beatmap: *beatmap, Time: 1000,
-		})
+		beatmapTimingPoint, _, err := beatmap.TimingPointAt(ctx, options.BeatmapTimeOptions{Time: 1000})
 		if err != nil {
 			panic(err)
 		}
-		beatmapTimingPoints, _, err := client.Beatmap.TimingPoints(ctx, options.BeatmapValueOptions{Beatmap: *beatmap})
+		beatmapTimingPoints, _, err := beatmap.TimingPoints(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmapHitObjects, _, err := client.Beatmap.HitObjects(ctx, options.BeatmapValueOptions{Beatmap: *beatmap})
+		beatmapHitObjects, _, err := beatmap.HitObjects(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmapHitObjectCount, _, err := client.Beatmap.HitObjectCount(ctx, options.BeatmapValueOptions{Beatmap: *beatmap})
+		beatmapHitObjectCount, _, err := beatmap.HitObjectCount(ctx)
 		if err != nil {
 			panic(err)
 		}
-		beatmapTicks, _, err := client.Beatmap.TimingTicks(ctx, options.TimingTickOptions{
-			Beatmap: *beatmap, StartTime: 0, EndTime: 1000, SnapDivisor: 4,
+		beatmapTicks, _, err := beatmap.TimingTicks(ctx, options.TimingTickOptions{
+			StartTime: 0, EndTime: 1000, SnapDivisor: 4,
 		})
 		if err != nil {
 			panic(err)
 		}
 
-		controlPoint := beatmap.TimingPoints[0]
-		cpBpm, _, err := client.ControlPoint.Bpm(ctx, options.ControlPointValueOptions{ControlPoint: controlPoint})
+		controlPoint := shared.AsModel[osb.Beatmap](beatmap.Value()).TimingPoints[0]
+		cp := osbClientRuntime.NewControlPointWithValue(controlPoint)
+		defer cp.Close()
+		cpBpm, _, err := cp.Bpm(ctx)
 		if err != nil {
 			panic(err)
 		}
-		cpInherited, _, err := client.ControlPoint.IsInherited(ctx, options.ControlPointValueOptions{
-			ControlPoint: controlPoint,
-		})
+		cpInherited, _, err := cp.IsInherited(ctx)
 		if err != nil {
 			panic(err)
 		}
@@ -160,6 +149,7 @@ func main() {
 		if beatmapControlPoint.ControlPoint.IsSet() && beatmapControlPoint.ControlPoint.Get() != nil {
 			cpTime = beatmapControlPoint.ControlPoint.Get().Time
 		}
+		timingPointTime := shared.AsModel[osb.ControlPoint](beatmapTimingPoint.Value()).Time
 
 		shared.Print(map[string]any{
 			"loaded":            loaded.HitObjects,
@@ -180,7 +170,7 @@ func main() {
 			"beatDurationAt":    beatDurationAt,
 			"cp":                cpTime,
 			"cpCount":           len(beatmapControlPoints.ControlPoints),
-			"timingPoint":       beatmapTimingPoint.Time,
+			"timingPoint":       timingPointTime,
 			"timingPointCount":  len(beatmapTimingPoints.TimingPoints),
 			"beatmapHitObjects": len(beatmapHitObjects.HitObjects),
 			"hitObjectCount":    beatmapHitObjectCount,

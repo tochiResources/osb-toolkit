@@ -196,7 +196,7 @@ public class WorldDofResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!WorldDofResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != WorldDofResult.class) {
          return null; // this class only serializes 'WorldDofResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -220,7 +220,7 @@ public class Node2dAddChildrenRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Node2dAddChildrenRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Node2dAddChildrenRequest.class) {
          return null; // this class only serializes 'Node2dAddChildrenRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

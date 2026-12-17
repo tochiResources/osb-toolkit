@@ -202,7 +202,7 @@ public class Scene2dAddTimelineRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Scene2dAddTimelineRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Scene2dAddTimelineRequest.class) {
          return null; // this class only serializes 'Scene2dAddTimelineRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

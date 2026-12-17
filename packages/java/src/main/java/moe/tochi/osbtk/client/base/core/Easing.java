@@ -5,6 +5,8 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.EasingAPI;
+import moe.tochi.osbtk.model.ApplyEasingRequest;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.EasingAmplifyBezierRequest;
 import moe.tochi.osbtk.model.EasingAmplifyEasingRequest;
 import moe.tochi.osbtk.model.EasingBezierValueRequest;
@@ -20,7 +22,9 @@ import moe.tochi.osbtk.model.EasingSampleEasingRequest;
 import moe.tochi.osbtk.model.EasingSegment;
 import moe.tochi.osbtk.model.EasingStaggerEasingRequest;
 import moe.tochi.osbtk.model.EasingStretchEasingRequest;
+import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.HelperRequest;
+import moe.tochi.osbtk.client.ApplyEasingOptions;
 import moe.tochi.osbtk.client.EasingAmplifyBezierOptions;
 import moe.tochi.osbtk.client.EasingAmplifyEasingOptions;
 import moe.tochi.osbtk.client.EasingBezierValueOptions;
@@ -35,8 +39,10 @@ import moe.tochi.osbtk.client.EasingSampleBezierOptions;
 import moe.tochi.osbtk.client.EasingSampleEasingOptions;
 import moe.tochi.osbtk.client.EasingStaggerEasingOptions;
 import moe.tochi.osbtk.client.EasingStretchEasingOptions;
+import moe.tochi.osbtk.client.EasingValueOptions;
 import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Easing` base client.
@@ -122,6 +128,31 @@ public abstract class Easing {
     public static double amplifyEasing(EasingAmplifyEasingOptions options) throws ApiException {
         return new EasingAPI(configuration()).amplifyEasing(new EasingAmplifyEasingRequest()
             .amount(options.amount)
+            .easing(options.easing)
+            .t(options.t)).getValue();
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     *
+     * @param easing The easing function.
+     * @param t The normalized time in `0.0..=1.0`.
+     *
+     * @return The eased value at `t`
+     */
+    public static double applyEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+        return applyEasing(ApplyEasingOptions.builder().easing(easing).t(t).build());
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     *
+     * @param options An easing evaluation request.
+     *
+     * @return The eased value at `t`
+     */
+    public static double applyEasing(ApplyEasingOptions options) throws ApiException {
+        return new EasingAPI(configuration()).applyEasing(new ApplyEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -259,6 +290,56 @@ public abstract class Easing {
         return new EasingAPI(configuration()).composeEasing(new EasingComposeEasingRequest()
             .inner(options.inner)
             .outer(options.outer)
+            .t(options.t)).getValue();
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     *
+     * @return The eased value at `t` for the named or cubic-bezier easing
+     */
+    public static double easingValue(Double t) throws ApiException {
+        return easingValue(EasingValueOptions.builder().t(t).build());
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     * @param easing A named easing (used when `cubicBezier` is absent).
+     *
+     * @return The eased value at `t` for the named or cubic-bezier easing
+     */
+    public static double easingValue(Double t, moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        return easingValue(EasingValueOptions.builder().t(t).easing(easing).build());
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param t The normalized time in `0.0..=1.0`.
+     * @param easing A named easing (used when `cubicBezier` is absent).
+     * @param cubicBezier A CSS-style cubic-bezier easing.
+     *
+     * @return The eased value at `t` for the named or cubic-bezier easing
+     */
+    public static double easingValue(Double t, moe.tochi.osbtk.model.Easing easing, CubicBezierEasing cubicBezier) throws ApiException {
+        return easingValue(EasingValueOptions.builder().t(t).easing(easing).cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     *
+     * @param options A named-or-custom easing evaluation request.
+     *
+     * @return The eased value at `t` for the named or cubic-bezier easing
+     */
+    public static double easingValue(EasingValueOptions options) throws ApiException {
+        return new EasingAPI(configuration()).easingValue(new EasingValueRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
             .t(options.t)).getValue();
     }
 

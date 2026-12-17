@@ -16,13 +16,13 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum ParameterValue {
-    ParameterValueOneOf(Box<models::ParameterValueOneOf>),
-    ParameterValueOneOf1(Box<models::ParameterValueOneOf1>),
-    ParameterValueOneOf2(Box<models::ParameterValueOneOf2>),
+    ParameterValueFlipHorizontal(Box<models::ParameterValueFlipHorizontal>),
+    ParameterValueFlipVertical(Box<models::ParameterValueFlipVertical>),
+    ParameterValueAdditive(Box<models::ParameterValueAdditive>),
 }
 
 impl Default for ParameterValue {
     fn default() -> Self {
-        Self::ParameterValueOneOf(Default::default())
+        Self::ParameterValueFlipHorizontal(Default::default())
     }
 }

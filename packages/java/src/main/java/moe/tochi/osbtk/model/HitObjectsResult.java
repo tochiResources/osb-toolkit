@@ -189,7 +189,7 @@ public class HitObjectsResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!HitObjectsResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != HitObjectsResult.class) {
          return null; // this class only serializes 'HitObjectsResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

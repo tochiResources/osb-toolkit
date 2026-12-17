@@ -16,7 +16,7 @@ inline Json LoopBase::detect(double max_period, double min_period, std::vector<L
     positional_options.min_period = min_period;
     positional_options.samples = samples;
     positional_options.tolerance = tolerance;
-    return detect(positional_options);
+    return LoopBase::detect(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

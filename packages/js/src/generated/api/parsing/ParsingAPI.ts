@@ -29,6 +29,11 @@ import {
     ExportOsuResultToJSON,
 } from '../../models/api/parsing/ExportOsuResult';
 import {
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../../models/storyboard/Node3d';
+import {
     type OszExportRequest,
     OszExportRequestFromJSON,
     OszExportRequestToJSON,
@@ -43,6 +48,16 @@ import {
     OszManifestFromJSON,
     OszManifestToJSON,
 } from '../../models/beatmap/OszManifest';
+import {
+    type ParseBytesRequest,
+    ParseBytesRequestFromJSON,
+    ParseBytesRequestToJSON,
+} from '../../models/api/parsing/ParseBytesRequest';
+import {
+    type ParseObjRequest,
+    ParseObjRequestFromJSON,
+    ParseObjRequestToJSON,
+} from '../../models/api/parsing/ParseObjRequest';
 import {
     type ParseOsbResult,
     ParseOsbResultFromJSON,
@@ -90,6 +105,20 @@ export interface ApiParsingAPIImportOszRequest {
     oszImportRequest: OszImportRequest;
 }
 
+export interface ApiParsingAPIParseGltfRequest {
+    /**
+     * 
+     */
+    parseBytesRequest: ParseBytesRequest;
+}
+
+export interface ApiParsingAPIParseObjOperationRequest {
+    /**
+     * 
+     */
+    parseObjRequest: ParseObjRequest;
+}
+
 export interface ApiParsingAPIParseOsbRequest {
     /**
      * 
@@ -109,6 +138,13 @@ export interface ApiParsingAPIParseOsuFileRequest {
      * 
      */
     pathRequest: PathRequest;
+}
+
+export interface ApiParsingAPIParseStlRequest {
+    /**
+     * 
+     */
+    parseBytesRequest: ParseBytesRequest;
 }
 
 export interface ApiParsingAPISimplifyOperationRequest {
@@ -271,6 +307,104 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for parseGltf without sending the request
+     */
+    protected async _parseGltfRequestOpts(requestParameters: ApiParsingAPIParseGltfRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['parseBytesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'parseBytesRequest',
+                'Required parameter "parseBytesRequest" was null or undefined when calling parseGltf().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.parseGltf`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ParseBytesRequestToJSON(requestParameters['parseBytesRequest']),
+        };
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     */
+    protected async _parseGltfRaw(requestParameters: ApiParsingAPIParseGltfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._parseGltfRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     */
+    async parseGltf(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._parseGltfRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for parseObj without sending the request
+     */
+    protected async _parseObjRequestOpts(requestParameters: ApiParsingAPIParseObjOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['parseObjRequest'] == null) {
+            throw new runtime.RequiredError(
+                'parseObjRequest',
+                'Required parameter "parseObjRequest" was null or undefined when calling parseObj().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.parseObj`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ParseObjRequestToJSON(requestParameters['parseObjRequest']),
+        };
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     */
+    protected async _parseObjRaw(requestParameters: ApiParsingAPIParseObjOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._parseObjRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     */
+    async parseObj(parseObjRequest: ParseObjRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._parseObjRaw({ parseObjRequest: parseObjRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for parseOsb without sending the request
      */
     protected async _parseOsbRequestOpts(requestParameters: ApiParsingAPIParseOsbRequest): Promise<runtime.RequestOpts> {
@@ -414,6 +548,55 @@ export class ParsingAPI extends runtime.BaseAPI {
      */
     async parseOsuFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._parseOsuFileRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for parseStl without sending the request
+     */
+    protected async _parseStlRequestOpts(requestParameters: ApiParsingAPIParseStlRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['parseBytesRequest'] == null) {
+            throw new runtime.RequiredError(
+                'parseBytesRequest',
+                'Required parameter "parseBytesRequest" was null or undefined when calling parseStl().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Parsing.parseStl`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ParseBytesRequestToJSON(requestParameters['parseBytesRequest']),
+        };
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     */
+    protected async _parseStlRaw(requestParameters: ApiParsingAPIParseStlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._parseStlRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     */
+    async parseStl(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._parseStlRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
         return await response.value();
     }
 

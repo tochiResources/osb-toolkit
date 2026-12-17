@@ -25,7 +25,7 @@ public abstract class Audio : AudioBase, IDisposable
     /// <summary>
     /// Returns whether `value` is a `Audio` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Audio;
+    public static bool InstanceOf(object value) => value is AudioBase;
 
 
 

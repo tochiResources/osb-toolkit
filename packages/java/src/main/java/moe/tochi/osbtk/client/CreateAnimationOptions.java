@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Create an animation sprite.

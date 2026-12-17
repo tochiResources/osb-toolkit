@@ -18,53 +18,53 @@ import (
 
 // SpriteOrientation - A sprite screen-orientation algorithm.
 type SpriteOrientation struct {
-	SpriteOrientationOneOf  *SpriteOrientationOneOf
-	SpriteOrientationOneOf1 *SpriteOrientationOneOf1
-	SpriteOrientationOneOf2 *SpriteOrientationOneOf2
-	SpriteOrientationOneOf3 *SpriteOrientationOneOf3
-	SpriteOrientationOneOf4 *SpriteOrientationOneOf4
-	SpriteOrientationOneOf5 *SpriteOrientationOneOf5
+	SpriteOrientationAutoFlip  *SpriteOrientationAutoFlip
+	SpriteOrientationBillboard *SpriteOrientationBillboard
+	SpriteOrientationFree      *SpriteOrientationFree
+	SpriteOrientationHybrid    *SpriteOrientationHybrid
+	SpriteOrientationLegacy    *SpriteOrientationLegacy
+	SpriteOrientationMesh      *SpriteOrientationMesh
 }
 
-// SpriteOrientationOneOfAsSpriteOrientation is a convenience function that returns SpriteOrientationOneOf wrapped in SpriteOrientation
-func SpriteOrientationOneOfAsSpriteOrientation(v *SpriteOrientationOneOf) SpriteOrientation {
+// SpriteOrientationAutoFlipAsSpriteOrientation is a convenience function that returns SpriteOrientationAutoFlip wrapped in SpriteOrientation
+func SpriteOrientationAutoFlipAsSpriteOrientation(v *SpriteOrientationAutoFlip) SpriteOrientation {
 	return SpriteOrientation{
-		SpriteOrientationOneOf: v,
+		SpriteOrientationAutoFlip: v,
 	}
 }
 
-// SpriteOrientationOneOf1AsSpriteOrientation is a convenience function that returns SpriteOrientationOneOf1 wrapped in SpriteOrientation
-func SpriteOrientationOneOf1AsSpriteOrientation(v *SpriteOrientationOneOf1) SpriteOrientation {
+// SpriteOrientationBillboardAsSpriteOrientation is a convenience function that returns SpriteOrientationBillboard wrapped in SpriteOrientation
+func SpriteOrientationBillboardAsSpriteOrientation(v *SpriteOrientationBillboard) SpriteOrientation {
 	return SpriteOrientation{
-		SpriteOrientationOneOf1: v,
+		SpriteOrientationBillboard: v,
 	}
 }
 
-// SpriteOrientationOneOf2AsSpriteOrientation is a convenience function that returns SpriteOrientationOneOf2 wrapped in SpriteOrientation
-func SpriteOrientationOneOf2AsSpriteOrientation(v *SpriteOrientationOneOf2) SpriteOrientation {
+// SpriteOrientationFreeAsSpriteOrientation is a convenience function that returns SpriteOrientationFree wrapped in SpriteOrientation
+func SpriteOrientationFreeAsSpriteOrientation(v *SpriteOrientationFree) SpriteOrientation {
 	return SpriteOrientation{
-		SpriteOrientationOneOf2: v,
+		SpriteOrientationFree: v,
 	}
 }
 
-// SpriteOrientationOneOf3AsSpriteOrientation is a convenience function that returns SpriteOrientationOneOf3 wrapped in SpriteOrientation
-func SpriteOrientationOneOf3AsSpriteOrientation(v *SpriteOrientationOneOf3) SpriteOrientation {
+// SpriteOrientationHybridAsSpriteOrientation is a convenience function that returns SpriteOrientationHybrid wrapped in SpriteOrientation
+func SpriteOrientationHybridAsSpriteOrientation(v *SpriteOrientationHybrid) SpriteOrientation {
 	return SpriteOrientation{
-		SpriteOrientationOneOf3: v,
+		SpriteOrientationHybrid: v,
 	}
 }
 
-// SpriteOrientationOneOf4AsSpriteOrientation is a convenience function that returns SpriteOrientationOneOf4 wrapped in SpriteOrientation
-func SpriteOrientationOneOf4AsSpriteOrientation(v *SpriteOrientationOneOf4) SpriteOrientation {
+// SpriteOrientationLegacyAsSpriteOrientation is a convenience function that returns SpriteOrientationLegacy wrapped in SpriteOrientation
+func SpriteOrientationLegacyAsSpriteOrientation(v *SpriteOrientationLegacy) SpriteOrientation {
 	return SpriteOrientation{
-		SpriteOrientationOneOf4: v,
+		SpriteOrientationLegacy: v,
 	}
 }
 
-// SpriteOrientationOneOf5AsSpriteOrientation is a convenience function that returns SpriteOrientationOneOf5 wrapped in SpriteOrientation
-func SpriteOrientationOneOf5AsSpriteOrientation(v *SpriteOrientationOneOf5) SpriteOrientation {
+// SpriteOrientationMeshAsSpriteOrientation is a convenience function that returns SpriteOrientationMesh wrapped in SpriteOrientation
+func SpriteOrientationMeshAsSpriteOrientation(v *SpriteOrientationMesh) SpriteOrientation {
 	return SpriteOrientation{
-		SpriteOrientationOneOf5: v,
+		SpriteOrientationMesh: v,
 	}
 }
 
@@ -72,116 +72,116 @@ func SpriteOrientationOneOf5AsSpriteOrientation(v *SpriteOrientationOneOf5) Spri
 func (dst *SpriteOrientation) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into SpriteOrientationOneOf
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationOneOf)
+	// try to unmarshal data into SpriteOrientationAutoFlip
+	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationAutoFlip)
 	if err == nil {
-		jsonSpriteOrientationOneOf, _ := json.Marshal(dst.SpriteOrientationOneOf)
-		if string(jsonSpriteOrientationOneOf) == "{}" { // empty struct
-			dst.SpriteOrientationOneOf = nil
+		jsonSpriteOrientationAutoFlip, _ := json.Marshal(dst.SpriteOrientationAutoFlip)
+		if string(jsonSpriteOrientationAutoFlip) == "{}" { // empty struct
+			dst.SpriteOrientationAutoFlip = nil
 		} else {
-			if err = validator.Validate(dst.SpriteOrientationOneOf); err != nil {
-				dst.SpriteOrientationOneOf = nil
+			if err = validator.Validate(dst.SpriteOrientationAutoFlip); err != nil {
+				dst.SpriteOrientationAutoFlip = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteOrientationOneOf = nil
+		dst.SpriteOrientationAutoFlip = nil
 	}
 
-	// try to unmarshal data into SpriteOrientationOneOf1
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationOneOf1)
+	// try to unmarshal data into SpriteOrientationBillboard
+	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationBillboard)
 	if err == nil {
-		jsonSpriteOrientationOneOf1, _ := json.Marshal(dst.SpriteOrientationOneOf1)
-		if string(jsonSpriteOrientationOneOf1) == "{}" { // empty struct
-			dst.SpriteOrientationOneOf1 = nil
+		jsonSpriteOrientationBillboard, _ := json.Marshal(dst.SpriteOrientationBillboard)
+		if string(jsonSpriteOrientationBillboard) == "{}" { // empty struct
+			dst.SpriteOrientationBillboard = nil
 		} else {
-			if err = validator.Validate(dst.SpriteOrientationOneOf1); err != nil {
-				dst.SpriteOrientationOneOf1 = nil
+			if err = validator.Validate(dst.SpriteOrientationBillboard); err != nil {
+				dst.SpriteOrientationBillboard = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteOrientationOneOf1 = nil
+		dst.SpriteOrientationBillboard = nil
 	}
 
-	// try to unmarshal data into SpriteOrientationOneOf2
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationOneOf2)
+	// try to unmarshal data into SpriteOrientationFree
+	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationFree)
 	if err == nil {
-		jsonSpriteOrientationOneOf2, _ := json.Marshal(dst.SpriteOrientationOneOf2)
-		if string(jsonSpriteOrientationOneOf2) == "{}" { // empty struct
-			dst.SpriteOrientationOneOf2 = nil
+		jsonSpriteOrientationFree, _ := json.Marshal(dst.SpriteOrientationFree)
+		if string(jsonSpriteOrientationFree) == "{}" { // empty struct
+			dst.SpriteOrientationFree = nil
 		} else {
-			if err = validator.Validate(dst.SpriteOrientationOneOf2); err != nil {
-				dst.SpriteOrientationOneOf2 = nil
+			if err = validator.Validate(dst.SpriteOrientationFree); err != nil {
+				dst.SpriteOrientationFree = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteOrientationOneOf2 = nil
+		dst.SpriteOrientationFree = nil
 	}
 
-	// try to unmarshal data into SpriteOrientationOneOf3
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationOneOf3)
+	// try to unmarshal data into SpriteOrientationHybrid
+	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationHybrid)
 	if err == nil {
-		jsonSpriteOrientationOneOf3, _ := json.Marshal(dst.SpriteOrientationOneOf3)
-		if string(jsonSpriteOrientationOneOf3) == "{}" { // empty struct
-			dst.SpriteOrientationOneOf3 = nil
+		jsonSpriteOrientationHybrid, _ := json.Marshal(dst.SpriteOrientationHybrid)
+		if string(jsonSpriteOrientationHybrid) == "{}" { // empty struct
+			dst.SpriteOrientationHybrid = nil
 		} else {
-			if err = validator.Validate(dst.SpriteOrientationOneOf3); err != nil {
-				dst.SpriteOrientationOneOf3 = nil
+			if err = validator.Validate(dst.SpriteOrientationHybrid); err != nil {
+				dst.SpriteOrientationHybrid = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteOrientationOneOf3 = nil
+		dst.SpriteOrientationHybrid = nil
 	}
 
-	// try to unmarshal data into SpriteOrientationOneOf4
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationOneOf4)
+	// try to unmarshal data into SpriteOrientationLegacy
+	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationLegacy)
 	if err == nil {
-		jsonSpriteOrientationOneOf4, _ := json.Marshal(dst.SpriteOrientationOneOf4)
-		if string(jsonSpriteOrientationOneOf4) == "{}" { // empty struct
-			dst.SpriteOrientationOneOf4 = nil
+		jsonSpriteOrientationLegacy, _ := json.Marshal(dst.SpriteOrientationLegacy)
+		if string(jsonSpriteOrientationLegacy) == "{}" { // empty struct
+			dst.SpriteOrientationLegacy = nil
 		} else {
-			if err = validator.Validate(dst.SpriteOrientationOneOf4); err != nil {
-				dst.SpriteOrientationOneOf4 = nil
+			if err = validator.Validate(dst.SpriteOrientationLegacy); err != nil {
+				dst.SpriteOrientationLegacy = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteOrientationOneOf4 = nil
+		dst.SpriteOrientationLegacy = nil
 	}
 
-	// try to unmarshal data into SpriteOrientationOneOf5
-	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationOneOf5)
+	// try to unmarshal data into SpriteOrientationMesh
+	err = newStrictDecoder(data).Decode(&dst.SpriteOrientationMesh)
 	if err == nil {
-		jsonSpriteOrientationOneOf5, _ := json.Marshal(dst.SpriteOrientationOneOf5)
-		if string(jsonSpriteOrientationOneOf5) == "{}" { // empty struct
-			dst.SpriteOrientationOneOf5 = nil
+		jsonSpriteOrientationMesh, _ := json.Marshal(dst.SpriteOrientationMesh)
+		if string(jsonSpriteOrientationMesh) == "{}" { // empty struct
+			dst.SpriteOrientationMesh = nil
 		} else {
-			if err = validator.Validate(dst.SpriteOrientationOneOf5); err != nil {
-				dst.SpriteOrientationOneOf5 = nil
+			if err = validator.Validate(dst.SpriteOrientationMesh); err != nil {
+				dst.SpriteOrientationMesh = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteOrientationOneOf5 = nil
+		dst.SpriteOrientationMesh = nil
 	}
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.SpriteOrientationOneOf = nil
-		dst.SpriteOrientationOneOf1 = nil
-		dst.SpriteOrientationOneOf2 = nil
-		dst.SpriteOrientationOneOf3 = nil
-		dst.SpriteOrientationOneOf4 = nil
-		dst.SpriteOrientationOneOf5 = nil
+		dst.SpriteOrientationAutoFlip = nil
+		dst.SpriteOrientationBillboard = nil
+		dst.SpriteOrientationFree = nil
+		dst.SpriteOrientationHybrid = nil
+		dst.SpriteOrientationLegacy = nil
+		dst.SpriteOrientationMesh = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(SpriteOrientation)")
 	} else if match == 1 {
@@ -197,28 +197,28 @@ func (dst *SpriteOrientation) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src SpriteOrientation) MarshalJSON() ([]byte, error) {
-	if src.SpriteOrientationOneOf != nil {
-		return json.Marshal(&src.SpriteOrientationOneOf)
+	if src.SpriteOrientationAutoFlip != nil {
+		return json.Marshal(&src.SpriteOrientationAutoFlip)
 	}
 
-	if src.SpriteOrientationOneOf1 != nil {
-		return json.Marshal(&src.SpriteOrientationOneOf1)
+	if src.SpriteOrientationBillboard != nil {
+		return json.Marshal(&src.SpriteOrientationBillboard)
 	}
 
-	if src.SpriteOrientationOneOf2 != nil {
-		return json.Marshal(&src.SpriteOrientationOneOf2)
+	if src.SpriteOrientationFree != nil {
+		return json.Marshal(&src.SpriteOrientationFree)
 	}
 
-	if src.SpriteOrientationOneOf3 != nil {
-		return json.Marshal(&src.SpriteOrientationOneOf3)
+	if src.SpriteOrientationHybrid != nil {
+		return json.Marshal(&src.SpriteOrientationHybrid)
 	}
 
-	if src.SpriteOrientationOneOf4 != nil {
-		return json.Marshal(&src.SpriteOrientationOneOf4)
+	if src.SpriteOrientationLegacy != nil {
+		return json.Marshal(&src.SpriteOrientationLegacy)
 	}
 
-	if src.SpriteOrientationOneOf5 != nil {
-		return json.Marshal(&src.SpriteOrientationOneOf5)
+	if src.SpriteOrientationMesh != nil {
+		return json.Marshal(&src.SpriteOrientationMesh)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -229,28 +229,28 @@ func (obj *SpriteOrientation) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
-	if obj.SpriteOrientationOneOf != nil {
-		return obj.SpriteOrientationOneOf
+	if obj.SpriteOrientationAutoFlip != nil {
+		return obj.SpriteOrientationAutoFlip
 	}
 
-	if obj.SpriteOrientationOneOf1 != nil {
-		return obj.SpriteOrientationOneOf1
+	if obj.SpriteOrientationBillboard != nil {
+		return obj.SpriteOrientationBillboard
 	}
 
-	if obj.SpriteOrientationOneOf2 != nil {
-		return obj.SpriteOrientationOneOf2
+	if obj.SpriteOrientationFree != nil {
+		return obj.SpriteOrientationFree
 	}
 
-	if obj.SpriteOrientationOneOf3 != nil {
-		return obj.SpriteOrientationOneOf3
+	if obj.SpriteOrientationHybrid != nil {
+		return obj.SpriteOrientationHybrid
 	}
 
-	if obj.SpriteOrientationOneOf4 != nil {
-		return obj.SpriteOrientationOneOf4
+	if obj.SpriteOrientationLegacy != nil {
+		return obj.SpriteOrientationLegacy
 	}
 
-	if obj.SpriteOrientationOneOf5 != nil {
-		return obj.SpriteOrientationOneOf5
+	if obj.SpriteOrientationMesh != nil {
+		return obj.SpriteOrientationMesh
 	}
 
 	// all schemas are nil
@@ -259,28 +259,28 @@ func (obj *SpriteOrientation) GetActualInstance() interface{} {
 
 // Get the actual instance value
 func (obj SpriteOrientation) GetActualInstanceValue() interface{} {
-	if obj.SpriteOrientationOneOf != nil {
-		return *obj.SpriteOrientationOneOf
+	if obj.SpriteOrientationAutoFlip != nil {
+		return *obj.SpriteOrientationAutoFlip
 	}
 
-	if obj.SpriteOrientationOneOf1 != nil {
-		return *obj.SpriteOrientationOneOf1
+	if obj.SpriteOrientationBillboard != nil {
+		return *obj.SpriteOrientationBillboard
 	}
 
-	if obj.SpriteOrientationOneOf2 != nil {
-		return *obj.SpriteOrientationOneOf2
+	if obj.SpriteOrientationFree != nil {
+		return *obj.SpriteOrientationFree
 	}
 
-	if obj.SpriteOrientationOneOf3 != nil {
-		return *obj.SpriteOrientationOneOf3
+	if obj.SpriteOrientationHybrid != nil {
+		return *obj.SpriteOrientationHybrid
 	}
 
-	if obj.SpriteOrientationOneOf4 != nil {
-		return *obj.SpriteOrientationOneOf4
+	if obj.SpriteOrientationLegacy != nil {
+		return *obj.SpriteOrientationLegacy
 	}
 
-	if obj.SpriteOrientationOneOf5 != nil {
-		return *obj.SpriteOrientationOneOf5
+	if obj.SpriteOrientationMesh != nil {
+		return *obj.SpriteOrientationMesh
 	}
 
 	// all schemas are nil

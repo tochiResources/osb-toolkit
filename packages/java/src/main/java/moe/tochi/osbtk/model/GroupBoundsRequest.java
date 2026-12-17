@@ -301,7 +301,7 @@ public class GroupBoundsRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GroupBoundsRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GroupBoundsRequest.class) {
          return null; // this class only serializes 'GroupBoundsRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

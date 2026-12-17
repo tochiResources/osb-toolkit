@@ -47,7 +47,7 @@ func (c *animationBase) FrameAt(ctx context.Context, options osbClient.SpriteTim
 // ctx: The request context.
 //
 // returns: The animation sprite's initial state and animation metadata
-func (c *animationBase) Info(ctx context.Context) (*osb.SpriteInfo, *http.Response, error) {
+func (c *animationBase) Info(ctx context.Context) (*osb.AnimationInfo, *http.Response, error) {
 	body := osb.NewHandleRequest(c.layer, c.sprite)
 	return c.api.Info(ctx).HandleRequest(*body).Execute()
 }
@@ -64,6 +64,17 @@ func (c *animationBase) LoopDuration(ctx context.Context) (float64, *http.Respon
 		return 0, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// StateAt: Sample the animation sprite's state at a time.
+//
+// ctx: The request context.
+// options: A sprite handle pair plus a sample time.
+//
+// returns: The sampled animation sprite state
+func (c *animationBase) StateAt(ctx context.Context, options osbClient.SpriteTimeOptions) (*osb.AnimationState, *http.Response, error) {
+	body := osb.NewSpriteTimeRequest(c.layer, c.sprite, options.Time)
+	return c.api.StateAt(ctx).SpriteTimeRequest(*body).Execute()
 }
 
 // TexturePathAt: Return the frame-numbered texture path active at the requested time.

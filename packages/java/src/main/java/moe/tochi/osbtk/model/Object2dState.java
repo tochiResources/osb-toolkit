@@ -49,63 +49,64 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A sampled 2D object state.
+ * Sampled state of a 2D object.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Object2dState {
   public static final String SERIALIZED_NAME_ANCHOR = "anchor";
   @SerializedName(SERIALIZED_NAME_ANCHOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Vector2 anchor;
 
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Color4 color;
+
+  public static final String SERIALIZED_NAME_DOF_DISABLED = "dofDisabled";
+  @SerializedName(SERIALIZED_NAME_DOF_DISABLED)
+  @javax.annotation.Nullable
+  private Boolean dofDisabled;
+
+  public static final String SERIALIZED_NAME_DOF_LEVEL = "dofLevel";
+  @SerializedName(SERIALIZED_NAME_DOF_LEVEL)
+  @javax.annotation.Nullable
+  private Integer dofLevel;
+
+  public static final String SERIALIZED_NAME_LOD_DISABLED = "lodDisabled";
+  @SerializedName(SERIALIZED_NAME_LOD_DISABLED)
+  @javax.annotation.Nullable
+  private Boolean lodDisabled;
+
+  public static final String SERIALIZED_NAME_LOD_LEVEL = "lodLevel";
+  @SerializedName(SERIALIZED_NAME_LOD_LEVEL)
+  @javax.annotation.Nullable
+  private Integer lodLevel;
 
   public static final String SERIALIZED_NAME_OPACITY = "opacity";
   @SerializedName(SERIALIZED_NAME_OPACITY)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double opacity;
 
   public static final String SERIALIZED_NAME_POSITION = "position";
   @SerializedName(SERIALIZED_NAME_POSITION)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Vector2 position;
 
   public static final String SERIALIZED_NAME_ROTATION = "rotation";
   @SerializedName(SERIALIZED_NAME_ROTATION)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double rotation;
 
   public static final String SERIALIZED_NAME_SCALE = "scale";
   @SerializedName(SERIALIZED_NAME_SCALE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Vector2 scale;
 
   public Object2dState() {
   }
 
-  /**
-   * Creates a new {@code Object2dState} with its required fields populated.
-   *
-   * @param anchor the anchor value
-   * @param color the color value
-   * @param opacity the opacity value
-   * @param position the position value
-   * @param rotation the rotation value
-   * @param scale the scale value
-   */
-  public Object2dState(Vector2 anchor, Color4 color, Double opacity, Vector2 position, Double rotation, Vector2 scale) {
-    this.anchor = java.util.Objects.requireNonNull(anchor, "anchor");
-    this.color = java.util.Objects.requireNonNull(color, "color");
-    this.opacity = java.util.Objects.requireNonNull(opacity, "opacity");
-    this.position = java.util.Objects.requireNonNull(position, "position");
-    this.rotation = java.util.Objects.requireNonNull(rotation, "rotation");
-    this.scale = java.util.Objects.requireNonNull(scale, "scale");
-  }
-
-  public Object2dState anchor(@javax.annotation.Nonnull Vector2 anchor) {
+  public Object2dState anchor(@javax.annotation.Nullable Vector2 anchor) {
     this.anchor = anchor;
     return this;
   }
@@ -114,17 +115,17 @@ public class Object2dState {
    * Sampled anchor offset.
    * @return anchor
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Vector2 getAnchor() {
     return anchor;
   }
 
-  public void setAnchor(@javax.annotation.Nonnull Vector2 anchor) {
+  public void setAnchor(@javax.annotation.Nullable Vector2 anchor) {
     this.anchor = anchor;
   }
 
 
-  public Object2dState color(@javax.annotation.Nonnull Color4 color) {
+  public Object2dState color(@javax.annotation.Nullable Color4 color) {
     this.color = color;
     return this;
   }
@@ -133,17 +134,95 @@ public class Object2dState {
    * Sampled tint.
    * @return color
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Color4 getColor() {
     return color;
   }
 
-  public void setColor(@javax.annotation.Nonnull Color4 color) {
+  public void setColor(@javax.annotation.Nullable Color4 color) {
     this.color = color;
   }
 
 
-  public Object2dState opacity(@javax.annotation.Nonnull Double opacity) {
+  public Object2dState dofDisabled(@javax.annotation.Nullable Boolean dofDisabled) {
+    this.dofDisabled = dofDisabled;
+    return this;
+  }
+
+  /**
+   * Whether depth-of-field processing is disabled.
+   * @return dofDisabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getDofDisabled() {
+    return dofDisabled;
+  }
+
+  public void setDofDisabled(@javax.annotation.Nullable Boolean dofDisabled) {
+    this.dofDisabled = dofDisabled;
+  }
+
+
+  public Object2dState dofLevel(@javax.annotation.Nullable Integer dofLevel) {
+    this.dofLevel = dofLevel;
+    return this;
+  }
+
+  /**
+   * The active depth-of-field level.
+   * minimum: 0
+   * @return dofLevel
+   */
+  @javax.annotation.Nullable
+  public Integer getDofLevel() {
+    return dofLevel;
+  }
+
+  public void setDofLevel(@javax.annotation.Nullable Integer dofLevel) {
+    this.dofLevel = dofLevel;
+  }
+
+
+  public Object2dState lodDisabled(@javax.annotation.Nullable Boolean lodDisabled) {
+    this.lodDisabled = lodDisabled;
+    return this;
+  }
+
+  /**
+   * Whether level-of-detail processing is disabled.
+   * @return lodDisabled
+   */
+  @javax.annotation.Nullable
+  public Boolean getLodDisabled() {
+    return lodDisabled;
+  }
+
+  public void setLodDisabled(@javax.annotation.Nullable Boolean lodDisabled) {
+    this.lodDisabled = lodDisabled;
+  }
+
+
+  public Object2dState lodLevel(@javax.annotation.Nullable Integer lodLevel) {
+    this.lodLevel = lodLevel;
+    return this;
+  }
+
+  /**
+   * The active level-of-detail level.
+   * minimum: 0
+   * @return lodLevel
+   */
+  @javax.annotation.Nullable
+  public Integer getLodLevel() {
+    return lodLevel;
+  }
+
+  public void setLodLevel(@javax.annotation.Nullable Integer lodLevel) {
+    this.lodLevel = lodLevel;
+  }
+
+
+  public Object2dState opacity(@javax.annotation.Nullable Double opacity) {
     this.opacity = opacity;
     return this;
   }
@@ -152,17 +231,17 @@ public class Object2dState {
    * Sampled opacity.
    * @return opacity
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getOpacity() {
     return opacity;
   }
 
-  public void setOpacity(@javax.annotation.Nonnull Double opacity) {
+  public void setOpacity(@javax.annotation.Nullable Double opacity) {
     this.opacity = opacity;
   }
 
 
-  public Object2dState position(@javax.annotation.Nonnull Vector2 position) {
+  public Object2dState position(@javax.annotation.Nullable Vector2 position) {
     this.position = position;
     return this;
   }
@@ -171,17 +250,17 @@ public class Object2dState {
    * Sampled translation.
    * @return position
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Vector2 getPosition() {
     return position;
   }
 
-  public void setPosition(@javax.annotation.Nonnull Vector2 position) {
+  public void setPosition(@javax.annotation.Nullable Vector2 position) {
     this.position = position;
   }
 
 
-  public Object2dState rotation(@javax.annotation.Nonnull Double rotation) {
+  public Object2dState rotation(@javax.annotation.Nullable Double rotation) {
     this.rotation = rotation;
     return this;
   }
@@ -190,17 +269,17 @@ public class Object2dState {
    * Sampled rotation in radians.
    * @return rotation
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getRotation() {
     return rotation;
   }
 
-  public void setRotation(@javax.annotation.Nonnull Double rotation) {
+  public void setRotation(@javax.annotation.Nullable Double rotation) {
     this.rotation = rotation;
   }
 
 
-  public Object2dState scale(@javax.annotation.Nonnull Vector2 scale) {
+  public Object2dState scale(@javax.annotation.Nullable Vector2 scale) {
     this.scale = scale;
     return this;
   }
@@ -209,12 +288,12 @@ public class Object2dState {
    * Sampled per-axis scale.
    * @return scale
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Vector2 getScale() {
     return scale;
   }
 
-  public void setScale(@javax.annotation.Nonnull Vector2 scale) {
+  public void setScale(@javax.annotation.Nullable Vector2 scale) {
     this.scale = scale;
   }
 
@@ -231,6 +310,10 @@ public class Object2dState {
     Object2dState object2dState = (Object2dState) o;
     return Objects.equals(this.anchor, object2dState.anchor) &&
         Objects.equals(this.color, object2dState.color) &&
+        Objects.equals(this.dofDisabled, object2dState.dofDisabled) &&
+        Objects.equals(this.dofLevel, object2dState.dofLevel) &&
+        Objects.equals(this.lodDisabled, object2dState.lodDisabled) &&
+        Objects.equals(this.lodLevel, object2dState.lodLevel) &&
         Objects.equals(this.opacity, object2dState.opacity) &&
         Objects.equals(this.position, object2dState.position) &&
         Objects.equals(this.rotation, object2dState.rotation) &&
@@ -239,7 +322,7 @@ public class Object2dState {
 
   @Override
   public int hashCode() {
-    return Objects.hash(anchor, color, opacity, position, rotation, scale);
+    return Objects.hash(anchor, color, dofDisabled, dofLevel, lodDisabled, lodLevel, opacity, position, rotation, scale);
   }
 
   @Override
@@ -248,6 +331,10 @@ public class Object2dState {
     sb.append("class Object2dState {\n");
     sb.append("    anchor: ").append(toIndentedString(anchor)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    dofDisabled: ").append(toIndentedString(dofDisabled)).append("\n");
+    sb.append("    dofLevel: ").append(toIndentedString(dofLevel)).append("\n");
+    sb.append("    lodDisabled: ").append(toIndentedString(lodDisabled)).append("\n");
+    sb.append("    lodLevel: ").append(toIndentedString(lodLevel)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
@@ -270,10 +357,10 @@ public class Object2dState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("anchor", "color", "opacity", "position", "rotation", "scale"));
+    openapiFields = new HashSet<String>(Arrays.asList("anchor", "color", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "scale"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("anchor", "color", "opacity", "position", "rotation", "scale"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -296,29 +383,30 @@ public class Object2dState {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Object2dState` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Object2dState.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `anchor`
-      Vector2.validateJsonElement(jsonObj.get("anchor"));
-      // validate the required field `color`
-      Color4.validateJsonElement(jsonObj.get("color"));
-      // validate the required field `position`
-      Vector2.validateJsonElement(jsonObj.get("position"));
-      // validate the required field `scale`
-      Vector2.validateJsonElement(jsonObj.get("scale"));
+      // validate the optional field `anchor`
+      if (jsonObj.get("anchor") != null && !jsonObj.get("anchor").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("anchor"));
+      }
+      // validate the optional field `color`
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        Color4.validateJsonElement(jsonObj.get("color"));
+      }
+      // validate the optional field `position`
+      if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("position"));
+      }
+      // validate the optional field `scale`
+      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
+        Vector2.validateJsonElement(jsonObj.get("scale"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Object2dState.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Object2dState.class) {
          return null; // this class only serializes 'Object2dState' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

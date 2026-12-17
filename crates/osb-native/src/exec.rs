@@ -41,8 +41,12 @@ pub fn exec(request: &str) -> String {
         Ok(context) => osb_core::io::with_filesystem(context),
         Err(error) => return error_json(&error),
     };
-    match value.get("op").and_then(Value::as_str).unwrap_or("") {
-        "Core.version" => to_json(&VersionResult {
+    let operation = value.get("op").and_then(Value::as_str).unwrap_or("");
+    if let Some(result) = crate::runtime_object_ops::dispatch(operation, &value) {
+        return result;
+    }
+    match operation {
+        "Engine.version" => to_json(&VersionResult {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
         "StoryboardField.getSizeCompact" => {
@@ -83,26 +87,18 @@ pub fn exec(request: &str) -> String {
         "OsuPlayfield.getHitobjectStackingOffset" => to_json(&ScalarResult {
             value: osb_runtime::common::OsuPlayfield::HITOBJECT_STACKING_OFFSET,
         }),
-        "Scene2d.generate" => crate::scene2d::generate_scene2d(&value),
         "Scene2d.createNode" => crate::scene2d::create_node(&value),
         "Scene2d.createSprite" => crate::scene_ops::scene2d_create_sprite(&value),
         "Scene2d.createLine" => crate::scene_ops::scene2d_create_line(&value),
         "Scene2d.createTriangle" => crate::scene_ops::scene2d_create_triangle(&value),
         "Scene2d.createMesh" => crate::scene_ops::scene2d_create_mesh(&value),
-        "Scene2d.addChild" => crate::scene2d::add_child(&value),
-        "Scene2d.addChildren" => crate::scene2d::add_children(&value),
-        "Scene2d.timeRange" => crate::scene2d::time_range(&value),
         "Scene2d.addTimeline" => crate::world_ops::scene2d_add_timeline(&value),
-        "Scene3d.generate" => crate::scene3d::generate_scene3d(&value),
         "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
         "Scene3d.createSprite" => crate::scene_ops::scene3d_create_sprite(&value),
         "Scene3d.createLine" => crate::scene_ops::scene3d_create_line(&value),
         "Scene3d.createTriangle" => crate::scene_ops::scene3d_create_triangle(&value),
         "Scene3d.createMesh" => crate::scene_ops::scene3d_create_mesh(&value),
-        "Scene3d.addChild" => crate::scene3d::add_child(&value),
-        "Scene3d.addChildren" => crate::scene3d::add_children(&value),
         "Scene3d.addTimeline" => crate::world_ops::scene3d_add_timeline(&value),
-        "Scene3d.timeRange" => crate::scene3d::time_range(&value),
         "World.create" => crate::world_ops::world_create(&value),
         "World.addScene" => crate::world_ops::world_add_scene(&value),
         "World.addCamera" => crate::world_ops::world_add_camera(&value),
@@ -126,34 +122,15 @@ pub fn exec(request: &str) -> String {
         "Object3d.addChild" => crate::scene_ops::object3d_add_child(&value),
         "Object3d.addChildren" => crate::scene_ops::object3d_add_children(&value),
         "Object3d.stateAt" => crate::scene_ops::object3d_state_at(&value),
-        "Object3d.rotationFlip" => crate::scene_ops::object3d_rotation_flip(&value),
-        "Object3d.parseObj" => crate::object3d_ops::parse_obj_op(&value),
-        "Object3d.parseStl" => crate::object3d_ops::parse_stl_op(&value),
-        "Object3d.parseGltf" => crate::object3d_ops::parse_gltf_op(&value),
+        "Parsing.parseObj" => crate::object3d_ops::parse_obj_op(&value),
+        "Parsing.parseStl" => crate::object3d_ops::parse_stl_op(&value),
+        "Parsing.parseGltf" => crate::object3d_ops::parse_gltf_op(&value),
         "Object2d.addChild" => crate::scene_ops::object2d_add_child(&value),
         "Object2d.addChildren" => crate::scene_ops::object2d_add_children(&value),
         "Object2d.stateAt" => crate::scene_ops::object2d_state_at(&value),
-        "Node3d.create" => crate::scene_ops::node3d_create(&value),
-        "Node3d.addChild" => crate::scene_ops::node3d_add_child(&value),
-        "Node3d.addChildren" => crate::scene_ops::node3d_add_children(&value),
-        "Node3d.timeRange" => crate::scene_ops::node3d_time_range(&value),
-        "Node2d.create" => crate::scene_ops::node2d_create(&value),
-        "Node2d.addChild" => crate::scene_ops::node2d_add_child(&value),
-        "Node2d.addChildren" => crate::scene_ops::node2d_add_children(&value),
-        "Node2d.timeRange" => crate::scene_ops::node2d_time_range(&value),
-        "Line2d.create" => crate::scene_ops::line2d_create(&value),
-        "Triangle2d.create" => crate::scene_ops::triangle2d_create(&value),
-        "Mesh2d.create" => crate::scene_ops::mesh2d_create(&value),
-        "Line3d.create" => crate::scene_ops::line3d_create(&value),
-        "Line3d.createEx" => crate::scene_ops::line3d_ex_create(&value),
-        "Triangle3d.create" => crate::scene_ops::triangle3d_create(&value),
-        "Mesh3d.create" => crate::scene_ops::mesh3d_create(&value),
-        "Camera3d.create" => crate::scene_ops::camera3d_create(&value),
         "Camera3d.stateAt" => crate::scene_ops::camera3d_state_at(&value),
         "Camera3d.toScreenSpace" => crate::scene_ops::camera3d_to_screen_space(&value),
         "Camera3d.linearizeZ" => crate::scene_ops::camera3d_linearize_z(&value),
-        "Camera3d.opacityAt" => crate::scene_ops::camera3d_opacity_at(&value),
-        "Camera2d.create" => crate::scene_ops::camera2d_create(&value),
         "Camera2d.stateAt" => crate::scene_ops::camera2d_state_at(&value),
         "Subdivision.sprite" => crate::object3d_ops::subdivision_sprite(&value),
         "Orientation.resolve" => crate::object3d_ops::orientation_resolve(&value),
@@ -205,8 +182,8 @@ pub fn exec(request: &str) -> String {
         "IO.rename" => io_rename_op(&value),
         "IO.removeFile" => io_remove_file_op(&value),
         "IO.removeDirAll" => io_remove_dir_all_op(&value),
-        "Core.applyEasing" => crate::json::apply_easing(&value),
-        "Core.easingValue" => easing_value(&value),
+        "Easing.applyEasing" => crate::json::apply_easing(&value),
+        "Easing.easingValue" => easing_value(&value),
         op if op.starts_with(MATH_OPERATION_PREFIX) => crate::math_ops::math_op(op, &value),
         "Curve.length" => curve_length_op(&value),
         "Curve.flatten" => curve_flatten_op(&value),
@@ -256,8 +233,6 @@ pub fn exec(request: &str) -> String {
         "Media.encodeVideo" => encode_video_op(&value),
         "Media.extractAudio" => extract_audio_op(&value),
         "Media.exportStoryboard" => export_storyboard_op(&value),
-        "Core.getOriginVector" => get_origin_vector_op(&value),
-        "Core.inScreenBounds" => in_screen_bounds_op(&value),
         "Helpers.keyframes" => crate::helpers::storyboarding3d_helper(&value),
         "Helpers.commands" => crate::helpers::storyboard_helper(&value),
         "Helpers.call" => crate::helpers::helper(&value),
@@ -268,7 +243,10 @@ pub fn exec(request: &str) -> String {
         "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
         "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
         op if crate::helpers::is_typed_helper_op(op) => crate::helpers::typed_helper_op(op, &value),
-        other => error_json(&format!("unknown op: {other}")),
+        other => match crate::runtime_object_ops::dispatch(other, &value) {
+            Some(result) => result,
+            None => error_json(&format!("unknown op: {other}")),
+        },
     }
 }
 
@@ -1268,6 +1246,7 @@ fn export_storyboard_op(value: &Value) -> String {
     }
 }
 
+#[allow(dead_code)]
 fn get_origin_vector_op(value: &Value) -> String {
     let request: GetOriginVectorRequest = match parse_request(value) {
         Ok(request) => request,
@@ -1278,6 +1257,7 @@ fn get_origin_vector_op(value: &Value) -> String {
     to_json(&vector)
 }
 
+#[allow(dead_code)]
 fn in_screen_bounds_op(value: &Value) -> String {
     let request: InScreenBoundsRequest = match parse_request(value) {
         Ok(request) => request,
@@ -1298,7 +1278,7 @@ mod tests {
 
     #[test]
     fn reports_the_version() {
-        let value: Value = serde_json::from_str(&exec(r#"{"op":"Core.version"}"#)).unwrap();
+        let value: Value = serde_json::from_str(&exec(r#"{"op":"Engine.version"}"#)).unwrap();
         assert_eq!(value["version"], env!("CARGO_PKG_VERSION"));
     }
 
@@ -1520,8 +1500,8 @@ mod tests {
         let sprite = sprite.clone();
 
         let request = serde_json::json!({
-            "op": "Node3d.addChild",
-            "node": { "kind": "group", "name": "root" },
+            "op": "Object3d.addChild",
+            "object": { "kind": "group", "name": "root" },
             "child": sprite
         })
         .to_string();
@@ -1553,7 +1533,7 @@ mod tests {
     #[test]
     fn parses_meshes_and_lays_out_text() {
         let request = serde_json::json!({
-            "op": "Object3d.parseObj",
+            "op": "Parsing.parseObj",
             "text": "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n",
             "parseOptions": { "spritePath": "sb/tri.png", "bitmapSize": [64, 64] }
         })
@@ -1953,7 +1933,7 @@ mod tests {
     fn supports_g8_3d_rotation_sorting_lineex_and_camera_helpers() {
         let line = exec(
             &serde_json::json!({
-                "op": "Line3d.createEx",
+                "op": "Generator.createLine3dEx",
                 "texturePath": "sb/body.png",
                 "edgeSprite": "sb/edge.png",
                 "capSprite": "sb/cap.png",
@@ -1981,7 +1961,7 @@ mod tests {
                         { "time": 0.0, "value": 0.0 },
                         { "time": 1000.0, "value": 1.0 }
                     ],
-                    "rotationQuaternion": [
+                    "orientation": [
                         { "time": 0.0, "value": [0.0, 0.0, 0.0, 1.0] }
                     ],
                     "sorter": "byIndex",
@@ -1998,7 +1978,7 @@ mod tests {
 
         let flipped = exec(
             &serde_json::json!({
-                "op": "Object3d.rotationFlip",
+                "op": "Mesh3d.rotationFlip",
                 "state": state,
                 "flip": true
             })
@@ -2007,15 +1987,16 @@ mod tests {
         let flipped: Value = serde_json::from_str(&flipped).unwrap();
         assert!((flipped["rotationXyz"]["x"].as_f64().unwrap() + 0.5).abs() < 1e-6);
 
+        let camera_input = serde_json::json!({
+            "position": [{ "time": 0.0, "value": [0.0, 0.0, 5.0] }],
+            "nearClip": [{ "time": 0.0, "value": 1.0 }],
+            "farClip": [{ "time": 0.0, "value": 10.0 }]
+        });
         let camera = exec(
             &serde_json::json!({
                 "op": "Camera3d.stateAt",
                 "time": 0.0,
-                "camera": {
-                    "position": [{ "time": 0.0, "value": [0.0, 0.0, 5.0] }],
-                    "nearClip": [{ "time": 0.0, "value": 1.0 }],
-                    "farClip": [{ "time": 0.0, "value": 10.0 }]
-                }
+                "camera": camera_input
             })
             .to_string(),
         );
@@ -2048,8 +2029,8 @@ mod tests {
         let opacity = exec(
             &serde_json::json!({
                 "op": "Camera3d.opacityAt",
-                "camera": camera,
-                "distance": 5.0
+                "camera": camera_input,
+                "time": 0.0
             })
             .to_string(),
         );

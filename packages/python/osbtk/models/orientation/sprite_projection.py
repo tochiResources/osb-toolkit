@@ -17,30 +17,30 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from osbtk.models.orientation.sprite_projection_one_of import SpriteProjectionOneOf
-from osbtk.models.orientation.sprite_projection_one_of1 import SpriteProjectionOneOf1
-from osbtk.models.orientation.sprite_projection_one_of2 import SpriteProjectionOneOf2
-from osbtk.models.orientation.sprite_projection_one_of3 import SpriteProjectionOneOf3
+from osbtk.models.orientation.sprite_projection_adaptive import SpriteProjectionAdaptive
+from osbtk.models.orientation.sprite_projection_affine import SpriteProjectionAffine
+from osbtk.models.orientation.sprite_projection_grid import SpriteProjectionGrid
+from osbtk.models.orientation.sprite_projection_strips import SpriteProjectionStrips
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SPRITEPROJECTION_ONE_OF_SCHEMAS = ["SpriteProjectionOneOf", "SpriteProjectionOneOf1", "SpriteProjectionOneOf2", "SpriteProjectionOneOf3"]
+SPRITEPROJECTION_ONE_OF_SCHEMAS = ["SpriteProjectionAdaptive", "SpriteProjectionAffine", "SpriteProjectionGrid", "SpriteProjectionStrips"]
 
 class SpriteProjection(BaseModel):
     """
     A sprite subdivision strategy.
     """
-    # data type: SpriteProjectionOneOf
-    oneof_schema_1_validator: Optional[SpriteProjectionOneOf] = None
-    # data type: SpriteProjectionOneOf1
-    oneof_schema_2_validator: Optional[SpriteProjectionOneOf1] = None
-    # data type: SpriteProjectionOneOf2
-    oneof_schema_3_validator: Optional[SpriteProjectionOneOf2] = None
-    # data type: SpriteProjectionOneOf3
-    oneof_schema_4_validator: Optional[SpriteProjectionOneOf3] = None
-    actual_instance: Optional[Union[SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3]] = None
-    one_of_schemas: Set[str] = { "SpriteProjectionOneOf", "SpriteProjectionOneOf1", "SpriteProjectionOneOf2", "SpriteProjectionOneOf3" }
+    # data type: SpriteProjectionAffine
+    oneof_schema_1_validator: Optional[SpriteProjectionAffine] = None
+    # data type: SpriteProjectionStrips
+    oneof_schema_2_validator: Optional[SpriteProjectionStrips] = None
+    # data type: SpriteProjectionGrid
+    oneof_schema_3_validator: Optional[SpriteProjectionGrid] = None
+    # data type: SpriteProjectionAdaptive
+    oneof_schema_4_validator: Optional[SpriteProjectionAdaptive] = None
+    actual_instance: Optional[Union[SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips]] = None
+    one_of_schemas: Set[str] = { "SpriteProjectionAdaptive", "SpriteProjectionAffine", "SpriteProjectionGrid", "SpriteProjectionStrips" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -63,32 +63,32 @@ class SpriteProjection(BaseModel):
         instance = SpriteProjection.model_construct()
         error_messages = []
         match = 0
-        # validate data type: SpriteProjectionOneOf
-        if not isinstance(v, SpriteProjectionOneOf):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionOneOf`")
+        # validate data type: SpriteProjectionAffine
+        if not isinstance(v, SpriteProjectionAffine):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionAffine`")
         else:
             match += 1
-        # validate data type: SpriteProjectionOneOf1
-        if not isinstance(v, SpriteProjectionOneOf1):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionOneOf1`")
+        # validate data type: SpriteProjectionStrips
+        if not isinstance(v, SpriteProjectionStrips):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionStrips`")
         else:
             match += 1
-        # validate data type: SpriteProjectionOneOf2
-        if not isinstance(v, SpriteProjectionOneOf2):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionOneOf2`")
+        # validate data type: SpriteProjectionGrid
+        if not isinstance(v, SpriteProjectionGrid):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionGrid`")
         else:
             match += 1
-        # validate data type: SpriteProjectionOneOf3
-        if not isinstance(v, SpriteProjectionOneOf3):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionOneOf3`")
+        # validate data type: SpriteProjectionAdaptive
+        if not isinstance(v, SpriteProjectionAdaptive):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteProjectionAdaptive`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SpriteProjection with oneOf schemas: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SpriteProjection with oneOf schemas: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SpriteProjection with oneOf schemas: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SpriteProjection with oneOf schemas: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -103,37 +103,37 @@ class SpriteProjection(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into SpriteProjectionOneOf
+        # deserialize data into SpriteProjectionAffine
         try:
-            instance.actual_instance = SpriteProjectionOneOf.from_json(json_str)
+            instance.actual_instance = SpriteProjectionAffine.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteProjectionOneOf1
+        # deserialize data into SpriteProjectionStrips
         try:
-            instance.actual_instance = SpriteProjectionOneOf1.from_json(json_str)
+            instance.actual_instance = SpriteProjectionStrips.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteProjectionOneOf2
+        # deserialize data into SpriteProjectionGrid
         try:
-            instance.actual_instance = SpriteProjectionOneOf2.from_json(json_str)
+            instance.actual_instance = SpriteProjectionGrid.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteProjectionOneOf3
+        # deserialize data into SpriteProjectionAdaptive
         try:
-            instance.actual_instance = SpriteProjectionOneOf3.from_json(json_str)
+            instance.actual_instance = SpriteProjectionAdaptive.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SpriteProjection with oneOf schemas: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SpriteProjection with oneOf schemas: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SpriteProjection with oneOf schemas: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SpriteProjection with oneOf schemas: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -147,7 +147,7 @@ class SpriteProjection(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

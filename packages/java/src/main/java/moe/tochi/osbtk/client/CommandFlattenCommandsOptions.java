@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.FlattenMode;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Collapse commands to a single constant span using the chosen flatten mode.

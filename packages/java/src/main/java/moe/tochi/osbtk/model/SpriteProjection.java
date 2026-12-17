@@ -21,10 +21,10 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SpriteProjectionOneOf;
-import moe.tochi.osbtk.model.SpriteProjectionOneOf1;
-import moe.tochi.osbtk.model.SpriteProjectionOneOf2;
-import moe.tochi.osbtk.model.SpriteProjectionOneOf3;
+import moe.tochi.osbtk.model.SpriteProjectionAdaptive;
+import moe.tochi.osbtk.model.SpriteProjectionAffine;
+import moe.tochi.osbtk.model.SpriteProjectionGrid;
+import moe.tochi.osbtk.model.SpriteProjectionStrips;
 
 
 
@@ -69,14 +69,14 @@ public class SpriteProjection extends AbstractOpenApiSchema {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!SpriteProjection.class.isAssignableFrom(type.getRawType())) {
+            if (type.getRawType() != SpriteProjection.class) {
                 return null; // this class only serializes 'SpriteProjection' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<SpriteProjectionOneOf> adapterSpriteProjectionOneOf = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionOneOf.class));
-            final TypeAdapter<SpriteProjectionOneOf1> adapterSpriteProjectionOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionOneOf1.class));
-            final TypeAdapter<SpriteProjectionOneOf2> adapterSpriteProjectionOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionOneOf2.class));
-            final TypeAdapter<SpriteProjectionOneOf3> adapterSpriteProjectionOneOf3 = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionOneOf3.class));
+            final TypeAdapter<SpriteProjectionAffine> adapterSpriteProjectionAffine = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionAffine.class));
+            final TypeAdapter<SpriteProjectionStrips> adapterSpriteProjectionStrips = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionStrips.class));
+            final TypeAdapter<SpriteProjectionGrid> adapterSpriteProjectionGrid = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionGrid.class));
+            final TypeAdapter<SpriteProjectionAdaptive> adapterSpriteProjectionAdaptive = gson.getDelegateAdapter(this, TypeToken.get(SpriteProjectionAdaptive.class));
 
             return (TypeAdapter<T>) new TypeAdapter<SpriteProjection>() {
                 @Override
@@ -86,31 +86,31 @@ public class SpriteProjection extends AbstractOpenApiSchema {
                         return;
                     }
 
-                    // check if the actual instance is of the type `SpriteProjectionOneOf`
-                    if (value.getActualInstance() instanceof SpriteProjectionOneOf) {
-                        JsonElement element = adapterSpriteProjectionOneOf.toJsonTree((SpriteProjectionOneOf)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteProjectionAffine`
+                    if (value.getActualInstance() instanceof SpriteProjectionAffine) {
+                        JsonElement element = adapterSpriteProjectionAffine.toJsonTree((SpriteProjectionAffine)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteProjectionOneOf1`
-                    if (value.getActualInstance() instanceof SpriteProjectionOneOf1) {
-                        JsonElement element = adapterSpriteProjectionOneOf1.toJsonTree((SpriteProjectionOneOf1)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteProjectionStrips`
+                    if (value.getActualInstance() instanceof SpriteProjectionStrips) {
+                        JsonElement element = adapterSpriteProjectionStrips.toJsonTree((SpriteProjectionStrips)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteProjectionOneOf2`
-                    if (value.getActualInstance() instanceof SpriteProjectionOneOf2) {
-                        JsonElement element = adapterSpriteProjectionOneOf2.toJsonTree((SpriteProjectionOneOf2)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteProjectionGrid`
+                    if (value.getActualInstance() instanceof SpriteProjectionGrid) {
+                        JsonElement element = adapterSpriteProjectionGrid.toJsonTree((SpriteProjectionGrid)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteProjectionOneOf3`
-                    if (value.getActualInstance() instanceof SpriteProjectionOneOf3) {
-                        JsonElement element = adapterSpriteProjectionOneOf3.toJsonTree((SpriteProjectionOneOf3)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteProjectionAdaptive`
+                    if (value.getActualInstance() instanceof SpriteProjectionAdaptive) {
+                        JsonElement element = adapterSpriteProjectionAdaptive.toJsonTree((SpriteProjectionAdaptive)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips");
                 }
 
                 @Override
@@ -122,53 +122,53 @@ public class SpriteProjection extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize SpriteProjectionOneOf
+                    // deserialize SpriteProjectionAffine
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteProjectionOneOf.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteProjectionOneOf;
+                        SpriteProjectionAffine.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteProjectionAffine;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionOneOf'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionAffine'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionOneOf'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionAffine failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionAffine'", e);
                     }
-                    // deserialize SpriteProjectionOneOf1
+                    // deserialize SpriteProjectionStrips
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteProjectionOneOf1.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteProjectionOneOf1;
+                        SpriteProjectionStrips.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteProjectionStrips;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionOneOf1'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionStrips'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf1 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionOneOf1'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionStrips failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionStrips'", e);
                     }
-                    // deserialize SpriteProjectionOneOf2
+                    // deserialize SpriteProjectionGrid
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteProjectionOneOf2.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteProjectionOneOf2;
+                        SpriteProjectionGrid.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteProjectionGrid;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionOneOf2'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionGrid'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf2 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionOneOf2'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionGrid failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionGrid'", e);
                     }
-                    // deserialize SpriteProjectionOneOf3
+                    // deserialize SpriteProjectionAdaptive
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteProjectionOneOf3.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteProjectionOneOf3;
+                        SpriteProjectionAdaptive.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteProjectionAdaptive;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionOneOf3'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteProjectionAdaptive'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf3 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionOneOf3'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionAdaptive failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteProjectionAdaptive'", e);
                     }
 
                     if (match == 1) {
@@ -196,10 +196,10 @@ public class SpriteProjection extends AbstractOpenApiSchema {
     }
 
     static {
-        schemas.put("SpriteProjectionOneOf", SpriteProjectionOneOf.class);
-        schemas.put("SpriteProjectionOneOf1", SpriteProjectionOneOf1.class);
-        schemas.put("SpriteProjectionOneOf2", SpriteProjectionOneOf2.class);
-        schemas.put("SpriteProjectionOneOf3", SpriteProjectionOneOf3.class);
+        schemas.put("SpriteProjectionAffine", SpriteProjectionAffine.class);
+        schemas.put("SpriteProjectionStrips", SpriteProjectionStrips.class);
+        schemas.put("SpriteProjectionGrid", SpriteProjectionGrid.class);
+        schemas.put("SpriteProjectionAdaptive", SpriteProjectionAdaptive.class);
     }
 
     @Override
@@ -210,40 +210,40 @@ public class SpriteProjection extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3
+     * SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (instance instanceof SpriteProjectionOneOf) {
+        if (instance instanceof SpriteProjectionAffine) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteProjectionOneOf1) {
+        if (instance instanceof SpriteProjectionStrips) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteProjectionOneOf2) {
+        if (instance instanceof SpriteProjectionGrid) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteProjectionOneOf3) {
+        if (instance instanceof SpriteProjectionAdaptive) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3");
+        throw new RuntimeException("Invalid instance type. Must be SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3
+     * SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips
      *
-     * @return The actual instance (SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3)
+     * @return The actual instance (SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -252,51 +252,51 @@ public class SpriteProjection extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `SpriteProjectionOneOf`. If the actual instance is not `SpriteProjectionOneOf`,
+     * Get the actual instance of `SpriteProjectionAffine`. If the actual instance is not `SpriteProjectionAffine`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteProjectionOneOf`
-     * @throws ClassCastException if the instance is not `SpriteProjectionOneOf`
+     * @return The actual instance of `SpriteProjectionAffine`
+     * @throws ClassCastException if the instance is not `SpriteProjectionAffine`
      */
     @SuppressWarnings("unchecked")
-    public SpriteProjectionOneOf getSpriteProjectionOneOf() throws ClassCastException {
-        return (SpriteProjectionOneOf)super.getActualInstance();
+    public SpriteProjectionAffine getSpriteProjectionAffine() throws ClassCastException {
+        return (SpriteProjectionAffine)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteProjectionOneOf1`. If the actual instance is not `SpriteProjectionOneOf1`,
+     * Get the actual instance of `SpriteProjectionStrips`. If the actual instance is not `SpriteProjectionStrips`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteProjectionOneOf1`
-     * @throws ClassCastException if the instance is not `SpriteProjectionOneOf1`
+     * @return The actual instance of `SpriteProjectionStrips`
+     * @throws ClassCastException if the instance is not `SpriteProjectionStrips`
      */
     @SuppressWarnings("unchecked")
-    public SpriteProjectionOneOf1 getSpriteProjectionOneOf1() throws ClassCastException {
-        return (SpriteProjectionOneOf1)super.getActualInstance();
+    public SpriteProjectionStrips getSpriteProjectionStrips() throws ClassCastException {
+        return (SpriteProjectionStrips)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteProjectionOneOf2`. If the actual instance is not `SpriteProjectionOneOf2`,
+     * Get the actual instance of `SpriteProjectionGrid`. If the actual instance is not `SpriteProjectionGrid`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteProjectionOneOf2`
-     * @throws ClassCastException if the instance is not `SpriteProjectionOneOf2`
+     * @return The actual instance of `SpriteProjectionGrid`
+     * @throws ClassCastException if the instance is not `SpriteProjectionGrid`
      */
     @SuppressWarnings("unchecked")
-    public SpriteProjectionOneOf2 getSpriteProjectionOneOf2() throws ClassCastException {
-        return (SpriteProjectionOneOf2)super.getActualInstance();
+    public SpriteProjectionGrid getSpriteProjectionGrid() throws ClassCastException {
+        return (SpriteProjectionGrid)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteProjectionOneOf3`. If the actual instance is not `SpriteProjectionOneOf3`,
+     * Get the actual instance of `SpriteProjectionAdaptive`. If the actual instance is not `SpriteProjectionAdaptive`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteProjectionOneOf3`
-     * @throws ClassCastException if the instance is not `SpriteProjectionOneOf3`
+     * @return The actual instance of `SpriteProjectionAdaptive`
+     * @throws ClassCastException if the instance is not `SpriteProjectionAdaptive`
      */
     @SuppressWarnings("unchecked")
-    public SpriteProjectionOneOf3 getSpriteProjectionOneOf3() throws ClassCastException {
-        return (SpriteProjectionOneOf3)super.getActualInstance();
+    public SpriteProjectionAdaptive getSpriteProjectionAdaptive() throws ClassCastException {
+        return (SpriteProjectionAdaptive)super.getActualInstance();
     }
 
     /**
@@ -309,40 +309,40 @@ public class SpriteProjection extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with SpriteProjectionOneOf
+        // validate the json string with SpriteProjectionAffine
         try {
-            SpriteProjectionOneOf.validateJsonElement(jsonElement);
+            SpriteProjectionAffine.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionAffine failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteProjectionOneOf1
+        // validate the json string with SpriteProjectionStrips
         try {
-            SpriteProjectionOneOf1.validateJsonElement(jsonElement);
+            SpriteProjectionStrips.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf1 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionStrips failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteProjectionOneOf2
+        // validate the json string with SpriteProjectionGrid
         try {
-            SpriteProjectionOneOf2.validateJsonElement(jsonElement);
+            SpriteProjectionGrid.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf2 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionGrid failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteProjectionOneOf3
+        // validate the json string with SpriteProjectionAdaptive
         try {
-            SpriteProjectionOneOf3.validateJsonElement(jsonElement);
+            SpriteProjectionAdaptive.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionOneOf3 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteProjectionAdaptive failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SpriteProjection with oneOf schemas: SpriteProjectionOneOf, SpriteProjectionOneOf1, SpriteProjectionOneOf2, SpriteProjectionOneOf3. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SpriteProjection with oneOf schemas: SpriteProjectionAdaptive, SpriteProjectionAffine, SpriteProjectionGrid, SpriteProjectionStrips. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

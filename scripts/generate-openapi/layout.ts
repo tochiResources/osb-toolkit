@@ -31,6 +31,7 @@ export const categories = [
   'procedural',
   'scene',
   'storyboard',
+  'storyboarding',
   'subdivision',
   'text',
   'timeline',
@@ -40,7 +41,7 @@ export type Category = (typeof categories)[number];
 
 /** Tags whose clean clients belong to the core surface. */
 export const coreTags = new Set([
-  'Core',
+  'Engine',
   'Curve',
   'Parsing',
   'Keyframe',
@@ -56,6 +57,8 @@ export const coreTags = new Set([
 
 const tagCategories: Record<string, Category> = {
   Animation: 'storyboard',
+  Animation2d: 'storyboard',
+  Animation3d: 'storyboard',
   Audio: 'audio',
   Beatmap: 'beatmap',
   Camera2d: 'scene',
@@ -63,7 +66,7 @@ const tagCategories: Record<string, Category> = {
   Color: 'color',
   Command: 'command',
   ControlPoint: 'beatmap',
-  Core: 'core',
+  Engine: 'core',
   Curve: 'curve',
   Diagnostics: 'diagnostics',
   Easing: 'easing',
@@ -75,36 +78,36 @@ const tagCategories: Record<string, Category> = {
   ImageGen: 'image',
   Keyframe: 'keyframe',
   Layer: 'storyboard',
-  Line2d: 'scene',
-  Line3d: 'scene',
+  Line2d: 'storyboard',
+  Line3d: 'storyboard',
   Loop: 'loops',
   Math: 'core',
   Media: 'media',
-  Mesh2d: 'scene',
-  Mesh3d: 'scene',
-  Node2d: 'scene',
-  Node3d: 'scene',
-  Object2d: 'scene',
-  Object3d: 'scene',
+  Mesh2d: 'storyboard',
+  Mesh3d: 'storyboard',
+  Node2d: 'storyboard',
+  Node3d: 'storyboard',
+  Object2d: 'storyboard',
+  Object3d: 'storyboard',
   Optimize: 'optimize',
   Orientation: 'orientation',
-  Origin: 'core',
-  OsuPlayfield: 'core',
+  Origin: 'storyboarding',
+  OsuPlayfield: 'storyboarding',
   Parsing: 'parsing',
   Procedural: 'procedural',
   Sample: 'storyboard',
   Scene2d: 'scene',
   Scene3d: 'scene',
   Sprite: 'storyboard',
-  Sprite2d: 'scene',
-  Sprite3d: 'scene',
-  StoryboardField: 'core',
+  Sprite2d: 'storyboard',
+  Sprite3d: 'storyboard',
+  StoryboardField: 'storyboarding',
   Subdivision: 'subdivision',
   Text: 'text',
   Timeline: 'timeline',
   TimelineContext: 'timeline',
-  Triangle2d: 'scene',
-  Triangle3d: 'scene',
+  Triangle2d: 'storyboard',
+  Triangle3d: 'storyboard',
   World: 'scene',
 };
 
@@ -118,9 +121,11 @@ export function tagCategory(tag: string): Category {
 }
 
 const modelRules: [RegExp, Category][] = [
+  // The stateless core storyboarding helpers (origins and playfield geometry).
+  [/^(?:Origin|OsuPlayfield|StoryboardField)/, 'storyboarding'],
   // Shared contract primitives/enums and generic wrappers.
   [
-    /^(?:Core|Helpers|StoryboardField|OsuPlayfield|Origin|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|Math|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Vector4Result|Matrix4|Matrix4Result|Quaternion|QuaternionResult|Box2|Box2Result|FilesystemContext|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest)/,
+    /^(?:Core|Engine|Helpers|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|Math|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Vector4Result|Matrix4|Matrix4Result|Quaternion|QuaternionResult|QuaternionState|Box2|Box2Result|FilesystemContext|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest|OptionalStringResult)/,
     'core',
   ],
   [/^(?:Color|RgbaColor|LinearGradient|ColorStop)/, 'color'],
@@ -163,7 +168,11 @@ const modelRules: [RegExp, Category][] = [
   ],
   [/^Timeline|^(?:TimeRange|OptionalTimeRange|TimeRequest|ActiveItemResult|Mapset)/, 'timeline'],
   [
-    /^(?:Scene|Object[23]d|Node[23]d|Camera[23]d|Sprite[23]d|Line[23]d|Triangle[23]d|Mesh[23]d|World|Bake|Baked|Transform|SorterType|DimensionKind|Node3dKind|Camera3dKind|MeshFace|SceneCameraValue|OptionalWorldResult|SceneCreateRequest|SceneGenerateRequest|SceneListResult)/,
+    /^(?:Object[23]d|Node[23]d|Sprite[23]d|Line[23]d|Triangle[23]d|Mesh[23]d|Animation[23]d|DOFSpriteInfo|DofSpriteInfo|LODSpriteInfo|LodSpriteInfo|ParentRequest|RuntimeObjectLookupRequest|OptionalObject[23]dResult|MeshFacesResult|MeshMaterialsResult|Node3dKind|SorterType|MeshFace|TransformTimeline[23]d|Transform2d|Transform3d)/,
+    'storyboard',
+  ],
+  [
+    /^(?:Scene|Camera[23]d|World|Bake|Baked|DimensionKind|Camera3dKind|SceneCameraValue|SceneCamera|SceneTarget|Scene2d|Scene3d|OptionalWorldResult|SceneCreateRequest|SceneGenerateRequest|SceneListResult)/,
     'scene',
   ],
   [/^Generator/, 'storyboard'],
@@ -173,6 +182,7 @@ const modelRules: [RegExp, Category][] = [
     'storyboard',
   ],
   [/^Sprite/, 'storyboard'],
+  [/^Animation(?:2d|3d)?/, 'storyboard'],
   [/^Sample/, 'storyboard'],
 ];
 

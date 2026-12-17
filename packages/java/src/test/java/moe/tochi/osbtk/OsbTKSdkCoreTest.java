@@ -103,7 +103,10 @@ class OsbTKSdkCoreTest {
 
     @Test
     void appliesEasing() throws Exception {
-        assertEquals(0.25, moe.tochi.osbtk.client.core.Core.applyEasing(Easing.IN_QUAD, 0.5), 1e-6);
+        assertEquals(
+                0.25,
+                moe.tochi.osbtk.client.core.Easing.applyEasing(Easing.IN_QUAD, 0.5),
+                1e-6);
     }
 
     @Test

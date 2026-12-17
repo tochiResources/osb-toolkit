@@ -171,7 +171,7 @@ public class WorldRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!WorldRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != WorldRequest.class) {
          return null; // this class only serializes 'WorldRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

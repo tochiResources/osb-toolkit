@@ -220,7 +220,7 @@ public class Scene3dAddChildrenRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Scene3dAddChildrenRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Scene3dAddChildrenRequest.class) {
          return null; // this class only serializes 'Scene3dAddChildrenRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

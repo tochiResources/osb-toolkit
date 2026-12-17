@@ -1,4 +1,4 @@
-> osbClient SDK type: `BeatmapValueOptions` ([`Beatmap`](../libraries/Beatmap.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> Handle-bound only ([`Beatmap`](../runtime/Beatmap.md)): the osbClient takes the bound handle directly, so no `<X>Options` type is generated.
 
 # BeatmapValueRequest
 ## Properties

@@ -1,8 +1,9 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { AnimationAPI } from '../../../../api/storyboard/AnimationAPI';
+import type { AnimationInfo } from '../../../../models/storyboard/AnimationInfo';
+import type { AnimationState } from '../../../../models/storyboard/AnimationState';
 import type { FrameIndexResult } from '../../../../models/api/media/FrameIndexResult';
-import type { SpriteInfo } from '../../../../models/storyboard/SpriteInfo';
 import type { SpriteAPI } from '../../../../api/storyboard/SpriteAPI';
 import { Sprite } from './Sprite';
 import type { SpriteTimeOptions } from '../../../options';
@@ -81,7 +82,7 @@ export abstract class Animation extends Sprite implements Disposable {
      *
      * @returns The animation sprite's initial state and animation metadata
      */
-    async info(): Promise<SpriteInfo> {
+    async info(): Promise<AnimationInfo> {
         return this.animationApi.info({ layer: this.layer, sprite: this.sprite });
     }
 
@@ -92,6 +93,36 @@ export abstract class Animation extends Sprite implements Disposable {
      */
     async loopDuration(): Promise<number> {
         return (await this.animationApi.loopDuration({ layer: this.layer, sprite: this.sprite })).value;
+    }
+
+    /**
+     * Sample the animation sprite's state at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The sampled animation sprite state
+     */
+    async stateAt(time: number): Promise<AnimationState>;
+    /**
+     * Sample the animation sprite's state at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The sampled animation sprite state
+     */
+    async stateAt(options: SpriteTimeOptions): Promise<AnimationState>;
+    /**
+     * Sample the animation sprite's state at a time.
+     *
+     * @param options A sprite handle pair plus a sample time.
+     *
+     * @returns The sampled animation sprite state
+     */
+    async stateAt(optionsOrTime?: SpriteTimeOptions | number): Promise<AnimationState> {
+        const options: SpriteTimeOptions = isSpriteTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as SpriteTimeOptions);
+        return this.animationApi.stateAt({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**

@@ -1,4 +1,4 @@
-> osbClient SDK type: `WorldTimeOptions` ([`World`](../libraries/World.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `WorldTimeOptions` ([`World`](../runtime/World.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # WorldTimeRequest
 ## Properties

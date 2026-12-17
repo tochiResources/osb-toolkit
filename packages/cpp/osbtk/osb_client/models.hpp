@@ -121,6 +121,146 @@ struct ControlPointModel {
     }
 };
 
+/// A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
+struct Matrix4 {
+    /// The 16 column-major elements.
+    std::vector<double> m = {};
+};
+
+/// Sampled state of a 3D object.
+struct Object3dState {
+    /// The inherited tint.
+    std::optional<sdk::Color4> color;
+    /// The world-transform determinant (negative means mirrored).
+    std::optional<double> determinant;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// The inherited opacity.
+    std::optional<double> opacity;
+    /// Sampled local position.
+    std::optional<sdk::Vector3> position;
+    /// Sampled local Euler rotation.
+    std::optional<sdk::Vector3> rotation;
+    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+    std::optional<sdk::Vector3> rotation_before;
+    /// Accumulated Euler rotation in radians.
+    std::optional<sdk::Vector3> rotation_xyz;
+    /// Sampled local scale.
+    std::optional<sdk::Vector3> scale;
+    /// The sample time in milliseconds.
+    std::optional<double> time;
+    /// The accumulated world transform.
+    std::optional<Matrix4> world_transform;
+    /// Accumulated painter's-algorithm depth.
+    std::optional<double> z_depth;
+};
+
+/// Sampled state of a 3D node.
+struct Node3dState : Object3dState {
+    /// The object dimensions.
+    std::optional<sdk::Vector3> dimensions;
+    /// The sampled anchor origin id.
+    std::optional<int> origin;
+    /// The sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The `sorter` value.
+    std::optional<std::string> sorter;
+    /// The world-space position.
+    std::optional<sdk::Vector3> world_position;
+    /// The world-space rotation.
+    std::optional<sdk::Vector3> world_rotation;
+    /// The world-space scale.
+    std::optional<sdk::Vector3> world_scale;
+};
+
+/// Sampled state of a 3D camera.
+struct Camera3dState : Node3dState {
+    /// The camera aspect ratio.
+    std::optional<double> aspect_ratio;
+    /// DOF focus.
+    std::optional<double> dof_focus;
+    /// DOF max blur.
+    std::optional<double> dof_max_blur;
+    /// DOF range.
+    std::optional<double> dof_range;
+    /// Far clip.
+    std::optional<double> far_clip;
+    /// Far fade.
+    std::optional<double> far_fade;
+    /// The focus distance.
+    std::optional<double> focus_distance;
+    /// Near clip.
+    std::optional<double> near_clip;
+    /// Near fade.
+    std::optional<double> near_fade;
+    /// Screen pixels per world unit.
+    std::optional<double> resolution_scale;
+    /// The camera view-projection matrix.
+    std::optional<Matrix4> view_projection;
+};
+
+/// A keyframe with a scalar, vector or color value.
+struct ChannelKeyframe {
+    /// The easing applied from this keyframe to the next.
+    std::optional<std::string> easing;
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
+    std::vector<double> value = {};
+};
+
+/// A keyframed channel.
+struct Channel2d {
+    /// The keyframes, ordered by time.
+    std::vector<ChannelKeyframe> keys = {};
+};
+
+/// A gradient stop input for color helpers.
+struct ColorStop {
+    /// The stop color.
+    sdk::Color4 color = {};
+    /// The stop offset in `0..=1`.
+    double offset = 0.0;
+};
+
+/// A CSS-style cubic-bezier easing with optional amplification about linear. The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. When `amplify` is present the curve's deviation from linear is scaled by that amount, keeping both endpoints fixed.
+struct CubicBezierEasing {
+    /// An optional amplification amount (`>1` strengthens the curve, `<1` relaxes it toward linear).
+    std::optional<double> amplify;
+    /// The first control point's x coordinate.
+    double x1 = 0.0;
+    /// The second control point's x coordinate.
+    double x2 = 0.0;
+    /// The first control point's y coordinate.
+    double y1 = 0.0;
+    /// The second control point's y coordinate.
+    double y2 = 0.0;
+};
+
+/// A single time-based command on a sprite timeline.
+struct StoryboardCommand {
+    /// An optional CSS-style cubic-bezier custom easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::string easing = "None";
+    /// The value at the command end time.
+    sdk::CommandValue end = {};
+    /// The end time in milliseconds.
+    double end_time = 0.0;
+    /// The command kind.
+    std::string kind = "move";
+    /// The value at the command start time.
+    sdk::CommandValue start = {};
+    /// The start time in milliseconds.
+    double start_time = 0.0;
+};
+
 /// A parsed beatmap: metadata, difficulty, control points and hit objects.
 struct BeatmapModel {
     /// Approach rate.
@@ -192,514 +332,6 @@ struct BeatmapModel {
             hit_objects.push_back(object);
         }
     }
-};
-
-/// A keyframe with a scalar, vector or color value.
-struct ChannelKeyframe {
-    /// The easing applied from this keyframe to the next.
-    std::optional<std::string> easing;
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
-    std::vector<double> value = {};
-};
-
-/// A keyframed channel.
-struct Channel2d {
-    /// The keyframes, ordered by time.
-    std::vector<ChannelKeyframe> keys = {};
-};
-
-/// A line/capsule leaf inside a 2D scene.
-struct Line2dModel {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The line end point in local coordinates.
-    std::optional<Channel2d> end;
-    /// The texture anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The line start point in local coordinates.
-    std::optional<Channel2d> start;
-    /// The line texture path (relative to the mapset).
-    std::string texture_path = "";
-    /// The line thickness in pixels.
-    std::optional<Channel2d> thickness;
-};
-
-/// One face in a plain mesh input.
-struct MeshFace {
-    /// The triangle/quad vertex indices.
-    std::optional<std::vector<int>> indices;
-    /// The material name (mapped by the node's `materials`).
-    std::optional<std::string> material;
-};
-
-/// An indexed mesh leaf inside a 2D scene.
-struct Mesh2dModel {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The mesh faces.
-    std::optional<std::vector<MeshFace>> faces;
-    /// Material name -> sprite path.
-    std::optional<std::string> materials;
-    /// The texture anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The default texture path (used when a face has no material).
-    std::optional<std::string> texture_path;
-    /// The mesh vertices.
-    std::optional<std::vector<sdk::Vector2>> vertices;
-};
-
-/// A CSS-style cubic-bezier easing with optional amplification about linear. The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)` and `(x2, y2)`. When `amplify` is present the curve's deviation from linear is scaled by that amount, keeping both endpoints fixed.
-struct CubicBezierEasing {
-    /// An optional amplification amount (`>1` strengthens the curve, `<1` relaxes it toward linear).
-    std::optional<double> amplify;
-    /// The first control point's x coordinate.
-    double x1 = 0.0;
-    /// The second control point's x coordinate.
-    double x2 = 0.0;
-    /// The first control point's y coordinate.
-    double y1 = 0.0;
-    /// The second control point's y coordinate.
-    double y2 = 0.0;
-};
-
-/// A single time-based command on a sprite timeline.
-struct StoryboardCommand {
-    /// An optional CSS-style cubic-bezier custom easing.
-    std::optional<CubicBezierEasing> cubic_bezier;
-    /// The easing function.
-    std::string easing = "None";
-    /// The value at the command end time.
-    sdk::CommandValue end = {};
-    /// The end time in milliseconds.
-    double end_time = 0.0;
-    /// The command kind.
-    std::string kind = "move";
-    /// The value at the command start time.
-    sdk::CommandValue start = {};
-    /// The start time in milliseconds.
-    double start_time = 0.0;
-};
-
-/// A sprite leaf inside a 2D scene.
-struct Sprite2dModel {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// The sprite's command list.
-    std::optional<std::vector<StoryboardCommand>> commands;
-    /// The sprite anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The texture path (relative to the mapset).
-    std::string texture_path = "";
-};
-
-/// A timeline keyframe: a time, a value vector and an optional easing id.
-struct TimelineKey {
-    /// The easing id applied from this key.
-    std::optional<int> easing;
-    /// The key time in milliseconds.
-    double time = 0.0;
-    /// The key value (1-4 components depending on the channel).
-    std::optional<std::vector<double>> value;
-};
-
-/// A timeline clip: a channel placed at `start` (key times are clip-relative).
-struct TimelineClip {
-    /// The clip's keys.
-    std::optional<std::vector<TimelineKey>> keys;
-    /// The clip start time in milliseconds.
-    std::optional<double> start;
-};
-
-/// A timeline: clips plus nested groups sharing the same time coordinate.
-struct TimelineModel {
-    /// Nested timelines.
-    std::optional<std::vector<TimelineModel>> children;
-    /// The timeline clips.
-    std::optional<std::vector<TimelineClip>> clips;
-};
-
-/// A 2D node's per-field transform timeline.
-struct TransformTimeline2d {
-    /// Anchor offset over time.
-    std::optional<TimelineModel> anchor;
-    /// Colour multiplier over time.
-    std::optional<TimelineModel> color;
-    /// Opacity multiplier over time.
-    std::optional<TimelineModel> opacity;
-    /// Position offset over time.
-    std::optional<TimelineModel> position;
-    /// Additional rotation over time.
-    std::optional<TimelineModel> rotation;
-    /// Additional scale over time.
-    std::optional<TimelineModel> scale;
-};
-
-/// A node's static transform channels.
-struct Transform2d {
-    /// The rotation/scale pivot.
-    std::optional<Channel2d> anchor;
-    /// Tint color.
-    std::optional<Channel2d> color;
-    /// Opacity in `0..=1`.
-    std::optional<Channel2d> opacity;
-    /// Translation in storyboard pixels.
-    std::optional<Channel2d> position;
-    /// Rotation in radians.
-    std::optional<Channel2d> rotation;
-    /// Per-axis scale.
-    std::optional<Channel2d> scale;
-};
-
-/// A filled triangle leaf inside a 2D scene.
-struct Triangle2dModel {
-    /// The texture size used for scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// The texture anchor origin.
-    sdk::OsbOrigin origin = {};
-    /// The three triangle points in local coordinates.
-    std::optional<std::vector<Channel2d>> points;
-    /// The triangle texture path (relative to the mapset).
-    std::string texture_path = "";
-};
-
-/// A node in a plain 2D scene tree.
-struct Node2dModel {
-    /// Child nodes.
-    std::optional<std::vector<Node2dModel>> children;
-    /// The node's zero-based index among its parent's children (`0` for a root node).
-    int index = 0;
-    /// Whether children inherit this node's tint.
-    std::optional<bool> inherits_color;
-    /// Whether children inherit this node's opacity.
-    std::optional<bool> inherits_opacity;
-    /// Whether children inherit this node's transform.
-    std::optional<bool> inherits_transform;
-    /// The osu! layer this node's sprites are written to.
-    std::optional<sdk::OsbLayer> layer;
-    /// A line leaf; absent for other node kinds.
-    std::optional<Line2dModel> line;
-    /// A mesh leaf; absent for other node kinds.
-    std::optional<Mesh2dModel> mesh;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// A sprite leaf; absent for a group node.
-    std::optional<Sprite2dModel> sprite;
-    /// The node's per-field transform timeline.
-    std::optional<TransformTimeline2d> timeline;
-    /// The node's static transform channels.
-    std::optional<Transform2d> transform;
-    /// A triangle leaf; absent for other node kinds.
-    std::optional<Triangle2dModel> triangle;
-};
-
-/// A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
-struct Camera2dModel {
-    /// Camera anchor.
-    std::optional<Channel2d> anchor;
-    /// Child nodes attached to the camera node.
-    std::optional<std::vector<Node2dModel>> children;
-    /// Camera tint channel.
-    std::optional<Channel2d> color;
-    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
-    std::optional<int> index;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// Camera opacity channel (node opacities compose with camera children).
-    std::optional<Channel2d> opacity;
-    /// Camera translation.
-    std::optional<Channel2d> position;
-    /// Camera roll in radians.
-    std::optional<Channel2d> rotation;
-    /// The camera node's per-field transform timeline.
-    std::optional<TransformTimeline2d> timeline;
-    /// Camera zoom.
-    std::optional<Channel2d> zoom;
-};
-
-/// A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
-struct Matrix4 {
-    /// The 16 column-major elements.
-    std::vector<double> m = {};
-};
-
-/// The sampled camera values needed by the orientation/subdivision algorithms.
-struct Camera3dState {
-    /// The camera aspect ratio.
-    double aspect_ratio = 0.0;
-    /// DOF focus.
-    double dof_focus = 0.0;
-    /// DOF max blur.
-    double dof_max_blur = 0.0;
-    /// DOF range.
-    double dof_range = 0.0;
-    /// Far clip.
-    double far_clip = 0.0;
-    /// Far fade.
-    double far_fade = 0.0;
-    /// The focus distance.
-    double focus_distance = 0.0;
-    /// Near clip.
-    double near_clip = 0.0;
-    /// Near fade.
-    double near_fade = 0.0;
-    /// Screen pixels per world unit.
-    double resolution_scale = 0.0;
-    /// The camera view-projection matrix.
-    Matrix4 view_projection = {};
-};
-
-/// A keyframed RGBA colour.
-struct Keyframe4 {
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value `[r, g, b, a]`.
-    std::vector<double> value = {};
-};
-
-/// A keyframed 3D value.
-struct Keyframe3 {
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value `[x, y, z]`.
-    std::vector<double> value = {};
-};
-
-/// A keyframed scalar.
-struct Keyframe1 {
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The scalar keyframe value.
-    double value = 0.0;
-};
-
-/// A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
-struct Scene2dModel {
-    /// The bake end time in milliseconds.
-    std::optional<double> end_time;
-    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
-    std::optional<int> index;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// The root node.
-    std::optional<Node2dModel> root;
-    /// The bake start time in milliseconds.
-    std::optional<double> start_time;
-    /// Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).
-    std::optional<std::string> timelines;
-};
-
-/// A keyframed 2D value.
-struct Keyframe2 {
-    /// The keyframe time in milliseconds.
-    double time = 0.0;
-    /// The value `[x, y]`.
-    std::vector<double> value = {};
-};
-
-/// A 3D node's per-field transform timeline.
-struct TransformTimeline3d {
-    /// Colour multiplier over time.
-    std::optional<TimelineModel> color;
-    /// Opacity multiplier over time.
-    std::optional<TimelineModel> opacity;
-    /// Pivot offset over time.
-    std::optional<TimelineModel> pivot;
-    /// Position offset over time.
-    std::optional<TimelineModel> position;
-    /// Additional rotation over time.
-    std::optional<TimelineModel> rotation;
-    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
-    std::optional<TimelineModel> rotation_quaternion;
-    /// Additional per-axis X rotation over time (overrides `rotation.x`).
-    std::optional<TimelineModel> rotation_x;
-    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
-    std::optional<TimelineModel> rotation_y;
-    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
-    std::optional<TimelineModel> rotation_z;
-    /// Additional scale over time.
-    std::optional<TimelineModel> scale;
-    /// Depth offset over time.
-    std::optional<TimelineModel> z_depth;
-};
-
-/// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
-struct Node3dModel {
-    /// Whether the sprite composites additively.
-    std::optional<bool> additive;
-    /// The sprite bitmap size used for primitive scale conversion.
-    std::optional<std::vector<double>> bitmap_size;
-    /// Cap overlap distance for Line3dEx.
-    std::optional<double> cap_overlap;
-    /// Optional Line3dEx cap sprite path.
-    std::optional<std::string> cap_sprite;
-    /// Child nodes.
-    std::optional<std::vector<Node3dModel>> children;
-    /// Whether this object's children inherit its osu! layer.
-    std::optional<bool> children_inherit_layer;
-    /// Tint colour keyframes.
-    std::optional<std::vector<Keyframe4>> color;
-    /// Whether this object draws below its parent sprite.
-    std::optional<bool> draw_below_parent;
-    /// Minimum visible edge height for Line3dEx.
-    std::optional<double> edge_overlap;
-    /// Optional Line3dEx edge sprite path.
-    std::optional<std::string> edge_sprite;
-    /// Whether the Line3dEx end cap is enabled.
-    std::optional<bool> enable_end_cap;
-    /// Whether the Line3dEx start cap is enabled.
-    std::optional<bool> enable_start_cap;
-    /// The line end point.
-    std::optional<std::vector<Keyframe3>> end;
-    /// Line3dEx thickness multiplier near the end.
-    std::optional<std::vector<Keyframe1>> end_thickness;
-    /// Mesh faces.
-    std::optional<std::vector<MeshFace>> faces;
-    /// Delay between animation frames, in milliseconds.
-    std::optional<double> frame_delay;
-    /// Animation frame paths (empty = a still sprite).
-    std::optional<std::vector<std::string>> frames;
-    /// Whether this node carries 3D content.
-    std::optional<bool> has3d;
-    /// The node's zero-based index among its parent's children (`0` for a root node).
-    int index = 0;
-    /// Whether the node inherits its parent's tint.
-    std::optional<bool> inherits_color;
-    /// Whether the node inherits its parent's opacity.
-    std::optional<bool> inherits_opacity;
-    /// Whether the node inherits its parent's rotation.
-    std::optional<bool> inherits_rotation;
-    /// Whether the node inherits its parent's depth.
-    std::optional<bool> inherits_z_depth;
-    /// Whether this node is a camera (not itself drawn).
-    std::optional<bool> is_camera;
-    /// Whether this node is a scene root (not itself drawn).
-    std::optional<bool> is_scene;
-    /// The object kind; omitted inputs are inferred from their fields.
-    std::optional<std::string> kind;
-    /// The osu! layer this object's sprites are written to.
-    std::optional<sdk::OsbLayer> layer;
-    /// Material name -> sprite path.
-    std::optional<std::string> materials;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// Opacity keyframes.
-    std::optional<std::vector<Keyframe1>> opacity;
-    /// Whether Line3dEx caps rotate with the line direction.
-    std::optional<bool> oriented_caps;
-    /// The sprite anchor origin id (`0..8`).
-    std::optional<int> origin;
-    /// The local pivot rotation/scale act about.
-    std::optional<std::vector<Keyframe3>> pivot;
-    /// The triangle points `[p0, p1, p2]`.
-    std::optional<std::vector<std::vector<Keyframe3>>> points;
-    /// World position keyframes.
-    std::optional<std::vector<Keyframe3>> position;
-    /// Euler rotation keyframes in radians.
-    std::optional<std::vector<Keyframe3>> rotation;
-    /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
-    std::optional<sdk::LegacyAxis> rotation_mode;
-    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
-    std::optional<std::vector<Keyframe4>> rotation_quaternion;
-    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
-    std::optional<std::vector<Keyframe1>> rotation_x;
-    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
-    std::optional<std::vector<Keyframe1>> rotation_y;
-    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
-    std::optional<std::vector<Keyframe1>> rotation_z;
-    /// World scale keyframes.
-    std::optional<std::vector<Keyframe3>> scale;
-    /// A 2D scene drawn in this node's local space.
-    std::optional<Scene2dModel> scene2d;
-    /// The node's sort key used by index sorters.
-    std::optional<double> sort_index;
-    /// The child ordering strategy used during traversal.
-    std::optional<std::string> sorter;
-    /// The sprite texture path (required for a sprite, optional otherwise).
-    std::optional<std::string> sprite;
-    /// Per-sprite rotation keyframes (radians).
-    std::optional<std::vector<Keyframe1>> sprite_rotation;
-    /// Per-sprite scale keyframes.
-    std::optional<std::vector<Keyframe2>> sprite_scale;
-    /// The line start point.
-    std::optional<std::vector<Keyframe3>> start;
-    /// Line3dEx thickness multiplier near the start.
-    std::optional<std::vector<Keyframe1>> start_thickness;
-    /// The line thickness.
-    std::optional<std::vector<Keyframe1>> thickness;
-    /// The node's per-field transform timeline.
-    std::optional<TransformTimeline3d> timeline;
-    /// Whether distance fade applies to the node's sprite leaves.
-    std::optional<bool> use_distance_fade;
-    /// Mesh vertices.
-    std::optional<std::vector<sdk::Vector3>> vertices;
-    /// Whether this node was authored as 3D (used by sorter strategies).
-    std::optional<bool> was3d;
-    /// Whether this object belongs to a composition group.
-    std::optional<bool> within_composition;
-    /// Painter's-algorithm depth keyframes.
-    std::optional<std::vector<Keyframe1>> z_depth;
-};
-
-/// A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
-struct Camera3dModel {
-    /// Child nodes attached to the camera node.
-    std::optional<std::vector<Node3dModel>> children;
-    /// Node-local colour keyframes.
-    std::optional<std::vector<Keyframe4>> color;
-    /// Depth-of-field focus keyframes.
-    std::optional<std::vector<Keyframe1>> dof_focus;
-    /// Depth-of-field max-blur keyframes.
-    std::optional<std::vector<Keyframe1>> dof_max_blur;
-    /// Depth-of-field range keyframes.
-    std::optional<std::vector<Keyframe1>> dof_range;
-    /// Far-clip keyframes.
-    std::optional<std::vector<Keyframe1>> far_clip;
-    /// Far-fade keyframes.
-    std::optional<std::vector<Keyframe1>> far_fade;
-    /// Horizontal FOV keyframes (degrees).
-    std::optional<std::vector<Keyframe1>> horizontal_fov;
-    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
-    std::optional<int> index;
-    /// The projection kind (default perspective).
-    std::optional<std::string> kind;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// Near-clip keyframes.
-    std::optional<std::vector<Keyframe1>> near_clip;
-    /// Near-fade keyframes.
-    std::optional<std::vector<Keyframe1>> near_fade;
-    /// Node-local opacity keyframes.
-    std::optional<std::vector<Keyframe1>> opacity;
-    /// Camera position keyframes.
-    std::optional<std::vector<Keyframe3>> position;
-    /// The output resolution `[width, height]`.
-    std::optional<std::vector<double>> resolution;
-    /// Camera roll keyframes (radians).
-    std::optional<std::vector<Keyframe1>> roll;
-    /// Node-local scale keyframes (applied to the camera node transform).
-    std::optional<std::vector<Keyframe3>> scale;
-    /// Camera target keyframes.
-    std::optional<std::vector<Keyframe3>> target;
-    /// The camera node's per-field transform timeline.
-    std::optional<TransformTimeline3d> timeline;
-    /// Camera up-vector keyframes.
-    std::optional<std::vector<Keyframe3>> up;
-    /// Vertical FOV keyframes (degrees).
-    std::optional<std::vector<Keyframe1>> vertical_fov;
-    /// Orthographic view-height keyframes in world units.
-    std::optional<std::vector<Keyframe1>> view_height;
-    /// Node-local depth offset keyframes.
-    std::optional<std::vector<Keyframe1>> z_depth;
-};
-
-/// A gradient stop input for color helpers.
-struct ColorStop {
-    /// The stop color.
-    sdk::Color4 color = {};
-    /// The stop offset in `0..=1`.
-    double offset = 0.0;
 };
 
 /// A sound sample on a layer.
@@ -1020,24 +652,52 @@ struct Quaternion {
     double z = 0.0;
 };
 
-/// A sampled 3D object state.
-struct Object3dState {
-    /// The inherited tint.
-    sdk::Color4 color = {};
-    /// The world-transform determinant (negative means mirrored).
-    double determinant = 0.0;
-    /// The inherited opacity.
-    double opacity = 0.0;
-    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
-    sdk::Vector3 rotation_before = {};
-    /// Accumulated Euler rotation in radians.
-    sdk::Vector3 rotation_xyz = {};
-    /// The sample time in milliseconds.
+/// Sampled state of a 2D object.
+struct Object2dState {
+    /// Sampled anchor offset.
+    std::optional<sdk::Vector2> anchor;
+    /// Sampled tint.
+    std::optional<sdk::Color4> color;
+    /// Whether depth-of-field processing is disabled.
+    std::optional<bool> dof_disabled;
+    /// The active depth-of-field level.
+    std::optional<int> dof_level;
+    /// Whether level-of-detail processing is disabled.
+    std::optional<bool> lod_disabled;
+    /// The active level-of-detail level.
+    std::optional<int> lod_level;
+    /// Sampled opacity.
+    std::optional<double> opacity;
+    /// Sampled translation.
+    std::optional<sdk::Vector2> position;
+    /// Sampled rotation in radians.
+    std::optional<double> rotation;
+    /// Sampled per-axis scale.
+    std::optional<sdk::Vector2> scale;
+};
+
+/// One face in a plain mesh input.
+struct MeshFace {
+    /// The triangle/quad vertex indices.
+    std::optional<std::vector<int>> indices;
+    /// The material name (mapped by the node's `materials`).
+    std::optional<std::string> material;
+};
+
+/// A keyframed 3D value.
+struct Keyframe3 {
+    /// The keyframe time in milliseconds.
     double time = 0.0;
-    /// The accumulated world transform.
-    Matrix4 world_transform = {};
-    /// Accumulated painter's-algorithm depth.
-    double z_depth = 0.0;
+    /// The value `[x, y, z]`.
+    std::vector<double> value = {};
+};
+
+/// A keyframed scalar.
+struct Keyframe1 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The scalar keyframe value.
+    double value = 0.0;
 };
 
 /// The projected sprite context used by subdivision and orientation.
@@ -1054,6 +714,372 @@ struct ProjectionContext {
     sdk::Vector3 world_scale = {};
     /// The world-view-projection matrix for the sprite's local space.
     Matrix4 wvp = {};
+};
+
+/// A line/capsule leaf inside a 2D scene.
+struct Line2dModel {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The line end point in local coordinates.
+    std::optional<Channel2d> end;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The line start point in local coordinates.
+    std::optional<Channel2d> start;
+    /// The line texture path (relative to the mapset).
+    std::string texture_path = "";
+    /// The line thickness in pixels.
+    std::optional<Channel2d> thickness;
+};
+
+/// An indexed mesh leaf inside a 2D scene.
+struct Mesh2dModel {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFace>> faces;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The default texture path (used when a face has no material).
+    std::optional<std::string> texture_path;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector2>> vertices;
+};
+
+/// A sprite leaf inside a 2D scene.
+struct Sprite2dModel {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite's command list.
+    std::optional<std::vector<StoryboardCommand>> commands;
+    /// Delay between animation frames in milliseconds.
+    std::optional<double> frame_delay;
+    /// The number of animation frames, when this sprite is animated.
+    std::optional<int> frames;
+    /// How the animation loops.
+    std::optional<sdk::OsbLoopType> loop_type;
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
+/// A timeline keyframe: a time, a value vector and an optional easing id.
+struct TimelineKey {
+    /// The easing id applied from this key.
+    std::optional<int> easing;
+    /// The key time in milliseconds.
+    double time = 0.0;
+    /// The key value (1-4 components depending on the channel).
+    std::optional<std::vector<double>> value;
+};
+
+/// A timeline clip: a channel placed at `start` (key times are clip-relative).
+struct TimelineClip {
+    /// The clip's keys.
+    std::optional<std::vector<TimelineKey>> keys;
+    /// The clip start time in milliseconds.
+    std::optional<double> start;
+};
+
+/// A timeline: clips plus nested groups sharing the same time coordinate.
+struct TimelineModel {
+    /// Nested timelines.
+    std::optional<std::vector<TimelineModel>> children;
+    /// The timeline clips.
+    std::optional<std::vector<TimelineClip>> clips;
+};
+
+/// A 2D node's per-field transform timeline.
+struct TransformTimeline2d {
+    /// Anchor offset over time.
+    std::optional<TimelineModel> anchor;
+    /// Colour multiplier over time.
+    std::optional<TimelineModel> color;
+    /// Opacity multiplier over time.
+    std::optional<TimelineModel> opacity;
+    /// Position offset over time.
+    std::optional<TimelineModel> position;
+    /// Additional rotation over time.
+    std::optional<TimelineModel> rotation;
+    /// Additional scale over time.
+    std::optional<TimelineModel> scale;
+};
+
+/// A node's static transform channels.
+struct Transform2d {
+    /// The rotation/scale pivot.
+    std::optional<Channel2d> anchor;
+    /// Tint color.
+    std::optional<Channel2d> color;
+    /// Opacity in `0..=1`.
+    std::optional<Channel2d> opacity;
+    /// Translation in storyboard pixels.
+    std::optional<Channel2d> position;
+    /// Rotation in radians.
+    std::optional<Channel2d> rotation;
+    /// Per-axis scale.
+    std::optional<Channel2d> scale;
+};
+
+/// A filled triangle leaf inside a 2D scene.
+struct Triangle2dModel {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The three triangle points in local coordinates.
+    std::optional<std::vector<Channel2d>> points;
+    /// The triangle texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
+/// A node in a plain 2D scene tree.
+struct Node2dModel {
+    /// Child nodes.
+    std::optional<std::vector<Node2dModel>> children;
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    int index = 0;
+    /// Whether children inherit this node's tint.
+    std::optional<bool> inherits_color;
+    /// Whether children inherit this node's opacity.
+    std::optional<bool> inherits_opacity;
+    /// Whether children inherit this node's transform.
+    std::optional<bool> inherits_transform;
+    /// The osu! layer this node's sprites are written to.
+    std::optional<sdk::OsbLayer> layer;
+    /// A line leaf; absent for other node kinds.
+    std::optional<Line2dModel> line;
+    /// A mesh leaf; absent for other node kinds.
+    std::optional<Mesh2dModel> mesh;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// A sprite leaf; absent for a group node.
+    std::optional<Sprite2dModel> sprite;
+    /// The node's per-field transform timeline.
+    std::optional<TransformTimeline2d> timeline;
+    /// The node's static transform channels.
+    std::optional<Transform2d> transform;
+    /// A triangle leaf; absent for other node kinds.
+    std::optional<Triangle2dModel> triangle;
+};
+
+/// A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
+struct Scene2dModel {
+    /// The bake end time in milliseconds.
+    std::optional<double> end_time;
+    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The root node.
+    std::optional<Node2dModel> root;
+    /// The bake start time in milliseconds.
+    std::optional<double> start_time;
+    /// Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).
+    std::optional<std::string> timelines;
+};
+
+/// A keyframed RGBA colour.
+struct Keyframe4 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value `[r, g, b, a]`.
+    std::vector<double> value = {};
+};
+
+/// A keyframed 2D value.
+struct Keyframe2 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value `[x, y]`.
+    std::vector<double> value = {};
+};
+
+/// A 3D node's per-field transform timeline.
+struct TransformTimeline3d {
+    /// Colour multiplier over time.
+    std::optional<TimelineModel> color;
+    /// Opacity multiplier over time.
+    std::optional<TimelineModel> opacity;
+    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+    std::optional<TimelineModel> orientation;
+    /// Pivot offset over time.
+    std::optional<TimelineModel> pivot;
+    /// Position offset over time.
+    std::optional<TimelineModel> position;
+    /// Additional rotation over time.
+    std::optional<TimelineModel> rotation;
+    /// Additional per-axis X rotation over time (overrides `rotation.x`).
+    std::optional<TimelineModel> rotation_x;
+    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
+    std::optional<TimelineModel> rotation_y;
+    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
+    std::optional<TimelineModel> rotation_z;
+    /// Additional scale over time.
+    std::optional<TimelineModel> scale;
+    /// Depth offset over time.
+    std::optional<TimelineModel> z_depth;
+};
+
+/// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
+struct Node3dModel {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite bitmap size used for primitive scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// Cap overlap distance for Line3dEx.
+    std::optional<double> cap_overlap;
+    /// Optional Line3dEx cap sprite path.
+    std::optional<std::string> cap_sprite;
+    /// Child nodes.
+    std::optional<std::vector<Node3dModel>> children;
+    /// Whether this object's children inherit its osu! layer.
+    std::optional<bool> children_inherit_layer;
+    /// Tint colour keyframes.
+    std::optional<std::vector<Keyframe4>> color;
+    /// Whether this object draws below its parent sprite.
+    std::optional<bool> draw_below_parent;
+    /// Minimum visible edge height for Line3dEx.
+    std::optional<double> edge_overlap;
+    /// Optional Line3dEx edge sprite path.
+    std::optional<std::string> edge_sprite;
+    /// Whether the Line3dEx end cap is enabled.
+    std::optional<bool> enable_end_cap;
+    /// Whether the Line3dEx start cap is enabled.
+    std::optional<bool> enable_start_cap;
+    /// The line end point.
+    std::optional<std::vector<Keyframe3>> end;
+    /// Line3dEx thickness multiplier near the end.
+    std::optional<std::vector<Keyframe1>> end_thickness;
+    /// Mesh faces.
+    std::optional<std::vector<MeshFace>> faces;
+    /// Delay between animation frames, in milliseconds.
+    std::optional<double> frame_delay;
+    /// Animation frame paths (empty = a still sprite).
+    std::optional<std::vector<std::string>> frames;
+    /// Whether this node carries 3D content.
+    std::optional<bool> has3d;
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    int index = 0;
+    /// Whether the node inherits its parent's tint.
+    std::optional<bool> inherits_color;
+    /// Whether the node inherits its parent's opacity.
+    std::optional<bool> inherits_opacity;
+    /// Whether the node inherits its parent's rotation.
+    std::optional<bool> inherits_rotation;
+    /// Whether the node inherits its parent's depth.
+    std::optional<bool> inherits_z_depth;
+    /// Whether this node is a camera (not itself drawn).
+    std::optional<bool> is_camera;
+    /// Whether this node is a scene root (not itself drawn).
+    std::optional<bool> is_scene;
+    /// The object kind; omitted inputs are inferred from their fields.
+    std::optional<std::string> kind;
+    /// The osu! layer this object's sprites are written to.
+    std::optional<sdk::OsbLayer> layer;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Opacity keyframes.
+    std::optional<std::vector<Keyframe1>> opacity;
+    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+    std::optional<std::vector<Keyframe4>> orientation;
+    /// Whether Line3dEx caps rotate with the line direction.
+    std::optional<bool> oriented_caps;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot rotation/scale act about.
+    std::optional<std::vector<Keyframe3>> pivot;
+    /// The triangle points `[p0, p1, p2]`.
+    std::optional<std::vector<std::vector<Keyframe3>>> points;
+    /// World position keyframes.
+    std::optional<std::vector<Keyframe3>> position;
+    /// Euler rotation keyframes in radians.
+    std::optional<std::vector<Keyframe3>> rotation;
+    /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
+    std::optional<sdk::LegacyAxis> rotation_mode;
+    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
+    std::optional<std::vector<Keyframe1>> rotation_x;
+    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
+    std::optional<std::vector<Keyframe1>> rotation_y;
+    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
+    std::optional<std::vector<Keyframe1>> rotation_z;
+    /// World scale keyframes.
+    std::optional<std::vector<Keyframe3>> scale;
+    /// A 2D scene drawn in this node's local space.
+    std::optional<Scene2dModel> scene2d;
+    /// The node's sort key used by index sorters.
+    std::optional<double> sort_index;
+    /// The child ordering strategy used during traversal.
+    std::optional<std::string> sorter;
+    /// The sprite texture path (required for a sprite, optional otherwise).
+    std::optional<std::string> sprite;
+    /// Per-sprite rotation keyframes (radians).
+    std::optional<std::vector<Keyframe1>> sprite_rotation;
+    /// Per-sprite scale keyframes.
+    std::optional<std::vector<Keyframe2>> sprite_scale;
+    /// The line start point.
+    std::optional<std::vector<Keyframe3>> start;
+    /// Line3dEx thickness multiplier near the start.
+    std::optional<std::vector<Keyframe1>> start_thickness;
+    /// The line thickness.
+    std::optional<std::vector<Keyframe1>> thickness;
+    /// The node's per-field transform timeline.
+    std::optional<TransformTimeline3d> timeline;
+    /// Whether distance fade applies to the node's sprite leaves.
+    std::optional<bool> use_distance_fade;
+    /// Mesh vertices.
+    std::optional<std::vector<sdk::Vector3>> vertices;
+    /// Whether this node was authored as 3D (used by sorter strategies).
+    std::optional<bool> was3d;
+    /// Whether this object belongs to a composition group.
+    std::optional<bool> within_composition;
+    /// Painter's-algorithm depth keyframes.
+    std::optional<std::vector<Keyframe1>> z_depth;
+};
+
+/// Bake options.
+struct BakeOptions {
+    /// Use adaptive time sampling (default).
+    std::optional<bool> adaptive_sampling;
+    /// Adaptive-sampling pixel tolerance.
+    std::optional<double> adaptive_tolerance_px;
+    /// Decimal places in the output.
+    std::optional<int> decimals;
+    /// Number of depth buckets.
+    std::optional<int> depth_buckets;
+    /// Sort sprites by depth.
+    std::optional<bool> depth_sort;
+    /// Bake end time.
+    std::optional<double> end_time;
+    /// Bake with multiple threads.
+    std::optional<bool> multithreaded;
+    /// Bake start time.
+    std::optional<double> start_time;
+    /// Fixed time step (when adaptive sampling is off).
+    std::optional<double> time_step;
+    /// 1D simplification tolerance.
+    std::optional<double> tolerance1d;
+    /// 2D simplification tolerance.
+    std::optional<double> tolerance2d;
+};
+
+/// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
+struct Scene3dModel {
+    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The root nodes.
+    std::vector<Node3dModel> nodes = {};
+    /// The bake options.
+    std::optional<BakeOptions> options;
+    /// Timelines hosted by this scene.
+    std::optional<std::string> timelines;
 };
 
 /// Fine-grained mesh parsing/material options.
@@ -1142,46 +1168,6 @@ struct Shape {
     std::optional<std::string> text;
 };
 
-/// Bake options.
-struct BakeOptions {
-    /// Use adaptive time sampling (default).
-    std::optional<bool> adaptive_sampling;
-    /// Adaptive-sampling pixel tolerance.
-    std::optional<double> adaptive_tolerance_px;
-    /// Decimal places in the output.
-    std::optional<int> decimals;
-    /// Number of depth buckets.
-    std::optional<int> depth_buckets;
-    /// Sort sprites by depth.
-    std::optional<bool> depth_sort;
-    /// Bake end time.
-    std::optional<double> end_time;
-    /// Bake with multiple threads.
-    std::optional<bool> multithreaded;
-    /// Bake start time.
-    std::optional<double> start_time;
-    /// Fixed time step (when adaptive sampling is off).
-    std::optional<double> time_step;
-    /// 1D simplification tolerance.
-    std::optional<double> tolerance1d;
-    /// 2D simplification tolerance.
-    std::optional<double> tolerance2d;
-};
-
-/// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
-struct Scene3dModel {
-    /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
-    std::optional<int> index;
-    /// A label for debugging.
-    std::optional<std::string> name;
-    /// The root nodes.
-    std::vector<Node3dModel> nodes = {};
-    /// The bake options.
-    std::optional<BakeOptions> options;
-    /// Timelines hosted by this scene.
-    std::optional<std::string> timelines;
-};
-
 /// A 2D-or-3D scene value. Exactly one field is expected.
 struct Scene {
     /// A 2D scene.
@@ -1250,6 +1236,82 @@ struct TimelineTree {
     std::optional<std::vector<TimelineClipItem>> clips;
 };
 
+/// A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
+struct Camera2dModel {
+    /// Camera anchor.
+    std::optional<Channel2d> anchor;
+    /// Child nodes attached to the camera node.
+    std::optional<std::vector<Node2dModel>> children;
+    /// Camera tint channel.
+    std::optional<Channel2d> color;
+    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Camera opacity channel (node opacities compose with camera children).
+    std::optional<Channel2d> opacity;
+    /// Camera translation.
+    std::optional<Channel2d> position;
+    /// Camera roll in radians.
+    std::optional<Channel2d> rotation;
+    /// The camera node's per-field transform timeline.
+    std::optional<TransformTimeline2d> timeline;
+    /// Camera zoom.
+    std::optional<Channel2d> zoom;
+};
+
+/// A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
+struct Camera3dModel {
+    /// Child nodes attached to the camera node.
+    std::optional<std::vector<Node3dModel>> children;
+    /// Node-local colour keyframes.
+    std::optional<std::vector<Keyframe4>> color;
+    /// Depth-of-field focus keyframes.
+    std::optional<std::vector<Keyframe1>> dof_focus;
+    /// Depth-of-field max-blur keyframes.
+    std::optional<std::vector<Keyframe1>> dof_max_blur;
+    /// Depth-of-field range keyframes.
+    std::optional<std::vector<Keyframe1>> dof_range;
+    /// Far-clip keyframes.
+    std::optional<std::vector<Keyframe1>> far_clip;
+    /// Far-fade keyframes.
+    std::optional<std::vector<Keyframe1>> far_fade;
+    /// Horizontal FOV keyframes (degrees).
+    std::optional<std::vector<Keyframe1>> horizontal_fov;
+    /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
+    std::optional<int> index;
+    /// The projection kind (default perspective).
+    std::optional<std::string> kind;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Near-clip keyframes.
+    std::optional<std::vector<Keyframe1>> near_clip;
+    /// Near-fade keyframes.
+    std::optional<std::vector<Keyframe1>> near_fade;
+    /// Node-local opacity keyframes.
+    std::optional<std::vector<Keyframe1>> opacity;
+    /// Camera position keyframes.
+    std::optional<std::vector<Keyframe3>> position;
+    /// The output resolution `[width, height]`.
+    std::optional<std::vector<double>> resolution;
+    /// Camera roll keyframes (radians).
+    std::optional<std::vector<Keyframe1>> roll;
+    /// Node-local scale keyframes (applied to the camera node transform).
+    std::optional<std::vector<Keyframe3>> scale;
+    /// Camera target keyframes.
+    std::optional<std::vector<Keyframe3>> target;
+    /// The camera node's per-field transform timeline.
+    std::optional<TransformTimeline3d> timeline;
+    /// Camera up-vector keyframes.
+    std::optional<std::vector<Keyframe3>> up;
+    /// Vertical FOV keyframes (degrees).
+    std::optional<std::vector<Keyframe1>> vertical_fov;
+    /// Orthographic view-height keyframes in world units.
+    std::optional<std::vector<Keyframe1>> view_height;
+    /// Node-local depth offset keyframes.
+    std::optional<std::vector<Keyframe1>> z_depth;
+};
+
 /// A 2D-or-3D camera value.
 struct SceneCameraValue {
     /// A 2D camera.
@@ -1292,14 +1354,14 @@ struct WorldModel {
     std::optional<std::string> name;
     /// World-root opacity keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe1>> opacity;
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    std::optional<std::vector<Keyframe4>> orientation;
     /// World-root pivot keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe3>> pivot;
     /// World-root position keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe3>> position;
     /// World-root Euler rotation keyframes in radians applied to elements in the world.
     std::optional<std::vector<Keyframe3>> rotation;
-    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-    std::optional<std::vector<Keyframe4>> rotation_quaternion;
     /// World-root X-axis rotation keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe1>> rotation_x;
     /// World-root Y-axis rotation keyframes applied to elements in the world.
@@ -1320,6 +1382,16 @@ struct WorldModel {
     std::optional<std::vector<TimelineContextModel>> timelines;
     /// World-root depth-offset keyframes applied to elements in the world.
     std::optional<std::vector<Keyframe1>> z_depth;
+};
+
+/// The base wire value for every 2D scene object.
+struct Object2dModel : Node2dModel {
+
+};
+
+/// The base wire value for every 3D scene object.
+struct Object3dModel : Node3dModel {
+
 };
 
 /// A Node2dChild value: a storyboard sprite, a storyboard layer/group or a scene node.

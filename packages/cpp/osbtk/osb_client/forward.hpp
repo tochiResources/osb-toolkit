@@ -4,6 +4,48 @@
 
 namespace osbtk::osb_client {
 
+/// Forward declaration of the public `Beatmap` client.
+class Beatmap;
+/// Forward declaration of the public `ControlPoint` client.
+class ControlPoint;
+/// Forward declaration of the public `World` client.
+class World;
+/// Forward declaration of the public `Object2d` client.
+class Object2d;
+/// Forward declaration of the public `Object3d` client.
+class Object3d;
+/// Forward declaration of the public `Node2d` client.
+class Node2d;
+/// Forward declaration of the public `Node3d` client.
+class Node3d;
+/// Forward declaration of the public `Sprite2d` client.
+class Sprite2d;
+/// Forward declaration of the public `Sprite3d` client.
+class Sprite3d;
+/// Forward declaration of the public `Line2d` client.
+class Line2d;
+/// Forward declaration of the public `Line3d` client.
+class Line3d;
+/// Forward declaration of the public `Triangle2d` client.
+class Triangle2d;
+/// Forward declaration of the public `Triangle3d` client.
+class Triangle3d;
+/// Forward declaration of the public `Mesh2d` client.
+class Mesh2d;
+/// Forward declaration of the public `Mesh3d` client.
+class Mesh3d;
+/// Forward declaration of the public `Animation2d` client.
+class Animation2d;
+/// Forward declaration of the public `Animation3d` client.
+class Animation3d;
+/// Forward declaration of the public `Camera2d` client.
+class Camera2d;
+/// Forward declaration of the public `Camera3d` client.
+class Camera3d;
+/// Forward declaration of the public `Scene2d` client.
+class Scene2d;
+/// Forward declaration of the public `Scene3d` client.
+class Scene3d;
 /// Forward declaration of the public `Sprite` client.
 class Sprite;
 /// Forward declaration of the public `Animation` client.

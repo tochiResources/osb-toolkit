@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * A request carrying a block of text (an effect script, `.osu` or `.osb`).

@@ -51,6 +51,7 @@ import moe.tochi.osbtk.client.KeyframeSimplifyKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeSmoothKeyframesOptions;
 import moe.tochi.osbtk.client.KeyframeStaggerOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Keyframe` base client.

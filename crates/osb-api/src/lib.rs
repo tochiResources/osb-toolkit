@@ -23,6 +23,8 @@ pub mod optimize;
 pub mod request;
 pub mod response;
 pub mod runtime_classes;
+pub mod runtime_objects;
+pub mod runtime_paths;
 pub mod scene_convert;
 pub mod scene_ops;
 pub mod storyboard;
@@ -69,8 +71,8 @@ pub use media::{
     StoryboardVideoRequest,
 };
 pub use model::{
-    AnimationMeta, Handle, LayerHandle, SampleHandle, SampleInfo, SamplesResult, SpriteInfo,
-    SpriteState, SpritesResult,
+    AnimationInfo, AnimationMeta, AnimationState, Handle, LayerHandle, SampleHandle, SampleInfo,
+    SamplesResult, SpriteInfo, SpriteState, SpritesResult,
 };
 pub use object3d::{
     AutoFlipSettings, AxisAnchor, BillboardKind, Camera3dState, GeneratedSpriteOutput, Glyph,

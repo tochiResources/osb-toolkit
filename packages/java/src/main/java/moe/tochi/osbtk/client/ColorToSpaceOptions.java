@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.ColorSpace;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Convert a color to an (x, y, z, w) tuple in the chosen color space.

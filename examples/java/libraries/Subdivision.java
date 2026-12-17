@@ -4,7 +4,7 @@ import java.util.List;
 
 import moe.tochi.osbtk.api.SubdivisionAPI;
 import moe.tochi.osbtk.model.SpriteProjection;
-import moe.tochi.osbtk.model.SpriteProjectionOneOf2;
+import moe.tochi.osbtk.model.SpriteProjectionGrid;
 import moe.tochi.osbtk.model.Vector2;
 import shared.Examples;
 
@@ -16,8 +16,8 @@ public final class Subdivision {
 
         SpriteProjection projection =
                 new SpriteProjection(
-                        new SpriteProjectionOneOf2()
-                                .mode(SpriteProjectionOneOf2.ModeEnum.GRID)
+                        new SpriteProjectionGrid()
+                                .mode(SpriteProjectionGrid.ModeEnum.GRID)
                                 .slicesX(2)
                                 .slicesY(2));
         Object subdivided =

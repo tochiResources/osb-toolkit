@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Node2d } from './Node2d';
+import type { Node2d } from '../storyboard/Node2d';
 import {
     Node2dFromJSON,
     Node2dFromJSONTyped,
     Node2dToJSON,
     Node2dToJSONTyped,
-} from './Node2d';
-import type { TransformTimeline2d } from './TransformTimeline2d';
+} from '../storyboard/Node2d';
+import type { TransformTimeline2d } from '../storyboard/TransformTimeline2d';
 import {
     TransformTimeline2dFromJSON,
     TransformTimeline2dFromJSONTyped,
     TransformTimeline2dToJSON,
     TransformTimeline2dToJSONTyped,
-} from './TransformTimeline2d';
+} from '../storyboard/TransformTimeline2d';
 import type { Channel2d } from '../keyframe/Channel2d';
 import {
     Channel2dFromJSON,

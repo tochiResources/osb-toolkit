@@ -227,7 +227,7 @@ public class EasingAmplifyEasingRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!EasingAmplifyEasingRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != EasingAmplifyEasingRequest.class) {
          return null; // this class only serializes 'EasingAmplifyEasingRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -882,7 +882,7 @@ public class ImageOptions {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ImageOptions.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ImageOptions.class) {
          return null; // this class only serializes 'ImageOptions' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

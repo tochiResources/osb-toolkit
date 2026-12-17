@@ -12,120 +12,109 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import attempt
+from shared.helpers import as_model, attempt
 
-from osbtk.api import Line3dAPI
-from osbtk.api import Mesh3dAPI
-from osbtk.api import Node3dAPI
-from osbtk.api import Object3dAPI
-from osbtk.api import Triangle3dAPI
-from osbtk import client
-from osbtk.client import Line3d, Mesh3d, Node3d, Object3d, Triangle3d
+from osbtk import Generator, client
+from osbtk.client import Object3d
 from osbtk.client.options import (
     Line3dCreateOptions,
     Line3dExCreateOptions,
     Mesh3dCreateOptions,
-    Node3dAddChildOptions,
+    Mesh3dRotationFlipOptions,
     Node3dCreateOptions,
-    Node3dTimeRangeOptions,
-    Object3dRotationFlipOptions,
     Object3dStateOptions,
     ParseBytesOptions,
     ParseObjOptions,
+    Sprite3dCreateOptions,
     Triangle3dCreateOptions,
 )
-from osbtk.models import OsbLayer
+from osbtk.models import Node3d, Object3d as Object3dModel, OsbLayer
 
 
 def main() -> None:
-    sprite3d = client.scene3d.create_sprite(
-        texturePath="sb/3d.png",
-        origin=4,
-    )
-    triangle3d = Triangle3d.create(
-        Triangle3dCreateOptions(
-            texturePath="sb/tri3d.png",
+    with Generator() as generator:
+        sprite3d = generator.create_sprite3d(
+            Sprite3dCreateOptions(texturePath="sb/3d.png", origin=4)
         )
-    )
-    line3d = Line3d
-    line3d_node = line3d.create(Line3dCreateOptions(texturePath="sb/body3d.png"))
-    line3d_ex = line3d.create_ex(
-        Line3dExCreateOptions(
-            texturePath="sb/body3d.png",
-            edgeSprite="sb/edge.png",
-            capSprite="sb/cap.png",
-            startThickness=1,
-            endThickness=3,
-            orientedCaps=True,
+        triangle3d = generator.create_triangle3d(
+            Triangle3dCreateOptions(texturePath="sb/tri3d.png")
         )
-    )
-    mesh3d = Mesh3d.create(Mesh3dCreateOptions(name="mesh"))
+        line3d = generator.create_line3d(
+            Line3dCreateOptions(texturePath="sb/body3d.png")
+        )
+        line3d_ex = generator.create_line3d_ex(
+            Line3dExCreateOptions(
+                texturePath="sb/body3d.png",
+                edgeSprite="sb/edge.png",
+                capSprite="sb/cap.png",
+                startThickness=1,
+                endThickness=3,
+                orientedCaps=True,
+            )
+        )
+        mesh3d = generator.create_mesh3d(Mesh3dCreateOptions(name="mesh"))
+        node3d = generator.create_node3d(
+            Node3dCreateOptions(name="root3d", layer=OsbLayer.FOREGROUND)
+        )
 
-    node3d_client = Node3d
-    node3d = node3d_client.create(
-        Node3dCreateOptions(name="root3d", layer=OsbLayer.FOREGROUND)
-    )
-    node3d_with_child = node3d_client.add_child(
-        Node3dAddChildOptions(child=sprite3d, node=node3d)
-    )
-    node3d_range = node3d_client.time_range(
-        Node3dTimeRangeOptions(node=node3d_with_child)
-    )
-    object3d = Object3d
-    object3d_with_child = object3d.add_child(
-        Node3dAddChildOptions(child=sprite3d, node=node3d)
-    )
-    object3d_state = object3d.state_at(
-        Object3dStateOptions(node=object3d_with_child, time=0)
-    )
-    flipped = object3d.rotation_flip(
-        Object3dRotationFlipOptions(state=object3d_state, flip=True)
-    )
-    parsed_obj = object3d.parse_obj(
-        ParseObjOptions(text="v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n")
-    )
-    parsed_stl = attempt(
-        "Object3d.parseStl",
-        lambda: object3d.parse_stl(ParseBytesOptions(bytes=[0])),
-    )
-    gltf_json = json.dumps(
-        {
-            "asset": {"version": "2.0"},
-            "scenes": [{"nodes": [0]}],
-            "nodes": [{"mesh": 0}],
-            "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}],
-            "buffers": [
-                {
-                    "byteLength": 36,
-                    "uri": "data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAA==",
-                }
-            ],
-            "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 36}],
-            "accessors": [
-                {
-                    "bufferView": 0,
-                    "componentType": 5126,
-                    "count": 3,
-                    "type": "VEC3",
-                }
-            ],
-        }
-    )
-    parsed_gltf = attempt(
-        "Object3d.parseGltf",
-        lambda: object3d.parse_gltf(
-            ParseBytesOptions(bytes=list(gltf_json.encode("utf-8")))
-        ),
-    )
+        sprite_model = as_model(Node3d, sprite3d.value)
+        triangle_model = as_model(Node3d, triangle3d.value)
+        line_model = as_model(Node3d, line3d.value)
+        line_ex_model = as_model(Node3d, line3d_ex.value)
+        mesh_model = as_model(Node3d, mesh3d.value)
+
+        with Object3d(as_model(Object3dModel, node3d.value)) as root:
+            with_child = root.add_child(sprite_model)
+            node3d_range = with_child.time_range()
+            object3d_state = with_child.state_at(Object3dStateOptions(time=0))
+        flipped = mesh3d.rotation_flip(
+            Mesh3dRotationFlipOptions(state=object3d_state, flip=True)
+        )
+        parsed_obj = client.parsing.parse_obj(
+            ParseObjOptions(text="v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n")
+        )
+        parsed_stl = attempt(
+            "Parsing.parseStl",
+            lambda: client.parsing.parse_stl(ParseBytesOptions(bytes=[0])),
+        )
+        gltf_json = json.dumps(
+            {
+                "asset": {"version": "2.0"},
+                "scenes": [{"nodes": [0]}],
+                "nodes": [{"mesh": 0}],
+                "meshes": [{"primitives": [{"attributes": {"POSITION": 0}}]}],
+                "buffers": [
+                    {
+                        "byteLength": 36,
+                        "uri": "data:application/octet-stream;base64,AAAAAAAAAAAAAAAAAACAPwAAAAAAAAAAAAAAAAAAgD8AAAAAAA==",
+                    }
+                ],
+                "bufferViews": [{"buffer": 0, "byteOffset": 0, "byteLength": 36}],
+                "accessors": [
+                    {
+                        "bufferView": 0,
+                        "componentType": 5126,
+                        "count": 3,
+                        "type": "VEC3",
+                    }
+                ],
+            }
+        )
+        parsed_gltf = attempt(
+            "Parsing.parseGltf",
+            lambda: client.parsing.parse_gltf(
+                ParseBytesOptions(bytes=list(gltf_json.encode("utf-8")))
+            ),
+        )
 
     print(
         {
             "created": {
-                "sprite": sprite3d.kind is not None,
-                "triangle": triangle3d.kind is not None,
-                "line": line3d_node.kind is not None,
-                "lineEx": line3d_ex.kind is not None,
-                "mesh": mesh3d.kind is not None,
+                "sprite": sprite_model.kind is not None,
+                "triangle": triangle_model.kind is not None,
+                "line": line_model.kind is not None,
+                "lineEx": line_ex_model.kind is not None,
+                "mesh": mesh_model.kind is not None,
             },
             "node3dRange": node3d_range,
             "object3dState": object3d_state,

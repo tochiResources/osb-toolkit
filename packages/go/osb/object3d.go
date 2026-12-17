@@ -22,24 +22,24 @@ import (
 type Object3dService service
 
 type Object3dAPIAddChildRequest struct {
-	ctx                   context.Context
-	ApiService            *Object3dService
-	node3dAddChildRequest *Node3dAddChildRequest
+	ctx                     context.Context
+	ApiService              *Object3dService
+	object3dAddChildRequest *Object3dAddChildRequest
 }
 
-func (r Object3dAPIAddChildRequest) Node3dAddChildRequest(node3dAddChildRequest Node3dAddChildRequest) Object3dAPIAddChildRequest {
-	r.node3dAddChildRequest = &node3dAddChildRequest
+func (r Object3dAPIAddChildRequest) Object3dAddChildRequest(object3dAddChildRequest Object3dAddChildRequest) Object3dAPIAddChildRequest {
+	r.object3dAddChildRequest = &object3dAddChildRequest
 	return r
 }
 
-func (r Object3dAPIAddChildRequest) Execute() (*Node3d, *http.Response, error) {
+func (r Object3dAPIAddChildRequest) Execute() (*Object3d, *http.Response, error) {
 	return r.ApiService.addChildExecute(r)
 }
 
 /*
-AddChild Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+AddChild Append a child object to a 2D (3D) parent object and return the updated object.
 
-Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+Append a child object to a 2D (3D) parent object and return the updated object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIAddChildRequest
@@ -53,13 +53,13 @@ func (a *Object3dService) AddChild(ctx context.Context) Object3dAPIAddChildReque
 
 // Execute executes the request
 //
-//	@return Node3d
-func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Node3d, *http.Response, error) {
+//	@return Object3d
+func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Object3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3d
+		localVarReturnValue *Object3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.AddChild")
@@ -67,13 +67,13 @@ func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Node3d
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Object3d.addChild"
+	localVarPath := localBasePath + "/runtime/Object3d.addChild"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.node3dAddChildRequest == nil {
-		return localVarReturnValue, nil, reportError("node3dAddChildRequest is required and must be specified")
+	if r.object3dAddChildRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dAddChildRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,7 @@ func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Node3d
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.node3dAddChildRequest
+	localVarPostBody = r.object3dAddChildRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -133,24 +133,24 @@ func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Node3d
 }
 
 type Object3dAPIAddChildrenRequest struct {
-	ctx                      context.Context
-	ApiService               *Object3dService
-	node3dAddChildrenRequest *Node3dAddChildrenRequest
+	ctx                        context.Context
+	ApiService                 *Object3dService
+	object3dAddChildrenRequest *Object3dAddChildrenRequest
 }
 
-func (r Object3dAPIAddChildrenRequest) Node3dAddChildrenRequest(node3dAddChildrenRequest Node3dAddChildrenRequest) Object3dAPIAddChildrenRequest {
-	r.node3dAddChildrenRequest = &node3dAddChildrenRequest
+func (r Object3dAPIAddChildrenRequest) Object3dAddChildrenRequest(object3dAddChildrenRequest Object3dAddChildrenRequest) Object3dAPIAddChildrenRequest {
+	r.object3dAddChildrenRequest = &object3dAddChildrenRequest
 	return r
 }
 
-func (r Object3dAPIAddChildrenRequest) Execute() (*Node3d, *http.Response, error) {
+func (r Object3dAPIAddChildrenRequest) Execute() (*Object3d, *http.Response, error) {
 	return r.ApiService.addChildrenExecute(r)
 }
 
 /*
-AddChildren Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+AddChildren Append several children to a 2D (3D) parent object and return the updated object.
 
-Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+Append several children to a 2D (3D) parent object and return the updated object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIAddChildrenRequest
@@ -164,13 +164,13 @@ func (a *Object3dService) AddChildren(ctx context.Context) Object3dAPIAddChildre
 
 // Execute executes the request
 //
-//	@return Node3d
-func (a *Object3dService) addChildrenExecute(r Object3dAPIAddChildrenRequest) (*Node3d, *http.Response, error) {
+//	@return Object3d
+func (a *Object3dService) addChildrenExecute(r Object3dAPIAddChildrenRequest) (*Object3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3d
+		localVarReturnValue *Object3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.AddChildren")
@@ -178,13 +178,13 @@ func (a *Object3dService) addChildrenExecute(r Object3dAPIAddChildrenRequest) (*
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Object3d.addChildren"
+	localVarPath := localBasePath + "/runtime/Object3d.addChildren"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.node3dAddChildrenRequest == nil {
-		return localVarReturnValue, nil, reportError("node3dAddChildrenRequest is required and must be specified")
+	if r.object3dAddChildrenRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dAddChildrenRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -205,7 +205,7 @@ func (a *Object3dService) addChildrenExecute(r Object3dAPIAddChildrenRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.node3dAddChildrenRequest
+	localVarPostBody = r.object3dAddChildrenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -243,31 +243,31 @@ func (a *Object3dService) addChildrenExecute(r Object3dAPIAddChildrenRequest) (*
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Object3dAPIParseGltfRequest struct {
-	ctx               context.Context
-	ApiService        *Object3dService
-	parseBytesRequest *ParseBytesRequest
+type Object3dAPIAnchorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
 }
 
-func (r Object3dAPIParseGltfRequest) ParseBytesRequest(parseBytesRequest ParseBytesRequest) Object3dAPIParseGltfRequest {
-	r.parseBytesRequest = &parseBytesRequest
+func (r Object3dAPIAnchorAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIAnchorAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
 	return r
 }
 
-func (r Object3dAPIParseGltfRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.parseGltfExecute(r)
+func (r Object3dAPIAnchorAtRequest) Execute() (*Vector3Result, *http.Response, error) {
+	return r.ApiService.anchorAtExecute(r)
 }
 
 /*
-ParseGltf Parse a glTF binary or text mesh into a 3D mesh node.
+AnchorAt Sample the 2D (3D) object's local anchor at a time.
 
-Parse a glTF binary or text mesh into a 3D mesh node.
+Sample the 2D (3D) object's local anchor at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Object3dAPIParseGltfRequest
+	@return Object3dAPIAnchorAtRequest
 */
-func (a *Object3dService) ParseGltf(ctx context.Context) Object3dAPIParseGltfRequest {
-	return Object3dAPIParseGltfRequest{
+func (a *Object3dService) AnchorAt(ctx context.Context) Object3dAPIAnchorAtRequest {
+	return Object3dAPIAnchorAtRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -275,27 +275,27 @@ func (a *Object3dService) ParseGltf(ctx context.Context) Object3dAPIParseGltfReq
 
 // Execute executes the request
 //
-//	@return Node3d
-func (a *Object3dService) parseGltfExecute(r Object3dAPIParseGltfRequest) (*Node3d, *http.Response, error) {
+//	@return Vector3Result
+func (a *Object3dService) anchorAtExecute(r Object3dAPIAnchorAtRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3d
+		localVarReturnValue *Vector3Result
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ParseGltf")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.AnchorAt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Object3d.parseGltf"
+	localVarPath := localBasePath + "/runtime/Object3d.anchorAt"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.parseBytesRequest == nil {
-		return localVarReturnValue, nil, reportError("parseBytesRequest is required and must be specified")
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *Object3dService) parseGltfExecute(r Object3dAPIParseGltfRequest) (*Node
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.parseBytesRequest
+	localVarPostBody = r.object3dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -354,31 +354,697 @@ func (a *Object3dService) parseGltfExecute(r Object3dAPIParseGltfRequest) (*Node
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Object3dAPIParseObjRequest struct {
+type Object3dAPIColorRequest struct {
+	ctx                  context.Context
+	ApiService           *Object3dService
+	object3dColorRequest *Object3dColorRequest
+}
+
+func (r Object3dAPIColorRequest) Object3dColorRequest(object3dColorRequest Object3dColorRequest) Object3dAPIColorRequest {
+	r.object3dColorRequest = &object3dColorRequest
+	return r
+}
+
+func (r Object3dAPIColorRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.colorExecute(r)
+}
+
+/*
+Color Apply a color command to the 2D (3D) object and its descendants.
+
+Apply a color command to the 2D (3D) object and its descendants.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIColorRequest
+*/
+func (a *Object3dService) Color(ctx context.Context) Object3dAPIColorRequest {
+	return Object3dAPIColorRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Object3dService) colorExecute(r Object3dAPIColorRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.Color")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.color"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dColorRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dColorRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dColorRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIColorAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIColorAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.colorAtExecute(r)
+}
+
+/*
+ColorAt Sample the 2D (3D) object's color at a time.
+
+Sample the 2D (3D) object's color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIColorAtRequest
+*/
+func (a *Object3dService) ColorAt(ctx context.Context) Object3dAPIColorAtRequest {
+	return Object3dAPIColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Object3dService) colorAtExecute(r Object3dAPIColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.colorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIColorHsbRequest struct {
+	ctx                  context.Context
+	ApiService           *Object3dService
+	object3dColorRequest *Object3dColorRequest
+}
+
+func (r Object3dAPIColorHsbRequest) Object3dColorRequest(object3dColorRequest Object3dColorRequest) Object3dAPIColorHsbRequest {
+	r.object3dColorRequest = &object3dColorRequest
+	return r
+}
+
+func (r Object3dAPIColorHsbRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.colorHsbExecute(r)
+}
+
+/*
+ColorHsb Apply a color-HSB command to the 2D (3D) object and its descendants.
+
+Apply a color-HSB command to the 2D (3D) object and its descendants.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIColorHsbRequest
+*/
+func (a *Object3dService) ColorHsb(ctx context.Context) Object3dAPIColorHsbRequest {
+	return Object3dAPIColorHsbRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Object3dService) colorHsbExecute(r Object3dAPIColorHsbRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ColorHsb")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.colorHsb"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dColorRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dColorRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dColorRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIColorHsbAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIColorHsbAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIColorHsbAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIColorHsbAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.colorHsbAtExecute(r)
+}
+
+/*
+ColorHsbAt Sample the 2D (3D) object's color-HSB value at a time.
+
+Sample the 2D (3D) object's color-HSB value at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIColorHsbAtRequest
+*/
+func (a *Object3dService) ColorHsbAt(ctx context.Context) Object3dAPIColorHsbAtRequest {
+	return Object3dAPIColorHsbAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Object3dService) colorHsbAtExecute(r Object3dAPIColorHsbAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ColorHsbAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.colorHsbAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIConfigureRequest struct {
+	ctx                      context.Context
+	ApiService               *Object3dService
+	object3dConfigureRequest *Object3dConfigureRequest
+}
+
+func (r Object3dAPIConfigureRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Object3dAPIConfigureRequest {
+	r.object3dConfigureRequest = &object3dConfigureRequest
+	return r
+}
+
+func (r Object3dAPIConfigureRequest) Execute() (*Object3dInfo, *http.Response, error) {
+	return r.ApiService.configureExecute(r)
+}
+
+/*
+Configure Configure the 2D (3D) object's state, flags and children and return its information.
+
+Configure the 2D (3D) object's state, flags and children and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIConfigureRequest
+*/
+func (a *Object3dService) Configure(ctx context.Context) Object3dAPIConfigureRequest {
+	return Object3dAPIConfigureRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Object3dInfo
+func (a *Object3dService) configureExecute(r Object3dAPIConfigureRequest) (*Object3dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Object3dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.Configure")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.configure"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIFadeRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dFadeRequest *Object3dFadeRequest
+}
+
+func (r Object3dAPIFadeRequest) Object3dFadeRequest(object3dFadeRequest Object3dFadeRequest) Object3dAPIFadeRequest {
+	r.object3dFadeRequest = &object3dFadeRequest
+	return r
+}
+
+func (r Object3dAPIFadeRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.fadeExecute(r)
+}
+
+/*
+Fade Apply an opacity fade command to the 2D (3D) object and its descendants.
+
+Apply an opacity fade command to the 2D (3D) object and its descendants.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIFadeRequest
+*/
+func (a *Object3dService) Fade(ctx context.Context) Object3dAPIFadeRequest {
+	return Object3dAPIFadeRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Object3dService) fadeExecute(r Object3dAPIFadeRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.Fade")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.fade"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dFadeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dFadeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dFadeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIInfoRequest struct {
 	ctx             context.Context
 	ApiService      *Object3dService
-	parseObjRequest *ParseObjRequest
+	object3dRequest *Object3dRequest
 }
 
-func (r Object3dAPIParseObjRequest) ParseObjRequest(parseObjRequest ParseObjRequest) Object3dAPIParseObjRequest {
-	r.parseObjRequest = &parseObjRequest
+func (r Object3dAPIInfoRequest) Object3dRequest(object3dRequest Object3dRequest) Object3dAPIInfoRequest {
+	r.object3dRequest = &object3dRequest
 	return r
 }
 
-func (r Object3dAPIParseObjRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.parseObjExecute(r)
+func (r Object3dAPIInfoRequest) Execute() (*Object3dInfo, *http.Response, error) {
+	return r.ApiService.infoExecute(r)
 }
 
 /*
-ParseObj Parse Wavefront OBJ text into a 3D mesh node.
+Info Return the 2D (3D) object's identity, hierarchy and configuration information.
 
-Parse Wavefront OBJ text into a 3D mesh node.
+Return the 2D (3D) object's identity, hierarchy and configuration information.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Object3dAPIParseObjRequest
+	@return Object3dAPIInfoRequest
 */
-func (a *Object3dService) ParseObj(ctx context.Context) Object3dAPIParseObjRequest {
-	return Object3dAPIParseObjRequest{
+func (a *Object3dService) Info(ctx context.Context) Object3dAPIInfoRequest {
+	return Object3dAPIInfoRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -386,27 +1052,27 @@ func (a *Object3dService) ParseObj(ctx context.Context) Object3dAPIParseObjReque
 
 // Execute executes the request
 //
-//	@return Node3d
-func (a *Object3dService) parseObjExecute(r Object3dAPIParseObjRequest) (*Node3d, *http.Response, error) {
+//	@return Object3dInfo
+func (a *Object3dService) infoExecute(r Object3dAPIInfoRequest) (*Object3dInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3d
+		localVarReturnValue *Object3dInfo
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ParseObj")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.Info")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Object3d.parseObj"
+	localVarPath := localBasePath + "/runtime/Object3d.info"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.parseObjRequest == nil {
-		return localVarReturnValue, nil, reportError("parseObjRequest is required and must be specified")
+	if r.object3dRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +1093,7 @@ func (a *Object3dService) parseObjExecute(r Object3dAPIParseObjRequest) (*Node3d
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.parseObjRequest
+	localVarPostBody = r.object3dRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -465,31 +1131,31 @@ func (a *Object3dService) parseObjExecute(r Object3dAPIParseObjRequest) (*Node3d
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Object3dAPIParseStlRequest struct {
-	ctx               context.Context
-	ApiService        *Object3dService
-	parseBytesRequest *ParseBytesRequest
+type Object3dAPIIsActiveRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
 }
 
-func (r Object3dAPIParseStlRequest) ParseBytesRequest(parseBytesRequest ParseBytesRequest) Object3dAPIParseStlRequest {
-	r.parseBytesRequest = &parseBytesRequest
+func (r Object3dAPIIsActiveRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIIsActiveRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
 	return r
 }
 
-func (r Object3dAPIParseStlRequest) Execute() (*Node3d, *http.Response, error) {
-	return r.ApiService.parseStlExecute(r)
+func (r Object3dAPIIsActiveRequest) Execute() (*BoolResult, *http.Response, error) {
+	return r.ApiService.isActiveExecute(r)
 }
 
 /*
-ParseStl Parse binary or text STL mesh data into a 3D mesh node.
+IsActive Return whether the 2D (3D) object has active commands at a time.
 
-Parse binary or text STL mesh data into a 3D mesh node.
+Return whether the 2D (3D) object has active commands at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Object3dAPIParseStlRequest
+	@return Object3dAPIIsActiveRequest
 */
-func (a *Object3dService) ParseStl(ctx context.Context) Object3dAPIParseStlRequest {
-	return Object3dAPIParseStlRequest{
+func (a *Object3dService) IsActive(ctx context.Context) Object3dAPIIsActiveRequest {
+	return Object3dAPIIsActiveRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -497,27 +1163,27 @@ func (a *Object3dService) ParseStl(ctx context.Context) Object3dAPIParseStlReque
 
 // Execute executes the request
 //
-//	@return Node3d
-func (a *Object3dService) parseStlExecute(r Object3dAPIParseStlRequest) (*Node3d, *http.Response, error) {
+//	@return BoolResult
+func (a *Object3dService) isActiveExecute(r Object3dAPIIsActiveRequest) (*BoolResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3d
+		localVarReturnValue *BoolResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ParseStl")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.IsActive")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Object3d.parseStl"
+	localVarPath := localBasePath + "/runtime/Object3d.isActive"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.parseBytesRequest == nil {
-		return localVarReturnValue, nil, reportError("parseBytesRequest is required and must be specified")
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +1204,7 @@ func (a *Object3dService) parseStlExecute(r Object3dAPIParseStlRequest) (*Node3d
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.parseBytesRequest
+	localVarPostBody = r.object3dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -576,31 +1242,31 @@ func (a *Object3dService) parseStlExecute(r Object3dAPIParseStlRequest) (*Node3d
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type Object3dAPIRotationFlipRequest struct {
-	ctx                         context.Context
-	ApiService                  *Object3dService
-	object3dRotationFlipRequest *Object3dRotationFlipRequest
+type Object3dAPIOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
 }
 
-func (r Object3dAPIRotationFlipRequest) Object3dRotationFlipRequest(object3dRotationFlipRequest Object3dRotationFlipRequest) Object3dAPIRotationFlipRequest {
-	r.object3dRotationFlipRequest = &object3dRotationFlipRequest
+func (r Object3dAPIOpacityAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIOpacityAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
 	return r
 }
 
-func (r Object3dAPIRotationFlipRequest) Execute() (*Object3dState, *http.Response, error) {
-	return r.ApiService.rotationFlipExecute(r)
+func (r Object3dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.opacityAtExecute(r)
 }
 
 /*
-RotationFlip Apply a rotation-flip operation to a sampled 3D object state.
+OpacityAt Sample the 2D (3D) object's opacity at a time.
 
-Apply a rotation-flip operation to a sampled 3D object state.
+Sample the 2D (3D) object's opacity at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return Object3dAPIRotationFlipRequest
+	@return Object3dAPIOpacityAtRequest
 */
-func (a *Object3dService) RotationFlip(ctx context.Context) Object3dAPIRotationFlipRequest {
-	return Object3dAPIRotationFlipRequest{
+func (a *Object3dService) OpacityAt(ctx context.Context) Object3dAPIOpacityAtRequest {
+	return Object3dAPIOpacityAtRequest{
 		ApiService: a,
 		ctx:        ctx,
 	}
@@ -608,27 +1274,27 @@ func (a *Object3dService) RotationFlip(ctx context.Context) Object3dAPIRotationF
 
 // Execute executes the request
 //
-//	@return Object3dState
-func (a *Object3dService) rotationFlipExecute(r Object3dAPIRotationFlipRequest) (*Object3dState, *http.Response, error) {
+//	@return ScalarResult
+func (a *Object3dService) opacityAtExecute(r Object3dAPIOpacityAtRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Object3dState
+		localVarReturnValue *ScalarResult
 	)
 
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.RotationFlip")
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.OpacityAt")
 	if err != nil {
 		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
 	}
 
-	localVarPath := localBasePath + "/bridge/Object3d.rotationFlip"
+	localVarPath := localBasePath + "/runtime/Object3d.opacityAt"
 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.object3dRotationFlipRequest == nil {
-		return localVarReturnValue, nil, reportError("object3dRotationFlipRequest is required and must be specified")
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +1315,895 @@ func (a *Object3dService) rotationFlipExecute(r Object3dAPIRotationFlipRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.object3dRotationFlipRequest
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIParentRequest struct {
+	ctx           context.Context
+	ApiService    *Object3dService
+	parentRequest *ParentRequest
+}
+
+func (r Object3dAPIParentRequest) ParentRequest(parentRequest ParentRequest) Object3dAPIParentRequest {
+	r.parentRequest = &parentRequest
+	return r
+}
+
+func (r Object3dAPIParentRequest) Execute() (*OptionalObject3dResult, *http.Response, error) {
+	return r.ApiService.parentExecute(r)
+}
+
+/*
+Parent Return the 2D (3D) object's parent in its scene tree, when present.
+
+Return the 2D (3D) object's parent in its scene tree, when present.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIParentRequest
+*/
+func (a *Object3dService) Parent(ctx context.Context) Object3dAPIParentRequest {
+	return Object3dAPIParentRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OptionalObject3dResult
+func (a *Object3dService) parentExecute(r Object3dAPIParentRequest) (*OptionalObject3dResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OptionalObject3dResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.Parent")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.parent"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.parentRequest == nil {
+		return localVarReturnValue, nil, reportError("parentRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.parentRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIPositionAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIPositionAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIPositionAtRequest) Execute() (*Vector3Result, *http.Response, error) {
+	return r.ApiService.positionAtExecute(r)
+}
+
+/*
+PositionAt Sample the 2D (3D) object's local position at a time.
+
+Sample the 2D (3D) object's local position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIPositionAtRequest
+*/
+func (a *Object3dService) PositionAt(ctx context.Context) Object3dAPIPositionAtRequest {
+	return Object3dAPIPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector3Result
+func (a *Object3dService) positionAtExecute(r Object3dAPIPositionAtRequest) (*Vector3Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector3Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.PositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.positionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIRemoveChildRequest struct {
+	ctx                        context.Context
+	ApiService                 *Object3dService
+	object3dRemoveChildRequest *Object3dRemoveChildRequest
+}
+
+func (r Object3dAPIRemoveChildRequest) Object3dRemoveChildRequest(object3dRemoveChildRequest Object3dRemoveChildRequest) Object3dAPIRemoveChildRequest {
+	r.object3dRemoveChildRequest = &object3dRemoveChildRequest
+	return r
+}
+
+func (r Object3dAPIRemoveChildRequest) Execute() (*Object3d, *http.Response, error) {
+	return r.ApiService.removeChildExecute(r)
+}
+
+/*
+RemoveChild Remove a child by index from a 2D (3D) parent object and return the updated object.
+
+Remove a child by index from a 2D (3D) parent object and return the updated object.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIRemoveChildRequest
+*/
+func (a *Object3dService) RemoveChild(ctx context.Context) Object3dAPIRemoveChildRequest {
+	return Object3dAPIRemoveChildRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Object3d
+func (a *Object3dService) removeChildExecute(r Object3dAPIRemoveChildRequest) (*Object3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Object3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.RemoveChild")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.removeChild"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dRemoveChildRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dRemoveChildRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dRemoveChildRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIRemoveChildrenRequest struct {
+	ctx                           context.Context
+	ApiService                    *Object3dService
+	object3dRemoveChildrenRequest *Object3dRemoveChildrenRequest
+}
+
+func (r Object3dAPIRemoveChildrenRequest) Object3dRemoveChildrenRequest(object3dRemoveChildrenRequest Object3dRemoveChildrenRequest) Object3dAPIRemoveChildrenRequest {
+	r.object3dRemoveChildrenRequest = &object3dRemoveChildrenRequest
+	return r
+}
+
+func (r Object3dAPIRemoveChildrenRequest) Execute() (*Object3d, *http.Response, error) {
+	return r.ApiService.removeChildrenExecute(r)
+}
+
+/*
+RemoveChildren Remove several children by index from a 2D (3D) parent object and return the updated object.
+
+Remove several children by index from a 2D (3D) parent object and return the updated object.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIRemoveChildrenRequest
+*/
+func (a *Object3dService) RemoveChildren(ctx context.Context) Object3dAPIRemoveChildrenRequest {
+	return Object3dAPIRemoveChildrenRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Object3d
+func (a *Object3dService) removeChildrenExecute(r Object3dAPIRemoveChildrenRequest) (*Object3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Object3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.RemoveChildren")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.removeChildren"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dRemoveChildrenRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dRemoveChildrenRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dRemoveChildrenRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIRotationAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIRotationAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.rotationAtExecute(r)
+}
+
+/*
+RotationAt Sample the 2D (3D) object's local rotation at a time.
+
+Sample the 2D (3D) object's local rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIRotationAtRequest
+*/
+func (a *Object3dService) RotationAt(ctx context.Context) Object3dAPIRotationAtRequest {
+	return Object3dAPIRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Object3dService) rotationAtExecute(r Object3dAPIRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.RotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.rotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIScaleAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIScaleAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIScaleAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIScaleAtRequest) Execute() (*Vector3Result, *http.Response, error) {
+	return r.ApiService.scaleAtExecute(r)
+}
+
+/*
+ScaleAt Sample the 2D (3D) object's local scale at a time.
+
+Sample the 2D (3D) object's local scale at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIScaleAtRequest
+*/
+func (a *Object3dService) ScaleAt(ctx context.Context) Object3dAPIScaleAtRequest {
+	return Object3dAPIScaleAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector3Result
+func (a *Object3dService) scaleAtExecute(r Object3dAPIScaleAtRequest) (*Vector3Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector3Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ScaleAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.scaleAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPISetExcludeRequest struct {
+	ctx                    context.Context
+	ApiService             *Object3dService
+	object3dExcludeRequest *Object3dExcludeRequest
+}
+
+func (r Object3dAPISetExcludeRequest) Object3dExcludeRequest(object3dExcludeRequest Object3dExcludeRequest) Object3dAPISetExcludeRequest {
+	r.object3dExcludeRequest = &object3dExcludeRequest
+	return r
+}
+
+func (r Object3dAPISetExcludeRequest) Execute() (*OkResult, *http.Response, error) {
+	return r.ApiService.setExcludeExecute(r)
+}
+
+/*
+SetExclude Set whether the 2D (3D) object is excluded from output.
+
+Set whether the 2D (3D) object is excluded from output.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPISetExcludeRequest
+*/
+func (a *Object3dService) SetExclude(ctx context.Context) Object3dAPISetExcludeRequest {
+	return Object3dAPISetExcludeRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return OkResult
+func (a *Object3dService) setExcludeExecute(r Object3dAPISetExcludeRequest) (*OkResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *OkResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.SetExclude")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.setExclude"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dExcludeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dExcludeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dExcludeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPISetInitialStateRequest struct {
+	ctx                      context.Context
+	ApiService               *Object3dService
+	object3dConfigureRequest *Object3dConfigureRequest
+}
+
+func (r Object3dAPISetInitialStateRequest) Object3dConfigureRequest(object3dConfigureRequest Object3dConfigureRequest) Object3dAPISetInitialStateRequest {
+	r.object3dConfigureRequest = &object3dConfigureRequest
+	return r
+}
+
+func (r Object3dAPISetInitialStateRequest) Execute() (*Object3dInfo, *http.Response, error) {
+	return r.ApiService.setInitialStateExecute(r)
+}
+
+/*
+SetInitialState Update the 2D (3D) object's initial state and return its information.
+
+Update the 2D (3D) object's initial state and return its information.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPISetInitialStateRequest
+*/
+func (a *Object3dService) SetInitialState(ctx context.Context) Object3dAPISetInitialStateRequest {
+	return Object3dAPISetInitialStateRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Object3dInfo
+func (a *Object3dService) setInitialStateExecute(r Object3dAPISetInitialStateRequest) (*Object3dInfo, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Object3dInfo
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.SetInitialState")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.setInitialState"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dConfigureRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -761,6 +2315,783 @@ func (a *Object3dService) stateAtExecute(r Object3dAPIStateAtRequest) (*Object3d
 	}
 	// body params
 	localVarPostBody = r.object3dStateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPITimeRangeRequest struct {
+	ctx                      context.Context
+	ApiService               *Object3dService
+	object3dTimeRangeRequest *Object3dTimeRangeRequest
+}
+
+func (r Object3dAPITimeRangeRequest) Object3dTimeRangeRequest(object3dTimeRangeRequest Object3dTimeRangeRequest) Object3dAPITimeRangeRequest {
+	r.object3dTimeRangeRequest = &object3dTimeRangeRequest
+	return r
+}
+
+func (r Object3dAPITimeRangeRequest) Execute() (*TimeRangeResult, *http.Response, error) {
+	return r.ApiService.timeRangeExecute(r)
+}
+
+/*
+TimeRange Return the 2D (3D) object subtree's keyframed time span.
+
+Return the 2D (3D) object subtree's keyframed time span.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPITimeRangeRequest
+*/
+func (a *Object3dService) TimeRange(ctx context.Context) Object3dAPITimeRangeRequest {
+	return Object3dAPITimeRangeRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return TimeRangeResult
+func (a *Object3dService) timeRangeExecute(r Object3dAPITimeRangeRequest) (*TimeRangeResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *TimeRangeResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.TimeRange")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.timeRange"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRangeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRangeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRangeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIWorldAnchorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIWorldAnchorAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIWorldAnchorAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIWorldAnchorAtRequest) Execute() (*Vector3Result, *http.Response, error) {
+	return r.ApiService.worldAnchorAtExecute(r)
+}
+
+/*
+WorldAnchorAt Sample the 2D (3D) object's world anchor at a time.
+
+Sample the 2D (3D) object's world anchor at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIWorldAnchorAtRequest
+*/
+func (a *Object3dService) WorldAnchorAt(ctx context.Context) Object3dAPIWorldAnchorAtRequest {
+	return Object3dAPIWorldAnchorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector3Result
+func (a *Object3dService) worldAnchorAtExecute(r Object3dAPIWorldAnchorAtRequest) (*Vector3Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector3Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.WorldAnchorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.worldAnchorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIWorldColorAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIWorldColorAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIWorldColorAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIWorldColorAtRequest) Execute() (*ColorResult, *http.Response, error) {
+	return r.ApiService.worldColorAtExecute(r)
+}
+
+/*
+WorldColorAt Sample the 2D (3D) object's world color at a time.
+
+Sample the 2D (3D) object's world color at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIWorldColorAtRequest
+*/
+func (a *Object3dService) WorldColorAt(ctx context.Context) Object3dAPIWorldColorAtRequest {
+	return Object3dAPIWorldColorAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ColorResult
+func (a *Object3dService) worldColorAtExecute(r Object3dAPIWorldColorAtRequest) (*ColorResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ColorResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.WorldColorAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.worldColorAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIWorldOpacityAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIWorldOpacityAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIWorldOpacityAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIWorldOpacityAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.worldOpacityAtExecute(r)
+}
+
+/*
+WorldOpacityAt Sample the 2D (3D) object's world opacity at a time.
+
+Sample the 2D (3D) object's world opacity at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIWorldOpacityAtRequest
+*/
+func (a *Object3dService) WorldOpacityAt(ctx context.Context) Object3dAPIWorldOpacityAtRequest {
+	return Object3dAPIWorldOpacityAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Object3dService) worldOpacityAtExecute(r Object3dAPIWorldOpacityAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.WorldOpacityAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.worldOpacityAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIWorldPositionAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIWorldPositionAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIWorldPositionAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIWorldPositionAtRequest) Execute() (*Vector3Result, *http.Response, error) {
+	return r.ApiService.worldPositionAtExecute(r)
+}
+
+/*
+WorldPositionAt Sample the 2D (3D) object's world position at a time.
+
+Sample the 2D (3D) object's world position at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIWorldPositionAtRequest
+*/
+func (a *Object3dService) WorldPositionAt(ctx context.Context) Object3dAPIWorldPositionAtRequest {
+	return Object3dAPIWorldPositionAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector3Result
+func (a *Object3dService) worldPositionAtExecute(r Object3dAPIWorldPositionAtRequest) (*Vector3Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector3Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.WorldPositionAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.worldPositionAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIWorldRotationAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIWorldRotationAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIWorldRotationAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIWorldRotationAtRequest) Execute() (*ScalarResult, *http.Response, error) {
+	return r.ApiService.worldRotationAtExecute(r)
+}
+
+/*
+WorldRotationAt Sample the 2D (3D) object's world rotation at a time.
+
+Sample the 2D (3D) object's world rotation at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIWorldRotationAtRequest
+*/
+func (a *Object3dService) WorldRotationAt(ctx context.Context) Object3dAPIWorldRotationAtRequest {
+	return Object3dAPIWorldRotationAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ScalarResult
+func (a *Object3dService) worldRotationAtExecute(r Object3dAPIWorldRotationAtRequest) (*ScalarResult, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ScalarResult
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.WorldRotationAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.worldRotationAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type Object3dAPIWorldScaleAtRequest struct {
+	ctx                 context.Context
+	ApiService          *Object3dService
+	object3dTimeRequest *Object3dTimeRequest
+}
+
+func (r Object3dAPIWorldScaleAtRequest) Object3dTimeRequest(object3dTimeRequest Object3dTimeRequest) Object3dAPIWorldScaleAtRequest {
+	r.object3dTimeRequest = &object3dTimeRequest
+	return r
+}
+
+func (r Object3dAPIWorldScaleAtRequest) Execute() (*Vector3Result, *http.Response, error) {
+	return r.ApiService.worldScaleAtExecute(r)
+}
+
+/*
+WorldScaleAt Sample the 2D (3D) object's world scale at a time.
+
+Sample the 2D (3D) object's world scale at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIWorldScaleAtRequest
+*/
+func (a *Object3dService) WorldScaleAt(ctx context.Context) Object3dAPIWorldScaleAtRequest {
+	return Object3dAPIWorldScaleAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Vector3Result
+func (a *Object3dService) worldScaleAtExecute(r Object3dAPIWorldScaleAtRequest) (*Vector3Result, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Vector3Result
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.WorldScaleAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.worldScaleAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

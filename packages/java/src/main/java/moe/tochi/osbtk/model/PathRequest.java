@@ -171,7 +171,7 @@ public class PathRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!PathRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != PathRequest.class) {
          return null; // this class only serializes 'PathRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

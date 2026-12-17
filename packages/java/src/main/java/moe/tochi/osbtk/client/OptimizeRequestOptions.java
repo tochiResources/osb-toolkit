@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.OptimizeOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * An `.osb` optimization request.

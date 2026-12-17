@@ -1,43 +1,57 @@
-// Generator scene-value factories and stateless scene baking through the
+// Generator scene-value factories and scene baking through the
 // Scene2d/Scene3d clients.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
 
 use osb_sdk::models::{
-    BakeOptions, Node2d, Node3d, Node3dKind, OsbLayer, OsbOrigin, Scene3d, Sprite2d,
+    BakeOptions, DimensionKind, Node2d, Node2dChild, Node3d, Node3dKind, OsbLayer, OsbOrigin,
+    Scene, Scene2d as Scene2dModel, Scene3d as Scene3dModel,
 };
 use osb_sdk::osb_client::{
-    Client, Node3dCreateOptions, Scene2dAddChildOptions, Scene2dCreateNodeOptions,
-    Scene2dGenerateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions,
+    Client, Generator, Node3dCreateOptions, Object2d, Object2dAddChildOptions, Scene2d,
+    SceneCreateOptions, SceneGenerateOptions, Scene3d, Sprite2dCreateOptions, World,
+    WorldCreateOptions,
 };
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
+    let mut generator = Generator::new((640.0, 480.0));
 
-    let root = osb_sdk::osb_client::Scene2d::create_node(Scene2dCreateNodeOptions {
+    let scene2d = Scene2d::default();
+    let root = scene2d.create_node(osb_sdk::osb_client::Node2dCreateOptions {
         layer: Some(OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
-    let sprite = Node2d {
-        sprite: Some(Some(Box::new(Sprite2d {
-            texture_path: "sb/dot.png".to_string(),
-            origin: OsbOrigin::Centre,
-            ..Default::default()
-        }))),
+    let sprite = scene2d.create_sprite(Sprite2dCreateOptions {
+        texture_path: "sb/dot.png".to_string(),
+        additive: None,
+        frame_delay: None,
+        frames: None,
+        loop_type: None,
+        name: None,
+        origin: Some(OsbOrigin::Centre),
+    })?;
+    let root_object = Object2d::new(serde_json::from_value(serde_json::to_value(root.value())?)?);
+    let sprite_node = Node2d {
+        sprite: sprite.value().sprite.clone(),
         ..Default::default()
     };
-    let scene2d = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
-        child: sprite.into(),
-        scene: osb_sdk::models::Scene2d {
-            root: Some(Box::new(root)),
+    let with_child =
+        root_object.add_child(Object2dAddChildOptions::new(Node2dChild::from(sprite_node)))?;
+    let root_model: Node2d =
+        serde_json::from_value(serde_json::to_value(with_child.value())?)?;
+    let generated_scene = generator.generate_scene(SceneGenerateOptions::new(Scene {
+        scene2d: Some(Some(Box::new(Scene2dModel {
+            root: Some(Box::new(root_model)),
             ..Default::default()
-        },
-    })?;
-    let generated_scene = osb_sdk::osb_client::Scene2d::generate(Scene2dGenerateOptions { input: scene2d })?;
+        }))),
+        scene3d: None,
+    }))?;
 
-    let node = osb_sdk::osb_client::Scene3d::create_node(Node3dCreateOptions {
+    let scene3d = Scene3d::default();
+    let node = scene3d.create_node(Node3dCreateOptions {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
@@ -48,31 +62,34 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         additive: Some(Some(false)),
         ..Default::default()
     };
-    let world = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
-        child: node.into(),
-        scene: Scene3d::default(),
-    })?;
-    let world = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
-        child: world_sprite.into(),
-        scene: world,
-    })?;
-    let world = Scene3d {
+    let world_scene = Scene3dModel {
+        nodes: vec![node.value().clone(), world_sprite],
         options: Some(Box::new(BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),
-        ..world
+        ..Default::default()
     };
-    let baked_world = osb_sdk::osb_client::Scene3d::generate(Scene3dGenerateOptions { input: world })?;
+    let baked_world = generator.generate_scene(SceneGenerateOptions::new(Scene {
+        scene2d: None,
+        scene3d: Some(Some(Box::new(world_scene))),
+    }))?;
+    let world = World::default().create(WorldCreateOptions {
+        kind: Some(DimensionKind::Variant3d),
+        ..Default::default()
+    })?;
+    let _ = generator.create_scene2d(SceneCreateOptions::default())?;
 
     let summary = json!({
         "generatedScene": generated_scene.layers.len(),
-        "worldSprites": baked_world.sprites.len(),
+        "worldSprites": baked_world.layers.iter().map(|layer| layer.sprites.len()).sum::<usize>(),
         "worldPaths": baked_world
-            .sprites
+            .layers
             .iter()
-            .map(|sprite| sprite.sprite_path.clone())
+            .flat_map(|layer| layer.sprites.iter())
+            .map(|sprite| sprite.texture_path.clone())
             .collect::<Vec<_>>(),
+        "worldName": world.value().name.as_ref().and_then(|name| name.clone()),
     });
     println!("{}", serde_json::to_string_pretty(&summary)?);
     Ok(())

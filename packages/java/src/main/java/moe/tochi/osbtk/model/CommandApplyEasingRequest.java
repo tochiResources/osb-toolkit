@@ -290,7 +290,7 @@ public class CommandApplyEasingRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandApplyEasingRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandApplyEasingRequest.class) {
          return null; // this class only serializes 'CommandApplyEasingRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

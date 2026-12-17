@@ -38,10 +38,10 @@ namespace tochiRes.osbTK.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="ParameterValue" /> class
-        /// with the <see cref="ParameterValueOneOf" /> class
+        /// with the <see cref="ParameterValueFlipHorizontal" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of ParameterValueOneOf.</param>
-        public ParameterValue(ParameterValueOneOf actualInstance)
+        /// <param name="actualInstance">An instance of ParameterValueFlipHorizontal.</param>
+        public ParameterValue(ParameterValueFlipHorizontal actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -50,10 +50,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ParameterValue" /> class
-        /// with the <see cref="ParameterValueOneOf1" /> class
+        /// with the <see cref="ParameterValueFlipVertical" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of ParameterValueOneOf1.</param>
-        public ParameterValue(ParameterValueOneOf1 actualInstance)
+        /// <param name="actualInstance">An instance of ParameterValueFlipVertical.</param>
+        public ParameterValue(ParameterValueFlipVertical actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -62,10 +62,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="ParameterValue" /> class
-        /// with the <see cref="ParameterValueOneOf2" /> class
+        /// with the <see cref="ParameterValueAdditive" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of ParameterValueOneOf2.</param>
-        public ParameterValue(ParameterValueOneOf2 actualInstance)
+        /// <param name="actualInstance">An instance of ParameterValueAdditive.</param>
+        public ParameterValue(ParameterValueAdditive actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -86,53 +86,53 @@ namespace tochiRes.osbTK.Model
             }
             set
             {
-                if (value.GetType() == typeof(ParameterValueOneOf) || value is ParameterValueOneOf)
+                if (value.GetType() == typeof(ParameterValueAdditive) || value is ParameterValueAdditive)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(ParameterValueOneOf1) || value is ParameterValueOneOf1)
+                else if (value.GetType() == typeof(ParameterValueFlipHorizontal) || value is ParameterValueFlipHorizontal)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(ParameterValueOneOf2) || value is ParameterValueOneOf2)
+                else if (value.GetType() == typeof(ParameterValueFlipVertical) || value is ParameterValueFlipVertical)
                 {
                     this._actualInstance = value;
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical");
                 }
             }
         }
 
         /// <summary>
-        /// Get the actual instance of `ParameterValueOneOf`. If the actual instance is not `ParameterValueOneOf`,
+        /// Get the actual instance of `ParameterValueFlipHorizontal`. If the actual instance is not `ParameterValueFlipHorizontal`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of ParameterValueOneOf</returns>
-        public ParameterValueOneOf GetParameterValueOneOf()
+        /// <returns>An instance of ParameterValueFlipHorizontal</returns>
+        public ParameterValueFlipHorizontal GetParameterValueFlipHorizontal()
         {
-            return (ParameterValueOneOf)this.ActualInstance;
+            return (ParameterValueFlipHorizontal)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `ParameterValueOneOf1`. If the actual instance is not `ParameterValueOneOf1`,
+        /// Get the actual instance of `ParameterValueFlipVertical`. If the actual instance is not `ParameterValueFlipVertical`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of ParameterValueOneOf1</returns>
-        public ParameterValueOneOf1 GetParameterValueOneOf1()
+        /// <returns>An instance of ParameterValueFlipVertical</returns>
+        public ParameterValueFlipVertical GetParameterValueFlipVertical()
         {
-            return (ParameterValueOneOf1)this.ActualInstance;
+            return (ParameterValueFlipVertical)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `ParameterValueOneOf2`. If the actual instance is not `ParameterValueOneOf2`,
+        /// Get the actual instance of `ParameterValueAdditive`. If the actual instance is not `ParameterValueAdditive`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of ParameterValueOneOf2</returns>
-        public ParameterValueOneOf2 GetParameterValueOneOf2()
+        /// <returns>An instance of ParameterValueAdditive</returns>
+        public ParameterValueAdditive GetParameterValueAdditive()
         {
-            return (ParameterValueOneOf2)this.ActualInstance;
+            return (ParameterValueAdditive)this.ActualInstance;
         }
 
         /// <summary>
@@ -176,61 +176,61 @@ namespace tochiRes.osbTK.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(ParameterValueOneOf).GetProperty("AdditionalProperties") == null)
+                if (typeof(ParameterValueAdditive).GetProperty("AdditionalProperties") == null)
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueOneOf>(jsonString, ParameterValue.SerializerSettings));
+                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueAdditive>(jsonString, ParameterValue.SerializerSettings));
                 }
                 else
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueOneOf>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
+                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueAdditive>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("ParameterValueOneOf");
+                matchedTypes.Add("ParameterValueAdditive");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueOneOf: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueAdditive: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(ParameterValueOneOf1).GetProperty("AdditionalProperties") == null)
+                if (typeof(ParameterValueFlipHorizontal).GetProperty("AdditionalProperties") == null)
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueOneOf1>(jsonString, ParameterValue.SerializerSettings));
+                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipHorizontal>(jsonString, ParameterValue.SerializerSettings));
                 }
                 else
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueOneOf1>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
+                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipHorizontal>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("ParameterValueOneOf1");
+                matchedTypes.Add("ParameterValueFlipHorizontal");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueOneOf1: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueFlipHorizontal: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(ParameterValueOneOf2).GetProperty("AdditionalProperties") == null)
+                if (typeof(ParameterValueFlipVertical).GetProperty("AdditionalProperties") == null)
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueOneOf2>(jsonString, ParameterValue.SerializerSettings));
+                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipVertical>(jsonString, ParameterValue.SerializerSettings));
                 }
                 else
                 {
-                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueOneOf2>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
+                    newParameterValue = new ParameterValue(JsonConvert.DeserializeObject<ParameterValueFlipVertical>(jsonString, ParameterValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("ParameterValueOneOf2");
+                matchedTypes.Add("ParameterValueFlipVertical");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueOneOf2: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into ParameterValueFlipVertical: {1}", jsonString, exception.ToString()));
             }
 
             if (match == 0)

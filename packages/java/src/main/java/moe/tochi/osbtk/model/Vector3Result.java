@@ -171,7 +171,7 @@ public class Vector3Result {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Vector3Result.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Vector3Result.class) {
          return null; // this class only serializes 'Vector3Result' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

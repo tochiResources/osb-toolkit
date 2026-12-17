@@ -201,7 +201,7 @@ public class ImageGradientMap {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ImageGradientMap.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ImageGradientMap.class) {
          return null; // this class only serializes 'ImageGradientMap' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

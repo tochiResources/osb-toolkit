@@ -202,7 +202,7 @@ public class WorldAddCameraRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!WorldAddCameraRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != WorldAddCameraRequest.class) {
          return null; // this class only serializes 'WorldAddCameraRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

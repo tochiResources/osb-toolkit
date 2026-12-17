@@ -17,13 +17,9 @@ from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
 from osbtk.api import GeneratorAPI
 from osbtk.client import (
     Animation,
-    Beatmap,
-    Camera2d,
-    Camera3d,
     Color,
     Command,
-    ControlPoint,
-    Core,
+    Engine,
     Curve,
     Diagnostics,
     Easing,
@@ -34,17 +30,9 @@ from osbtk.client import (
     ImageGen,
     Keyframe,
     Layer,
-    Line2d,
-    Line3d,
     Loop,
     Math,
     Media,
-    Mesh2d,
-    Mesh3d,
-    Node2d,
-    Node3d,
-    Object2d,
-    Object3d,
     Optimize,
     Orientation,
     Origin,
@@ -53,18 +41,11 @@ from osbtk.client import (
     Procedural,
     StoryboardField,
     Sample,
-    Scene2d,
-    Scene3d,
     Sprite,
-    Sprite2d,
-    Sprite3d,
     Subdivision,
     Text,
     Timeline,
     TimelineContext,
-    Triangle2d,
-    Triangle3d,
-    World,
 )
 from osbtk.client._base.runtime.storyboard.generator import Generator as GeneratorBase
 from osbtk.client.options import (
@@ -111,13 +92,9 @@ class _Client:
     storyboarding3d = Storyboarding3d
     helpers = Helpers
 
-    beatmap = Beatmap
-    camera2d = Camera2d
-    camera3d = Camera3d
     color = Color
     command = Command
-    control_point = ControlPoint
-    core = Core
+    engine = Engine
     curve = Curve
     diagnostics = Diagnostics
     easing = Easing
@@ -130,27 +107,12 @@ class _Client:
     image = Image
     image_gen = ImageGen
     media = Media
-    scene2d = Scene2d
-    line2d = Line2d
-    line3d = Line3d
-    triangle2d = Triangle2d
-    triangle3d = Triangle3d
-    mesh2d = Mesh2d
-    mesh3d = Mesh3d
-    node2d = Node2d
-    node3d = Node3d
-    scene3d = Scene3d
-    world = World
     timeline_context = TimelineContext
     timeline = Timeline
     parsing = Parsing
     origin = Origin
     storyboard_field = StoryboardField
     osu_playfield = OsuPlayfield
-    sprite2d = Sprite2d
-    sprite3d = Sprite3d
-    object2d = Object2d
-    object3d = Object3d
     subdivision = Subdivision
     procedural = Procedural
     text = Text

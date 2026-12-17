@@ -20,13 +20,13 @@ import {
     TimelineContextToJSON,
     TimelineContextToJSONTyped,
 } from '../timeline/TimelineContext';
-import type { Node3d } from './Node3d';
+import type { Node3d } from '../storyboard/Node3d';
 import {
     Node3dFromJSON,
     Node3dFromJSONTyped,
     Node3dToJSON,
     Node3dToJSONTyped,
-} from './Node3d';
+} from '../storyboard/Node3d';
 import type { BakeOptions } from './BakeOptions';
 import {
     BakeOptionsFromJSON,

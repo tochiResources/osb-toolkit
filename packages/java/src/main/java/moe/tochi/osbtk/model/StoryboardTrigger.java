@@ -304,7 +304,7 @@ public class StoryboardTrigger {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!StoryboardTrigger.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != StoryboardTrigger.class) {
          return null; // this class only serializes 'StoryboardTrigger' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

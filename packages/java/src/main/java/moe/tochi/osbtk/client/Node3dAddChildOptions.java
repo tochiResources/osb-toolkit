@@ -5,6 +5,7 @@ import moe.tochi.osbtk.model.Node3dChild;
 import moe.tochi.osbtk.model.StoryboardLayer;
 import moe.tochi.osbtk.model.StoryboardSprite;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Append a child node, sprite or sprite group to a 3D group node and return

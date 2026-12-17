@@ -1,4 +1,5 @@
 #nullable disable
+#pragma warning disable CS0108, CS0109, CS0114
 using System;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
@@ -49,13 +50,28 @@ public abstract class Animation : Sprite
     /// Return the animation sprite's initial state and frame metadata.
     /// </summary>
     /// <returns>The animation sprite's initial state and animation metadata</returns>
-    public new Model.SpriteInfo Info() => animationApi.Info(new Model.HandleRequest(this.layer, this.sprite));
+    public new Model.AnimationInfo Info() => animationApi.Info(new Model.HandleRequest(this.layer, this.sprite));
 
     /// <summary>
     /// Return the duration of one complete animation loop in milliseconds.
     /// </summary>
     /// <returns>The duration of one animation loop in milliseconds</returns>
     public double LoopDuration() => animationApi.LoopDuration(new Model.HandleRequest(this.layer, this.sprite)).Value;
+
+    /// <summary>
+    /// Sample the animation sprite's state at a time.
+    /// </summary>
+    /// <param name="Time">The sample time in milliseconds.</param>
+    /// <returns>The sampled animation sprite state</returns>
+    public Model.AnimationState StateAt(double Time) =>
+        this.StateAt(new SpriteTimeOptions { Time = Time });
+
+    /// <summary>
+    /// Sample the animation sprite's state at a time.
+    /// </summary>
+    /// <param name="options">A sprite handle pair plus a sample time.</param>
+    /// <returns>The sampled animation sprite state</returns>
+    public Model.AnimationState StateAt(SpriteTimeOptions options) => animationApi.StateAt(new Model.SpriteTimeRequest(this.layer, this.sprite, options.Time));
 
     /// <summary>
     /// Return the frame-numbered texture path active at the requested time.

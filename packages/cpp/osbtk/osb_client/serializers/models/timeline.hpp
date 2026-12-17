@@ -7,6 +7,20 @@
 
 namespace osbtk::osb_client {
 
+inline std::string json(const Mapset& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.beatmaps) add("beatmaps", json(*value.beatmaps));
+    add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const TimelineKey& value) {
     std::string body = "{";
     bool first = true;
@@ -46,20 +60,6 @@ inline std::string json(const TimelineModel& value) {
     };
     if (value.children) add("children", json(*value.children));
     if (value.clips) add("clips", json(*value.clips));
-    body += "}";
-    return body;
-}
-
-inline std::string json(const Mapset& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.beatmaps) add("beatmaps", json(*value.beatmaps));
-    add("name", sdk::detail::quote(value.name));
     body += "}";
     return body;
 }

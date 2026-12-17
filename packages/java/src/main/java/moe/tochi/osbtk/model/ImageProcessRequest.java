@@ -233,7 +233,7 @@ public class ImageProcessRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ImageProcessRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ImageProcessRequest.class) {
          return null; // this class only serializes 'ImageProcessRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -297,7 +297,7 @@ public class CurveSpec {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CurveSpec.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CurveSpec.class) {
          return null; // this class only serializes 'CurveSpec' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

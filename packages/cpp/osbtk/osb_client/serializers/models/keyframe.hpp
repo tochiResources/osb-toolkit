@@ -35,20 +35,6 @@ inline std::string json(const Channel2d& value) {
     return body;
 }
 
-inline std::string json(const Keyframe4& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("time", sdk::detail::number(value.time));
-    add("value", json(value.value));
-    body += "}";
-    return body;
-}
-
 inline std::string json(const Keyframe3& value) {
     std::string body = "{";
     bool first = true;
@@ -73,6 +59,20 @@ inline std::string json(const Keyframe1& value) {
     };
     add("time", sdk::detail::number(value.time));
     add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe4& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", json(value.value));
     body += "}";
     return body;
 }

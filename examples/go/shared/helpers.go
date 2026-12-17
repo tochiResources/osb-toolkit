@@ -8,6 +8,7 @@ import (
 	"math"
 	"os"
 	"path/filepath"
+	"strings"
 
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 )
@@ -54,17 +55,17 @@ func CameraContext() osb.ProjectionContext {
 	return osb.ProjectionContext{
 		Wvp: IdentityMatrix,
 		Camera: osb.Camera3dState{
-			ViewProjection:  IdentityMatrix,
-			AspectRatio:     1,
-			FocusDistance:   1,
-			ResolutionScale: 1,
-			NearClip:        0,
-			NearFade:        0,
-			FarFade:         100,
-			FarClip:         100,
-			DofFocus:        0,
-			DofRange:        0,
-			DofMaxBlur:      0,
+			ViewProjection:  Ptr(IdentityMatrix),
+			AspectRatio:     Ptr(1.0),
+			FocusDistance:   Ptr(1.0),
+			ResolutionScale: Ptr(1.0),
+			NearClip:        Ptr(0.0),
+			NearFade:        Ptr(0.0),
+			FarFade:         Ptr(100.0),
+			FarClip:         Ptr(100.0),
+			DofFocus:        Ptr(0.0),
+			DofRange:        Ptr(0.0),
+			DofMaxBlur:      Ptr(0.0),
 		},
 		SpriteScale: osb.Vector2{X: 1, Y: 1},
 		WorldScale:  osb.Vector3{X: 1, Y: 1, Z: 1},
@@ -83,6 +84,34 @@ func Attempt[T any](label string, run func() (T, error)) any {
 	return value
 }
 
+// AsModel converts a runtime client value into the requested generated model.
+func AsModel[T any](value any) T {
+	if typed, ok := value.(T); ok {
+		return typed
+	}
+	var model T
+	raw, err := json.Marshal(value)
+	if err != nil {
+		panic(err)
+	}
+	if err := json.Unmarshal(raw, &model); err != nil {
+		if strings.Contains(err.Error(), "required property index") {
+			var object map[string]any
+			if err := json.Unmarshal(raw, &object); err == nil {
+				if _, ok := object["index"]; !ok {
+					object["index"] = 0
+					if fixed, err := json.Marshal(object); err == nil {
+						if retry := json.Unmarshal(fixed, &model); retry == nil {
+							return model
+						}
+					}
+				}
+			}
+		}
+		panic(err)
+	}
+	return model
+}
 // Ptr returns a pointer to value.
 func Ptr[T any](value T) *T {
 	return &value
@@ -192,14 +221,14 @@ func Print(value any) {
 // ScalarCommandValue wraps a scalar command endpoint.
 func ScalarCommandValue(value float64) osb.CommandValue {
 	return osb.CommandValue{
-		BakedValueOneOf: &osb.BakedValueOneOf{Kind: "scalar", Value: value},
+		CommandValueScalar: &osb.CommandValueScalar{Kind: "scalar", Value: value},
 	}
 }
 
 // VectorCommandValue wraps a 2D command endpoint.
 func VectorCommandValue(x, y float64) osb.CommandValue {
 	return osb.CommandValue{
-		BakedValueOneOf1: &osb.BakedValueOneOf1{
+		CommandValueVector2: &osb.CommandValueVector2{
 			Kind:  "vector2",
 			Value: osb.Vector2{X: x, Y: y},
 		},
@@ -209,6 +238,6 @@ func VectorCommandValue(x, y float64) osb.CommandValue {
 // ColorCommandValue wraps a colour command endpoint.
 func ColorCommandValue(color osb.Color4) osb.CommandValue {
 	return osb.CommandValue{
-		CommandValueOneOf: &osb.CommandValueOneOf{Kind: "color", Value: color},
+		CommandValueColor: &osb.CommandValueColor{Kind: "color", Value: color},
 	}
 }

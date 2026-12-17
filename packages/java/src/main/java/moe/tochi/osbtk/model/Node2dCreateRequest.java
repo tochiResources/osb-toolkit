@@ -225,7 +225,7 @@ public class Node2dCreateRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Node2dCreateRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Node2dCreateRequest.class) {
          return null; // this class only serializes 'Node2dCreateRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

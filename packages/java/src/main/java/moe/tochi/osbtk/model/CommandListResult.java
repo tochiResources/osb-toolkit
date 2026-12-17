@@ -189,7 +189,7 @@ public class CommandListResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!CommandListResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != CommandListResult.class) {
          return null; // this class only serializes 'CommandListResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

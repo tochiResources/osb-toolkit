@@ -17,7 +17,7 @@ inline Json AnimationBase::frame_at(const SpriteTimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json AnimationBase::frame_at(T&& value) {
     SpriteTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return frame_at(positional_options);
+    return AnimationBase::frame_at(positional_options);
 }
 
 inline Json AnimationBase::info() {
@@ -28,6 +28,16 @@ inline double AnimationBase::loop_duration() {
     return sb_->exec("Animation.loopDuration", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
 }
 
+inline Json AnimationBase::state_at(const SpriteTimeOptions& options) {
+    return sb_->exec("Animation.stateAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json AnimationBase::state_at(T&& value) {
+    SpriteTimeOptions positional_options;
+    positional_options.time = std::forward<T>(value);
+    return AnimationBase::state_at(positional_options);
+}
+
 inline std::string AnimationBase::texture_path_at(const SpriteTimeOptions& options) {
     return sb_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
 }
@@ -35,7 +45,7 @@ inline std::string AnimationBase::texture_path_at(const SpriteTimeOptions& optio
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline std::string AnimationBase::texture_path_at(T&& value) {
     SpriteTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return texture_path_at(positional_options);
+    return AnimationBase::texture_path_at(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

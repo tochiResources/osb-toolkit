@@ -13,14 +13,14 @@ inline Json CommandBase::align_commands(const CommandAlignCommandsOptions& optio
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::align_commands(T&& value) {
     CommandAlignCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return align_commands(positional_options);
+    return CommandBase::align_commands(positional_options);
 }
 
 inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat) {
     CommandAlignCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.beat = beat;
-    return align_commands(positional_options);
+    return CommandBase::align_commands(positional_options);
 }
 
 inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset) {
@@ -28,7 +28,7 @@ inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands,
     positional_options.commands = commands;
     positional_options.beat = beat;
     positional_options.offset = offset;
-    return align_commands(positional_options);
+    return CommandBase::align_commands(positional_options);
 }
 
 inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset, std::optional<int> subdivision) {
@@ -37,7 +37,7 @@ inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands,
     positional_options.beat = beat;
     positional_options.offset = offset;
     positional_options.subdivision = subdivision;
-    return align_commands(positional_options);
+    return CommandBase::align_commands(positional_options);
 }
 
 inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands, std::optional<double> beat, std::optional<double> offset, std::optional<int> subdivision, std::optional<double> value_step) {
@@ -47,7 +47,7 @@ inline Json CommandBase::align_commands(std::vector<StoryboardCommand> commands,
     positional_options.offset = offset;
     positional_options.subdivision = subdivision;
     positional_options.value_step = value_step;
-    return align_commands(positional_options);
+    return CommandBase::align_commands(positional_options);
 }
 
 inline Json CommandBase::apply_bezier(const CommandApplyBezierOptions& options) {
@@ -62,7 +62,7 @@ inline Json CommandBase::apply_bezier(std::vector<StoryboardCommand> commands, s
     positional_options.x2 = x2;
     positional_options.y1 = y1;
     positional_options.y2 = y2;
-    return apply_bezier(positional_options);
+    return CommandBase::apply_bezier(positional_options);
 }
 
 inline Json CommandBase::apply_bezier(std::vector<StoryboardCommand> commands, std::string kind, double x1, double x2, double y1, double y2, std::optional<int> samples) {
@@ -74,7 +74,7 @@ inline Json CommandBase::apply_bezier(std::vector<StoryboardCommand> commands, s
     positional_options.y1 = y1;
     positional_options.y2 = y2;
     positional_options.samples = samples;
-    return apply_bezier(positional_options);
+    return CommandBase::apply_bezier(positional_options);
 }
 
 inline Json CommandBase::apply_easing(const CommandApplyEasingOptions& options) {
@@ -86,7 +86,7 @@ inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, s
     positional_options.commands = commands;
     positional_options.easing = easing;
     positional_options.kind = kind;
-    return apply_easing(positional_options);
+    return CommandBase::apply_easing(positional_options);
 }
 
 inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, std::string easing, std::string kind, std::optional<int> samples) {
@@ -95,7 +95,7 @@ inline Json CommandBase::apply_easing(std::vector<StoryboardCommand> commands, s
     positional_options.easing = easing;
     positional_options.kind = kind;
     positional_options.samples = samples;
-    return apply_easing(positional_options);
+    return CommandBase::apply_easing(positional_options);
 }
 
 inline Json CommandBase::call(const HelperOptions& options) {
@@ -105,14 +105,14 @@ inline Json CommandBase::call(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json CommandBase::call(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return call(positional_options);
+    return CommandBase::call(positional_options);
 }
 
 inline Json CommandBase::call(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return call(positional_options);
+    return CommandBase::call(positional_options);
 }
 
 inline Json CommandBase::duplicate_commands(const CommandDuplicateCommandsOptions& options) {
@@ -122,14 +122,14 @@ inline Json CommandBase::duplicate_commands(const CommandDuplicateCommandsOption
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::duplicate_commands(T&& value) {
     CommandDuplicateCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return duplicate_commands(positional_options);
+    return CommandBase::duplicate_commands(positional_options);
 }
 
 inline Json CommandBase::duplicate_commands(std::vector<StoryboardCommand> commands, std::optional<int> count) {
     CommandDuplicateCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.count = count;
-    return duplicate_commands(positional_options);
+    return CommandBase::duplicate_commands(positional_options);
 }
 
 inline Json CommandBase::duplicate_commands(std::vector<StoryboardCommand> commands, std::optional<int> count, std::optional<double> offset) {
@@ -137,7 +137,7 @@ inline Json CommandBase::duplicate_commands(std::vector<StoryboardCommand> comma
     positional_options.commands = commands;
     positional_options.count = count;
     positional_options.offset = offset;
-    return duplicate_commands(positional_options);
+    return CommandBase::duplicate_commands(positional_options);
 }
 
 inline Json CommandBase::filter_commands(const CommandFilterCommandsOptions& options) {
@@ -147,14 +147,14 @@ inline Json CommandBase::filter_commands(const CommandFilterCommandsOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::filter_commands(T&& value) {
     CommandFilterCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return filter_commands(positional_options);
+    return CommandBase::filter_commands(positional_options);
 }
 
 inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end) {
     CommandFilterCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.end = end;
-    return filter_commands(positional_options);
+    return CommandBase::filter_commands(positional_options);
 }
 
 inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind) {
@@ -162,7 +162,7 @@ inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands
     positional_options.commands = commands;
     positional_options.end = end;
     positional_options.kind = kind;
-    return filter_commands(positional_options);
+    return CommandBase::filter_commands(positional_options);
 }
 
 inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
@@ -171,7 +171,7 @@ inline Json CommandBase::filter_commands(std::vector<StoryboardCommand> commands
     positional_options.end = end;
     positional_options.kind = kind;
     positional_options.start = start;
-    return filter_commands(positional_options);
+    return CommandBase::filter_commands(positional_options);
 }
 
 inline Json CommandBase::flatten_commands(const CommandFlattenCommandsOptions& options) {
@@ -181,14 +181,14 @@ inline Json CommandBase::flatten_commands(const CommandFlattenCommandsOptions& o
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::flatten_commands(T&& value) {
     CommandFlattenCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return flatten_commands(positional_options);
+    return CommandBase::flatten_commands(positional_options);
 }
 
 inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind) {
     CommandFlattenCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.kind = kind;
-    return flatten_commands(positional_options);
+    return CommandBase::flatten_commands(positional_options);
 }
 
 inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode) {
@@ -196,7 +196,7 @@ inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> command
     positional_options.commands = commands;
     positional_options.kind = kind;
     positional_options.mode = mode;
-    return flatten_commands(positional_options);
+    return CommandBase::flatten_commands(positional_options);
 }
 
 inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> commands, std::optional<std::string> kind, std::optional<sdk::FlattenMode> mode, std::optional<double> value) {
@@ -205,7 +205,7 @@ inline Json CommandBase::flatten_commands(std::vector<StoryboardCommand> command
     positional_options.kind = kind;
     positional_options.mode = mode;
     positional_options.value = value;
-    return flatten_commands(positional_options);
+    return CommandBase::flatten_commands(positional_options);
 }
 
 inline Json CommandBase::map_commands(const CommandMapCommandsOptions& options) {
@@ -215,14 +215,14 @@ inline Json CommandBase::map_commands(const CommandMapCommandsOptions& options) 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::map_commands(T&& value) {
     CommandMapCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return map_commands(positional_options);
+    return CommandBase::map_commands(positional_options);
 }
 
 inline Json CommandBase::map_commands(std::vector<StoryboardCommand> commands, std::optional<double> value_offset) {
     CommandMapCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.value_offset = value_offset;
-    return map_commands(positional_options);
+    return CommandBase::map_commands(positional_options);
 }
 
 inline Json CommandBase::map_commands(std::vector<StoryboardCommand> commands, std::optional<double> value_offset, std::optional<double> value_scale) {
@@ -230,7 +230,7 @@ inline Json CommandBase::map_commands(std::vector<StoryboardCommand> commands, s
     positional_options.commands = commands;
     positional_options.value_offset = value_offset;
     positional_options.value_scale = value_scale;
-    return map_commands(positional_options);
+    return CommandBase::map_commands(positional_options);
 }
 
 inline Json CommandBase::merge_commands(const CommandMergeCommandsOptions& options) {
@@ -240,14 +240,14 @@ inline Json CommandBase::merge_commands(const CommandMergeCommandsOptions& optio
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::merge_commands(T&& value) {
     CommandMergeCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return merge_commands(positional_options);
+    return CommandBase::merge_commands(positional_options);
 }
 
 inline Json CommandBase::merge_commands(std::vector<StoryboardCommand> commands, std::optional<double> tolerance) {
     CommandMergeCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.tolerance = tolerance;
-    return merge_commands(positional_options);
+    return CommandBase::merge_commands(positional_options);
 }
 
 inline Json CommandBase::quantize_commands(const CommandQuantizeCommandsOptions& options) {
@@ -257,14 +257,14 @@ inline Json CommandBase::quantize_commands(const CommandQuantizeCommandsOptions&
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::quantize_commands(T&& value) {
     CommandQuantizeCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return quantize_commands(positional_options);
+    return CommandBase::quantize_commands(positional_options);
 }
 
 inline Json CommandBase::quantize_commands(std::vector<StoryboardCommand> commands, std::optional<double> time_step) {
     CommandQuantizeCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.time_step = time_step;
-    return quantize_commands(positional_options);
+    return CommandBase::quantize_commands(positional_options);
 }
 
 inline Json CommandBase::quantize_commands(std::vector<StoryboardCommand> commands, std::optional<double> time_step, std::optional<double> value_step) {
@@ -272,7 +272,7 @@ inline Json CommandBase::quantize_commands(std::vector<StoryboardCommand> comman
     positional_options.commands = commands;
     positional_options.time_step = time_step;
     positional_options.value_step = value_step;
-    return quantize_commands(positional_options);
+    return CommandBase::quantize_commands(positional_options);
 }
 
 inline Json CommandBase::randomize_commands(const CommandRandomizeCommandsOptions& options) {
@@ -282,14 +282,14 @@ inline Json CommandBase::randomize_commands(const CommandRandomizeCommandsOption
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::randomize_commands(T&& value) {
     CommandRandomizeCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return randomize_commands(positional_options);
+    return CommandBase::randomize_commands(positional_options);
 }
 
 inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max) {
     CommandRandomizeCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.max = max;
-    return randomize_commands(positional_options);
+    return CommandBase::randomize_commands(positional_options);
 }
 
 inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max, std::optional<double> min) {
@@ -297,7 +297,7 @@ inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> comma
     positional_options.commands = commands;
     positional_options.max = max;
     positional_options.min = min;
-    return randomize_commands(positional_options);
+    return CommandBase::randomize_commands(positional_options);
 }
 
 inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> commands, std::optional<double> max, std::optional<double> min, std::optional<int> seed) {
@@ -306,7 +306,7 @@ inline Json CommandBase::randomize_commands(std::vector<StoryboardCommand> comma
     positional_options.max = max;
     positional_options.min = min;
     positional_options.seed = seed;
-    return randomize_commands(positional_options);
+    return CommandBase::randomize_commands(positional_options);
 }
 
 inline Json CommandBase::remove_commands(const CommandRemoveCommandsOptions& options) {
@@ -316,14 +316,14 @@ inline Json CommandBase::remove_commands(const CommandRemoveCommandsOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::remove_commands(T&& value) {
     CommandRemoveCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return remove_commands(positional_options);
+    return CommandBase::remove_commands(positional_options);
 }
 
 inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end) {
     CommandRemoveCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.end = end;
-    return remove_commands(positional_options);
+    return CommandBase::remove_commands(positional_options);
 }
 
 inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind) {
@@ -331,7 +331,7 @@ inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands
     positional_options.commands = commands;
     positional_options.end = end;
     positional_options.kind = kind;
-    return remove_commands(positional_options);
+    return CommandBase::remove_commands(positional_options);
 }
 
 inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
@@ -340,7 +340,7 @@ inline Json CommandBase::remove_commands(std::vector<StoryboardCommand> commands
     positional_options.end = end;
     positional_options.kind = kind;
     positional_options.start = start;
-    return remove_commands(positional_options);
+    return CommandBase::remove_commands(positional_options);
 }
 
 inline Json CommandBase::reverse_commands(const CommandReverseCommandsOptions& options) {
@@ -352,7 +352,7 @@ inline Json CommandBase::reverse_commands(std::vector<StoryboardCommand> command
     positional_options.commands = commands;
     positional_options.end = end;
     positional_options.start = start;
-    return reverse_commands(positional_options);
+    return CommandBase::reverse_commands(positional_options);
 }
 
 inline Json CommandBase::scale_commands(const CommandScaleCommandsOptions& options) {
@@ -363,7 +363,7 @@ inline Json CommandBase::scale_commands(std::vector<StoryboardCommand> commands,
     CommandScaleCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.factor = factor;
-    return scale_commands(positional_options);
+    return CommandBase::scale_commands(positional_options);
 }
 
 inline Json CommandBase::scale_commands(std::vector<StoryboardCommand> commands, double factor, std::optional<double> anchor) {
@@ -371,7 +371,7 @@ inline Json CommandBase::scale_commands(std::vector<StoryboardCommand> commands,
     positional_options.commands = commands;
     positional_options.factor = factor;
     positional_options.anchor = anchor;
-    return scale_commands(positional_options);
+    return CommandBase::scale_commands(positional_options);
 }
 
 inline Json CommandBase::select_commands(const CommandSelectCommandsOptions& options) {
@@ -381,14 +381,14 @@ inline Json CommandBase::select_commands(const CommandSelectCommandsOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<StoryboardCommand>, T>, int>> inline Json CommandBase::select_commands(T&& value) {
     CommandSelectCommandsOptions positional_options;
     positional_options.commands = std::forward<T>(value);
-    return select_commands(positional_options);
+    return CommandBase::select_commands(positional_options);
 }
 
 inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end) {
     CommandSelectCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.end = end;
-    return select_commands(positional_options);
+    return CommandBase::select_commands(positional_options);
 }
 
 inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind) {
@@ -396,7 +396,7 @@ inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands
     positional_options.commands = commands;
     positional_options.end = end;
     positional_options.kind = kind;
-    return select_commands(positional_options);
+    return CommandBase::select_commands(positional_options);
 }
 
 inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands, std::optional<double> end, std::optional<std::string> kind, std::optional<double> start) {
@@ -405,7 +405,7 @@ inline Json CommandBase::select_commands(std::vector<StoryboardCommand> commands
     positional_options.end = end;
     positional_options.kind = kind;
     positional_options.start = start;
-    return select_commands(positional_options);
+    return CommandBase::select_commands(positional_options);
 }
 
 inline Json CommandBase::set_easing(const CommandSetEasingOptions& options) {
@@ -416,7 +416,7 @@ inline Json CommandBase::set_easing(std::vector<StoryboardCommand> commands, std
     CommandSetEasingOptions positional_options;
     positional_options.commands = commands;
     positional_options.easing = easing;
-    return set_easing(positional_options);
+    return CommandBase::set_easing(positional_options);
 }
 
 inline Json CommandBase::shift_commands(const CommandShiftCommandsOptions& options) {
@@ -427,7 +427,7 @@ inline Json CommandBase::shift_commands(std::vector<StoryboardCommand> commands,
     CommandShiftCommandsOptions positional_options;
     positional_options.commands = commands;
     positional_options.delta = delta;
-    return shift_commands(positional_options);
+    return CommandBase::shift_commands(positional_options);
 }
 
 inline Json CommandBase::split_commands(const CommandSplitCommandsOptions& options) {
@@ -438,7 +438,7 @@ inline Json CommandBase::split_commands(double at, std::vector<StoryboardCommand
     CommandSplitCommandsOptions positional_options;
     positional_options.at = at;
     positional_options.commands = commands;
-    return split_commands(positional_options);
+    return CommandBase::split_commands(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

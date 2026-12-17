@@ -15,7 +15,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     positional_options.input_pattern = input_pattern;
     positional_options.output = output;
     positional_options.fps = fps;
-    return encode_video(positional_options);
+    return MediaBase::encode_video(positional_options);
 }
 
 inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec) {
@@ -24,7 +24,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     positional_options.output = output;
     positional_options.fps = fps;
     positional_options.codec = codec;
-    return encode_video(positional_options);
+    return MediaBase::encode_video(positional_options);
 }
 
 inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf) {
@@ -34,7 +34,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     positional_options.fps = fps;
     positional_options.codec = codec;
     positional_options.crf = crf;
-    return encode_video(positional_options);
+    return MediaBase::encode_video(positional_options);
 }
 
 inline Json MediaBase::encode_video(std::string input_pattern, std::string output, double fps, std::optional<sdk::VideoCodec> codec, std::optional<int> crf, std::optional<sdk::PixelFormat> pixel_format) {
@@ -45,7 +45,7 @@ inline Json MediaBase::encode_video(std::string input_pattern, std::string outpu
     positional_options.codec = codec;
     positional_options.crf = crf;
     positional_options.pixel_format = pixel_format;
-    return encode_video(positional_options);
+    return MediaBase::encode_video(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(const StoryboardVideoOptions& options) {
@@ -59,7 +59,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.resource_dir = resource_dir;
     positional_options.text = text;
     positional_options.width = width;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path) {
@@ -70,7 +70,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.text = text;
     positional_options.width = width;
     positional_options.audio_path = audio_path;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf) {
@@ -82,7 +82,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.width = width;
     positional_options.audio_path = audio_path;
     positional_options.crf = crf;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end) {
@@ -95,7 +95,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.audio_path = audio_path;
     positional_options.crf = crf;
     positional_options.end = end;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps) {
@@ -109,7 +109,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.crf = crf;
     positional_options.end = end;
     positional_options.fps = fps;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format) {
@@ -124,7 +124,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.end = end;
     positional_options.fps = fps;
     positional_options.pixel_format = pixel_format;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x) {
@@ -140,7 +140,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.fps = fps;
     positional_options.pixel_format = pixel_format;
     positional_options.resolution_x = resolution_x;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y) {
@@ -157,7 +157,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.pixel_format = pixel_format;
     positional_options.resolution_x = resolution_x;
     positional_options.resolution_y = resolution_y;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline Json MediaBase::export_storyboard(int height, std::string output, std::string resource_dir, std::string text, int width, std::optional<std::string> audio_path, std::optional<int> crf, std::optional<double> end, std::optional<double> fps, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> resolution_x, std::optional<double> resolution_y, std::optional<double> start) {
@@ -175,7 +175,7 @@ inline Json MediaBase::export_storyboard(int height, std::string output, std::st
     positional_options.resolution_x = resolution_x;
     positional_options.resolution_y = resolution_y;
     positional_options.start = start;
-    return export_storyboard(positional_options);
+    return MediaBase::export_storyboard(positional_options);
 }
 
 inline void MediaBase::extract_audio(const ExtractAudioOptions& options) {
@@ -186,7 +186,7 @@ inline void MediaBase::extract_audio(std::string input, std::string output) {
     ExtractAudioOptions positional_options;
     positional_options.input = input;
     positional_options.output = output;
-    extract_audio(positional_options);
+    MediaBase::extract_audio(positional_options);
 }
 
 inline Json MediaBase::extract_frames(const ExtractFramesOptions& options) {
@@ -197,7 +197,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir)
     ExtractFramesOptions positional_options;
     positional_options.input = input;
     positional_options.output_dir = output_dir;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count) {
@@ -205,7 +205,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.input = input;
     positional_options.output_dir = output_dir;
     positional_options.count = count;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end) {
@@ -214,7 +214,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.output_dir = output_dir;
     positional_options.count = count;
     positional_options.end = end;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps) {
@@ -224,7 +224,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.count = count;
     positional_options.end = end;
     positional_options.fps = fps;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height) {
@@ -235,7 +235,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.end = end;
     positional_options.fps = fps;
     positional_options.height = height;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format) {
@@ -247,7 +247,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.fps = fps;
     positional_options.height = height;
     positional_options.pixel_format = pixel_format;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> start) {
@@ -260,7 +260,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.height = height;
     positional_options.pixel_format = pixel_format;
     positional_options.start = start;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::extract_frames(std::string input, std::string output_dir, std::optional<int> count, std::optional<double> end, std::optional<double> fps, std::optional<int> height, std::optional<sdk::PixelFormat> pixel_format, std::optional<double> start, std::optional<int> width) {
@@ -274,7 +274,7 @@ inline Json MediaBase::extract_frames(std::string input, std::string output_dir,
     positional_options.pixel_format = pixel_format;
     positional_options.start = start;
     positional_options.width = width;
-    return extract_frames(positional_options);
+    return MediaBase::extract_frames(positional_options);
 }
 
 inline Json MediaBase::info(const PathOptions& options) {
@@ -284,7 +284,7 @@ inline Json MediaBase::info(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json MediaBase::info(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return info(positional_options);
+    return MediaBase::info(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

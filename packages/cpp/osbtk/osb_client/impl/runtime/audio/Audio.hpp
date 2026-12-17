@@ -17,14 +17,14 @@ inline Json AudioBase::fft(const FftOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json AudioBase::fft(T&& value) {
     FftOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff) {
     FftOptions positional_options;
     positional_options.path = path;
     positional_options.cutoff = cutoff;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing) {
@@ -32,7 +32,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.path = path;
     positional_options.cutoff = cutoff;
     positional_options.easing = easing;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values) {
@@ -41,7 +41,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.cutoff = cutoff;
     positional_options.easing = easing;
     positional_options.floating_point_values = floating_point_values;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff) {
@@ -51,7 +51,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.easing = easing;
     positional_options.floating_point_values = floating_point_values;
     positional_options.frequency_cutoff = frequency_cutoff;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier) {
@@ -62,7 +62,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.floating_point_values = floating_point_values;
     positional_options.frequency_cutoff = frequency_cutoff;
     positional_options.length_multiplier = length_multiplier;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes) {
@@ -74,7 +74,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.frequency_cutoff = frequency_cutoff;
     positional_options.length_multiplier = length_multiplier;
     positional_options.magnitudes = magnitudes;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels) {
@@ -87,7 +87,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.length_multiplier = length_multiplier;
     positional_options.magnitudes = magnitudes;
     positional_options.split_channels = split_channels;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch) {
@@ -101,7 +101,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.magnitudes = magnitudes;
     positional_options.split_channels = split_channels;
     positional_options.stretch = stretch;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<int> magnitudes, std::optional<bool> split_channels, std::optional<double> stretch, std::optional<double> time) {
@@ -116,7 +116,7 @@ inline Json AudioBase::fft(std::string path, std::optional<double> cutoff, std::
     positional_options.split_channels = split_channels;
     positional_options.stretch = stretch;
     positional_options.time = time;
-    return fft(positional_options);
+    return AudioBase::fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(const GetFftOptions& options) {
@@ -127,7 +127,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes) {
     GetFftOptions positional_options;
     positional_options.time = time;
     positional_options.magnitudes = magnitudes;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff) {
@@ -135,7 +135,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.time = time;
     positional_options.magnitudes = magnitudes;
     positional_options.cutoff = cutoff;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing) {
@@ -144,7 +144,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.magnitudes = magnitudes;
     positional_options.cutoff = cutoff;
     positional_options.easing = easing;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values) {
@@ -154,7 +154,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.cutoff = cutoff;
     positional_options.easing = easing;
     positional_options.floating_point_values = floating_point_values;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff) {
@@ -165,7 +165,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.easing = easing;
     positional_options.floating_point_values = floating_point_values;
     positional_options.frequency_cutoff = frequency_cutoff;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier) {
@@ -177,7 +177,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.floating_point_values = floating_point_values;
     positional_options.frequency_cutoff = frequency_cutoff;
     positional_options.length_multiplier = length_multiplier;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path) {
@@ -190,7 +190,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.frequency_cutoff = frequency_cutoff;
     positional_options.length_multiplier = length_multiplier;
     positional_options.path = path;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels) {
@@ -204,7 +204,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.length_multiplier = length_multiplier;
     positional_options.path = path;
     positional_options.split_channels = split_channels;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double> cutoff, std::optional<std::string> easing, std::optional<int> floating_point_values, std::optional<double> frequency_cutoff, std::optional<int> length_multiplier, std::optional<std::string> path, std::optional<bool> split_channels, std::optional<double> stretch) {
@@ -219,7 +219,7 @@ inline Json AudioBase::get_fft(double time, int magnitudes, std::optional<double
     positional_options.path = path;
     positional_options.split_channels = split_channels;
     positional_options.stretch = stretch;
-    return get_fft(positional_options);
+    return AudioBase::get_fft(positional_options);
 }
 
 inline double AudioBase::get_fft_frequency(const FftFrequencyOptions& options) {
@@ -228,20 +228,20 @@ inline double AudioBase::get_fft_frequency(const FftFrequencyOptions& options) {
 
 inline double AudioBase::get_fft_frequency() {
     FftFrequencyOptions positional_options;
-    return get_fft_frequency(positional_options);
+    return AudioBase::get_fft_frequency(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int>> inline double AudioBase::get_fft_frequency(T&& value) {
     FftFrequencyOptions positional_options;
     positional_options.custom_frequency = std::forward<T>(value);
-    return get_fft_frequency(positional_options);
+    return AudioBase::get_fft_frequency(positional_options);
 }
 
 inline double AudioBase::get_fft_frequency(std::optional<double> custom_frequency, std::optional<std::string> path) {
     FftFrequencyOptions positional_options;
     positional_options.custom_frequency = custom_frequency;
     positional_options.path = path;
-    return get_fft_frequency(positional_options);
+    return AudioBase::get_fft_frequency(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

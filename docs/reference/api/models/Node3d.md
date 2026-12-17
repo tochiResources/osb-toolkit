@@ -33,6 +33,7 @@
 | **materials** | **Map** | Material name -&gt; sprite path. | [optional] [default to null] |
 | **name** | **String** | A label for debugging. | [optional] [default to null] |
 | **opacity** | [**List**](Keyframe1.md) | Opacity keyframes. | [optional] [default to null] |
+| **orientation** | [**List**](Keyframe4.md) | Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty). | [optional] [default to null] |
 | **orientedCaps** | **Boolean** | Whether Line3dEx caps rotate with the line direction. | [optional] [default to null] |
 | **origin** | **Integer** | The sprite anchor origin id (&#x60;0..8&#x60;). | [optional] [default to null] |
 | **pivot** | [**List**](Keyframe3.md) | The local pivot rotation/scale act about. | [optional] [default to null] |
@@ -40,7 +41,6 @@
 | **position** | [**List**](Keyframe3.md) | World position keyframes. | [optional] [default to null] |
 | **rotation** | [**List**](Keyframe3.md) | Euler rotation keyframes in radians. | [optional] [default to null] |
 | **rotationMode** | [**LegacyAxis**](LegacyAxis.md) | The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;). | [optional] [default to null] |
-| **rotationQuaternion** | [**List**](Keyframe4.md) | Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty). | [optional] [default to null] |
 | **rotationX** | [**List**](Keyframe1.md) | Independent X-axis rotation keyframes in radians (overrides &#x60;rotation.x&#x60;). | [optional] [default to null] |
 | **rotationY** | [**List**](Keyframe1.md) | Independent Y-axis rotation keyframes in radians (overrides &#x60;rotation.y&#x60;). | [optional] [default to null] |
 | **rotationZ** | [**List**](Keyframe1.md) | Independent Z-axis rotation keyframes in radians (overrides &#x60;rotation.z&#x60;). | [optional] [default to null] |

@@ -231,7 +231,7 @@ public class MathMatrixLookAtRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMatrixLookAtRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMatrixLookAtRequest.class) {
          return null; // this class only serializes 'MathMatrixLookAtRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

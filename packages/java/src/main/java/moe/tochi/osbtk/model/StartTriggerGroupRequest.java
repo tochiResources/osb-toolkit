@@ -313,7 +313,7 @@ public class StartTriggerGroupRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!StartTriggerGroupRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != StartTriggerGroupRequest.class) {
          return null; // this class only serializes 'StartTriggerGroupRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

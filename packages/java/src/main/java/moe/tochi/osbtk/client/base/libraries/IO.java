@@ -18,6 +18,7 @@ import moe.tochi.osbtk.client.IoWriteOptions;
 import moe.tochi.osbtk.client.IoWriteTextOptions;
 import moe.tochi.osbtk.client.PathOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `IO` base client.

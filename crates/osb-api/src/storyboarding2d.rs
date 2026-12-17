@@ -70,6 +70,15 @@ pub struct Sprite2d {
     /// The sprite's command list.
     #[serde(default)]
     pub commands: Vec<StoryboardCommand>,
+    /// The number of animation frames, when this sprite is animated.
+    #[serde(default)]
+    pub frames: Option<i32>,
+    /// Delay between animation frames in milliseconds.
+    #[serde(default)]
+    pub frame_delay: Option<f64>,
+    /// How the animation loops.
+    #[serde(default)]
+    pub loop_type: Option<crate::enums::OsbLoopType>,
 }
 
 /// A line/capsule leaf inside a 2D scene.

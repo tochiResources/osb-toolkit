@@ -2,18 +2,21 @@
 // timeline-hosted scenes and world baking.
 
 using tochiRes.osbTK.Client;
-
-using Parsing = tochiRes.osbTK.Client.Core.Parsing;
+using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
+using Parsing = tochiRes.osbTK.Client.Core.Parsing;
 using OsbExamples.Shared;
 
+using Object2dModel = tochiRes.osbTK.Model.Object2d;
+using Object2dRuntime = tochiRes.osbTK.Client.Runtime.Object2d;
 using Scene2dModel = tochiRes.osbTK.Model.Scene2d;
+using Scene2dRuntime = tochiRes.osbTK.Client.Runtime.Scene2d;
+using Node2dModel = tochiRes.osbTK.Model.Node2d;
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
 using TimelineContextClient = tochiRes.osbTK.Client.Libraries.TimelineContext;
 using TimelineContextModel = tochiRes.osbTK.Model.TimelineContext;
-using WorldClient = tochiRes.osbTK.Client.Libraries.World;
-using WorldModel = tochiRes.osbTK.Model.World;
+using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 
 namespace OsbExamples.Runtime;
 
@@ -21,8 +24,8 @@ public static class TimelineContext
 {
     public static void Main()
     {
-        Beatmap easy = Parsing.ParseOsu(ExampleHelpers.Osu.Replace("Version:Normal", "Version:Easy"));
-        Beatmap hard = Parsing.ParseOsu(
+        tochiRes.osbTK.Model.Beatmap easy = Parsing.ParseOsu(ExampleHelpers.Osu.Replace("Version:Normal", "Version:Easy"));
+        tochiRes.osbTK.Model.Beatmap hard = Parsing.ParseOsu(
             ExampleHelpers.Osu.Replace("Version:Normal", "Version:Hard").Replace("0,500,4", "0,400,4")
         );
 
@@ -50,21 +53,29 @@ public static class TimelineContext
             new TimelineContextTimeOptions { Timeline = timeline, Time = 1000 }
         );
 
-        Node2d sprite = tochiRes.osbTK.Client.Libraries.Scene2d.CreateSprite(
-            new Sprite2dCreateOptions
-            {
-                TexturePath = "sb/dot.png",
-                Name = "dot",
-                Origin = OsbOrigin.Centre,
-            }
-        );
-        Scene2dModel scene = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(
-            new Scene2dAddChildOptions
-            {
-                Child = sprite,
-                Scene = new Scene2dModel(name: "timeline-scene"),
-            }
-        );
+        Scene2dModel scene;
+        using (Scene2dRuntime sceneClient = new())
+        {
+            var root = sceneClient.CreateNode(new Node2dCreateOptions());
+            var sprite = sceneClient.CreateSprite(
+                new Sprite2dCreateOptions
+                {
+                    TexturePath = "sb/dot.png",
+                    Name = "dot",
+                    Origin = OsbOrigin.Centre,
+                }
+            );
+            using var rootObject = new Object2dRuntime(
+                ExampleHelpers.AsModel<Object2dModel>(root.Value)
+            );
+            var withChild = rootObject.AddChild(
+                ExampleHelpers.AsModel<Node2dModel>(sprite.Value)
+            );
+            scene = new Scene2dModel(
+                name: "timeline-scene",
+                root: ExampleHelpers.AsModel<Node2dModel>(withChild.Value)
+            );
+        }
         timeline = TimelineContextClient.AddScene(
             new TimelineContextAddSceneOptions
             {
@@ -73,15 +84,17 @@ public static class TimelineContext
             }
         );
 
-        WorldModel world = WorldClient.Create(new WorldCreateOptions { Name = "timeline-world" });
-        world = WorldClient.AddTimeline(new WorldAddTimelineOptions { World = world, Timeline = timeline });
-        ActiveItemResult activeTimeline = WorldClient.ActiveTimeline(
-            new WorldTimeOptions { World = world, Time = 1000 }
+        using Generator generator = new();
+        using var world = generator.CreateWorld(new WorldCreateOptions { Name = "timeline-world" });
+        using var withTimeline = world.AddTimeline(
+            new WorldAddTimelineOptions { Timeline = timeline }
         );
-        StoryboardModel baked = WorldClient.Generate(
+        ActiveItemResult activeTimeline = withTimeline.ActiveTimeline(
+            new WorldTimeOptions { Time = 1000 }
+        );
+        StoryboardModel baked = withTimeline.Generate(
             new WorldGenerateOptions
             {
-                World = world,
                 Options = new BakeOptions(startTime: 0, endTime: 0),
             }
         );

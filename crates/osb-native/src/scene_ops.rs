@@ -339,6 +339,7 @@ pub fn mesh3d_create(value: &Value) -> String {
     }
 }
 
+#[allow(dead_code)]
 pub fn camera3d_create(value: &Value) -> String {
     let request: Camera3dCreateRequest = match parse(value) {
         Ok(request) => request,
@@ -367,6 +368,7 @@ pub fn camera3d_state_at(value: &Value) -> String {
     };
     let state = camera.state_at(request.time);
     to_json(&osb_api::object3d::Camera3dState {
+        node: osb_api::runtime_objects::Node3dState::default(),
         view_projection: state.view_projection,
         aspect_ratio: state.aspect_ratio,
         focus_distance: state.focus_distance,
@@ -416,6 +418,7 @@ pub fn object3d_state_at(value: &Value) -> String {
         rotation_before: state.rotation_before,
         time: state.time,
         determinant: state.determinant,
+        ..Default::default()
     })
 }
 
@@ -452,7 +455,11 @@ pub fn camera3d_to_screen_space(value: &Value) -> String {
     let ndc = osb_runtime::math::Vec2::new(transformed.x / w_abs, transformed.y / w_abs);
     let screen =
         osb_runtime::math::Vec2::new((ndc.x + 1.0) * 0.5 * scale.x, (ndc.y + 1.0) * 0.5 * scale.y);
-    let depth = transformed.z / transformed.w;
+    let depth = if transformed.w.abs() > 1e-12 {
+        transformed.z / transformed.w
+    } else {
+        0.0
+    };
     to_json(&osb_runtime::math::Vec4::new(
         screen.x - offset,
         screen.y,
@@ -472,6 +479,7 @@ pub fn camera3d_linearize_z(value: &Value) -> String {
     to_json(&osb_api::response::ScalarResult { value: z })
 }
 
+#[allow(dead_code)]
 pub fn camera3d_opacity_at(value: &Value) -> String {
     let request: Camera3dOpacityAtRequest = match parse(value) {
         Ok(request) => request,
@@ -489,6 +497,7 @@ pub fn camera3d_opacity_at(value: &Value) -> String {
     to_json(&osb_api::response::ScalarResult { value: opacity })
 }
 
+#[allow(dead_code)]
 pub fn node2d_create(value: &Value) -> String {
     let normalized = normalized_node_value(value);
     let request: Node2dCreateRequest = match parse(&normalized) {
@@ -576,9 +585,14 @@ pub fn object2d_state_at(value: &Value) -> String {
         opacity: node.opacity_at(time),
         color: node.color_at(time),
         anchor: node.anchor_at(time),
+        dof_level: 0,
+        dof_disabled: false,
+        lod_level: 0,
+        lod_disabled: false,
     })
 }
 
+#[allow(dead_code)]
 pub fn camera2d_create(_value: &Value) -> String {
     to_json(&osb_api::storyboarding2d::Camera2d::default())
 }
@@ -598,13 +612,19 @@ pub fn camera2d_state_at(value: &Value) -> String {
     };
     let time = request.time;
     to_json(&Camera2dState {
-        position: camera.position.vec2_at(time).unwrap_or_default(),
+        node: osb_api::runtime_objects::Node2dState {
+            object: osb_api::runtime_objects::Object2dState {
+                position: camera.position.vec2_at(time).unwrap_or_default(),
+                rotation: camera.rotation.scalar_at(time).unwrap_or(0.0),
+                anchor: camera.anchor.vec2_at(time).unwrap_or_default(),
+                ..Default::default()
+            },
+            ..Default::default()
+        },
         zoom: camera
             .zoom
             .vec2_at(time)
             .unwrap_or(osb_runtime::math::Vec2::ONE),
-        rotation: camera.rotation.scalar_at(time).unwrap_or(0.0),
-        anchor: camera.anchor.vec2_at(time).unwrap_or_default(),
     })
 }
 
@@ -616,6 +636,16 @@ fn node3d_sprite(value: &Value) -> Result<Node3d, String> {
     node.sprite = request.texture_path;
     node.origin = request.origin.or(Some(4));
     node.additive = request.additive;
+    if let Some(frames) = request.frames {
+        node.frames = (0..frames.max(0))
+            .map(|frame| format!("{}{}", node.sprite, frame))
+            .collect();
+    }
+    node.frame_delay = request.frame_delay;
+    if let Some(loop_type) = request.loop_type {
+        node.rotation_mode = None;
+        let _ = loop_type;
+    }
     Ok(node)
 }
 
@@ -631,6 +661,9 @@ pub fn scene2d_create_sprite(value: &Value) -> String {
             origin: request.origin.unwrap_or_default(),
             additive: request.additive,
             commands: Vec::new(),
+            frames: request.frames,
+            frame_delay: request.frame_delay,
+            loop_type: request.loop_type,
         }),
         ..Default::default()
     })
@@ -807,7 +840,7 @@ fn empty_node3d() -> Node3d {
         rotation_x: Vec::new(),
         rotation_y: Vec::new(),
         rotation_z: Vec::new(),
-        rotation_quaternion: Vec::new(),
+        orientation: Vec::new(),
         start_thickness: Vec::new(),
         end_thickness: Vec::new(),
         edge_sprite: None,

@@ -11,50 +11,52 @@ API version: 0.11.0
 package osb
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the Object3dState type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Object3dState{}
 
-// Object3dState A sampled 3D object state.
+// Object3dState Sampled state of a 3D object.
 type Object3dState struct {
 	// The inherited tint.
-	Color Color4 `json:"color"`
+	Color *Color4 `json:"color,omitempty"`
 	// The world-transform determinant (negative means mirrored).
-	Determinant float64 `json:"determinant"`
+	Determinant *float64 `json:"determinant,omitempty"`
+	// Whether depth-of-field processing is disabled.
+	DofDisabled *bool `json:"dofDisabled,omitempty"`
+	// The active depth-of-field level.
+	DofLevel *int32 `json:"dofLevel,omitempty"`
+	// Whether level-of-detail processing is disabled.
+	LodDisabled *bool `json:"lodDisabled,omitempty"`
+	// The active level-of-detail level.
+	LodLevel *int32 `json:"lodLevel,omitempty"`
 	// The inherited opacity.
-	Opacity float64 `json:"opacity"`
+	Opacity *float64 `json:"opacity,omitempty"`
+	// Sampled local position.
+	Position *Vector3 `json:"position,omitempty"`
+	// Sampled local Euler rotation.
+	Rotation *Vector3 `json:"rotation,omitempty"`
 	// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
-	RotationBefore Vector3 `json:"rotationBefore"`
+	RotationBefore *Vector3 `json:"rotationBefore,omitempty"`
 	// Accumulated Euler rotation in radians.
-	RotationXyz Vector3 `json:"rotationXyz"`
+	RotationXyz *Vector3 `json:"rotationXyz,omitempty"`
+	// Sampled local scale.
+	Scale *Vector3 `json:"scale,omitempty"`
 	// The sample time in milliseconds.
-	Time float64 `json:"time"`
+	Time *float64 `json:"time,omitempty"`
 	// The accumulated world transform.
-	WorldTransform Matrix4 `json:"worldTransform"`
+	WorldTransform *Matrix4 `json:"worldTransform,omitempty"`
 	// Accumulated painter's-algorithm depth.
-	ZDepth float64 `json:"zDepth"`
+	ZDepth *float64 `json:"zDepth,omitempty"`
 }
-
-type _Object3dState Object3dState
 
 // NewObject3dState instantiates a new Object3dState object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject3dState(color Color4, determinant float64, opacity float64, rotationBefore Vector3, rotationXyz Vector3, time float64, worldTransform Matrix4, zDepth float64) *Object3dState {
+func NewObject3dState() *Object3dState {
 	this := Object3dState{}
-	this.Color = color
-	this.Determinant = determinant
-	this.Opacity = opacity
-	this.RotationBefore = rotationBefore
-	this.RotationXyz = rotationXyz
-	this.Time = time
-	this.WorldTransform = worldTransform
-	this.ZDepth = zDepth
 	return &this
 }
 
@@ -66,196 +68,484 @@ func NewObject3dStateWithDefaults() *Object3dState {
 	return &this
 }
 
-// GetColor returns the Color field value
+// GetColor returns the Color field value if set, zero value otherwise.
 func (o *Object3dState) GetColor() Color4 {
-	if o == nil {
+	if o == nil || IsNil(o.Color) {
 		var ret Color4
 		return ret
 	}
-
-	return o.Color
+	return *o.Color
 }
 
-// GetColorOk returns a tuple with the Color field value
+// GetColorOk returns a tuple with the Color field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetColorOk() (*Color4, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Color) {
 		return nil, false
 	}
-	return &o.Color, true
+	return o.Color, true
 }
 
-// SetColor sets field value
+// HasColor returns a boolean if a field has been set.
+func (o *Object3dState) HasColor() bool {
+	if o != nil && !IsNil(o.Color) {
+		return true
+	}
+
+	return false
+}
+
+// SetColor gets a reference to the given Color4 and assigns it to the Color field.
 func (o *Object3dState) SetColor(v Color4) {
-	o.Color = v
+	o.Color = &v
 }
 
-// GetDeterminant returns the Determinant field value
+// GetDeterminant returns the Determinant field value if set, zero value otherwise.
 func (o *Object3dState) GetDeterminant() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.Determinant) {
 		var ret float64
 		return ret
 	}
-
-	return o.Determinant
+	return *o.Determinant
 }
 
-// GetDeterminantOk returns a tuple with the Determinant field value
+// GetDeterminantOk returns a tuple with the Determinant field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetDeterminantOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Determinant) {
 		return nil, false
 	}
-	return &o.Determinant, true
+	return o.Determinant, true
 }
 
-// SetDeterminant sets field value
+// HasDeterminant returns a boolean if a field has been set.
+func (o *Object3dState) HasDeterminant() bool {
+	if o != nil && !IsNil(o.Determinant) {
+		return true
+	}
+
+	return false
+}
+
+// SetDeterminant gets a reference to the given float64 and assigns it to the Determinant field.
 func (o *Object3dState) SetDeterminant(v float64) {
-	o.Determinant = v
+	o.Determinant = &v
 }
 
-// GetOpacity returns the Opacity field value
+// GetDofDisabled returns the DofDisabled field value if set, zero value otherwise.
+func (o *Object3dState) GetDofDisabled() bool {
+	if o == nil || IsNil(o.DofDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.DofDisabled
+}
+
+// GetDofDisabledOk returns a tuple with the DofDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetDofDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.DofDisabled) {
+		return nil, false
+	}
+	return o.DofDisabled, true
+}
+
+// HasDofDisabled returns a boolean if a field has been set.
+func (o *Object3dState) HasDofDisabled() bool {
+	if o != nil && !IsNil(o.DofDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofDisabled gets a reference to the given bool and assigns it to the DofDisabled field.
+func (o *Object3dState) SetDofDisabled(v bool) {
+	o.DofDisabled = &v
+}
+
+// GetDofLevel returns the DofLevel field value if set, zero value otherwise.
+func (o *Object3dState) GetDofLevel() int32 {
+	if o == nil || IsNil(o.DofLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.DofLevel
+}
+
+// GetDofLevelOk returns a tuple with the DofLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetDofLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.DofLevel) {
+		return nil, false
+	}
+	return o.DofLevel, true
+}
+
+// HasDofLevel returns a boolean if a field has been set.
+func (o *Object3dState) HasDofLevel() bool {
+	if o != nil && !IsNil(o.DofLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetDofLevel gets a reference to the given int32 and assigns it to the DofLevel field.
+func (o *Object3dState) SetDofLevel(v int32) {
+	o.DofLevel = &v
+}
+
+// GetLodDisabled returns the LodDisabled field value if set, zero value otherwise.
+func (o *Object3dState) GetLodDisabled() bool {
+	if o == nil || IsNil(o.LodDisabled) {
+		var ret bool
+		return ret
+	}
+	return *o.LodDisabled
+}
+
+// GetLodDisabledOk returns a tuple with the LodDisabled field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetLodDisabledOk() (*bool, bool) {
+	if o == nil || IsNil(o.LodDisabled) {
+		return nil, false
+	}
+	return o.LodDisabled, true
+}
+
+// HasLodDisabled returns a boolean if a field has been set.
+func (o *Object3dState) HasLodDisabled() bool {
+	if o != nil && !IsNil(o.LodDisabled) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodDisabled gets a reference to the given bool and assigns it to the LodDisabled field.
+func (o *Object3dState) SetLodDisabled(v bool) {
+	o.LodDisabled = &v
+}
+
+// GetLodLevel returns the LodLevel field value if set, zero value otherwise.
+func (o *Object3dState) GetLodLevel() int32 {
+	if o == nil || IsNil(o.LodLevel) {
+		var ret int32
+		return ret
+	}
+	return *o.LodLevel
+}
+
+// GetLodLevelOk returns a tuple with the LodLevel field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetLodLevelOk() (*int32, bool) {
+	if o == nil || IsNil(o.LodLevel) {
+		return nil, false
+	}
+	return o.LodLevel, true
+}
+
+// HasLodLevel returns a boolean if a field has been set.
+func (o *Object3dState) HasLodLevel() bool {
+	if o != nil && !IsNil(o.LodLevel) {
+		return true
+	}
+
+	return false
+}
+
+// SetLodLevel gets a reference to the given int32 and assigns it to the LodLevel field.
+func (o *Object3dState) SetLodLevel(v int32) {
+	o.LodLevel = &v
+}
+
+// GetOpacity returns the Opacity field value if set, zero value otherwise.
 func (o *Object3dState) GetOpacity() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.Opacity) {
 		var ret float64
 		return ret
 	}
-
-	return o.Opacity
+	return *o.Opacity
 }
 
-// GetOpacityOk returns a tuple with the Opacity field value
+// GetOpacityOk returns a tuple with the Opacity field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetOpacityOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Opacity) {
 		return nil, false
 	}
-	return &o.Opacity, true
+	return o.Opacity, true
 }
 
-// SetOpacity sets field value
+// HasOpacity returns a boolean if a field has been set.
+func (o *Object3dState) HasOpacity() bool {
+	if o != nil && !IsNil(o.Opacity) {
+		return true
+	}
+
+	return false
+}
+
+// SetOpacity gets a reference to the given float64 and assigns it to the Opacity field.
 func (o *Object3dState) SetOpacity(v float64) {
-	o.Opacity = v
+	o.Opacity = &v
 }
 
-// GetRotationBefore returns the RotationBefore field value
-func (o *Object3dState) GetRotationBefore() Vector3 {
-	if o == nil {
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *Object3dState) GetPosition() Vector3 {
+	if o == nil || IsNil(o.Position) {
 		var ret Vector3
 		return ret
 	}
-
-	return o.RotationBefore
+	return *o.Position
 }
 
-// GetRotationBeforeOk returns a tuple with the RotationBefore field value
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetPositionOk() (*Vector3, bool) {
+	if o == nil || IsNil(o.Position) {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *Object3dState) HasPosition() bool {
+	if o != nil && !IsNil(o.Position) {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given Vector3 and assigns it to the Position field.
+func (o *Object3dState) SetPosition(v Vector3) {
+	o.Position = &v
+}
+
+// GetRotation returns the Rotation field value if set, zero value otherwise.
+func (o *Object3dState) GetRotation() Vector3 {
+	if o == nil || IsNil(o.Rotation) {
+		var ret Vector3
+		return ret
+	}
+	return *o.Rotation
+}
+
+// GetRotationOk returns a tuple with the Rotation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetRotationOk() (*Vector3, bool) {
+	if o == nil || IsNil(o.Rotation) {
+		return nil, false
+	}
+	return o.Rotation, true
+}
+
+// HasRotation returns a boolean if a field has been set.
+func (o *Object3dState) HasRotation() bool {
+	if o != nil && !IsNil(o.Rotation) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotation gets a reference to the given Vector3 and assigns it to the Rotation field.
+func (o *Object3dState) SetRotation(v Vector3) {
+	o.Rotation = &v
+}
+
+// GetRotationBefore returns the RotationBefore field value if set, zero value otherwise.
+func (o *Object3dState) GetRotationBefore() Vector3 {
+	if o == nil || IsNil(o.RotationBefore) {
+		var ret Vector3
+		return ret
+	}
+	return *o.RotationBefore
+}
+
+// GetRotationBeforeOk returns a tuple with the RotationBefore field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetRotationBeforeOk() (*Vector3, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RotationBefore) {
 		return nil, false
 	}
-	return &o.RotationBefore, true
+	return o.RotationBefore, true
 }
 
-// SetRotationBefore sets field value
+// HasRotationBefore returns a boolean if a field has been set.
+func (o *Object3dState) HasRotationBefore() bool {
+	if o != nil && !IsNil(o.RotationBefore) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationBefore gets a reference to the given Vector3 and assigns it to the RotationBefore field.
 func (o *Object3dState) SetRotationBefore(v Vector3) {
-	o.RotationBefore = v
+	o.RotationBefore = &v
 }
 
-// GetRotationXyz returns the RotationXyz field value
+// GetRotationXyz returns the RotationXyz field value if set, zero value otherwise.
 func (o *Object3dState) GetRotationXyz() Vector3 {
-	if o == nil {
+	if o == nil || IsNil(o.RotationXyz) {
 		var ret Vector3
 		return ret
 	}
-
-	return o.RotationXyz
+	return *o.RotationXyz
 }
 
-// GetRotationXyzOk returns a tuple with the RotationXyz field value
+// GetRotationXyzOk returns a tuple with the RotationXyz field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetRotationXyzOk() (*Vector3, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.RotationXyz) {
 		return nil, false
 	}
-	return &o.RotationXyz, true
+	return o.RotationXyz, true
 }
 
-// SetRotationXyz sets field value
+// HasRotationXyz returns a boolean if a field has been set.
+func (o *Object3dState) HasRotationXyz() bool {
+	if o != nil && !IsNil(o.RotationXyz) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationXyz gets a reference to the given Vector3 and assigns it to the RotationXyz field.
 func (o *Object3dState) SetRotationXyz(v Vector3) {
-	o.RotationXyz = v
+	o.RotationXyz = &v
 }
 
-// GetTime returns the Time field value
+// GetScale returns the Scale field value if set, zero value otherwise.
+func (o *Object3dState) GetScale() Vector3 {
+	if o == nil || IsNil(o.Scale) {
+		var ret Vector3
+		return ret
+	}
+	return *o.Scale
+}
+
+// GetScaleOk returns a tuple with the Scale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetScaleOk() (*Vector3, bool) {
+	if o == nil || IsNil(o.Scale) {
+		return nil, false
+	}
+	return o.Scale, true
+}
+
+// HasScale returns a boolean if a field has been set.
+func (o *Object3dState) HasScale() bool {
+	if o != nil && !IsNil(o.Scale) {
+		return true
+	}
+
+	return false
+}
+
+// SetScale gets a reference to the given Vector3 and assigns it to the Scale field.
+func (o *Object3dState) SetScale(v Vector3) {
+	o.Scale = &v
+}
+
+// GetTime returns the Time field value if set, zero value otherwise.
 func (o *Object3dState) GetTime() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.Time) {
 		var ret float64
 		return ret
 	}
-
-	return o.Time
+	return *o.Time
 }
 
-// GetTimeOk returns a tuple with the Time field value
+// GetTimeOk returns a tuple with the Time field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetTimeOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.Time) {
 		return nil, false
 	}
-	return &o.Time, true
+	return o.Time, true
 }
 
-// SetTime sets field value
+// HasTime returns a boolean if a field has been set.
+func (o *Object3dState) HasTime() bool {
+	if o != nil && !IsNil(o.Time) {
+		return true
+	}
+
+	return false
+}
+
+// SetTime gets a reference to the given float64 and assigns it to the Time field.
 func (o *Object3dState) SetTime(v float64) {
-	o.Time = v
+	o.Time = &v
 }
 
-// GetWorldTransform returns the WorldTransform field value
+// GetWorldTransform returns the WorldTransform field value if set, zero value otherwise.
 func (o *Object3dState) GetWorldTransform() Matrix4 {
-	if o == nil {
+	if o == nil || IsNil(o.WorldTransform) {
 		var ret Matrix4
 		return ret
 	}
-
-	return o.WorldTransform
+	return *o.WorldTransform
 }
 
-// GetWorldTransformOk returns a tuple with the WorldTransform field value
+// GetWorldTransformOk returns a tuple with the WorldTransform field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetWorldTransformOk() (*Matrix4, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.WorldTransform) {
 		return nil, false
 	}
-	return &o.WorldTransform, true
+	return o.WorldTransform, true
 }
 
-// SetWorldTransform sets field value
+// HasWorldTransform returns a boolean if a field has been set.
+func (o *Object3dState) HasWorldTransform() bool {
+	if o != nil && !IsNil(o.WorldTransform) {
+		return true
+	}
+
+	return false
+}
+
+// SetWorldTransform gets a reference to the given Matrix4 and assigns it to the WorldTransform field.
 func (o *Object3dState) SetWorldTransform(v Matrix4) {
-	o.WorldTransform = v
+	o.WorldTransform = &v
 }
 
-// GetZDepth returns the ZDepth field value
+// GetZDepth returns the ZDepth field value if set, zero value otherwise.
 func (o *Object3dState) GetZDepth() float64 {
-	if o == nil {
+	if o == nil || IsNil(o.ZDepth) {
 		var ret float64
 		return ret
 	}
-
-	return o.ZDepth
+	return *o.ZDepth
 }
 
-// GetZDepthOk returns a tuple with the ZDepth field value
+// GetZDepthOk returns a tuple with the ZDepth field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 func (o *Object3dState) GetZDepthOk() (*float64, bool) {
-	if o == nil {
+	if o == nil || IsNil(o.ZDepth) {
 		return nil, false
 	}
-	return &o.ZDepth, true
+	return o.ZDepth, true
 }
 
-// SetZDepth sets field value
+// HasZDepth returns a boolean if a field has been set.
+func (o *Object3dState) HasZDepth() bool {
+	if o != nil && !IsNil(o.ZDepth) {
+		return true
+	}
+
+	return false
+}
+
+// SetZDepth gets a reference to the given float64 and assigns it to the ZDepth field.
 func (o *Object3dState) SetZDepth(v float64) {
-	o.ZDepth = v
+	o.ZDepth = &v
 }
 
 func (o Object3dState) MarshalJSON() ([]byte, error) {
@@ -268,59 +558,52 @@ func (o Object3dState) MarshalJSON() ([]byte, error) {
 
 func (o Object3dState) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["color"] = o.Color
-	toSerialize["determinant"] = o.Determinant
-	toSerialize["opacity"] = o.Opacity
-	toSerialize["rotationBefore"] = o.RotationBefore
-	toSerialize["rotationXyz"] = o.RotationXyz
-	toSerialize["time"] = o.Time
-	toSerialize["worldTransform"] = o.WorldTransform
-	toSerialize["zDepth"] = o.ZDepth
+	if !IsNil(o.Color) {
+		toSerialize["color"] = o.Color
+	}
+	if !IsNil(o.Determinant) {
+		toSerialize["determinant"] = o.Determinant
+	}
+	if !IsNil(o.DofDisabled) {
+		toSerialize["dofDisabled"] = o.DofDisabled
+	}
+	if !IsNil(o.DofLevel) {
+		toSerialize["dofLevel"] = o.DofLevel
+	}
+	if !IsNil(o.LodDisabled) {
+		toSerialize["lodDisabled"] = o.LodDisabled
+	}
+	if !IsNil(o.LodLevel) {
+		toSerialize["lodLevel"] = o.LodLevel
+	}
+	if !IsNil(o.Opacity) {
+		toSerialize["opacity"] = o.Opacity
+	}
+	if !IsNil(o.Position) {
+		toSerialize["position"] = o.Position
+	}
+	if !IsNil(o.Rotation) {
+		toSerialize["rotation"] = o.Rotation
+	}
+	if !IsNil(o.RotationBefore) {
+		toSerialize["rotationBefore"] = o.RotationBefore
+	}
+	if !IsNil(o.RotationXyz) {
+		toSerialize["rotationXyz"] = o.RotationXyz
+	}
+	if !IsNil(o.Scale) {
+		toSerialize["scale"] = o.Scale
+	}
+	if !IsNil(o.Time) {
+		toSerialize["time"] = o.Time
+	}
+	if !IsNil(o.WorldTransform) {
+		toSerialize["worldTransform"] = o.WorldTransform
+	}
+	if !IsNil(o.ZDepth) {
+		toSerialize["zDepth"] = o.ZDepth
+	}
 	return toSerialize, nil
-}
-
-func (o *Object3dState) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"color",
-		"determinant",
-		"opacity",
-		"rotationBefore",
-		"rotationXyz",
-		"time",
-		"worldTransform",
-		"zDepth",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varObject3dState := _Object3dState{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varObject3dState)
-
-	if err != nil {
-		return err
-	}
-
-	*o = Object3dState(varObject3dState)
-
-	return err
 }
 
 type NullableObject3dState struct {

@@ -199,7 +199,7 @@ public class MathVec2ScaleRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathVec2ScaleRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathVec2ScaleRequest.class) {
          return null; // this class only serializes 'MathVec2ScaleRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

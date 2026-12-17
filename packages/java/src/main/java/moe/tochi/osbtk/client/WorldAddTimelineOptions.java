@@ -1,8 +1,8 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.TimelineContext;
-import moe.tochi.osbtk.model.World;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Wire request for `World.addTimeline` with its payload fields.
@@ -12,24 +12,17 @@ public final class WorldAddTimelineOptions {
      * The timeline to add.
      */
     public final TimelineContext timeline;
-    /**
-     * The world to update.
-     */
-    public final World world;
 
     private WorldAddTimelineOptions(Builder builder) {
         this.timeline = builder.timeline;
-        this.world = builder.world;
     }
 
     /**
      * Creates options for `WorldAddTimelineOptions` with positional values.
      */
-    public WorldAddTimelineOptions(TimelineContext timeline, World world) {
+    public WorldAddTimelineOptions(TimelineContext timeline) {
         java.util.Objects.requireNonNull(timeline, "timeline");
-        java.util.Objects.requireNonNull(world, "world");
         this.timeline = timeline;
-        this.world = world;
     }
 
     /**
@@ -46,7 +39,6 @@ public final class WorldAddTimelineOptions {
      */
     public static final class Builder {
         private TimelineContext timeline;
-        private World world;
 
         /**
          * The timeline to add.
@@ -57,21 +49,12 @@ public final class WorldAddTimelineOptions {
         }
 
         /**
-         * The world to update.
-         */
-        public Builder world(World value) {
-            this.world = value;
-            return this;
-        }
-
-        /**
          * Builds the options.
          *
          * @return the built options
          */
         public WorldAddTimelineOptions build() {
             java.util.Objects.requireNonNull(timeline, "timeline");
-            java.util.Objects.requireNonNull(world, "world");
             return new WorldAddTimelineOptions(this);
         }
     }

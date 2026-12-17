@@ -169,7 +169,7 @@ public class GroupDiscardResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GroupDiscardResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GroupDiscardResult.class) {
          return null; // this class only serializes 'GroupDiscardResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

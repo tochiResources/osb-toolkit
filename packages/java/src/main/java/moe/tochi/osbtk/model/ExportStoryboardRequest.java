@@ -214,7 +214,7 @@ public class ExportStoryboardRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ExportStoryboardRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ExportStoryboardRequest.class) {
          return null; // this class only serializes 'ExportStoryboardRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

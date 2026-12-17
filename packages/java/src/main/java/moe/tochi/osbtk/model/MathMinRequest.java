@@ -196,7 +196,7 @@ public class MathMinRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMinRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMinRequest.class) {
          return null; // this class only serializes 'MathMinRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

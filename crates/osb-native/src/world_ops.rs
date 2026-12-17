@@ -311,7 +311,7 @@ fn world_from_create(request: WorldCreateRequest) -> World {
     world.rotation_x = request.rotation_x;
     world.rotation_y = request.rotation_y;
     world.rotation_z = request.rotation_z;
-    world.rotation_quaternion = request.rotation_quaternion;
+    world.orientation = request.orientation;
     world.pivot = request.pivot;
     world.z_depth = request.z_depth;
     world.color = request.color;
@@ -899,7 +899,7 @@ fn world_node_input(world: &World) -> Result<NodeInput, String> {
             "rotationX",
             "rotationY",
             "rotationZ",
-            "rotationQuaternion",
+            "orientation",
             "pivot",
             "zDepth",
             "color",

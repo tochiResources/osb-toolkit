@@ -236,7 +236,7 @@ public class GeneratorAssignMapsetRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!GeneratorAssignMapsetRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != GeneratorAssignMapsetRequest.class) {
          return null; // this class only serializes 'GeneratorAssignMapsetRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

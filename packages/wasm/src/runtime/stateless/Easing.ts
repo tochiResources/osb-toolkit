@@ -22,6 +22,13 @@ export class Easing {
   }
 
   /**
+   * Evaluate a named easing function at a normalized time in 0..1.
+   */
+  static applyEasing(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Easing.applyEasing' });
+  }
+
+  /**
    * Evaluate a cubic-bezier easing curve at normalized time t.
    */
   static bezierValue(request: StatelessRequest = {}): Json {
@@ -47,6 +54,13 @@ export class Easing {
    */
   static composeEasing(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Easing.composeEasing' });
+  }
+
+  /**
+   * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+   */
+  static easingValue(request: StatelessRequest = {}): Json {
+    return invoke({ ...request, op: 'Easing.easingValue' });
   }
 
   /**

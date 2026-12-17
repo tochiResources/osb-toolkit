@@ -12,7 +12,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { restructureTypeScriptGenerated } from '../post-process/structure';
-import { runGenerator, targets } from '../shared';
+import { runGenerator, specPath, targets } from '../shared';
 import {
   documentTypeScriptModels,
   emitStatelessWasmApi,
@@ -22,6 +22,85 @@ import {
 } from './post-process';
 
 /** Makes the child oneOf unions dispatch by JSON shape instead of required-field guards. */
+/** Adds real interface inheritance for allOf Info/State models and prunes inherited fields. */
+function addAllOfModelInheritance(modelsDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<
+        string,
+        {
+          allOf?: Array<{ $ref?: string; properties?: Record<string, unknown> }>;
+          properties?: Record<string, unknown>;
+        }
+      >;
+    };
+  };
+  const schemas = spec.components.schemas;
+  const collect = (name: string, seen = new Set<string>()): string[] => {
+    if (seen.has(name)) return [];
+    seen.add(name);
+    const schema = schemas[name];
+    if (!schema) return [];
+    const properties = new Set(Object.keys(schema.properties ?? {}));
+    for (const part of schema.allOf ?? []) {
+      for (const property of Object.keys(part.properties ?? {})) properties.add(property);
+      const ref = part.$ref?.split('/').pop();
+      if (!ref) continue;
+      for (const property of collect(ref, seen)) properties.add(property);
+    }
+    return [...properties];
+  };
+  for (const [name, schema] of Object.entries(schemas)) {
+    if (!/(?:Info|State)$/.test(name) || !schema.allOf) continue;
+    const ref = schema.allOf.find(part => part.$ref)?.$ref;
+    if (!ref) continue;
+    const parent = ref.split('/').pop()!;
+    const path = join(modelsDir, `${name}.ts`);
+    if (!existsSync(path)) continue;
+    const inherited = new Set(collect(parent));
+    const lines = readFileSync(path, 'utf8').split('\n');
+    const out: string[] = [];
+    let inInterface = false;
+    let changed = false;
+    for (const line of lines) {
+      if (line === `export interface ${name} {`) {
+        out.push(`export interface ${name} extends ${parent} {`);
+        inInterface = true;
+        changed = true;
+        continue;
+      }
+      if (inInterface) {
+        if (line === '}') {
+          inInterface = false;
+          out.push(line);
+          continue;
+        }
+        const property = /^    ([A-Za-z_]\w*)\??:/.exec(line)?.[1];
+        if (property && inherited.has(property)) {
+          while (out.length > 0 && /^\s*(\/\*\*|\*|\*\/)/.test(out[out.length - 1]!)) {
+            out.pop();
+          }
+          changed = true;
+          continue;
+        }
+      }
+      out.push(line);
+    }
+    if (!changed) continue;
+    let text = out.join('\n');
+    if (!new RegExp(`import (?:type )?\\{[^}]*\\b${parent}\\b[^}]*\\}`).test(text)) {
+      const importLine = `import type { ${parent} } from './${parent}';\n`;
+      const firstImport = /^import /m.exec(text);
+      if (firstImport) {
+        text = text.slice(0, firstImport.index) + importLine + text.slice(firstImport.index);
+      } else {
+        text = importLine + text;
+      }
+    }
+    writeFileSync(path, text, 'utf8');
+  }
+}
+
 function fixChildUnionModels(modelsDir: string): void {
   const unions: { name: string; node: string; label: string }[] = [
     { name: 'Node2dChild', node: 'Node2d', label: '2D' },
@@ -135,6 +214,7 @@ export function generateTypeScript(): void {
         .replaceAll("'./apis'", "'./api'"),
       'utf8'
     );
+    addAllOfModelInheritance(join(targets.typescript, 'models'));
     documentTypeScriptModels(join(targets.typescript, 'models'));
     fixChildUnionModels(join(targets.typescript, 'models'));
     protectTransport(join(targets.typescript, 'api'));

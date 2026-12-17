@@ -227,7 +227,7 @@ public class AnimationMeta {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!AnimationMeta.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != AnimationMeta.class) {
          return null; // this class only serializes 'AnimationMeta' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

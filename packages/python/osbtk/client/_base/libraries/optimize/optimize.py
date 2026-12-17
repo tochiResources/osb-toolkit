@@ -14,7 +14,7 @@ from osbtk.models.api.optimize.optimize_result import OptimizeResult
 from osbtk.models.api.optimize.optimize_storyboard_request import OptimizeStoryboardRequest
 from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.client.options import ExportOsbOptions, ExportStoryboardOptions, OptimizeOsuOptions, OptimizeRequestOptions, OptimizeStoryboardOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

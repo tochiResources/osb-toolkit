@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.ColorSpace;
 import moe.tochi.osbtk.model.ColorStop;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Build a color keyframe channel by sampling a gradient across a time range.

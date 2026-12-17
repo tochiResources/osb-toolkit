@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Easing;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Time-reverse an easing function while keeping the endpoints fixed.

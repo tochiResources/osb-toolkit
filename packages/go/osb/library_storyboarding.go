@@ -120,15 +120,19 @@ func (storyboardingLib) ParseOsb(text string) (*ParseOsbResult, error) {
 
 // GetOriginVector returns the anchor offset for an origin.
 func (storyboardingLib) GetOriginVector(origin OsbOrigin, width, height float64) (*Vector2, error) {
-	return decodeBridge[*Vector2](map[string]any{
-		"op": "Core.getOriginVector", "origin": origin, "width": width, "height": height,
+	result, err := decodeBridge[Vector2Result](map[string]any{
+		"op": "Origin.getOriginVector", "origin": origin, "width": width, "height": height,
 	})
+	if err != nil {
+		return nil, err
+	}
+	return &result.Value, nil
 }
 
 // InScreenBounds reports whether a rotated sprite's bounds intersect the screen.
 func (storyboardingLib) InScreenBounds(position, size Vector2, rotation float64, origin Vector2) (bool, error) {
 	result, err := decodeBridge[BoolResult](map[string]any{
-		"op": "Core.inScreenBounds", "position": position, "size": size, "rotation": rotation, "origin": origin,
+		"op": "Origin.inScreenBounds", "position": position, "size": size, "rotation": rotation, "origin": origin,
 	})
 	if err != nil {
 		return false, err

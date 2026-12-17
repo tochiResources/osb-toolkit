@@ -3,13 +3,15 @@
 using System.Text;
 
 using tochiRes.osbTK.Client;
-using tochiRes.osbTK.Client.Libraries;
 using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
+using Object3dModel = tochiRes.osbTK.Model.Object3d;
+using Object3dRuntime = tochiRes.osbTK.Client.Runtime.Object3d;
 using Node3dModel = tochiRes.osbTK.Model.Node3d;
+using Generator = tochiRes.osbTK.Client.Runtime.Generator;
 
 using OsbExamples.Shared;
 
@@ -17,18 +19,21 @@ namespace OsbExamples.Runtime;
 
 public static class Sprites3d
 {
+    private static string KindOf(object result) =>
+        result is Node3dModel node ? node.Kind?.ToString() ?? "null" : result.ToString() ?? "null";
+
+    private static List<int> BytesOf(string text) =>
+        Encoding.UTF8.GetBytes(text).Select(value => (int)value).ToList();
+
     public static void Main()
     {
-        Node3dModel sprite3d = tochiRes.osbTK.Client.Libraries.Scene3d.CreateSprite(
+        using Generator generator = new();
+        var sprite3d = generator.CreateSprite3d(
             new Sprite3dCreateOptions { TexturePath = "sb/3d.png", Origin = 4 }
         );
-        Node3dModel triangle3d = Triangle3d.Create(
-            new Triangle3dCreateOptions { TexturePath = "sb/tri3d.png" }
-        );
-        Node3dModel line3dNode = Line3d.Create(
-            new Line3dCreateOptions { TexturePath = "sb/body3d.png" }
-        );
-        Node3dModel line3dEx = Line3d.CreateEx(
+        var triangle3d = generator.CreateTriangle3d("sb/tri3d.png");
+        var line3dNode = generator.CreateLine3d("sb/body3d.png");
+        var line3dEx = generator.CreateLine3dEx(
             new Line3dExCreateOptions
             {
                 TexturePath = "sb/body3d.png",
@@ -39,28 +44,29 @@ public static class Sprites3d
                 OrientedCaps = true,
             }
         );
-        Node3dModel mesh3d = Mesh3d.Create(new Mesh3dCreateOptions { Name = "mesh" });
+        var mesh3d = generator.CreateMesh3d(new Mesh3dCreateOptions { Name = "mesh" });
 
-        Node3dModel node3d = tochiRes.osbTK.Client.Libraries.Node3d.Create(
+        var node3d = generator.CreateNode3d(
             new Node3dCreateOptions { Name = "root3d", Layer = OsbLayer.Foreground }
         );
-        Node3dModel node3dWithChild = tochiRes.osbTK.Client.Libraries.Node3d.AddChild(
-            new Node3dAddChildOptions { Child = sprite3d, Node = node3d }
+        Node3dModel spriteModel = ExampleHelpers.AsModel<Node3dModel>(sprite3d.Value);
+        Node3dModel triangleModel = ExampleHelpers.AsModel<Node3dModel>(triangle3d.Value);
+        Node3dModel lineModel = ExampleHelpers.AsModel<Node3dModel>(line3dNode.Value);
+        Node3dModel lineExModel = ExampleHelpers.AsModel<Node3dModel>(line3dEx.Value);
+        Node3dModel meshModel = ExampleHelpers.AsModel<Node3dModel>(mesh3d.Value);
+        using var root = new Object3dRuntime(
+            ExampleHelpers.AsModel<Object3dModel>(node3d.Value)
         );
-        TimeRangeResult node3dRange = tochiRes.osbTK.Client.Libraries.Node3d.TimeRange(node3dWithChild);
-        Node3dModel object3dWithChild = Object3d.AddChild(
-            new Node3dAddChildOptions { Child = sprite3d, Node = node3d }
+        var object3dWithChild = root.AddChild(spriteModel);
+        TimeRangeResult node3dRange = object3dWithChild.TimeRange();
+        Object3dState object3dState = object3dWithChild.StateAt(0);
+        Object3dState flipped = mesh3d.RotationFlip(object3dState, true);
+        Node3dModel parsedObj = tochiRes.osbTK.Client.Core.Parsing.ParseObj(
+            "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
         );
-        Object3dState object3dState = Object3d.StateAt(
-            new Object3dStateOptions { Node = object3dWithChild, Time = 0 }
-        );
-        Object3dState flipped = Object3d.RotationFlip(
-            new Object3dRotationFlipOptions { State = object3dState, Flip = true }
-        );
-        Node3dModel parsedObj = Object3d.ParseObj("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");
         object parsedStl = ExampleHelpers.Attempt(
-            "Object3d.parseStl",
-            () => Object3d.ParseStl(new List<int> { 0 })
+            "Parsing.parseStl",
+            () => tochiRes.osbTK.Client.Core.Parsing.ParseStl([0])
         );
         string gltfJson = """
             {
@@ -77,8 +83,8 @@ public static class Sprites3d
             }
             """;
         object parsedGltf = ExampleHelpers.Attempt(
-            "Object3d.parseGltf",
-            () => Object3d.ParseGltf(Encoding.UTF8.GetBytes(gltfJson).Select(b => (int)b).ToList())
+            "Parsing.parseGltf",
+            () => tochiRes.osbTK.Client.Core.Parsing.ParseGltf(BytesOf(gltfJson))
         );
 
         ExampleHelpers.Print(
@@ -86,18 +92,18 @@ public static class Sprites3d
             {
                 created = new
                 {
-                    sprite = sprite3d.Kind,
-                    triangle = triangle3d.Kind,
-                    line = line3dNode.Kind,
-                    lineEx = line3dEx.Kind,
-                    mesh = mesh3d.Kind,
+                    sprite = spriteModel.Kind is not null,
+                    triangle = triangleModel.Kind is not null,
+                    line = lineModel.Kind is not null,
+                    lineEx = lineExModel.Kind is not null,
+                    mesh = meshModel.Kind is not null,
                 },
                 node3dRange,
                 object3dState,
                 flipped,
                 parsedObj = parsedObj.Kind,
-                parsedStl,
-                parsedGltf,
+                parsedStl = KindOf(parsedStl),
+                parsedGltf = KindOf(parsedGltf),
             }
         );
     }

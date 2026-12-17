@@ -12,6 +12,7 @@ import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.SpriteGenerateOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Procedural` base client.

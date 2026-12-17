@@ -14,6 +14,7 @@ import moe.tochi.osbtk.client.FftFrequencyOptions;
 import moe.tochi.osbtk.client.FftOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Audio` base client.

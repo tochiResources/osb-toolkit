@@ -14,12 +14,11 @@ use osb_sdk::models::{
     BakeOptions, ExportSettings, Mapset, Node2d, OptimizeOptions, Scene, Scene2d as Scene2dModel,
 };
 use osb_sdk::osb_client::{
-    Diagnostics, Optimize, OptimizeStoryboardOptions, Parsing, Scene2d,
-    Scene2dAddChildrenOptions, Scene2dCreateNodeOptions,
+    Diagnostics, Node2dCreateOptions, Optimize, OptimizeStoryboardOptions, Parsing, Scene2d,
     TimelineContext, TimelineContextAddSceneOptions, TimelineContextAssignMapsetOptions,
-    TimelineContextCreateOptions, TimelineContextSelectDifficultyOptions,
-    TimelineContextTimeOptions, TimelineContextOptions, World, WorldAddTimelineOptions,
-    WorldCreateOptions, WorldGenerateOptions,
+    TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions,
+    TimelineContextTimeOptions, World, WorldAddTimelineOptions, WorldCreateOptions,
+    WorldGenerateOptions,
 };
 use serde_json::json;
 
@@ -60,7 +59,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         time: Some(500.0),
     })?;
 
-    let root = Scene2d::create_node(Scene2dCreateNodeOptions {
+    let root = Scene2d::default().create_node(Node2dCreateOptions {
         layer: Some(osb_sdk::models::OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
@@ -90,13 +89,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             ] }
         }
     }))?;
-    let scene = Scene2d::add_children(Scene2dAddChildrenOptions {
-        children: vec![backdrop.into(), title.into()],
-        scene: Scene2dModel {
-            root: Some(Box::new(root)),
-            ..Default::default()
-        },
-    })?;
+    let mut root_model = root.into_value();
+    root_model.children = Some(vec![backdrop, title]);
+    let scene = Scene2dModel {
+        root: Some(Box::new(root_model)),
+        ..Default::default()
+    };
     let timeline = TimelineContext::add_scene(TimelineContextAddSceneOptions {
         timeline,
         scene: Scene {
@@ -105,13 +103,12 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         },
     })?;
 
-    let world = World::create(WorldCreateOptions {
+    let world = World::default().create(WorldCreateOptions {
         name: Some("pipeline-world".to_string()),
         ..Default::default()
     })?;
-    let world = World::add_timeline(WorldAddTimelineOptions { timeline, world })?;
-    let storyboard = World::generate(WorldGenerateOptions {
-        world,
+    let world = world.add_timeline(WorldAddTimelineOptions::new(timeline))?;
+    let storyboard = world.generate(WorldGenerateOptions {
         options: Some(BakeOptions {
             start_time: Some(Some(0.0)),
             end_time: Some(Some(1000.0)),

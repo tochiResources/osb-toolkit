@@ -5,6 +5,7 @@ import moe.tochi.osbtk.model.ChannelAxis;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Add seeded jitter to keyframe values within the requested range and step.

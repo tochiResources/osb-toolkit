@@ -58,4 +58,30 @@ public abstract class Generator : GeneratorBase, IGenerator
     /// <summary>Creates the public audio client sharing this generator runtime.</summary>
     protected override Client.Runtime.Audio CreateAudioClient() =>
         Client.Runtime.Audio.CreateClient(ClientConfiguration);
+
+    /// <summary>Wraps a runtime value factory result as its public client.</summary>
+    protected override object CreateValueClient(string tag, object value) =>
+        tag switch
+        {
+            "Beatmap" => Client.Runtime.Beatmap.CreateClient(ClientConfiguration, value),
+            "ControlPoint" => Client.Runtime.ControlPoint.CreateClient(ClientConfiguration, value),
+            "World" => Client.Runtime.World.CreateClient(ClientConfiguration, value),
+            "Object2d" => Client.Runtime.Object2d.CreateClient(ClientConfiguration, value),
+            "Object3d" => Client.Runtime.Object3d.CreateClient(ClientConfiguration, value),
+            "Node2d" => Client.Runtime.Node2d.CreateClient(ClientConfiguration, value),
+            "Node3d" => Client.Runtime.Node3d.CreateClient(ClientConfiguration, value),
+            "Sprite2d" => Client.Runtime.Sprite2d.CreateClient(ClientConfiguration, value),
+            "Sprite3d" => Client.Runtime.Sprite3d.CreateClient(ClientConfiguration, value),
+            "Line2d" => Client.Runtime.Line2d.CreateClient(ClientConfiguration, value),
+            "Line3d" => Client.Runtime.Line3d.CreateClient(ClientConfiguration, value),
+            "Triangle2d" => Client.Runtime.Triangle2d.CreateClient(ClientConfiguration, value),
+            "Triangle3d" => Client.Runtime.Triangle3d.CreateClient(ClientConfiguration, value),
+            "Mesh2d" => Client.Runtime.Mesh2d.CreateClient(ClientConfiguration, value),
+            "Mesh3d" => Client.Runtime.Mesh3d.CreateClient(ClientConfiguration, value),
+            "Camera2d" => Client.Runtime.Camera2d.CreateClient(ClientConfiguration, value),
+            "Camera3d" => Client.Runtime.Camera3d.CreateClient(ClientConfiguration, value),
+            "Scene2d" => Client.Runtime.Scene2d.CreateClient(ClientConfiguration, value),
+            "Scene3d" => Client.Runtime.Scene3d.CreateClient(ClientConfiguration, value),
+            _ => throw new ArgumentException($"Unknown runtime value client: {tag}", nameof(tag)),
+        };
 }

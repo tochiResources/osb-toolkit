@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.World;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A world active-selection query at a time.
@@ -11,32 +11,23 @@ public final class WorldTimeOptions {
      * The query time in milliseconds (any time when omitted).
      */
     public final Double time;
-    /**
-     * The world to inspect.
-     */
-    public final World world;
 
     private WorldTimeOptions(Builder builder) {
         this.time = builder.time;
-        this.world = builder.world;
     }
 
     /**
      * Creates options for `WorldTimeOptions` with positional values.
      */
-    public WorldTimeOptions(World world) {
-        java.util.Objects.requireNonNull(world, "world");
+    public WorldTimeOptions() {
         this.time = null;
-        this.world = world;
     }
 
     /**
      * Creates options for `WorldTimeOptions` with positional values.
      */
-    public WorldTimeOptions(World world, Double time) {
-        java.util.Objects.requireNonNull(world, "world");
+    public WorldTimeOptions(Double time) {
         this.time = time;
-        this.world = world;
     }
 
     /**
@@ -53,7 +44,6 @@ public final class WorldTimeOptions {
      */
     public static final class Builder {
         private Double time;
-        private World world;
 
         /**
          * The query time in milliseconds (any time when omitted).
@@ -64,20 +54,11 @@ public final class WorldTimeOptions {
         }
 
         /**
-         * The world to inspect.
-         */
-        public Builder world(World value) {
-            this.world = value;
-            return this;
-        }
-
-        /**
          * Builds the options.
          *
          * @return the built options
          */
         public WorldTimeOptions build() {
-            java.util.Objects.requireNonNull(world, "world");
             return new WorldTimeOptions(this);
         }
     }

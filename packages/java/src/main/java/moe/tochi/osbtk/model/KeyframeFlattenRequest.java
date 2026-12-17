@@ -339,7 +339,7 @@ public class KeyframeFlattenRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!KeyframeFlattenRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != KeyframeFlattenRequest.class) {
          return null; // this class only serializes 'KeyframeFlattenRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

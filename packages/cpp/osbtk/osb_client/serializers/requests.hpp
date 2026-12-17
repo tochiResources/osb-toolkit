@@ -23,6 +23,7 @@
 #include "requests/procedural.hpp"
 #include "requests/scene.hpp"
 #include "requests/storyboard.hpp"
+#include "requests/storyboarding.hpp"
 #include "requests/subdivision.hpp"
 #include "requests/text.hpp"
 #include "requests/timeline.hpp"

@@ -198,7 +198,7 @@ public class HandleRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!HandleRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != HandleRequest.class) {
          return null; // this class only serializes 'HandleRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

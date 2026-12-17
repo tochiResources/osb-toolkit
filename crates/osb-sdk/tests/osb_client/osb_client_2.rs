@@ -19,7 +19,13 @@ fn bakes_a_typed_2d_scene() {
         end_time: Some(Some(0.0)),
         ..Default::default()
     };
-    let storyboard = Scene2d::generate(Scene2dGenerateOptions { input: scene }).unwrap();
+    let mut generator = Generator::new((640.0, 480.0));
+    let storyboard = generator
+        .generate_scene(SceneGenerateOptions::new(models::Scene {
+            scene2d: Some(Some(Box::new(scene))),
+            scene3d: None,
+        }))
+        .unwrap();
     let sprites: usize = storyboard
         .layers
         .iter()

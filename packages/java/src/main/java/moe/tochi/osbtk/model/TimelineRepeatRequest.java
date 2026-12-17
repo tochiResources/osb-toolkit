@@ -236,7 +236,7 @@ public class TimelineRepeatRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineRepeatRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineRepeatRequest.class) {
          return null; // this class only serializes 'TimelineRepeatRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

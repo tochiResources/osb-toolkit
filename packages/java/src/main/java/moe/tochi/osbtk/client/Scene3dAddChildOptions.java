@@ -6,6 +6,7 @@ import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.StoryboardLayer;
 import moe.tochi.osbtk.model.StoryboardSprite;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A `Scene3d.addChild` request: append a child node, sprite or group to a

@@ -61,6 +61,44 @@ An `.osz` import request.
 | `outputDir` | `string` | yes | The directory to extract into. |
 | `path` | `string` | yes | The `.osz` path. |
 
+### `parseGltf`
+
+Parse a glTF binary or text mesh into a 3D mesh node.
+
+```ts
+static parseGltf(bytes: number[]): Node3d
+static parseGltf(bytes: number[], parseOptions: ObjParseOptions): Node3d
+static parseGltf(options: ParseBytesOptions): Node3d
+```
+
+**Options — `ParseBytesOptions`**
+
+A binary STL/GLB parsing request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `bytes` | `number[]` | yes | The file bytes. |
+| `parseOptions` | `ObjParseOptions` | no | Parsing/material options. |
+
+### `parseObj`
+
+Parse Wavefront OBJ text into a 3D mesh node.
+
+```ts
+static parseObj(text: string): Node3d
+static parseObj(text: string, parseOptions: ObjParseOptions): Node3d
+static parseObj(options: ParseObjOptions): Node3d
+```
+
+**Options — `ParseObjOptions`**
+
+A text-based OBJ parsing request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `text` | `string` | yes | The OBJ text. |
+| `parseOptions` | `ObjParseOptions` | no | Parsing/material options. |
+
 ### `parseOsb`
 
 Parse .osb storyboard text into a sprite-count summary.
@@ -111,6 +149,25 @@ A request carrying a single file path.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
+
+### `parseStl`
+
+Parse binary or text STL mesh data into a 3D mesh node.
+
+```ts
+static parseStl(bytes: number[]): Node3d
+static parseStl(bytes: number[], parseOptions: ObjParseOptions): Node3d
+static parseStl(options: ParseBytesOptions): Node3d
+```
+
+**Options — `ParseBytesOptions`**
+
+A binary STL/GLB parsing request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `bytes` | `number[]` | yes | The file bytes. |
+| `parseOptions` | `ObjParseOptions` | no | Parsing/material options. |
 
 ### `simplify`
 

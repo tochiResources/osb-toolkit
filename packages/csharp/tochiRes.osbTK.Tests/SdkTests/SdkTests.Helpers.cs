@@ -1,4 +1,6 @@
+using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
 
 using System.Collections.Generic;
 using System.Linq;
@@ -89,6 +91,33 @@ public partial class SdkTests
         );
         Assert.Contains("M,0,0,100,11,20,30,41", exported);
     }
+
+    private sealed class ReadOnlyIndexContractResolver : DefaultContractResolver
+    {
+        protected override JsonProperty CreateProperty(
+            System.Reflection.MemberInfo member,
+            MemberSerialization memberSerialization
+        )
+        {
+            JsonProperty property = base.CreateProperty(member, memberSerialization);
+            if (member.Name == "Index")
+            {
+                property.ShouldSerialize = _ => true;
+            }
+            return property;
+        }
+    }
+
+    private static T AsModel<T>(object value) =>
+        JsonConvert.DeserializeObject<T>(
+            JsonConvert.SerializeObject(
+                value,
+                new JsonSerializerSettings
+                {
+                    ContractResolver = new ReadOnlyIndexContractResolver(),
+                }
+            )
+        )!;
 
     private static string GoldenPath(params string[] parts)
     {

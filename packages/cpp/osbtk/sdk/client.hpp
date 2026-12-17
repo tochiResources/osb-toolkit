@@ -18,7 +18,7 @@ public:
     std::string version() const { return library_->version(); }
 
     double apply_easing(const std::string& easing, double t) const {
-        Json json = call("Core.applyEasing", "{\"easing\":" + detail::quote(easing) + ",\"t\":" + detail::number(t) + "}");
+        Json json = call("Easing.applyEasing", "{\"easing\":" + detail::quote(easing) + ",\"t\":" + detail::number(t) + "}");
         return json.at("value").number();
     }
 };

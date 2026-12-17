@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Mapset;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A generator runtime mapset assignment request.

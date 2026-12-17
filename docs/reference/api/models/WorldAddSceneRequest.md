@@ -1,4 +1,4 @@
-> osbClient SDK type: `WorldAddSceneOptions` ([`World`](../libraries/World.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `WorldAddSceneOptions` ([`World`](../runtime/World.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # WorldAddSceneRequest
 ## Properties

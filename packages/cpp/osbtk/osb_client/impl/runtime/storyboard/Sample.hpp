@@ -16,7 +16,7 @@ inline Sample SampleBase::create(std::string path, double time) {
     CreateSampleOptions positional_options;
     positional_options.path = path;
     positional_options.time = time;
-    return create(positional_options);
+    return SampleBase::create(positional_options);
 }
 
 inline Sample SampleBase::create(std::string path, double time, double volume) {
@@ -24,7 +24,7 @@ inline Sample SampleBase::create(std::string path, double time, double volume) {
     positional_options.path = path;
     positional_options.time = time;
     positional_options.volume = volume;
-    return create(positional_options);
+    return SampleBase::create(positional_options);
 }
 
 inline Sample SampleBase::create(std::string path, double time, double volume, std::string layer) {
@@ -33,7 +33,7 @@ inline Sample SampleBase::create(std::string path, double time, double volume, s
     positional_options.time = time;
     positional_options.volume = volume;
     positional_options.layer = layer;
-    return create(positional_options);
+    return SampleBase::create(positional_options);
 }
 
 inline Json SampleBase::info() {
@@ -47,7 +47,7 @@ inline void SampleBase::set_exclude(const SampleExcludeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void SampleBase::set_exclude(T&& value) {
     SampleExcludeOptions positional_options;
     positional_options.exclude = std::forward<T>(value);
-    set_exclude(positional_options);
+    SampleBase::set_exclude(positional_options);
 }
 
 inline std::string SampleBase::write_osb(const SampleWriteOsbOptions& options) {
@@ -56,13 +56,13 @@ inline std::string SampleBase::write_osb(const SampleWriteOsbOptions& options) {
 
 inline std::string SampleBase::write_osb() {
     SampleWriteOsbOptions positional_options;
-    return write_osb(positional_options);
+    return SampleBase::write_osb(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<ExportSettings>, T>, int>> inline std::string SampleBase::write_osb(T&& value) {
     SampleWriteOsbOptions positional_options;
     positional_options.export_settings = std::forward<T>(value);
-    return write_osb(positional_options);
+    return SampleBase::write_osb(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

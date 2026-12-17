@@ -226,7 +226,7 @@ public class SampleExcludeRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SampleExcludeRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SampleExcludeRequest.class) {
          return null; // this class only serializes 'SampleExcludeRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

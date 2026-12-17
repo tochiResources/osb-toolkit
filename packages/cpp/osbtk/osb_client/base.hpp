@@ -23,6 +23,7 @@
 #include "base/procedural.hpp"
 #include "base/scene.hpp"
 #include "base/storyboard.hpp"
+#include "base/storyboarding.hpp"
 #include "base/subdivision.hpp"
 #include "base/text.hpp"
 #include "base/timeline.hpp"

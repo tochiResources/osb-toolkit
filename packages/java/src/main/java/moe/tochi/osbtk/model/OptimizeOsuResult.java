@@ -202,7 +202,7 @@ public class OptimizeOsuResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!OptimizeOsuResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != OptimizeOsuResult.class) {
          return null; // this class only serializes 'OptimizeOsuResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

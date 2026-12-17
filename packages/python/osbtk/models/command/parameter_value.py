@@ -17,27 +17,27 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from osbtk.models.command.parameter_value_one_of import ParameterValueOneOf
-from osbtk.models.command.parameter_value_one_of1 import ParameterValueOneOf1
-from osbtk.models.command.parameter_value_one_of2 import ParameterValueOneOf2
+from osbtk.models.command.parameter_value_additive import ParameterValueAdditive
+from osbtk.models.command.parameter_value_flip_horizontal import ParameterValueFlipHorizontal
+from osbtk.models.command.parameter_value_flip_vertical import ParameterValueFlipVertical
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-PARAMETERVALUE_ONE_OF_SCHEMAS = ["ParameterValueOneOf", "ParameterValueOneOf1", "ParameterValueOneOf2"]
+PARAMETERVALUE_ONE_OF_SCHEMAS = ["ParameterValueAdditive", "ParameterValueFlipHorizontal", "ParameterValueFlipVertical"]
 
 class ParameterValue(BaseModel):
     """
     A parameter command's numeric payload.
     """
-    # data type: ParameterValueOneOf
-    oneof_schema_1_validator: Optional[ParameterValueOneOf] = None
-    # data type: ParameterValueOneOf1
-    oneof_schema_2_validator: Optional[ParameterValueOneOf1] = None
-    # data type: ParameterValueOneOf2
-    oneof_schema_3_validator: Optional[ParameterValueOneOf2] = None
-    actual_instance: Optional[Union[ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2]] = None
-    one_of_schemas: Set[str] = { "ParameterValueOneOf", "ParameterValueOneOf1", "ParameterValueOneOf2" }
+    # data type: ParameterValueFlipHorizontal
+    oneof_schema_1_validator: Optional[ParameterValueFlipHorizontal] = None
+    # data type: ParameterValueFlipVertical
+    oneof_schema_2_validator: Optional[ParameterValueFlipVertical] = None
+    # data type: ParameterValueAdditive
+    oneof_schema_3_validator: Optional[ParameterValueAdditive] = None
+    actual_instance: Optional[Union[ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical]] = None
+    one_of_schemas: Set[str] = { "ParameterValueAdditive", "ParameterValueFlipHorizontal", "ParameterValueFlipVertical" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -60,27 +60,27 @@ class ParameterValue(BaseModel):
         instance = ParameterValue.model_construct()
         error_messages = []
         match = 0
-        # validate data type: ParameterValueOneOf
-        if not isinstance(v, ParameterValueOneOf):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `ParameterValueOneOf`")
+        # validate data type: ParameterValueFlipHorizontal
+        if not isinstance(v, ParameterValueFlipHorizontal):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ParameterValueFlipHorizontal`")
         else:
             match += 1
-        # validate data type: ParameterValueOneOf1
-        if not isinstance(v, ParameterValueOneOf1):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `ParameterValueOneOf1`")
+        # validate data type: ParameterValueFlipVertical
+        if not isinstance(v, ParameterValueFlipVertical):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ParameterValueFlipVertical`")
         else:
             match += 1
-        # validate data type: ParameterValueOneOf2
-        if not isinstance(v, ParameterValueOneOf2):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `ParameterValueOneOf2`")
+        # validate data type: ParameterValueAdditive
+        if not isinstance(v, ParameterValueAdditive):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `ParameterValueAdditive`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in ParameterValue with oneOf schemas: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in ParameterValue with oneOf schemas: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in ParameterValue with oneOf schemas: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in ParameterValue with oneOf schemas: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -95,31 +95,31 @@ class ParameterValue(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into ParameterValueOneOf
+        # deserialize data into ParameterValueFlipHorizontal
         try:
-            instance.actual_instance = ParameterValueOneOf.from_json(json_str)
+            instance.actual_instance = ParameterValueFlipHorizontal.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into ParameterValueOneOf1
+        # deserialize data into ParameterValueFlipVertical
         try:
-            instance.actual_instance = ParameterValueOneOf1.from_json(json_str)
+            instance.actual_instance = ParameterValueFlipVertical.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into ParameterValueOneOf2
+        # deserialize data into ParameterValueAdditive
         try:
-            instance.actual_instance = ParameterValueOneOf2.from_json(json_str)
+            instance.actual_instance = ParameterValueAdditive.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into ParameterValue with oneOf schemas: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into ParameterValue with oneOf schemas: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into ParameterValue with oneOf schemas: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into ParameterValue with oneOf schemas: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -133,7 +133,7 @@ class ParameterValue(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

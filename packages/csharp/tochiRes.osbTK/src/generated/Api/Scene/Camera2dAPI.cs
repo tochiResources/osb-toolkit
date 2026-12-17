@@ -30,23 +30,205 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Camera2d</returns>
-        Camera2d Create();
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        Vector2Result AnchorAt(Camera2dTimeRequest camera2dTimeRequest);
 
         /// <summary>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Camera2d</returns>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult ColorAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>Camera2dInfo</returns>
+        Camera2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest);
+
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera2dInfo</returns>
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>WorldDofResult</returns>
+        WorldDofResult DofAt(Camera2dDistanceRequest camera2dDistanceRequest);
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>ApiResponse of WorldDofResult</returns>
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <returns>Camera2dInfo</returns>
+        Camera2dInfo Info(Camera2dRequest camera2dRequest);
+
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <returns>ApiResponse of Camera2dInfo</returns>
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <remarks>
+        /// Select the 2d camera LOD level for a distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>LodSampleResult</returns>
+        LodSampleResult LodAt(Camera2dDistanceRequest camera2dDistanceRequest);
+
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <remarks>
+        /// Select the 2d camera LOD level for a distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>ApiResponse of LodSampleResult</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult OpacityAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        Vector2Result PositionAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult RotationAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>Camera2dInfo</returns>
+        Camera2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest);
+
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera2dInfo</returns>
         /// <summary>
         /// Sample a 2D camera&#39;s position, zoom and rotation at a time.
         /// </summary>
@@ -67,6 +249,66 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera2dStateRequest"></param>
         /// <returns>ApiResponse of Camera2dState</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        Vector2Result WorldPositionAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult WorldRotationAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        Vector2Result ZoomAt(Camera2dTimeRequest camera2dTimeRequest);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
         #endregion Synchronous Operations
     }
 
@@ -77,25 +319,225 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2d</returns>
-        System.Threading.Tasks.Task<Camera2d> CreateAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector2Result</returns>
+        System.Threading.Tasks.Task<Vector2Result> AnchorAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2d)</returns>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> ColorAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s color at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera2dInfo</returns>
+        System.Threading.Tasks.Task<Camera2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Configure the 2d camera&#39;s state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of WorldDofResult</returns>
+        System.Threading.Tasks.Task<WorldDofResult> DofAtAsync(Camera2dDistanceRequest camera2dDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <remarks>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (WorldDofResult)</returns>
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera2dInfo</returns>
+        System.Threading.Tasks.Task<Camera2dInfo> InfoAsync(Camera2dRequest camera2dRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <remarks>
+        /// Return the 2d camera&#39;s identity, transform and projection information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <remarks>
+        /// Select the 2d camera LOD level for a distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LodSampleResult</returns>
+        System.Threading.Tasks.Task<LodSampleResult> LodAtAsync(Camera2dDistanceRequest camera2dDistanceRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <remarks>
+        /// Select the 2d camera LOD level for a distance.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LodSampleResult)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s opacity at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2Result</returns>
+        System.Threading.Tasks.Task<Vector2Result> PositionAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera2dInfo</returns>
+        System.Threading.Tasks.Task<Camera2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <remarks>
+        /// Update the 2d camera&#39;s initial state and return its information.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
         /// <summary>
         /// Sample a 2D camera&#39;s position, zoom and rotation at a time.
         /// </summary>
@@ -118,6 +560,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="camera2dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2dState)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2Result</returns>
+        System.Threading.Tasks.Task<Vector2Result> WorldPositionAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world position at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s world rotation at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2Result</returns>
+        System.Threading.Tasks.Task<Vector2Result> ZoomAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <remarks>
+        /// Sample the 2d camera&#39;s zoom at a time.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -332,26 +840,33 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time. Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Camera2d</returns>
-        public Camera2d Create()
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        public Vector2Result AnchorAt(Camera2dTimeRequest camera2dTimeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2d> localVarResponse = _CreateWithHttpInfo();
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = _AnchorAtWithHttpInfo(camera2dTimeRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time. Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Camera2d</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera2d> _CreateWithHttpInfo()
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2Result> _AnchorAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
         {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->AnchorAt");
+
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -365,14 +880,15 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            localVarRequestOptions.Data = camera2dTimeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera2d>("/bridge/Camera2d.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector2Result>("/runtime/Camera2d.anchorAt", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("Create", localVarResponse);
+                Exception _exception = this.ExceptionFactory("AnchorAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -380,29 +896,36 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time. Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2d</returns>
-        public async System.Threading.Tasks.Task<Camera2d> CreateAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector2Result</returns>
+        public async System.Threading.Tasks.Task<Vector2Result> AnchorAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2d> localVarResponse = await _CreateWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = await _AnchorAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
+        /// Sample the 2d camera&#39;s anchor at a time. Sample the 2d camera&#39;s anchor at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2d)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2d>> _CreateWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2Result>> _AnchorAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->AnchorAt");
+
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
             string[] _contentTypes = new string[] {
+                "application/json"
             };
 
             // to determine the Accept header
@@ -417,15 +940,1069 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
+            localVarRequestOptions.Data = camera2dTimeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2d>("/bridge/Camera2d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2Result>("/runtime/Camera2d.anchorAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
-                Exception _exception = this.ExceptionFactory("Create", localVarResponse);
+                Exception _exception = this.ExceptionFactory("AnchorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time. Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult ColorAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _ColorAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time. Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _ColorAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->ColorAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ColorResult>("/runtime/Camera2d.colorAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time. Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> ColorAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _ColorAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s color at a time. Sample the 2d camera&#39;s color at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _ColorAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->ColorAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/runtime/Camera2d.colorAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ColorAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>Camera2dInfo</returns>
+        public Camera2dInfo Configure(Object2dConfigureRequest object2dConfigureRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = _ConfigureWithHttpInfo(object2dConfigureRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera2dInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> _ConfigureWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
+        {
+            // verify the required parameter 'object2dConfigureRequest' is set
+            if (object2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->Configure");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dConfigureRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Camera2dInfo>("/runtime/Camera2d.configure", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera2dInfo</returns>
+        public async System.Threading.Tasks.Task<Camera2dInfo> ConfigureAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = await _ConfigureWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Configure the 2d camera&#39;s state and return its information. Configure the 2d camera&#39;s state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInfo>> _ConfigureWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dConfigureRequest' is set
+            if (object2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->Configure");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dConfigureRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2dInfo>("/runtime/Camera2d.configure", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance. Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>WorldDofResult</returns>
+        public WorldDofResult DofAt(Camera2dDistanceRequest camera2dDistanceRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<WorldDofResult> localVarResponse = _DofAtWithHttpInfo(camera2dDistanceRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance. Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>ApiResponse of WorldDofResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<WorldDofResult> _DofAtWithHttpInfo(Camera2dDistanceRequest camera2dDistanceRequest)
+        {
+            // verify the required parameter 'camera2dDistanceRequest' is set
+            if (camera2dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dDistanceRequest' when calling Camera2dAPI->DofAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dDistanceRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<WorldDofResult>("/runtime/Camera2d.dofAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DofAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance. Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of WorldDofResult</returns>
+        public async System.Threading.Tasks.Task<WorldDofResult> DofAtAsync(Camera2dDistanceRequest camera2dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<WorldDofResult> localVarResponse = await _DofAtWithHttpInfoAsync(camera2dDistanceRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample depth-of-field opacity and blur for a 2d camera distance. Sample depth-of-field opacity and blur for a 2d camera distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (WorldDofResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldDofResult>> _DofAtWithHttpInfoAsync(Camera2dDistanceRequest camera2dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dDistanceRequest' is set
+            if (camera2dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dDistanceRequest' when calling Camera2dAPI->DofAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dDistanceRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldDofResult>("/runtime/Camera2d.dofAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("DofAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information. Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <returns>Camera2dInfo</returns>
+        public Camera2dInfo Info(Camera2dRequest camera2dRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = _InfoWithHttpInfo(camera2dRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information. Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <returns>ApiResponse of Camera2dInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> _InfoWithHttpInfo(Camera2dRequest camera2dRequest)
+        {
+            // verify the required parameter 'camera2dRequest' is set
+            if (camera2dRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dRequest' when calling Camera2dAPI->Info");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Camera2dInfo>("/runtime/Camera2d.info", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Info", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information. Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera2dInfo</returns>
+        public async System.Threading.Tasks.Task<Camera2dInfo> InfoAsync(Camera2dRequest camera2dRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = await _InfoWithHttpInfoAsync(camera2dRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the 2d camera&#39;s identity, transform and projection information. Return the 2d camera&#39;s identity, transform and projection information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInfo>> _InfoWithHttpInfoAsync(Camera2dRequest camera2dRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dRequest' is set
+            if (camera2dRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dRequest' when calling Camera2dAPI->Info");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2dInfo>("/runtime/Camera2d.info", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Info", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance. Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>LodSampleResult</returns>
+        public LodSampleResult LodAt(Camera2dDistanceRequest camera2dDistanceRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LodSampleResult> localVarResponse = _LodAtWithHttpInfo(camera2dDistanceRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance. Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <returns>ApiResponse of LodSampleResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LodSampleResult> _LodAtWithHttpInfo(Camera2dDistanceRequest camera2dDistanceRequest)
+        {
+            // verify the required parameter 'camera2dDistanceRequest' is set
+            if (camera2dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dDistanceRequest' when calling Camera2dAPI->LodAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dDistanceRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<LodSampleResult>("/runtime/Camera2d.lodAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LodAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance. Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LodSampleResult</returns>
+        public async System.Threading.Tasks.Task<LodSampleResult> LodAtAsync(Camera2dDistanceRequest camera2dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LodSampleResult> localVarResponse = await _LodAtWithHttpInfoAsync(camera2dDistanceRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Select the 2d camera LOD level for a distance. Select the 2d camera LOD level for a distance.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dDistanceRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LodSampleResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LodSampleResult>> _LodAtWithHttpInfoAsync(Camera2dDistanceRequest camera2dDistanceRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dDistanceRequest' is set
+            if (camera2dDistanceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dDistanceRequest' when calling Camera2dAPI->LodAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dDistanceRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LodSampleResult>("/runtime/Camera2d.lodAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("LodAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time. Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult OpacityAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _OpacityAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time. Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _OpacityAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->OpacityAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera2d.opacityAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpacityAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time. Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _OpacityAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s opacity at a time. Sample the 2d camera&#39;s opacity at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _OpacityAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->OpacityAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera2d.opacityAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("OpacityAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time. Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        public Vector2Result PositionAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = _PositionAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time. Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2Result> _PositionAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->PositionAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Vector2Result>("/runtime/Camera2d.positionAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time. Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2Result</returns>
+        public async System.Threading.Tasks.Task<Vector2Result> PositionAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = await _PositionAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s position at a time. Sample the 2d camera&#39;s position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2Result>> _PositionAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->PositionAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2Result>("/runtime/Camera2d.positionAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("PositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time. Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult RotationAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _RotationAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time. Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _RotationAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->RotationAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera2d.rotationAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time. Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> RotationAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _RotationAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s rotation at a time. Sample the 2d camera&#39;s rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _RotationAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->RotationAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera2d.rotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>Camera2dInfo</returns>
+        public Camera2dInfo SetInitialState(Object2dConfigureRequest object2dConfigureRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = _SetInitialStateWithHttpInfo(object2dConfigureRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <returns>ApiResponse of Camera2dInfo</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> _SetInitialStateWithHttpInfo(Object2dConfigureRequest object2dConfigureRequest)
+        {
+            // verify the required parameter 'object2dConfigureRequest' is set
+            if (object2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->SetInitialState");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dConfigureRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Camera2dInfo>("/runtime/Camera2d.setInitialState", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Camera2dInfo</returns>
+        public async System.Threading.Tasks.Task<Camera2dInfo> SetInitialStateAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Camera2dInfo> localVarResponse = await _SetInitialStateWithHttpInfoAsync(object2dConfigureRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the 2d camera&#39;s initial state and return its information. Update the 2d camera&#39;s initial state and return its information.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Camera2dInfo)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInfo>> _SetInitialStateWithHttpInfoAsync(Object2dConfigureRequest object2dConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dConfigureRequest' is set
+            if (object2dConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dConfigureRequest' when calling Camera2dAPI->SetInitialState");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dConfigureRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2dInfo>("/runtime/Camera2d.setInitialState", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("SetInitialState", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -543,6 +2120,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("StateAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time. Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        public Vector2Result WorldPositionAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = _WorldPositionAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time. Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2Result> _WorldPositionAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->WorldPositionAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Vector2Result>("/runtime/Camera2d.worldPositionAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldPositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time. Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2Result</returns>
+        public async System.Threading.Tasks.Task<Vector2Result> WorldPositionAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = await _WorldPositionAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world position at a time. Sample the 2d camera&#39;s world position at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2Result>> _WorldPositionAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->WorldPositionAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2Result>("/runtime/Camera2d.worldPositionAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldPositionAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time. Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult WorldRotationAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _WorldRotationAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time. Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _WorldRotationAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->WorldRotationAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ScalarResult>("/runtime/Camera2d.worldRotationAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldRotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time. Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> WorldRotationAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _WorldRotationAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s world rotation at a time. Sample the 2d camera&#39;s world rotation at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _WorldRotationAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->WorldRotationAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/runtime/Camera2d.worldRotationAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("WorldRotationAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time. Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>Vector2Result</returns>
+        public Vector2Result ZoomAt(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = _ZoomAtWithHttpInfo(camera2dTimeRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time. Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2Result> _ZoomAtWithHttpInfo(Camera2dTimeRequest camera2dTimeRequest)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->ZoomAt");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Vector2Result>("/runtime/Camera2d.zoomAt", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ZoomAt", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time. Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Vector2Result</returns>
+        public async System.Threading.Tasks.Task<Vector2Result> ZoomAtAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = await _ZoomAtWithHttpInfoAsync(camera2dTimeRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Sample the 2d camera&#39;s zoom at a time. Sample the 2d camera&#39;s zoom at a time.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="camera2dTimeRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2Result>> _ZoomAtWithHttpInfoAsync(Camera2dTimeRequest camera2dTimeRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'camera2dTimeRequest' is set
+            if (camera2dTimeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera2dTimeRequest' when calling Camera2dAPI->ZoomAt");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = camera2dTimeRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2Result>("/runtime/Camera2d.zoomAt", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("ZoomAt", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

@@ -21,11 +21,11 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.BakedValueOneOf;
-import moe.tochi.osbtk.model.BakedValueOneOf1;
-import moe.tochi.osbtk.model.CommandValueOneOf;
-import moe.tochi.osbtk.model.CommandValueOneOf1;
-import moe.tochi.osbtk.model.CommandValueOneOf2;
+import moe.tochi.osbtk.model.CommandValueColor;
+import moe.tochi.osbtk.model.CommandValueNone;
+import moe.tochi.osbtk.model.CommandValueParameter;
+import moe.tochi.osbtk.model.CommandValueScalar;
+import moe.tochi.osbtk.model.CommandValueVector2;
 import moe.tochi.osbtk.model.ParameterValue;
 
 
@@ -71,15 +71,15 @@ public class CommandValue extends AbstractOpenApiSchema {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!CommandValue.class.isAssignableFrom(type.getRawType())) {
+            if (type.getRawType() != CommandValue.class) {
                 return null; // this class only serializes 'CommandValue' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<BakedValueOneOf> adapterBakedValueOneOf = gson.getDelegateAdapter(this, TypeToken.get(BakedValueOneOf.class));
-            final TypeAdapter<BakedValueOneOf1> adapterBakedValueOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(BakedValueOneOf1.class));
-            final TypeAdapter<CommandValueOneOf> adapterCommandValueOneOf = gson.getDelegateAdapter(this, TypeToken.get(CommandValueOneOf.class));
-            final TypeAdapter<CommandValueOneOf1> adapterCommandValueOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(CommandValueOneOf1.class));
-            final TypeAdapter<CommandValueOneOf2> adapterCommandValueOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(CommandValueOneOf2.class));
+            final TypeAdapter<CommandValueScalar> adapterCommandValueScalar = gson.getDelegateAdapter(this, TypeToken.get(CommandValueScalar.class));
+            final TypeAdapter<CommandValueVector2> adapterCommandValueVector2 = gson.getDelegateAdapter(this, TypeToken.get(CommandValueVector2.class));
+            final TypeAdapter<CommandValueColor> adapterCommandValueColor = gson.getDelegateAdapter(this, TypeToken.get(CommandValueColor.class));
+            final TypeAdapter<CommandValueParameter> adapterCommandValueParameter = gson.getDelegateAdapter(this, TypeToken.get(CommandValueParameter.class));
+            final TypeAdapter<CommandValueNone> adapterCommandValueNone = gson.getDelegateAdapter(this, TypeToken.get(CommandValueNone.class));
 
             return (TypeAdapter<T>) new TypeAdapter<CommandValue>() {
                 @Override
@@ -89,37 +89,37 @@ public class CommandValue extends AbstractOpenApiSchema {
                         return;
                     }
 
-                    // check if the actual instance is of the type `BakedValueOneOf`
-                    if (value.getActualInstance() instanceof BakedValueOneOf) {
-                        JsonElement element = adapterBakedValueOneOf.toJsonTree((BakedValueOneOf)value.getActualInstance());
+                    // check if the actual instance is of the type `CommandValueScalar`
+                    if (value.getActualInstance() instanceof CommandValueScalar) {
+                        JsonElement element = adapterCommandValueScalar.toJsonTree((CommandValueScalar)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `BakedValueOneOf1`
-                    if (value.getActualInstance() instanceof BakedValueOneOf1) {
-                        JsonElement element = adapterBakedValueOneOf1.toJsonTree((BakedValueOneOf1)value.getActualInstance());
+                    // check if the actual instance is of the type `CommandValueVector2`
+                    if (value.getActualInstance() instanceof CommandValueVector2) {
+                        JsonElement element = adapterCommandValueVector2.toJsonTree((CommandValueVector2)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `CommandValueOneOf`
-                    if (value.getActualInstance() instanceof CommandValueOneOf) {
-                        JsonElement element = adapterCommandValueOneOf.toJsonTree((CommandValueOneOf)value.getActualInstance());
+                    // check if the actual instance is of the type `CommandValueColor`
+                    if (value.getActualInstance() instanceof CommandValueColor) {
+                        JsonElement element = adapterCommandValueColor.toJsonTree((CommandValueColor)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `CommandValueOneOf1`
-                    if (value.getActualInstance() instanceof CommandValueOneOf1) {
-                        JsonElement element = adapterCommandValueOneOf1.toJsonTree((CommandValueOneOf1)value.getActualInstance());
+                    // check if the actual instance is of the type `CommandValueParameter`
+                    if (value.getActualInstance() instanceof CommandValueParameter) {
+                        JsonElement element = adapterCommandValueParameter.toJsonTree((CommandValueParameter)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `CommandValueOneOf2`
-                    if (value.getActualInstance() instanceof CommandValueOneOf2) {
-                        JsonElement element = adapterCommandValueOneOf2.toJsonTree((CommandValueOneOf2)value.getActualInstance());
+                    // check if the actual instance is of the type `CommandValueNone`
+                    if (value.getActualInstance() instanceof CommandValueNone) {
+                        JsonElement element = adapterCommandValueNone.toJsonTree((CommandValueNone)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2");
                 }
 
                 @Override
@@ -131,65 +131,65 @@ public class CommandValue extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize BakedValueOneOf
+                    // deserialize CommandValueScalar
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BakedValueOneOf.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBakedValueOneOf;
+                        CommandValueScalar.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCommandValueScalar;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'BakedValueOneOf'");
+                        log.log(Level.FINER, "Input data matches schema 'CommandValueScalar'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'BakedValueOneOf'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueScalar failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CommandValueScalar'", e);
                     }
-                    // deserialize BakedValueOneOf1
+                    // deserialize CommandValueVector2
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        BakedValueOneOf1.validateJsonElement(jsonElement);
-                        actualAdapter = adapterBakedValueOneOf1;
+                        CommandValueVector2.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCommandValueVector2;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'BakedValueOneOf1'");
+                        log.log(Level.FINER, "Input data matches schema 'CommandValueVector2'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf1 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'BakedValueOneOf1'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueVector2 failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CommandValueVector2'", e);
                     }
-                    // deserialize CommandValueOneOf
+                    // deserialize CommandValueColor
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        CommandValueOneOf.validateJsonElement(jsonElement);
-                        actualAdapter = adapterCommandValueOneOf;
+                        CommandValueColor.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCommandValueColor;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'CommandValueOneOf'");
+                        log.log(Level.FINER, "Input data matches schema 'CommandValueColor'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueOneOf failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'CommandValueOneOf'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueColor failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CommandValueColor'", e);
                     }
-                    // deserialize CommandValueOneOf1
+                    // deserialize CommandValueParameter
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        CommandValueOneOf1.validateJsonElement(jsonElement);
-                        actualAdapter = adapterCommandValueOneOf1;
+                        CommandValueParameter.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCommandValueParameter;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'CommandValueOneOf1'");
+                        log.log(Level.FINER, "Input data matches schema 'CommandValueParameter'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueOneOf1 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'CommandValueOneOf1'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueParameter failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CommandValueParameter'", e);
                     }
-                    // deserialize CommandValueOneOf2
+                    // deserialize CommandValueNone
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        CommandValueOneOf2.validateJsonElement(jsonElement);
-                        actualAdapter = adapterCommandValueOneOf2;
+                        CommandValueNone.validateJsonElement(jsonElement);
+                        actualAdapter = adapterCommandValueNone;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'CommandValueOneOf2'");
+                        log.log(Level.FINER, "Input data matches schema 'CommandValueNone'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueOneOf2 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'CommandValueOneOf2'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueNone failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'CommandValueNone'", e);
                     }
 
                     if (match == 1) {
@@ -217,11 +217,11 @@ public class CommandValue extends AbstractOpenApiSchema {
     }
 
     static {
-        schemas.put("BakedValueOneOf", BakedValueOneOf.class);
-        schemas.put("BakedValueOneOf1", BakedValueOneOf1.class);
-        schemas.put("CommandValueOneOf", CommandValueOneOf.class);
-        schemas.put("CommandValueOneOf1", CommandValueOneOf1.class);
-        schemas.put("CommandValueOneOf2", CommandValueOneOf2.class);
+        schemas.put("CommandValueScalar", CommandValueScalar.class);
+        schemas.put("CommandValueVector2", CommandValueVector2.class);
+        schemas.put("CommandValueColor", CommandValueColor.class);
+        schemas.put("CommandValueParameter", CommandValueParameter.class);
+        schemas.put("CommandValueNone", CommandValueNone.class);
     }
 
     @Override
@@ -232,45 +232,45 @@ public class CommandValue extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2
+     * CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (instance instanceof BakedValueOneOf) {
+        if (instance instanceof CommandValueScalar) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof BakedValueOneOf1) {
+        if (instance instanceof CommandValueVector2) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof CommandValueOneOf) {
+        if (instance instanceof CommandValueColor) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof CommandValueOneOf1) {
+        if (instance instanceof CommandValueParameter) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof CommandValueOneOf2) {
+        if (instance instanceof CommandValueNone) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2");
+        throw new RuntimeException("Invalid instance type. Must be CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2
+     * CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2
      *
-     * @return The actual instance (BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2)
+     * @return The actual instance (CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -279,63 +279,63 @@ public class CommandValue extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `BakedValueOneOf`. If the actual instance is not `BakedValueOneOf`,
+     * Get the actual instance of `CommandValueScalar`. If the actual instance is not `CommandValueScalar`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `BakedValueOneOf`
-     * @throws ClassCastException if the instance is not `BakedValueOneOf`
+     * @return The actual instance of `CommandValueScalar`
+     * @throws ClassCastException if the instance is not `CommandValueScalar`
      */
     @SuppressWarnings("unchecked")
-    public BakedValueOneOf getBakedValueOneOf() throws ClassCastException {
-        return (BakedValueOneOf)super.getActualInstance();
+    public CommandValueScalar getCommandValueScalar() throws ClassCastException {
+        return (CommandValueScalar)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `BakedValueOneOf1`. If the actual instance is not `BakedValueOneOf1`,
+     * Get the actual instance of `CommandValueVector2`. If the actual instance is not `CommandValueVector2`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `BakedValueOneOf1`
-     * @throws ClassCastException if the instance is not `BakedValueOneOf1`
+     * @return The actual instance of `CommandValueVector2`
+     * @throws ClassCastException if the instance is not `CommandValueVector2`
      */
     @SuppressWarnings("unchecked")
-    public BakedValueOneOf1 getBakedValueOneOf1() throws ClassCastException {
-        return (BakedValueOneOf1)super.getActualInstance();
+    public CommandValueVector2 getCommandValueVector2() throws ClassCastException {
+        return (CommandValueVector2)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `CommandValueOneOf`. If the actual instance is not `CommandValueOneOf`,
+     * Get the actual instance of `CommandValueColor`. If the actual instance is not `CommandValueColor`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `CommandValueOneOf`
-     * @throws ClassCastException if the instance is not `CommandValueOneOf`
+     * @return The actual instance of `CommandValueColor`
+     * @throws ClassCastException if the instance is not `CommandValueColor`
      */
     @SuppressWarnings("unchecked")
-    public CommandValueOneOf getCommandValueOneOf() throws ClassCastException {
-        return (CommandValueOneOf)super.getActualInstance();
+    public CommandValueColor getCommandValueColor() throws ClassCastException {
+        return (CommandValueColor)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `CommandValueOneOf1`. If the actual instance is not `CommandValueOneOf1`,
+     * Get the actual instance of `CommandValueParameter`. If the actual instance is not `CommandValueParameter`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `CommandValueOneOf1`
-     * @throws ClassCastException if the instance is not `CommandValueOneOf1`
+     * @return The actual instance of `CommandValueParameter`
+     * @throws ClassCastException if the instance is not `CommandValueParameter`
      */
     @SuppressWarnings("unchecked")
-    public CommandValueOneOf1 getCommandValueOneOf1() throws ClassCastException {
-        return (CommandValueOneOf1)super.getActualInstance();
+    public CommandValueParameter getCommandValueParameter() throws ClassCastException {
+        return (CommandValueParameter)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `CommandValueOneOf2`. If the actual instance is not `CommandValueOneOf2`,
+     * Get the actual instance of `CommandValueNone`. If the actual instance is not `CommandValueNone`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `CommandValueOneOf2`
-     * @throws ClassCastException if the instance is not `CommandValueOneOf2`
+     * @return The actual instance of `CommandValueNone`
+     * @throws ClassCastException if the instance is not `CommandValueNone`
      */
     @SuppressWarnings("unchecked")
-    public CommandValueOneOf2 getCommandValueOneOf2() throws ClassCastException {
-        return (CommandValueOneOf2)super.getActualInstance();
+    public CommandValueNone getCommandValueNone() throws ClassCastException {
+        return (CommandValueNone)super.getActualInstance();
     }
 
     /**
@@ -346,75 +346,75 @@ public class CommandValue extends AbstractOpenApiSchema {
      */
     /** Creates a scalar command endpoint value. */
   public static CommandValue scalar(double value) {
-    return new CommandValue(new BakedValueOneOf().kind(BakedValueOneOf.KindEnum.SCALAR).value(value));
+    return new CommandValue(new CommandValueScalar().kind(CommandValueScalar.KindEnum.SCALAR).value(value));
   }
 
   /** Creates a 2D vector command endpoint value. */
   public static CommandValue vector2(Vector2 value) {
-    return new CommandValue(new BakedValueOneOf1().kind(BakedValueOneOf1.KindEnum.VECTOR2).value(value));
+    return new CommandValue(new CommandValueVector2().kind(CommandValueVector2.KindEnum.VECTOR2).value(value));
   }
 
   /** Creates a color command endpoint value. */
   public static CommandValue color(Color4 value) {
-    return new CommandValue(new CommandValueOneOf().kind(CommandValueOneOf.KindEnum.COLOR).value(value));
+    return new CommandValue(new CommandValueColor().kind(CommandValueColor.KindEnum.COLOR).value(value));
   }
 
   /** Creates a parameter command endpoint value. */
   public static CommandValue parameter(ParameterValue value) {
-    return new CommandValue(new CommandValueOneOf1().kind(CommandValueOneOf1.KindEnum.PARAMETER).value(value));
+    return new CommandValue(new CommandValueParameter().kind(CommandValueParameter.KindEnum.PARAMETER).value(value));
   }
 
   /** Creates an absent command endpoint value. */
   public static CommandValue none() {
-    return new CommandValue(new CommandValueOneOf2().kind(CommandValueOneOf2.KindEnum.NONE));
+    return new CommandValue(new CommandValueNone().kind(CommandValueNone.KindEnum.NONE));
   }
 
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with BakedValueOneOf
+        // validate the json string with CommandValueScalar
         try {
-            BakedValueOneOf.validateJsonElement(jsonElement);
+            CommandValueScalar.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueScalar failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with BakedValueOneOf1
+        // validate the json string with CommandValueVector2
         try {
-            BakedValueOneOf1.validateJsonElement(jsonElement);
+            CommandValueVector2.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for BakedValueOneOf1 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueVector2 failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with CommandValueOneOf
+        // validate the json string with CommandValueColor
         try {
-            CommandValueOneOf.validateJsonElement(jsonElement);
+            CommandValueColor.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueColor failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with CommandValueOneOf1
+        // validate the json string with CommandValueParameter
         try {
-            CommandValueOneOf1.validateJsonElement(jsonElement);
+            CommandValueParameter.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueOneOf1 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueParameter failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with CommandValueOneOf2
+        // validate the json string with CommandValueNone
         try {
-            CommandValueOneOf2.validateJsonElement(jsonElement);
+            CommandValueNone.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueOneOf2 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for CommandValueNone failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CommandValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, CommandValueOneOf, CommandValueOneOf1, CommandValueOneOf2. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for CommandValue with oneOf schemas: CommandValueColor, CommandValueNone, CommandValueParameter, CommandValueScalar, CommandValueVector2. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

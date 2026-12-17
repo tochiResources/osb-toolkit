@@ -16,17 +16,17 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum SpriteOrientation {
-    SpriteOrientationOneOf(Box<models::SpriteOrientationOneOf>),
-    SpriteOrientationOneOf1(Box<models::SpriteOrientationOneOf1>),
-    SpriteOrientationOneOf2(Box<models::SpriteOrientationOneOf2>),
-    SpriteOrientationOneOf3(Box<models::SpriteOrientationOneOf3>),
-    SpriteOrientationOneOf4(Box<models::SpriteOrientationOneOf4>),
-    SpriteOrientationOneOf5(Box<models::SpriteOrientationOneOf5>),
+    SpriteOrientationLegacy(Box<models::SpriteOrientationLegacy>),
+    SpriteOrientationAutoFlip(Box<models::SpriteOrientationAutoFlip>),
+    SpriteOrientationFree(Box<models::SpriteOrientationFree>),
+    SpriteOrientationMesh(Box<models::SpriteOrientationMesh>),
+    SpriteOrientationBillboard(Box<models::SpriteOrientationBillboard>),
+    SpriteOrientationHybrid(Box<models::SpriteOrientationHybrid>),
 }
 
 impl Default for SpriteOrientation {
     fn default() -> Self {
-        Self::SpriteOrientationOneOf(Default::default())
+        Self::SpriteOrientationLegacy(Default::default())
     }
 }
 ///

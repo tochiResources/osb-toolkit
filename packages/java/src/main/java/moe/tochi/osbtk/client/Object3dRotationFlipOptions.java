@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Object3dState;
 import java.util.List;
+import java.util.Map;
 
 /**
  * An `Object3d.rotationFlip` request: optionally negates a state's rotation.

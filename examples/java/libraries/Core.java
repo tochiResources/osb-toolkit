@@ -2,7 +2,6 @@ package libraries;
 
 import java.util.List;
 
-import moe.tochi.osbtk.api.CoreAPI;
 import moe.tochi.osbtk.client.EasingValueOptions;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
@@ -18,21 +17,22 @@ public final class Core {
 
     public static void main(String[] args) throws Exception {
 
-        String version = moe.tochi.osbtk.client.core.Core.version();
-        double eased = moe.tochi.osbtk.client.core.Core.applyEasing(Easing.IN_QUAD, 0.5);
+        String version = moe.tochi.osbtk.client.core.Engine.version();
+        double eased = moe.tochi.osbtk.client.core.Easing.applyEasing(Easing.IN_QUAD, 0.5);
         double customEased =
-                moe.tochi.osbtk.client.core.Core.easingValue(
+                moe.tochi.osbtk.client.core.Easing.easingValue(
                         EasingValueOptions.builder()
                                 .t(0.5)
                                 .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                 .build());
-        Vector2 originVector = moe.tochi.osbtk.client.core.Core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
+        Vector2 originVector =
+                moe.tochi.osbtk.client.core.Origin.getOriginVector(100.0, OsbOrigin.CENTRE, 100.0);
         boolean inBounds =
-                moe.tochi.osbtk.client.core.Core.inScreenBounds(
+                moe.tochi.osbtk.client.core.Origin.inScreenBounds(
+                        new Vector2().x(50.0).y(50.0),
                         new Vector2().x(427.0).y(240.0),
-                        new Vector2().x(100.0).y(100.0),
                         0.0,
-                        originVector);
+                        new Vector2().x(100.0).y(100.0));
         double clamp = moe.tochi.osbtk.client.core.Math.clamp(5.0, 0.0, 1.0);
         Vector2 vec2Add =
                 moe.tochi.osbtk.client.core.Math.vec2Add(

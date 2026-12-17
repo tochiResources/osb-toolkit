@@ -30,6 +30,7 @@ import java.io.IOException;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.AudioDurationResult;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BeatmapCreateRequest;
 import moe.tochi.osbtk.model.BeatmapNameRequest;
 import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.BitmapInfo;
@@ -37,6 +38,7 @@ import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.Camera2d;
 import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.ControlPoint;
+import moe.tochi.osbtk.model.ControlPointCreateRequest;
 import moe.tochi.osbtk.model.ControlPointsResult;
 import moe.tochi.osbtk.model.FftFrequencyRequest;
 import moe.tochi.osbtk.model.FftResult;
@@ -58,11 +60,18 @@ import moe.tochi.osbtk.model.ImportOsbResult;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
+import moe.tochi.osbtk.model.Line2dCreateRequest;
+import moe.tochi.osbtk.model.Line3dCreateRequest;
+import moe.tochi.osbtk.model.Line3dExCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
+import moe.tochi.osbtk.model.Mesh2dCreateRequest;
+import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
+import moe.tochi.osbtk.model.Object2d;
+import moe.tochi.osbtk.model.Object3d;
 import moe.tochi.osbtk.model.OkResult;
 import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.PathRequest;
@@ -79,6 +88,8 @@ import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
 import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SeedResult;
+import moe.tochi.osbtk.model.Sprite2dCreateRequest;
+import moe.tochi.osbtk.model.Sprite3dCreateRequest;
 import moe.tochi.osbtk.model.SpriteCountResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StringResult;
@@ -89,6 +100,8 @@ import moe.tochi.osbtk.model.TimelineContextInfo;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
+import moe.tochi.osbtk.model.Triangle2dCreateRequest;
+import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 import moe.tochi.osbtk.model.World;
 import moe.tochi.osbtk.model.WorldCreateRequest;
 
@@ -2215,6 +2228,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for createAnimation2d
+     * @param sprite2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAnimation2dCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sprite2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createAnimation2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAnimation2dValidateBeforeCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sprite2dCreateRequest' is set
+        if (sprite2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sprite2dCreateRequest' when calling createAnimation2d(Async)");
+        }
+
+        return createAnimation2dCall(sprite2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 2D animation object value.
+     * Create a 2D animation object value.
+     * @param sprite2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createAnimation2d(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createAnimation2dWithHttpInfo(sprite2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 2D animation object value.
+     * Create a 2D animation object value.
+     * @param sprite2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createAnimation2dWithHttpInfo(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAnimation2dValidateBeforeCall(sprite2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 2D animation object value. (asynchronously)
+     * Create a 2D animation object value.
+     * @param sprite2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAnimation2dAsync(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAnimation2dValidateBeforeCall(sprite2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createAnimation3d
+     * @param sprite3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAnimation3dCall(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sprite3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createAnimation3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createAnimation3dValidateBeforeCall(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sprite3dCreateRequest' is set
+        if (sprite3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sprite3dCreateRequest' when calling createAnimation3d(Async)");
+        }
+
+        return createAnimation3dCall(sprite3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D animation object value.
+     * Create a 3D animation object value.
+     * @param sprite3dCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createAnimation3d(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createAnimation3dWithHttpInfo(sprite3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D animation object value.
+     * Create a 3D animation object value.
+     * @param sprite3dCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createAnimation3dWithHttpInfo(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createAnimation3dValidateBeforeCall(sprite3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D animation object value. (asynchronously)
+     * Create a 3D animation object value.
+     * @param sprite3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D animation object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createAnimation3dAsync(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createAnimation3dValidateBeforeCall(sprite3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createAudio
      * @param _callback Callback for upload/download progress
      * @return Call to execute
@@ -2328,6 +2595,133 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = createAudioValidateBeforeCall(_callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createBeatmap
+     * @param beatmapCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a beatmap value from typed fields and return the runtime Beatmap client. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createBeatmapCall(@javax.annotation.Nonnull BeatmapCreateRequest beatmapCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = beatmapCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createBeatmap";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createBeatmapValidateBeforeCall(@javax.annotation.Nonnull BeatmapCreateRequest beatmapCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'beatmapCreateRequest' is set
+        if (beatmapCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'beatmapCreateRequest' when calling createBeatmap(Async)");
+        }
+
+        return createBeatmapCall(beatmapCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * @param beatmapCreateRequest  (required)
+     * @return Beatmap
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a beatmap value from typed fields and return the runtime Beatmap client. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Beatmap createBeatmap(@javax.annotation.Nonnull BeatmapCreateRequest beatmapCreateRequest) throws ApiException {
+        ApiResponse<Beatmap> localVarResp = _createBeatmapWithHttpInfo(beatmapCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * @param beatmapCreateRequest  (required)
+     * @return ApiResponse&lt;Beatmap&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a beatmap value from typed fields and return the runtime Beatmap client. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Beatmap> _createBeatmapWithHttpInfo(@javax.annotation.Nonnull BeatmapCreateRequest beatmapCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createBeatmapValidateBeforeCall(beatmapCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Beatmap>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a beatmap value from typed fields and return the runtime Beatmap client. (asynchronously)
+     * Create a beatmap value from typed fields and return the runtime Beatmap client.
+     * @param beatmapCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a beatmap value from typed fields and return the runtime Beatmap client. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createBeatmapAsync(@javax.annotation.Nonnull BeatmapCreateRequest beatmapCreateRequest, final ApiCallback<Beatmap> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createBeatmapValidateBeforeCall(beatmapCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Beatmap>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2586,6 +2980,133 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for createControlPoint
+     * @param controlPointCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a control-point value from typed fields and return the runtime ControlPoint client. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createControlPointCall(@javax.annotation.Nonnull ControlPointCreateRequest controlPointCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = controlPointCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createControlPoint";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createControlPointValidateBeforeCall(@javax.annotation.Nonnull ControlPointCreateRequest controlPointCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'controlPointCreateRequest' is set
+        if (controlPointCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'controlPointCreateRequest' when calling createControlPoint(Async)");
+        }
+
+        return createControlPointCall(controlPointCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * @param controlPointCreateRequest  (required)
+     * @return ControlPoint
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a control-point value from typed fields and return the runtime ControlPoint client. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ControlPoint createControlPoint(@javax.annotation.Nonnull ControlPointCreateRequest controlPointCreateRequest) throws ApiException {
+        ApiResponse<ControlPoint> localVarResp = _createControlPointWithHttpInfo(controlPointCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * @param controlPointCreateRequest  (required)
+     * @return ApiResponse&lt;ControlPoint&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a control-point value from typed fields and return the runtime ControlPoint client. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ControlPoint> _createControlPointWithHttpInfo(@javax.annotation.Nonnull ControlPointCreateRequest controlPointCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createControlPointValidateBeforeCall(controlPointCreateRequest, null);
+        Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a control-point value from typed fields and return the runtime ControlPoint client. (asynchronously)
+     * Create a control-point value from typed fields and return the runtime ControlPoint client.
+     * @param controlPointCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a control-point value from typed fields and return the runtime ControlPoint client. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createControlPointAsync(@javax.annotation.Nonnull ControlPointCreateRequest controlPointCreateRequest, final ApiCallback<ControlPoint> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createControlPointValidateBeforeCall(controlPointCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createGroup
      * @param layerHandleRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2709,6 +3230,641 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = createGroupValidateBeforeCall(layerHandleRequest, _callback);
         Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createLine2d
+     * @param line2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLine2dCall(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = line2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createLine2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createLine2dValidateBeforeCall(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'line2dCreateRequest' is set
+        if (line2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'line2dCreateRequest' when calling createLine2d(Async)");
+        }
+
+        return createLine2dCall(line2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 2D line object value.
+     * Create a 2D line object value.
+     * @param line2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createLine2d(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createLine2dWithHttpInfo(line2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 2D line object value.
+     * Create a 2D line object value.
+     * @param line2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createLine2dWithHttpInfo(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLine2dValidateBeforeCall(line2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 2D line object value. (asynchronously)
+     * Create a 2D line object value.
+     * @param line2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLine2dAsync(@javax.annotation.Nonnull Line2dCreateRequest line2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createLine2dValidateBeforeCall(line2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createLine3d
+     * @param line3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLine3dCall(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = line3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createLine3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createLine3dValidateBeforeCall(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'line3dCreateRequest' is set
+        if (line3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'line3dCreateRequest' when calling createLine3d(Async)");
+        }
+
+        return createLine3dCall(line3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D line object value.
+     * Create a 3D line object value.
+     * @param line3dCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createLine3d(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createLine3dWithHttpInfo(line3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D line object value.
+     * Create a 3D line object value.
+     * @param line3dCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createLine3dWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLine3dValidateBeforeCall(line3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D line object value. (asynchronously)
+     * Create a 3D line object value.
+     * @param line3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLine3dAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createLine3dValidateBeforeCall(line3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createLine3dEx
+     * @param line3dExCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an extended 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLine3dExCall(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = line3dExCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createLine3dEx";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createLine3dExValidateBeforeCall(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'line3dExCreateRequest' is set
+        if (line3dExCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'line3dExCreateRequest' when calling createLine3dEx(Async)");
+        }
+
+        return createLine3dExCall(line3dExCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     * Create an extended 3D line object value.
+     * @param line3dExCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an extended 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createLine3dEx(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createLine3dExWithHttpInfo(line3dExCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an extended 3D line object value.
+     * Create an extended 3D line object value.
+     * @param line3dExCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an extended 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createLine3dExWithHttpInfo(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createLine3dExValidateBeforeCall(line3dExCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an extended 3D line object value. (asynchronously)
+     * Create an extended 3D line object value.
+     * @param line3dExCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an extended 3D line object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createLine3dExAsync(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createLine3dExValidateBeforeCall(line3dExCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createMesh2d
+     * @param mesh2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createMesh2dCall(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mesh2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createMesh2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMesh2dValidateBeforeCall(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'mesh2dCreateRequest' is set
+        if (mesh2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'mesh2dCreateRequest' when calling createMesh2d(Async)");
+        }
+
+        return createMesh2dCall(mesh2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     * Create a 2D mesh object value.
+     * @param mesh2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createMesh2d(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createMesh2dWithHttpInfo(mesh2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 2D mesh object value.
+     * Create a 2D mesh object value.
+     * @param mesh2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createMesh2dWithHttpInfo(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMesh2dValidateBeforeCall(mesh2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 2D mesh object value. (asynchronously)
+     * Create a 2D mesh object value.
+     * @param mesh2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createMesh2dAsync(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMesh2dValidateBeforeCall(mesh2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createMesh3d
+     * @param mesh3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createMesh3dCall(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = mesh3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createMesh3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createMesh3dValidateBeforeCall(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'mesh3dCreateRequest' is set
+        if (mesh3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'mesh3dCreateRequest' when calling createMesh3d(Async)");
+        }
+
+        return createMesh3dCall(mesh3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     * Create a 3D mesh object value.
+     * @param mesh3dCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createMesh3d(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createMesh3dWithHttpInfo(mesh3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D mesh object value.
+     * Create a 3D mesh object value.
+     * @param mesh3dCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createMesh3dWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createMesh3dValidateBeforeCall(mesh3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D mesh object value. (asynchronously)
+     * Create a 3D mesh object value.
+     * @param mesh3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D mesh object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createMesh3dAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createMesh3dValidateBeforeCall(mesh3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2967,6 +4123,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for createObject2d
+     * @param node2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 2D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createObject2dCall(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createObject2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createObject2dValidateBeforeCall(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node2dCreateRequest' is set
+        if (node2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'node2dCreateRequest' when calling createObject2d(Async)");
+        }
+
+        return createObject2dCall(node2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create an empty 2D object value.
+     * Create an empty 2D object value.
+     * @param node2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 2D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createObject2d(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createObject2dWithHttpInfo(node2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an empty 2D object value.
+     * Create an empty 2D object value.
+     * @param node2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 2D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createObject2dWithHttpInfo(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createObject2dValidateBeforeCall(node2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an empty 2D object value. (asynchronously)
+     * Create an empty 2D object value.
+     * @param node2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 2D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createObject2dAsync(@javax.annotation.Nonnull Node2dCreateRequest node2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createObject2dValidateBeforeCall(node2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createObject3d
+     * @param node3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 3D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createObject3dCall(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = node3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createObject3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createObject3dValidateBeforeCall(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'node3dCreateRequest' is set
+        if (node3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'node3dCreateRequest' when calling createObject3d(Async)");
+        }
+
+        return createObject3dCall(node3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create an empty 3D object value.
+     * Create an empty 3D object value.
+     * @param node3dCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 3D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createObject3d(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createObject3dWithHttpInfo(node3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create an empty 3D object value.
+     * Create an empty 3D object value.
+     * @param node3dCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 3D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createObject3dWithHttpInfo(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createObject3dValidateBeforeCall(node3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create an empty 3D object value. (asynchronously)
+     * Create an empty 3D object value.
+     * @param node3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create an empty 3D object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createObject3dAsync(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createObject3dValidateBeforeCall(node3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createScene2d
      * @param sceneCreateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3221,6 +4631,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for createSprite2d
+     * @param sprite2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSprite2dCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sprite2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createSprite2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSprite2dValidateBeforeCall(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sprite2dCreateRequest' is set
+        if (sprite2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sprite2dCreateRequest' when calling createSprite2d(Async)");
+        }
+
+        return createSprite2dCall(sprite2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     * Create a 2D sprite object value.
+     * @param sprite2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createSprite2d(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createSprite2dWithHttpInfo(sprite2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 2D sprite object value.
+     * Create a 2D sprite object value.
+     * @param sprite2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createSprite2dWithHttpInfo(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSprite2dValidateBeforeCall(sprite2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 2D sprite object value. (asynchronously)
+     * Create a 2D sprite object value.
+     * @param sprite2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSprite2dAsync(@javax.annotation.Nonnull Sprite2dCreateRequest sprite2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSprite2dValidateBeforeCall(sprite2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createSprite3d
+     * @param sprite3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSprite3dCall(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = sprite3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createSprite3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createSprite3dValidateBeforeCall(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'sprite3dCreateRequest' is set
+        if (sprite3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'sprite3dCreateRequest' when calling createSprite3d(Async)");
+        }
+
+        return createSprite3dCall(sprite3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     * Create a 3D sprite object value.
+     * @param sprite3dCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createSprite3d(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createSprite3dWithHttpInfo(sprite3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D sprite object value.
+     * Create a 3D sprite object value.
+     * @param sprite3dCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createSprite3dWithHttpInfo(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createSprite3dValidateBeforeCall(sprite3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D sprite object value. (asynchronously)
+     * Create a 3D sprite object value.
+     * @param sprite3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D sprite object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createSprite3dAsync(@javax.annotation.Nonnull Sprite3dCreateRequest sprite3dCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createSprite3dValidateBeforeCall(sprite3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for createTimeline
      * @param generatorTimelineCreateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -3344,6 +5008,260 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = createTimelineValidateBeforeCall(generatorTimelineCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createTriangle2d
+     * @param triangle2dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangle2dCall(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = triangle2dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createTriangle2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTriangle2dValidateBeforeCall(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'triangle2dCreateRequest' is set
+        if (triangle2dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'triangle2dCreateRequest' when calling createTriangle2d(Async)");
+        }
+
+        return createTriangle2dCall(triangle2dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     * Create a 2D triangle object value.
+     * @param triangle2dCreateRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d createTriangle2d(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _createTriangle2dWithHttpInfo(triangle2dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 2D triangle object value.
+     * Create a 2D triangle object value.
+     * @param triangle2dCreateRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _createTriangle2dWithHttpInfo(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTriangle2dValidateBeforeCall(triangle2dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 2D triangle object value. (asynchronously)
+     * Create a 2D triangle object value.
+     * @param triangle2dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 2D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangle2dAsync(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTriangle2dValidateBeforeCall(triangle2dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createTriangle3d
+     * @param triangle3dCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangle3dCall(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = triangle3dCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.createTriangle3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTriangle3dValidateBeforeCall(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'triangle3dCreateRequest' is set
+        if (triangle3dCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'triangle3dCreateRequest' when calling createTriangle3d(Async)");
+        }
+
+        return createTriangle3dCall(triangle3dCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     * Create a 3D triangle object value.
+     * @param triangle3dCreateRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d createTriangle3d(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _createTriangle3dWithHttpInfo(triangle3dCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a 3D triangle object value.
+     * Create a 3D triangle object value.
+     * @param triangle3dCreateRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _createTriangle3dWithHttpInfo(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTriangle3dValidateBeforeCall(triangle3dCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a 3D triangle object value. (asynchronously)
+     * Create a 3D triangle object value.
+     * @param triangle3dCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a 3D triangle object value. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTriangle3dAsync(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTriangle3dValidateBeforeCall(triangle3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3715,6 +5633,260 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = generateSceneValidateBeforeCall(sceneGenerateRequest, _callback);
         Type localVarReturnType = new TypeToken<Storyboard>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getAnimation2d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAnimation2dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getAnimation2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnimation2dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getAnimation2d(Async)");
+        }
+
+        return getAnimation2dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find an animation object in the generator&#39;s 2d scene by index or name.
+     * Find an animation object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d getAnimation2d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _getAnimation2dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find an animation object in the generator&#39;s 2d scene by index or name.
+     * Find an animation object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _getAnimation2dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getAnimation2dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find an animation object in the generator&#39;s 2d scene by index or name. (asynchronously)
+     * Find an animation object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAnimation2dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnimation2dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getAnimation3d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAnimation3dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getAnimation3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getAnimation3dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getAnimation3d(Async)");
+        }
+
+        return getAnimation3dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find an animation object in the generator&#39;s 3d scene by index or name.
+     * Find an animation object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d getAnimation3d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _getAnimation3dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find an animation object in the generator&#39;s 3d scene by index or name.
+     * Find an animation object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _getAnimation3dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getAnimation3dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find an animation object in the generator&#39;s 3d scene by index or name. (asynchronously)
+     * Find an animation object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find an animation object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getAnimation3dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getAnimation3dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4354,6 +6526,133 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for getControlPoint
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a control point in the generator&#39;s active beatmap by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getControlPointCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getControlPoint";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getControlPointValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getControlPoint(Async)");
+        }
+
+        return getControlPointCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a control point in the generator&#39;s active beatmap by index or name.
+     * Find a control point in the generator&#39;s active beatmap by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ControlPoint
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a control point in the generator&#39;s active beatmap by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ControlPoint getControlPoint(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<ControlPoint> localVarResp = _getControlPointWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a control point in the generator&#39;s active beatmap by index or name.
+     * Find a control point in the generator&#39;s active beatmap by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;ControlPoint&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a control point in the generator&#39;s active beatmap by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ControlPoint> _getControlPointWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getControlPointValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a control point in the generator&#39;s active beatmap by index or name. (asynchronously)
+     * Find a control point in the generator&#39;s active beatmap by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a control point in the generator&#39;s active beatmap by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getControlPointAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<ControlPoint> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getControlPointValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<ControlPoint>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getFft
      * @param getFftRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4862,6 +7161,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for getLine2d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLine2dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getLine2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getLine2dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getLine2d(Async)");
+        }
+
+        return getLine2dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a line object in the generator&#39;s 2d scene by index or name.
+     * Find a line object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d getLine2d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _getLine2dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a line object in the generator&#39;s 2d scene by index or name.
+     * Find a line object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _getLine2dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getLine2dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a line object in the generator&#39;s 2d scene by index or name. (asynchronously)
+     * Find a line object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLine2dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getLine2dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getLine3d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLine3dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getLine3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getLine3dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getLine3d(Async)");
+        }
+
+        return getLine3dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a line object in the generator&#39;s 3d scene by index or name.
+     * Find a line object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d getLine3d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _getLine3dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a line object in the generator&#39;s 3d scene by index or name.
+     * Find a line object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _getLine3dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getLine3dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a line object in the generator&#39;s 3d scene by index or name. (asynchronously)
+     * Find a line object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a line object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getLine3dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getLine3dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getMapsetBitmap
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -4985,6 +7538,260 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = getMapsetBitmapValidateBeforeCall(pathRequest, _callback);
         Type localVarReturnType = new TypeToken<BitmapInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getMesh2d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getMesh2dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getMesh2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getMesh2dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getMesh2d(Async)");
+        }
+
+        return getMesh2dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a mesh object in the generator&#39;s 2d scene by index or name.
+     * Find a mesh object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d getMesh2d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _getMesh2dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a mesh object in the generator&#39;s 2d scene by index or name.
+     * Find a mesh object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _getMesh2dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getMesh2dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a mesh object in the generator&#39;s 2d scene by index or name. (asynchronously)
+     * Find a mesh object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getMesh2dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getMesh2dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getMesh3d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getMesh3dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getMesh3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getMesh3dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getMesh3d(Async)");
+        }
+
+        return getMesh3dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a mesh object in the generator&#39;s 3d scene by index or name.
+     * Find a mesh object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d getMesh3d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _getMesh3dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a mesh object in the generator&#39;s 3d scene by index or name.
+     * Find a mesh object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _getMesh3dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getMesh3dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a mesh object in the generator&#39;s 3d scene by index or name. (asynchronously)
+     * Find a mesh object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a mesh object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getMesh3dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getMesh3dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -5370,6 +8177,260 @@ public class GeneratorAPI {
         return localVarCall;
     }
     /**
+     * Build call for getObject2d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getObject2dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getObject2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getObject2dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getObject2d(Async)");
+        }
+
+        return getObject2dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a object object in the generator&#39;s 2d scene by index or name.
+     * Find a object object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d getObject2d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _getObject2dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a object object in the generator&#39;s 2d scene by index or name.
+     * Find a object object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _getObject2dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getObject2dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a object object in the generator&#39;s 2d scene by index or name. (asynchronously)
+     * Find a object object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getObject2dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getObject2dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getObject3d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getObject3dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getObject3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getObject3dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getObject3d(Async)");
+        }
+
+        return getObject3dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a object object in the generator&#39;s 3d scene by index or name.
+     * Find a object object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d getObject3d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _getObject3dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a object object in the generator&#39;s 3d scene by index or name.
+     * Find a object object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _getObject3dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getObject3dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a object object in the generator&#39;s 3d scene by index or name. (asynchronously)
+     * Find a object object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a object object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getObject3dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getObject3dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for getProjectBitmap
      * @param pathRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -5620,6 +8681,514 @@ public class GeneratorAPI {
 
         okhttp3.Call localVarCall = getSceneValidateBeforeCall(generatorObjectRequest, _callback);
         Type localVarReturnType = new TypeToken<Scene>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getSprite2d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getSprite2dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getSprite2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSprite2dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getSprite2d(Async)");
+        }
+
+        return getSprite2dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a sprite object in the generator&#39;s 2d scene by index or name.
+     * Find a sprite object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d getSprite2d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _getSprite2dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a sprite object in the generator&#39;s 2d scene by index or name.
+     * Find a sprite object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _getSprite2dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getSprite2dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a sprite object in the generator&#39;s 2d scene by index or name. (asynchronously)
+     * Find a sprite object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getSprite2dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSprite2dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getSprite3d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getSprite3dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getSprite3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getSprite3dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getSprite3d(Async)");
+        }
+
+        return getSprite3dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a sprite object in the generator&#39;s 3d scene by index or name.
+     * Find a sprite object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d getSprite3d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _getSprite3dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a sprite object in the generator&#39;s 3d scene by index or name.
+     * Find a sprite object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _getSprite3dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getSprite3dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a sprite object in the generator&#39;s 3d scene by index or name. (asynchronously)
+     * Find a sprite object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a sprite object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getSprite3dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getSprite3dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getTriangle2d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTriangle2dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getTriangle2d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTriangle2dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getTriangle2d(Async)");
+        }
+
+        return getTriangle2dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a triangle object in the generator&#39;s 2d scene by index or name.
+     * Find a triangle object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d getTriangle2d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _getTriangle2dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a triangle object in the generator&#39;s 2d scene by index or name.
+     * Find a triangle object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _getTriangle2dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getTriangle2dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a triangle object in the generator&#39;s 2d scene by index or name. (asynchronously)
+     * Find a triangle object in the generator&#39;s 2d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 2d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTriangle2dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTriangle2dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for getTriangle3d
+     * @param generatorObjectRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTriangle3dCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = generatorObjectRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Generator.getTriangle3d";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getTriangle3dValidateBeforeCall(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'generatorObjectRequest' is set
+        if (generatorObjectRequest == null) {
+            throw new ApiException("Missing the required parameter 'generatorObjectRequest' when calling getTriangle3d(Async)");
+        }
+
+        return getTriangle3dCall(generatorObjectRequest, _callback);
+
+    }
+
+    /**
+     * Find a triangle object in the generator&#39;s 3d scene by index or name.
+     * Find a triangle object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return Object3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object3d getTriangle3d(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Object3d> localVarResp = _getTriangle3dWithHttpInfo(generatorObjectRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Find a triangle object in the generator&#39;s 3d scene by index or name.
+     * Find a triangle object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @return ApiResponse&lt;Object3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object3d> _getTriangle3dWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        okhttp3.Call localVarCall = getTriangle3dValidateBeforeCall(generatorObjectRequest, null);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Find a triangle object in the generator&#39;s 3d scene by index or name. (asynchronously)
+     * Find a triangle object in the generator&#39;s 3d scene by index or name.
+     * @param generatorObjectRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Find a triangle object in the generator&#39;s 3d scene by index or name. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getTriangle3dAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Object3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getTriangle3dValidateBeforeCall(generatorObjectRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -15,103 +15,100 @@ namespace osbtk::osb_client {
 
 namespace detail {
 
-/// The abstract stateless osb_client `Beatmap` base client.
+/// The abstract osb_client `Beatmap` base client.
 class BeatmapBase {
 public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~BeatmapBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Returns the bound runtime value model.
+    const Json& value() const { return value_; }
     /// Return the beat duration in milliseconds from the timing point active at a time.
-    static double beat_duration_at(const BeatmapTimeOptions& options);
+    double beat_duration_at(const BeatmapTimeOptions& options);
 
     /// Return the beat duration in milliseconds from the timing point active at a time.
-    static double beat_duration_at(BeatmapModel beatmap, double time);
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double beat_duration_at(T&& value);
 
     /// Return the beats per minute from the timing point active at a time.
-    static double bpm_at(const BeatmapTimeOptions& options);
+    double bpm_at(const BeatmapTimeOptions& options);
 
     /// Return the beats per minute from the timing point active at a time.
-    static double bpm_at(BeatmapModel beatmap, double time);
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double bpm_at(T&& value);
 
     /// Return the control point active at a time, or no result when none applies.
-    static Json control_point_at(const BeatmapTimeOptions& options);
+    Json control_point_at(const BeatmapTimeOptions& options);
 
     /// Return the control point active at a time, or no result when none applies.
-    static Json control_point_at(BeatmapModel beatmap, double time);
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json control_point_at(T&& value);
 
     /// Return every timing and inherited control point in playback order.
-    static Json control_points(const BeatmapValueOptions& options);
-
-    /// Return every timing and inherited control point in playback order.
-    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json control_points(T&& value);
+    Json control_points();
 
     /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
-    static double difficulty_range(const DifficultyRangeOptions& options);
+    double difficulty_range(const DifficultyRangeOptions& options);
 
     /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
-    static double difficulty_range(double difficulty, double max, double mid, double min);
+    double difficulty_range(double difficulty, double max, double mid, double min);
 
     /// Return the number of hit objects in the beatmap.
-    static double hit_object_count(const BeatmapValueOptions& options);
-
-    /// Return the number of hit objects in the beatmap.
-    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static double hit_object_count(T&& value);
+    double hit_object_count();
 
     /// Return the beatmap's hit objects with their geometry, timing and sample data.
-    static Json hit_objects(const BeatmapValueOptions& options);
-
-    /// Return the beatmap's hit objects with their geometry, timing and sample data.
-    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json hit_objects(T&& value);
+    Json hit_objects();
 
     /// Return the beatmap's metadata, timing points and hit objects.
-    static sdk::Beatmap info(const BeatmapValueOptions& options);
-
-    /// Return the beatmap's metadata, timing points and hit objects.
-    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static sdk::Beatmap info(T&& value);
+    Beatmap info();
 
     /// Return the red (uninherited) timing point active at a time.
-    static Json timing_point_at(const BeatmapTimeOptions& options);
+    ControlPoint timing_point_at(const BeatmapTimeOptions& options);
 
     /// Return the red (uninherited) timing point active at a time.
-    static Json timing_point_at(BeatmapModel beatmap, double time);
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> ControlPoint timing_point_at(T&& value);
 
     /// Return all red timing points in the beatmap.
-    static Json timing_points(const BeatmapValueOptions& options);
-
-    /// Return all red timing points in the beatmap.
-    template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int> = 0> static Json timing_points(T&& value);
+    Json timing_points();
 
     /// Generate snap ticks across a time range using the beatmap's timing points.
-    static Json timing_ticks(const TimingTickOptions& options);
+    Json timing_ticks(const TimingTickOptions& options);
 
     /// Generate snap ticks across a time range using the beatmap's timing points.
-    static Json timing_ticks(BeatmapModel beatmap, double end_time, int snap_divisor, double start_time);
+    Json timing_ticks(double end_time, int snap_divisor, double start_time);
+
+    /// Update the beatmap runtime value's metadata fields and return it.
+    Beatmap configure(const BeatmapConfigureOptions& options);
 
 protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+    /// Creates a base client bound to a runtime value and configuration library.
+    BeatmapBase(const Json& value, const Library* library) : value_(value), library_(library) {}
+    Json value_;
+    const Library* library_;
 };
 inline BeatmapBase::~BeatmapBase() = default;
 
-/// The abstract stateless osb_client `ControlPoint` base client.
+/// The abstract osb_client `ControlPoint` base client.
 class ControlPointBase {
 public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~ControlPointBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Returns the bound runtime value model.
+    const Json& value() const { return value_; }
     /// Return the control point's effective beats per minute.
-    static double bpm(const ControlPointValueOptions& options);
-
-    /// Return the control point's effective beats per minute.
-    template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int> = 0> static double bpm(T&& value);
+    double bpm();
 
     /// Return whether the control point is inherited rather than a red timing point.
-    static bool is_inherited(const ControlPointValueOptions& options);
+    bool is_inherited();
 
-    /// Return whether the control point is inherited rather than a red timing point.
-    template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int> = 0> static bool is_inherited(T&& value);
+    /// Update the control point runtime value's fields and return it.
+    ControlPoint configure(const ControlPointConfigureOptions& options);
 
 protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+    /// Creates a base client bound to a runtime value and configuration library.
+    ControlPointBase(const Json& value, const Library* library) : value_(value), library_(library) {}
+    Json value_;
+    const Library* library_;
 };
 inline ControlPointBase::~ControlPointBase() = default;
 

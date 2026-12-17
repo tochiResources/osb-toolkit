@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.RgbaColor;
 import moe.tochi.osbtk.model.Shape;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A shape-rendering request: a canvas, a background and a shape list.

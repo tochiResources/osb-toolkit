@@ -1,7 +1,13 @@
 # Models
 
 - [ActiveItemResult](./ActiveItemResult.md)
+- [Animation2dInfo](./Animation2dInfo.md)
+- [Animation2dState](./Animation2dState.md)
+- [Animation3dInfo](./Animation3dInfo.md)
+- [Animation3dState](./Animation3dState.md)
+- [AnimationInfo](./AnimationInfo.md)
 - [AnimationMeta](./AnimationMeta.md)
+- [AnimationState](./AnimationState.md)
 - [ApplyEasingRequest](./ApplyEasingRequest.md)
 - [ArcRequest](./ArcRequest.md)
 - [AtlasFrame](./AtlasFrame.md)
@@ -14,11 +20,13 @@
 - [BakedCommand](./BakedCommand.md)
 - [BakedSprite](./BakedSprite.md)
 - [BakedStoryboard](./BakedStoryboard.md)
+- [BakedValueColor](./BakedValueColor.md)
+- [BakedValueScalar](./BakedValueScalar.md)
+- [BakedValueVector2](./BakedValueVector2.md)
 - [BakedValue](./BakedValue.md)
-- [BakedValue_oneOf](./BakedValue_oneOf.md)
-- [BakedValue_oneOf_1](./BakedValue_oneOf_1.md)
-- [BakedValue_oneOf_2](./BakedValue_oneOf_2.md)
 - [BeatmapBreak](./BeatmapBreak.md)
+- [BeatmapConfigureRequest](./BeatmapConfigureRequest.md)
+- [BeatmapCreateRequest](./BeatmapCreateRequest.md)
 - [BeatmapNameRequest](./BeatmapNameRequest.md)
 - [BeatmapTimeRequest](./BeatmapTimeRequest.md)
 - [BeatmapValueRequest](./BeatmapValueRequest.md)
@@ -31,15 +39,23 @@
 - [BooleanRequest](./BooleanRequest.md)
 - [Box2Result](./Box2Result.md)
 - [Box2](./Box2.md)
+- [Camera2dDistanceRequest](./Camera2dDistanceRequest.md)
+- [Camera2dInfo](./Camera2dInfo.md)
+- [Camera2dRequest](./Camera2dRequest.md)
 - [Camera2dStateRequest](./Camera2dStateRequest.md)
 - [Camera2dState](./Camera2dState.md)
+- [Camera2dTimeRequest](./Camera2dTimeRequest.md)
 - [Camera2d](./Camera2d.md)
 - [Camera3dCreateRequest](./Camera3dCreateRequest.md)
+- [Camera3dDistanceRequest](./Camera3dDistanceRequest.md)
+- [Camera3dInfo](./Camera3dInfo.md)
 - [Camera3dKind](./Camera3dKind.md)
 - [Camera3dLinearizeZRequest](./Camera3dLinearizeZRequest.md)
 - [Camera3dOpacityAtRequest](./Camera3dOpacityAtRequest.md)
+- [Camera3dRequest](./Camera3dRequest.md)
 - [Camera3dStateRequest](./Camera3dStateRequest.md)
 - [Camera3dState](./Camera3dState.md)
+- [Camera3dTimeRequest](./Camera3dTimeRequest.md)
 - [Camera3dToScreenSpaceRequest](./Camera3dToScreenSpaceRequest.md)
 - [Camera3d](./Camera3d.md)
 - [Channel2d](./Channel2d.md)
@@ -105,11 +121,15 @@
 - [CommandSetEasingRequest](./CommandSetEasingRequest.md)
 - [CommandShiftCommandsRequest](./CommandShiftCommandsRequest.md)
 - [CommandSplitCommandsRequest](./CommandSplitCommandsRequest.md)
+- [CommandValueColor](./CommandValueColor.md)
+- [CommandValueNone](./CommandValueNone.md)
+- [CommandValueParameter](./CommandValueParameter.md)
+- [CommandValueScalar](./CommandValueScalar.md)
+- [CommandValueVector2](./CommandValueVector2.md)
 - [CommandValue](./CommandValue.md)
-- [CommandValue_oneOf](./CommandValue_oneOf.md)
-- [CommandValue_oneOf_1](./CommandValue_oneOf_1.md)
-- [CommandValue_oneOf_2](./CommandValue_oneOf_2.md)
 - [ContourListResult](./ContourListResult.md)
+- [ControlPointConfigureRequest](./ControlPointConfigureRequest.md)
+- [ControlPointCreateRequest](./ControlPointCreateRequest.md)
 - [ControlPointValueRequest](./ControlPointValueRequest.md)
 - [ControlPoint](./ControlPoint.md)
 - [ControlPointsResult](./ControlPointsResult.md)
@@ -124,6 +144,7 @@
 - [CurveRequest](./CurveRequest.md)
 - [CurveSampleRequest](./CurveSampleRequest.md)
 - [CurveSpec](./CurveSpec.md)
+- [DOFSpriteInfo](./DOFSpriteInfo.md)
 - [DiagnoseBeatmapRequest](./DiagnoseBeatmapRequest.md)
 - [DiagnoseStoryboardRequest](./DiagnoseStoryboardRequest.md)
 - [DiagnosticCode](./DiagnosticCode.md)
@@ -251,13 +272,18 @@
 - [KeyframeStaggerRequest](./KeyframeStaggerRequest.md)
 - [KeyframeTransformResult](./KeyframeTransformResult.md)
 - [KeyframeTransformValue](./KeyframeTransformValue.md)
+- [LODSpriteInfo](./LODSpriteInfo.md)
 - [LayerHandleRequest](./LayerHandleRequest.md)
 - [LayerHandle](./LayerHandle.md)
 - [LegacyAxis](./LegacyAxis.md)
 - [Line2dCreateRequest](./Line2dCreateRequest.md)
+- [Line2dInfo](./Line2dInfo.md)
+- [Line2dState](./Line2dState.md)
 - [Line2d](./Line2d.md)
 - [Line3dCreateRequest](./Line3dCreateRequest.md)
 - [Line3dExCreateRequest](./Line3dExCreateRequest.md)
+- [Line3dInfo](./Line3dInfo.md)
+- [Line3dState](./Line3dState.md)
 - [LineCap](./LineCap.md)
 - [LineIntersectRequest](./LineIntersectRequest.md)
 - [LineJoin](./LineJoin.md)
@@ -371,29 +397,93 @@
 - [Matrix4](./Matrix4.md)
 - [MediaInfo](./MediaInfo.md)
 - [Mesh2dCreateRequest](./Mesh2dCreateRequest.md)
+- [Mesh2dInfo](./Mesh2dInfo.md)
+- [Mesh2dRotationFlipRequest](./Mesh2dRotationFlipRequest.md)
+- [Mesh2dState](./Mesh2dState.md)
 - [Mesh2d](./Mesh2d.md)
 - [Mesh3dCreateRequest](./Mesh3dCreateRequest.md)
+- [Mesh3dInfo](./Mesh3dInfo.md)
+- [Mesh3dRotationFlipRequest](./Mesh3dRotationFlipRequest.md)
+- [Mesh3dState](./Mesh3dState.md)
 - [MeshFace](./MeshFace.md)
+- [MeshFacesResult](./MeshFacesResult.md)
+- [MeshMaterialsResult](./MeshMaterialsResult.md)
 - [Node2dAddChildRequest](./Node2dAddChildRequest.md)
 - [Node2dAddChildrenRequest](./Node2dAddChildrenRequest.md)
+- [Node2dBoundsRequest](./Node2dBoundsRequest.md)
 - [Node2dChild](./Node2dChild.md)
+- [Node2dClearRequest](./Node2dClearRequest.md)
+- [Node2dCommandRequest](./Node2dCommandRequest.md)
 - [Node2dCreateRequest](./Node2dCreateRequest.md)
+- [Node2dInfo](./Node2dInfo.md)
+- [Node2dLoopRequest](./Node2dLoopRequest.md)
+- [Node2dNameRequest](./Node2dNameRequest.md)
+- [Node2dOrientationRequest](./Node2dOrientationRequest.md)
+- [Node2dParameterCommandRequest](./Node2dParameterCommandRequest.md)
+- [Node2dRequest](./Node2dRequest.md)
+- [Node2dScalarCommandRequest](./Node2dScalarCommandRequest.md)
+- [Node2dState](./Node2dState.md)
 - [Node2dTimeRangeRequest](./Node2dTimeRangeRequest.md)
+- [Node2dTriggerRequest](./Node2dTriggerRequest.md)
+- [Node2dVectorCommandRequest](./Node2dVectorCommandRequest.md)
 - [Node2d](./Node2d.md)
 - [Node3dAddChildRequest](./Node3dAddChildRequest.md)
 - [Node3dAddChildrenRequest](./Node3dAddChildrenRequest.md)
+- [Node3dBoundsRequest](./Node3dBoundsRequest.md)
 - [Node3dChild](./Node3dChild.md)
+- [Node3dClearRequest](./Node3dClearRequest.md)
+- [Node3dCommandRequest](./Node3dCommandRequest.md)
 - [Node3dCreateRequest](./Node3dCreateRequest.md)
+- [Node3dInfo](./Node3dInfo.md)
 - [Node3dKind](./Node3dKind.md)
+- [Node3dLoopRequest](./Node3dLoopRequest.md)
+- [Node3dNameRequest](./Node3dNameRequest.md)
+- [Node3dOrientationRequest](./Node3dOrientationRequest.md)
+- [Node3dParameterCommandRequest](./Node3dParameterCommandRequest.md)
+- [Node3dRequest](./Node3dRequest.md)
+- [Node3dScalarCommandRequest](./Node3dScalarCommandRequest.md)
+- [Node3dState](./Node3dState.md)
 - [Node3dTimeRangeRequest](./Node3dTimeRangeRequest.md)
+- [Node3dTriggerRequest](./Node3dTriggerRequest.md)
+- [Node3dVectorCommandRequest](./Node3dVectorCommandRequest.md)
 - [Node3d](./Node3d.md)
 - [NumberListResult](./NumberListResult.md)
 - [ObjParseOptions](./ObjParseOptions.md)
+- [Object2dAddChildRequest](./Object2dAddChildRequest.md)
+- [Object2dAddChildrenRequest](./Object2dAddChildrenRequest.md)
+- [Object2dAdditiveRequest](./Object2dAdditiveRequest.md)
+- [Object2dColorRequest](./Object2dColorRequest.md)
+- [Object2dConfigureRequest](./Object2dConfigureRequest.md)
+- [Object2dExcludeRequest](./Object2dExcludeRequest.md)
+- [Object2dFadeRequest](./Object2dFadeRequest.md)
+- [Object2dInfo](./Object2dInfo.md)
+- [Object2dRemoveChildRequest](./Object2dRemoveChildRequest.md)
+- [Object2dRemoveChildrenRequest](./Object2dRemoveChildrenRequest.md)
+- [Object2dRequest](./Object2dRequest.md)
 - [Object2dStateRequest](./Object2dStateRequest.md)
 - [Object2dState](./Object2dState.md)
+- [Object2dTimeRangeRequest](./Object2dTimeRangeRequest.md)
+- [Object2dTimeRequest](./Object2dTimeRequest.md)
+- [Object2dWriteOsbRequest](./Object2dWriteOsbRequest.md)
+- [Object2d](./Object2d.md)
+- [Object3dAddChildRequest](./Object3dAddChildRequest.md)
+- [Object3dAddChildrenRequest](./Object3dAddChildrenRequest.md)
+- [Object3dAdditiveRequest](./Object3dAdditiveRequest.md)
+- [Object3dColorRequest](./Object3dColorRequest.md)
+- [Object3dConfigureRequest](./Object3dConfigureRequest.md)
+- [Object3dExcludeRequest](./Object3dExcludeRequest.md)
+- [Object3dFadeRequest](./Object3dFadeRequest.md)
+- [Object3dInfo](./Object3dInfo.md)
+- [Object3dRemoveChildRequest](./Object3dRemoveChildRequest.md)
+- [Object3dRemoveChildrenRequest](./Object3dRemoveChildrenRequest.md)
+- [Object3dRequest](./Object3dRequest.md)
 - [Object3dRotationFlipRequest](./Object3dRotationFlipRequest.md)
 - [Object3dStateRequest](./Object3dStateRequest.md)
 - [Object3dState](./Object3dState.md)
+- [Object3dTimeRangeRequest](./Object3dTimeRangeRequest.md)
+- [Object3dTimeRequest](./Object3dTimeRequest.md)
+- [Object3dWriteOsbRequest](./Object3dWriteOsbRequest.md)
+- [Object3d](./Object3d.md)
 - [OkResult](./OkResult.md)
 - [OptimizeOptions](./OptimizeOptions.md)
 - [OptimizeOsuRequest](./OptimizeOsuRequest.md)
@@ -405,7 +495,10 @@
 - [OptimizeStoryboardRequest](./OptimizeStoryboardRequest.md)
 - [OptionalBeatmapResult](./OptionalBeatmapResult.md)
 - [OptionalControlPointResult](./OptionalControlPointResult.md)
+- [OptionalObject2dResult](./OptionalObject2dResult.md)
+- [OptionalObject3dResult](./OptionalObject3dResult.md)
 - [OptionalPointResult](./OptionalPointResult.md)
+- [OptionalStringResult](./OptionalStringResult.md)
 - [OptionalTimeRangeResult](./OptionalTimeRangeResult.md)
 - [OptionalWorldResult](./OptionalWorldResult.md)
 - [OrientationResolveRequest](./OrientationResolveRequest.md)
@@ -420,10 +513,11 @@
 - [OszImportRequest](./OszImportRequest.md)
 - [OszManifest](./OszManifest.md)
 - [ParameterType](./ParameterType.md)
+- [ParameterValueAdditive](./ParameterValueAdditive.md)
+- [ParameterValueFlipHorizontal](./ParameterValueFlipHorizontal.md)
+- [ParameterValueFlipVertical](./ParameterValueFlipVertical.md)
 - [ParameterValue](./ParameterValue.md)
-- [ParameterValue_oneOf](./ParameterValue_oneOf.md)
-- [ParameterValue_oneOf_1](./ParameterValue_oneOf_1.md)
-- [ParameterValue_oneOf_2](./ParameterValue_oneOf_2.md)
+- [ParentRequest](./ParentRequest.md)
 - [ParseBytesRequest](./ParseBytesRequest.md)
 - [ParseObjRequest](./ParseObjRequest.md)
 - [ParseOsbResult](./ParseOsbResult.md)
@@ -443,6 +537,7 @@
 - [ResolvedSpriteOutput](./ResolvedSpriteOutput.md)
 - [RgbaColorResult](./RgbaColorResult.md)
 - [RgbaColor](./RgbaColor.md)
+- [RuntimeObjectLookupRequest](./RuntimeObjectLookupRequest.md)
 - [SampleExcludeRequest](./SampleExcludeRequest.md)
 - [SampleHandleRequest](./SampleHandleRequest.md)
 - [SampleHandle](./SampleHandle.md)
@@ -456,6 +551,10 @@
 - [Scene2dAddTimelineRequest](./Scene2dAddTimelineRequest.md)
 - [Scene2dCreateNodeRequest](./Scene2dCreateNodeRequest.md)
 - [Scene2dGenerateRequest](./Scene2dGenerateRequest.md)
+- [Scene2dInfo](./Scene2dInfo.md)
+- [Scene2dRequest](./Scene2dRequest.md)
+- [Scene2dStateRequest](./Scene2dStateRequest.md)
+- [Scene2dState](./Scene2dState.md)
 - [Scene2dTimeRangeRequest](./Scene2dTimeRangeRequest.md)
 - [Scene2dTimeRangeResult](./Scene2dTimeRangeResult.md)
 - [Scene2d](./Scene2d.md)
@@ -463,13 +562,21 @@
 - [Scene3dAddChildrenRequest](./Scene3dAddChildrenRequest.md)
 - [Scene3dAddTimelineRequest](./Scene3dAddTimelineRequest.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
+- [Scene3dInfo](./Scene3dInfo.md)
+- [Scene3dRequest](./Scene3dRequest.md)
+- [Scene3dStateRequest](./Scene3dStateRequest.md)
+- [Scene3dState](./Scene3dState.md)
 - [Scene3dTimeRangeRequest](./Scene3dTimeRangeRequest.md)
 - [Scene3dTimeRangeResult](./Scene3dTimeRangeResult.md)
 - [Scene3d](./Scene3d.md)
+- [SceneCamera3dCreateRequest](./SceneCamera3dCreateRequest.md)
+- [SceneCameraCreateRequest](./SceneCameraCreateRequest.md)
+- [SceneCameraLookupRequest](./SceneCameraLookupRequest.md)
 - [SceneCameraValue](./SceneCameraValue.md)
 - [SceneCreateRequest](./SceneCreateRequest.md)
 - [SceneGenerateRequest](./SceneGenerateRequest.md)
 - [SceneListResult](./SceneListResult.md)
+- [SceneTargetRequest](./SceneTargetRequest.md)
 - [Scene](./Scene.md)
 - [SeedResult](./SeedResult.md)
 - [ShapeKind](./ShapeKind.md)
@@ -480,8 +587,12 @@
 - [SliderData](./SliderData.md)
 - [SorterType](./SorterType.md)
 - [Sprite2dCreateRequest](./Sprite2dCreateRequest.md)
+- [Sprite2dInfo](./Sprite2dInfo.md)
+- [Sprite2dState](./Sprite2dState.md)
 - [Sprite2d](./Sprite2d.md)
 - [Sprite3dCreateRequest](./Sprite3dCreateRequest.md)
+- [Sprite3dInfo](./Sprite3dInfo.md)
+- [Sprite3dState](./Sprite3dState.md)
 - [SpriteBoundsRequest](./SpriteBoundsRequest.md)
 - [SpriteClearCommandsRequest](./SpriteClearCommandsRequest.md)
 - [SpriteClearRequest](./SpriteClearRequest.md)
@@ -494,18 +605,18 @@
 - [SpriteInitialStateRequest](./SpriteInitialStateRequest.md)
 - [SpriteManifestResult](./SpriteManifestResult.md)
 - [SpriteNameRequest](./SpriteNameRequest.md)
+- [SpriteOrientationAutoFlip](./SpriteOrientationAutoFlip.md)
+- [SpriteOrientationBillboard](./SpriteOrientationBillboard.md)
+- [SpriteOrientationFree](./SpriteOrientationFree.md)
+- [SpriteOrientationHybrid](./SpriteOrientationHybrid.md)
+- [SpriteOrientationLegacy](./SpriteOrientationLegacy.md)
+- [SpriteOrientationMesh](./SpriteOrientationMesh.md)
 - [SpriteOrientation](./SpriteOrientation.md)
-- [SpriteOrientation_oneOf](./SpriteOrientation_oneOf.md)
-- [SpriteOrientation_oneOf_1](./SpriteOrientation_oneOf_1.md)
-- [SpriteOrientation_oneOf_2](./SpriteOrientation_oneOf_2.md)
-- [SpriteOrientation_oneOf_3](./SpriteOrientation_oneOf_3.md)
-- [SpriteOrientation_oneOf_4](./SpriteOrientation_oneOf_4.md)
-- [SpriteOrientation_oneOf_5](./SpriteOrientation_oneOf_5.md)
+- [SpriteProjectionAdaptive](./SpriteProjectionAdaptive.md)
+- [SpriteProjectionAffine](./SpriteProjectionAffine.md)
+- [SpriteProjectionGrid](./SpriteProjectionGrid.md)
+- [SpriteProjectionStrips](./SpriteProjectionStrips.md)
 - [SpriteProjection](./SpriteProjection.md)
-- [SpriteProjection_oneOf](./SpriteProjection_oneOf.md)
-- [SpriteProjection_oneOf_1](./SpriteProjection_oneOf_1.md)
-- [SpriteProjection_oneOf_2](./SpriteProjection_oneOf_2.md)
-- [SpriteProjection_oneOf_3](./SpriteProjection_oneOf_3.md)
 - [SpriteState](./SpriteState.md)
 - [SpriteTimeRequest](./SpriteTimeRequest.md)
 - [SpriteWriteOsbRequest](./SpriteWriteOsbRequest.md)
@@ -573,8 +684,12 @@
 - [TransformTimeline2d](./TransformTimeline2d.md)
 - [TransformTimeline3d](./TransformTimeline3d.md)
 - [Triangle2dCreateRequest](./Triangle2dCreateRequest.md)
+- [Triangle2dInfo](./Triangle2dInfo.md)
+- [Triangle2dState](./Triangle2dState.md)
 - [Triangle2d](./Triangle2d.md)
 - [Triangle3dCreateRequest](./Triangle3dCreateRequest.md)
+- [Triangle3dInfo](./Triangle3dInfo.md)
+- [Triangle3dState](./Triangle3dState.md)
 - [UpAxis](./UpAxis.md)
 - [Vector2Result](./Vector2Result.md)
 - [Vector2](./Vector2.md)
@@ -610,19 +725,25 @@ directly (shown as `—`).
 
 | Request model | osbClient type | Client |
 | --- | --- | --- |
-| [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
+| [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Easing`](../core/Easing.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
 | [`AtlasRequest`](./AtlasRequest.md) | `AtlasOptions` | [`ImageGen`](../libraries/ImageGen.md) |
+| [`BeatmapConfigureRequest`](./BeatmapConfigureRequest.md) | `BeatmapConfigureOptions` | [`Beatmap`](../runtime/Beatmap.md) |
+| [`BeatmapCreateRequest`](./BeatmapCreateRequest.md) | `BeatmapCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`BeatmapNameRequest`](./BeatmapNameRequest.md) | `BeatmapNameOptions` | [`Generator`](../runtime/Generator.md) |
-| [`BeatmapTimeRequest`](./BeatmapTimeRequest.md) | `BeatmapTimeOptions` | [`Beatmap`](../libraries/Beatmap.md) |
-| [`BeatmapValueRequest`](./BeatmapValueRequest.md) | `BeatmapValueOptions` | [`Beatmap`](../libraries/Beatmap.md) |
+| [`BeatmapTimeRequest`](./BeatmapTimeRequest.md) | `BeatmapTimeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
+| [`BeatmapValueRequest`](./BeatmapValueRequest.md) | — | [`Beatmap`](../runtime/Beatmap.md) |
 | [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
-| [`Camera2dStateRequest`](./Camera2dStateRequest.md) | `Camera2dStateOptions` | [`Camera2d`](../libraries/Camera2d.md) |
-| [`Camera3dCreateRequest`](./Camera3dCreateRequest.md) | `Camera3dCreateOptions` | [`Camera3d`](../libraries/Camera3d.md) |
-| [`Camera3dLinearizeZRequest`](./Camera3dLinearizeZRequest.md) | `Camera3dLinearizeZOptions` | [`Camera3d`](../libraries/Camera3d.md) |
-| [`Camera3dOpacityAtRequest`](./Camera3dOpacityAtRequest.md) | `Camera3dOpacityAtOptions` | [`Camera3d`](../libraries/Camera3d.md) |
-| [`Camera3dStateRequest`](./Camera3dStateRequest.md) | `Camera3dStateOptions` | [`Camera3d`](../libraries/Camera3d.md) |
-| [`Camera3dToScreenSpaceRequest`](./Camera3dToScreenSpaceRequest.md) | `Camera3dToScreenSpaceOptions` | [`Camera3d`](../libraries/Camera3d.md) |
+| [`Camera2dDistanceRequest`](./Camera2dDistanceRequest.md) | `Camera2dDistanceOptions` | [`Camera2d`](../runtime/Camera2d.md) |
+| [`Camera2dRequest`](./Camera2dRequest.md) | — | [`Camera2d`](../runtime/Camera2d.md) |
+| [`Camera2dStateRequest`](./Camera2dStateRequest.md) | `Camera2dStateOptions` | [`Camera2d`](../runtime/Camera2d.md) |
+| [`Camera2dTimeRequest`](./Camera2dTimeRequest.md) | `Camera2dTimeOptions` | [`Camera2d`](../runtime/Camera2d.md) |
+| [`Camera3dDistanceRequest`](./Camera3dDistanceRequest.md) | `Camera3dDistanceOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dLinearizeZRequest`](./Camera3dLinearizeZRequest.md) | `Camera3dLinearizeZOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dRequest`](./Camera3dRequest.md) | — | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dStateRequest`](./Camera3dStateRequest.md) | `Camera3dStateOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dTimeRequest`](./Camera3dTimeRequest.md) | `Camera3dTimeOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dToScreenSpaceRequest`](./Camera3dToScreenSpaceRequest.md) | `Camera3dToScreenSpaceOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`ColorAdjustHueRequest`](./ColorAdjustHueRequest.md) | `ColorAdjustHueOptions` | [`Color`](../core/Color.md) |
 | [`ColorApplyChannelRequest`](./ColorApplyChannelRequest.md) | `ColorApplyChannelOptions` | [`Color`](../core/Color.md) |
 | [`ColorApplyRequest`](./ColorApplyRequest.md) | `ColorApplyOptions` | [`Color`](../core/Color.md) |
@@ -672,7 +793,9 @@ directly (shown as `—`).
 | [`CommandSetEasingRequest`](./CommandSetEasingRequest.md) | `CommandSetEasingOptions` | [`Command`](../core/Command.md) |
 | [`CommandShiftCommandsRequest`](./CommandShiftCommandsRequest.md) | `CommandShiftCommandsOptions` | [`Command`](../core/Command.md) |
 | [`CommandSplitCommandsRequest`](./CommandSplitCommandsRequest.md) | `CommandSplitCommandsOptions` | [`Command`](../core/Command.md) |
-| [`ControlPointValueRequest`](./ControlPointValueRequest.md) | `ControlPointValueOptions` | [`ControlPoint`](../libraries/ControlPoint.md) |
+| [`ControlPointConfigureRequest`](./ControlPointConfigureRequest.md) | `ControlPointConfigureOptions` | [`ControlPoint`](../runtime/ControlPoint.md) |
+| [`ControlPointCreateRequest`](./ControlPointCreateRequest.md) | `ControlPointCreateOptions` | [`Generator`](../runtime/Generator.md) |
+| [`ControlPointValueRequest`](./ControlPointValueRequest.md) | — | [`ControlPoint`](../runtime/ControlPoint.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
 | [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md), [`Sample`](../runtime/Sample.md) |
 | [`CreateSpriteRequest`](./CreateSpriteRequest.md) | `CreateSpriteOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
@@ -683,7 +806,7 @@ directly (shown as `—`).
 | [`CurveSampleRequest`](./CurveSampleRequest.md) | `CurveSampleOptions` | [`Curve`](../core/Curve.md) |
 | [`DiagnoseBeatmapRequest`](./DiagnoseBeatmapRequest.md) | `DiagnoseBeatmapOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
 | [`DiagnoseStoryboardRequest`](./DiagnoseStoryboardRequest.md) | `DiagnoseStoryboardOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
-| [`DifficultyRangeRequest`](./DifficultyRangeRequest.md) | `DifficultyRangeOptions` | [`Beatmap`](../libraries/Beatmap.md) |
+| [`DifficultyRangeRequest`](./DifficultyRangeRequest.md) | `DifficultyRangeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`EasingAmplifyBezierRequest`](./EasingAmplifyBezierRequest.md) | `EasingAmplifyBezierOptions` | [`Easing`](../core/Easing.md) |
 | [`EasingAmplifyEasingRequest`](./EasingAmplifyEasingRequest.md) | `EasingAmplifyEasingOptions` | [`Easing`](../core/Easing.md) |
 | [`EasingBezierValueRequest`](./EasingBezierValueRequest.md) | `EasingBezierValueOptions` | [`Easing`](../core/Easing.md) |
@@ -698,7 +821,7 @@ directly (shown as `—`).
 | [`EasingSampleEasingRequest`](./EasingSampleEasingRequest.md) | `EasingSampleEasingOptions` | [`Easing`](../core/Easing.md) |
 | [`EasingStaggerEasingRequest`](./EasingStaggerEasingRequest.md) | `EasingStaggerEasingOptions` | [`Easing`](../core/Easing.md) |
 | [`EasingStretchEasingRequest`](./EasingStretchEasingRequest.md) | `EasingStretchEasingOptions` | [`Easing`](../core/Easing.md) |
-| [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
+| [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Easing`](../core/Easing.md) |
 | [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
 | [`ExportOsbRequest`](./ExportOsbRequest.md) | `ExportOsbOptions` | [`Optimize`](../libraries/Optimize.md) |
@@ -720,7 +843,6 @@ directly (shown as `—`).
 | [`GeneratorTimelineInfoRequest`](./GeneratorTimelineInfoRequest.md) | `GeneratorTimelineInfoOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GeneratorTimelineSelectRequest`](./GeneratorTimelineSelectRequest.md) | `GeneratorTimelineSelectOptions` | [`Generator`](../runtime/Generator.md) |
 | [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
-| [`GetOriginVectorRequest`](./GetOriginVectorRequest.md) | `GetOriginVectorOptions` | [`Core`](../core/Core.md) |
 | [`GroupAddIndexRequest`](./GroupAddIndexRequest.md) | `GroupAddIndexOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
 | [`GroupBoundsRequest`](./GroupBoundsRequest.md) | `GroupBoundsOptions` | [`Group`](../runtime/Group.md) |
 | [`GroupChangePositionRequest`](./GroupChangePositionRequest.md) | `GroupChangePositionOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
@@ -734,7 +856,6 @@ directly (shown as `—`).
 | [`HandleRequest`](./HandleRequest.md) | — | [`Animation`](../runtime/Animation.md), [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md), [`Sprite`](../runtime/Sprite.md) |
 | [`HelperRequest`](./HelperRequest.md) | `HelperOptions` | [`Color`](../core/Color.md), [`Command`](../core/Command.md), [`Easing`](../core/Easing.md), [`Helpers`](../libraries/Helpers.md), [`Keyframe`](../core/Keyframe.md), [`Origin`](../core/Origin.md), [`Timeline`](../core/Timeline.md) |
 | [`ImageProcessRequest`](./ImageProcessRequest.md) | `ImageProcessOptions` | [`Image`](../libraries/Image.md) |
-| [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
 | [`IoTransferRequest`](./IoTransferRequest.md) | `IoTransferOptions` | [`IO`](../libraries/IO.md) |
 | [`IoWriteRequest`](./IoWriteRequest.md) | `IoWriteOptions` | [`IO`](../libraries/IO.md) |
 | [`IoWriteTextRequest`](./IoWriteTextRequest.md) | `IoWriteTextOptions` | [`IO`](../libraries/IO.md) |
@@ -756,9 +877,9 @@ directly (shown as `—`).
 | [`KeyframeSmoothKeyframesRequest`](./KeyframeSmoothKeyframesRequest.md) | `KeyframeSmoothKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`KeyframeStaggerRequest`](./KeyframeStaggerRequest.md) | `KeyframeStaggerOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
-| [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Line2d`](../libraries/Line2d.md), [`Scene2d`](../libraries/Scene2d.md) |
-| [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../libraries/Line3d.md), [`Scene3d`](../libraries/Scene3d.md) |
-| [`Line3dExCreateRequest`](./Line3dExCreateRequest.md) | `Line3dExCreateOptions` | [`Line3d`](../libraries/Line3d.md) |
+| [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Generator`](../runtime/Generator.md) |
+| [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Line3dExCreateRequest`](./Line3dExCreateRequest.md) | `Line3dExCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`LoopDetectRequest`](./LoopDetectRequest.md) | `LoopDetectOptions` | [`Loop`](../libraries/Loop.md) |
 | [`MathAbsRequest`](./MathAbsRequest.md) | `MathAbsOptions` | [`Math`](../core/Math.md) |
@@ -861,19 +982,62 @@ directly (shown as `—`).
 | [`MathVec4NormalizeRequest`](./MathVec4NormalizeRequest.md) | `MathVec4NormalizeOptions` | [`Math`](../core/Math.md) |
 | [`MathVec4ScaleRequest`](./MathVec4ScaleRequest.md) | `MathVec4ScaleOptions` | [`Math`](../core/Math.md) |
 | [`MathVec4SubtractRequest`](./MathVec4SubtractRequest.md) | `MathVec4SubtractOptions` | [`Math`](../core/Math.md) |
-| [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Mesh2d`](../libraries/Mesh2d.md), [`Scene2d`](../libraries/Scene2d.md) |
-| [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../libraries/Mesh3d.md), [`Scene3d`](../libraries/Scene3d.md) |
-| [`Node2dAddChildrenRequest`](./Node2dAddChildrenRequest.md) | `Node2dAddChildrenOptions` | [`Node2d`](../libraries/Node2d.md), [`Object2d`](../libraries/Object2d.md) |
-| [`Node2dAddChildRequest`](./Node2dAddChildRequest.md) | `Node2dAddChildOptions` | [`Node2d`](../libraries/Node2d.md), [`Object2d`](../libraries/Object2d.md) |
-| [`Node2dCreateRequest`](./Node2dCreateRequest.md) | `Node2dCreateOptions` | [`Node2d`](../libraries/Node2d.md), [`Generator`](../runtime/Generator.md) |
-| [`Node2dTimeRangeRequest`](./Node2dTimeRangeRequest.md) | `Node2dTimeRangeOptions` | [`Node2d`](../libraries/Node2d.md) |
-| [`Node3dAddChildrenRequest`](./Node3dAddChildrenRequest.md) | `Node3dAddChildrenOptions` | [`Node3d`](../libraries/Node3d.md), [`Object3d`](../libraries/Object3d.md) |
-| [`Node3dAddChildRequest`](./Node3dAddChildRequest.md) | `Node3dAddChildOptions` | [`Node3d`](../libraries/Node3d.md), [`Object3d`](../libraries/Object3d.md) |
-| [`Node3dCreateRequest`](./Node3dCreateRequest.md) | `Node3dCreateOptions` | [`Node3d`](../libraries/Node3d.md), [`Scene3d`](../libraries/Scene3d.md), [`Generator`](../runtime/Generator.md) |
-| [`Node3dTimeRangeRequest`](./Node3dTimeRangeRequest.md) | `Node3dTimeRangeOptions` | [`Node3d`](../libraries/Node3d.md) |
-| [`Object2dStateRequest`](./Object2dStateRequest.md) | `Object2dStateOptions` | [`Object2d`](../libraries/Object2d.md) |
-| [`Object3dRotationFlipRequest`](./Object3dRotationFlipRequest.md) | `Object3dRotationFlipOptions` | [`Object3d`](../libraries/Object3d.md) |
-| [`Object3dStateRequest`](./Object3dStateRequest.md) | `Object3dStateOptions` | [`Object3d`](../libraries/Object3d.md) |
+| [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Generator`](../runtime/Generator.md) |
+| [`Mesh2dRotationFlipRequest`](./Mesh2dRotationFlipRequest.md) | `Mesh2dRotationFlipOptions` | [`Mesh2d`](../runtime/Mesh2d.md) |
+| [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Mesh3dRotationFlipRequest`](./Mesh3dRotationFlipRequest.md) | `Mesh3dRotationFlipOptions` | [`Mesh3d`](../runtime/Mesh3d.md) |
+| [`Node2dBoundsRequest`](./Node2dBoundsRequest.md) | `Node2dBoundsOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dClearRequest`](./Node2dClearRequest.md) | `Node2dClearOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dCommandRequest`](./Node2dCommandRequest.md) | `Node2dCommandOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dCreateRequest`](./Node2dCreateRequest.md) | `Node2dCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Generator`](../runtime/Generator.md) |
+| [`Node2dLoopRequest`](./Node2dLoopRequest.md) | `Node2dLoopOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dNameRequest`](./Node2dNameRequest.md) | `Node2dNameOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dOrientationRequest`](./Node2dOrientationRequest.md) | `Node2dOrientationOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dParameterCommandRequest`](./Node2dParameterCommandRequest.md) | `Node2dParameterCommandOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dRequest`](./Node2dRequest.md) | — | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dScalarCommandRequest`](./Node2dScalarCommandRequest.md) | `Node2dScalarCommandOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dTriggerRequest`](./Node2dTriggerRequest.md) | `Node2dTriggerOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node2dVectorCommandRequest`](./Node2dVectorCommandRequest.md) | `Node2dVectorCommandOptions` | [`Node2d`](../runtime/Node2d.md) |
+| [`Node3dBoundsRequest`](./Node3dBoundsRequest.md) | `Node3dBoundsOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dClearRequest`](./Node3dClearRequest.md) | `Node3dClearOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dCommandRequest`](./Node3dCommandRequest.md) | `Node3dCommandOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dCreateRequest`](./Node3dCreateRequest.md) | `Node3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Node3dLoopRequest`](./Node3dLoopRequest.md) | `Node3dLoopOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dNameRequest`](./Node3dNameRequest.md) | `Node3dNameOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dOrientationRequest`](./Node3dOrientationRequest.md) | `Node3dOrientationOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dParameterCommandRequest`](./Node3dParameterCommandRequest.md) | `Node3dParameterCommandOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dRequest`](./Node3dRequest.md) | — | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dScalarCommandRequest`](./Node3dScalarCommandRequest.md) | `Node3dScalarCommandOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dTriggerRequest`](./Node3dTriggerRequest.md) | `Node3dTriggerOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Node3dVectorCommandRequest`](./Node3dVectorCommandRequest.md) | `Node3dVectorCommandOptions` | [`Node3d`](../runtime/Node3d.md) |
+| [`Object2dAddChildrenRequest`](./Object2dAddChildrenRequest.md) | `Object2dAddChildrenOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dAddChildRequest`](./Object2dAddChildRequest.md) | `Object2dAddChildOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dAdditiveRequest`](./Object2dAdditiveRequest.md) | `Object2dAdditiveOptions` | [`Sprite2d`](../runtime/Sprite2d.md) |
+| [`Object2dColorRequest`](./Object2dColorRequest.md) | `Object2dColorOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dConfigureRequest`](./Object2dConfigureRequest.md) | `Object2dConfigureOptions` | [`Camera2d`](../runtime/Camera2d.md), [`Object2d`](../runtime/Object2d.md), [`Scene2d`](../runtime/Scene2d.md), [`Animation2d`](../runtime/Animation2d.md), [`Line2d`](../runtime/Line2d.md), [`Mesh2d`](../runtime/Mesh2d.md), [`Node2d`](../runtime/Node2d.md), [`Sprite2d`](../runtime/Sprite2d.md), [`Triangle2d`](../runtime/Triangle2d.md) |
+| [`Object2dExcludeRequest`](./Object2dExcludeRequest.md) | `Object2dExcludeOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dFadeRequest`](./Object2dFadeRequest.md) | `Object2dFadeOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dRemoveChildrenRequest`](./Object2dRemoveChildrenRequest.md) | `Object2dRemoveChildrenOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dRemoveChildRequest`](./Object2dRemoveChildRequest.md) | `Object2dRemoveChildOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dRequest`](./Object2dRequest.md) | — | [`Object2d`](../runtime/Object2d.md), [`Animation2d`](../runtime/Animation2d.md), [`Line2d`](../runtime/Line2d.md), [`Mesh2d`](../runtime/Mesh2d.md), [`Node2d`](../runtime/Node2d.md), [`Sprite2d`](../runtime/Sprite2d.md), [`Triangle2d`](../runtime/Triangle2d.md) |
+| [`Object2dStateRequest`](./Object2dStateRequest.md) | `Object2dStateOptions` | [`Object2d`](../runtime/Object2d.md), [`Animation2d`](../runtime/Animation2d.md), [`Line2d`](../runtime/Line2d.md), [`Mesh2d`](../runtime/Mesh2d.md), [`Node2d`](../runtime/Node2d.md), [`Sprite2d`](../runtime/Sprite2d.md), [`Triangle2d`](../runtime/Triangle2d.md) |
+| [`Object2dTimeRangeRequest`](./Object2dTimeRangeRequest.md) | — | [`Object2d`](../runtime/Object2d.md) |
+| [`Object2dTimeRequest`](./Object2dTimeRequest.md) | `Object2dTimeOptions` | [`Object2d`](../runtime/Object2d.md), [`Animation2d`](../runtime/Animation2d.md), [`Line2d`](../runtime/Line2d.md), [`Mesh2d`](../runtime/Mesh2d.md), [`Node2d`](../runtime/Node2d.md), [`Sprite2d`](../runtime/Sprite2d.md), [`Triangle2d`](../runtime/Triangle2d.md) |
+| [`Object2dWriteOsbRequest`](./Object2dWriteOsbRequest.md) | `Object2dWriteOsbOptions` | [`Sprite2d`](../runtime/Sprite2d.md) |
+| [`Object3dAddChildrenRequest`](./Object3dAddChildrenRequest.md) | `Object3dAddChildrenOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dAddChildRequest`](./Object3dAddChildRequest.md) | `Object3dAddChildOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dAdditiveRequest`](./Object3dAdditiveRequest.md) | `Object3dAdditiveOptions` | [`Sprite3d`](../runtime/Sprite3d.md) |
+| [`Object3dColorRequest`](./Object3dColorRequest.md) | `Object3dColorOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dConfigureRequest`](./Object3dConfigureRequest.md) | `Object3dConfigureOptions` | [`Camera3d`](../runtime/Camera3d.md), [`Object3d`](../runtime/Object3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Animation3d`](../runtime/Animation3d.md), [`Line3d`](../runtime/Line3d.md), [`Mesh3d`](../runtime/Mesh3d.md), [`Node3d`](../runtime/Node3d.md), [`Sprite3d`](../runtime/Sprite3d.md), [`Triangle3d`](../runtime/Triangle3d.md) |
+| [`Object3dExcludeRequest`](./Object3dExcludeRequest.md) | `Object3dExcludeOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dFadeRequest`](./Object3dFadeRequest.md) | `Object3dFadeOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dRemoveChildrenRequest`](./Object3dRemoveChildrenRequest.md) | `Object3dRemoveChildrenOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dRemoveChildRequest`](./Object3dRemoveChildRequest.md) | `Object3dRemoveChildOptions` | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dRequest`](./Object3dRequest.md) | — | [`Object3d`](../runtime/Object3d.md), [`Animation3d`](../runtime/Animation3d.md), [`Line3d`](../runtime/Line3d.md), [`Mesh3d`](../runtime/Mesh3d.md), [`Node3d`](../runtime/Node3d.md), [`Sprite3d`](../runtime/Sprite3d.md), [`Triangle3d`](../runtime/Triangle3d.md) |
+| [`Object3dStateRequest`](./Object3dStateRequest.md) | `Object3dStateOptions` | [`Object3d`](../runtime/Object3d.md), [`Animation3d`](../runtime/Animation3d.md), [`Line3d`](../runtime/Line3d.md), [`Mesh3d`](../runtime/Mesh3d.md), [`Node3d`](../runtime/Node3d.md), [`Sprite3d`](../runtime/Sprite3d.md), [`Triangle3d`](../runtime/Triangle3d.md) |
+| [`Object3dTimeRangeRequest`](./Object3dTimeRangeRequest.md) | — | [`Object3d`](../runtime/Object3d.md) |
+| [`Object3dTimeRequest`](./Object3dTimeRequest.md) | `Object3dTimeOptions` | [`Object3d`](../runtime/Object3d.md), [`Animation3d`](../runtime/Animation3d.md), [`Line3d`](../runtime/Line3d.md), [`Mesh3d`](../runtime/Mesh3d.md), [`Node3d`](../runtime/Node3d.md), [`Sprite3d`](../runtime/Sprite3d.md), [`Triangle3d`](../runtime/Triangle3d.md) |
+| [`Object3dWriteOsbRequest`](./Object3dWriteOsbRequest.md) | `Object3dWriteOsbOptions` | [`Sprite3d`](../runtime/Sprite3d.md) |
 | [`OptimizeOsuRequest`](./OptimizeOsuRequest.md) | `OptimizeOsuOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeRequestOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeStoryboardRequest`](./OptimizeStoryboardRequest.md) | `OptimizeStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
@@ -884,32 +1048,32 @@ directly (shown as `—`).
 | [`OriginResolveAnchorRequest`](./OriginResolveAnchorRequest.md) | `OriginResolveAnchorOptions` | [`Origin`](../core/Origin.md) |
 | [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
-| [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../libraries/Object3d.md) |
-| [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Object3d`](../libraries/Object3d.md) |
+| [`ParentRequest`](./ParentRequest.md) | `ParentOptions` | [`Object2d`](../runtime/Object2d.md), [`Object3d`](../runtime/Object3d.md) |
+| [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Parsing`](../core/Parsing.md) |
+| [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Parsing`](../core/Parsing.md) |
 | [`PathRequest`](./PathRequest.md) | `PathOptions` | [`IO`](../libraries/IO.md), [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`RandomIntRequest`](./RandomIntRequest.md) | `RandomIntOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RandomSeedRequest`](./RandomSeedRequest.md) | `RandomSeedOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
+| [`RuntimeObjectLookupRequest`](./RuntimeObjectLookupRequest.md) | `RuntimeObjectLookupOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Scene3d`](../runtime/Scene3d.md) |
 | [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
 | [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |
 | [`SampleWriteOsbRequest`](./SampleWriteOsbRequest.md) | `SampleWriteOsbOptions` | [`Sample`](../runtime/Sample.md) |
-| [`Scene2dAddChildrenRequest`](./Scene2dAddChildrenRequest.md) | `Scene2dAddChildrenOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Scene2dAddTimelineRequest`](./Scene2dAddTimelineRequest.md) | `Scene2dAddTimelineOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Scene2dTimeRangeRequest`](./Scene2dTimeRangeRequest.md) | `Scene2dTimeRangeOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Scene3dAddChildrenRequest`](./Scene3dAddChildrenRequest.md) | `Scene3dAddChildrenOptions` | [`Scene3d`](../libraries/Scene3d.md) |
-| [`Scene3dAddChildRequest`](./Scene3dAddChildRequest.md) | `Scene3dAddChildOptions` | [`Scene3d`](../libraries/Scene3d.md) |
-| [`Scene3dAddTimelineRequest`](./Scene3dAddTimelineRequest.md) | `Scene3dAddTimelineOptions` | [`Scene3d`](../libraries/Scene3d.md) |
-| [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../libraries/Scene3d.md) |
-| [`Scene3dTimeRangeRequest`](./Scene3dTimeRangeRequest.md) | `Scene3dTimeRangeOptions` | [`Scene3d`](../libraries/Scene3d.md) |
+| [`Scene2dAddTimelineRequest`](./Scene2dAddTimelineRequest.md) | `Scene2dAddTimelineOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene2dRequest`](./Scene2dRequest.md) | — | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene2dStateRequest`](./Scene2dStateRequest.md) | `Scene2dStateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
+| [`Scene3dAddTimelineRequest`](./Scene3dAddTimelineRequest.md) | `Scene3dAddTimelineOptions` | [`Scene3d`](../runtime/Scene3d.md) |
+| [`Scene3dRequest`](./Scene3dRequest.md) | — | [`Scene3d`](../runtime/Scene3d.md) |
+| [`Scene3dStateRequest`](./Scene3dStateRequest.md) | `Scene3dStateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
+| [`SceneCamera3dCreateRequest`](./SceneCamera3dCreateRequest.md) | `SceneCamera3dCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Scene3d`](../runtime/Scene3d.md) |
+| [`SceneCameraCreateRequest`](./SceneCameraCreateRequest.md) | `SceneCameraCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Scene3d`](../runtime/Scene3d.md) |
+| [`SceneCameraLookupRequest`](./SceneCameraLookupRequest.md) | `SceneCameraLookupOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Scene3d`](../runtime/Scene3d.md) |
 | [`SceneCreateRequest`](./SceneCreateRequest.md) | `SceneCreateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`SceneGenerateRequest`](./SceneGenerateRequest.md) | `SceneGenerateOptions` | [`Generator`](../runtime/Generator.md) |
 | [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Parsing`](../core/Parsing.md) |
-| [`Sprite2dCreateRequest`](./Sprite2dCreateRequest.md) | `Sprite2dCreateOptions` | [`Scene2d`](../libraries/Scene2d.md) |
-| [`Sprite3dCreateRequest`](./Sprite3dCreateRequest.md) | `Sprite3dCreateOptions` | [`Scene3d`](../libraries/Scene3d.md) |
+| [`Sprite2dCreateRequest`](./Sprite2dCreateRequest.md) | `Sprite2dCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Generator`](../runtime/Generator.md) |
+| [`Sprite3dCreateRequest`](./Sprite3dCreateRequest.md) | `Sprite3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
 | [`SpriteBoundsRequest`](./SpriteBoundsRequest.md) | `SpriteBoundsOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteClearCommandsRequest`](./SpriteClearCommandsRequest.md) | `SpriteClearCommandsOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteClearRequest`](./SpriteClearRequest.md) | `SpriteClearOptions` | [`Sprite`](../runtime/Sprite.md) |
@@ -951,18 +1115,18 @@ directly (shown as `—`).
 | [`TimelineStaggerRequest`](./TimelineStaggerRequest.md) | `TimelineStaggerOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineTimeRangeRequest`](./TimelineTimeRangeRequest.md) | `TimelineTimeRangeOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
-| [`TimingTickRequest`](./TimingTickRequest.md) | `TimingTickOptions` | [`Beatmap`](../libraries/Beatmap.md) |
+| [`TimingTickRequest`](./TimingTickRequest.md) | `TimingTickOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`TimingTickSpanRequest`](./TimingTickSpanRequest.md) | `TimingTickSpanOptions` | [`Generator`](../runtime/Generator.md) |
-| [`Triangle2dCreateRequest`](./Triangle2dCreateRequest.md) | `Triangle2dCreateOptions` | [`Scene2d`](../libraries/Scene2d.md), [`Triangle2d`](../libraries/Triangle2d.md) |
-| [`Triangle3dCreateRequest`](./Triangle3dCreateRequest.md) | `Triangle3dCreateOptions` | [`Scene3d`](../libraries/Scene3d.md), [`Triangle3d`](../libraries/Triangle3d.md) |
-| [`WorldAddCameraRequest`](./WorldAddCameraRequest.md) | `WorldAddCameraOptions` | [`World`](../libraries/World.md) |
-| [`WorldAddSceneRequest`](./WorldAddSceneRequest.md) | `WorldAddSceneOptions` | [`World`](../libraries/World.md) |
-| [`WorldAddTimelineRequest`](./WorldAddTimelineRequest.md) | `WorldAddTimelineOptions` | [`World`](../libraries/World.md) |
-| [`WorldCreateRequest`](./WorldCreateRequest.md) | `WorldCreateOptions` | [`World`](../libraries/World.md), [`Generator`](../runtime/Generator.md) |
-| [`WorldDistanceRequest`](./WorldDistanceRequest.md) | `WorldDistanceOptions` | [`World`](../libraries/World.md) |
-| [`WorldGenerateRequest`](./WorldGenerateRequest.md) | `WorldGenerateOptions` | [`World`](../libraries/World.md) |
-| [`WorldRequest`](./WorldRequest.md) | `WorldOptions` | [`World`](../libraries/World.md) |
-| [`WorldTimeRequest`](./WorldTimeRequest.md) | `WorldTimeOptions` | [`World`](../libraries/World.md) |
+| [`Triangle2dCreateRequest`](./Triangle2dCreateRequest.md) | `Triangle2dCreateOptions` | [`Scene2d`](../runtime/Scene2d.md), [`Generator`](../runtime/Generator.md) |
+| [`Triangle3dCreateRequest`](./Triangle3dCreateRequest.md) | `Triangle3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`WorldAddCameraRequest`](./WorldAddCameraRequest.md) | `WorldAddCameraOptions` | [`World`](../runtime/World.md) |
+| [`WorldAddSceneRequest`](./WorldAddSceneRequest.md) | `WorldAddSceneOptions` | [`World`](../runtime/World.md) |
+| [`WorldAddTimelineRequest`](./WorldAddTimelineRequest.md) | `WorldAddTimelineOptions` | [`World`](../runtime/World.md) |
+| [`WorldCreateRequest`](./WorldCreateRequest.md) | `WorldCreateOptions` | [`World`](../runtime/World.md), [`Generator`](../runtime/Generator.md) |
+| [`WorldDistanceRequest`](./WorldDistanceRequest.md) | `WorldDistanceOptions` | [`World`](../runtime/World.md) |
+| [`WorldGenerateRequest`](./WorldGenerateRequest.md) | `WorldGenerateOptions` | [`World`](../runtime/World.md) |
+| [`WorldRequest`](./WorldRequest.md) | — | [`World`](../runtime/World.md) |
+| [`WorldTimeRequest`](./WorldTimeRequest.md) | `WorldTimeOptions` | [`World`](../runtime/World.md) |
 
 ## Unwrapped results
 

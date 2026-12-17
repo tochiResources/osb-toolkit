@@ -1,4 +1,4 @@
-> osbClient SDK type: `Triangle2dCreateOptions` ([`Scene2d`](../libraries/Scene2d.md), [`Triangle2d`](../libraries/Triangle2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Triangle2dCreateOptions` ([`Scene2d`](../runtime/Scene2d.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Triangle2dCreateRequest
 ## Properties

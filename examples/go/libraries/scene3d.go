@@ -13,17 +13,11 @@ import (
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-
-	client, err := clientkit.New()
-	if err != nil {
-		panic(err)
-	}
 
 	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
@@ -31,57 +25,83 @@ func main() {
 	}
 	defer sb.Close()
 
-	node, _, err := client.Scene3d.CreateNode(ctx, options.Node3dCreateOptions{Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND), Name: shared.Ptr("root3d")})
+	sceneClient := osbClientRuntime.NewScene3d()
+	defer sceneClient.Close()
+
+	layer := osb.OSBLAYER_FOREGROUND
+	rootName := "root3d"
+	node, _, err := sceneClient.CreateNode(ctx, options.Node3dCreateOptions{Layer: &layer, Name: &rootName})
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Scene3d.CreateSprite(ctx, options.Sprite3dCreateOptions{TexturePath: "sb/dot3d.png", Origin: shared.Ptr(int32(4))})
+	origin := int32(4)
+	sprite, _, err := sceneClient.CreateSprite(ctx, options.Sprite3dCreateOptions{TexturePath: "sb/dot3d.png", Origin: &origin})
 	if err != nil {
 		panic(err)
 	}
-	_ = sb
-	line, _, err := client.Scene3d.CreateLine(ctx, options.Line3dCreateOptions{TexturePath: "sb/line3d.png"})
+	line, _, err := sceneClient.CreateLine(ctx, options.Line3dCreateOptions{TexturePath: "sb/line3d.png"})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Scene3d.CreateTriangle(ctx, options.Triangle3dCreateOptions{TexturePath: "sb/tri3d.png"})
+	triangle, _, err := sceneClient.CreateTriangle(ctx, options.Triangle3dCreateOptions{TexturePath: "sb/tri3d.png"})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Scene3d.CreateMesh(ctx, options.Mesh3dCreateOptions{Name: shared.Ptr("mesh3d")})
-	if err != nil {
-		panic(err)
-	}
-	scene := osb.Scene3d{
-		Nodes: []osb.Node3d{*node},
-	}
-	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(sprite), Scene: scene})
-	if err != nil {
-		panic(err)
-	}
-	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(line), Scene: *withSprite})
-	if err != nil {
-		panic(err)
-	}
-	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(triangle), Scene: *withLine})
-	if err != nil {
-		panic(err)
-	}
-	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(mesh), Scene: *withTriangle})
-	if err != nil {
-		panic(err)
-	}
-	baked, _, err := client.Scene3d.Generate(ctx, options.Scene3dGenerateOptions{Input: *complete})
-	if err != nil {
-		panic(err)
-	}
-	timeRange, _, err := client.Scene3d.TimeRange(ctx, options.Scene3dTimeRangeOptions{Scene: *complete})
+	meshName := "mesh3d"
+	mesh, _, err := sceneClient.CreateMesh(ctx, options.Mesh3dCreateOptions{Name: &meshName})
 	if err != nil {
 		panic(err)
 	}
 
+	nodeModel := shared.AsModel[osb.Node3d](node.Value())
+	spriteModel := shared.AsModel[osb.Node3d](sprite.Value())
+	lineModel := shared.AsModel[osb.Node3d](line.Value())
+	triangleModel := shared.AsModel[osb.Node3d](triangle.Value())
+	meshModel := shared.AsModel[osb.Node3d](mesh.Value())
+
+	rootValue := osb.Object3d{Children: []osb.Node3d{nodeModel}}
+	rootObject := osbClientRuntime.NewObject3dWithValue(rootValue)
+	defer rootObject.Close()
+	withSprite, _, err := rootObject.AddChild(ctx, options.Object3dAddChildOptions{Child: osb.Node3dAsNode3dChild(&spriteModel)})
+	if err != nil {
+		panic(err)
+	}
+	withLine, _, err := withSprite.AddChild(ctx, options.Object3dAddChildOptions{Child: osb.Node3dAsNode3dChild(&lineModel)})
+	if err != nil {
+		panic(err)
+	}
+	withTriangle, _, err := withLine.AddChild(ctx, options.Object3dAddChildOptions{Child: osb.Node3dAsNode3dChild(&triangleModel)})
+	if err != nil {
+		panic(err)
+	}
+	withChildren, _, err := withTriangle.AddChild(ctx, options.Object3dAddChildOptions{Child: osb.Node3dAsNode3dChild(&meshModel)})
+	if err != nil {
+		panic(err)
+	}
+	nodes := shared.AsModel[osb.Object3d](withChildren.Value()).Children
+	sceneValue := osb.Scene3d{
+		Nodes:   nodes,
+		Options: &osb.BakeOptions{EndTime: *osb.NewNullableFloat64(shared.Ptr(100.0))},
+	}
+	bound := osbClientRuntime.NewScene3dWithValue(sceneValue)
+	defer bound.Close()
+	timeRange, _, err := bound.TimeRange(ctx)
+	if err != nil {
+		panic(err)
+	}
+	var scene osb.Scene
+	scene.SetScene3d(sceneValue)
+	baked, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{Scene: scene})
+	if err != nil {
+		panic(err)
+	}
+	sprites := 0
+	for _, layer := range baked.Layers {
+		sprites += len(layer.Sprites)
+	}
+
 	shared.Print(map[string]any{
-		"sprites": len(baked.Sprites),
+		"sprites": sprites,
 		"range":   timeRange,
 	})
 }

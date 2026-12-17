@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Beatmap;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A request to export a beatmap as `.osu` text.

@@ -6,32 +6,32 @@ int main() {
         examples::Library lib(examples::find_library());
         osbtk::osb_client::Client client(lib);
 
-        examples::print_field("version", osbtk::osb_client::Core::version());
+        examples::print_field("version", osbtk::osb_client::Engine::version());
 
         osbtk::osb_client::ApplyEasingOptions easing;
         easing.easing = "InQuad";
         easing.t = 0.5;
-        examples::print_field("eased", osbtk::osb_client::Core::apply_easing(easing));
+        examples::print_field("eased", osbtk::osb_client::Easing::apply_easing(easing));
 
         osbtk::osb_client::EasingValueOptions custom;
         custom.t = 0.5;
         custom.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
-        examples::print_field("customEased", osbtk::osb_client::Core::easing_value(custom));
+        examples::print_field("customEased", osbtk::osb_client::Easing::easing_value(custom));
 
-        osbtk::osb_client::GetOriginVectorOptions origin_options;
+        osbtk::osb_client::OriginGetOriginVectorOptions origin_options;
         origin_options.origin = osbtk::sdk::OsbOrigin::Centre;
         origin_options.width = 100.0;
         origin_options.height = 100.0;
         const osbtk::sdk::Vector2 origin_vector =
-            osbtk::osb_client::Core::get_origin_vector(origin_options);
+            osbtk::osb_client::Origin::get_origin_vector(origin_options);
         examples::print_field("originVector", origin_vector);
 
-        osbtk::osb_client::InScreenBoundsOptions bounds;
+        osbtk::osb_client::OriginInScreenBoundsOptions bounds;
         bounds.position = {427.0, 240.0};
         bounds.size = {100.0, 100.0};
         bounds.rotation = 0.0;
         bounds.origin = origin_vector;
-        examples::print_field("inBounds", osbtk::osb_client::Core::in_screen_bounds(bounds));
+        examples::print_field("inBounds", osbtk::osb_client::Origin::in_screen_bounds(bounds));
 
         osbtk::osb_client::MathClampOptions clamp;
         clamp.value = 5.0;

@@ -3,14 +3,8 @@ package runtime;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.StoryboardOptions;
 import moe.tochi.osbtk.osb;
-import moe.tochi.osbtk.api.BeatmapAPI;
-import moe.tochi.osbtk.api.ControlPointAPI;
-import moe.tochi.osbtk.client.BeatmapTimeOptions;
-import moe.tochi.osbtk.client.BeatmapValueOptions;
-import moe.tochi.osbtk.client.ControlPointValueOptions;
 import moe.tochi.osbtk.client.DifficultyRangeOptions;
 import moe.tochi.osbtk.client.TimingTickOptions;
 import moe.tochi.osbtk.client.TimingTickSpanOptions;
@@ -46,7 +40,8 @@ public final class Beatmaps {
                         double beatmapCount = sb.beatmapCount();
                         BeatmapsResult beatmaps = sb.beatmaps();
                         boolean selected = sb.selectBeatmap("Normal");
-                        Beatmap beatmap = sb.getBeatmap("Normal");
+                        moe.tochi.osbtk.client.runtime.Beatmap beatmap =
+                                sb.getBeatmap("Normal");
                         Beatmap activeBeatmap = sb.beatmap();
                         HitObjectsResult hitObjects = sb.hitObjects();
                         ControlPointsResult controlPoints = sb.controlPoints();
@@ -62,80 +57,90 @@ public final class Beatmaps {
                         ControlPoint timingPointAt = sb.timingPointAt(1000.0);
                         ControlPoint controlPointAt = sb.controlPointAt(1000.0);
 
-                        ApiClient client = Examples.statelessClient();
-
-                        Beatmap beatmapInfo =
-                                moe.tochi.osbtk.client.libraries.Beatmap.info(BeatmapValueOptions.builder().beatmap(beatmap).build());
+                        Beatmap beatmapInfo = beatmap.info().value() instanceof Beatmap value
+                                ? value
+                                : Examples.asModel(beatmap.info().value(), Beatmap.class);
                         double beatmapDifficulty =
-                                moe.tochi.osbtk.client.libraries.Beatmap.difficultyRange(
+                                beatmap.difficultyRange(
                                         DifficultyRangeOptions.builder()
                                                 .difficulty(5.0)
                                                 .max(10.0)
                                                 .mid(6.0)
                                                 .min(4.0)
                                                 .build());
-                        BeatmapTimeOptions at1000 =
-                                BeatmapTimeOptions.builder().beatmap(beatmap).time(1000.0).build();
-                        double bpmAt = moe.tochi.osbtk.client.libraries.Beatmap.bpmAt(at1000);
-                        double beatDurationAt = moe.tochi.osbtk.client.libraries.Beatmap.beatDurationAt(at1000);
+                        double bpmAt = beatmap.bpmAt(1000.0);
+                        double beatDurationAt = beatmap.beatDurationAt(1000.0);
                         OptionalControlPointResult beatmapControlPoint =
-                                moe.tochi.osbtk.client.libraries.Beatmap.controlPointAt(at1000);
-                        BeatmapValueOptions beatmapOptions =
-                                BeatmapValueOptions.builder().beatmap(beatmap).build();
-                        ControlPointsResult beatmapControlPoints =
-                                moe.tochi.osbtk.client.libraries.Beatmap.controlPoints(beatmapOptions);
-                        ControlPoint beatmapTimingPoint = moe.tochi.osbtk.client.libraries.Beatmap.timingPointAt(at1000);
-                        TimingPointsResult beatmapTimingPoints =
-                                moe.tochi.osbtk.client.libraries.Beatmap.timingPoints(beatmapOptions);
-                        HitObjectsResult beatmapHitObjects = moe.tochi.osbtk.client.libraries.Beatmap.hitObjects(beatmapOptions);
-                        double beatmapHitObjectCount = moe.tochi.osbtk.client.libraries.Beatmap.hitObjectCount(beatmapOptions);
+                                beatmap.controlPointAt(1000.0);
+                        ControlPointsResult beatmapControlPoints = beatmap.controlPoints();
+                        moe.tochi.osbtk.client.runtime.ControlPoint beatmapTimingPoint =
+                                beatmap.timingPointAt(1000.0);
+                        TimingPointsResult beatmapTimingPoints = beatmap.timingPoints();
+                        HitObjectsResult beatmapHitObjects = beatmap.hitObjects();
+                        double beatmapHitObjectCount = beatmap.hitObjectCount();
                         TimingTicksResult beatmapTicks =
-                                moe.tochi.osbtk.client.libraries.Beatmap.timingTicks(
+                                beatmap.timingTicks(
                                         TimingTickOptions.builder()
-                                                .beatmap(beatmap)
                                                 .startTime(0.0)
                                                 .endTime(1000.0)
                                                 .snapDivisor(4)
                                                 .build());
 
+                        ControlPoint controlPoint =
+                                controlPoints.getControlPoints().get(0);
+                        try (moe.tochi.osbtk.client.runtime.ControlPoint cp =
+                                new moe.tochi.osbtk.client.runtime.ControlPoint(
+                                        controlPoint)) {
+                            double cpBpm = cp.bpm();
+                            boolean cpInherited = cp.isInherited();
 
-                        ControlPoint controlPoint = beatmap.getTimingPoints().get(0);
-                        ControlPointValueOptions cpOptions =
-                                ControlPointValueOptions.builder().controlPoint(controlPoint).build();
-                        double cpBpm = moe.tochi.osbtk.client.libraries.ControlPoint.bpm(cpOptions);
-                        boolean cpInherited = moe.tochi.osbtk.client.libraries.ControlPoint.isInherited(cpOptions);
-
-                        System.out.println(
-                                Examples.map(
-                                        "loaded", loaded.getHitObjects(),
-                                        "loadedFile", loadedFile,
-                                        "beatmapCount", beatmapCount,
-                                        "beatmaps", beatmaps.getCount(),
-                                        "selected", selected,
-                                        "title", beatmapInfo.getTitle(),
-                                        "active", activeBeatmap.getVersion(),
-                                        "hitObjects", hitObjects.getHitObjects().size(),
-                                        "controlPoints", controlPoints.getControlPoints().size(),
-                                        "timingPoints", timingPoints.getTimingPoints().size(),
-                                        "timingTicks", timingTicks.getTicks().size(),
-                                        "timingPointAt", timingPointAt.getTime(),
-                                        "controlPointAt", controlPointAt.getTime(),
-                                        "difficulty", beatmapDifficulty,
-                                        "bpmAt", bpmAt,
-                                        "beatDurationAt", beatDurationAt,
-                                        "cp",
-                                                beatmapControlPoint.getControlPoint() == null
-                                                        ? null
-                                                        : beatmapControlPoint.getControlPoint().getTime(),
-                                        "cpCount", beatmapControlPoints.getControlPoints().size(),
-                                        "timingPoint", beatmapTimingPoint.getTime(),
-                                        "timingPointCount", beatmapTimingPoints.getTimingPoints().size(),
-                                        "beatmapHitObjects", beatmapHitObjects.getHitObjects().size(),
-                                        "hitObjectCount", beatmapHitObjectCount,
-                                        "ticks", beatmapTicks.getTicks().size(),
-                                        "cpBpm", cpBpm,
-                                        "cpInherited", cpInherited));
-            });
+                            System.out.println(
+                                    Examples.map(
+                                            "loaded", loaded.getHitObjects(),
+                                            "loadedFile", loadedFile,
+                                            "beatmapCount", beatmapCount,
+                                            "beatmaps", beatmaps.getCount(),
+                                            "selected", selected,
+                                            "title", beatmapInfo.getTitle(),
+                                            "active", activeBeatmap.getVersion(),
+                                            "hitObjects", hitObjects.getHitObjects().size(),
+                                            "controlPoints",
+                                                    controlPoints.getControlPoints().size(),
+                                            "timingPoints",
+                                                    timingPoints.getTimingPoints().size(),
+                                            "timingTicks", timingTicks.getTicks().size(),
+                                            "timingPointAt", timingPointAt.getTime(),
+                                            "controlPointAt", controlPointAt.getTime(),
+                                            "difficulty", beatmapDifficulty,
+                                            "bpmAt", bpmAt,
+                                            "beatDurationAt", beatDurationAt,
+                                            "cp",
+                                                    beatmapControlPoint.getControlPoint() == null
+                                                            ? null
+                                                            : beatmapControlPoint
+                                                                    .getControlPoint()
+                                                                    .getTime(),
+                                            "cpCount",
+                                                    beatmapControlPoints
+                                                            .getControlPoints()
+                                                            .size(),
+                                            "timingPoint",
+                                                    Examples.asModel(
+                                                                    beatmapTimingPoint.value(),
+                                                                    ControlPoint.class)
+                                                            .getTime(),
+                                            "timingPointCount",
+                                                    beatmapTimingPoints
+                                                            .getTimingPoints()
+                                                            .size(),
+                                            "beatmapHitObjects",
+                                                    beatmapHitObjects.getHitObjects().size(),
+                                            "hitObjectCount", beatmapHitObjectCount,
+                                            "ticks", beatmapTicks.getTicks().size(),
+                                            "cpBpm", cpBpm,
+                                            "cpInherited", cpInherited));
+                        }
+                    });
         } finally {
             Examples.removeDir(root);
         }

@@ -11,71 +11,162 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Camera3dState : The sampled camera values needed by the orientation/subdivision algorithms.
+/// Camera3dState : Sampled state of a 3D camera.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Camera3dState {
+    /// The inherited tint.
+    #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
+    pub color: Option<Box<models::Color4>>,
+    /// The world-transform determinant (negative means mirrored).
+    #[serde(rename = "determinant", skip_serializing_if = "Option::is_none")]
+    pub determinant: Option<f64>,
+    /// Whether depth-of-field processing is disabled.
+    #[serde(rename = "dofDisabled", skip_serializing_if = "Option::is_none")]
+    pub dof_disabled: Option<bool>,
+    /// The active depth-of-field level.
+    #[serde(rename = "dofLevel", skip_serializing_if = "Option::is_none")]
+    pub dof_level: Option<i32>,
+    /// Whether level-of-detail processing is disabled.
+    #[serde(rename = "lodDisabled", skip_serializing_if = "Option::is_none")]
+    pub lod_disabled: Option<bool>,
+    /// The active level-of-detail level.
+    #[serde(rename = "lodLevel", skip_serializing_if = "Option::is_none")]
+    pub lod_level: Option<i32>,
+    /// The inherited opacity.
+    #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<f64>,
+    /// Sampled local position.
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<Box<models::Vector3>>,
+    /// Sampled local Euler rotation.
+    #[serde(rename = "rotation", skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<Box<models::Vector3>>,
+    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+    #[serde(rename = "rotationBefore", skip_serializing_if = "Option::is_none")]
+    pub rotation_before: Option<Box<models::Vector3>>,
+    /// Accumulated Euler rotation in radians.
+    #[serde(rename = "rotationXyz", skip_serializing_if = "Option::is_none")]
+    pub rotation_xyz: Option<Box<models::Vector3>>,
+    /// Sampled local scale.
+    #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
+    pub scale: Option<Box<models::Vector3>>,
+    /// The sample time in milliseconds.
+    #[serde(rename = "time", skip_serializing_if = "Option::is_none")]
+    pub time: Option<f64>,
+    /// The accumulated world transform.
+    #[serde(rename = "worldTransform", skip_serializing_if = "Option::is_none")]
+    pub world_transform: Option<Box<models::Matrix4>>,
+    /// Accumulated painter's-algorithm depth.
+    #[serde(rename = "zDepth", skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<f64>,
+    /// The object dimensions.
+    #[serde(rename = "dimensions", skip_serializing_if = "Option::is_none")]
+    pub dimensions: Option<Box<models::Vector3>>,
+    /// The sampled anchor origin id.
+    #[serde(
+        rename = "origin",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub origin: Option<Option<i32>>,
+    /// The sort key used by index sorters.
+    #[serde(
+        rename = "sortIndex",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sort_index: Option<Option<f64>>,
+    /// The child ordering strategy.
+    #[serde(
+        rename = "sorter",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sorter: Option<Option<models::SorterType>>,
+    /// The world-space position.
+    #[serde(rename = "worldPosition", skip_serializing_if = "Option::is_none")]
+    pub world_position: Option<Box<models::Vector3>>,
+    /// The world-space rotation.
+    #[serde(rename = "worldRotation", skip_serializing_if = "Option::is_none")]
+    pub world_rotation: Option<Box<models::Vector3>>,
+    /// The world-space scale.
+    #[serde(rename = "worldScale", skip_serializing_if = "Option::is_none")]
+    pub world_scale: Option<Box<models::Vector3>>,
     /// The camera aspect ratio.
-    #[serde(rename = "aspectRatio")]
-    pub aspect_ratio: f64,
+    #[serde(rename = "aspectRatio", skip_serializing_if = "Option::is_none")]
+    pub aspect_ratio: Option<f64>,
     /// DOF focus.
-    #[serde(rename = "dofFocus")]
-    pub dof_focus: f64,
+    #[serde(rename = "dofFocus", skip_serializing_if = "Option::is_none")]
+    pub dof_focus: Option<f64>,
     /// DOF max blur.
-    #[serde(rename = "dofMaxBlur")]
-    pub dof_max_blur: f64,
+    #[serde(rename = "dofMaxBlur", skip_serializing_if = "Option::is_none")]
+    pub dof_max_blur: Option<f64>,
     /// DOF range.
-    #[serde(rename = "dofRange")]
-    pub dof_range: f64,
+    #[serde(rename = "dofRange", skip_serializing_if = "Option::is_none")]
+    pub dof_range: Option<f64>,
     /// Far clip.
-    #[serde(rename = "farClip")]
-    pub far_clip: f64,
+    #[serde(rename = "farClip", skip_serializing_if = "Option::is_none")]
+    pub far_clip: Option<f64>,
     /// Far fade.
-    #[serde(rename = "farFade")]
-    pub far_fade: f64,
+    #[serde(rename = "farFade", skip_serializing_if = "Option::is_none")]
+    pub far_fade: Option<f64>,
     /// The focus distance.
-    #[serde(rename = "focusDistance")]
-    pub focus_distance: f64,
+    #[serde(rename = "focusDistance", skip_serializing_if = "Option::is_none")]
+    pub focus_distance: Option<f64>,
     /// Near clip.
-    #[serde(rename = "nearClip")]
-    pub near_clip: f64,
+    #[serde(rename = "nearClip", skip_serializing_if = "Option::is_none")]
+    pub near_clip: Option<f64>,
     /// Near fade.
-    #[serde(rename = "nearFade")]
-    pub near_fade: f64,
+    #[serde(rename = "nearFade", skip_serializing_if = "Option::is_none")]
+    pub near_fade: Option<f64>,
     /// Screen pixels per world unit.
-    #[serde(rename = "resolutionScale")]
-    pub resolution_scale: f64,
+    #[serde(rename = "resolutionScale", skip_serializing_if = "Option::is_none")]
+    pub resolution_scale: Option<f64>,
     /// The camera view-projection matrix.
-    #[serde(rename = "viewProjection")]
-    pub view_projection: Box<models::Matrix4>,
+    #[serde(rename = "viewProjection", skip_serializing_if = "Option::is_none")]
+    pub view_projection: Option<Box<models::Matrix4>>,
 }
 
 impl Camera3dState {
-    /// The sampled camera values needed by the orientation/subdivision algorithms.
-    pub fn new(
-        aspect_ratio: f64,
-        dof_focus: f64,
-        dof_max_blur: f64,
-        dof_range: f64,
-        far_clip: f64,
-        far_fade: f64,
-        focus_distance: f64,
-        near_clip: f64,
-        near_fade: f64,
-        resolution_scale: f64,
-        view_projection: models::Matrix4,
-    ) -> Camera3dState {
+    /// Sampled state of a 3D camera.
+    pub fn new() -> Camera3dState {
         Camera3dState {
-            aspect_ratio,
-            dof_focus,
-            dof_max_blur,
-            dof_range,
-            far_clip,
-            far_fade,
-            focus_distance,
-            near_clip,
-            near_fade,
-            resolution_scale,
-            view_projection: Box::new(view_projection),
+            color: None,
+            determinant: None,
+            dof_disabled: None,
+            dof_level: None,
+            lod_disabled: None,
+            lod_level: None,
+            opacity: None,
+            position: None,
+            rotation: None,
+            rotation_before: None,
+            rotation_xyz: None,
+            scale: None,
+            time: None,
+            world_transform: None,
+            z_depth: None,
+            dimensions: None,
+            origin: None,
+            sort_index: None,
+            sorter: None,
+            world_position: None,
+            world_rotation: None,
+            world_scale: None,
+            aspect_ratio: None,
+            dof_focus: None,
+            dof_max_blur: None,
+            dof_range: None,
+            far_clip: None,
+            far_fade: None,
+            focus_distance: None,
+            near_clip: None,
+            near_fade: None,
+            resolution_scale: None,
+            view_projection: None,
         }
     }
 }

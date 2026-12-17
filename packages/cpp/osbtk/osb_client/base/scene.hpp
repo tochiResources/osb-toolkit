@@ -6,6 +6,7 @@
 #include <optional>
 #include <string>
 #include <vector>
+#include "storyboard.hpp"
 #include "../detail/helpers.hpp"
 #include "../forward.hpp"
 #include "../models.hpp"
@@ -15,805 +16,1379 @@ namespace osbtk::osb_client {
 
 namespace detail {
 
-/// The abstract stateless osb_client `Camera2d` base client.
-class Camera2dBase {
+/// The abstract osb_client `World` base client.
+class WorldBase {
 public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Camera2dBase() = 0;
-    /// Create an empty 2D camera value to add to a world.
-    static Json create();
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~WorldBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Returns the bound runtime value model.
+    const Json& value() const { return value_; }
+    /// Select the active world camera: the active-command camera with the largest index.
+    Json active_camera(const WorldTimeOptions& options);
 
-    /// Sample a 2D camera's position, zoom and rotation at a time.
-    static Json state_at(const Camera2dStateOptions& options);
+    /// Select the active world camera: the active-command camera with the largest index.
+    Json active_camera();
 
-    /// Sample a 2D camera's position, zoom and rotation at a time.
-    static Json state_at(Camera2dModel camera, double time);
+    /// Select the active world camera: the active-command camera with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_camera(T&& value);
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    Json active_scene(const WorldTimeOptions& options);
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    Json active_scene();
+
+    /// Select the active world scene: the active-command scene with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_scene(T&& value);
+
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    Json active_timeline(const WorldTimeOptions& options);
+
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    Json active_timeline();
+
+    /// Select the active world timeline: the active-command timeline with the largest index.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> Json active_timeline(T&& value);
+
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    World add_camera(const WorldAddCameraOptions& options);
+
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+    template <typename T, std::enable_if_t<std::is_constructible_v<SceneCameraValue, T>, int> = 0> World add_camera(T&& value);
+
+    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+    World add_scene(const WorldAddSceneOptions& options);
+
+    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int> = 0> World add_scene(T&& value);
+
+    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
+    World add_timeline(const WorldAddTimelineOptions& options);
+
+    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> World add_timeline(T&& value);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(const WorldCreateOptions& options);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create();
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> World create(T&& value);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    World create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe4>> orientation, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth);
+
+    /// Sample world-space depth-of-field opacity and blur for a camera distance.
+    Json dof_at(const WorldDistanceOptions& options);
+
+    /// Sample world-space depth-of-field opacity and blur for a camera distance.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json dof_at(T&& value);
+
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
+    Json generate(const WorldGenerateOptions& options);
+
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
+    Json generate();
+
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<BakeOptions>, T>, int> = 0> Json generate(T&& value);
+
+    /// Select the world-space LOD level for a distance in world units.
+    Json lod_at(const WorldDistanceOptions& options);
+
+    /// Select the world-space LOD level for a distance in world units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json lod_at(T&& value);
+
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
+    Json space();
+
+    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
+    Json time_range();
 
 protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+    /// Creates a base client bound to a runtime value and configuration library.
+    WorldBase(const Json& value, const Library* library) : value_(value), library_(library) {}
+    Json value_;
+    const Library* library_;
+};
+inline WorldBase::~WorldBase() = default;
+
+/// The abstract osb_client `Camera2d` base client.
+class Camera2dBase : public Node2dBase {
+public:
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
+    virtual ~Camera2dBase() = 0;
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Sample a 2D camera's position, zoom and rotation at a time.
+    Json state_at(const Camera2dStateOptions& options);
+
+    /// Sample a 2D camera's position, zoom and rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json state_at(T&& value);
+
+    /// Sample the 2d camera's anchor at a time.
+    sdk::Vector2 anchor_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's anchor at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 anchor_at(T&& value);
+
+    /// Sample the 2d camera's color at a time.
+    Json color_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's color at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
+
+    /// Configure the 2d camera's state and return its information.
+    Json configure(const Object2dConfigureOptions& options);
+
+    /// Sample depth-of-field opacity and blur for a 2d camera distance.
+    Json dof_at(const Camera2dDistanceOptions& options);
+
+    /// Sample depth-of-field opacity and blur for a 2d camera distance.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json dof_at(T&& value);
+
+    /// Return the 2d camera's identity, transform and projection information.
+    Json info();
+
+    /// Select the 2d camera LOD level for a distance.
+    Json lod_at(const Camera2dDistanceOptions& options);
+
+    /// Select the 2d camera LOD level for a distance.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json lod_at(T&& value);
+
+    /// Sample the 2d camera's opacity at a time.
+    double opacity_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's opacity at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double opacity_at(T&& value);
+
+    /// Sample the 2d camera's position at a time.
+    sdk::Vector2 position_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 position_at(T&& value);
+
+    /// Sample the 2d camera's rotation at a time.
+    double rotation_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_at(T&& value);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(const Object2dConfigureOptions& options);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state();
+
+    /// Update the 2d camera's initial state and return its information.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> Json set_initial_state(T&& value);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness);
+
+    /// Update the 2d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness, std::optional<std::vector<sdk::Vector2>> vertices);
+
+    /// Sample the 2d camera's world position at a time.
+    sdk::Vector2 world_position_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's world position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 world_position_at(T&& value);
+
+    /// Sample the 2d camera's world rotation at a time.
+    double world_rotation_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's world rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double world_rotation_at(T&& value);
+
+    /// Sample the 2d camera's zoom at a time.
+    sdk::Vector2 zoom_at(const Camera2dTimeOptions& options);
+
+    /// Sample the 2d camera's zoom at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 zoom_at(T&& value);
+
+protected:
+    /// Creates a base client bound to a runtime value and configuration library.
+    Camera2dBase(const Json& value, const Library* library) : Node2dBase(value, library) {}
 };
 inline Camera2dBase::~Camera2dBase() = default;
 
-/// The abstract stateless osb_client `Camera3d` base client.
-class Camera3dBase {
+/// The abstract osb_client `Camera3d` base client.
+class Camera3dBase : public Node3dBase {
 public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~Camera3dBase() = 0;
-    /// Create an empty 3D camera value of the requested kind.
-    static Json create(const Camera3dCreateOptions& options);
-
-    /// Create an empty 3D camera value of the requested kind.
-    static Json create();
-
-    /// Create an empty 3D camera value of the requested kind.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Linearize a normalized device depth value through the camera's clip planes.
+    double linearize_z(const Camera3dLinearizeZOptions& options);
 
     /// Linearize a normalized device depth value through the camera's clip planes.
-    static double linearize_z(const Camera3dLinearizeZOptions& options);
-
-    /// Linearize a normalized device depth value through the camera's clip planes.
-    static double linearize_z(Camera3dState camera, double z);
-
-    /// Evaluate the camera's near/far distance fade opacity at a depth.
-    static double opacity_at(const Camera3dOpacityAtOptions& options);
-
-    /// Evaluate the camera's near/far distance fade opacity at a depth.
-    static double opacity_at(Camera3dState camera, double distance);
+    double linearize_z(Camera3dState camera, double z);
 
     /// Sample a 3D camera's projection and view state at a time.
-    static Json state_at(const Camera3dStateOptions& options);
+    Json state_at(const Camera3dStateOptions& options);
 
     /// Sample a 3D camera's projection and view state at a time.
-    static Json state_at(Camera3dModel camera, double time);
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json state_at(T&& value);
 
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
-    static Json to_screen_space(const Camera3dToScreenSpaceOptions& options);
+    Json to_screen_space(const Camera3dToScreenSpaceOptions& options);
 
     /// Project a 3D point through the camera into screen-space x, y, depth and w.
-    static Json to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform);
+    Json to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform);
+
+    /// Sample the 3d camera's anchor at a time.
+    Json anchor_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's anchor at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json anchor_at(T&& value);
+
+    /// Sample the 3d camera's color at a time.
+    Json color_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's color at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
+
+    /// Configure the 3d camera's state and return its information.
+    Json configure(const Object3dConfigureOptions& options);
+
+    /// Sample depth-of-field opacity and blur for a 3d camera distance.
+    Json dof_at(const Camera3dDistanceOptions& options);
+
+    /// Sample depth-of-field opacity and blur for a 3d camera distance.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json dof_at(T&& value);
+
+    /// Return the 3d camera's identity, transform and projection information.
+    Json info();
+
+    /// Select the 3d camera LOD level for a distance.
+    Json lod_at(const Camera3dDistanceOptions& options);
+
+    /// Select the 3d camera LOD level for a distance.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json lod_at(T&& value);
+
+    /// Sample the 3d camera's opacity at a time.
+    double opacity_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's opacity at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double opacity_at(T&& value);
+
+    /// Sample the 3d camera's position at a time.
+    Json position_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json position_at(T&& value);
+
+    /// Sample the 3d camera's rotation at a time.
+    double rotation_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_at(T&& value);
+
+    /// Sample the 3d camera's X rotation at a time.
+    double rotation_x_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's X rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_x_at(T&& value);
+
+    /// Sample the 3d camera's Y rotation at a time.
+    double rotation_y_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's Y rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_y_at(T&& value);
+
+    /// Sample the 3d camera's Z rotation at a time.
+    double rotation_z_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's Z rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_z_at(T&& value);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(const Object3dConfigureOptions& options);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state();
+
+    /// Update the 3d camera's initial state and return its information.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> Json set_initial_state(T&& value);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness, std::optional<std::vector<sdk::Vector3>> vertices);
+
+    /// Update the 3d camera's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness, std::optional<std::vector<sdk::Vector3>> vertices, std::optional<double> z_depth);
+
+    /// Sample the 3d camera's world position at a time.
+    Json world_position_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's world position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json world_position_at(T&& value);
+
+    /// Sample the 3d camera's world rotation at a time.
+    double world_rotation_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's world rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double world_rotation_at(T&& value);
+
+    /// Sample the 3d camera's depth at a time.
+    double z_depth_at(const Camera3dTimeOptions& options);
+
+    /// Sample the 3d camera's depth at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double z_depth_at(T&& value);
 
 protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+    /// Creates a base client bound to a runtime value and configuration library.
+    Camera3dBase(const Json& value, const Library* library) : Node3dBase(value, library) {}
 };
 inline Camera3dBase::~Camera3dBase() = default;
 
-/// The abstract stateless osb_client `Scene2d` base client.
-class Scene2dBase {
+/// The abstract osb_client `Scene2d` base client.
+class Scene2dBase : public Object2dBase {
 public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~Scene2dBase() = 0;
-    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-    static Json add_child(const Scene2dAddChildOptions& options);
-
-    /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
-    static Json add_child(std::string child, std::string scene);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-    static Json add_children(const Scene2dAddChildrenOptions& options);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D scene in one call.
-    static Json add_children(std::vector<Node2dChild> children, Scene2dModel scene);
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Add a timeline context to a 2D scene and return the updated scene.
+    Scene2d add_timeline(const Scene2dAddTimelineOptions& options);
 
     /// Add a timeline context to a 2D scene and return the updated scene.
-    static Json add_timeline(const Scene2dAddTimelineOptions& options);
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> Scene2d add_timeline(T&& value);
 
-    /// Add a timeline context to a 2D scene and return the updated scene.
-    static Json add_timeline(Scene2dModel scene, TimelineContextModel timeline);
+    /// Sample the 2d scene's color at a time.
+    Json color_at(const Scene2dStateOptions& options);
 
-    /// Create a 2D line node value referencing a line texture.
-    static Json create_line(const Line2dCreateOptions& options);
+    /// Sample the 2d scene's color at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
-    /// Create a 2D line node value referencing a line texture.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_line(T&& value);
+    /// Configure the 2d scene's state and return its information.
+    Json configure(const Object2dConfigureOptions& options);
 
-    /// Create a 2D line node value referencing a line texture.
-    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(const Sprite2dCreateOptions& options);
 
-    /// Create a 2D line node value referencing a line texture.
-    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+    /// Create an animation object in the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation2d create_animation(T&& value);
 
-    /// Create a 2D line node value referencing a line texture.
-    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(std::string texture_path, std::optional<bool> additive);
 
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    static Json create_mesh(const Mesh2dCreateOptions& options);
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
 
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    static Json create_mesh();
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
 
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> static Json create_mesh(T&& value);
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
 
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    static Json create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
 
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    static Json create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+    /// Create an animation object in the 2d scene.
+    Animation2d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
 
-    /// Create a 2D mesh node value with an optional texture, origin and bitmap size.
-    static Json create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
+    /// Create a 2D camera value for the 2d scene.
+    Camera2d create_camera2d(const SceneCameraCreateOptions& options);
 
-    /// Create a 2D group node for a scene with an optional layer and name.
-    static Json create_node(const Scene2dCreateNodeOptions& options);
+    /// Create a 2D camera value for the 2d scene.
+    Camera2d create_camera2d();
 
-    /// Create a 2D group node for a scene with an optional layer and name.
-    static Json create_node();
+    /// Create a 2D camera value for the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d create_camera2d(T&& value);
 
-    /// Create a 2D group node for a scene with an optional layer and name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create_node(T&& value);
+    /// Create a 2D camera value for the 2d scene.
+    Camera2d create_camera2d(std::optional<int> index, std::optional<std::string> name);
 
-    /// Create a 2D group node for a scene with an optional layer and name.
-    static Json create_node(sdk::OsbLayer layer, std::string name);
+    /// Create a 3D camera value for the 2d scene.
+    Camera3d create_camera3d(const SceneCamera3dCreateOptions& options);
 
-    /// Create a 2D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(const Sprite2dCreateOptions& options);
+    /// Create a 3D camera value for the 2d scene.
+    Camera3d create_camera3d();
 
-    /// Create a 2D sprite node value with a texture path, origin and optional name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_sprite(T&& value);
+    /// Create a 3D camera value for the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d create_camera3d(T&& value);
 
-    /// Create a 2D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(std::string texture_path, std::optional<bool> additive);
+    /// Create a 3D camera value for the 2d scene.
+    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind);
 
-    /// Create a 2D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name);
+    /// Create a 3D camera value for the 2d scene.
+    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
 
-    /// Create a 2D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+    /// Create a line object in the 2d scene.
+    Line2d create_line(const Line2dCreateOptions& options);
 
-    /// Create a 2D triangle node value referencing a triangle texture.
-    static Json create_triangle(const Triangle2dCreateOptions& options);
+    /// Create a line object in the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line2d create_line(T&& value);
 
-    /// Create a 2D triangle node value referencing a triangle texture.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_triangle(T&& value);
+    /// Create a line object in the 2d scene.
+    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
 
-    /// Create a 2D triangle node value referencing a triangle texture.
-    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+    /// Create a line object in the 2d scene.
+    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
 
-    /// Create a 2D triangle node value referencing a triangle texture.
-    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+    /// Create a line object in the 2d scene.
+    Line2d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
 
-    /// Create a 2D triangle node value referencing a triangle texture.
-    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+    /// Create a mesh object in the 2d scene.
+    Mesh2d create_mesh(const Mesh2dCreateOptions& options);
 
-    /// Bake a 2D scene of animated nodes into a storyboard model.
-    static Json generate(const Scene2dGenerateOptions& options);
+    /// Create a mesh object in the 2d scene.
+    Mesh2d create_mesh();
 
-    /// Bake a 2D scene of animated nodes into a storyboard model.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json generate(T&& value);
+    /// Create a mesh object in the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> Mesh2d create_mesh(T&& value);
 
-    /// Return the 2D scene's keyframed time span.
-    static Json time_range(const Scene2dTimeRangeOptions& options);
+    /// Create a mesh object in the 2d scene.
+    Mesh2d create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
 
-    /// Return the 2D scene's keyframed time span.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
+    /// Create a mesh object in the 2d scene.
+    Mesh2d create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a mesh object in the 2d scene.
+    Mesh2d create_mesh(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
+
+    /// Create a group node in the 2d scene.
+    Node2d create_node(const Node2dCreateOptions& options);
+
+    /// Create a group node in the 2d scene.
+    Node2d create_node();
+
+    /// Create a group node in the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Node2d create_node(T&& value);
+
+    /// Create a group node in the 2d scene.
+    Node2d create_node(sdk::OsbLayer layer, std::string name);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(const Sprite2dCreateOptions& options);
+
+    /// Create a sprite object in the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite2d create_sprite(T&& value);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
+
+    /// Create a sprite object in the 2d scene.
+    Sprite2d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a triangle object in the 2d scene.
+    Triangle2d create_triangle(const Triangle2dCreateOptions& options);
+
+    /// Create a triangle object in the 2d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle2d create_triangle(T&& value);
+
+    /// Create a triangle object in the 2d scene.
+    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a triangle object in the 2d scene.
+    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a triangle object in the 2d scene.
+    Triangle2d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+    /// Find an animation node in the 2d scene by index or name.
+    Animation2d get_animation(const RuntimeObjectLookupOptions& options);
+
+    /// Find an animation node in the 2d scene by index or name.
+    Animation2d get_animation();
+
+    /// Find an animation node in the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Animation2d get_animation(T&& value);
+
+    /// Find an animation node in the 2d scene by index or name.
+    Animation2d get_animation(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a camera attached to the 2d scene by index or name.
+    Json get_camera(const SceneCameraLookupOptions& options);
+
+    /// Find a camera attached to the 2d scene by index or name.
+    Json get_camera();
+
+    /// Find a camera attached to the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json get_camera(T&& value);
+
+    /// Find a camera attached to the 2d scene by index or name.
+    Json get_camera(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a 2D camera attached to the 2d scene by index or name.
+    Camera2d get_camera2d(const SceneCameraLookupOptions& options);
+
+    /// Find a 2D camera attached to the 2d scene by index or name.
+    Camera2d get_camera2d();
+
+    /// Find a 2D camera attached to the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d get_camera2d(T&& value);
+
+    /// Find a 2D camera attached to the 2d scene by index or name.
+    Camera2d get_camera2d(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a 3D camera attached to the 2d scene by index or name.
+    Camera3d get_camera3d(const SceneCameraLookupOptions& options);
+
+    /// Find a 3D camera attached to the 2d scene by index or name.
+    Camera3d get_camera3d();
+
+    /// Find a 3D camera attached to the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d get_camera3d(T&& value);
+
+    /// Find a 3D camera attached to the 2d scene by index or name.
+    Camera3d get_camera3d(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a line node in the 2d scene by index or name.
+    Line2d get_line(const RuntimeObjectLookupOptions& options);
+
+    /// Find a line node in the 2d scene by index or name.
+    Line2d get_line();
+
+    /// Find a line node in the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Line2d get_line(T&& value);
+
+    /// Find a line node in the 2d scene by index or name.
+    Line2d get_line(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a mesh node in the 2d scene by index or name.
+    Mesh2d get_mesh(const RuntimeObjectLookupOptions& options);
+
+    /// Find a mesh node in the 2d scene by index or name.
+    Mesh2d get_mesh();
+
+    /// Find a mesh node in the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Mesh2d get_mesh(T&& value);
+
+    /// Find a mesh node in the 2d scene by index or name.
+    Mesh2d get_mesh(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a node in the 2d scene by index or name.
+    Node2d get_node(const RuntimeObjectLookupOptions& options);
+
+    /// Find a node in the 2d scene by index or name.
+    Node2d get_node();
+
+    /// Find a node in the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Node2d get_node(T&& value);
+
+    /// Find a node in the 2d scene by index or name.
+    Node2d get_node(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a sprite node in the 2d scene by index or name.
+    Sprite2d get_sprite(const RuntimeObjectLookupOptions& options);
+
+    /// Find a sprite node in the 2d scene by index or name.
+    Sprite2d get_sprite();
+
+    /// Find a sprite node in the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Sprite2d get_sprite(T&& value);
+
+    /// Find a sprite node in the 2d scene by index or name.
+    Sprite2d get_sprite(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a triangle node in the 2d scene by index or name.
+    Triangle2d get_triangle(const RuntimeObjectLookupOptions& options);
+
+    /// Find a triangle node in the 2d scene by index or name.
+    Triangle2d get_triangle();
+
+    /// Find a triangle node in the 2d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Triangle2d get_triangle(T&& value);
+
+    /// Find a triangle node in the 2d scene by index or name.
+    Triangle2d get_triangle(std::optional<int> index, std::optional<std::string> name);
+
+    /// Return the 2d scene's identity, root, timeline and bake information.
+    Json info();
+
+    /// Sample the 2d scene's opacity at a time.
+    double opacity_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's opacity at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double opacity_at(T&& value);
+
+    /// Sample the 2d scene's position at a time.
+    sdk::Vector2 position_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 position_at(T&& value);
+
+    /// Sample the 2d scene's rotation at a time.
+    double rotation_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_at(T&& value);
+
+    /// Sample the 2d scene's scale at a time.
+    sdk::Vector2 scale_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's scale at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 scale_at(T&& value);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(const Object2dConfigureOptions& options);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state();
+
+    /// Update the 2d scene's initial state and return its information.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> Json set_initial_state(T&& value);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness);
+
+    /// Update the 2d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<Channel2d> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::OsbOrigin> origin, std::optional<std::vector<Channel2d>> points, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale, std::optional<Channel2d> start, std::optional<std::string> texture_path, std::optional<Channel2d> thickness, std::optional<std::vector<sdk::Vector2>> vertices);
+
+    /// Sample the 2d scene's state at a time.
+    Json state_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's state at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json state_at(T&& value);
+
+    /// Sample the 2d scene's world color at a time.
+    Json world_color_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's world color at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json world_color_at(T&& value);
+
+    /// Sample the 2d scene's world opacity at a time.
+    double world_opacity_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's world opacity at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double world_opacity_at(T&& value);
+
+    /// Sample the 2d scene's world position at a time.
+    sdk::Vector2 world_position_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's world position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 world_position_at(T&& value);
+
+    /// Sample the 2d scene's world rotation at a time.
+    double world_rotation_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's world rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double world_rotation_at(T&& value);
+
+    /// Sample the 2d scene's world scale at a time.
+    sdk::Vector2 world_scale_at(const Scene2dStateOptions& options);
+
+    /// Sample the 2d scene's world scale at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> sdk::Vector2 world_scale_at(T&& value);
 
 protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+    /// Creates a base client bound to a runtime value and configuration library.
+    Scene2dBase(const Json& value, const Library* library) : Object2dBase(value, library) {}
 };
 inline Scene2dBase::~Scene2dBase() = default;
 
-/// The abstract stateless osb_client `Scene3d` base client.
-class Scene3dBase {
+/// The abstract osb_client `Scene3d` base client.
+class Scene3dBase : public Object3dBase {
 public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    /// Pure virtual destructor so the abstract base client cannot be instantiated.
     virtual ~Scene3dBase() = 0;
-    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-    static Json add_child(const Scene3dAddChildOptions& options);
-
-    /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
-    static Json add_child(std::string child, std::string scene);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-    static Json add_children(const Scene3dAddChildrenOptions& options);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D scene in one call.
-    static Json add_children(std::vector<Node3dChild> children, Scene3dModel scene);
+    /// Whether this is a concrete superset client.
+    virtual bool is_client_superset() const = 0;
+    /// Add a timeline context to a 3D scene and return the updated scene.
+    Scene3d add_timeline(const Scene3dAddTimelineOptions& options);
 
     /// Add a timeline context to a 3D scene and return the updated scene.
-    static Json add_timeline(const Scene3dAddTimelineOptions& options);
+    template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> Scene3d add_timeline(T&& value);
 
-    /// Add a timeline context to a 3D scene and return the updated scene.
-    static Json add_timeline(Scene3dModel scene, TimelineContextModel timeline);
+    /// Sample the 3d scene's color at a time.
+    Json color_at(const Scene3dStateOptions& options);
 
-    /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    static Json create_line(const Line3dCreateOptions& options);
+    /// Sample the 3d scene's color at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json color_at(T&& value);
 
-    /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_line(T&& value);
+    /// Configure the 3d scene's state and return its information.
+    Json configure(const Object3dConfigureOptions& options);
 
-    /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(const Sprite3dCreateOptions& options);
 
-    /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+    /// Create an animation object in the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Animation3d create_animation(T&& value);
 
-    /// Create a 3D line node for a scene with optional thickness and bitmap size.
-    static Json create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(std::string texture_path, std::optional<bool> additive);
 
-    /// Create a 3D mesh node for a scene with optional texture and bitmap size.
-    static Json create_mesh(const Mesh3dCreateOptions& options);
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
 
-    /// Create a 3D mesh node for a scene with optional texture and bitmap size.
-    static Json create_mesh();
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
 
-    /// Create a 3D mesh node for a scene with optional texture and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create_mesh(T&& value);
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
 
-    /// Create an empty 3D group node for a scene with optional layer and name.
-    static Json create_node(const Node3dCreateOptions& options);
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
 
-    /// Create an empty 3D group node for a scene with optional layer and name.
-    static Json create_node();
+    /// Create an animation object in the 3d scene.
+    Animation3d create_animation(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin);
 
-    /// Create an empty 3D group node for a scene with optional layer and name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create_node(T&& value);
+    /// Create a 2D camera value for the 3d scene.
+    Camera2d create_camera2d(const SceneCameraCreateOptions& options);
 
-    /// Create an empty 3D group node for a scene with optional layer and name.
-    static Json create_node(sdk::OsbLayer layer, std::string name);
+    /// Create a 2D camera value for the 3d scene.
+    Camera2d create_camera2d();
 
-    /// Create a 3D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(const Sprite3dCreateOptions& options);
+    /// Create a 2D camera value for the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d create_camera2d(T&& value);
 
-    /// Create a 3D sprite node value with a texture path, origin and optional name.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_sprite(T&& value);
+    /// Create a 2D camera value for the 3d scene.
+    Camera2d create_camera2d(std::optional<int> index, std::optional<std::string> name);
 
-    /// Create a 3D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(std::string texture_path, std::optional<bool> additive);
+    /// Create a 3D camera value for the 3d scene.
+    Camera3d create_camera3d(const SceneCamera3dCreateOptions& options);
 
-    /// Create a 3D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name);
+    /// Create a 3D camera value for the 3d scene.
+    Camera3d create_camera3d();
 
-    /// Create a 3D sprite node value with a texture path, origin and optional name.
-    static Json create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<std::string> name, std::optional<int> origin);
+    /// Create a 3D camera value for the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d create_camera3d(T&& value);
 
-    /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    static Json create_triangle(const Triangle3dCreateOptions& options);
+    /// Create a 3D camera value for the 3d scene.
+    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind);
 
-    /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_triangle(T&& value);
+    /// Create a 3D camera value for the 3d scene.
+    Camera3d create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
 
-    /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+    /// Create a line object in the 3d scene.
+    Line3d create_line(const Line3dCreateOptions& options);
 
-    /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+    /// Create a line object in the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Line3d create_line(T&& value);
 
-    /// Create a 3D triangle node for a scene with a texture path and optional origin.
-    static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
+    /// Create a line object in the 3d scene.
+    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
 
-    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
-    static Json generate(const Scene3dGenerateOptions& options);
+    /// Create a line object in the 3d scene.
+    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
 
-    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json generate(T&& value);
+    /// Create a line object in the 3d scene.
+    Line3d create_line(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
 
-    /// Return the 3D scene's node and timeline keyframed time span.
-    static Json time_range(const Scene3dTimeRangeOptions& options);
+    /// Create a mesh object in the 3d scene.
+    Mesh3d create_mesh(const Mesh3dCreateOptions& options);
 
-    /// Return the 3D scene's node and timeline keyframed time span.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
+    /// Create a mesh object in the 3d scene.
+    Mesh3d create_mesh();
+
+    /// Create a mesh object in the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Mesh3d create_mesh(T&& value);
+
+    /// Create a group node in the 3d scene.
+    Node3d create_node(const Node3dCreateOptions& options);
+
+    /// Create a group node in the 3d scene.
+    Node3d create_node();
+
+    /// Create a group node in the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> Node3d create_node(T&& value);
+
+    /// Create a group node in the 3d scene.
+    Node3d create_node(sdk::OsbLayer layer, std::string name);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(const Sprite3dCreateOptions& options);
+
+    /// Create a sprite object in the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Sprite3d create_sprite(T&& value);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name);
+
+    /// Create a sprite object in the 3d scene.
+    Sprite3d create_sprite(std::string texture_path, std::optional<bool> additive, std::optional<double> frame_delay, std::optional<int> frames, std::optional<sdk::OsbLoopType> loop_type, std::optional<std::string> name, std::optional<int> origin);
+
+    /// Create a triangle object in the 3d scene.
+    Triangle3d create_triangle(const Triangle3dCreateOptions& options);
+
+    /// Create a triangle object in the 3d scene.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Triangle3d create_triangle(T&& value);
+
+    /// Create a triangle object in the 3d scene.
+    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a triangle object in the 3d scene.
+    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a triangle object in the 3d scene.
+    Triangle3d create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
+
+    /// Find an animation node in the 3d scene by index or name.
+    Animation3d get_animation(const RuntimeObjectLookupOptions& options);
+
+    /// Find an animation node in the 3d scene by index or name.
+    Animation3d get_animation();
+
+    /// Find an animation node in the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Animation3d get_animation(T&& value);
+
+    /// Find an animation node in the 3d scene by index or name.
+    Animation3d get_animation(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a camera attached to the 3d scene by index or name.
+    Json get_camera(const SceneCameraLookupOptions& options);
+
+    /// Find a camera attached to the 3d scene by index or name.
+    Json get_camera();
+
+    /// Find a camera attached to the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json get_camera(T&& value);
+
+    /// Find a camera attached to the 3d scene by index or name.
+    Json get_camera(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a 2D camera attached to the 3d scene by index or name.
+    Camera2d get_camera2d(const SceneCameraLookupOptions& options);
+
+    /// Find a 2D camera attached to the 3d scene by index or name.
+    Camera2d get_camera2d();
+
+    /// Find a 2D camera attached to the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera2d get_camera2d(T&& value);
+
+    /// Find a 2D camera attached to the 3d scene by index or name.
+    Camera2d get_camera2d(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a 3D camera attached to the 3d scene by index or name.
+    Camera3d get_camera3d(const SceneCameraLookupOptions& options);
+
+    /// Find a 3D camera attached to the 3d scene by index or name.
+    Camera3d get_camera3d();
+
+    /// Find a 3D camera attached to the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Camera3d get_camera3d(T&& value);
+
+    /// Find a 3D camera attached to the 3d scene by index or name.
+    Camera3d get_camera3d(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a line node in the 3d scene by index or name.
+    Line3d get_line(const RuntimeObjectLookupOptions& options);
+
+    /// Find a line node in the 3d scene by index or name.
+    Line3d get_line();
+
+    /// Find a line node in the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Line3d get_line(T&& value);
+
+    /// Find a line node in the 3d scene by index or name.
+    Line3d get_line(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a mesh node in the 3d scene by index or name.
+    Mesh3d get_mesh(const RuntimeObjectLookupOptions& options);
+
+    /// Find a mesh node in the 3d scene by index or name.
+    Mesh3d get_mesh();
+
+    /// Find a mesh node in the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Mesh3d get_mesh(T&& value);
+
+    /// Find a mesh node in the 3d scene by index or name.
+    Mesh3d get_mesh(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a node in the 3d scene by index or name.
+    Node3d get_node(const RuntimeObjectLookupOptions& options);
+
+    /// Find a node in the 3d scene by index or name.
+    Node3d get_node();
+
+    /// Find a node in the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Node3d get_node(T&& value);
+
+    /// Find a node in the 3d scene by index or name.
+    Node3d get_node(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a sprite node in the 3d scene by index or name.
+    Sprite3d get_sprite(const RuntimeObjectLookupOptions& options);
+
+    /// Find a sprite node in the 3d scene by index or name.
+    Sprite3d get_sprite();
+
+    /// Find a sprite node in the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Sprite3d get_sprite(T&& value);
+
+    /// Find a sprite node in the 3d scene by index or name.
+    Sprite3d get_sprite(std::optional<int> index, std::optional<std::string> name);
+
+    /// Find a triangle node in the 3d scene by index or name.
+    Triangle3d get_triangle(const RuntimeObjectLookupOptions& options);
+
+    /// Find a triangle node in the 3d scene by index or name.
+    Triangle3d get_triangle();
+
+    /// Find a triangle node in the 3d scene by index or name.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Triangle3d get_triangle(T&& value);
+
+    /// Find a triangle node in the 3d scene by index or name.
+    Triangle3d get_triangle(std::optional<int> index, std::optional<std::string> name);
+
+    /// Return the 3d scene's identity, root, timeline and bake information.
+    Json info();
+
+    /// Sample the 3d scene's opacity at a time.
+    double opacity_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's opacity at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double opacity_at(T&& value);
+
+    /// Sample the 3d scene's position at a time.
+    Json position_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json position_at(T&& value);
+
+    /// Sample the 3d scene's rotation at a time.
+    double rotation_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double rotation_at(T&& value);
+
+    /// Sample the 3d scene's scale at a time.
+    Json scale_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's scale at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json scale_at(T&& value);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(const Object3dConfigureOptions& options);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state();
+
+    /// Update the 3d scene's initial state and return its information.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int> = 0> Json set_initial_state(T&& value);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness, std::optional<std::vector<sdk::Vector3>> vertices);
+
+    /// Update the 3d scene's initial state and return its information.
+    Json set_initial_state(std::optional<bool> additive, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::Color4> color, std::optional<double> command_split_threshold, std::optional<sdk::Vector3> dimensions, std::optional<bool> dof_disabled, std::optional<int> dof_level, std::optional<std::vector<Keyframe3>> end, std::optional<bool> exclude, std::optional<std::vector<MeshFace>> faces, std::optional<sdk::OsbLayer> layer, std::optional<bool> lod_disabled, std::optional<int> lod_level, std::optional<std::string> materials, std::optional<std::string> name, std::optional<double> opacity, std::optional<sdk::Vector4> orientation, std::optional<int> origin, std::optional<sdk::Vector3> pivot, std::optional<std::vector<std::vector<Keyframe3>>> points, std::optional<sdk::Vector3> position, std::optional<sdk::Vector3> rotation, std::optional<double> rotation_x, std::optional<double> rotation_y, std::optional<double> rotation_z, std::optional<sdk::Vector3> scale, std::optional<std::vector<Keyframe3>> start, std::optional<std::string> texture_path, std::optional<std::vector<Keyframe1>> thickness, std::optional<std::vector<sdk::Vector3>> vertices, std::optional<double> z_depth);
+
+    /// Sample the 3d scene's state at a time.
+    Json state_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's state at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json state_at(T&& value);
+
+    /// Sample the 3d scene's world color at a time.
+    Json world_color_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's world color at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json world_color_at(T&& value);
+
+    /// Sample the 3d scene's world opacity at a time.
+    double world_opacity_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's world opacity at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double world_opacity_at(T&& value);
+
+    /// Sample the 3d scene's world position at a time.
+    Json world_position_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's world position at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json world_position_at(T&& value);
+
+    /// Sample the 3d scene's world rotation at a time.
+    double world_rotation_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's world rotation at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double world_rotation_at(T&& value);
+
+    /// Sample the 3d scene's world scale at a time.
+    Json world_scale_at(const Scene3dStateOptions& options);
+
+    /// Sample the 3d scene's world scale at a time.
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json world_scale_at(T&& value);
 
 protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+    /// Creates a base client bound to a runtime value and configuration library.
+    Scene3dBase(const Json& value, const Library* library) : Object3dBase(value, library) {}
 };
 inline Scene3dBase::~Scene3dBase() = default;
-
-/// The abstract stateless osb_client `Object2d` base client.
-class Object2dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Object2dBase() = 0;
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    static Json add_child(const Node2dAddChildOptions& options);
-
-    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-    static Json add_child(Node2dChild child, Node2dModel node);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    static Json add_children(const Node2dAddChildrenOptions& options);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-    static Json add_children(std::vector<Node2dChild> children, Node2dModel node);
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    static Json state_at(const Object2dStateOptions& options);
-
-    /// Sample a 2D object node's transform, opacity and color state at a time.
-    static Json state_at(Node2dModel node, double time);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Object2dBase::~Object2dBase() = default;
-
-/// The abstract stateless osb_client `Sprite2d` base client.
-class Sprite2dBase : public Object2dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Sprite2dBase() = 0;
-
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Sprite2dBase::~Sprite2dBase() = default;
-
-/// The abstract stateless osb_client `Line2d` base client.
-class Line2dBase : public Sprite2dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Line2dBase() = 0;
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(const Line2dCreateOptions& options);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Line2dBase::~Line2dBase() = default;
-
-/// The abstract stateless osb_client `Object3d` base client.
-class Object3dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Object3dBase() = 0;
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    static Json add_child(const Node3dAddChildOptions& options);
-
-    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
-    static Json add_child(Node3dChild child, Node3dModel node);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    static Json add_children(const Node3dAddChildrenOptions& options);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
-    static Json add_children(std::vector<Node3dChild> children, Node3dModel node);
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    static Json parse_gltf(const ParseBytesOptions& options);
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_gltf(T&& value);
-
-    /// Parse a glTF binary or text mesh into a 3D mesh node.
-    static Json parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    static Json parse_obj(const ParseObjOptions& options);
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json parse_obj(T&& value);
-
-    /// Parse Wavefront OBJ text into a 3D mesh node.
-    static Json parse_obj(std::string text, std::optional<ObjParseOptions> parse_options);
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    static Json parse_stl(const ParseBytesOptions& options);
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> static Json parse_stl(T&& value);
-
-    /// Parse binary or text STL mesh data into a 3D mesh node.
-    static Json parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options);
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    static Json rotation_flip(const Object3dRotationFlipOptions& options);
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>, int> = 0> static Json rotation_flip(T&& value);
-
-    /// Apply a rotation-flip operation to a sampled 3D object state.
-    static Json rotation_flip(Object3dState state, std::optional<bool> flip);
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    static Json state_at(const Object3dStateOptions& options);
-
-    /// Sample a 3D object node's world transform, opacity and depth state at a time.
-    static Json state_at(Node3dModel node, double time);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Object3dBase::~Object3dBase() = default;
-
-/// The abstract stateless osb_client `Sprite3d` base client.
-class Sprite3dBase : public Object3dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Sprite3dBase() = 0;
-
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Sprite3dBase::~Sprite3dBase() = default;
-
-/// The abstract stateless osb_client `Line3d` base client.
-class Line3dBase : public Sprite3dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Line3dBase() = 0;
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(const Line3dCreateOptions& options);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(const Line3dExCreateOptions& options);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_ex(T&& value);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Line3dBase::~Line3dBase() = default;
-
-/// The abstract stateless osb_client `Mesh2d` base client.
-class Mesh2dBase : public Sprite2dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Mesh2dBase() = 0;
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(const Mesh2dCreateOptions& options);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create();
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Mesh2dBase::~Mesh2dBase() = default;
-
-/// The abstract stateless osb_client `Mesh3d` base client.
-class Mesh3dBase : public Sprite3dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Mesh3dBase() = 0;
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    static Json create(const Mesh3dCreateOptions& options);
-
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    static Json create();
-
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Mesh3dBase::~Mesh3dBase() = default;
-
-/// The abstract stateless osb_client `Node2d` base client.
-class Node2dBase : public Object2dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Node2dBase() = 0;
-    /// Create an empty 2D group node with an optional name and layer.
-    static Json create(const Node2dCreateOptions& options);
-
-    /// Create an empty 2D group node with an optional name and layer.
-    static Json create();
-
-    /// Create an empty 2D group node with an optional name and layer.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int> = 0> static Json create(T&& value);
-
-    /// Create an empty 2D group node with an optional name and layer.
-    static Json create(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name);
-
-    /// Return the 2D node subtree's keyframed time span.
-    static Json time_range(const Node2dTimeRangeOptions& options);
-
-    /// Return the 2D node subtree's keyframed time span.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Node2dModel, T>, int> = 0> static Json time_range(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Node2dBase::~Node2dBase() = default;
-
-/// The abstract stateless osb_client `Node3d` base client.
-class Node3dBase : public Object3dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Node3dBase() = 0;
-    /// Create an empty 3D group node with an optional name and layer.
-    static Json create(const Node3dCreateOptions& options);
-
-    /// Create an empty 3D group node with an optional name and layer.
-    static Json create();
-
-    /// Create an empty 3D group node with an optional name and layer.
-    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create(T&& value);
-
-    /// Create an empty 3D group node with an optional name and layer.
-    static Json create(sdk::OsbLayer layer, std::string name);
-
-    /// Return the 3D node subtree's keyframed time span.
-    static Json time_range(const Node3dTimeRangeOptions& options);
-
-    /// Return the 3D node subtree's keyframed time span.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Node3dModel, T>, int> = 0> static Json time_range(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Node3dBase::~Node3dBase() = default;
-
-/// The abstract stateless osb_client `Triangle2d` base client.
-class Triangle2dBase : public Sprite2dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Triangle2dBase() = 0;
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    static Json create(const Triangle2dCreateOptions& options);
-
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Triangle2dBase::~Triangle2dBase() = default;
-
-/// The abstract stateless osb_client `Triangle3d` base client.
-class Triangle3dBase : public Sprite3dBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~Triangle3dBase() = 0;
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    static Json create(const Triangle3dCreateOptions& options);
-
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 3D triangle node with optional texture, origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Triangle3dBase::~Triangle3dBase() = default;
-
-/// The abstract stateless osb_client `World` base client.
-class WorldBase {
-public:
-    /// Pure virtual destructor so the stateless base client cannot be instantiated.
-    virtual ~WorldBase() = 0;
-    /// Select the active world camera: the active-command camera with the largest index.
-    static Json active_camera(const WorldTimeOptions& options);
-
-    /// Select the active world camera: the active-command camera with the largest index.
-    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json active_camera(T&& value);
-
-    /// Select the active world camera: the active-command camera with the largest index.
-    static Json active_camera(WorldModel world, std::optional<double> time);
-
-    /// Select the active world scene: the active-command scene with the largest index.
-    static Json active_scene(const WorldTimeOptions& options);
-
-    /// Select the active world scene: the active-command scene with the largest index.
-    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json active_scene(T&& value);
-
-    /// Select the active world scene: the active-command scene with the largest index.
-    static Json active_scene(WorldModel world, std::optional<double> time);
-
-    /// Select the active world timeline: the active-command timeline with the largest index.
-    static Json active_timeline(const WorldTimeOptions& options);
-
-    /// Select the active world timeline: the active-command timeline with the largest index.
-    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json active_timeline(T&& value);
-
-    /// Select the active world timeline: the active-command timeline with the largest index.
-    static Json active_timeline(WorldModel world, std::optional<double> time);
-
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-    static Json add_camera(const WorldAddCameraOptions& options);
-
-    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
-    static Json add_camera(SceneCameraValue camera, WorldModel world);
-
-    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-    static Json add_scene(const WorldAddSceneOptions& options);
-
-    /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
-    static Json add_scene(Scene scene, WorldModel world);
-
-    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
-    static Json add_timeline(const WorldAddTimelineOptions& options);
-
-    /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
-    static Json add_timeline(TimelineContextModel timeline, WorldModel world);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(const WorldCreateOptions& options);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create();
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> static Json create(T&& value);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline);
-
-    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
-    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth);
-
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    static Json dof_at(const WorldDistanceOptions& options);
-
-    /// Sample world-space depth-of-field opacity and blur for a camera distance.
-    static Json dof_at(double distance, WorldModel world);
-
-    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
-    static Json generate(const WorldGenerateOptions& options);
-
-    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
-    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json generate(T&& value);
-
-    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
-    static Json generate(WorldModel world, std::optional<BakeOptions> options);
-
-    /// Select the world-space LOD level for a distance in world units.
-    static Json lod_at(const WorldDistanceOptions& options);
-
-    /// Select the world-space LOD level for a distance in world units.
-    static Json lod_at(double distance, WorldModel world);
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
-    static Json space(const WorldOptions& options);
-
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
-    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json space(T&& value);
-
-    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
-    static Json time_range(const WorldOptions& options);
-
-    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
-    template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json time_range(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline WorldBase::~WorldBase() = default;
 
 } // namespace detail
 

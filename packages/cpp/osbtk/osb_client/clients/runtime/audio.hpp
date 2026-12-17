@@ -5,6 +5,7 @@
 #include <memory>
 #include "../../base.hpp"
 #include "../../options.hpp"
+#include "../../serializers.hpp"
 
 namespace osbtk::osb_client {
 

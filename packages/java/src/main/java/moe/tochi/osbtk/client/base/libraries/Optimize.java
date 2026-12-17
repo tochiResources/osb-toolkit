@@ -21,6 +21,7 @@ import moe.tochi.osbtk.client.OptimizeOsuOptions;
 import moe.tochi.osbtk.client.OptimizeRequestOptions;
 import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Optimize` base client.

@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ColorName;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return a named color from the OpenTK palette.

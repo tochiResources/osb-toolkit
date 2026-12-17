@@ -3,13 +3,12 @@ use serde_json::{json, Value};
 
 use crate::error::Error;
 use crate::models::{
-    AtlasRequest, AtlasResult, BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2,
-    ContourListResult, CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest,
-    ExportOsuResult, ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo,
-    ImageOptions, MediaInfo, OptimizeOptions, OptimizeOsuResult, OptimizeResult,
-    OptionalPointResult, OsbOrigin, OszManifest, ParseOsbResult, PointListResult,
-    RenderShapesRequest, ScalarResult, Scene2d, Scene3d, Storyboard, StoryboardVideoRequest,
-    Vector2, VersionResult,
+    AtlasRequest, AtlasResult, Beatmap, BoolResult, BooleanOperation, Box2, ContourListResult,
+    CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest, ExportOsuResult,
+    ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo, ImageOptions, MediaInfo,
+    OptimizeOptions, OptimizeOsuResult, OptimizeResult, OptionalPointResult, OsbOrigin,
+    OszManifest, ParseOsbResult, PointListResult, RenderShapesRequest, ScalarResult, Scene2d,
+    Scene3d, Storyboard, StoryboardVideoRequest, Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -18,7 +17,7 @@ pub struct Client;
 impl Client {
     /// The native runtime version string.
     pub fn version() -> Result<String, Error> {
-        Ok(call::<VersionResult>(json!({ "op": "Core.version" }))?.version)
+        Ok(call::<VersionResult>(json!({ "op": "Engine.version" }))?.version)
     }
 
     /// Parses a `.osu` beatmap into the typed model.
@@ -53,7 +52,7 @@ impl Client {
     /// Applies an easing function to a normalized time in `0..1`.
     pub fn apply_easing(easing: Easing, t: f64) -> Result<f64, Error> {
         Ok(
-            call::<EasingResult>(json!({ "op": "Core.applyEasing", "easing": easing, "t": t }))?
+            call::<EasingResult>(json!({ "op": "Easing.applyEasing", "easing": easing, "t": t }))?
                 .value,
         )
     }
@@ -62,7 +61,7 @@ impl Client {
     /// with control points `(x1, y1)`, `(x2, y2)` at a normalized time.
     pub fn apply_cubic_bezier(x1: f64, y1: f64, x2: f64, y2: f64, t: f64) -> Result<f64, Error> {
         Ok(call::<EasingResult>(
-            json!({ "op": "Core.easingValue", "cubicBezier": [x1, y1, x2, y2], "t": t }),
+            json!({ "op": "Easing.easingValue", "cubicBezier": [x1, y1, x2, y2], "t": t }),
         )?
         .value)
     }
@@ -73,7 +72,7 @@ impl Client {
         easing: Option<Easing>,
         cubic_bezier: Option<crate::models::CubicBezierEasing>,
     ) -> Result<f64, Error> {
-        let mut request = json!({ "op": "Core.easingValue", "t": t });
+        let mut request = json!({ "op": "Easing.easingValue", "t": t });
         if let Some(easing) = easing {
             request["easing"] = json!(easing);
         }
@@ -88,14 +87,14 @@ impl Client {
         call(json!({ "op": "Audio.fft", "path": path, "time": time, "magnitudes": magnitudes }))
     }
 
-    /// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
-    pub fn generate_scene3d(scene: Scene3d) -> Result<BakedStoryboard, Error> {
-        call(json!({ "op": "Scene3d.generate", "input": scene }))
+    /// Bakes a 3D scene into a 2D storyboard (`Generator.generateScene`).
+    pub fn generate_scene3d(scene: Scene3d) -> Result<Storyboard, Error> {
+        call(json!({ "op": "Generator.generateScene", "scene": { "scene3d": scene } }))
     }
 
-    /// Bakes a plain 2D scene into a storyboard (`Scene2d.generate`).
+    /// Bakes a plain 2D scene into a storyboard (`Generator.generateScene`).
     pub fn generate_scene2d(scene: Scene2d) -> Result<Storyboard, Error> {
-        call(json!({ "op": "Scene2d.generate", "input": scene }))
+        call(json!({ "op": "Generator.generateScene", "scene": { "scene2d": scene } }))
     }
 
     /// Creates an empty 3D node.
@@ -109,33 +108,53 @@ impl Client {
         }))
     }
 
-    /// Appends a child node to a 3D scene's root list.
+    /// Appends a child node to a 3D scene's root list through a 3D object.
     pub fn scene3d_add_child(
         request: crate::models::Scene3dAddChildRequest,
     ) -> Result<crate::models::Scene3d, Error> {
-        call(json!({
-            "op": "Scene3d.addChild",
-            "scene": request.scene,
+        let mut scene = *request.scene;
+        let object = json!({ "children": scene.nodes });
+        let parent = call::<serde_json::Value>(json!({
+            "op": "Object3d.addChild",
+            "object": object,
             "child": request.child,
-        }))
+        }))?;
+        if let Some(children) = parent.get("children").cloned() {
+            scene.nodes = serde_json::from_value(children)?;
+        }
+        Ok(scene)
     }
 
-    /// Appends children to a 3D scene's root list.
+    /// Appends children to a 3D scene's root list through a 3D object.
     pub fn scene3d_add_children(
         request: crate::models::Scene3dAddChildrenRequest,
     ) -> Result<crate::models::Scene3d, Error> {
-        call(json!({
-            "op": "Scene3d.addChildren",
-            "scene": request.scene,
+        let mut scene = *request.scene;
+        let object = json!({ "children": scene.nodes });
+        let parent = call::<serde_json::Value>(json!({
+            "op": "Object3d.addChildren",
+            "object": object,
             "children": request.children,
-        }))
+        }))?;
+        if let Some(children) = parent.get("children").cloned() {
+            scene.nodes = serde_json::from_value(children)?;
+        }
+        Ok(scene)
     }
 
-    /// Reads a 3D scene's keyframed span.
+    /// Reads a 3D scene's keyframed span through a 3D object.
     pub fn scene3d_time_range(
         request: crate::models::Scene3dTimeRangeRequest,
     ) -> Result<crate::models::Scene3dTimeRangeResult, Error> {
-        call(json!({ "op": "Scene3d.timeRange", "scene": request.scene }))
+        let object = json!({ "children": request.scene.nodes });
+        let range = call::<crate::models::TimeRangeResult>(json!({
+            "op": "Object3d.timeRange",
+            "object": object,
+        }))?;
+        Ok(crate::models::Scene3dTimeRangeResult {
+            start: range.start,
+            end: range.end,
+        })
     }
 
     /// Creates an empty 2D group node.
@@ -149,33 +168,54 @@ impl Client {
         }))
     }
 
-    /// Appends a child node to a 2D scene's root.
+    /// Appends a child node to a 2D scene's root through a 2D object.
     pub fn scene2d_add_child(
         request: crate::models::Scene2dAddChildRequest,
     ) -> Result<crate::models::Scene2d, Error> {
-        call(json!({
-            "op": "Scene2d.addChild",
-            "scene": request.scene,
+        let mut scene = *request.scene;
+        let root = scene.root.take().map(|root| *root).unwrap_or_default();
+        let object = call::<crate::models::Node2d>(json!({
+            "op": "Object2d.addChild",
+            "object": root,
             "child": request.child,
-        }))
+        }))?;
+        scene.root = Some(Box::new(object));
+        Ok(scene)
     }
 
-    /// Appends children to a 2D scene's root.
+    /// Appends children to a 2D scene's root through a 2D object.
     pub fn scene2d_add_children(
         request: crate::models::Scene2dAddChildrenRequest,
     ) -> Result<crate::models::Scene2d, Error> {
-        call(json!({
-            "op": "Scene2d.addChildren",
-            "scene": request.scene,
+        let mut scene = *request.scene;
+        let root = scene.root.take().map(|root| *root).unwrap_or_default();
+        let object = call::<crate::models::Node2d>(json!({
+            "op": "Object2d.addChildren",
+            "object": root,
             "children": request.children,
-        }))
+        }))?;
+        scene.root = Some(Box::new(object));
+        Ok(scene)
     }
 
-    /// Reads a 2D scene's keyframed span.
+    /// Reads a 2D scene's keyframed span through a 2D object.
     pub fn scene2d_time_range(
         request: crate::models::Scene2dTimeRangeRequest,
     ) -> Result<crate::models::Scene2dTimeRangeResult, Error> {
-        call(json!({ "op": "Scene2d.timeRange", "scene": request.scene }))
+        let root = request
+            .scene
+            .root
+            .as_ref()
+            .map(|root| (**root).clone())
+            .unwrap_or_default();
+        let range = call::<crate::models::TimeRangeResult>(json!({
+            "op": "Object2d.timeRange",
+            "object": root,
+        }))?;
+        Ok(crate::models::Scene2dTimeRangeResult {
+            start: range.start,
+            end: range.end,
+        })
     }
 
     /// Creates a 2D line node.
@@ -472,9 +512,10 @@ impl Client {
 
     /// `OsbSprite.GetOriginVector`.
     pub fn get_origin_vector(origin: OsbOrigin, width: f64, height: f64) -> Result<Vector2, Error> {
-        call(
-            json!({ "op": "Core.getOriginVector", "origin": origin, "width": width, "height": height }),
-        )
+        let result: crate::models::Vector2Result = call(
+            json!({ "op": "Origin.getOriginVector", "origin": origin, "width": width, "height": height }),
+        )?;
+        Ok(*result.value)
     }
 
     /// `OsbSprite.InScreenBounds`.
@@ -485,7 +526,7 @@ impl Client {
         origin: Vector2,
     ) -> Result<bool, Error> {
         Ok(call::<BoolResult>(json!({
-            "op": "Core.inScreenBounds", "position": position, "size": size,
+            "op": "Origin.inScreenBounds", "position": position, "size": size,
             "rotation": rotation, "origin": origin
         }))?
         .value)

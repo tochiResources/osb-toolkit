@@ -3,10 +3,9 @@ import type { Configuration } from '../runtime';
 import type { Layer } from './runtime/storyboard/Layer';
 import type { BakeOptions } from '../models/scene/BakeOptions';
 import type { Beatmap } from '../models/beatmap/Beatmap';
+import type { BeatmapBreak } from '../models/beatmap/BeatmapBreak';
 import type { BooleanOperation } from '../models/curve/BooleanOperation';
 import type { Box2 } from '../models/core/Box2';
-import type { Camera2d } from '../models/scene/Camera2d';
-import type { Camera3d } from '../models/scene/Camera3d';
 import type { Camera3dKind } from '../models/scene/Camera3dKind';
 import type { Camera3dState } from '../models/scene/Camera3dState';
 import type { Channel2d } from '../models/keyframe/Channel2d';
@@ -28,6 +27,7 @@ import type { ExportSettings } from '../models/optimize/ExportSettings';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
 import type { FlattenMode } from '../models/keyframe/FlattenMode';
 import type { GlyphAtlas } from '../models/text/GlyphAtlas';
+import type { HitObject } from '../models/beatmap/HitObject';
 import type { ImageOptions } from '../models/image/ImageOptions';
 import type { Keyframe1 } from '../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../models/keyframe/Keyframe3';
@@ -35,12 +35,14 @@ import type { Keyframe4 } from '../models/keyframe/Keyframe4';
 import type { LoopSample } from '../models/loops/LoopSample';
 import type { Mapset } from '../models/timeline/Mapset';
 import type { Matrix4 } from '../models/core/Matrix4';
-import type { Node2d } from '../models/scene/Node2d';
-import type { Node2dChild } from '../models/scene/Node2dChild';
-import type { Node3d } from '../models/scene/Node3d';
-import type { Node3dChild } from '../models/scene/Node3dChild';
+import type { MeshFace } from '../models/storyboard/MeshFace';
+import type { Node2d } from '../models/storyboard/Node2d';
+import type { Node2dChild } from '../models/storyboard/Node2dChild';
+import type { Node3d } from '../models/storyboard/Node3d';
+import type { Node3dChild } from '../models/storyboard/Node3dChild';
 import type { ObjParseOptions } from '../models/parsing/ObjParseOptions';
-import type { Object3dState } from '../models/scene/Object3dState';
+import type { Object2dState } from '../models/storyboard/Object2dState';
+import type { Object3dState } from '../models/storyboard/Object3dState';
 import type { OptimizeOptions } from '../models/optimize/OptimizeOptions';
 import type { OsbLayer } from '../models/core/OsbLayer';
 import type { OsbLoopType } from '../models/core/OsbLoopType';
@@ -50,6 +52,7 @@ import type { PixelFormat } from '../models/media/PixelFormat';
 import type { ProjectionContext } from '../models/orientation/ProjectionContext';
 import type { Quaternion } from '../models/core/Quaternion';
 import type { RgbaColor } from '../models/color/RgbaColor';
+import type { SampleSet } from '../models/beatmap/SampleSet';
 import type { Scene } from '../models/scene/Scene';
 import type { Scene2d } from '../models/scene/Scene2d';
 import type { Scene3d } from '../models/scene/Scene3d';
@@ -63,12 +66,11 @@ import type { StoryboardCommandKind } from '../models/command/StoryboardCommandK
 import type { TextOptions } from '../models/text/TextOptions';
 import type { TimelineContext } from '../models/timeline/TimelineContext';
 import type { TimelineTree } from '../models/timeline/TimelineTree';
-import type { TransformTimeline3d } from '../models/scene/TransformTimeline3d';
+import type { TransformTimeline3d } from '../models/storyboard/TransformTimeline3d';
 import type { Vector2 } from '../models/core/Vector2';
 import type { Vector3 } from '../models/core/Vector3';
 import type { Vector4 } from '../models/core/Vector4';
 import type { VideoCodec } from '../models/media/VideoCodec';
-import type { World } from '../models/scene/World';
 import type { WorldSpace } from '../models/scene/WorldSpace';
 
 /**
@@ -149,6 +151,132 @@ export function isAtlasOptions(value: unknown): value is AtlasOptions {
 }
 
 /**
+ * A beatmap update request.
+ */
+export interface BeatmapConfigureOptions {
+    /**
+     * The map artist.
+     */
+    artist?: string | null;
+    /**
+     * The audio filename.
+     */
+    audioFilename?: string | null;
+    /**
+     * The map creator.
+     */
+    creator?: string | null;
+    /**
+     * The map title.
+     */
+    title?: string | null;
+    /**
+     * The difficulty name.
+     */
+    version?: string | null;
+}
+
+/** Type guard for {@link BeatmapConfigureOptions}. */
+export function isBeatmapConfigureOptions(value: unknown): value is BeatmapConfigureOptions {
+    return typeof value === 'object' && value !== null && ('artist' in value || 'audioFilename' in value || 'creator' in value || 'title' in value || 'version' in value);
+}
+
+/**
+ * A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
+ */
+export interface BeatmapCreateOptions {
+    /**
+     * Approach rate.
+     */
+    approachRate?: number;
+    /**
+     * The map artist.
+     */
+    artist?: string;
+    /**
+     * The audio filename.
+     */
+    audioFilename?: string;
+    /**
+     * The mapset background filename.
+     */
+    backgroundPath?: string | null;
+    /**
+     * Editor bookmark timestamps.
+     */
+    bookmarks?: number[];
+    /**
+     * Break intervals.
+     */
+    breaks?: BeatmapBreak[];
+    /**
+     * Circle size.
+     */
+    circleSize?: number;
+    /**
+     * Combo colors.
+     */
+    comboColors?: Color4[];
+    /**
+     * The map creator.
+     */
+    creator?: string;
+    /**
+     * The `.osu` format version.
+     */
+    formatVersion?: number;
+    /**
+     * Hit objects.
+     */
+    hitObjects?: HitObject[];
+    /**
+     * HP drain rate.
+     */
+    hpDrainRate?: number;
+    /**
+     * The beatmap id.
+     */
+    id?: number;
+    /**
+     * The ruleset mode.
+     */
+    mode?: number;
+    /**
+     * Overall difficulty.
+     */
+    overallDifficulty?: number;
+    /**
+     * Slider velocity multiplier.
+     */
+    sliderMultiplier?: number;
+    /**
+     * Slider tick rate.
+     */
+    sliderTickRate?: number;
+    /**
+     * Stack leniency.
+     */
+    stackLeniency?: number;
+    /**
+     * Timing points.
+     */
+    timingPoints?: ControlPoint[];
+    /**
+     * The map title.
+     */
+    title?: string;
+    /**
+     * The difficulty name.
+     */
+    version?: string;
+}
+
+/** Type guard for {@link BeatmapCreateOptions}. */
+export function isBeatmapCreateOptions(value: unknown): value is BeatmapCreateOptions {
+    return typeof value === 'object' && value !== null && ('approachRate' in value || 'artist' in value || 'audioFilename' in value || 'backgroundPath' in value || 'bookmarks' in value || 'breaks' in value || 'circleSize' in value || 'comboColors' in value || 'creator' in value || 'formatVersion' in value || 'hitObjects' in value || 'hpDrainRate' in value || 'id' in value || 'mode' in value || 'overallDifficulty' in value || 'sliderMultiplier' in value || 'sliderTickRate' in value || 'stackLeniency' in value || 'timingPoints' in value || 'title' in value || 'version' in value);
+}
+
+/**
  * A request naming a beatmap difficulty.
  */
 export interface BeatmapNameOptions {
@@ -168,10 +296,6 @@ export function isBeatmapNameOptions(value: unknown): value is BeatmapNameOption
  */
 export interface BeatmapTimeOptions {
     /**
-     * The beatmap model whose timing is queried.
-     */
-    beatmap: Beatmap;
-    /**
      * The query time in milliseconds.
      */
     time: number;
@@ -179,22 +303,7 @@ export interface BeatmapTimeOptions {
 
 /** Type guard for {@link BeatmapTimeOptions}. */
 export function isBeatmapTimeOptions(value: unknown): value is BeatmapTimeOptions {
-    return typeof value === 'object' && value !== null && ('beatmap' in value && 'time' in value);
-}
-
-/**
- * A request that carries a beatmap model for property inspection.
- */
-export interface BeatmapValueOptions {
-    /**
-     * The beatmap model.
-     */
-    beatmap: Beatmap;
-}
-
-/** Type guard for {@link BeatmapValueOptions}. */
-export function isBeatmapValueOptions(value: unknown): value is BeatmapValueOptions {
-    return typeof value === 'object' && value !== null && ('beatmap' in value);
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**
@@ -221,13 +330,24 @@ export function isBooleanOptions(value: unknown): value is BooleanOptions {
 }
 
 /**
+ * A 2D camera distance query for DOF/LOD sampling.
+ */
+export interface Camera2dDistanceOptions {
+    /**
+     * The distance in world units.
+     */
+    distance: number;
+}
+
+/** Type guard for {@link Camera2dDistanceOptions}. */
+export function isCamera2dDistanceOptions(value: unknown): value is Camera2dDistanceOptions {
+    return typeof value === 'object' && value !== null && ('distance' in value);
+}
+
+/**
  * A request to sample a 2D camera.
  */
 export interface Camera2dStateOptions {
-    /**
-     * The camera to sample.
-     */
-    camera: Camera2d;
     /**
      * The sample time in milliseconds.
      */
@@ -236,7 +356,22 @@ export interface Camera2dStateOptions {
 
 /** Type guard for {@link Camera2dStateOptions}. */
 export function isCamera2dStateOptions(value: unknown): value is Camera2dStateOptions {
-    return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A 2D camera time request.
+ */
+export interface Camera2dTimeOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Camera2dTimeOptions}. */
+export function isCamera2dTimeOptions(value: unknown): value is Camera2dTimeOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**
@@ -252,6 +387,21 @@ export interface Camera3dCreateOptions {
 /** Type guard for {@link Camera3dCreateOptions}. */
 export function isCamera3dCreateOptions(value: unknown): value is Camera3dCreateOptions {
     return typeof value === 'object' && value !== null && ('kind' in value);
+}
+
+/**
+ * A 3D camera distance query for DOF/LOD sampling.
+ */
+export interface Camera3dDistanceOptions {
+    /**
+     * The distance in world units.
+     */
+    distance: number;
+}
+
+/** Type guard for {@link Camera3dDistanceOptions}. */
+export function isCamera3dDistanceOptions(value: unknown): value is Camera3dDistanceOptions {
+    return typeof value === 'object' && value !== null && ('distance' in value);
 }
 
 /**
@@ -297,10 +447,6 @@ export function isCamera3dOpacityAtOptions(value: unknown): value is Camera3dOpa
  */
 export interface Camera3dStateOptions {
     /**
-     * The camera to sample.
-     */
-    camera: Camera3d;
-    /**
      * The sample time in milliseconds.
      */
     time: number;
@@ -308,7 +454,22 @@ export interface Camera3dStateOptions {
 
 /** Type guard for {@link Camera3dStateOptions}. */
 export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOptions {
-    return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A 3D camera time request.
+ */
+export interface Camera3dTimeOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Camera3dTimeOptions}. */
+export function isCamera3dTimeOptions(value: unknown): value is Camera3dTimeOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**
@@ -1530,18 +1691,81 @@ export function isCommandSplitCommandsOptions(value: unknown): value is CommandS
 }
 
 /**
- * A property query against a control point.
+ * A control-point update request.
  */
-export interface ControlPointValueOptions {
+export interface ControlPointConfigureOptions {
     /**
-     * The control point whose properties are queried.
+     * Whether kiai time is active.
      */
-    controlPoint: ControlPoint;
+    isKiai?: boolean | null;
+    /**
+     * The point's start time in milliseconds.
+     */
+    time?: number | null;
+    /**
+     * The default sample volume.
+     */
+    volume?: number | null;
 }
 
-/** Type guard for {@link ControlPointValueOptions}. */
-export function isControlPointValueOptions(value: unknown): value is ControlPointValueOptions {
-    return typeof value === 'object' && value !== null && ('controlPoint' in value);
+/** Type guard for {@link ControlPointConfigureOptions}. */
+export function isControlPointConfigureOptions(value: unknown): value is ControlPointConfigureOptions {
+    return typeof value === 'object' && value !== null && ('isKiai' in value || 'time' in value || 'volume' in value);
+}
+
+/**
+ * A `ControlPoint` create request.
+ */
+export interface ControlPointCreateOptions {
+    /**
+     * Beat duration in milliseconds.
+     */
+    beatDuration?: number;
+    /**
+     * Beats per measure.
+     */
+    beatPerMeasure?: number;
+    /**
+     * The custom sample-set index.
+     */
+    customSampleSet?: number;
+    /**
+     * The osu! effect flags bitfield.
+     */
+    effectFlags?: number;
+    /**
+     * Whether kiai time is active.
+     */
+    isKiai?: boolean;
+    /**
+     * Whether the first bar line is omitted.
+     */
+    omitFirstBarLine?: boolean;
+    /**
+     * The sample set.
+     */
+    sampleSet?: SampleSet;
+    /**
+     * Slider velocity multiplier.
+     */
+    speedMultiplier?: number;
+    /**
+     * The point's start time in milliseconds.
+     */
+    time?: number;
+    /**
+     * Whether this is a red line.
+     */
+    timingChange?: boolean;
+    /**
+     * The default sample volume.
+     */
+    volume?: number;
+}
+
+/** Type guard for {@link ControlPointCreateOptions}. */
+export function isControlPointCreateOptions(value: unknown): value is ControlPointCreateOptions {
+    return typeof value === 'object' && value !== null && ('beatDuration' in value || 'beatPerMeasure' in value || 'customSampleSet' in value || 'effectFlags' in value || 'isKiai' in value || 'omitFirstBarLine' in value || 'sampleSet' in value || 'speedMultiplier' in value || 'time' in value || 'timingChange' in value || 'volume' in value);
 }
 
 /**
@@ -5610,6 +5834,25 @@ export function isMesh2dCreateOptions(value: unknown): value is Mesh2dCreateOpti
 }
 
 /**
+ * A request to reflect a 2D mesh state across its local axes.
+ */
+export interface Mesh2dRotationFlipOptions {
+    /**
+     * Whether to negate the rotation.
+     */
+    flip?: boolean | null;
+    /**
+     * The state to update.
+     */
+    state: Object2dState;
+}
+
+/** Type guard for {@link Mesh2dRotationFlipOptions}. */
+export function isMesh2dRotationFlipOptions(value: unknown): value is Mesh2dRotationFlipOptions {
+    return typeof value === 'object' && value !== null && ('state' in value);
+}
+
+/**
  * Create a 3D mesh node with optional name, texture, origin and bitmap size.
  */
 export interface Mesh3dCreateOptions {
@@ -5622,6 +5865,25 @@ export interface Mesh3dCreateOptions {
 /** Type guard for {@link Mesh3dCreateOptions}. */
 export function isMesh3dCreateOptions(value: unknown): value is Mesh3dCreateOptions {
     return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
+ * A request to reflect a 3D mesh state across its local axes.
+ */
+export interface Mesh3dRotationFlipOptions {
+    /**
+     * Whether to negate the rotation.
+     */
+    flip?: boolean | null;
+    /**
+     * The state to update.
+     */
+    state: Object3dState;
+}
+
+/** Type guard for {@link Mesh3dRotationFlipOptions}. */
+export function isMesh3dRotationFlipOptions(value: unknown): value is Mesh3dRotationFlipOptions {
+    return typeof value === 'object' && value !== null && ('state' in value);
 }
 
 /**
@@ -5665,6 +5927,103 @@ export function isNode2dAddChildrenOptions(value: unknown): value is Node2dAddCh
 }
 
 /**
+ * A node screen-bounds query.
+ */
+export interface Node2dBoundsOptions {
+    /**
+     * A custom bounds rectangle.
+     */
+    bounds?: Box2 | null;
+    /**
+     * An additional origin offset.
+     */
+    originOffset?: Vector2 | null;
+    /**
+     * The sprite size including depth.
+     */
+    size: Vector3;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Node2dBoundsOptions}. */
+export function isNode2dBoundsOptions(value: unknown): value is Node2dBoundsOptions {
+    return typeof value === 'object' && value !== null && ('size' in value && 'time' in value);
+}
+
+/**
+ * A node command-clear request.
+ */
+export interface Node2dClearOptions {
+    /**
+     * Whether overlapping commands are trimmed.
+     */
+    cleanCut?: boolean | null;
+    /**
+     * The range start in milliseconds.
+     */
+    fromTime?: number | null;
+    /**
+     * The optional command kind to clear.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The range end in milliseconds.
+     */
+    toTime?: number | null;
+}
+
+/** Type guard for {@link Node2dClearOptions}. */
+export function isNode2dClearOptions(value: unknown): value is Node2dClearOptions {
+    return typeof value === 'object' && value !== null && ('cleanCut' in value || 'fromTime' in value || 'kind' in value || 'toTime' in value);
+}
+
+/**
+ * A 2D node command request (also used by scene-embedded nodes).
+ */
+export interface Node2dCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The command's end value payload.
+     */
+    end?: CommandValue | null;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The command kind.
+     */
+    kind?: StoryboardCommandKind;
+    /**
+     * The parameter kind for a parameter command.
+     */
+    parameter?: ParameterType | null;
+    /**
+     * The command's start value payload.
+     */
+    start?: CommandValue | null;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dCommandOptions}. */
+export function isNode2dCommandOptions(value: unknown): value is Node2dCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'kind' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
  * Create an empty 2D group node with an optional name and layer.
  */
 export interface Node2dCreateOptions {
@@ -5684,6 +6043,153 @@ export function isNode2dCreateOptions(value: unknown): value is Node2dCreateOpti
 }
 
 /**
+ * A node loop-group start request.
+ */
+export interface Node2dLoopOptions {
+    /**
+     * The number of iterations.
+     */
+    count?: number;
+    /**
+     * The loop start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dLoopOptions}. */
+export function isNode2dLoopOptions(value: unknown): value is Node2dLoopOptions {
+    return typeof value === 'object' && value !== null && ('count' in value || 'startTime' in value);
+}
+
+/**
+ * A node name update request.
+ */
+export interface Node2dNameOptions {
+    /**
+     * The new display name.
+     */
+    name?: string;
+}
+
+/** Type guard for {@link Node2dNameOptions}. */
+export function isNode2dNameOptions(value: unknown): value is Node2dNameOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
+ * An orientation command request for a 2D node using quaternion interpolation.
+ */
+export interface Node2dOrientationOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending orientation quaternion.
+     */
+    end?: Vector4;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The axes locked during quaternion interpolation.
+     */
+    lockedAxes?: ChannelAxis[];
+    /**
+     * The starting orientation quaternion.
+     */
+    start?: Vector4;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dOrientationOptions}. */
+export function isNode2dOrientationOptions(value: unknown): value is Node2dOrientationOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'lockedAxes' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * A parameter command request for a 2D node.
+ */
+export interface Node2dParameterCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending scalar amount.
+     */
+    end?: number;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The parameter kind.
+     */
+    parameter?: ParameterType | null;
+    /**
+     * The starting scalar amount.
+     */
+    start?: number;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dParameterCommandOptions}. */
+export function isNode2dParameterCommandOptions(value: unknown): value is Node2dParameterCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * A scalar command request for a 2D node.
+ */
+export interface Node2dScalarCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending scalar value.
+     */
+    end?: number;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The starting scalar value.
+     */
+    start?: number;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dScalarCommandOptions}. */
+export function isNode2dScalarCommandOptions(value: unknown): value is Node2dScalarCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
  * Return the 2D node subtree's keyframed time span.
  */
 export interface Node2dTimeRangeOptions {
@@ -5696,6 +6202,68 @@ export interface Node2dTimeRangeOptions {
 /** Type guard for {@link Node2dTimeRangeOptions}. */
 export function isNode2dTimeRangeOptions(value: unknown): value is Node2dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('node' in value);
+}
+
+/**
+ * A node trigger-group start request.
+ */
+export interface Node2dTriggerOptions {
+    /**
+     * The trigger end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The trigger group index.
+     */
+    group?: number;
+    /**
+     * The trigger name.
+     */
+    name?: string;
+    /**
+     * The trigger start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dTriggerOptions}. */
+export function isNode2dTriggerOptions(value: unknown): value is Node2dTriggerOptions {
+    return typeof value === 'object' && value !== null && ('endTime' in value || 'group' in value || 'name' in value || 'startTime' in value);
+}
+
+/**
+ * A vector command request for a 2D node.
+ */
+export interface Node2dVectorCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending vector value.
+     */
+    end?: Vector2;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The starting vector value.
+     */
+    start?: Vector2;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node2dVectorCommandOptions}. */
+export function isNode2dVectorCommandOptions(value: unknown): value is Node2dVectorCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
 }
 
 /**
@@ -5739,6 +6307,103 @@ export function isNode3dAddChildrenOptions(value: unknown): value is Node3dAddCh
 }
 
 /**
+ * A node screen-bounds query in 3D.
+ */
+export interface Node3dBoundsOptions {
+    /**
+     * A custom bounds rectangle.
+     */
+    bounds?: Box2 | null;
+    /**
+     * An additional origin offset.
+     */
+    originOffset?: Vector2 | null;
+    /**
+     * The sprite size including depth.
+     */
+    size: Vector3;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Node3dBoundsOptions}. */
+export function isNode3dBoundsOptions(value: unknown): value is Node3dBoundsOptions {
+    return typeof value === 'object' && value !== null && ('size' in value && 'time' in value);
+}
+
+/**
+ * A 3D node command-clear request.
+ */
+export interface Node3dClearOptions {
+    /**
+     * Whether overlapping commands are trimmed.
+     */
+    cleanCut?: boolean | null;
+    /**
+     * The range start in milliseconds.
+     */
+    fromTime?: number | null;
+    /**
+     * The optional command kind to clear.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The range end in milliseconds.
+     */
+    toTime?: number | null;
+}
+
+/** Type guard for {@link Node3dClearOptions}. */
+export function isNode3dClearOptions(value: unknown): value is Node3dClearOptions {
+    return typeof value === 'object' && value !== null && ('cleanCut' in value || 'fromTime' in value || 'kind' in value || 'toTime' in value);
+}
+
+/**
+ * A 3D node command request.
+ */
+export interface Node3dCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The command's end value payload.
+     */
+    end?: CommandValue | null;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The command kind.
+     */
+    kind?: StoryboardCommandKind;
+    /**
+     * The parameter kind for a parameter command.
+     */
+    parameter?: ParameterType | null;
+    /**
+     * The command's start value payload.
+     */
+    start?: CommandValue | null;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dCommandOptions}. */
+export function isNode3dCommandOptions(value: unknown): value is Node3dCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'kind' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
  * A `Node3d.create` request: an empty group node.
  */
 export interface Node3dCreateOptions {
@@ -5758,6 +6423,153 @@ export function isNode3dCreateOptions(value: unknown): value is Node3dCreateOpti
 }
 
 /**
+ * A 3D node loop-group start request.
+ */
+export interface Node3dLoopOptions {
+    /**
+     * The number of iterations.
+     */
+    count?: number;
+    /**
+     * The loop start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dLoopOptions}. */
+export function isNode3dLoopOptions(value: unknown): value is Node3dLoopOptions {
+    return typeof value === 'object' && value !== null && ('count' in value || 'startTime' in value);
+}
+
+/**
+ * A 3D node name update request.
+ */
+export interface Node3dNameOptions {
+    /**
+     * The new display name.
+     */
+    name?: string;
+}
+
+/** Type guard for {@link Node3dNameOptions}. */
+export function isNode3dNameOptions(value: unknown): value is Node3dNameOptions {
+    return typeof value === 'object' && value !== null && ('name' in value);
+}
+
+/**
+ * An orientation command request for a 3D node using quaternion interpolation.
+ */
+export interface Node3dOrientationOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending orientation quaternion.
+     */
+    end?: Vector4;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The axes locked during quaternion interpolation.
+     */
+    lockedAxes?: ChannelAxis[];
+    /**
+     * The starting orientation quaternion.
+     */
+    start?: Vector4;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dOrientationOptions}. */
+export function isNode3dOrientationOptions(value: unknown): value is Node3dOrientationOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'lockedAxes' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * A parameter command request for a 3D node.
+ */
+export interface Node3dParameterCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending scalar amount.
+     */
+    end?: number;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The parameter kind.
+     */
+    parameter?: ParameterType | null;
+    /**
+     * The starting scalar amount.
+     */
+    start?: number;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dParameterCommandOptions}. */
+export function isNode3dParameterCommandOptions(value: unknown): value is Node3dParameterCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'parameter' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * A scalar command request for a 3D node.
+ */
+export interface Node3dScalarCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending scalar value.
+     */
+    end?: number;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The starting scalar value.
+     */
+    start?: number;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dScalarCommandOptions}. */
+export function isNode3dScalarCommandOptions(value: unknown): value is Node3dScalarCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
  * Return the 3D node subtree's keyframed time span.
  */
 export interface Node3dTimeRangeOptions {
@@ -5773,13 +6585,366 @@ export function isNode3dTimeRangeOptions(value: unknown): value is Node3dTimeRan
 }
 
 /**
+ * A 3D node trigger-group start request.
+ */
+export interface Node3dTriggerOptions {
+    /**
+     * The trigger end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The trigger group index.
+     */
+    group?: number;
+    /**
+     * The trigger name.
+     */
+    name?: string;
+    /**
+     * The trigger start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dTriggerOptions}. */
+export function isNode3dTriggerOptions(value: unknown): value is Node3dTriggerOptions {
+    return typeof value === 'object' && value !== null && ('endTime' in value || 'group' in value || 'name' in value || 'startTime' in value);
+}
+
+/**
+ * A vector command request for a 3D node.
+ */
+export interface Node3dVectorCommandOptions {
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The ending vector value.
+     */
+    end?: Vector3;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The starting vector value.
+     */
+    start?: Vector3;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Node3dVectorCommandOptions}. */
+export function isNode3dVectorCommandOptions(value: unknown): value is Node3dVectorCommandOptions {
+    return typeof value === 'object' && value !== null && ('cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Append a child to a 2D object.
+ */
+export interface Object2dAddChildOptions {
+    /**
+     * The child node, storyboard sprite or storyboard layer/group to append.
+     */
+    child: Node2dChild;
+}
+
+/** Type guard for {@link Object2dAddChildOptions}. */
+export function isObject2dAddChildOptions(value: unknown): value is Object2dAddChildOptions {
+    return typeof value === 'object' && value !== null && ('child' in value);
+}
+
+/**
+ * Append several children to a 2D object.
+ */
+export interface Object2dAddChildrenOptions {
+    /**
+     * The child nodes, storyboard sprites and storyboard layers/groups to append.
+     */
+    children: Node2dChild[];
+}
+
+/** Type guard for {@link Object2dAddChildrenOptions}. */
+export function isObject2dAddChildrenOptions(value: unknown): value is Object2dAddChildrenOptions {
+    return typeof value === 'object' && value !== null && ('children' in value);
+}
+
+/**
+ * An additive-blend mutation request for a 2D sprite.
+ */
+export interface Object2dAdditiveOptions {
+    /**
+     * Whether additive blending is enabled.
+     */
+    additive?: boolean | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Object2dAdditiveOptions}. */
+export function isObject2dAdditiveOptions(value: unknown): value is Object2dAdditiveOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'easing' in value || 'endTime' in value || 'startTime' in value);
+}
+
+/**
+ * A 2D object color mutation request.
+ */
+export interface Object2dColorOptions {
+    /**
+     * A constant color value.
+     */
+    color?: Color4 | null;
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The color at the end.
+     */
+    end?: Color4 | null;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The color at the start.
+     */
+    start?: Color4 | null;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Object2dColorOptions}. */
+export function isObject2dColorOptions(value: unknown): value is Object2dColorOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Update a 2D object's initial state and flags.
+ */
+export interface Object2dConfigureOptions {
+    /**
+     * Whether the sprite starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The initial anchor offset.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * The line end channel.
+     */
+    end?: Channel2d | null;
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The mesh faces.
+     */
+    faces?: MeshFace[];
+    /**
+     * Whether the object starts horizontally flipped.
+     */
+    flipH?: boolean | null;
+    /**
+     * Whether the object starts vertically flipped.
+     */
+    flipV?: boolean | null;
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * Material name to sprite path.
+     */
+    materials?: unknown;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The sprite anchor origin.
+     */
+    origin?: OsbOrigin | null;
+    /**
+     * The triangle point channels.
+     */
+    points?: Channel2d[];
+    /**
+     * The initial position.
+     */
+    position?: Vector2 | null;
+    /**
+     * The initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector2 | null;
+    /**
+     * The line start channel.
+     */
+    start?: Channel2d | null;
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The line thickness channel.
+     */
+    thickness?: Channel2d | null;
+    /**
+     * The mesh vertices.
+     */
+    vertices?: Vector2[];
+}
+
+/** Type guard for {@link Object2dConfigureOptions}. */
+export function isObject2dConfigureOptions(value: unknown): value is Object2dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'faces' in value || 'flipH' in value || 'flipV' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'opacity' in value || 'origin' in value || 'points' in value || 'position' in value || 'rotation' in value || 'scale' in value || 'start' in value || 'texturePath' in value || 'thickness' in value || 'vertices' in value);
+}
+
+/**
+ * A 2D object exclusion mutation request.
+ */
+export interface Object2dExcludeOptions {
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude: boolean;
+}
+
+/** Type guard for {@link Object2dExcludeOptions}. */
+export function isObject2dExcludeOptions(value: unknown): value is Object2dExcludeOptions {
+    return typeof value === 'object' && value !== null && ('exclude' in value);
+}
+
+/**
+ * A 2D object fade-opacity mutation request.
+ */
+export interface Object2dFadeOptions {
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The opacity at the end.
+     */
+    end?: number | null;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * A constant opacity value.
+     */
+    opacity?: number | null;
+    /**
+     * The opacity at the start.
+     */
+    start?: number | null;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Object2dFadeOptions}. */
+export function isObject2dFadeOptions(value: unknown): value is Object2dFadeOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'opacity' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Remove a child from a 2D object by index.
+ */
+export interface Object2dRemoveChildOptions {
+    /**
+     * The zero-based child index.
+     */
+    index: number;
+}
+
+/** Type guard for {@link Object2dRemoveChildOptions}. */
+export function isObject2dRemoveChildOptions(value: unknown): value is Object2dRemoveChildOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Remove several children from a 2D object by index.
+ */
+export interface Object2dRemoveChildrenOptions {
+    /**
+     * The zero-based child indexes.
+     */
+    indexes: number[];
+}
+
+/** Type guard for {@link Object2dRemoveChildrenOptions}. */
+export function isObject2dRemoveChildrenOptions(value: unknown): value is Object2dRemoveChildrenOptions {
+    return typeof value === 'object' && value !== null && ('indexes' in value);
+}
+
+/**
  * A request to sample a 2D node.
  */
 export interface Object2dStateOptions {
-    /**
-     * The node to sample.
-     */
-    node: Node2d;
     /**
      * The sample time in milliseconds.
      */
@@ -5788,7 +6953,348 @@ export interface Object2dStateOptions {
 
 /** Type guard for {@link Object2dStateOptions}. */
 export function isObject2dStateOptions(value: unknown): value is Object2dStateOptions {
-    return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * An active-state query for a 2D object.
+ */
+export interface Object2dTimeOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Object2dTimeOptions}. */
+export function isObject2dTimeOptions(value: unknown): value is Object2dTimeOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A `.osb` write request for a 2D object.
+ */
+export interface Object2dWriteOsbOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    exportSettings?: ExportSettings | null;
+}
+
+/** Type guard for {@link Object2dWriteOsbOptions}. */
+export function isObject2dWriteOsbOptions(value: unknown): value is Object2dWriteOsbOptions {
+    return typeof value === 'object' && value !== null && ('exportSettings' in value);
+}
+
+/**
+ * Append a child to a 3D object.
+ */
+export interface Object3dAddChildOptions {
+    /**
+     * The child node, storyboard sprite or storyboard layer/group to append.
+     */
+    child: Node3dChild;
+}
+
+/** Type guard for {@link Object3dAddChildOptions}. */
+export function isObject3dAddChildOptions(value: unknown): value is Object3dAddChildOptions {
+    return typeof value === 'object' && value !== null && ('child' in value);
+}
+
+/**
+ * Append several children to a 3D object.
+ */
+export interface Object3dAddChildrenOptions {
+    /**
+     * The child nodes, storyboard sprites and storyboard layers/groups to append.
+     */
+    children: Node3dChild[];
+}
+
+/** Type guard for {@link Object3dAddChildrenOptions}. */
+export function isObject3dAddChildrenOptions(value: unknown): value is Object3dAddChildrenOptions {
+    return typeof value === 'object' && value !== null && ('children' in value);
+}
+
+/**
+ * An additive-blend mutation request for a 3D sprite.
+ */
+export interface Object3dAdditiveOptions {
+    /**
+     * Whether additive blending is enabled.
+     */
+    additive?: boolean | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Object3dAdditiveOptions}. */
+export function isObject3dAdditiveOptions(value: unknown): value is Object3dAdditiveOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'easing' in value || 'endTime' in value || 'startTime' in value);
+}
+
+/**
+ * A 3D object color mutation request.
+ */
+export interface Object3dColorOptions {
+    /**
+     * A constant color value.
+     */
+    color?: Color4 | null;
+    /**
+     * An optional cubic-bezier easing.
+     */
+    cubicBezier?: CubicBezierEasing | null;
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The color at the end.
+     */
+    end?: Color4 | null;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * The color at the start.
+     */
+    start?: Color4 | null;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Object3dColorOptions}. */
+export function isObject3dColorOptions(value: unknown): value is Object3dColorOptions {
+    return typeof value === 'object' && value !== null && ('color' in value || 'cubicBezier' in value || 'easing' in value || 'end' in value || 'endTime' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Update a 3D object's initial state and flags.
+ */
+export interface Object3dConfigureOptions {
+    /**
+     * Whether the object starts additive.
+     */
+    additive?: boolean | null;
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * The initial tint color.
+     */
+    color?: Color4 | null;
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * The object dimensions.
+     */
+    dimensions?: Vector3 | null;
+    /**
+     * Whether depth-of-field processing is disabled.
+     */
+    dofDisabled?: boolean | null;
+    /**
+     * The active depth-of-field level.
+     */
+    dofLevel?: number | null;
+    /**
+     * The line end keyframes.
+     */
+    end?: Keyframe3[];
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The mesh faces.
+     */
+    faces?: MeshFace[];
+    /**
+     * The osu! layer assignment.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * Whether level-of-detail processing is disabled.
+     */
+    lodDisabled?: boolean | null;
+    /**
+     * The active level-of-detail level.
+     */
+    lodLevel?: number | null;
+    /**
+     * Material name to sprite path.
+     */
+    materials?: unknown;
+    /**
+     * A label for debugging.
+     */
+    name?: string | null;
+    /**
+     * The initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The orientation quaternion.
+     */
+    orientation?: Vector4 | null;
+    /**
+     * The sprite anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * The local pivot.
+     */
+    pivot?: Vector3 | null;
+    /**
+     * The triangle point channels.
+     */
+    points?: Keyframe3[][];
+    /**
+     * The initial position.
+     */
+    position?: Vector3 | null;
+    /**
+     * The initial rotation.
+     */
+    rotation?: Vector3 | null;
+    /**
+     * The independent X rotation.
+     */
+    rotationX?: number | null;
+    /**
+     * The independent Y rotation.
+     */
+    rotationY?: number | null;
+    /**
+     * The independent Z rotation.
+     */
+    rotationZ?: number | null;
+    /**
+     * The initial scale.
+     */
+    scale?: Vector3 | null;
+    /**
+     * The line start keyframes.
+     */
+    start?: Keyframe3[];
+    /**
+     * The texture path.
+     */
+    texturePath?: string | null;
+    /**
+     * The line thickness keyframes.
+     */
+    thickness?: Keyframe1[];
+    /**
+     * The mesh vertices.
+     */
+    vertices?: Vector3[];
+    /**
+     * The painter's-algorithm depth.
+     */
+    zDepth?: number | null;
+}
+
+/** Type guard for {@link Object3dConfigureOptions}. */
+export function isObject3dConfigureOptions(value: unknown): value is Object3dConfigureOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'bitmapSize' in value || 'color' in value || 'commandSplitThreshold' in value || 'dimensions' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'start' in value || 'texturePath' in value || 'thickness' in value || 'vertices' in value || 'zDepth' in value);
+}
+
+/**
+ * A 3D object exclusion mutation request.
+ */
+export interface Object3dExcludeOptions {
+    /**
+     * Whether the object is excluded from output.
+     */
+    exclude: boolean;
+}
+
+/** Type guard for {@link Object3dExcludeOptions}. */
+export function isObject3dExcludeOptions(value: unknown): value is Object3dExcludeOptions {
+    return typeof value === 'object' && value !== null && ('exclude' in value);
+}
+
+/**
+ * A 3D object fade-opacity mutation request.
+ */
+export interface Object3dFadeOptions {
+    /**
+     * The easing function.
+     */
+    easing?: Easing;
+    /**
+     * The opacity at the end.
+     */
+    end?: number | null;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime?: number;
+    /**
+     * A constant opacity value.
+     */
+    opacity?: number | null;
+    /**
+     * The opacity at the start.
+     */
+    start?: number | null;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime?: number;
+}
+
+/** Type guard for {@link Object3dFadeOptions}. */
+export function isObject3dFadeOptions(value: unknown): value is Object3dFadeOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value || 'end' in value || 'endTime' in value || 'opacity' in value || 'start' in value || 'startTime' in value);
+}
+
+/**
+ * Remove a child from a 3D object by index.
+ */
+export interface Object3dRemoveChildOptions {
+    /**
+     * The zero-based child index.
+     */
+    index: number;
+}
+
+/** Type guard for {@link Object3dRemoveChildOptions}. */
+export function isObject3dRemoveChildOptions(value: unknown): value is Object3dRemoveChildOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Remove several children from a 3D object by index.
+ */
+export interface Object3dRemoveChildrenOptions {
+    /**
+     * The zero-based child indexes.
+     */
+    indexes: number[];
+}
+
+/** Type guard for {@link Object3dRemoveChildrenOptions}. */
+export function isObject3dRemoveChildrenOptions(value: unknown): value is Object3dRemoveChildrenOptions {
+    return typeof value === 'object' && value !== null && ('indexes' in value);
 }
 
 /**
@@ -5815,10 +7321,6 @@ export function isObject3dRotationFlipOptions(value: unknown): value is Object3d
  */
 export interface Object3dStateOptions {
     /**
-     * The node to sample.
-     */
-    node: Node3d;
-    /**
      * The sample time in milliseconds.
      */
     time: number;
@@ -5826,7 +7328,37 @@ export interface Object3dStateOptions {
 
 /** Type guard for {@link Object3dStateOptions}. */
 export function isObject3dStateOptions(value: unknown): value is Object3dStateOptions {
-    return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * An active-state query for a 3D object.
+ */
+export interface Object3dTimeOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Object3dTimeOptions}. */
+export function isObject3dTimeOptions(value: unknown): value is Object3dTimeOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
+ * A `.osb` write request for a 3D object.
+ */
+export interface Object3dWriteOsbOptions {
+    /**
+     * Optional writer/export settings.
+     */
+    exportSettings?: ExportSettings | null;
+}
+
+/** Type guard for {@link Object3dWriteOsbOptions}. */
+export function isObject3dWriteOsbOptions(value: unknown): value is Object3dWriteOsbOptions {
+    return typeof value === 'object' && value !== null && ('exportSettings' in value);
 }
 
 /**
@@ -6052,6 +7584,25 @@ export function isOszImportOptions(value: unknown): value is OszImportOptions {
 }
 
 /**
+ * A request for the current object's parent in a tree.
+ */
+export interface ParentOptions {
+    /**
+     * The root scene, when resolving a scene child parent.
+     */
+    scene?: Scene2d | null;
+    /**
+     * The root 3D scene, when resolving a scene child parent.
+     */
+    scene3d?: Scene3d | null;
+}
+
+/** Type guard for {@link ParentOptions}. */
+export function isParentOptions(value: unknown): value is ParentOptions {
+    return typeof value === 'object' && value !== null && ('scene' in value || 'scene3d' in value);
+}
+
+/**
  * A binary STL/GLB parsing request.
  */
 export interface ParseBytesOptions {
@@ -6193,6 +7744,25 @@ export function isRenderShapesOptions(value: unknown): value is RenderShapesOpti
 }
 
 /**
+ * A generic object lookup request against a scene or the generator runtime.
+ */
+export interface RuntimeObjectLookupOptions {
+    /**
+     * The object index to look up.
+     */
+    index?: number | null;
+    /**
+     * The object name to look up.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link RuntimeObjectLookupOptions}. */
+export function isRuntimeObjectLookupOptions(value: unknown): value is RuntimeObjectLookupOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
+}
+
+/**
  * Set a sample's excluded flag.
  */
 export interface SampleExcludeOptions {
@@ -6266,10 +7836,6 @@ export function isScene2dAddChildrenOptions(value: unknown): value is Scene2dAdd
  */
 export interface Scene2dAddTimelineOptions {
     /**
-     * The scene to update.
-     */
-    scene: Scene2d;
-    /**
      * The timeline to add.
      */
     timeline: TimelineContext;
@@ -6277,7 +7843,7 @@ export interface Scene2dAddTimelineOptions {
 
 /** Type guard for {@link Scene2dAddTimelineOptions}. */
 export function isScene2dAddTimelineOptions(value: unknown): value is Scene2dAddTimelineOptions {
-    return typeof value === 'object' && value !== null && ('scene' in value && 'timeline' in value);
+    return typeof value === 'object' && value !== null && ('timeline' in value);
 }
 
 /**
@@ -6312,6 +7878,21 @@ export interface Scene2dGenerateOptions {
 /** Type guard for {@link Scene2dGenerateOptions}. */
 export function isScene2dGenerateOptions(value: unknown): value is Scene2dGenerateOptions {
     return typeof value === 'object' && value !== null && ('input' in value);
+}
+
+/**
+ * A 2D scene sampling request.
+ */
+export interface Scene2dStateOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Scene2dStateOptions}. */
+export function isScene2dStateOptions(value: unknown): value is Scene2dStateOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**
@@ -6373,10 +7954,6 @@ export function isScene3dAddChildrenOptions(value: unknown): value is Scene3dAdd
  */
 export interface Scene3dAddTimelineOptions {
     /**
-     * The scene to update.
-     */
-    scene: Scene3d;
-    /**
      * The timeline to add.
      */
     timeline: TimelineContext;
@@ -6384,7 +7961,7 @@ export interface Scene3dAddTimelineOptions {
 
 /** Type guard for {@link Scene3dAddTimelineOptions}. */
 export function isScene3dAddTimelineOptions(value: unknown): value is Scene3dAddTimelineOptions {
-    return typeof value === 'object' && value !== null && ('scene' in value && 'timeline' in value);
+    return typeof value === 'object' && value !== null && ('timeline' in value);
 }
 
 /**
@@ -6403,6 +7980,21 @@ export function isScene3dGenerateOptions(value: unknown): value is Scene3dGenera
 }
 
 /**
+ * A 3D scene sampling request.
+ */
+export interface Scene3dStateOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link Scene3dStateOptions}. */
+export function isScene3dStateOptions(value: unknown): value is Scene3dStateOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
+}
+
+/**
  * A `Scene3d.timeRange` request: read a scene's keyframed span.
  */
 export interface Scene3dTimeRangeOptions {
@@ -6415,6 +8007,67 @@ export interface Scene3dTimeRangeOptions {
 /** Type guard for {@link Scene3dTimeRangeOptions}. */
 export function isScene3dTimeRangeOptions(value: unknown): value is Scene3dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('scene' in value);
+}
+
+/**
+ * A 3D scene camera factory request.
+ */
+export interface SceneCamera3dCreateOptions {
+    /**
+     * An optional camera selection index.
+     */
+    index?: number | null;
+    /**
+     * The 3D projection kind.
+     */
+    kind?: Camera3dKind | null;
+    /**
+     * An optional camera name.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link SceneCamera3dCreateOptions}. */
+export function isSceneCamera3dCreateOptions(value: unknown): value is SceneCamera3dCreateOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'kind' in value || 'name' in value);
+}
+
+/**
+ * A 2D scene camera factory request.
+ */
+export interface SceneCameraCreateOptions {
+    /**
+     * An optional camera selection index.
+     */
+    index?: number | null;
+    /**
+     * An optional camera name.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link SceneCameraCreateOptions}. */
+export function isSceneCameraCreateOptions(value: unknown): value is SceneCameraCreateOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
+}
+
+/**
+ * A scene camera lookup request.
+ */
+export interface SceneCameraLookupOptions {
+    /**
+     * The camera index to look up.
+     */
+    index?: number | null;
+    /**
+     * The camera name to look up.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link SceneCameraLookupOptions}. */
+export function isSceneCameraLookupOptions(value: unknown): value is SceneCameraLookupOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
 }
 
 /**
@@ -6452,6 +8105,33 @@ export function isSceneGenerateOptions(value: unknown): value is SceneGenerateOp
 }
 
 /**
+ * A scene object factory request with a target scene.
+ */
+export interface SceneTargetOptions {
+    /**
+     * An optional layer.
+     */
+    layer?: OsbLayer | null;
+    /**
+     * An optional object name.
+     */
+    name?: string | null;
+    /**
+     * The target scene.
+     */
+    scene?: Scene2d | null;
+    /**
+     * The target 3D scene.
+     */
+    scene3d?: Scene3d | null;
+}
+
+/** Type guard for {@link SceneTargetOptions}. */
+export function isSceneTargetOptions(value: unknown): value is SceneTargetOptions {
+    return typeof value === 'object' && value !== null && ('layer' in value || 'name' in value || 'scene' in value || 'scene3d' in value);
+}
+
+/**
  * A Douglas-Peucker simplification request.
  */
 export interface SimplifyOptions {
@@ -6479,6 +8159,18 @@ export interface Sprite2dCreateOptions {
      */
     additive?: boolean | null;
     /**
+     * Optional animation frame delay in milliseconds.
+     */
+    frameDelay?: number | null;
+    /**
+     * Optional animation frame count.
+     */
+    frames?: number | null;
+    /**
+     * Optional animation loop mode.
+     */
+    loopType?: OsbLoopType | null;
+    /**
      * An optional sprite node name for generator lookups.
      */
     name?: string | null;
@@ -6505,6 +8197,18 @@ export interface Sprite3dCreateOptions {
      * Whether the sprite composites additively.
      */
     additive?: boolean | null;
+    /**
+     * Optional animation frame delay in milliseconds.
+     */
+    frameDelay?: number | null;
+    /**
+     * Optional animation frame count.
+     */
+    frames?: number | null;
+    /**
+     * Optional animation loop mode.
+     */
+    loopType?: OsbLoopType | null;
     /**
      * An optional sprite node name for generator lookups.
      */
@@ -7429,10 +9133,6 @@ export function isTimelineTimeRangeOptions(value: unknown): value is TimelineTim
  */
 export interface TimingTickOptions {
     /**
-     * The beatmap model.
-     */
-    beatmap: Beatmap;
-    /**
      * The range end time in milliseconds.
      */
     endTime: number;
@@ -7448,7 +9148,7 @@ export interface TimingTickOptions {
 
 /** Type guard for {@link TimingTickOptions}. */
 export function isTimingTickOptions(value: unknown): value is TimingTickOptions {
-    return typeof value === 'object' && value !== null && ('beatmap' in value && 'endTime' in value && 'snapDivisor' in value && 'startTime' in value);
+    return typeof value === 'object' && value !== null && ('endTime' in value && 'snapDivisor' in value && 'startTime' in value);
 }
 
 /**
@@ -7536,15 +9236,11 @@ export interface WorldAddCameraOptions {
      * The camera to add.
      */
     camera: SceneCameraValue;
-    /**
-     * The world to update.
-     */
-    world: World;
 }
 
 /** Type guard for {@link WorldAddCameraOptions}. */
 export function isWorldAddCameraOptions(value: unknown): value is WorldAddCameraOptions {
-    return typeof value === 'object' && value !== null && ('camera' in value && 'world' in value);
+    return typeof value === 'object' && value !== null && ('camera' in value);
 }
 
 /**
@@ -7555,15 +9251,11 @@ export interface WorldAddSceneOptions {
      * The scene to add.
      */
     scene: Scene;
-    /**
-     * The world to update.
-     */
-    world: World;
 }
 
 /** Type guard for {@link WorldAddSceneOptions}. */
 export function isWorldAddSceneOptions(value: unknown): value is WorldAddSceneOptions {
-    return typeof value === 'object' && value !== null && ('scene' in value && 'world' in value);
+    return typeof value === 'object' && value !== null && ('scene' in value);
 }
 
 /**
@@ -7574,15 +9266,11 @@ export interface WorldAddTimelineOptions {
      * The timeline to add.
      */
     timeline: TimelineContext;
-    /**
-     * The world to update.
-     */
-    world: World;
 }
 
 /** Type guard for {@link WorldAddTimelineOptions}. */
 export function isWorldAddTimelineOptions(value: unknown): value is WorldAddTimelineOptions {
-    return typeof value === 'object' && value !== null && ('timeline' in value && 'world' in value);
+    return typeof value === 'object' && value !== null && ('timeline' in value);
 }
 
 /**
@@ -7610,6 +9298,10 @@ export interface WorldCreateOptions {
      */
     opacity?: Keyframe1[];
     /**
+     * World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     */
+    orientation?: Keyframe4[];
+    /**
      * World-root pivot keyframes applied to elements in the world.
      */
     pivot?: Keyframe3[];
@@ -7621,10 +9313,6 @@ export interface WorldCreateOptions {
      * World-root Euler rotation keyframes in radians applied to elements in the world.
      */
     rotation?: Keyframe3[];
-    /**
-     * World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     */
-    rotationQuaternion?: Keyframe4[];
     /**
      * World-root X-axis rotation keyframes applied to elements in the world.
      */
@@ -7657,7 +9345,7 @@ export interface WorldCreateOptions {
 
 /** Type guard for {@link WorldCreateOptions}. */
 export function isWorldCreateOptions(value: unknown): value is WorldCreateOptions {
-    return typeof value === 'object' && value !== null && ('children' in value || 'color' in value || 'kind' in value || 'name' in value || 'opacity' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationQuaternion' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'space' in value || 'timeline' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('children' in value || 'color' in value || 'kind' in value || 'name' in value || 'opacity' in value || 'orientation' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'space' in value || 'timeline' in value || 'zDepth' in value);
 }
 
 /**
@@ -7668,15 +9356,11 @@ export interface WorldDistanceOptions {
      * The distance in world units.
      */
     distance: number;
-    /**
-     * The world to inspect.
-     */
-    world: World;
 }
 
 /** Type guard for {@link WorldDistanceOptions}. */
 export function isWorldDistanceOptions(value: unknown): value is WorldDistanceOptions {
-    return typeof value === 'object' && value !== null && ('distance' in value && 'world' in value);
+    return typeof value === 'object' && value !== null && ('distance' in value);
 }
 
 /**
@@ -7687,30 +9371,11 @@ export interface WorldGenerateOptions {
      * The bake options.
      */
     options?: BakeOptions;
-    /**
-     * The world to bake.
-     */
-    world: World;
 }
 
 /** Type guard for {@link WorldGenerateOptions}. */
 export function isWorldGenerateOptions(value: unknown): value is WorldGenerateOptions {
-    return typeof value === 'object' && value !== null && ('world' in value);
-}
-
-/**
- * A world inspection request.
- */
-export interface WorldOptions {
-    /**
-     * The world to inspect.
-     */
-    world: World;
-}
-
-/** Type guard for {@link WorldOptions}. */
-export function isWorldOptions(value: unknown): value is WorldOptions {
-    return typeof value === 'object' && value !== null && ('world' in value);
+    return typeof value === 'object' && value !== null && ('options' in value);
 }
 
 /**
@@ -7721,15 +9386,11 @@ export interface WorldTimeOptions {
      * The query time in milliseconds (any time when omitted).
      */
     time?: number | null;
-    /**
-     * The world to inspect.
-     */
-    world: World;
 }
 
 /** Type guard for {@link WorldTimeOptions}. */
 export function isWorldTimeOptions(value: unknown): value is WorldTimeOptions {
-    return typeof value === 'object' && value !== null && ('world' in value);
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**

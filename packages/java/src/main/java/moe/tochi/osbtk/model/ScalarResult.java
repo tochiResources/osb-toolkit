@@ -168,7 +168,7 @@ public class ScalarResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ScalarResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ScalarResult.class) {
          return null; // this class only serializes 'ScalarResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

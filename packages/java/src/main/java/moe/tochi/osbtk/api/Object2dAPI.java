@@ -27,11 +27,29 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.Node2d;
-import moe.tochi.osbtk.model.Node2dAddChildRequest;
-import moe.tochi.osbtk.model.Node2dAddChildrenRequest;
+import moe.tochi.osbtk.model.BoolResult;
+import moe.tochi.osbtk.model.ColorResult;
+import moe.tochi.osbtk.model.Object2d;
+import moe.tochi.osbtk.model.Object2dAddChildRequest;
+import moe.tochi.osbtk.model.Object2dAddChildrenRequest;
+import moe.tochi.osbtk.model.Object2dColorRequest;
+import moe.tochi.osbtk.model.Object2dConfigureRequest;
+import moe.tochi.osbtk.model.Object2dExcludeRequest;
+import moe.tochi.osbtk.model.Object2dFadeRequest;
+import moe.tochi.osbtk.model.Object2dInfo;
+import moe.tochi.osbtk.model.Object2dRemoveChildRequest;
+import moe.tochi.osbtk.model.Object2dRemoveChildrenRequest;
+import moe.tochi.osbtk.model.Object2dRequest;
 import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.Object2dStateRequest;
+import moe.tochi.osbtk.model.Object2dTimeRangeRequest;
+import moe.tochi.osbtk.model.Object2dTimeRequest;
+import moe.tochi.osbtk.model.OkResult;
+import moe.tochi.osbtk.model.OptionalObject2dResult;
+import moe.tochi.osbtk.model.ParentRequest;
+import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.TimeRangeResult;
+import moe.tochi.osbtk.model.Vector2Result;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -78,7 +96,7 @@ public class Object2dAPI {
 
     /**
      * Build call for addChild
-     * @param node2dAddChildRequest  (required)
+     * @param object2dAddChildRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -86,10 +104,10 @@ public class Object2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildCall(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call addChildCall(@javax.annotation.Nonnull Object2dAddChildRequest object2dAddChildRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -103,10 +121,10 @@ public class Object2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = node2dAddChildRequest;
+        Object localVarPostBody = object2dAddChildRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Object2d.addChild";
+        String localVarPath = "/runtime/Object2d.addChild";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -135,57 +153,57 @@ public class Object2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call addChildValidateBeforeCall(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'node2dAddChildRequest' is set
-        if (node2dAddChildRequest == null) {
-            throw new ApiException("Missing the required parameter 'node2dAddChildRequest' when calling addChild(Async)");
+    private okhttp3.Call addChildValidateBeforeCall(@javax.annotation.Nonnull Object2dAddChildRequest object2dAddChildRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dAddChildRequest' is set
+        if (object2dAddChildRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dAddChildRequest' when calling addChild(Async)");
         }
 
-        return addChildCall(node2dAddChildRequest, _callback);
+        return addChildCall(object2dAddChildRequest, _callback);
 
     }
 
     /**
-     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-     * @param node2dAddChildRequest  (required)
-     * @return Node2d
+     * Append a child object to a 2D parent object and return the updated object.
+     * Append a child object to a 2D parent object and return the updated object.
+     * @param object2dAddChildRequest  (required)
+     * @return Object2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d addChild(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _addChildWithHttpInfo(node2dAddChildRequest);
+    public Object2d addChild(@javax.annotation.Nonnull Object2dAddChildRequest object2dAddChildRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _addChildWithHttpInfo(object2dAddChildRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-     * @param node2dAddChildRequest  (required)
-     * @return ApiResponse&lt;Node2d&gt;
+     * Append a child object to a 2D parent object and return the updated object.
+     * Append a child object to a 2D parent object and return the updated object.
+     * @param object2dAddChildRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _addChildWithHttpInfo(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest) throws ApiException {
-        okhttp3.Call localVarCall = addChildValidateBeforeCall(node2dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+    protected ApiResponse<Object2d> _addChildWithHttpInfo(@javax.annotation.Nonnull Object2dAddChildRequest object2dAddChildRequest) throws ApiException {
+        okhttp3.Call localVarCall = addChildValidateBeforeCall(object2dAddChildRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node. (asynchronously)
-     * Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
-     * @param node2dAddChildRequest  (required)
+     * Append a child object to a 2D parent object and return the updated object. (asynchronously)
+     * Append a child object to a 2D parent object and return the updated object.
+     * @param object2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -193,19 +211,19 @@ public class Object2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Object2dAddChildRequest object2dAddChildRequest, final ApiCallback<Object2d> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = addChildValidateBeforeCall(node2dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        okhttp3.Call localVarCall = addChildValidateBeforeCall(object2dAddChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for addChildren
-     * @param node2dAddChildrenRequest  (required)
+     * @param object2dAddChildrenRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -213,10 +231,10 @@ public class Object2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildrenCall(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call addChildrenCall(@javax.annotation.Nonnull Object2dAddChildrenRequest object2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -230,10 +248,10 @@ public class Object2dAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = node2dAddChildrenRequest;
+        Object localVarPostBody = object2dAddChildrenRequest;
 
         // create path and map variables
-        String localVarPath = "/bridge/Object2d.addChildren";
+        String localVarPath = "/runtime/Object2d.addChildren";
 
         List<Pair> localVarQueryParams = new ArrayList<Pair>();
         List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
@@ -262,57 +280,57 @@ public class Object2dAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call addChildrenValidateBeforeCall(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'node2dAddChildrenRequest' is set
-        if (node2dAddChildrenRequest == null) {
-            throw new ApiException("Missing the required parameter 'node2dAddChildrenRequest' when calling addChildren(Async)");
+    private okhttp3.Call addChildrenValidateBeforeCall(@javax.annotation.Nonnull Object2dAddChildrenRequest object2dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dAddChildrenRequest' is set
+        if (object2dAddChildrenRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dAddChildrenRequest' when calling addChildren(Async)");
         }
 
-        return addChildrenCall(node2dAddChildrenRequest, _callback);
+        return addChildrenCall(object2dAddChildrenRequest, _callback);
 
     }
 
     /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-     * @param node2dAddChildrenRequest  (required)
-     * @return Node2d
+     * Append several children to a 2D parent object and return the updated object.
+     * Append several children to a 2D parent object and return the updated object.
+     * @param object2dAddChildrenRequest  (required)
+     * @return Object2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    public Node2d addChildren(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest) throws ApiException {
-        ApiResponse<Node2d> localVarResp = _addChildrenWithHttpInfo(node2dAddChildrenRequest);
+    public Object2d addChildren(@javax.annotation.Nonnull Object2dAddChildrenRequest object2dAddChildrenRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _addChildrenWithHttpInfo(object2dAddChildrenRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-     * @param node2dAddChildrenRequest  (required)
-     * @return ApiResponse&lt;Node2d&gt;
+     * Append several children to a 2D parent object and return the updated object.
+     * Append several children to a 2D parent object and return the updated object.
+     * @param object2dAddChildrenRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2d> _addChildrenWithHttpInfo(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest) throws ApiException {
-        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(node2dAddChildrenRequest, null);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+    protected ApiResponse<Object2d> _addChildrenWithHttpInfo(@javax.annotation.Nonnull Object2dAddChildrenRequest object2dAddChildrenRequest) throws ApiException {
+        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(object2dAddChildrenRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call. (asynchronously)
-     * Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
-     * @param node2dAddChildrenRequest  (required)
+     * Append several children to a 2D parent object and return the updated object. (asynchronously)
+     * Append several children to a 2D parent object and return the updated object.
+     * @param object2dAddChildrenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -320,13 +338,2299 @@ public class Object2dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The updated 2D node with all children appended </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 2D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildrenAsync(@javax.annotation.Nonnull Node2dAddChildrenRequest node2dAddChildrenRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+    public okhttp3.Call addChildrenAsync(@javax.annotation.Nonnull Object2dAddChildrenRequest object2dAddChildrenRequest, final ApiCallback<Object2d> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(node2dAddChildrenRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        okhttp3.Call localVarCall = addChildrenValidateBeforeCall(object2dAddChildrenRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for anchorAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.anchorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call anchorAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling anchorAt(Async)");
+        }
+
+        return anchorAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local anchor at a time.
+     * Sample the 2D object&#39;s local anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result anchorAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _anchorAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local anchor at a time.
+     * Sample the 2D object&#39;s local anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _anchorAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = anchorAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local anchor at a time. (asynchronously)
+     * Sample the 2D object&#39;s local anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call anchorAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = anchorAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for color
+     * @param object2dColorRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorCall(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dColorRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.color";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorValidateBeforeCall(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dColorRequest' is set
+        if (object2dColorRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dColorRequest' when calling color(Async)");
+        }
+
+        return colorCall(object2dColorRequest, _callback);
+
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     * Apply a color command to the 2D object and its descendants.
+     * @param object2dColorRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult color(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _colorWithHttpInfo(object2dColorRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants.
+     * Apply a color command to the 2D object and its descendants.
+     * @param object2dColorRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _colorWithHttpInfo(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorValidateBeforeCall(object2dColorRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Apply a color command to the 2D object and its descendants. (asynchronously)
+     * Apply a color command to the 2D object and its descendants.
+     * @param object2dColorRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAsync(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorValidateBeforeCall(object2dColorRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for colorAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.colorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling colorAt(Async)");
+        }
+
+        return colorAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s color at a time.
+     * Sample the 2D object&#39;s color at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ColorResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ColorResult colorAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _colorAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s color at a time.
+     * Sample the 2D object&#39;s color at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ColorResult> _colorAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s color at a time. (asynchronously)
+     * Sample the 2D object&#39;s color at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for colorHsb
+     * @param object2dColorRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color-HSB command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorHsbCall(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dColorRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.colorHsb";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorHsbValidateBeforeCall(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dColorRequest' is set
+        if (object2dColorRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dColorRequest' when calling colorHsb(Async)");
+        }
+
+        return colorHsbCall(object2dColorRequest, _callback);
+
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     * Apply a color-HSB command to the 2D object and its descendants.
+     * @param object2dColorRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color-HSB command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult colorHsb(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _colorHsbWithHttpInfo(object2dColorRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants.
+     * Apply a color-HSB command to the 2D object and its descendants.
+     * @param object2dColorRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color-HSB command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _colorHsbWithHttpInfo(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorHsbValidateBeforeCall(object2dColorRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Apply a color-HSB command to the 2D object and its descendants. (asynchronously)
+     * Apply a color-HSB command to the 2D object and its descendants.
+     * @param object2dColorRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply a color-HSB command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorHsbAsync(@javax.annotation.Nonnull Object2dColorRequest object2dColorRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorHsbValidateBeforeCall(object2dColorRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for colorHsbAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color-HSB value at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorHsbAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.colorHsbAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call colorHsbAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling colorHsbAt(Async)");
+        }
+
+        return colorHsbAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s color-HSB value at a time.
+     * Sample the 2D object&#39;s color-HSB value at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ColorResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color-HSB value at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ColorResult colorHsbAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _colorHsbAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s color-HSB value at a time.
+     * Sample the 2D object&#39;s color-HSB value at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color-HSB value at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ColorResult> _colorHsbAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = colorHsbAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s color-HSB value at a time. (asynchronously)
+     * Sample the 2D object&#39;s color-HSB value at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s color-HSB value at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call colorHsbAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = colorHsbAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for configure
+     * @param object2dConfigureRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2D object&#39;s state, flags and children and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dConfigureRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.configure";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call configureValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dConfigureRequest' is set
+        if (object2dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling configure(Async)");
+        }
+
+        return configureCall(object2dConfigureRequest, _callback);
+
+    }
+
+    /**
+     * Configure the 2D object&#39;s state, flags and children and return its information.
+     * Configure the 2D object&#39;s state, flags and children and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return Object2dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2D object&#39;s state, flags and children and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2dInfo configure(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        ApiResponse<Object2dInfo> localVarResp = _configureWithHttpInfo(object2dConfigureRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Configure the 2D object&#39;s state, flags and children and return its information.
+     * Configure the 2D object&#39;s state, flags and children and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return ApiResponse&lt;Object2dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2D object&#39;s state, flags and children and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2dInfo> _configureWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, null);
+        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Configure the 2D object&#39;s state, flags and children and return its information. (asynchronously)
+     * Configure the 2D object&#39;s state, flags and children and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Configure the 2D object&#39;s state, flags and children and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call configureAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Object2dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = configureValidateBeforeCall(object2dConfigureRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for fade
+     * @param object2dFadeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply an opacity fade command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fadeCall(@javax.annotation.Nonnull Object2dFadeRequest object2dFadeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dFadeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.fade";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call fadeValidateBeforeCall(@javax.annotation.Nonnull Object2dFadeRequest object2dFadeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dFadeRequest' is set
+        if (object2dFadeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dFadeRequest' when calling fade(Async)");
+        }
+
+        return fadeCall(object2dFadeRequest, _callback);
+
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     * Apply an opacity fade command to the 2D object and its descendants.
+     * @param object2dFadeRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply an opacity fade command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult fade(@javax.annotation.Nonnull Object2dFadeRequest object2dFadeRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _fadeWithHttpInfo(object2dFadeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants.
+     * Apply an opacity fade command to the 2D object and its descendants.
+     * @param object2dFadeRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply an opacity fade command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _fadeWithHttpInfo(@javax.annotation.Nonnull Object2dFadeRequest object2dFadeRequest) throws ApiException {
+        okhttp3.Call localVarCall = fadeValidateBeforeCall(object2dFadeRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Apply an opacity fade command to the 2D object and its descendants. (asynchronously)
+     * Apply an opacity fade command to the 2D object and its descendants.
+     * @param object2dFadeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Apply an opacity fade command to the 2D object and its descendants. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call fadeAsync(@javax.annotation.Nonnull Object2dFadeRequest object2dFadeRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = fadeValidateBeforeCall(object2dFadeRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for info
+     * @param object2dRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s identity, hierarchy and configuration information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoCall(@javax.annotation.Nonnull Object2dRequest object2dRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.info";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call infoValidateBeforeCall(@javax.annotation.Nonnull Object2dRequest object2dRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dRequest' is set
+        if (object2dRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dRequest' when calling info(Async)");
+        }
+
+        return infoCall(object2dRequest, _callback);
+
+    }
+
+    /**
+     * Return the 2D object&#39;s identity, hierarchy and configuration information.
+     * Return the 2D object&#39;s identity, hierarchy and configuration information.
+     * @param object2dRequest  (required)
+     * @return Object2dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s identity, hierarchy and configuration information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2dInfo info(@javax.annotation.Nonnull Object2dRequest object2dRequest) throws ApiException {
+        ApiResponse<Object2dInfo> localVarResp = _infoWithHttpInfo(object2dRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 2D object&#39;s identity, hierarchy and configuration information.
+     * Return the 2D object&#39;s identity, hierarchy and configuration information.
+     * @param object2dRequest  (required)
+     * @return ApiResponse&lt;Object2dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s identity, hierarchy and configuration information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2dInfo> _infoWithHttpInfo(@javax.annotation.Nonnull Object2dRequest object2dRequest) throws ApiException {
+        okhttp3.Call localVarCall = infoValidateBeforeCall(object2dRequest, null);
+        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 2D object&#39;s identity, hierarchy and configuration information. (asynchronously)
+     * Return the 2D object&#39;s identity, hierarchy and configuration information.
+     * @param object2dRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s identity, hierarchy and configuration information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call infoAsync(@javax.annotation.Nonnull Object2dRequest object2dRequest, final ApiCallback<Object2dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = infoValidateBeforeCall(object2dRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for isActive
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return whether the 2D object has active commands at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isActiveCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.isActive";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call isActiveValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling isActive(Async)");
+        }
+
+        return isActiveCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Return whether the 2D object has active commands at a time.
+     * Return whether the 2D object has active commands at a time.
+     * @param object2dTimeRequest  (required)
+     * @return BoolResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return whether the 2D object has active commands at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public BoolResult isActive(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _isActiveWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return whether the 2D object has active commands at a time.
+     * Return whether the 2D object has active commands at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return whether the 2D object has active commands at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<BoolResult> _isActiveWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = isActiveValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return whether the 2D object has active commands at a time. (asynchronously)
+     * Return whether the 2D object has active commands at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return whether the 2D object has active commands at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call isActiveAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = isActiveValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for opacityAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.opacityAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call opacityAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling opacityAt(Async)");
+        }
+
+        return opacityAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s opacity at a time.
+     * Sample the 2D object&#39;s opacity at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult opacityAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _opacityAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s opacity at a time.
+     * Sample the 2D object&#39;s opacity at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _opacityAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s opacity at a time. (asynchronously)
+     * Sample the 2D object&#39;s opacity at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for parent
+     * @param parentRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s parent in its scene tree, when present. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parentCall(@javax.annotation.Nonnull ParentRequest parentRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = parentRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.parent";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call parentValidateBeforeCall(@javax.annotation.Nonnull ParentRequest parentRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'parentRequest' is set
+        if (parentRequest == null) {
+            throw new ApiException("Missing the required parameter 'parentRequest' when calling parent(Async)");
+        }
+
+        return parentCall(parentRequest, _callback);
+
+    }
+
+    /**
+     * Return the 2D object&#39;s parent in its scene tree, when present.
+     * Return the 2D object&#39;s parent in its scene tree, when present.
+     * @param parentRequest  (required)
+     * @return OptionalObject2dResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s parent in its scene tree, when present. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OptionalObject2dResult parent(@javax.annotation.Nonnull ParentRequest parentRequest) throws ApiException {
+        ApiResponse<OptionalObject2dResult> localVarResp = _parentWithHttpInfo(parentRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 2D object&#39;s parent in its scene tree, when present.
+     * Return the 2D object&#39;s parent in its scene tree, when present.
+     * @param parentRequest  (required)
+     * @return ApiResponse&lt;OptionalObject2dResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s parent in its scene tree, when present. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OptionalObject2dResult> _parentWithHttpInfo(@javax.annotation.Nonnull ParentRequest parentRequest) throws ApiException {
+        okhttp3.Call localVarCall = parentValidateBeforeCall(parentRequest, null);
+        Type localVarReturnType = new TypeToken<OptionalObject2dResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 2D object&#39;s parent in its scene tree, when present. (asynchronously)
+     * Return the 2D object&#39;s parent in its scene tree, when present.
+     * @param parentRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object&#39;s parent in its scene tree, when present. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call parentAsync(@javax.annotation.Nonnull ParentRequest parentRequest, final ApiCallback<OptionalObject2dResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = parentValidateBeforeCall(parentRequest, _callback);
+        Type localVarReturnType = new TypeToken<OptionalObject2dResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for positionAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.positionAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call positionAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling positionAt(Async)");
+        }
+
+        return positionAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local position at a time.
+     * Sample the 2D object&#39;s local position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result positionAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _positionAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local position at a time.
+     * Sample the 2D object&#39;s local position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _positionAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = positionAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local position at a time. (asynchronously)
+     * Sample the 2D object&#39;s local position at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call positionAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = positionAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for removeChild
+     * @param object2dRemoveChildRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeChildCall(@javax.annotation.Nonnull Object2dRemoveChildRequest object2dRemoveChildRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dRemoveChildRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.removeChild";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call removeChildValidateBeforeCall(@javax.annotation.Nonnull Object2dRemoveChildRequest object2dRemoveChildRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dRemoveChildRequest' is set
+        if (object2dRemoveChildRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dRemoveChildRequest' when calling removeChild(Async)");
+        }
+
+        return removeChildCall(object2dRemoveChildRequest, _callback);
+
+    }
+
+    /**
+     * Remove a child by index from a 2D parent object and return the updated object.
+     * Remove a child by index from a 2D parent object and return the updated object.
+     * @param object2dRemoveChildRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d removeChild(@javax.annotation.Nonnull Object2dRemoveChildRequest object2dRemoveChildRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _removeChildWithHttpInfo(object2dRemoveChildRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove a child by index from a 2D parent object and return the updated object.
+     * Remove a child by index from a 2D parent object and return the updated object.
+     * @param object2dRemoveChildRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _removeChildWithHttpInfo(@javax.annotation.Nonnull Object2dRemoveChildRequest object2dRemoveChildRequest) throws ApiException {
+        okhttp3.Call localVarCall = removeChildValidateBeforeCall(object2dRemoveChildRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove a child by index from a 2D parent object and return the updated object. (asynchronously)
+     * Remove a child by index from a 2D parent object and return the updated object.
+     * @param object2dRemoveChildRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeChildAsync(@javax.annotation.Nonnull Object2dRemoveChildRequest object2dRemoveChildRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = removeChildValidateBeforeCall(object2dRemoveChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for removeChildren
+     * @param object2dRemoveChildrenRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeChildrenCall(@javax.annotation.Nonnull Object2dRemoveChildrenRequest object2dRemoveChildrenRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dRemoveChildrenRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.removeChildren";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call removeChildrenValidateBeforeCall(@javax.annotation.Nonnull Object2dRemoveChildrenRequest object2dRemoveChildrenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dRemoveChildrenRequest' is set
+        if (object2dRemoveChildrenRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dRemoveChildrenRequest' when calling removeChildren(Async)");
+        }
+
+        return removeChildrenCall(object2dRemoveChildrenRequest, _callback);
+
+    }
+
+    /**
+     * Remove several children by index from a 2D parent object and return the updated object.
+     * Remove several children by index from a 2D parent object and return the updated object.
+     * @param object2dRemoveChildrenRequest  (required)
+     * @return Object2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2d removeChildren(@javax.annotation.Nonnull Object2dRemoveChildrenRequest object2dRemoveChildrenRequest) throws ApiException {
+        ApiResponse<Object2d> localVarResp = _removeChildrenWithHttpInfo(object2dRemoveChildrenRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Remove several children by index from a 2D parent object and return the updated object.
+     * Remove several children by index from a 2D parent object and return the updated object.
+     * @param object2dRemoveChildrenRequest  (required)
+     * @return ApiResponse&lt;Object2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2d> _removeChildrenWithHttpInfo(@javax.annotation.Nonnull Object2dRemoveChildrenRequest object2dRemoveChildrenRequest) throws ApiException {
+        okhttp3.Call localVarCall = removeChildrenValidateBeforeCall(object2dRemoveChildrenRequest, null);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Remove several children by index from a 2D parent object and return the updated object. (asynchronously)
+     * Remove several children by index from a 2D parent object and return the updated object.
+     * @param object2dRemoveChildrenRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 2D parent object and return the updated object. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call removeChildrenAsync(@javax.annotation.Nonnull Object2dRemoveChildrenRequest object2dRemoveChildrenRequest, final ApiCallback<Object2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = removeChildrenValidateBeforeCall(object2dRemoveChildrenRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for rotationAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.rotationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call rotationAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling rotationAt(Async)");
+        }
+
+        return rotationAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local rotation at a time.
+     * Sample the 2D object&#39;s local rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult rotationAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _rotationAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local rotation at a time.
+     * Sample the 2D object&#39;s local rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _rotationAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotationAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local rotation at a time. (asynchronously)
+     * Sample the 2D object&#39;s local rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call rotationAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = rotationAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for scaleAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.scaleAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call scaleAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling scaleAt(Async)");
+        }
+
+        return scaleAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s local scale at a time.
+     * Sample the 2D object&#39;s local scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result scaleAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _scaleAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s local scale at a time.
+     * Sample the 2D object&#39;s local scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _scaleAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s local scale at a time. (asynchronously)
+     * Sample the 2D object&#39;s local scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s local scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call scaleAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = scaleAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setExclude
+     * @param object2dExcludeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set whether the 2D object is excluded from output. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setExcludeCall(@javax.annotation.Nonnull Object2dExcludeRequest object2dExcludeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dExcludeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.setExclude";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setExcludeValidateBeforeCall(@javax.annotation.Nonnull Object2dExcludeRequest object2dExcludeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dExcludeRequest' is set
+        if (object2dExcludeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dExcludeRequest' when calling setExclude(Async)");
+        }
+
+        return setExcludeCall(object2dExcludeRequest, _callback);
+
+    }
+
+    /**
+     * Set whether the 2D object is excluded from output.
+     * Set whether the 2D object is excluded from output.
+     * @param object2dExcludeRequest  (required)
+     * @return OkResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set whether the 2D object is excluded from output. </td><td>  -  </td></tr>
+     </table>
+     */
+    public OkResult setExclude(@javax.annotation.Nonnull Object2dExcludeRequest object2dExcludeRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _setExcludeWithHttpInfo(object2dExcludeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Set whether the 2D object is excluded from output.
+     * Set whether the 2D object is excluded from output.
+     * @param object2dExcludeRequest  (required)
+     * @return ApiResponse&lt;OkResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set whether the 2D object is excluded from output. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<OkResult> _setExcludeWithHttpInfo(@javax.annotation.Nonnull Object2dExcludeRequest object2dExcludeRequest) throws ApiException {
+        okhttp3.Call localVarCall = setExcludeValidateBeforeCall(object2dExcludeRequest, null);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Set whether the 2D object is excluded from output. (asynchronously)
+     * Set whether the 2D object is excluded from output.
+     * @param object2dExcludeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Set whether the 2D object is excluded from output. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setExcludeAsync(@javax.annotation.Nonnull Object2dExcludeRequest object2dExcludeRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setExcludeValidateBeforeCall(object2dExcludeRequest, _callback);
+        Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for setInitialState
+     * @param object2dConfigureRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dConfigureRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.setInitialState";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call setInitialStateValidateBeforeCall(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dConfigureRequest' is set
+        if (object2dConfigureRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dConfigureRequest' when calling setInitialState(Async)");
+        }
+
+        return setInitialStateCall(object2dConfigureRequest, _callback);
+
+    }
+
+    /**
+     * Update the 2D object&#39;s initial state and return its information.
+     * Update the 2D object&#39;s initial state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return Object2dInfo
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Object2dInfo setInitialState(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        ApiResponse<Object2dInfo> localVarResp = _setInitialStateWithHttpInfo(object2dConfigureRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Update the 2D object&#39;s initial state and return its information.
+     * Update the 2D object&#39;s initial state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @return ApiResponse&lt;Object2dInfo&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Object2dInfo> _setInitialStateWithHttpInfo(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest) throws ApiException {
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, null);
+        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Update the 2D object&#39;s initial state and return its information. (asynchronously)
+     * Update the 2D object&#39;s initial state and return its information.
+     * @param object2dConfigureRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Update the 2D object&#39;s initial state and return its information. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call setInitialStateAsync(@javax.annotation.Nonnull Object2dConfigureRequest object2dConfigureRequest, final ApiCallback<Object2dInfo> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = setInitialStateValidateBeforeCall(object2dConfigureRequest, _callback);
+        Type localVarReturnType = new TypeToken<Object2dInfo>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -454,6 +2758,895 @@ public class Object2dAPI {
 
         okhttp3.Call localVarCall = stateAtValidateBeforeCall(object2dStateRequest, _callback);
         Type localVarReturnType = new TypeToken<Object2dState>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for timeRange
+     * @param object2dTimeRangeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object subtree&#39;s keyframed time span. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull Object2dTimeRangeRequest object2dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRangeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.timeRange";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRangeRequest object2dTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRangeRequest' is set
+        if (object2dTimeRangeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRangeRequest' when calling timeRange(Async)");
+        }
+
+        return timeRangeCall(object2dTimeRangeRequest, _callback);
+
+    }
+
+    /**
+     * Return the 2D object subtree&#39;s keyframed time span.
+     * Return the 2D object subtree&#39;s keyframed time span.
+     * @param object2dTimeRangeRequest  (required)
+     * @return TimeRangeResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object subtree&#39;s keyframed time span. </td><td>  -  </td></tr>
+     </table>
+     */
+    public TimeRangeResult timeRange(@javax.annotation.Nonnull Object2dTimeRangeRequest object2dTimeRangeRequest) throws ApiException {
+        ApiResponse<TimeRangeResult> localVarResp = _timeRangeWithHttpInfo(object2dTimeRangeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the 2D object subtree&#39;s keyframed time span.
+     * Return the 2D object subtree&#39;s keyframed time span.
+     * @param object2dTimeRangeRequest  (required)
+     * @return ApiResponse&lt;TimeRangeResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object subtree&#39;s keyframed time span. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<TimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRangeRequest object2dTimeRangeRequest) throws ApiException {
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(object2dTimeRangeRequest, null);
+        Type localVarReturnType = new TypeToken<TimeRangeResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the 2D object subtree&#39;s keyframed time span. (asynchronously)
+     * Return the 2D object subtree&#39;s keyframed time span.
+     * @param object2dTimeRangeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the 2D object subtree&#39;s keyframed time span. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull Object2dTimeRangeRequest object2dTimeRangeRequest, final ApiCallback<TimeRangeResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(object2dTimeRangeRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimeRangeResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldAnchorAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldAnchorAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.worldAnchorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldAnchorAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling worldAnchorAt(Async)");
+        }
+
+        return worldAnchorAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s world anchor at a time.
+     * Sample the 2D object&#39;s world anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result worldAnchorAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _worldAnchorAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s world anchor at a time.
+     * Sample the 2D object&#39;s world anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _worldAnchorAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldAnchorAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s world anchor at a time. (asynchronously)
+     * Sample the 2D object&#39;s world anchor at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world anchor at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldAnchorAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldAnchorAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldColorAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldColorAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.worldColorAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldColorAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling worldColorAt(Async)");
+        }
+
+        return worldColorAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s world color at a time.
+     * Sample the 2D object&#39;s world color at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ColorResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ColorResult worldColorAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _worldColorAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s world color at a time.
+     * Sample the 2D object&#39;s world color at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ColorResult> _worldColorAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldColorAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s world color at a time. (asynchronously)
+     * Sample the 2D object&#39;s world color at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world color at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldColorAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldColorAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldOpacityAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldOpacityAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.worldOpacityAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldOpacityAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling worldOpacityAt(Async)");
+        }
+
+        return worldOpacityAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s world opacity at a time.
+     * Sample the 2D object&#39;s world opacity at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult worldOpacityAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _worldOpacityAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s world opacity at a time.
+     * Sample the 2D object&#39;s world opacity at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _worldOpacityAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldOpacityAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s world opacity at a time. (asynchronously)
+     * Sample the 2D object&#39;s world opacity at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world opacity at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldOpacityAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldOpacityAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldPositionAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldPositionAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.worldPositionAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldPositionAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling worldPositionAt(Async)");
+        }
+
+        return worldPositionAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s world position at a time.
+     * Sample the 2D object&#39;s world position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result worldPositionAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _worldPositionAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s world position at a time.
+     * Sample the 2D object&#39;s world position at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _worldPositionAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldPositionAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s world position at a time. (asynchronously)
+     * Sample the 2D object&#39;s world position at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world position at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldPositionAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldPositionAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldRotationAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldRotationAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.worldRotationAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldRotationAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling worldRotationAt(Async)");
+        }
+
+        return worldRotationAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s world rotation at a time.
+     * Sample the 2D object&#39;s world rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult worldRotationAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _worldRotationAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s world rotation at a time.
+     * Sample the 2D object&#39;s world rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _worldRotationAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldRotationAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s world rotation at a time. (asynchronously)
+     * Sample the 2D object&#39;s world rotation at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world rotation at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldRotationAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldRotationAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for worldScaleAt
+     * @param object2dTimeRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldScaleAtCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object2dTimeRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object2d.worldScaleAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call worldScaleAtValidateBeforeCall(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object2dTimeRequest' is set
+        if (object2dTimeRequest == null) {
+            throw new ApiException("Missing the required parameter 'object2dTimeRequest' when calling worldScaleAt(Async)");
+        }
+
+        return worldScaleAtCall(object2dTimeRequest, _callback);
+
+    }
+
+    /**
+     * Sample the 2D object&#39;s world scale at a time.
+     * Sample the 2D object&#39;s world scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return Vector2Result
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector2Result worldScaleAt(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _worldScaleAtWithHttpInfo(object2dTimeRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Sample the 2D object&#39;s world scale at a time.
+     * Sample the 2D object&#39;s world scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector2Result> _worldScaleAtWithHttpInfo(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest) throws ApiException {
+        okhttp3.Call localVarCall = worldScaleAtValidateBeforeCall(object2dTimeRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Sample the 2D object&#39;s world scale at a time. (asynchronously)
+     * Sample the 2D object&#39;s world scale at a time.
+     * @param object2dTimeRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Sample the 2D object&#39;s world scale at a time. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call worldScaleAtAsync(@javax.annotation.Nonnull Object2dTimeRequest object2dTimeRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = worldScaleAtValidateBeforeCall(object2dTimeRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

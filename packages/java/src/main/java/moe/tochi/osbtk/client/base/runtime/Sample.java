@@ -16,6 +16,7 @@ import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.SampleExcludeOptions;
 import moe.tochi.osbtk.client.SampleWriteOsbOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Sample` base client.

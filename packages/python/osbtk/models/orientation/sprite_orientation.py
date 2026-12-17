@@ -17,36 +17,36 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from osbtk.models.orientation.sprite_orientation_one_of import SpriteOrientationOneOf
-from osbtk.models.orientation.sprite_orientation_one_of1 import SpriteOrientationOneOf1
-from osbtk.models.orientation.sprite_orientation_one_of2 import SpriteOrientationOneOf2
-from osbtk.models.orientation.sprite_orientation_one_of3 import SpriteOrientationOneOf3
-from osbtk.models.orientation.sprite_orientation_one_of4 import SpriteOrientationOneOf4
-from osbtk.models.orientation.sprite_orientation_one_of5 import SpriteOrientationOneOf5
+from osbtk.models.orientation.sprite_orientation_auto_flip import SpriteOrientationAutoFlip
+from osbtk.models.orientation.sprite_orientation_billboard import SpriteOrientationBillboard
+from osbtk.models.orientation.sprite_orientation_free import SpriteOrientationFree
+from osbtk.models.orientation.sprite_orientation_hybrid import SpriteOrientationHybrid
+from osbtk.models.orientation.sprite_orientation_legacy import SpriteOrientationLegacy
+from osbtk.models.orientation.sprite_orientation_mesh import SpriteOrientationMesh
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-SPRITEORIENTATION_ONE_OF_SCHEMAS = ["SpriteOrientationOneOf", "SpriteOrientationOneOf1", "SpriteOrientationOneOf2", "SpriteOrientationOneOf3", "SpriteOrientationOneOf4", "SpriteOrientationOneOf5"]
+SPRITEORIENTATION_ONE_OF_SCHEMAS = ["SpriteOrientationAutoFlip", "SpriteOrientationBillboard", "SpriteOrientationFree", "SpriteOrientationHybrid", "SpriteOrientationLegacy", "SpriteOrientationMesh"]
 
 class SpriteOrientation(BaseModel):
     """
     A sprite screen-orientation algorithm.
     """
-    # data type: SpriteOrientationOneOf
-    oneof_schema_1_validator: Optional[SpriteOrientationOneOf] = None
-    # data type: SpriteOrientationOneOf1
-    oneof_schema_2_validator: Optional[SpriteOrientationOneOf1] = None
-    # data type: SpriteOrientationOneOf2
-    oneof_schema_3_validator: Optional[SpriteOrientationOneOf2] = None
-    # data type: SpriteOrientationOneOf3
-    oneof_schema_4_validator: Optional[SpriteOrientationOneOf3] = None
-    # data type: SpriteOrientationOneOf4
-    oneof_schema_5_validator: Optional[SpriteOrientationOneOf4] = None
-    # data type: SpriteOrientationOneOf5
-    oneof_schema_6_validator: Optional[SpriteOrientationOneOf5] = None
-    actual_instance: Optional[Union[SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5]] = None
-    one_of_schemas: Set[str] = { "SpriteOrientationOneOf", "SpriteOrientationOneOf1", "SpriteOrientationOneOf2", "SpriteOrientationOneOf3", "SpriteOrientationOneOf4", "SpriteOrientationOneOf5" }
+    # data type: SpriteOrientationLegacy
+    oneof_schema_1_validator: Optional[SpriteOrientationLegacy] = None
+    # data type: SpriteOrientationAutoFlip
+    oneof_schema_2_validator: Optional[SpriteOrientationAutoFlip] = None
+    # data type: SpriteOrientationFree
+    oneof_schema_3_validator: Optional[SpriteOrientationFree] = None
+    # data type: SpriteOrientationMesh
+    oneof_schema_4_validator: Optional[SpriteOrientationMesh] = None
+    # data type: SpriteOrientationBillboard
+    oneof_schema_5_validator: Optional[SpriteOrientationBillboard] = None
+    # data type: SpriteOrientationHybrid
+    oneof_schema_6_validator: Optional[SpriteOrientationHybrid] = None
+    actual_instance: Optional[Union[SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh]] = None
+    one_of_schemas: Set[str] = { "SpriteOrientationAutoFlip", "SpriteOrientationBillboard", "SpriteOrientationFree", "SpriteOrientationHybrid", "SpriteOrientationLegacy", "SpriteOrientationMesh" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -69,42 +69,42 @@ class SpriteOrientation(BaseModel):
         instance = SpriteOrientation.model_construct()
         error_messages = []
         match = 0
-        # validate data type: SpriteOrientationOneOf
-        if not isinstance(v, SpriteOrientationOneOf):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationOneOf`")
+        # validate data type: SpriteOrientationLegacy
+        if not isinstance(v, SpriteOrientationLegacy):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationLegacy`")
         else:
             match += 1
-        # validate data type: SpriteOrientationOneOf1
-        if not isinstance(v, SpriteOrientationOneOf1):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationOneOf1`")
+        # validate data type: SpriteOrientationAutoFlip
+        if not isinstance(v, SpriteOrientationAutoFlip):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationAutoFlip`")
         else:
             match += 1
-        # validate data type: SpriteOrientationOneOf2
-        if not isinstance(v, SpriteOrientationOneOf2):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationOneOf2`")
+        # validate data type: SpriteOrientationFree
+        if not isinstance(v, SpriteOrientationFree):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationFree`")
         else:
             match += 1
-        # validate data type: SpriteOrientationOneOf3
-        if not isinstance(v, SpriteOrientationOneOf3):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationOneOf3`")
+        # validate data type: SpriteOrientationMesh
+        if not isinstance(v, SpriteOrientationMesh):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationMesh`")
         else:
             match += 1
-        # validate data type: SpriteOrientationOneOf4
-        if not isinstance(v, SpriteOrientationOneOf4):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationOneOf4`")
+        # validate data type: SpriteOrientationBillboard
+        if not isinstance(v, SpriteOrientationBillboard):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationBillboard`")
         else:
             match += 1
-        # validate data type: SpriteOrientationOneOf5
-        if not isinstance(v, SpriteOrientationOneOf5):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationOneOf5`")
+        # validate data type: SpriteOrientationHybrid
+        if not isinstance(v, SpriteOrientationHybrid):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `SpriteOrientationHybrid`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in SpriteOrientation with oneOf schemas: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in SpriteOrientation with oneOf schemas: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in SpriteOrientation with oneOf schemas: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in SpriteOrientation with oneOf schemas: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -119,49 +119,49 @@ class SpriteOrientation(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into SpriteOrientationOneOf
+        # deserialize data into SpriteOrientationLegacy
         try:
-            instance.actual_instance = SpriteOrientationOneOf.from_json(json_str)
+            instance.actual_instance = SpriteOrientationLegacy.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteOrientationOneOf1
+        # deserialize data into SpriteOrientationAutoFlip
         try:
-            instance.actual_instance = SpriteOrientationOneOf1.from_json(json_str)
+            instance.actual_instance = SpriteOrientationAutoFlip.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteOrientationOneOf2
+        # deserialize data into SpriteOrientationFree
         try:
-            instance.actual_instance = SpriteOrientationOneOf2.from_json(json_str)
+            instance.actual_instance = SpriteOrientationFree.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteOrientationOneOf3
+        # deserialize data into SpriteOrientationMesh
         try:
-            instance.actual_instance = SpriteOrientationOneOf3.from_json(json_str)
+            instance.actual_instance = SpriteOrientationMesh.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteOrientationOneOf4
+        # deserialize data into SpriteOrientationBillboard
         try:
-            instance.actual_instance = SpriteOrientationOneOf4.from_json(json_str)
+            instance.actual_instance = SpriteOrientationBillboard.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into SpriteOrientationOneOf5
+        # deserialize data into SpriteOrientationHybrid
         try:
-            instance.actual_instance = SpriteOrientationOneOf5.from_json(json_str)
+            instance.actual_instance = SpriteOrientationHybrid.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into SpriteOrientation with oneOf schemas: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into SpriteOrientation with oneOf schemas: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into SpriteOrientation with oneOf schemas: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into SpriteOrientation with oneOf schemas: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -175,7 +175,7 @@ class SpriteOrientation(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

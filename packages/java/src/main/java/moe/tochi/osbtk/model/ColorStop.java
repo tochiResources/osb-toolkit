@@ -199,7 +199,7 @@ public class ColorStop {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ColorStop.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ColorStop.class) {
          return null; // this class only serializes 'ColorStop' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

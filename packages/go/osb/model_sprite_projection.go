@@ -18,37 +18,37 @@ import (
 
 // SpriteProjection - A sprite subdivision strategy.
 type SpriteProjection struct {
-	SpriteProjectionOneOf  *SpriteProjectionOneOf
-	SpriteProjectionOneOf1 *SpriteProjectionOneOf1
-	SpriteProjectionOneOf2 *SpriteProjectionOneOf2
-	SpriteProjectionOneOf3 *SpriteProjectionOneOf3
+	SpriteProjectionAdaptive *SpriteProjectionAdaptive
+	SpriteProjectionAffine   *SpriteProjectionAffine
+	SpriteProjectionGrid     *SpriteProjectionGrid
+	SpriteProjectionStrips   *SpriteProjectionStrips
 }
 
-// SpriteProjectionOneOfAsSpriteProjection is a convenience function that returns SpriteProjectionOneOf wrapped in SpriteProjection
-func SpriteProjectionOneOfAsSpriteProjection(v *SpriteProjectionOneOf) SpriteProjection {
+// SpriteProjectionAdaptiveAsSpriteProjection is a convenience function that returns SpriteProjectionAdaptive wrapped in SpriteProjection
+func SpriteProjectionAdaptiveAsSpriteProjection(v *SpriteProjectionAdaptive) SpriteProjection {
 	return SpriteProjection{
-		SpriteProjectionOneOf: v,
+		SpriteProjectionAdaptive: v,
 	}
 }
 
-// SpriteProjectionOneOf1AsSpriteProjection is a convenience function that returns SpriteProjectionOneOf1 wrapped in SpriteProjection
-func SpriteProjectionOneOf1AsSpriteProjection(v *SpriteProjectionOneOf1) SpriteProjection {
+// SpriteProjectionAffineAsSpriteProjection is a convenience function that returns SpriteProjectionAffine wrapped in SpriteProjection
+func SpriteProjectionAffineAsSpriteProjection(v *SpriteProjectionAffine) SpriteProjection {
 	return SpriteProjection{
-		SpriteProjectionOneOf1: v,
+		SpriteProjectionAffine: v,
 	}
 }
 
-// SpriteProjectionOneOf2AsSpriteProjection is a convenience function that returns SpriteProjectionOneOf2 wrapped in SpriteProjection
-func SpriteProjectionOneOf2AsSpriteProjection(v *SpriteProjectionOneOf2) SpriteProjection {
+// SpriteProjectionGridAsSpriteProjection is a convenience function that returns SpriteProjectionGrid wrapped in SpriteProjection
+func SpriteProjectionGridAsSpriteProjection(v *SpriteProjectionGrid) SpriteProjection {
 	return SpriteProjection{
-		SpriteProjectionOneOf2: v,
+		SpriteProjectionGrid: v,
 	}
 }
 
-// SpriteProjectionOneOf3AsSpriteProjection is a convenience function that returns SpriteProjectionOneOf3 wrapped in SpriteProjection
-func SpriteProjectionOneOf3AsSpriteProjection(v *SpriteProjectionOneOf3) SpriteProjection {
+// SpriteProjectionStripsAsSpriteProjection is a convenience function that returns SpriteProjectionStrips wrapped in SpriteProjection
+func SpriteProjectionStripsAsSpriteProjection(v *SpriteProjectionStrips) SpriteProjection {
 	return SpriteProjection{
-		SpriteProjectionOneOf3: v,
+		SpriteProjectionStrips: v,
 	}
 }
 
@@ -56,80 +56,80 @@ func SpriteProjectionOneOf3AsSpriteProjection(v *SpriteProjectionOneOf3) SpriteP
 func (dst *SpriteProjection) UnmarshalJSON(data []byte) error {
 	var err error
 	match := 0
-	// try to unmarshal data into SpriteProjectionOneOf
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionOneOf)
+	// try to unmarshal data into SpriteProjectionAdaptive
+	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionAdaptive)
 	if err == nil {
-		jsonSpriteProjectionOneOf, _ := json.Marshal(dst.SpriteProjectionOneOf)
-		if string(jsonSpriteProjectionOneOf) == "{}" { // empty struct
-			dst.SpriteProjectionOneOf = nil
+		jsonSpriteProjectionAdaptive, _ := json.Marshal(dst.SpriteProjectionAdaptive)
+		if string(jsonSpriteProjectionAdaptive) == "{}" { // empty struct
+			dst.SpriteProjectionAdaptive = nil
 		} else {
-			if err = validator.Validate(dst.SpriteProjectionOneOf); err != nil {
-				dst.SpriteProjectionOneOf = nil
+			if err = validator.Validate(dst.SpriteProjectionAdaptive); err != nil {
+				dst.SpriteProjectionAdaptive = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteProjectionOneOf = nil
+		dst.SpriteProjectionAdaptive = nil
 	}
 
-	// try to unmarshal data into SpriteProjectionOneOf1
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionOneOf1)
+	// try to unmarshal data into SpriteProjectionAffine
+	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionAffine)
 	if err == nil {
-		jsonSpriteProjectionOneOf1, _ := json.Marshal(dst.SpriteProjectionOneOf1)
-		if string(jsonSpriteProjectionOneOf1) == "{}" { // empty struct
-			dst.SpriteProjectionOneOf1 = nil
+		jsonSpriteProjectionAffine, _ := json.Marshal(dst.SpriteProjectionAffine)
+		if string(jsonSpriteProjectionAffine) == "{}" { // empty struct
+			dst.SpriteProjectionAffine = nil
 		} else {
-			if err = validator.Validate(dst.SpriteProjectionOneOf1); err != nil {
-				dst.SpriteProjectionOneOf1 = nil
+			if err = validator.Validate(dst.SpriteProjectionAffine); err != nil {
+				dst.SpriteProjectionAffine = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteProjectionOneOf1 = nil
+		dst.SpriteProjectionAffine = nil
 	}
 
-	// try to unmarshal data into SpriteProjectionOneOf2
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionOneOf2)
+	// try to unmarshal data into SpriteProjectionGrid
+	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionGrid)
 	if err == nil {
-		jsonSpriteProjectionOneOf2, _ := json.Marshal(dst.SpriteProjectionOneOf2)
-		if string(jsonSpriteProjectionOneOf2) == "{}" { // empty struct
-			dst.SpriteProjectionOneOf2 = nil
+		jsonSpriteProjectionGrid, _ := json.Marshal(dst.SpriteProjectionGrid)
+		if string(jsonSpriteProjectionGrid) == "{}" { // empty struct
+			dst.SpriteProjectionGrid = nil
 		} else {
-			if err = validator.Validate(dst.SpriteProjectionOneOf2); err != nil {
-				dst.SpriteProjectionOneOf2 = nil
+			if err = validator.Validate(dst.SpriteProjectionGrid); err != nil {
+				dst.SpriteProjectionGrid = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteProjectionOneOf2 = nil
+		dst.SpriteProjectionGrid = nil
 	}
 
-	// try to unmarshal data into SpriteProjectionOneOf3
-	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionOneOf3)
+	// try to unmarshal data into SpriteProjectionStrips
+	err = newStrictDecoder(data).Decode(&dst.SpriteProjectionStrips)
 	if err == nil {
-		jsonSpriteProjectionOneOf3, _ := json.Marshal(dst.SpriteProjectionOneOf3)
-		if string(jsonSpriteProjectionOneOf3) == "{}" { // empty struct
-			dst.SpriteProjectionOneOf3 = nil
+		jsonSpriteProjectionStrips, _ := json.Marshal(dst.SpriteProjectionStrips)
+		if string(jsonSpriteProjectionStrips) == "{}" { // empty struct
+			dst.SpriteProjectionStrips = nil
 		} else {
-			if err = validator.Validate(dst.SpriteProjectionOneOf3); err != nil {
-				dst.SpriteProjectionOneOf3 = nil
+			if err = validator.Validate(dst.SpriteProjectionStrips); err != nil {
+				dst.SpriteProjectionStrips = nil
 			} else {
 				match++
 			}
 		}
 	} else {
-		dst.SpriteProjectionOneOf3 = nil
+		dst.SpriteProjectionStrips = nil
 	}
 
 	if match > 1 { // more than 1 match
 		// reset to nil
-		dst.SpriteProjectionOneOf = nil
-		dst.SpriteProjectionOneOf1 = nil
-		dst.SpriteProjectionOneOf2 = nil
-		dst.SpriteProjectionOneOf3 = nil
+		dst.SpriteProjectionAdaptive = nil
+		dst.SpriteProjectionAffine = nil
+		dst.SpriteProjectionGrid = nil
+		dst.SpriteProjectionStrips = nil
 
 		return fmt.Errorf("data matches more than one schema in oneOf(SpriteProjection)")
 	} else if match == 1 {
@@ -145,20 +145,20 @@ func (dst *SpriteProjection) UnmarshalJSON(data []byte) error {
 
 // Marshal data from the first non-nil pointers in the struct to JSON
 func (src SpriteProjection) MarshalJSON() ([]byte, error) {
-	if src.SpriteProjectionOneOf != nil {
-		return json.Marshal(&src.SpriteProjectionOneOf)
+	if src.SpriteProjectionAdaptive != nil {
+		return json.Marshal(&src.SpriteProjectionAdaptive)
 	}
 
-	if src.SpriteProjectionOneOf1 != nil {
-		return json.Marshal(&src.SpriteProjectionOneOf1)
+	if src.SpriteProjectionAffine != nil {
+		return json.Marshal(&src.SpriteProjectionAffine)
 	}
 
-	if src.SpriteProjectionOneOf2 != nil {
-		return json.Marshal(&src.SpriteProjectionOneOf2)
+	if src.SpriteProjectionGrid != nil {
+		return json.Marshal(&src.SpriteProjectionGrid)
 	}
 
-	if src.SpriteProjectionOneOf3 != nil {
-		return json.Marshal(&src.SpriteProjectionOneOf3)
+	if src.SpriteProjectionStrips != nil {
+		return json.Marshal(&src.SpriteProjectionStrips)
 	}
 
 	return nil, nil // no data in oneOf schemas
@@ -169,20 +169,20 @@ func (obj *SpriteProjection) GetActualInstance() interface{} {
 	if obj == nil {
 		return nil
 	}
-	if obj.SpriteProjectionOneOf != nil {
-		return obj.SpriteProjectionOneOf
+	if obj.SpriteProjectionAdaptive != nil {
+		return obj.SpriteProjectionAdaptive
 	}
 
-	if obj.SpriteProjectionOneOf1 != nil {
-		return obj.SpriteProjectionOneOf1
+	if obj.SpriteProjectionAffine != nil {
+		return obj.SpriteProjectionAffine
 	}
 
-	if obj.SpriteProjectionOneOf2 != nil {
-		return obj.SpriteProjectionOneOf2
+	if obj.SpriteProjectionGrid != nil {
+		return obj.SpriteProjectionGrid
 	}
 
-	if obj.SpriteProjectionOneOf3 != nil {
-		return obj.SpriteProjectionOneOf3
+	if obj.SpriteProjectionStrips != nil {
+		return obj.SpriteProjectionStrips
 	}
 
 	// all schemas are nil
@@ -191,20 +191,20 @@ func (obj *SpriteProjection) GetActualInstance() interface{} {
 
 // Get the actual instance value
 func (obj SpriteProjection) GetActualInstanceValue() interface{} {
-	if obj.SpriteProjectionOneOf != nil {
-		return *obj.SpriteProjectionOneOf
+	if obj.SpriteProjectionAdaptive != nil {
+		return *obj.SpriteProjectionAdaptive
 	}
 
-	if obj.SpriteProjectionOneOf1 != nil {
-		return *obj.SpriteProjectionOneOf1
+	if obj.SpriteProjectionAffine != nil {
+		return *obj.SpriteProjectionAffine
 	}
 
-	if obj.SpriteProjectionOneOf2 != nil {
-		return *obj.SpriteProjectionOneOf2
+	if obj.SpriteProjectionGrid != nil {
+		return *obj.SpriteProjectionGrid
 	}
 
-	if obj.SpriteProjectionOneOf3 != nil {
-		return *obj.SpriteProjectionOneOf3
+	if obj.SpriteProjectionStrips != nil {
+		return *obj.SpriteProjectionStrips
 	}
 
 	// all schemas are nil

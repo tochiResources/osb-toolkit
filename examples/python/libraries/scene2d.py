@@ -12,76 +12,84 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
+from shared.helpers import as_model
 
-from osbtk import client
+from osbtk import Generator
+from osbtk.client import Object2d, Scene2d as Scene2dClient
 from osbtk.client.options import (
     Line2dCreateOptions,
     Mesh2dCreateOptions,
-    Scene2dAddChildOptions,
-    Scene2dCreateNodeOptions,
-    Scene2dGenerateOptions,
-    Scene2dTimeRangeOptions,
+    Node2dCreateOptions,
+    Sprite2dCreateOptions,
     Triangle2dCreateOptions,
 )
-from osbtk.models import Scene2d, OsbLayer, OsbOrigin
+from osbtk.models import (
+    Node2d,
+    Object2d as Object2dModel,
+    OsbLayer,
+    OsbOrigin,
+    Scene,
+    Scene2d as Scene2dModel,
+)
 
 
 def main() -> None:
-    root = client.scene2d.create_node(
-        Scene2dCreateNodeOptions(
-            layer=OsbLayer.FOREGROUND,
-            name="root",
+    with Generator() as generator, Scene2dClient() as scene_client:
+        root = scene_client.create_node(
+            Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root")
         )
-    )
-    sprite = client.scene2d.create_sprite(
-        texturePath="sb/dot.png",
-        origin=OsbOrigin.CENTRE,
-    )
-    line = client.line2d.create(
-        Line2dCreateOptions(
-            texturePath="sb/line.png",
-            origin=OsbOrigin.CENTRELEFT,
-            bitmapSize=[100, 100],
+        sprite = scene_client.create_sprite(
+            Sprite2dCreateOptions(texturePath="sb/dot.png", origin=OsbOrigin.CENTRE)
         )
-    )
-    triangle = client.triangle2d.create(
-        Triangle2dCreateOptions(
-            texturePath="sb/tri.png",
-            origin=OsbOrigin.TOPLEFT,
-            bitmapSize=[100, 100],
+        line = scene_client.create_line(
+            Line2dCreateOptions(
+                texturePath="sb/line.png",
+                origin=OsbOrigin.CENTRELEFT,
+                bitmapSize=[100, 100],
+            )
         )
-    )
-    mesh = client.mesh2d.create(
-        Mesh2dCreateOptions(
-            texturePath="sb/mesh.png",
-            origin=OsbOrigin.TOPLEFT,
-            bitmapSize=[100, 100],
+        triangle = scene_client.create_triangle(
+            Triangle2dCreateOptions(
+                texturePath="sb/tri.png",
+                origin=OsbOrigin.TOPLEFT,
+                bitmapSize=[100, 100],
+            )
         )
-    )
-    with_sprite = client.scene2d.add_child(
-        Scene2dAddChildOptions(
-            child=sprite,
-            scene=Scene2d(root=root),
+        mesh = scene_client.create_mesh(
+            Mesh2dCreateOptions(
+                texturePath="sb/mesh.png",
+                origin=OsbOrigin.TOPLEFT,
+                bitmapSize=[100, 100],
+            )
         )
-    )
-    with_line = client.scene2d.add_child(
-        Scene2dAddChildOptions(child=line, scene=with_sprite)
-    )
-    baked = client.scene2d.generate(Scene2dGenerateOptions(input=with_line))
-    time_range = client.scene2d.time_range(
-        Scene2dTimeRangeOptions(scene=with_line)
-    )
 
-    print(
-        {
-            "created": {
-                "triangle": triangle.triangle is not None,
-                "mesh": mesh.mesh is not None,
-            },
-            "layers": len(baked.layers),
-            "range": time_range,
-        }
-    )
+        sprite_model = as_model(Node2d, sprite.value)
+        line_model = as_model(Node2d, line.value)
+        triangle_model = as_model(Node2d, triangle.value)
+        mesh_model = as_model(Node2d, mesh.value)
+        with Object2d(as_model(Object2dModel, root.value)) as root_object:
+            with_children = (
+                root_object.add_child(sprite_model)
+                .add_child(line_model)
+                .add_child(triangle_model)
+                .add_child(mesh_model)
+            )
+            root_model = as_model(Node2d, with_children.value)
+        scene = Scene2dModel(root=root_model)
+        with Scene2dClient(scene) as bound:
+            time_range = bound.time_range()
+        baked = generator.generate_scene(Scene(scene2d=scene))
+
+        print(
+            {
+                "created": {
+                    "triangle": triangle_model.triangle is not None,
+                    "mesh": mesh_model.mesh is not None,
+                },
+                "layers": len(baked.layers),
+                "range": time_range,
+            }
+        )
 
 
 if __name__ == "__main__":

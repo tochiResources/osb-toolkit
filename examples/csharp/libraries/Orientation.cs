@@ -16,9 +16,9 @@ public static class Orientation
             new OrientationResolveOptions
             {
                 Orientation = new SpriteOrientation(
-                    new SpriteOrientationOneOf(
+                    new SpriteOrientationLegacy(
                         axis: LegacyAxis.UnitX,
-                        mode: SpriteOrientationOneOf.ModeEnum.Legacy
+                        mode: SpriteOrientationLegacy.ModeEnum.Legacy
                     )
                 ),
                 Context = ExampleHelpers.CameraContext(),

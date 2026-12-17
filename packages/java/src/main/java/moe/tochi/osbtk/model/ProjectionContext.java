@@ -322,7 +322,7 @@ public class ProjectionContext {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ProjectionContext.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ProjectionContext.class) {
          return null; // this class only serializes 'ProjectionContext' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

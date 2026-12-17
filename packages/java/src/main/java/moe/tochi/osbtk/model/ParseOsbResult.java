@@ -198,7 +198,7 @@ public class ParseOsbResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ParseOsbResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ParseOsbResult.class) {
          return null; // this class only serializes 'ParseOsbResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

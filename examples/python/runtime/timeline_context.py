@@ -12,11 +12,12 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU
+from shared.helpers import OSU, as_model
 
-from osbtk import client
+from osbtk import Generator, client
+from osbtk.client import Object2d, Scene2d as Scene2dClient
 from osbtk.client.options import (
-    Scene2dAddChildOptions,
+    Node2dCreateOptions,
     Sprite2dCreateOptions,
     TimelineContextAddSceneOptions,
     TimelineContextAssignMapsetOptions,
@@ -28,7 +29,15 @@ from osbtk.client.options import (
     WorldGenerateOptions,
     WorldTimeOptions,
 )
-from osbtk.models import BakeOptions, Mapset, OsbOrigin, Scene, Scene2d
+from osbtk.models import (
+    BakeOptions,
+    Mapset,
+    Node2d,
+    Object2d as Object2dModel,
+    OsbOrigin,
+    Scene,
+    Scene2d,
+)
 
 
 def main() -> None:
@@ -59,34 +68,39 @@ def main() -> None:
         TimelineContextTimeOptions(timeline=timeline, time=1000)
     )
 
-    sprite = client.scene2d.create_sprite(
-        Sprite2dCreateOptions(
-            texturePath="sb/dot.png", name="dot", origin=OsbOrigin.CENTRE
+    with Scene2dClient() as scene_client:
+        root = scene_client.create_node(Node2dCreateOptions(name="root"))
+        sprite = scene_client.create_sprite(
+            Sprite2dCreateOptions(
+                texturePath="sb/dot.png", name="dot", origin=OsbOrigin.CENTRE
+            )
         )
-    )
-    scene = client.scene2d.add_child(
-        Scene2dAddChildOptions(
-            child=sprite, scene=Scene2d(name="timeline-scene")
-        )
-    )
+        sprite_model = as_model(Node2d, sprite.value)
+        with Object2d(as_model(Object2dModel, root.value)) as root_object:
+            with_child = root_object.add_child(sprite_model)
+            root_model = as_model(Node2d, with_child.value)
+        scene = Scene2d(name="timeline-scene", root=root_model)
     timeline = client.timeline_context.add_scene(
         TimelineContextAddSceneOptions(
             timeline=timeline, scene=Scene(scene2d=scene)
         )
     )
 
-    world = client.world.create(WorldCreateOptions(name="timeline-world"))
-    world = client.world.add_timeline(
-        WorldAddTimelineOptions(world=world, timeline=timeline)
-    )
-    active_timeline = client.world.active_timeline(
-        WorldTimeOptions(world=world, time=1000)
-    )
-    baked = client.world.generate(
-        WorldGenerateOptions(
-            world=world, options=BakeOptions(startTime=0, endTime=0)
-        )
-    )
+    with Generator() as generator:
+        with generator.create_world(
+            WorldCreateOptions(name="timeline-world")
+        ) as world:
+            with world.add_timeline(
+                WorldAddTimelineOptions(timeline=timeline)
+            ) as with_timeline:
+                active_timeline = with_timeline.active_timeline(
+                    WorldTimeOptions(time=1000)
+                )
+                baked = with_timeline.generate(
+                    WorldGenerateOptions(
+                        options=BakeOptions(startTime=0, endTime=0)
+                    )
+                )
 
     print(
         {

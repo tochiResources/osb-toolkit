@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Scene2d;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A `Scene2d.generate` request: a plain 2D scene.

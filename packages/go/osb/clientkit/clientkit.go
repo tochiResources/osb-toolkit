@@ -22,8 +22,8 @@ type Client struct {
 	// API is the low-level stateless bridge client.
 	API *osb.ClientAPI
 
-	// Core is the Core OsbClient.
-	Core *core.Core
+	// Engine is the Engine OsbClient.
+	Engine *core.Engine
 	// Color is the Color OsbClient.
 	Color *core.Color
 	// Command is the Command OsbClient.
@@ -47,14 +47,6 @@ type Client struct {
 	// Timeline is the Timeline OsbClient.
 	Timeline *core.Timeline
 
-	// Beatmap is the Beatmap OsbClient.
-	Beatmap *libraries.Beatmap
-	// Camera2d is the Camera2d OsbClient.
-	Camera2d *libraries.Camera2d
-	// Camera3d is the Camera3d OsbClient.
-	Camera3d *libraries.Camera3d
-	// ControlPoint is the ControlPoint OsbClient.
-	ControlPoint *libraries.ControlPoint
 	// Diagnostics is the Diagnostics OsbClient.
 	Diagnostics *libraries.Diagnostics
 	// Helpers is the Helpers OsbClient.
@@ -65,52 +57,22 @@ type Client struct {
 	Image *libraries.Image
 	// ImageGen is the ImageGen OsbClient.
 	ImageGen *libraries.ImageGen
-	// Line2d is the Line2d OsbClient.
-	Line2d *libraries.Line2d
-	// Line3d is the Line3d OsbClient.
-	Line3d *libraries.Line3d
 	// Loop is the Loop OsbClient.
 	Loop *libraries.Loop
 	// Media is the Media OsbClient.
 	Media *libraries.Media
-	// Mesh2d is the Mesh2d OsbClient.
-	Mesh2d *libraries.Mesh2d
-	// Mesh3d is the Mesh3d OsbClient.
-	Mesh3d *libraries.Mesh3d
-	// Node2d is the Node2d OsbClient.
-	Node2d *libraries.Node2d
-	// Node3d is the Node3d OsbClient.
-	Node3d *libraries.Node3d
-	// Object2d is the Object2d OsbClient.
-	Object2d *libraries.Object2d
-	// Object3d is the Object3d OsbClient.
-	Object3d *libraries.Object3d
 	// Optimize is the Optimize OsbClient.
 	Optimize *libraries.Optimize
 	// Orientation is the Orientation OsbClient.
 	Orientation *libraries.Orientation
 	// Procedural is the Procedural OsbClient.
 	Procedural *libraries.Procedural
-	// Scene2d is the Scene2d OsbClient.
-	Scene2d *libraries.Scene2d
-	// Scene3d is the Scene3d OsbClient.
-	Scene3d *libraries.Scene3d
-	// Sprite2d is the Sprite2d OsbClient.
-	Sprite2d *libraries.Sprite2d
-	// Sprite3d is the Sprite3d OsbClient.
-	Sprite3d *libraries.Sprite3d
 	// Subdivision is the Subdivision OsbClient.
 	Subdivision *libraries.Subdivision
 	// Text is the Text OsbClient.
 	Text *libraries.Text
 	// TimelineContext is the TimelineContext OsbClient.
 	TimelineContext *libraries.TimelineContext
-	// Triangle2d is the Triangle2d OsbClient.
-	Triangle2d *libraries.Triangle2d
-	// Triangle3d is the Triangle3d OsbClient.
-	Triangle3d *libraries.Triangle3d
-	// World is the World OsbClient.
-	World *libraries.World
 }
 
 // New builds the stateless client over the native bridge.
@@ -118,7 +80,7 @@ func New() (*Client, error) {
 	session := osb.NewStatelessSession(nil)
 	return &Client{
 		API:             session.API,
-		Core:            new(core.Core),
+		Engine:          new(core.Engine),
 		Color:           new(core.Color),
 		Command:         new(core.Command),
 		Curve:           new(core.Curve),
@@ -130,38 +92,19 @@ func New() (*Client, error) {
 		Parsing:         new(core.Parsing),
 		StoryboardField: new(core.StoryboardField),
 		Timeline:        new(core.Timeline),
-		Beatmap:         new(libraries.Beatmap),
-		Camera2d:        new(libraries.Camera2d),
-		Camera3d:        new(libraries.Camera3d),
-		ControlPoint:    new(libraries.ControlPoint),
 		Diagnostics:     new(libraries.Diagnostics),
 		Helpers:         new(libraries.Helpers),
 		IO:              new(libraries.IO),
 		Image:           new(libraries.Image),
 		ImageGen:        new(libraries.ImageGen),
-		Line2d:          new(libraries.Line2d),
-		Line3d:          new(libraries.Line3d),
 		Loop:            new(libraries.Loop),
 		Media:           new(libraries.Media),
-		Mesh2d:          new(libraries.Mesh2d),
-		Mesh3d:          new(libraries.Mesh3d),
-		Node2d:          new(libraries.Node2d),
-		Node3d:          new(libraries.Node3d),
-		Object2d:        new(libraries.Object2d),
-		Object3d:        new(libraries.Object3d),
 		Optimize:        new(libraries.Optimize),
 		Orientation:     new(libraries.Orientation),
 		Procedural:      new(libraries.Procedural),
-		Scene2d:         new(libraries.Scene2d),
-		Scene3d:         new(libraries.Scene3d),
-		Sprite2d:        new(libraries.Sprite2d),
-		Sprite3d:        new(libraries.Sprite3d),
 		Subdivision:     new(libraries.Subdivision),
 		Text:            new(libraries.Text),
 		TimelineContext: new(libraries.TimelineContext),
-		Triangle2d:      new(libraries.Triangle2d),
-		Triangle3d:      new(libraries.Triangle3d),
-		World:           new(libraries.World),
 	}, nil
 }
 

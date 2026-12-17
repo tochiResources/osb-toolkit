@@ -16,7 +16,7 @@ inline sdk::PointList CurveBase::arc(sdk::Vector2 center, double radius, double 
     positional_options.radius = radius;
     positional_options.start_angle = start_angle;
     positional_options.sweep_angle = sweep_angle;
-    return arc(positional_options);
+    return CurveBase::arc(positional_options);
 }
 
 inline sdk::PointList CurveBase::arc(sdk::Vector2 center, double radius, double start_angle, double sweep_angle, int count) {
@@ -26,7 +26,7 @@ inline sdk::PointList CurveBase::arc(sdk::Vector2 center, double radius, double 
     positional_options.start_angle = start_angle;
     positional_options.sweep_angle = sweep_angle;
     positional_options.count = count;
-    return arc(positional_options);
+    return CurveBase::arc(positional_options);
 }
 
 inline Json CurveBase::boolean(const BooleanOptions& options) {
@@ -38,7 +38,7 @@ inline Json CurveBase::boolean(std::vector<sdk::Vector2> clip, sdk::BooleanOpera
     positional_options.clip = clip;
     positional_options.operation = operation;
     positional_options.subject = subject;
-    return boolean(positional_options);
+    return CurveBase::boolean(positional_options);
 }
 
 inline sdk::Box2 CurveBase::bounding_box(const CurveOptions& options) {
@@ -48,7 +48,7 @@ inline sdk::Box2 CurveBase::bounding_box(const CurveOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int>> inline sdk::Box2 CurveBase::bounding_box(T&& value) {
     CurveOptions positional_options;
     positional_options.curve = std::forward<T>(value);
-    return bounding_box(positional_options);
+    return CurveBase::bounding_box(positional_options);
 }
 
 inline double CurveBase::curvature(const CurvePointOptions& options) {
@@ -59,7 +59,7 @@ inline double CurveBase::curvature(sdk::CurveSpec curve, double t) {
     CurvePointOptions positional_options;
     positional_options.curve = curve;
     positional_options.t = t;
-    return curvature(positional_options);
+    return CurveBase::curvature(positional_options);
 }
 
 inline double CurveBase::curvature(sdk::CurveSpec curve, double t, bool by_arc_length) {
@@ -67,7 +67,7 @@ inline double CurveBase::curvature(sdk::CurveSpec curve, double t, bool by_arc_l
     positional_options.curve = curve;
     positional_options.t = t;
     positional_options.by_arc_length = by_arc_length;
-    return curvature(positional_options);
+    return CurveBase::curvature(positional_options);
 }
 
 inline double CurveBase::distance_to(const CurveDistanceOptions& options) {
@@ -78,7 +78,7 @@ inline double CurveBase::distance_to(sdk::CurveSpec curve, sdk::Vector2 point) {
     CurveDistanceOptions positional_options;
     positional_options.curve = curve;
     positional_options.point = point;
-    return distance_to(positional_options);
+    return CurveBase::distance_to(positional_options);
 }
 
 inline sdk::PointList CurveBase::ellipse(const EllipseOptions& options) {
@@ -90,7 +90,7 @@ inline sdk::PointList CurveBase::ellipse(sdk::Vector2 center, double radius_x, d
     positional_options.center = center;
     positional_options.radius_x = radius_x;
     positional_options.radius_y = radius_y;
-    return ellipse(positional_options);
+    return CurveBase::ellipse(positional_options);
 }
 
 inline sdk::PointList CurveBase::ellipse(sdk::Vector2 center, double radius_x, double radius_y, int count) {
@@ -99,7 +99,7 @@ inline sdk::PointList CurveBase::ellipse(sdk::Vector2 center, double radius_x, d
     positional_options.radius_x = radius_x;
     positional_options.radius_y = radius_y;
     positional_options.count = count;
-    return ellipse(positional_options);
+    return CurveBase::ellipse(positional_options);
 }
 
 inline Json CurveBase::fit(const FitOptions& options) {
@@ -110,7 +110,7 @@ inline Json CurveBase::fit(std::vector<sdk::Vector2> points, double tolerance) {
     FitOptions positional_options;
     positional_options.points = points;
     positional_options.tolerance = tolerance;
-    return fit(positional_options);
+    return CurveBase::fit(positional_options);
 }
 
 inline sdk::PointList CurveBase::flatten(const CurveOptions& options) {
@@ -120,7 +120,7 @@ inline sdk::PointList CurveBase::flatten(const CurveOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int>> inline sdk::PointList CurveBase::flatten(T&& value) {
     CurveOptions positional_options;
     positional_options.curve = std::forward<T>(value);
-    return flatten(positional_options);
+    return CurveBase::flatten(positional_options);
 }
 
 inline double CurveBase::length(const CurveOptions& options) {
@@ -130,7 +130,7 @@ inline double CurveBase::length(const CurveOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::CurveSpec, T>, int>> inline double CurveBase::length(T&& value) {
     CurveOptions positional_options;
     positional_options.curve = std::forward<T>(value);
-    return length(positional_options);
+    return CurveBase::length(positional_options);
 }
 
 inline Json CurveBase::line_intersect(const LineIntersectOptions& options) {
@@ -143,7 +143,7 @@ inline Json CurveBase::line_intersect(sdk::Vector2 a1, sdk::Vector2 a2, sdk::Vec
     positional_options.a2 = a2;
     positional_options.b1 = b1;
     positional_options.b2 = b2;
-    return line_intersect(positional_options);
+    return CurveBase::line_intersect(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::normal(const CurvePointOptions& options) {
@@ -154,7 +154,7 @@ inline sdk::Vector2 CurveBase::normal(sdk::CurveSpec curve, double t) {
     CurvePointOptions positional_options;
     positional_options.curve = curve;
     positional_options.t = t;
-    return normal(positional_options);
+    return CurveBase::normal(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::normal(sdk::CurveSpec curve, double t, bool by_arc_length) {
@@ -162,7 +162,7 @@ inline sdk::Vector2 CurveBase::normal(sdk::CurveSpec curve, double t, bool by_ar
     positional_options.curve = curve;
     positional_options.t = t;
     positional_options.by_arc_length = by_arc_length;
-    return normal(positional_options);
+    return CurveBase::normal(positional_options);
 }
 
 inline sdk::PointList CurveBase::offset(const CurveOffsetOptions& options) {
@@ -173,7 +173,7 @@ inline sdk::PointList CurveBase::offset(sdk::CurveSpec curve, double distance) {
     CurveOffsetOptions positional_options;
     positional_options.curve = curve;
     positional_options.distance = distance;
-    return offset(positional_options);
+    return CurveBase::offset(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::point(const CurvePointOptions& options) {
@@ -184,7 +184,7 @@ inline sdk::Vector2 CurveBase::point(sdk::CurveSpec curve, double t) {
     CurvePointOptions positional_options;
     positional_options.curve = curve;
     positional_options.t = t;
-    return point(positional_options);
+    return CurveBase::point(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::point(sdk::CurveSpec curve, double t, bool by_arc_length) {
@@ -192,7 +192,7 @@ inline sdk::Vector2 CurveBase::point(sdk::CurveSpec curve, double t, bool by_arc
     positional_options.curve = curve;
     positional_options.t = t;
     positional_options.by_arc_length = by_arc_length;
-    return point(positional_options);
+    return CurveBase::point(positional_options);
 }
 
 inline sdk::PointList CurveBase::sample(const CurveSampleOptions& options) {
@@ -203,7 +203,7 @@ inline sdk::PointList CurveBase::sample(int count, sdk::CurveSpec curve) {
     CurveSampleOptions positional_options;
     positional_options.count = count;
     positional_options.curve = curve;
-    return sample(positional_options);
+    return CurveBase::sample(positional_options);
 }
 
 inline sdk::PointList CurveBase::sample(int count, sdk::CurveSpec curve, bool by_arc_length) {
@@ -211,7 +211,7 @@ inline sdk::PointList CurveBase::sample(int count, sdk::CurveSpec curve, bool by
     positional_options.count = count;
     positional_options.curve = curve;
     positional_options.by_arc_length = by_arc_length;
-    return sample(positional_options);
+    return CurveBase::sample(positional_options);
 }
 
 inline sdk::PointList CurveBase::stroke(const StrokeOptions& options) {
@@ -222,7 +222,7 @@ inline sdk::PointList CurveBase::stroke(std::vector<sdk::Vector2> points, double
     StrokeOptions positional_options;
     positional_options.points = points;
     positional_options.width = width;
-    return stroke(positional_options);
+    return CurveBase::stroke(positional_options);
 }
 
 inline sdk::PointList CurveBase::stroke(std::vector<sdk::Vector2> points, double width, bool closed) {
@@ -230,7 +230,7 @@ inline sdk::PointList CurveBase::stroke(std::vector<sdk::Vector2> points, double
     positional_options.points = points;
     positional_options.width = width;
     positional_options.closed = closed;
-    return stroke(positional_options);
+    return CurveBase::stroke(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::tangent(const CurvePointOptions& options) {
@@ -241,7 +241,7 @@ inline sdk::Vector2 CurveBase::tangent(sdk::CurveSpec curve, double t) {
     CurvePointOptions positional_options;
     positional_options.curve = curve;
     positional_options.t = t;
-    return tangent(positional_options);
+    return CurveBase::tangent(positional_options);
 }
 
 inline sdk::Vector2 CurveBase::tangent(sdk::CurveSpec curve, double t, bool by_arc_length) {
@@ -249,7 +249,7 @@ inline sdk::Vector2 CurveBase::tangent(sdk::CurveSpec curve, double t, bool by_a
     positional_options.curve = curve;
     positional_options.t = t;
     positional_options.by_arc_length = by_arc_length;
-    return tangent(positional_options);
+    return CurveBase::tangent(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

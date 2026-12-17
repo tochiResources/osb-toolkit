@@ -25,7 +25,7 @@ public abstract class Animation : AnimationBase, IDisposable
     /// <summary>
     /// Returns whether `value` is a `Animation` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Animation;
+    public static bool InstanceOf(object value) => value is AnimationBase;
 
 
 

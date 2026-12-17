@@ -29,14 +29,14 @@ type WorldCreateRequest struct {
 	Name NullableString `json:"name,omitempty"`
 	// World-root opacity keyframes applied to elements in the world.
 	Opacity []Keyframe1 `json:"opacity,omitempty"`
+	// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+	Orientation []Keyframe4 `json:"orientation,omitempty"`
 	// World-root pivot keyframes applied to elements in the world.
 	Pivot []Keyframe3 `json:"pivot,omitempty"`
 	// World-root position keyframes applied to elements in the world.
 	Position []Keyframe3 `json:"position,omitempty"`
 	// World-root Euler rotation keyframes in radians applied to elements in the world.
 	Rotation []Keyframe3 `json:"rotation,omitempty"`
-	// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-	RotationQuaternion []Keyframe4 `json:"rotationQuaternion,omitempty"`
 	// World-root X-axis rotation keyframes applied to elements in the world.
 	RotationX []Keyframe1 `json:"rotationX,omitempty"`
 	// World-root Y-axis rotation keyframes applied to elements in the world.
@@ -252,6 +252,38 @@ func (o *WorldCreateRequest) SetOpacity(v []Keyframe1) {
 	o.Opacity = v
 }
 
+// GetOrientation returns the Orientation field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetOrientation() []Keyframe4 {
+	if o == nil || IsNil(o.Orientation) {
+		var ret []Keyframe4
+		return ret
+	}
+	return o.Orientation
+}
+
+// GetOrientationOk returns a tuple with the Orientation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetOrientationOk() ([]Keyframe4, bool) {
+	if o == nil || IsNil(o.Orientation) {
+		return nil, false
+	}
+	return o.Orientation, true
+}
+
+// HasOrientation returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasOrientation() bool {
+	if o != nil && !IsNil(o.Orientation) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrientation gets a reference to the given []Keyframe4 and assigns it to the Orientation field.
+func (o *WorldCreateRequest) SetOrientation(v []Keyframe4) {
+	o.Orientation = v
+}
+
 // GetPivot returns the Pivot field value if set, zero value otherwise.
 func (o *WorldCreateRequest) GetPivot() []Keyframe3 {
 	if o == nil || IsNil(o.Pivot) {
@@ -346,38 +378,6 @@ func (o *WorldCreateRequest) HasRotation() bool {
 // SetRotation gets a reference to the given []Keyframe3 and assigns it to the Rotation field.
 func (o *WorldCreateRequest) SetRotation(v []Keyframe3) {
 	o.Rotation = v
-}
-
-// GetRotationQuaternion returns the RotationQuaternion field value if set, zero value otherwise.
-func (o *WorldCreateRequest) GetRotationQuaternion() []Keyframe4 {
-	if o == nil || IsNil(o.RotationQuaternion) {
-		var ret []Keyframe4
-		return ret
-	}
-	return o.RotationQuaternion
-}
-
-// GetRotationQuaternionOk returns a tuple with the RotationQuaternion field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *WorldCreateRequest) GetRotationQuaternionOk() ([]Keyframe4, bool) {
-	if o == nil || IsNil(o.RotationQuaternion) {
-		return nil, false
-	}
-	return o.RotationQuaternion, true
-}
-
-// HasRotationQuaternion returns a boolean if a field has been set.
-func (o *WorldCreateRequest) HasRotationQuaternion() bool {
-	if o != nil && !IsNil(o.RotationQuaternion) {
-		return true
-	}
-
-	return false
-}
-
-// SetRotationQuaternion gets a reference to the given []Keyframe4 and assigns it to the RotationQuaternion field.
-func (o *WorldCreateRequest) SetRotationQuaternion(v []Keyframe4) {
-	o.RotationQuaternion = v
 }
 
 // GetRotationX returns the RotationX field value if set, zero value otherwise.
@@ -651,6 +651,9 @@ func (o WorldCreateRequest) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Opacity) {
 		toSerialize["opacity"] = o.Opacity
 	}
+	if !IsNil(o.Orientation) {
+		toSerialize["orientation"] = o.Orientation
+	}
 	if !IsNil(o.Pivot) {
 		toSerialize["pivot"] = o.Pivot
 	}
@@ -659,9 +662,6 @@ func (o WorldCreateRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Rotation) {
 		toSerialize["rotation"] = o.Rotation
-	}
-	if !IsNil(o.RotationQuaternion) {
-		toSerialize["rotationQuaternion"] = o.RotationQuaternion
 	}
 	if !IsNil(o.RotationX) {
 		toSerialize["rotationX"] = o.RotationX

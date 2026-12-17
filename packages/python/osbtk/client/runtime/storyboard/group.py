@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.group_api import GroupAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.group import Group as GroupBase
 from osbtk.client.runtime.storyboard.animation import Animation, AnimationImpl
 from osbtk.client.runtime.storyboard.sample import Sample, SampleImpl
@@ -33,7 +33,7 @@ class Group(GroupBase):
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Group` client."""
-        return isinstance(value, Group)
+        return isinstance(value, GroupBase)
 
     def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:
         """Creates the public sprite client for a layer/sprite handle pair."""

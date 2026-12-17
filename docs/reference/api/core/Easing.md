@@ -50,6 +50,24 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 | `easing` | `Easing` | yes | The easing function. |
 | `t` | `number` | yes | The normalized time. |
 
+### `applyEasing`
+
+Evaluate a named easing function at a normalized time in 0..1.
+
+```ts
+static applyEasing(easing: Easing, t: number): number
+static applyEasing(options: ApplyEasingOptions): number
+```
+
+**Options — `ApplyEasingOptions`**
+
+An easing evaluation request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `easing` | `Easing` | yes | The easing function. |
+| `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
+
 ### `bezierValue`
 
 Evaluate a cubic-bezier easing curve at normalized time t.
@@ -129,6 +147,27 @@ Compose two easing functions as outer(inner(t)).
 | `inner` | `Easing` | yes | The inner easing. |
 | `outer` | `Easing` | yes | The outer easing. |
 | `t` | `number` | yes | The normalized time. |
+
+### `easingValue`
+
+Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+```ts
+static easingValue(t: number): number
+static easingValue(t: number, easing: Easing | null): number
+static easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): number
+static easingValue(options: EasingValueOptions): number
+```
+
+**Options — `EasingValueOptions`**
+
+A named-or-custom easing evaluation request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
+| `easing` | `Easing | null` | no | A named easing (used when `cubicBezier` is absent). |
+| `cubicBezier` | `CubicBezierEasing | null` | no | A CSS-style cubic-bezier easing. |
 
 ### `mirrorEasing`
 

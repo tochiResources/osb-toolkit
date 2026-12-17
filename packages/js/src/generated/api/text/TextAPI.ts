@@ -17,7 +17,7 @@ import {
     type Node3d,
     Node3dFromJSON,
     Node3dToJSON,
-} from '../../models/scene/Node3d';
+} from '../../models/storyboard/Node3d';
 import {
     type TextLayoutRequest,
     TextLayoutRequestFromJSON,

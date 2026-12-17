@@ -10,7 +10,7 @@ from osbtk.models.api.image.render_shapes_request import RenderShapesRequest
 from osbtk.models.color.rgba_color import RgbaColor
 from osbtk.models.image.shape import Shape
 from osbtk.client.options import AtlasOptions, RenderShapesOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

@@ -2,89 +2,95 @@ import { describe, expect, it } from 'vitest';
 
 import {
   Camera3d,
+  DimensionKind,
   Easing,
   Generator,
-  Line3d,
+  Mesh3d,
+  Object2d,
   Object3d,
   OsbOrigin,
-  client,
   Parsing,
-  DimensionKind,
+  World,
+  client,
 } from '../../src/index';
 describe('@tochii/osb-sdk-js (scenes)', () => {
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
-    const camera = Camera3d;
-    const state = await camera.stateAt({
-      camera: {
+    const generator = new Generator();
+    try {
+      const camera = new Camera3d({
         position: [{ time: 0, value: [0, 0, 5] }],
         nearClip: [{ time: 0, value: 1 }],
         farClip: [{ time: 0, value: 10 }],
-      },
-      time: 0,
-    });
-    const projected = await camera.toScreenSpace({
-      camera: state,
-      transform: state.viewProjection,
-      point: { x: 0, y: 0, z: 0 },
-    });
-    expect(projected.x).toBeCloseTo(427, 0);
-    expect(projected.y).toBeCloseTo(240, 0);
-    const expectedLinear = (2 * 1) / (10 + 1 - 0.5 * (10 - 1));
-    expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
-    expect(await camera.opacityAt({ camera: state, distance: 5 })).toBeCloseTo(1, 6);
+      });
+      const state = await camera.stateAt({ time: 0 });
+      const projected = await camera.toScreenSpace({
+        camera: state,
+        transform: state.viewProjection!,
+        point: { x: 0, y: 0, z: 0 },
+      });
+      expect(projected.x).toBeCloseTo(427, 0);
+      expect(projected.y).toBeCloseTo(240, 0);
+      const expectedLinear = (2 * 1) / (10 + 1 - 0.5 * (10 - 1));
+      expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
 
-    const line = Line3d;
-    const extended = await line.createEx({
-      texturePath: 'sb/body.png',
-      edgeSprite: 'sb/edge.png',
-      capSprite: 'sb/cap.png',
-      startThickness: 1,
-      endThickness: 3,
-      orientedCaps: true,
-    });
-    expect(extended.kind).toBe('lineEx');
-    expect(extended.index).toBe(0);
-    expect(extended.edgeSprite).toBe('sb/edge.png');
-    expect(extended.endThickness?.[0]?.value).toBe(3);
+      const extended = await generator.createLine3dEx({
+        texturePath: 'sb/body.png',
+        edgeSprite: 'sb/edge.png',
+        capSprite: 'sb/cap.png',
+        startThickness: 1,
+        endThickness: 3,
+        orientedCaps: true,
+      });
+      expect(extended.value.kind).toBe('lineEx');
+      expect(extended.value.index).toBe(0);
+      expect(extended.value.edgeSprite).toBe('sb/edge.png');
+      expect(extended.value.endThickness?.[0]?.value).toBe(3);
 
-    const object3d = Object3d;
-    const objectState = await object3d.stateAt({
-      node: {
+      const object3d = new Object3d({
         index: 0,
         sprite: 'sb/dot.png',
         rotationX: [
           { time: 0, value: 0 },
           { time: 1000, value: 1 },
         ],
-        rotationQuaternion: [{ time: 0, value: [0, 0, 0, 1] }],
+        orientation: [{ time: 0, value: [0, 0, 0, 1] }],
         sorter: 'byIndex',
         drawBelowParent: true,
-      },
-      time: 500,
-    });
-    expect(objectState.time).toBe(500);
-    expect(objectState.rotationXyz.x).toBeCloseTo(0.5, 6);
-    expect(objectState.rotationBefore.x).toBeCloseTo(0.4667, 3);
-    const flipped = await object3d.rotationFlip({ state: objectState, flip: true });
-    expect(flipped.rotationXyz.x).toBeCloseTo(-0.5, 6);
+      } as never);
+      const objectState = await object3d.stateAt({ time: 500 });
+      expect(objectState.time).toBe(500);
+      expect(objectState.rotationXyz!.x).toBeCloseTo(0.5, 6);
+      expect(objectState.rotationBefore!.x).toBeCloseTo(0.4667, 3);
+      const mesh = new Mesh3d();
+      const flipped = await mesh.rotationFlip({ state: objectState, flip: true });
+      expect(flipped.rotationXyz!.x).toBeCloseTo(-0.5, 6);
 
-    // Read-only collection indexes are populated from collection position,
-    // while sortIndex is the separate sorter key.
-    const sorted = await client.scene3d.generate({
-      nodes: [
-        {
-          index: 0,
-          kind: 'group',
-          sorter: 'byIndex',
-          children: [
-            { index: 0, sprite: 'sb/low.png', sortIndex: 1 },
-            { index: 1, sprite: 'sb/high.png', sortIndex: 5 },
-          ],
+      // Read-only collection indexes are populated from collection position,
+      // while sortIndex is the separate sorter key.
+      const sorted = await generator.generateScene({
+        scene: {
+          scene3d: {
+            nodes: [
+              {
+                index: 0,
+                kind: 'group',
+                sorter: 'byIndex',
+                children: [
+                  { index: 0, sprite: 'sb/low.png', sortIndex: 1 },
+                  { index: 1, sprite: 'sb/high.png', sortIndex: 5 },
+                ],
+              },
+            ],
+            options: { endTime: 0 },
+          },
         },
-      ],
-      options: { endTime: 0 },
-    });
-    expect(sorted.sprites.map(sprite => sprite.spritePath)).toEqual(['sb/high.png', 'sb/low.png']);
+      });
+      expect(
+        sorted.layers.flatMap(layer => layer.sprites).map(sprite => sprite.texturePath)
+      ).toEqual(['sb/high.png', 'sb/low.png']);
+    } finally {
+      generator.dispose();
+    }
   });
 
   it('adds generic storyboard sprites and layers as 2D and 3D children', async () => {
@@ -96,50 +102,60 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       const genericLayer = storyboard.layers.find(entry => entry.identifier === 'Foreground')!;
       const genericSprite = genericLayer.sprites[0]!;
 
-      const scene2d = await client.scene2d.addChildren([genericSprite, genericLayer], {
-        root: { index: 0 },
-      });
-      const children2d = scene2d.root?.children ?? [];
+      const root2d = new Object2d({ index: 0 } as never);
+      const object2d = await root2d.addChildren([genericSprite, genericLayer]);
+      const children2d = object2d.value.children ?? [];
       expect(children2d.map(child => child.index)).toEqual([0, 1]);
       expect(children2d[0]?.sprite?.texturePath).toBe('sb/dot.png');
       expect(children2d[1]?.layer).toBe('Foreground');
       expect(children2d[1]?.children?.[0]?.sprite?.texturePath).toBe('sb/dot.png');
-      const baked2d = await client.scene2d.generate(scene2d);
+      const baked2d = await sb.generateScene({
+        scene: { scene2d: { root: object2d.value } },
+      });
       expect(
         baked2d.layers
           .flatMap(entry => entry.sprites)
           .some(sprite => sprite.texturePath === 'sb/dot.png')
       ).toBe(true);
 
-      const node2d = await client.node2d.addChild(genericSprite, { index: 0, name: 'root' });
-      expect(node2d.children?.[0]?.transform?.position?.keys?.[0]?.value).toEqual([10, 20]);
-      const object2d = await client.object2d.addChildren([genericLayer], {
-        index: 0,
-        name: 'object',
-      });
-      expect(object2d.children?.[0]?.children?.[0]?.sprite?.texturePath).toBe('sb/dot.png');
+      const rootNode2d = new Object2d({ index: 0, name: 'root' } as never);
+      const node2d = await rootNode2d.addChild(genericSprite);
+      expect(node2d.value.children?.[0]?.transform?.position?.keys?.[0]?.value).toEqual([10, 20]);
+      const named2d = new Object2d({ index: 0, name: 'object' } as never);
+      const nested2d = await named2d.addChildren([genericLayer]);
+      expect(nested2d.value.children?.[0]?.children?.[0]?.sprite?.texturePath).toBe('sb/dot.png');
 
-      const scene3d = await client.scene3d.addChildren([genericSprite, genericLayer], {
-        nodes: [],
+      const root3d = new Object3d({ index: 0 } as never);
+      const object3d = await root3d.addChildren([genericSprite, genericLayer]);
+      const nodes3d = object3d.value.children ?? [];
+      expect(nodes3d.map(node => node.index)).toEqual([0, 1]);
+      expect(nodes3d[0]?.kind).toBe('sprite');
+      expect(nodes3d[0]?.sprite).toBe('sb/dot.png');
+      expect(nodes3d[0]?.position?.[0]?.value).toEqual([10, 20, 0]);
+      expect(nodes3d[1]?.kind).toBe('group');
+      expect(nodes3d[1]?.layer).toBe('Foreground');
+      expect(nodes3d[1]?.childrenInheritLayer).toBe(true);
+      expect(nodes3d[1]?.children?.[0]?.sprite).toBe('sb/dot.png');
+      const baked3d = await sb.generateScene({
+        scene: {
+          scene3d: { nodes: nodes3d, options: { endTime: 0 } },
+        },
       });
-      expect(scene3d.nodes.map(node => node.index)).toEqual([0, 1]);
-      expect(scene3d.nodes[0]?.kind).toBe('sprite');
-      expect(scene3d.nodes[0]?.sprite).toBe('sb/dot.png');
-      expect(scene3d.nodes[0]?.position?.[0]?.value).toEqual([10, 20, 0]);
-      expect(scene3d.nodes[1]?.kind).toBe('group');
-      expect(scene3d.nodes[1]?.layer).toBe('Foreground');
-      expect(scene3d.nodes[1]?.childrenInheritLayer).toBe(true);
-      expect(scene3d.nodes[1]?.children?.[0]?.sprite).toBe('sb/dot.png');
-      const baked3d = await client.scene3d.generate({ ...scene3d, options: { endTime: 0 } });
-      expect(baked3d.sprites.map(sprite => sprite.spritePath)).toContain('sb/dot.png');
+      expect(
+        baked3d.layers.flatMap(layer => layer.sprites).map(sprite => sprite.texturePath)
+      ).toContain('sb/dot.png');
 
-      const node3d = await client.node3d.addChildren([genericSprite], { index: 0, kind: 'group' });
-      expect(node3d.children?.[0]?.kind).toBe('sprite');
-      const object3d = await client.object3d.addChild(genericLayer, { index: 0, kind: 'group' });
-      expect(object3d.children?.[0]?.kind).toBe('group');
+      const node3dRoot = new Object3d({ index: 0, kind: 'group' } as never);
+      const node3d = await node3dRoot.addChildren([genericSprite]);
+      expect(node3d.value.children?.[0]?.kind).toBe('sprite');
+      const layerRoot = new Object3d({ index: 0, kind: 'group' } as never);
+      const objectLayer3d = await layerRoot.addChild(genericLayer);
+      expect(objectLayer3d.value.children?.[0]?.kind).toBe('group');
 
       await expect(
-        client.scene3d.addChildren([{ index: 0, name: 'camera', isCamera: true }], { nodes: [] })
+        new Object3d({ index: 0 } as never).addChildren([
+          { index: 0, name: 'camera', isCamera: true },
+        ])
       ).rejects.toThrow();
     } finally {
       sb.dispose();
@@ -192,15 +208,14 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
   });
 
   it('supports worlds, camera selection and timeline mapset/difficulty context', async () => {
-    const created = await client.world.create({ name: 'main' });
-    const space = await client.world.space({ world: created });
+    const created = await new World().create({ name: 'main' });
+    const space = await created.space();
     expect(space.scale).toBeGreaterThanOrEqual(10);
     expect(space.scale).toBeLessThanOrEqual(50);
     expect(space.lodLevels).toBeGreaterThan(1);
-    const sharp = await client.world.dofAt({ world: created, distance: space.dofFocus });
+    const sharp = await created.dofAt({ distance: space.dofFocus });
     expect(sharp.opacity).toBe(1);
-    const blurred = await client.world.dofAt({
-      world: created,
+    const blurred = await created.dofAt({
       distance: space.dofFocus + space.dofRange * 2,
     });
     expect(blurred.opacity).toBeLessThan(1);
@@ -217,15 +232,13 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
         },
       },
     });
-    let world = await client.world.addCamera({
-      world: created,
+    let world = await created.addCamera({
       camera: animated(1, 'low', 0, 100),
     });
-    world = await client.world.addCamera({
-      world,
+    world = await world.addCamera({
       camera: animated(5, 'high', 0, 100),
     });
-    const active = await client.world.activeCamera({ world, time: 50 });
+    const active = await world.activeCamera({ time: 50 });
     expect(active.found).toBe(true);
     expect(active.name).toBe('high');
     expect(active.index).toBe(5);
@@ -251,10 +264,10 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     try {
       await sb.createWorld({ name: 'live', kind: DimensionKind._2d });
       const scene2d = await sb.createScene2d();
-      expect(scene2d.root).toBeDefined();
+      expect(scene2d.value.root).toBeDefined();
       await sb.createScene2d();
       const scene3d = await sb.createScene3d();
-      expect(scene3d.nodes).toEqual([]);
+      expect(scene3d.value.nodes).toEqual([]);
       expect((await sb.scenes()).count).toBe(4);
       await sb.createTimeline({ name: 'live-context' });
       await sb.assignMapset({
@@ -269,18 +282,17 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     }
   });
   it('keeps world space covering camera clips and unbounded explicit world sizes', async () => {
-    const huge = await client.world.create({
+    const huge = await new World().create({
       space: { size: { x: 1_000_000, y: 2_000_000, z: 3_000_000 } },
     });
-    const hugeSpace = await client.world.space({ world: huge });
+    const hugeSpace = await huge.space();
     expect(hugeSpace.size).toEqual({ x: 1_000_000, y: 2_000_000, z: 3_000_000 });
     expect(hugeSpace.scale).toBe(20);
 
-    const clamped = await client.world.create({ space: { scale: 500 } });
-    expect((await client.world.space({ world: clamped })).scale).toBe(50);
+    const clamped = await new World().create({ space: { scale: 500 } });
+    expect((await clamped.space()).scale).toBe(50);
 
-    const withCamera = await client.world.addCamera({
-      world: huge,
+    const withCamera = await huge.addCamera({
       camera: {
         camera3d: {
           position: [{ time: 0, value: [0, 0, 5] }],
@@ -289,7 +301,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
         },
       },
     });
-    const covered = await client.world.space({ world: withCamera });
+    const covered = await withCamera.space();
     expect(covered.nearClip).toBeLessThanOrEqual(0.1);
     expect(covered.farClip).toBeGreaterThanOrEqual(1_000_000);
   });

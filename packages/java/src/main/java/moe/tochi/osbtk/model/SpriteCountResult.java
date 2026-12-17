@@ -169,7 +169,7 @@ public class SpriteCountResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SpriteCountResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SpriteCountResult.class) {
          return null; // this class only serializes 'SpriteCountResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

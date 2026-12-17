@@ -5,13 +5,10 @@ from typing import Any, Dict, List, Optional, Union
 from osbtk.api_client import ApiClient
 
 from osbtk.models.scene.bake_options import BakeOptions
-from osbtk.models.scene.baked_value_one_of import BakedValueOneOf
-from osbtk.models.scene.baked_value_one_of1 import BakedValueOneOf1
 from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.beatmap.beatmap_break import BeatmapBreak
 from osbtk.models.curve.boolean_operation import BooleanOperation
 from osbtk.models.core.box2 import Box2
-from osbtk.models.scene.camera2d import Camera2d
-from osbtk.models.scene.camera3d import Camera3d
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.scene.camera3d_state import Camera3dState
 from osbtk.models.keyframe.channel2d import Channel2d
@@ -23,9 +20,11 @@ from osbtk.models.color.color_space import ColorSpace
 from osbtk.models.color.color_stop import ColorStop
 from osbtk.models.command.command_request_kind import CommandRequestKind
 from osbtk.models.command.command_value import CommandValue
-from osbtk.models.command.command_value_one_of import CommandValueOneOf
-from osbtk.models.command.command_value_one_of1 import CommandValueOneOf1
-from osbtk.models.command.command_value_one_of2 import CommandValueOneOf2
+from osbtk.models.command.command_value_color import CommandValueColor
+from osbtk.models.command.command_value_none import CommandValueNone
+from osbtk.models.command.command_value_parameter import CommandValueParameter
+from osbtk.models.command.command_value_scalar import CommandValueScalar
+from osbtk.models.command.command_value_vector2 import CommandValueVector2
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.curve.curve_spec import CurveSpec
@@ -36,6 +35,7 @@ from osbtk.models.optimize.export_settings import ExportSettings
 from osbtk.models.core.filesystem_context import FilesystemContext
 from osbtk.models.keyframe.flatten_mode import FlattenMode
 from osbtk.models.text.glyph_atlas import GlyphAtlas
+from osbtk.models.beatmap.hit_object import HitObject
 from osbtk.models.image.image_options import ImageOptions
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
@@ -43,12 +43,14 @@ from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.loops.loop_sample import LoopSample
 from osbtk.models.timeline.mapset import Mapset
 from osbtk.models.core.matrix4 import Matrix4
-from osbtk.models.scene.node2d import Node2d
-from osbtk.models.scene.node2d_child import Node2dChild
-from osbtk.models.scene.node3d import Node3d
-from osbtk.models.scene.node3d_child import Node3dChild
+from osbtk.models.storyboard.mesh_face import MeshFace
+from osbtk.models.storyboard.node2d import Node2d
+from osbtk.models.storyboard.node2d_child import Node2dChild
+from osbtk.models.storyboard.node3d import Node3d
+from osbtk.models.storyboard.node3d_child import Node3dChild
 from osbtk.models.parsing.obj_parse_options import ObjParseOptions
-from osbtk.models.scene.object3d_state import Object3dState
+from osbtk.models.storyboard.object2d_state import Object2dState
+from osbtk.models.storyboard.object3d_state import Object3dState
 from osbtk.models.optimize.optimize_options import OptimizeOptions
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
@@ -59,6 +61,7 @@ from osbtk.models.media.pixel_format import PixelFormat
 from osbtk.models.orientation.projection_context import ProjectionContext
 from osbtk.models.core.quaternion import Quaternion
 from osbtk.models.color.rgba_color import RgbaColor
+from osbtk.models.beatmap.sample_set import SampleSet
 from osbtk.models.scene.scene import Scene
 from osbtk.models.scene.scene2d import Scene2d
 from osbtk.models.scene.scene3d import Scene3d
@@ -74,12 +77,11 @@ from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
 from osbtk.models.text.text_options import TextOptions
 from osbtk.models.timeline.timeline_context import TimelineContext
 from osbtk.models.timeline.timeline_tree import TimelineTree
-from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
+from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
 from osbtk.models.core.vector2 import Vector2
 from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4
 from osbtk.models.media.video_codec import VideoCodec
-from osbtk.models.scene.world import World
 from osbtk.models.scene.world_space import WorldSpace
 
 @dataclass
@@ -117,6 +119,66 @@ class AtlasOptions:
     padding: Optional[int] = None
 
 @dataclass
+class BeatmapConfigureOptions:
+    """A beatmap update request."""
+    # The map artist.
+    artist: Optional[str] = None
+    # The audio filename.
+    audioFilename: Optional[str] = None
+    # The map creator.
+    creator: Optional[str] = None
+    # The map title.
+    title: Optional[str] = None
+    # The difficulty name.
+    version: Optional[str] = None
+
+@dataclass
+class BeatmapCreateOptions:
+    """A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories)."""
+    # Approach rate.
+    approachRate: Optional[float] = None
+    # The map artist.
+    artist: Optional[str] = None
+    # The audio filename.
+    audioFilename: Optional[str] = None
+    # The mapset background filename.
+    backgroundPath: Optional[str] = None
+    # Editor bookmark timestamps.
+    bookmarks: Optional[List[float]] = None
+    # Break intervals.
+    breaks: Optional[List[BeatmapBreak]] = None
+    # Circle size.
+    circleSize: Optional[float] = None
+    # Combo colors.
+    comboColors: Optional[List[Color4]] = None
+    # The map creator.
+    creator: Optional[str] = None
+    # The `.osu` format version.
+    formatVersion: Optional[int] = None
+    # Hit objects.
+    hitObjects: Optional[List[HitObject]] = None
+    # HP drain rate.
+    hpDrainRate: Optional[float] = None
+    # The beatmap id.
+    id: Optional[int] = None
+    # The ruleset mode.
+    mode: Optional[int] = None
+    # Overall difficulty.
+    overallDifficulty: Optional[float] = None
+    # Slider velocity multiplier.
+    sliderMultiplier: Optional[float] = None
+    # Slider tick rate.
+    sliderTickRate: Optional[float] = None
+    # Stack leniency.
+    stackLeniency: Optional[float] = None
+    # Timing points.
+    timingPoints: Optional[List[ControlPoint]] = None
+    # The map title.
+    title: Optional[str] = None
+    # The difficulty name.
+    version: Optional[str] = None
+
+@dataclass
 class BeatmapNameOptions:
     """A request naming a beatmap difficulty."""
     # The beatmap difficulty name (`version`).
@@ -125,16 +187,8 @@ class BeatmapNameOptions:
 @dataclass
 class BeatmapTimeOptions:
     """A timing query against a beatmap model."""
-    # The beatmap model whose timing is queried.
-    beatmap: Beatmap
     # The query time in milliseconds.
     time: float
-
-@dataclass
-class BeatmapValueOptions:
-    """A request that carries a beatmap model for property inspection."""
-    # The beatmap model.
-    beatmap: Beatmap
 
 @dataclass
 class BooleanOptions:
@@ -147,10 +201,20 @@ class BooleanOptions:
     subject: List[Vector2]
 
 @dataclass
+class Camera2dDistanceOptions:
+    """A 2D camera distance query for DOF/LOD sampling."""
+    # The distance in world units.
+    distance: float
+
+@dataclass
 class Camera2dStateOptions:
     """A request to sample a 2D camera."""
-    # The camera to sample.
-    camera: Camera2d
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Camera2dTimeOptions:
+    """A 2D camera time request."""
     # The sample time in milliseconds.
     time: float
 
@@ -159,6 +223,12 @@ class Camera3dCreateOptions:
     """Create an empty 3D camera value of the requested kind."""
     # The camera projection (default perspective).
     kind: Optional[Camera3dKind] = None
+
+@dataclass
+class Camera3dDistanceOptions:
+    """A 3D camera distance query for DOF/LOD sampling."""
+    # The distance in world units.
+    distance: float
 
 @dataclass
 class Camera3dLinearizeZOptions:
@@ -179,8 +249,12 @@ class Camera3dOpacityAtOptions:
 @dataclass
 class Camera3dStateOptions:
     """A request to sample a 3D camera."""
-    # The camera to sample.
-    camera: Camera3d
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Camera3dTimeOptions:
+    """A 3D camera time request."""
     # The sample time in milliseconds.
     time: float
 
@@ -719,10 +793,40 @@ class CommandSplitCommandsOptions:
     commands: List[StoryboardCommand]
 
 @dataclass
-class ControlPointValueOptions:
-    """A property query against a control point."""
-    # The control point whose properties are queried.
-    controlPoint: ControlPoint
+class ControlPointConfigureOptions:
+    """A control-point update request."""
+    # Whether kiai time is active.
+    isKiai: Optional[bool] = None
+    # The point's start time in milliseconds.
+    time: Optional[float] = None
+    # The default sample volume.
+    volume: Optional[float] = None
+
+@dataclass
+class ControlPointCreateOptions:
+    """A `ControlPoint` create request."""
+    # Beat duration in milliseconds.
+    beatDuration: Optional[float] = None
+    # Beats per measure.
+    beatPerMeasure: Optional[int] = None
+    # The custom sample-set index.
+    customSampleSet: Optional[int] = None
+    # The osu! effect flags bitfield.
+    effectFlags: Optional[int] = None
+    # Whether kiai time is active.
+    isKiai: Optional[bool] = None
+    # Whether the first bar line is omitted.
+    omitFirstBarLine: Optional[bool] = None
+    # The sample set.
+    sampleSet: Optional[SampleSet] = None
+    # Slider velocity multiplier.
+    speedMultiplier: Optional[float] = None
+    # The point's start time in milliseconds.
+    time: Optional[float] = None
+    # Whether this is a red line.
+    timingChange: Optional[bool] = None
+    # The default sample volume.
+    volume: Optional[float] = None
 
 @dataclass
 class CreateAnimationOptions:
@@ -2483,10 +2587,26 @@ class Mesh2dCreateOptions:
     texturePath: Optional[str] = None
 
 @dataclass
+class Mesh2dRotationFlipOptions:
+    """A request to reflect a 2D mesh state across its local axes."""
+    # The state to update.
+    state: Object2dState
+    # Whether to negate the rotation.
+    flip: Optional[bool] = None
+
+@dataclass
 class Mesh3dCreateOptions:
     """Create a 3D mesh node with optional name, texture, origin and bitmap size."""
     # A label for debugging.
     name: Optional[str] = None
+
+@dataclass
+class Mesh3dRotationFlipOptions:
+    """A request to reflect a 3D mesh state across its local axes."""
+    # The state to update.
+    state: Object3dState
+    # Whether to negate the rotation.
+    flip: Optional[bool] = None
 
 @dataclass
 class Node2dAddChildOptions:
@@ -2507,6 +2627,50 @@ return the updated node."""
     node: Node2d
 
 @dataclass
+class Node2dBoundsOptions:
+    """A node screen-bounds query."""
+    # The sprite size including depth.
+    size: Vector3
+    # The sample time in milliseconds.
+    time: float
+    # A custom bounds rectangle.
+    bounds: Optional[Box2] = None
+    # An additional origin offset.
+    originOffset: Optional[Vector2] = None
+
+@dataclass
+class Node2dClearOptions:
+    """A node command-clear request."""
+    # Whether overlapping commands are trimmed.
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds.
+    fromTime: Optional[float] = None
+    # The optional command kind to clear.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range end in milliseconds.
+    toTime: Optional[float] = None
+
+@dataclass
+class Node2dCommandOptions:
+    """A 2D node command request (also used by scene-embedded nodes)."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The command's end value payload.
+    end: Optional[CommandValue] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The command kind.
+    kind: Optional[StoryboardCommandKind] = None
+    # The parameter kind for a parameter command.
+    parameter: Optional[ParameterType] = None
+    # The command's start value payload.
+    start: Optional[CommandValue] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
 class Node2dCreateOptions:
     """Create an empty 2D group node with an optional name and layer."""
     # The target layer: an osu! layer assignment or a storyboard layer handle.
@@ -2515,10 +2679,104 @@ class Node2dCreateOptions:
     name: Optional[str] = None
 
 @dataclass
+class Node2dLoopOptions:
+    """A node loop-group start request."""
+    # The number of iterations.
+    count: Optional[float] = None
+    # The loop start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node2dNameOptions:
+    """A node name update request."""
+    # The new display name.
+    name: Optional[str] = None
+
+@dataclass
+class Node2dOrientationOptions:
+    """An orientation command request for a 2D node using quaternion interpolation."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending orientation quaternion.
+    end: Optional[Vector4] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The axes locked during quaternion interpolation.
+    lockedAxes: Optional[List[ChannelAxis]] = None
+    # The starting orientation quaternion.
+    start: Optional[Vector4] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node2dParameterCommandOptions:
+    """A parameter command request for a 2D node."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending scalar amount.
+    end: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The parameter kind.
+    parameter: Optional[ParameterType] = None
+    # The starting scalar amount.
+    start: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node2dScalarCommandOptions:
+    """A scalar command request for a 2D node."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending scalar value.
+    end: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The starting scalar value.
+    start: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
 class Node2dTimeRangeOptions:
     """Return the 2D node subtree's keyframed time span."""
     # The node to inspect.
     node: Node2d
+
+@dataclass
+class Node2dTriggerOptions:
+    """A node trigger-group start request."""
+    # The trigger end time in milliseconds.
+    endTime: Optional[float] = None
+    # The trigger group index.
+    group: Optional[int] = None
+    # The trigger name.
+    name: Optional[str] = None
+    # The trigger start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node2dVectorCommandOptions:
+    """A vector command request for a 2D node."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending vector value.
+    end: Optional[Vector2] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The starting vector value.
+    start: Optional[Vector2] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
 
 @dataclass
 class Node3dAddChildOptions:
@@ -2539,6 +2797,50 @@ return the updated node."""
     node: Node3d
 
 @dataclass
+class Node3dBoundsOptions:
+    """A node screen-bounds query in 3D."""
+    # The sprite size including depth.
+    size: Vector3
+    # The sample time in milliseconds.
+    time: float
+    # A custom bounds rectangle.
+    bounds: Optional[Box2] = None
+    # An additional origin offset.
+    originOffset: Optional[Vector2] = None
+
+@dataclass
+class Node3dClearOptions:
+    """A 3D node command-clear request."""
+    # Whether overlapping commands are trimmed.
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds.
+    fromTime: Optional[float] = None
+    # The optional command kind to clear.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range end in milliseconds.
+    toTime: Optional[float] = None
+
+@dataclass
+class Node3dCommandOptions:
+    """A 3D node command request."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The command's end value payload.
+    end: Optional[CommandValue] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The command kind.
+    kind: Optional[StoryboardCommandKind] = None
+    # The parameter kind for a parameter command.
+    parameter: Optional[ParameterType] = None
+    # The command's start value payload.
+    start: Optional[CommandValue] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
 class Node3dCreateOptions:
     """A `Node3d.create` request: an empty group node."""
     # The target layer: an osu! layer assignment or a storyboard layer handle.
@@ -2547,18 +2849,398 @@ class Node3dCreateOptions:
     name: Optional[str] = None
 
 @dataclass
+class Node3dLoopOptions:
+    """A 3D node loop-group start request."""
+    # The number of iterations.
+    count: Optional[float] = None
+    # The loop start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node3dNameOptions:
+    """A 3D node name update request."""
+    # The new display name.
+    name: Optional[str] = None
+
+@dataclass
+class Node3dOrientationOptions:
+    """An orientation command request for a 3D node using quaternion interpolation."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending orientation quaternion.
+    end: Optional[Vector4] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The axes locked during quaternion interpolation.
+    lockedAxes: Optional[List[ChannelAxis]] = None
+    # The starting orientation quaternion.
+    start: Optional[Vector4] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node3dParameterCommandOptions:
+    """A parameter command request for a 3D node."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending scalar amount.
+    end: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The parameter kind.
+    parameter: Optional[ParameterType] = None
+    # The starting scalar amount.
+    start: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node3dScalarCommandOptions:
+    """A scalar command request for a 3D node."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending scalar value.
+    end: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The starting scalar value.
+    start: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
 class Node3dTimeRangeOptions:
     """Return the 3D node subtree's keyframed time span."""
     # The node to inspect.
     node: Node3d
 
 @dataclass
+class Node3dTriggerOptions:
+    """A 3D node trigger-group start request."""
+    # The trigger end time in milliseconds.
+    endTime: Optional[float] = None
+    # The trigger group index.
+    group: Optional[int] = None
+    # The trigger name.
+    name: Optional[str] = None
+    # The trigger start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Node3dVectorCommandOptions:
+    """A vector command request for a 3D node."""
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The ending vector value.
+    end: Optional[Vector3] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The starting vector value.
+    start: Optional[Vector3] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object2dAddChildOptions:
+    """Append a child to a 2D object."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
+
+@dataclass
+class Object2dAddChildrenOptions:
+    """Append several children to a 2D object."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
+
+@dataclass
+class Object2dAdditiveOptions:
+    """An additive-blend mutation request for a 2D sprite."""
+    # Whether additive blending is enabled.
+    additive: Optional[bool] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object2dColorOptions:
+    """A 2D object color mutation request."""
+    # A constant color value.
+    color: Optional[Color4] = None
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The color at the end.
+    end: Optional[Color4] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The color at the start.
+    start: Optional[Color4] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object2dConfigureOptions:
+    """Update a 2D object's initial state and flags."""
+    # Whether the sprite starts additive.
+    additive: Optional[bool] = None
+    # The initial anchor offset.
+    anchor: Optional[Vector2] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # The line end channel.
+    end: Optional[Channel2d] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The mesh faces.
+    faces: Optional[List[MeshFace]] = None
+    # Whether the object starts horizontally flipped.
+    flipH: Optional[bool] = None
+    # Whether the object starts vertically flipped.
+    flipV: Optional[bool] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Material name to sprite path.
+    materials: Optional[Any] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The sprite anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The triangle point channels.
+    points: Optional[List[Channel2d]] = None
+    # The initial position.
+    position: Optional[Vector2] = None
+    # The initial rotation in radians.
+    rotation: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector2] = None
+    # The line start channel.
+    start: Optional[Channel2d] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The line thickness channel.
+    thickness: Optional[Channel2d] = None
+    # The mesh vertices.
+    vertices: Optional[List[Vector2]] = None
+
+@dataclass
+class Object2dExcludeOptions:
+    """A 2D object exclusion mutation request."""
+    # Whether the object is excluded from output.
+    exclude: bool
+
+@dataclass
+class Object2dFadeOptions:
+    """A 2D object fade-opacity mutation request."""
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The opacity at the end.
+    end: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # A constant opacity value.
+    opacity: Optional[float] = None
+    # The opacity at the start.
+    start: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object2dRemoveChildOptions:
+    """Remove a child from a 2D object by index."""
+    # The zero-based child index.
+    index: int
+
+@dataclass
+class Object2dRemoveChildrenOptions:
+    """Remove several children from a 2D object by index."""
+    # The zero-based child indexes.
+    indexes: List[int]
+
+@dataclass
 class Object2dStateOptions:
     """A request to sample a 2D node."""
-    # The node to sample.
-    node: Node2d
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class Object2dTimeOptions:
+    """An active-state query for a 2D object."""
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Object2dWriteOsbOptions:
+    """A `.osb` write request for a 2D object."""
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class Object3dAddChildOptions:
+    """Append a child to a 3D object."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
+
+@dataclass
+class Object3dAddChildrenOptions:
+    """Append several children to a 3D object."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
+
+@dataclass
+class Object3dAdditiveOptions:
+    """An additive-blend mutation request for a 3D sprite."""
+    # Whether additive blending is enabled.
+    additive: Optional[bool] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object3dColorOptions:
+    """A 3D object color mutation request."""
+    # A constant color value.
+    color: Optional[Color4] = None
+    # An optional cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The color at the end.
+    end: Optional[Color4] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # The color at the start.
+    start: Optional[Color4] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object3dConfigureOptions:
+    """Update a 3D object's initial state and flags."""
+    # Whether the object starts additive.
+    additive: Optional[bool] = None
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The initial tint color.
+    color: Optional[Color4] = None
+    # The command split threshold for `.osb` export.
+    commandSplitThreshold: Optional[float] = None
+    # The object dimensions.
+    dimensions: Optional[Vector3] = None
+    # Whether depth-of-field processing is disabled.
+    dofDisabled: Optional[bool] = None
+    # The active depth-of-field level.
+    dofLevel: Optional[int] = None
+    # The line end keyframes.
+    end: Optional[List[Keyframe3]] = None
+    # Whether the object is excluded from output.
+    exclude: Optional[bool] = None
+    # The mesh faces.
+    faces: Optional[List[MeshFace]] = None
+    # The osu! layer assignment.
+    layer: Optional[OsbLayer] = None
+    # Whether level-of-detail processing is disabled.
+    lodDisabled: Optional[bool] = None
+    # The active level-of-detail level.
+    lodLevel: Optional[int] = None
+    # Material name to sprite path.
+    materials: Optional[Any] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The orientation quaternion.
+    orientation: Optional[Vector4] = None
+    # The sprite anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # The local pivot.
+    pivot: Optional[Vector3] = None
+    # The triangle point channels.
+    points: Optional[List[List[Keyframe3]]] = None
+    # The initial position.
+    position: Optional[Vector3] = None
+    # The initial rotation.
+    rotation: Optional[Vector3] = None
+    # The independent X rotation.
+    rotationX: Optional[float] = None
+    # The independent Y rotation.
+    rotationY: Optional[float] = None
+    # The independent Z rotation.
+    rotationZ: Optional[float] = None
+    # The initial scale.
+    scale: Optional[Vector3] = None
+    # The line start keyframes.
+    start: Optional[List[Keyframe3]] = None
+    # The texture path.
+    texturePath: Optional[str] = None
+    # The line thickness keyframes.
+    thickness: Optional[List[Keyframe1]] = None
+    # The mesh vertices.
+    vertices: Optional[List[Vector3]] = None
+    # The painter's-algorithm depth.
+    zDepth: Optional[float] = None
+
+@dataclass
+class Object3dExcludeOptions:
+    """A 3D object exclusion mutation request."""
+    # Whether the object is excluded from output.
+    exclude: bool
+
+@dataclass
+class Object3dFadeOptions:
+    """A 3D object fade-opacity mutation request."""
+    # The easing function.
+    easing: Optional[Easing] = None
+    # The opacity at the end.
+    end: Optional[float] = None
+    # The command end time in milliseconds.
+    endTime: Optional[float] = None
+    # A constant opacity value.
+    opacity: Optional[float] = None
+    # The opacity at the start.
+    start: Optional[float] = None
+    # The command start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class Object3dRemoveChildOptions:
+    """Remove a child from a 3D object by index."""
+    # The zero-based child index.
+    index: int
+
+@dataclass
+class Object3dRemoveChildrenOptions:
+    """Remove several children from a 3D object by index."""
+    # The zero-based child indexes.
+    indexes: List[int]
 
 @dataclass
 class Object3dRotationFlipOptions:
@@ -2571,10 +3253,20 @@ class Object3dRotationFlipOptions:
 @dataclass
 class Object3dStateOptions:
     """A request to sample a 3D node."""
-    # The node to sample.
-    node: Node3d
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class Object3dTimeOptions:
+    """An active-state query for a 3D object."""
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Object3dWriteOsbOptions:
+    """A `.osb` write request for a 3D object."""
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class OptimizeOsuOptions:
@@ -2673,6 +3365,14 @@ class OszImportOptions:
     path: str
 
 @dataclass
+class ParentOptions:
+    """A request for the current object's parent in a tree."""
+    # The root scene, when resolving a scene child parent.
+    scene: Optional[Scene2d] = None
+    # The root 3D scene, when resolving a scene child parent.
+    scene3d: Optional[Scene3d] = None
+
+@dataclass
 class ParseBytesOptions:
     """A binary STL/GLB parsing request."""
     # The file bytes.
@@ -2733,6 +3433,14 @@ class RenderShapesOptions:
     supersample: Optional[int] = None
 
 @dataclass
+class RuntimeObjectLookupOptions:
+    """A generic object lookup request against a scene or the generator runtime."""
+    # The object index to look up.
+    index: Optional[int] = None
+    # The object name to look up.
+    name: Optional[str] = None
+
+@dataclass
 class SampleExcludeOptions:
     """Set a sample's excluded flag."""
     # Whether the sample is excluded from output.
@@ -2764,8 +3472,6 @@ class Scene2dAddChildrenOptions:
 @dataclass
 class Scene2dAddTimelineOptions:
     """Wire request for `Scene2d.addTimeline` with its payload fields."""
-    # The scene to update.
-    scene: Scene2d
     # The timeline to add.
     timeline: TimelineContext
 
@@ -2782,6 +3488,12 @@ class Scene2dGenerateOptions:
     """A `Scene2d.generate` request: a plain 2D scene."""
     # The 2D scene.
     input: Scene2d
+
+@dataclass
+class Scene2dStateOptions:
+    """A 2D scene sampling request."""
+    # The sample time in milliseconds.
+    time: float
 
 @dataclass
 class Scene2dTimeRangeOptions:
@@ -2809,8 +3521,6 @@ class Scene3dAddChildrenOptions:
 @dataclass
 class Scene3dAddTimelineOptions:
     """Wire request for `Scene3d.addTimeline` with its payload fields."""
-    # The scene to update.
-    scene: Scene3d
     # The timeline to add.
     timeline: TimelineContext
 
@@ -2821,10 +3531,42 @@ class Scene3dGenerateOptions:
     input: Scene3d
 
 @dataclass
+class Scene3dStateOptions:
+    """A 3D scene sampling request."""
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
 class Scene3dTimeRangeOptions:
     """A `Scene3d.timeRange` request: read a scene's keyframed span."""
     # The scene to inspect.
     scene: Scene3d
+
+@dataclass
+class SceneCamera3dCreateOptions:
+    """A 3D scene camera factory request."""
+    # An optional camera selection index.
+    index: Optional[int] = None
+    # The 3D projection kind.
+    kind: Optional[Camera3dKind] = None
+    # An optional camera name.
+    name: Optional[str] = None
+
+@dataclass
+class SceneCameraCreateOptions:
+    """A 2D scene camera factory request."""
+    # An optional camera selection index.
+    index: Optional[int] = None
+    # An optional camera name.
+    name: Optional[str] = None
+
+@dataclass
+class SceneCameraLookupOptions:
+    """A scene camera lookup request."""
+    # The camera index to look up.
+    index: Optional[int] = None
+    # The camera name to look up.
+    name: Optional[str] = None
 
 @dataclass
 class SceneCreateOptions:
@@ -2841,6 +3583,18 @@ class SceneGenerateOptions:
     scene: Scene
 
 @dataclass
+class SceneTargetOptions:
+    """A scene object factory request with a target scene."""
+    # An optional layer.
+    layer: Optional[OsbLayer] = None
+    # An optional object name.
+    name: Optional[str] = None
+    # The target scene.
+    scene: Optional[Scene2d] = None
+    # The target 3D scene.
+    scene3d: Optional[Scene3d] = None
+
+@dataclass
 class SimplifyOptions:
     """A Douglas-Peucker simplification request."""
     # The polyline to simplify.
@@ -2855,6 +3609,12 @@ class Sprite2dCreateOptions:
     texturePath: str
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # Optional animation frame delay in milliseconds.
+    frameDelay: Optional[float] = None
+    # Optional animation frame count.
+    frames: Optional[int] = None
+    # Optional animation loop mode.
+    loopType: Optional[OsbLoopType] = None
     # An optional sprite node name for generator lookups.
     name: Optional[str] = None
     # The 2D anchor origin.
@@ -2867,6 +3627,12 @@ class Sprite3dCreateOptions:
     texturePath: str
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # Optional animation frame delay in milliseconds.
+    frameDelay: Optional[float] = None
+    # Optional animation frame count.
+    frames: Optional[int] = None
+    # Optional animation loop mode.
+    loopType: Optional[OsbLoopType] = None
     # An optional sprite node name for generator lookups.
     name: Optional[str] = None
     # The 3D anchor origin id (`0..8`).
@@ -3265,8 +4031,6 @@ class TimelineTimeRangeOptions:
 @dataclass
 class TimingTickOptions:
     """A stateless `Beatmap.timingTicks` request."""
-    # The beatmap model.
-    beatmap: Beatmap
     # The range end time in milliseconds.
     endTime: float
     # The subdivision count per beat (for example `4` for quarter beats).
@@ -3313,24 +4077,18 @@ class WorldAddCameraOptions:
     """Wire request for `World.addCamera` with its payload fields."""
     # The camera to add.
     camera: SceneCameraValue
-    # The world to update.
-    world: World
 
 @dataclass
 class WorldAddSceneOptions:
     """Wire request for `World.addScene` with its payload fields."""
     # The scene to add.
     scene: Scene
-    # The world to update.
-    world: World
 
 @dataclass
 class WorldAddTimelineOptions:
     """Wire request for `World.addTimeline` with its payload fields."""
     # The timeline to add.
     timeline: TimelineContext
-    # The world to update.
-    world: World
 
 @dataclass
 class WorldCreateOptions:
@@ -3345,14 +4103,14 @@ class WorldCreateOptions:
     name: Optional[str] = None
     # World-root opacity keyframes applied to elements in the world.
     opacity: Optional[List[Keyframe1]] = None
+    # World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    orientation: Optional[List[Keyframe4]] = None
     # World-root pivot keyframes applied to elements in the world.
     pivot: Optional[List[Keyframe3]] = None
     # World-root position keyframes applied to elements in the world.
     position: Optional[List[Keyframe3]] = None
     # World-root Euler rotation keyframes in radians applied to elements in the world.
     rotation: Optional[List[Keyframe3]] = None
-    # World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-    rotationQuaternion: Optional[List[Keyframe4]] = None
     # World-root X-axis rotation keyframes applied to elements in the world.
     rotationX: Optional[List[Keyframe1]] = None
     # World-root Y-axis rotation keyframes applied to elements in the world.
@@ -3373,28 +4131,16 @@ class WorldDistanceOptions:
     """A world distance query (LOD/DOF)."""
     # The distance in world units.
     distance: float
-    # The world to inspect.
-    world: World
 
 @dataclass
 class WorldGenerateOptions:
     """Wire request for `World.generate` with its payload fields."""
-    # The world to bake.
-    world: World
     # The bake options.
     options: Optional[BakeOptions] = None
 
 @dataclass
-class WorldOptions:
-    """A world inspection request."""
-    # The world to inspect.
-    world: World
-
-@dataclass
 class WorldTimeOptions:
     """A world active-selection query at a time."""
-    # The world to inspect.
-    world: World
     # The query time in milliseconds (any time when omitted).
     time: Optional[float] = None
 
@@ -3430,34 +4176,34 @@ def normalize_command_value(value: Any) -> Optional[CommandValue]:
     """Coerce a scalar, vector, color, wire mapping or CommandValue into CommandValue."""
     if value is None or isinstance(value, CommandValue):
         return value
-    if isinstance(value, BakedValueOneOf):
+    if isinstance(value, CommandValueScalar):
         return CommandValue(value)
-    if isinstance(value, BakedValueOneOf1):
+    if isinstance(value, CommandValueVector2):
         return CommandValue(value)
-    if isinstance(value, CommandValueOneOf):
+    if isinstance(value, CommandValueColor):
         return CommandValue(value)
-    if isinstance(value, CommandValueOneOf1):
+    if isinstance(value, CommandValueParameter):
         return CommandValue(value)
-    if isinstance(value, CommandValueOneOf2):
+    if isinstance(value, CommandValueNone):
         return CommandValue(value)
     if isinstance(value, (bool,)):
-        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+        return CommandValue(CommandValueScalar(kind="scalar", value=float(value)))
     if isinstance(value, (int, float)):
-        return CommandValue(BakedValueOneOf(kind="scalar", value=float(value)))
+        return CommandValue(CommandValueScalar(kind="scalar", value=float(value)))
     if isinstance(value, Vector2):
-        return CommandValue(BakedValueOneOf1(kind="vector2", value=value))
+        return CommandValue(CommandValueVector2(kind="vector2", value=value))
     if isinstance(value, Color4):
-        return CommandValue(CommandValueOneOf(kind="color", value=value))
+        return CommandValue(CommandValueColor(kind="color", value=value))
     if isinstance(value, dict):
         if "kind" in value:
             return CommandValue.from_dict(value)
         if "x" in value and "y" in value:
-            return CommandValue(BakedValueOneOf1(kind="vector2", value=Vector2(**value)))
+            return CommandValue(CommandValueVector2(kind="vector2", value=Vector2(**value)))
         if all(channel in value for channel in ("r", "g", "b", "a")):
-            return CommandValue(CommandValueOneOf(kind="color", value=Color4(**value)))
+            return CommandValue(CommandValueColor(kind="color", value=Color4(**value)))
     if isinstance(value, (list, tuple)) and len(value) == 2:
         return CommandValue(
-            BakedValueOneOf1(kind="vector2", value=Vector2(x=value[0], y=value[1]))
+            CommandValueVector2(kind="vector2", value=Vector2(x=value[0], y=value[1]))
         )
     raise TypeError(f"Unsupported command value: {value!r}")
 

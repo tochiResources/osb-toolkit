@@ -10,6 +10,7 @@ import moe.tochi.osbtk.model.LoopDetectResult;
 import moe.tochi.osbtk.model.LoopSample;
 import moe.tochi.osbtk.client.LoopDetectOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Loop` base client.

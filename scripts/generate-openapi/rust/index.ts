@@ -140,10 +140,10 @@ impl From<models::${node}> for ${union} {
       writeFileSync(filePath, `${current.replace(/\s*$/, '\n')}${addition}`, 'utf8');
     };
     appendOnce(
-      'baked_value_one_of.rs',
+      'baked_value_scalar.rs',
       'pub fn scalar(value: f64)',
       `
-impl BakedValueOneOf {
+impl BakedValueScalar {
     /// Builds a scalar command value.
     pub fn scalar(value: f64) -> Self {
         Self { kind: Kind::Scalar, value }
@@ -152,10 +152,10 @@ impl BakedValueOneOf {
 `
     );
     appendOnce(
-      'baked_value_one_of_1.rs',
+      'baked_value_vector2.rs',
       'pub fn vector2(value: models::Vector2)',
       `
-impl BakedValueOneOf1 {
+impl BakedValueVector2 {
     /// Builds a 2D vector command value.
     pub fn vector2(value: models::Vector2) -> Self {
         Self { kind: Kind::Vector2, value: Box::new(value) }
@@ -164,10 +164,34 @@ impl BakedValueOneOf1 {
 `
     );
     appendOnce(
-      'command_value_one_of.rs',
+      'command_value_scalar.rs',
+      'pub fn scalar(value: f64)',
+      `
+impl CommandValueScalar {
+    /// Builds a scalar command value.
+    pub fn scalar(value: f64) -> Self {
+        Self { kind: Kind::Scalar, value }
+    }
+}
+`
+    );
+    appendOnce(
+      'command_value_vector2.rs',
+      'pub fn vector2(value: models::Vector2)',
+      `
+impl CommandValueVector2 {
+    /// Builds a 2D vector command value.
+    pub fn vector2(value: models::Vector2) -> Self {
+        Self { kind: Kind::Vector2, value: Box::new(value) }
+    }
+}
+`
+    );
+    appendOnce(
+      'command_value_color.rs',
       'pub fn color(value: models::Color4)',
       `
-impl CommandValueOneOf {
+impl CommandValueColor {
     /// Builds a color command value.
     pub fn color(value: models::Color4) -> Self {
         Self { kind: Kind::Color, value: Box::new(value) }
@@ -176,10 +200,10 @@ impl CommandValueOneOf {
 `
     );
     appendOnce(
-      'command_value_one_of_1.rs',
+      'command_value_parameter.rs',
       'pub fn parameter(value: models::ParameterValue)',
       `
-impl CommandValueOneOf1 {
+impl CommandValueParameter {
     /// Builds a parameter command value.
     pub fn parameter(value: models::ParameterValue) -> Self {
         Self { kind: Kind::Parameter, value: Box::new(value) }
@@ -188,10 +212,10 @@ impl CommandValueOneOf1 {
 `
     );
     appendOnce(
-      'command_value_one_of_2.rs',
+      'command_value_none.rs',
       'pub fn none()',
       `
-impl CommandValueOneOf2 {
+impl CommandValueNone {
     /// Builds an absent command value.
     pub fn none() -> Self {
         Self { kind: Kind::None }
@@ -206,27 +230,27 @@ impl CommandValueOneOf2 {
 impl CommandValue {
     /// Builds a scalar command value.
     pub fn scalar(value: f64) -> Self {
-        Self::BakedValueOneOf(Box::new(models::BakedValueOneOf::scalar(value)))
+        Self::CommandValueScalar(Box::new(models::CommandValueScalar::scalar(value)))
     }
 
     /// Builds a 2D vector command value.
     pub fn vector2(value: models::Vector2) -> Self {
-        Self::BakedValueOneOf1(Box::new(models::BakedValueOneOf1::vector2(value)))
+        Self::CommandValueVector2(Box::new(models::CommandValueVector2::vector2(value)))
     }
 
     /// Builds a color command value.
     pub fn color(value: models::Color4) -> Self {
-        Self::CommandValueOneOf(Box::new(models::CommandValueOneOf::color(value)))
+        Self::CommandValueColor(Box::new(models::CommandValueColor::color(value)))
     }
 
     /// Builds a parameter command value.
     pub fn parameter(value: models::ParameterValue) -> Self {
-        Self::CommandValueOneOf1(Box::new(models::CommandValueOneOf1::parameter(value)))
+        Self::CommandValueParameter(Box::new(models::CommandValueParameter::parameter(value)))
     }
 
     /// Builds an absent command value.
     pub fn none() -> Self {
-        Self::CommandValueOneOf2(Box::new(models::CommandValueOneOf2::none()))
+        Self::CommandValueNone(Box::new(models::CommandValueNone::none()))
     }
 }
 

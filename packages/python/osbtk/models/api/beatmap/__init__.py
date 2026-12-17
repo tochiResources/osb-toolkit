@@ -4,10 +4,14 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "BeatmapConfigureRequest": "beatmap_configure_request",
+    "BeatmapCreateRequest": "beatmap_create_request",
     "BeatmapNameRequest": "beatmap_name_request",
     "BeatmapsResult": "beatmaps_result",
     "BeatmapTimeRequest": "beatmap_time_request",
     "BeatmapValueRequest": "beatmap_value_request",
+    "ControlPointConfigureRequest": "control_point_configure_request",
+    "ControlPointCreateRequest": "control_point_create_request",
     "ControlPointsResult": "control_points_result",
     "ControlPointValueRequest": "control_point_value_request",
     "DifficultyRangeRequest": "difficulty_range_request",

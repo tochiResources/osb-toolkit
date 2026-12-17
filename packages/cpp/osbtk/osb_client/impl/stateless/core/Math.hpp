@@ -13,7 +13,7 @@ inline double MathBase::abs(const MathAbsOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::abs(T&& value) {
     MathAbsOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return abs(positional_options);
+    return MathBase::abs(positional_options);
 }
 
 inline double MathBase::acos(const MathAcosOptions& options) {
@@ -23,7 +23,7 @@ inline double MathBase::acos(const MathAcosOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::acos(T&& value) {
     MathAcosOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return acos(positional_options);
+    return MathBase::acos(positional_options);
 }
 
 inline double MathBase::asin(const MathAsinOptions& options) {
@@ -33,7 +33,7 @@ inline double MathBase::asin(const MathAsinOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::asin(T&& value) {
     MathAsinOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return asin(positional_options);
+    return MathBase::asin(positional_options);
 }
 
 inline double MathBase::atan(const MathAtanOptions& options) {
@@ -43,7 +43,7 @@ inline double MathBase::atan(const MathAtanOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::atan(T&& value) {
     MathAtanOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return atan(positional_options);
+    return MathBase::atan(positional_options);
 }
 
 inline double MathBase::atan2(const MathAtan2Options& options) {
@@ -54,7 +54,7 @@ inline double MathBase::atan2(double y, double x) {
     MathAtan2Options positional_options;
     positional_options.y = y;
     positional_options.x = x;
-    return atan2(positional_options);
+    return MathBase::atan2(positional_options);
 }
 
 inline sdk::Vector2 MathBase::box_center(const MathBoxCenterOptions& options) {
@@ -64,7 +64,7 @@ inline sdk::Vector2 MathBase::box_center(const MathBoxCenterOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<Box2, T>, int>> inline sdk::Vector2 MathBase::box_center(T&& value) {
     MathBoxCenterOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return box_center(positional_options);
+    return MathBase::box_center(positional_options);
 }
 
 inline bool MathBase::box_contains(const MathBoxContainsOptions& options) {
@@ -75,7 +75,7 @@ inline bool MathBase::box_contains(sdk::Vector2 point, Box2 value) {
     MathBoxContainsOptions positional_options;
     positional_options.point = point;
     positional_options.value = value;
-    return box_contains(positional_options);
+    return MathBase::box_contains(positional_options);
 }
 
 inline sdk::Box2 MathBase::box_from_center_size(const MathBoxFromCenterSizeOptions& options) {
@@ -86,7 +86,7 @@ inline sdk::Box2 MathBase::box_from_center_size(sdk::Vector2 center, sdk::Vector
     MathBoxFromCenterSizeOptions positional_options;
     positional_options.center = center;
     positional_options.size = size;
-    return box_from_center_size(positional_options);
+    return MathBase::box_from_center_size(positional_options);
 }
 
 inline sdk::Vector2 MathBase::box_size(const MathBoxSizeOptions& options) {
@@ -96,7 +96,7 @@ inline sdk::Vector2 MathBase::box_size(const MathBoxSizeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<Box2, T>, int>> inline sdk::Vector2 MathBase::box_size(T&& value) {
     MathBoxSizeOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return box_size(positional_options);
+    return MathBase::box_size(positional_options);
 }
 
 inline double MathBase::ceil(const MathCeilOptions& options) {
@@ -106,7 +106,7 @@ inline double MathBase::ceil(const MathCeilOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::ceil(T&& value) {
     MathCeilOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return ceil(positional_options);
+    return MathBase::ceil(positional_options);
 }
 
 inline double MathBase::clamp(const MathClampOptions& options) {
@@ -118,7 +118,7 @@ inline double MathBase::clamp(double value, double min, double max) {
     positional_options.value = value;
     positional_options.min = min;
     positional_options.max = max;
-    return clamp(positional_options);
+    return MathBase::clamp(positional_options);
 }
 
 inline double MathBase::clamp01(const MathClamp01Options& options) {
@@ -128,7 +128,7 @@ inline double MathBase::clamp01(const MathClamp01Options& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::clamp01(T&& value) {
     MathClamp01Options positional_options;
     positional_options.value = std::forward<T>(value);
-    return clamp01(positional_options);
+    return MathBase::clamp01(positional_options);
 }
 
 inline Json MathBase::color_from_hsb(const MathColorFromHsbOptions& options) {
@@ -141,7 +141,7 @@ inline Json MathBase::color_from_hsb(double hue, double saturation, double brigh
     positional_options.saturation = saturation;
     positional_options.brightness = brightness;
     positional_options.alpha = alpha;
-    return color_from_hsb(positional_options);
+    return MathBase::color_from_hsb(positional_options);
 }
 
 inline Json MathBase::color_from_hsl(const MathColorFromHslOptions& options) {
@@ -151,7 +151,7 @@ inline Json MathBase::color_from_hsl(const MathColorFromHslOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int>> inline Json MathBase::color_from_hsl(T&& value) {
     MathColorFromHslOptions positional_options;
     positional_options.hsl = std::forward<T>(value);
-    return color_from_hsl(positional_options);
+    return MathBase::color_from_hsl(positional_options);
 }
 
 inline Json MathBase::color_lerp(const MathColorLerpOptions& options) {
@@ -163,7 +163,7 @@ inline Json MathBase::color_lerp(sdk::Color4 a, sdk::Color4 b, double t) {
     positional_options.a = a;
     positional_options.b = b;
     positional_options.t = t;
-    return color_lerp(positional_options);
+    return MathBase::color_lerp(positional_options);
 }
 
 inline Json MathBase::color_multiply_rgb(const MathColorMultiplyRgbOptions& options) {
@@ -174,7 +174,7 @@ inline Json MathBase::color_multiply_rgb(sdk::Color4 color, double factor) {
     MathColorMultiplyRgbOptions positional_options;
     positional_options.color = color;
     positional_options.factor = factor;
-    return color_multiply_rgb(positional_options);
+    return MathBase::color_multiply_rgb(positional_options);
 }
 
 inline Json MathBase::color_named(const MathColorNamedOptions& options) {
@@ -184,7 +184,7 @@ inline Json MathBase::color_named(const MathColorNamedOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::ColorName, T>, int>> inline Json MathBase::color_named(T&& value) {
     MathColorNamedOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return color_named(positional_options);
+    return MathBase::color_named(positional_options);
 }
 
 inline Json MathBase::color_to_hsl(const MathColorToHslOptions& options) {
@@ -194,7 +194,7 @@ inline Json MathBase::color_to_hsl(const MathColorToHslOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json MathBase::color_to_hsl(T&& value) {
     MathColorToHslOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return color_to_hsl(positional_options);
+    return MathBase::color_to_hsl(positional_options);
 }
 
 inline Json MathBase::color_to_rgba8(const MathColorToRgba8Options& options) {
@@ -204,7 +204,7 @@ inline Json MathBase::color_to_rgba8(const MathColorToRgba8Options& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json MathBase::color_to_rgba8(T&& value) {
     MathColorToRgba8Options positional_options;
     positional_options.color = std::forward<T>(value);
-    return color_to_rgba8(positional_options);
+    return MathBase::color_to_rgba8(positional_options);
 }
 
 inline double MathBase::cos(const MathCosOptions& options) {
@@ -214,7 +214,7 @@ inline double MathBase::cos(const MathCosOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::cos(T&& value) {
     MathCosOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return cos(positional_options);
+    return MathBase::cos(positional_options);
 }
 
 inline double MathBase::degrees(const MathDegreesOptions& options) {
@@ -224,7 +224,7 @@ inline double MathBase::degrees(const MathDegreesOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::degrees(T&& value) {
     MathDegreesOptions positional_options;
     positional_options.radians = std::forward<T>(value);
-    return degrees(positional_options);
+    return MathBase::degrees(positional_options);
 }
 
 inline double MathBase::exp(const MathExpOptions& options) {
@@ -234,7 +234,7 @@ inline double MathBase::exp(const MathExpOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::exp(T&& value) {
     MathExpOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return exp(positional_options);
+    return MathBase::exp(positional_options);
 }
 
 inline double MathBase::floor(const MathFloorOptions& options) {
@@ -244,7 +244,7 @@ inline double MathBase::floor(const MathFloorOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::floor(T&& value) {
     MathFloorOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return floor(positional_options);
+    return MathBase::floor(positional_options);
 }
 
 inline double MathBase::hypot(const MathHypotOptions& options) {
@@ -255,7 +255,7 @@ inline double MathBase::hypot(double a, double b) {
     MathHypotOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return hypot(positional_options);
+    return MathBase::hypot(positional_options);
 }
 
 inline double MathBase::lerp(const MathLerpOptions& options) {
@@ -267,7 +267,7 @@ inline double MathBase::lerp(double a, double b, double t) {
     positional_options.a = a;
     positional_options.b = b;
     positional_options.t = t;
-    return lerp(positional_options);
+    return MathBase::lerp(positional_options);
 }
 
 inline double MathBase::log(const MathLogOptions& options) {
@@ -277,7 +277,7 @@ inline double MathBase::log(const MathLogOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::log(T&& value) {
     MathLogOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return log(positional_options);
+    return MathBase::log(positional_options);
 }
 
 inline double MathBase::log10(const MathLog10Options& options) {
@@ -287,7 +287,7 @@ inline double MathBase::log10(const MathLog10Options& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::log10(T&& value) {
     MathLog10Options positional_options;
     positional_options.value = std::forward<T>(value);
-    return log10(positional_options);
+    return MathBase::log10(positional_options);
 }
 
 inline double MathBase::log2(const MathLog2Options& options) {
@@ -297,7 +297,7 @@ inline double MathBase::log2(const MathLog2Options& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::log2(T&& value) {
     MathLog2Options positional_options;
     positional_options.value = std::forward<T>(value);
-    return log2(positional_options);
+    return MathBase::log2(positional_options);
 }
 
 inline double MathBase::map_range(const MathMapRangeOptions& options) {
@@ -311,7 +311,7 @@ inline double MathBase::map_range(double value, double in_min, double in_max, do
     positional_options.in_max = in_max;
     positional_options.out_min = out_min;
     positional_options.out_max = out_max;
-    return map_range(positional_options);
+    return MathBase::map_range(positional_options);
 }
 
 inline double MathBase::matrix_determinant(const MathMatrixDeterminantOptions& options) {
@@ -321,7 +321,7 @@ inline double MathBase::matrix_determinant(const MathMatrixDeterminantOptions& o
 template <typename T, std::enable_if_t<std::is_constructible_v<Matrix4, T>, int>> inline double MathBase::matrix_determinant(T&& value) {
     MathMatrixDeterminantOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return matrix_determinant(positional_options);
+    return MathBase::matrix_determinant(positional_options);
 }
 
 inline Json MathBase::matrix_from_euler(const MathMatrixFromEulerOptions& options) {
@@ -333,7 +333,7 @@ inline Json MathBase::matrix_from_euler(double x, double y, double z) {
     positional_options.x = x;
     positional_options.y = y;
     positional_options.z = z;
-    return matrix_from_euler(positional_options);
+    return MathBase::matrix_from_euler(positional_options);
 }
 
 inline Json MathBase::matrix_from_quaternion(const MathMatrixFromQuaternionOptions& options) {
@@ -343,7 +343,7 @@ inline Json MathBase::matrix_from_quaternion(const MathMatrixFromQuaternionOptio
 template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int>> inline Json MathBase::matrix_from_quaternion(T&& value) {
     MathMatrixFromQuaternionOptions positional_options;
     positional_options.quaternion = std::forward<T>(value);
-    return matrix_from_quaternion(positional_options);
+    return MathBase::matrix_from_quaternion(positional_options);
 }
 
 inline Json MathBase::matrix_identity() {
@@ -359,7 +359,7 @@ inline Json MathBase::matrix_look_at(sdk::Vector3 eye, sdk::Vector3 target, sdk:
     positional_options.eye = eye;
     positional_options.target = target;
     positional_options.up = up;
-    return matrix_look_at(positional_options);
+    return MathBase::matrix_look_at(positional_options);
 }
 
 inline Json MathBase::matrix_multiply(const MathMatrixMultiplyOptions& options) {
@@ -370,7 +370,7 @@ inline Json MathBase::matrix_multiply(Matrix4 a, Matrix4 b) {
     MathMatrixMultiplyOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return matrix_multiply(positional_options);
+    return MathBase::matrix_multiply(positional_options);
 }
 
 inline Json MathBase::matrix_orthographic(const MathMatrixOrthographicOptions& options) {
@@ -385,7 +385,7 @@ inline Json MathBase::matrix_orthographic(double left, double right, double bott
     positional_options.top = top;
     positional_options.near = near;
     positional_options.far = far;
-    return matrix_orthographic(positional_options);
+    return MathBase::matrix_orthographic(positional_options);
 }
 
 inline Json MathBase::matrix_perspective(const MathMatrixPerspectiveOptions& options) {
@@ -398,7 +398,7 @@ inline Json MathBase::matrix_perspective(double fov_y, double aspect, double nea
     positional_options.aspect = aspect;
     positional_options.near = near;
     positional_options.far = far;
-    return matrix_perspective(positional_options);
+    return MathBase::matrix_perspective(positional_options);
 }
 
 inline Json MathBase::matrix_rotation_x(const MathMatrixRotationXOptions& options) {
@@ -408,7 +408,7 @@ inline Json MathBase::matrix_rotation_x(const MathMatrixRotationXOptions& option
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json MathBase::matrix_rotation_x(T&& value) {
     MathMatrixRotationXOptions positional_options;
     positional_options.angle = std::forward<T>(value);
-    return matrix_rotation_x(positional_options);
+    return MathBase::matrix_rotation_x(positional_options);
 }
 
 inline Json MathBase::matrix_rotation_y(const MathMatrixRotationYOptions& options) {
@@ -418,7 +418,7 @@ inline Json MathBase::matrix_rotation_y(const MathMatrixRotationYOptions& option
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json MathBase::matrix_rotation_y(T&& value) {
     MathMatrixRotationYOptions positional_options;
     positional_options.angle = std::forward<T>(value);
-    return matrix_rotation_y(positional_options);
+    return MathBase::matrix_rotation_y(positional_options);
 }
 
 inline Json MathBase::matrix_rotation_z(const MathMatrixRotationZOptions& options) {
@@ -428,7 +428,7 @@ inline Json MathBase::matrix_rotation_z(const MathMatrixRotationZOptions& option
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json MathBase::matrix_rotation_z(T&& value) {
     MathMatrixRotationZOptions positional_options;
     positional_options.angle = std::forward<T>(value);
-    return matrix_rotation_z(positional_options);
+    return MathBase::matrix_rotation_z(positional_options);
 }
 
 inline Json MathBase::matrix_scale(const MathMatrixScaleOptions& options) {
@@ -438,7 +438,7 @@ inline Json MathBase::matrix_scale(const MathMatrixScaleOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int>> inline Json MathBase::matrix_scale(T&& value) {
     MathMatrixScaleOptions positional_options;
     positional_options.scale = std::forward<T>(value);
-    return matrix_scale(positional_options);
+    return MathBase::matrix_scale(positional_options);
 }
 
 inline Json MathBase::matrix_transform_point(const MathMatrixTransformPointOptions& options) {
@@ -449,7 +449,7 @@ inline Json MathBase::matrix_transform_point(Matrix4 matrix, sdk::Vector3 point)
     MathMatrixTransformPointOptions positional_options;
     positional_options.matrix = matrix;
     positional_options.point = point;
-    return matrix_transform_point(positional_options);
+    return MathBase::matrix_transform_point(positional_options);
 }
 
 inline Json MathBase::matrix_transform_vector(const MathMatrixTransformVectorOptions& options) {
@@ -460,7 +460,7 @@ inline Json MathBase::matrix_transform_vector(Matrix4 matrix, sdk::Vector4 vecto
     MathMatrixTransformVectorOptions positional_options;
     positional_options.matrix = matrix;
     positional_options.vector = vector;
-    return matrix_transform_vector(positional_options);
+    return MathBase::matrix_transform_vector(positional_options);
 }
 
 inline Json MathBase::matrix_translation(const MathMatrixTranslationOptions& options) {
@@ -470,7 +470,7 @@ inline Json MathBase::matrix_translation(const MathMatrixTranslationOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int>> inline Json MathBase::matrix_translation(T&& value) {
     MathMatrixTranslationOptions positional_options;
     positional_options.translation = std::forward<T>(value);
-    return matrix_translation(positional_options);
+    return MathBase::matrix_translation(positional_options);
 }
 
 inline Json MathBase::matrix_transpose(const MathMatrixTransposeOptions& options) {
@@ -480,7 +480,7 @@ inline Json MathBase::matrix_transpose(const MathMatrixTransposeOptions& options
 template <typename T, std::enable_if_t<std::is_constructible_v<Matrix4, T>, int>> inline Json MathBase::matrix_transpose(T&& value) {
     MathMatrixTransposeOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return matrix_transpose(positional_options);
+    return MathBase::matrix_transpose(positional_options);
 }
 
 inline double MathBase::max(const MathMaxOptions& options) {
@@ -491,7 +491,7 @@ inline double MathBase::max(double a, double b) {
     MathMaxOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return max(positional_options);
+    return MathBase::max(positional_options);
 }
 
 inline double MathBase::min(const MathMinOptions& options) {
@@ -502,7 +502,7 @@ inline double MathBase::min(double a, double b) {
     MathMinOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return min(positional_options);
+    return MathBase::min(positional_options);
 }
 
 inline double MathBase::pow(const MathPowOptions& options) {
@@ -513,7 +513,7 @@ inline double MathBase::pow(double a, double b) {
     MathPowOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return pow(positional_options);
+    return MathBase::pow(positional_options);
 }
 
 inline Json MathBase::quaternion_conjugate(const MathQuaternionConjugateOptions& options) {
@@ -523,7 +523,7 @@ inline Json MathBase::quaternion_conjugate(const MathQuaternionConjugateOptions&
 template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int>> inline Json MathBase::quaternion_conjugate(T&& value) {
     MathQuaternionConjugateOptions positional_options;
     positional_options.quaternion = std::forward<T>(value);
-    return quaternion_conjugate(positional_options);
+    return MathBase::quaternion_conjugate(positional_options);
 }
 
 inline double MathBase::quaternion_dot(const MathQuaternionDotOptions& options) {
@@ -534,7 +534,7 @@ inline double MathBase::quaternion_dot(Quaternion a, Quaternion b) {
     MathQuaternionDotOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return quaternion_dot(positional_options);
+    return MathBase::quaternion_dot(positional_options);
 }
 
 inline Json MathBase::quaternion_from_axis_angle(const MathQuaternionFromAxisAngleOptions& options) {
@@ -545,7 +545,7 @@ inline Json MathBase::quaternion_from_axis_angle(sdk::Vector3 axis, double angle
     MathQuaternionFromAxisAngleOptions positional_options;
     positional_options.axis = axis;
     positional_options.angle = angle;
-    return quaternion_from_axis_angle(positional_options);
+    return MathBase::quaternion_from_axis_angle(positional_options);
 }
 
 inline Json MathBase::quaternion_from_euler(const MathQuaternionFromEulerOptions& options) {
@@ -557,7 +557,7 @@ inline Json MathBase::quaternion_from_euler(double x, double y, double z) {
     positional_options.x = x;
     positional_options.y = y;
     positional_options.z = z;
-    return quaternion_from_euler(positional_options);
+    return MathBase::quaternion_from_euler(positional_options);
 }
 
 inline Json MathBase::quaternion_identity() {
@@ -571,7 +571,7 @@ inline double MathBase::quaternion_length(const MathQuaternionLengthOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int>> inline double MathBase::quaternion_length(T&& value) {
     MathQuaternionLengthOptions positional_options;
     positional_options.quaternion = std::forward<T>(value);
-    return quaternion_length(positional_options);
+    return MathBase::quaternion_length(positional_options);
 }
 
 inline Json MathBase::quaternion_multiply(const MathQuaternionMultiplyOptions& options) {
@@ -582,7 +582,7 @@ inline Json MathBase::quaternion_multiply(Quaternion a, Quaternion b) {
     MathQuaternionMultiplyOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return quaternion_multiply(positional_options);
+    return MathBase::quaternion_multiply(positional_options);
 }
 
 inline Json MathBase::quaternion_normalize(const MathQuaternionNormalizeOptions& options) {
@@ -592,7 +592,7 @@ inline Json MathBase::quaternion_normalize(const MathQuaternionNormalizeOptions&
 template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int>> inline Json MathBase::quaternion_normalize(T&& value) {
     MathQuaternionNormalizeOptions positional_options;
     positional_options.quaternion = std::forward<T>(value);
-    return quaternion_normalize(positional_options);
+    return MathBase::quaternion_normalize(positional_options);
 }
 
 inline Json MathBase::quaternion_rotate_vector(const MathQuaternionRotateVectorOptions& options) {
@@ -603,7 +603,7 @@ inline Json MathBase::quaternion_rotate_vector(Quaternion quaternion, sdk::Vecto
     MathQuaternionRotateVectorOptions positional_options;
     positional_options.quaternion = quaternion;
     positional_options.vector = vector;
-    return quaternion_rotate_vector(positional_options);
+    return MathBase::quaternion_rotate_vector(positional_options);
 }
 
 inline Json MathBase::quaternion_slerp(const MathQuaternionSlerpOptions& options) {
@@ -615,7 +615,7 @@ inline Json MathBase::quaternion_slerp(Quaternion a, Quaternion b, double t) {
     positional_options.a = a;
     positional_options.b = b;
     positional_options.t = t;
-    return quaternion_slerp(positional_options);
+    return MathBase::quaternion_slerp(positional_options);
 }
 
 inline Json MathBase::quaternion_to_matrix(const MathQuaternionToMatrixOptions& options) {
@@ -625,7 +625,7 @@ inline Json MathBase::quaternion_to_matrix(const MathQuaternionToMatrixOptions& 
 template <typename T, std::enable_if_t<std::is_constructible_v<Quaternion, T>, int>> inline Json MathBase::quaternion_to_matrix(T&& value) {
     MathQuaternionToMatrixOptions positional_options;
     positional_options.quaternion = std::forward<T>(value);
-    return quaternion_to_matrix(positional_options);
+    return MathBase::quaternion_to_matrix(positional_options);
 }
 
 inline double MathBase::radians(const MathRadiansOptions& options) {
@@ -635,7 +635,7 @@ inline double MathBase::radians(const MathRadiansOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::radians(T&& value) {
     MathRadiansOptions positional_options;
     positional_options.degrees = std::forward<T>(value);
-    return radians(positional_options);
+    return MathBase::radians(positional_options);
 }
 
 inline double MathBase::round(const MathRoundOptions& options) {
@@ -645,7 +645,7 @@ inline double MathBase::round(const MathRoundOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::round(T&& value) {
     MathRoundOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return round(positional_options);
+    return MathBase::round(positional_options);
 }
 
 inline double MathBase::round_to(const MathRoundToOptions& options) {
@@ -656,7 +656,7 @@ inline double MathBase::round_to(double value, int digits) {
     MathRoundToOptions positional_options;
     positional_options.value = value;
     positional_options.digits = digits;
-    return round_to(positional_options);
+    return MathBase::round_to(positional_options);
 }
 
 inline double MathBase::sign(const MathSignOptions& options) {
@@ -666,7 +666,7 @@ inline double MathBase::sign(const MathSignOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::sign(T&& value) {
     MathSignOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return sign(positional_options);
+    return MathBase::sign(positional_options);
 }
 
 inline double MathBase::sin(const MathSinOptions& options) {
@@ -676,7 +676,7 @@ inline double MathBase::sin(const MathSinOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::sin(T&& value) {
     MathSinOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return sin(positional_options);
+    return MathBase::sin(positional_options);
 }
 
 inline double MathBase::smoothstep(const MathSmoothstepOptions& options) {
@@ -688,7 +688,7 @@ inline double MathBase::smoothstep(double edge0, double edge1, double x) {
     positional_options.edge0 = edge0;
     positional_options.edge1 = edge1;
     positional_options.x = x;
-    return smoothstep(positional_options);
+    return MathBase::smoothstep(positional_options);
 }
 
 inline double MathBase::sqrt(const MathSqrtOptions& options) {
@@ -698,7 +698,7 @@ inline double MathBase::sqrt(const MathSqrtOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::sqrt(T&& value) {
     MathSqrtOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return sqrt(positional_options);
+    return MathBase::sqrt(positional_options);
 }
 
 inline double MathBase::tan(const MathTanOptions& options) {
@@ -708,7 +708,7 @@ inline double MathBase::tan(const MathTanOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::tan(T&& value) {
     MathTanOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return tan(positional_options);
+    return MathBase::tan(positional_options);
 }
 
 inline double MathBase::trunc(const MathTruncOptions& options) {
@@ -718,7 +718,7 @@ inline double MathBase::trunc(const MathTruncOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline double MathBase::trunc(T&& value) {
     MathTruncOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return trunc(positional_options);
+    return MathBase::trunc(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_add(const MathVec2AddOptions& options) {
@@ -729,7 +729,7 @@ inline sdk::Vector2 MathBase::vec2_add(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2AddOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_add(positional_options);
+    return MathBase::vec2_add(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_distance(const MathVec2DistanceOptions& options) {
@@ -740,7 +740,7 @@ inline sdk::Vector2 MathBase::vec2_distance(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2DistanceOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_distance(positional_options);
+    return MathBase::vec2_distance(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_dot(const MathVec2DotOptions& options) {
@@ -751,7 +751,7 @@ inline sdk::Vector2 MathBase::vec2_dot(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2DotOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_dot(positional_options);
+    return MathBase::vec2_dot(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_length(const MathVec2LengthOptions& options) {
@@ -761,7 +761,7 @@ inline sdk::Vector2 MathBase::vec2_length(const MathVec2LengthOptions& options) 
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int>> inline sdk::Vector2 MathBase::vec2_length(T&& value) {
     MathVec2LengthOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec2_length(positional_options);
+    return MathBase::vec2_length(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_length_squared(const MathVec2LengthSquaredOptions& options) {
@@ -771,7 +771,7 @@ inline sdk::Vector2 MathBase::vec2_length_squared(const MathVec2LengthSquaredOpt
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int>> inline sdk::Vector2 MathBase::vec2_length_squared(T&& value) {
     MathVec2LengthSquaredOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec2_length_squared(positional_options);
+    return MathBase::vec2_length_squared(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_lerp(const MathVec2LerpOptions& options) {
@@ -783,7 +783,7 @@ inline sdk::Vector2 MathBase::vec2_lerp(sdk::Vector2 a, sdk::Vector2 b, double t
     positional_options.a = a;
     positional_options.b = b;
     positional_options.t = t;
-    return vec2_lerp(positional_options);
+    return MathBase::vec2_lerp(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_max(const MathVec2MaxOptions& options) {
@@ -794,7 +794,7 @@ inline sdk::Vector2 MathBase::vec2_max(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2MaxOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_max(positional_options);
+    return MathBase::vec2_max(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_min(const MathVec2MinOptions& options) {
@@ -805,7 +805,7 @@ inline sdk::Vector2 MathBase::vec2_min(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2MinOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_min(positional_options);
+    return MathBase::vec2_min(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_multiply(const MathVec2MultiplyOptions& options) {
@@ -816,7 +816,7 @@ inline sdk::Vector2 MathBase::vec2_multiply(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2MultiplyOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_multiply(positional_options);
+    return MathBase::vec2_multiply(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_negate(const MathVec2NegateOptions& options) {
@@ -826,7 +826,7 @@ inline sdk::Vector2 MathBase::vec2_negate(const MathVec2NegateOptions& options) 
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int>> inline sdk::Vector2 MathBase::vec2_negate(T&& value) {
     MathVec2NegateOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec2_negate(positional_options);
+    return MathBase::vec2_negate(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_normalize(const MathVec2NormalizeOptions& options) {
@@ -836,7 +836,7 @@ inline sdk::Vector2 MathBase::vec2_normalize(const MathVec2NormalizeOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int>> inline sdk::Vector2 MathBase::vec2_normalize(T&& value) {
     MathVec2NormalizeOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec2_normalize(positional_options);
+    return MathBase::vec2_normalize(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_perpendicular(const MathVec2PerpendicularOptions& options) {
@@ -846,7 +846,7 @@ inline sdk::Vector2 MathBase::vec2_perpendicular(const MathVec2PerpendicularOpti
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector2, T>, int>> inline sdk::Vector2 MathBase::vec2_perpendicular(T&& value) {
     MathVec2PerpendicularOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec2_perpendicular(positional_options);
+    return MathBase::vec2_perpendicular(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_reflect(const MathVec2ReflectOptions& options) {
@@ -857,7 +857,7 @@ inline sdk::Vector2 MathBase::vec2_reflect(sdk::Vector2 vector, sdk::Vector2 nor
     MathVec2ReflectOptions positional_options;
     positional_options.vector = vector;
     positional_options.normal = normal;
-    return vec2_reflect(positional_options);
+    return MathBase::vec2_reflect(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_scale(const MathVec2ScaleOptions& options) {
@@ -868,7 +868,7 @@ inline sdk::Vector2 MathBase::vec2_scale(sdk::Vector2 value, double factor) {
     MathVec2ScaleOptions positional_options;
     positional_options.value = value;
     positional_options.factor = factor;
-    return vec2_scale(positional_options);
+    return MathBase::vec2_scale(positional_options);
 }
 
 inline sdk::Vector2 MathBase::vec2_subtract(const MathVec2SubtractOptions& options) {
@@ -879,7 +879,7 @@ inline sdk::Vector2 MathBase::vec2_subtract(sdk::Vector2 a, sdk::Vector2 b) {
     MathVec2SubtractOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec2_subtract(positional_options);
+    return MathBase::vec2_subtract(positional_options);
 }
 
 inline Json MathBase::vec3_add(const MathVec3AddOptions& options) {
@@ -890,7 +890,7 @@ inline Json MathBase::vec3_add(sdk::Vector3 a, sdk::Vector3 b) {
     MathVec3AddOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec3_add(positional_options);
+    return MathBase::vec3_add(positional_options);
 }
 
 inline Json MathBase::vec3_cross(const MathVec3CrossOptions& options) {
@@ -901,7 +901,7 @@ inline Json MathBase::vec3_cross(sdk::Vector3 a, sdk::Vector3 b) {
     MathVec3CrossOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec3_cross(positional_options);
+    return MathBase::vec3_cross(positional_options);
 }
 
 inline Json MathBase::vec3_dot(const MathVec3DotOptions& options) {
@@ -912,7 +912,7 @@ inline Json MathBase::vec3_dot(sdk::Vector3 a, sdk::Vector3 b) {
     MathVec3DotOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec3_dot(positional_options);
+    return MathBase::vec3_dot(positional_options);
 }
 
 inline Json MathBase::vec3_length(const MathVec3LengthOptions& options) {
@@ -922,7 +922,7 @@ inline Json MathBase::vec3_length(const MathVec3LengthOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int>> inline Json MathBase::vec3_length(T&& value) {
     MathVec3LengthOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec3_length(positional_options);
+    return MathBase::vec3_length(positional_options);
 }
 
 inline Json MathBase::vec3_lerp(const MathVec3LerpOptions& options) {
@@ -934,7 +934,7 @@ inline Json MathBase::vec3_lerp(sdk::Vector3 a, sdk::Vector3 b, double t) {
     positional_options.a = a;
     positional_options.b = b;
     positional_options.t = t;
-    return vec3_lerp(positional_options);
+    return MathBase::vec3_lerp(positional_options);
 }
 
 inline Json MathBase::vec3_multiply(const MathVec3MultiplyOptions& options) {
@@ -945,7 +945,7 @@ inline Json MathBase::vec3_multiply(sdk::Vector3 a, sdk::Vector3 b) {
     MathVec3MultiplyOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec3_multiply(positional_options);
+    return MathBase::vec3_multiply(positional_options);
 }
 
 inline Json MathBase::vec3_negate(const MathVec3NegateOptions& options) {
@@ -955,7 +955,7 @@ inline Json MathBase::vec3_negate(const MathVec3NegateOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int>> inline Json MathBase::vec3_negate(T&& value) {
     MathVec3NegateOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec3_negate(positional_options);
+    return MathBase::vec3_negate(positional_options);
 }
 
 inline Json MathBase::vec3_normalize(const MathVec3NormalizeOptions& options) {
@@ -965,7 +965,7 @@ inline Json MathBase::vec3_normalize(const MathVec3NormalizeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int>> inline Json MathBase::vec3_normalize(T&& value) {
     MathVec3NormalizeOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec3_normalize(positional_options);
+    return MathBase::vec3_normalize(positional_options);
 }
 
 inline Json MathBase::vec3_scale(const MathVec3ScaleOptions& options) {
@@ -976,7 +976,7 @@ inline Json MathBase::vec3_scale(sdk::Vector3 value, double factor) {
     MathVec3ScaleOptions positional_options;
     positional_options.value = value;
     positional_options.factor = factor;
-    return vec3_scale(positional_options);
+    return MathBase::vec3_scale(positional_options);
 }
 
 inline Json MathBase::vec3_subtract(const MathVec3SubtractOptions& options) {
@@ -987,7 +987,7 @@ inline Json MathBase::vec3_subtract(sdk::Vector3 a, sdk::Vector3 b) {
     MathVec3SubtractOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec3_subtract(positional_options);
+    return MathBase::vec3_subtract(positional_options);
 }
 
 inline Json MathBase::vec3_xy(const MathVec3XyOptions& options) {
@@ -997,7 +997,7 @@ inline Json MathBase::vec3_xy(const MathVec3XyOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector3, T>, int>> inline Json MathBase::vec3_xy(T&& value) {
     MathVec3XyOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec3_xy(positional_options);
+    return MathBase::vec3_xy(positional_options);
 }
 
 inline Json MathBase::vec4_add(const MathVec4AddOptions& options) {
@@ -1008,7 +1008,7 @@ inline Json MathBase::vec4_add(sdk::Vector4 a, sdk::Vector4 b) {
     MathVec4AddOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec4_add(positional_options);
+    return MathBase::vec4_add(positional_options);
 }
 
 inline Json MathBase::vec4_dot(const MathVec4DotOptions& options) {
@@ -1019,7 +1019,7 @@ inline Json MathBase::vec4_dot(sdk::Vector4 a, sdk::Vector4 b) {
     MathVec4DotOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec4_dot(positional_options);
+    return MathBase::vec4_dot(positional_options);
 }
 
 inline Json MathBase::vec4_length(const MathVec4LengthOptions& options) {
@@ -1029,7 +1029,7 @@ inline Json MathBase::vec4_length(const MathVec4LengthOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int>> inline Json MathBase::vec4_length(T&& value) {
     MathVec4LengthOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec4_length(positional_options);
+    return MathBase::vec4_length(positional_options);
 }
 
 inline Json MathBase::vec4_normalize(const MathVec4NormalizeOptions& options) {
@@ -1039,7 +1039,7 @@ inline Json MathBase::vec4_normalize(const MathVec4NormalizeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int>> inline Json MathBase::vec4_normalize(T&& value) {
     MathVec4NormalizeOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return vec4_normalize(positional_options);
+    return MathBase::vec4_normalize(positional_options);
 }
 
 inline Json MathBase::vec4_scale(const MathVec4ScaleOptions& options) {
@@ -1050,7 +1050,7 @@ inline Json MathBase::vec4_scale(sdk::Vector4 value, double factor) {
     MathVec4ScaleOptions positional_options;
     positional_options.value = value;
     positional_options.factor = factor;
-    return vec4_scale(positional_options);
+    return MathBase::vec4_scale(positional_options);
 }
 
 inline Json MathBase::vec4_subtract(const MathVec4SubtractOptions& options) {
@@ -1061,7 +1061,7 @@ inline Json MathBase::vec4_subtract(sdk::Vector4 a, sdk::Vector4 b) {
     MathVec4SubtractOptions positional_options;
     positional_options.a = a;
     positional_options.b = b;
-    return vec4_subtract(positional_options);
+    return MathBase::vec4_subtract(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

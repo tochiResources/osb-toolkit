@@ -258,7 +258,7 @@ public class OriginResolveAnchor3dRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!OriginResolveAnchor3dRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != OriginResolveAnchor3dRequest.class) {
          return null; // this class only serializes 'OriginResolveAnchor3dRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

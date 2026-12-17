@@ -3,6 +3,8 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.easing.easing_api import EasingAPI
+from osbtk.models.api.easing.apply_easing_request import ApplyEasingRequest
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing.easing import Easing
 from osbtk.models.api.easing.easing_amplify_bezier_request import EasingAmplifyBezierRequest
 from osbtk.models.api.easing.easing_amplify_easing_request import EasingAmplifyEasingRequest
@@ -19,9 +21,10 @@ from osbtk.models.api.easing.easing_sample_easing_request import EasingSampleEas
 from osbtk.models.easing.easing_segment import EasingSegment
 from osbtk.models.api.easing.easing_stagger_easing_request import EasingStaggerEasingRequest
 from osbtk.models.api.easing.easing_stretch_easing_request import EasingStretchEasingRequest
+from osbtk.models.api.easing.easing_value_request import EasingValueRequest
 from osbtk.models.api.core.helper_request import HelperRequest
-from osbtk.client.options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from osbtk.client.options import ApplyEasingOptions, EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, EasingValueOptions, HelperOptions, to_kwargs
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 
@@ -134,6 +137,43 @@ class Easing(ABC):
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyEasingOptions) else EasingAmplifyEasingOptions(*args, **kwargs)
         return EasingAPI(cls._configuration()).amplify_easing(EasingAmplifyEasingRequest(**to_kwargs(options))).value
+
+    @overload
+    @classmethod
+    def apply_easing(cls, easing: Easing, t: float) -> float:
+        """Evaluate a named easing function at a normalized time in 0..1.
+
+        Args:
+            easing: The easing function.
+            t: The normalized time in `0.0..=1.0`.
+
+        Returns:
+            The eased value at `t`
+        """
+        ...
+
+    @overload
+    @classmethod
+    def apply_easing(cls, options: ApplyEasingOptions) -> float:
+        """Evaluate a named easing function at a normalized time in 0..1.
+
+        Args:
+            options: An easing evaluation request.
+
+        Returns:
+            The eased value at `t`
+        """
+        ...
+
+    @classmethod
+    def apply_easing(cls, *args: object, **kwargs: object) -> float:
+        """Evaluate a named easing function at a normalized time in 0..1.
+
+        Returns:
+            The eased value at `t`
+        """
+        options = args[0] if args and isinstance(args[0], ApplyEasingOptions) else ApplyEasingOptions(*args, **kwargs)
+        return EasingAPI(cls._configuration()).apply_easing(ApplyEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -316,6 +356,71 @@ class Easing(ABC):
         """
         options = args[0] if args and isinstance(args[0], EasingComposeEasingOptions) else EasingComposeEasingOptions(*args, **kwargs)
         return EasingAPI(cls._configuration()).compose_easing(EasingComposeEasingRequest(**to_kwargs(options))).value
+
+    @overload
+    @classmethod
+    def easing_value(cls, t: float) -> float:
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+        Args:
+            t: The normalized time in `0.0..=1.0`.
+
+        Returns:
+            The eased value at `t` for the named or cubic-bezier easing
+        """
+        ...
+
+    @overload
+    @classmethod
+    def easing_value(cls, t: float, easing: Optional[Easing]) -> float:
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+        Args:
+            t: The normalized time in `0.0..=1.0`.
+            easing: A named easing (used when `cubicBezier` is absent).
+
+        Returns:
+            The eased value at `t` for the named or cubic-bezier easing
+        """
+        ...
+
+    @overload
+    @classmethod
+    def easing_value(cls, t: float, easing: Optional[Easing], cubicBezier: Optional[CubicBezierEasing]) -> float:
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+        Args:
+            t: The normalized time in `0.0..=1.0`.
+            easing: A named easing (used when `cubicBezier` is absent).
+            cubicBezier: A CSS-style cubic-bezier easing.
+
+        Returns:
+            The eased value at `t` for the named or cubic-bezier easing
+        """
+        ...
+
+    @overload
+    @classmethod
+    def easing_value(cls, options: EasingValueOptions) -> float:
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+        Args:
+            options: A named-or-custom easing evaluation request.
+
+        Returns:
+            The eased value at `t` for the named or cubic-bezier easing
+        """
+        ...
+
+    @classmethod
+    def easing_value(cls, *args: object, **kwargs: object) -> float:
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+        Returns:
+            The eased value at `t` for the named or cubic-bezier easing
+        """
+        options = args[0] if args and isinstance(args[0], EasingValueOptions) else EasingValueOptions(*args, **kwargs)
+        return EasingAPI(cls._configuration()).easing_value(EasingValueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod

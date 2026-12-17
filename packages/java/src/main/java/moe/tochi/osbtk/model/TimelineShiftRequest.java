@@ -199,7 +199,7 @@ public class TimelineShiftRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineShiftRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineShiftRequest.class) {
          return null; // this class only serializes 'TimelineShiftRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

@@ -200,7 +200,7 @@ public class ImageOutline {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!ImageOutline.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != ImageOutline.class) {
          return null; // this class only serializes 'ImageOutline' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

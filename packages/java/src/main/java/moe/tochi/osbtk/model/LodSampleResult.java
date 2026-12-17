@@ -291,7 +291,7 @@ public class LodSampleResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!LodSampleResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != LodSampleResult.class) {
          return null; // this class only serializes 'LodSampleResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

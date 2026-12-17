@@ -29,30 +29,26 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The sampled camera values needed by the orientation/subdivision algorithms.
+    /// Sampled state of a 3D camera.
     /// </summary>
     [DataContract(Name = "Camera3dState")]
-    public partial class Camera3dState : IValidatableObject
+    public partial class Camera3dState : Node3dState, IValidatableObject
     {
+
         /// <summary>
         /// Initializes a new instance of the <see cref="Camera3dState" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected Camera3dState() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="Camera3dState" /> class.
-        /// </summary>
-        /// <param name="aspectRatio">The camera aspect ratio. (required).</param>
-        /// <param name="dofFocus">DOF focus. (required).</param>
-        /// <param name="dofMaxBlur">DOF max blur. (required).</param>
-        /// <param name="dofRange">DOF range. (required).</param>
-        /// <param name="farClip">Far clip. (required).</param>
-        /// <param name="farFade">Far fade. (required).</param>
-        /// <param name="focusDistance">The focus distance. (required).</param>
-        /// <param name="nearClip">Near clip. (required).</param>
-        /// <param name="nearFade">Near fade. (required).</param>
-        /// <param name="resolutionScale">Screen pixels per world unit. (required).</param>
-        /// <param name="viewProjection">The camera view-projection matrix. (required).</param>
+        /// <param name="aspectRatio">The camera aspect ratio..</param>
+        /// <param name="dofFocus">DOF focus..</param>
+        /// <param name="dofMaxBlur">DOF max blur..</param>
+        /// <param name="dofRange">DOF range..</param>
+        /// <param name="farClip">Far clip..</param>
+        /// <param name="farFade">Far fade..</param>
+        /// <param name="focusDistance">The focus distance..</param>
+        /// <param name="nearClip">Near clip..</param>
+        /// <param name="nearFade">Near fade..</param>
+        /// <param name="resolutionScale">Screen pixels per world unit..</param>
+        /// <param name="viewProjection">The camera view-projection matrix..</param>
         public Camera3dState(double aspectRatio = default, double dofFocus = default, double dofMaxBlur = default, double dofRange = default, double farClip = default, double farFade = default, double focusDistance = default, double nearClip = default, double nearFade = default, double resolutionScale = default, Matrix4 viewProjection = default)
         {
             this.AspectRatio = aspectRatio;
@@ -65,11 +61,6 @@ namespace tochiRes.osbTK.Model
             this.NearClip = nearClip;
             this.NearFade = nearFade;
             this.ResolutionScale = resolutionScale;
-            // to ensure "viewProjection" is required (not null)
-            if (viewProjection == null)
-            {
-                throw new ArgumentNullException("viewProjection is a required property for Camera3dState and cannot be null");
-            }
             this.ViewProjection = viewProjection;
         }
 
@@ -77,77 +68,77 @@ namespace tochiRes.osbTK.Model
         /// The camera aspect ratio.
         /// </summary>
         /// <value>The camera aspect ratio.</value>
-        [DataMember(Name = "aspectRatio", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "aspectRatio", EmitDefaultValue = false)]
         public double AspectRatio { get; set; }
 
         /// <summary>
         /// DOF focus.
         /// </summary>
         /// <value>DOF focus.</value>
-        [DataMember(Name = "dofFocus", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "dofFocus", EmitDefaultValue = false)]
         public double DofFocus { get; set; }
 
         /// <summary>
         /// DOF max blur.
         /// </summary>
         /// <value>DOF max blur.</value>
-        [DataMember(Name = "dofMaxBlur", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "dofMaxBlur", EmitDefaultValue = false)]
         public double DofMaxBlur { get; set; }
 
         /// <summary>
         /// DOF range.
         /// </summary>
         /// <value>DOF range.</value>
-        [DataMember(Name = "dofRange", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "dofRange", EmitDefaultValue = false)]
         public double DofRange { get; set; }
 
         /// <summary>
         /// Far clip.
         /// </summary>
         /// <value>Far clip.</value>
-        [DataMember(Name = "farClip", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "farClip", EmitDefaultValue = false)]
         public double FarClip { get; set; }
 
         /// <summary>
         /// Far fade.
         /// </summary>
         /// <value>Far fade.</value>
-        [DataMember(Name = "farFade", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "farFade", EmitDefaultValue = false)]
         public double FarFade { get; set; }
 
         /// <summary>
         /// The focus distance.
         /// </summary>
         /// <value>The focus distance.</value>
-        [DataMember(Name = "focusDistance", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "focusDistance", EmitDefaultValue = false)]
         public double FocusDistance { get; set; }
 
         /// <summary>
         /// Near clip.
         /// </summary>
         /// <value>Near clip.</value>
-        [DataMember(Name = "nearClip", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "nearClip", EmitDefaultValue = false)]
         public double NearClip { get; set; }
 
         /// <summary>
         /// Near fade.
         /// </summary>
         /// <value>Near fade.</value>
-        [DataMember(Name = "nearFade", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "nearFade", EmitDefaultValue = false)]
         public double NearFade { get; set; }
 
         /// <summary>
         /// Screen pixels per world unit.
         /// </summary>
         /// <value>Screen pixels per world unit.</value>
-        [DataMember(Name = "resolutionScale", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "resolutionScale", EmitDefaultValue = false)]
         public double ResolutionScale { get; set; }
 
         /// <summary>
         /// The camera view-projection matrix.
         /// </summary>
         /// <value>The camera view-projection matrix.</value>
-        [DataMember(Name = "viewProjection", IsRequired = true, EmitDefaultValue = true)]
+        [DataMember(Name = "viewProjection", EmitDefaultValue = false)]
         public Matrix4 ViewProjection { get; set; }
 
         /// <summary>
@@ -158,6 +149,28 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Camera3dState {\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  Determinant: ").Append(Determinant).Append("\n");
+            sb.Append("  DofDisabled: ").Append(DofDisabled).Append("\n");
+            sb.Append("  DofLevel: ").Append(DofLevel).Append("\n");
+            sb.Append("  LodDisabled: ").Append(LodDisabled).Append("\n");
+            sb.Append("  LodLevel: ").Append(LodLevel).Append("\n");
+            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
+            sb.Append("  Position: ").Append(Position).Append("\n");
+            sb.Append("  Rotation: ").Append(Rotation).Append("\n");
+            sb.Append("  RotationBefore: ").Append(RotationBefore).Append("\n");
+            sb.Append("  RotationXyz: ").Append(RotationXyz).Append("\n");
+            sb.Append("  Scale: ").Append(Scale).Append("\n");
+            sb.Append("  Time: ").Append(Time).Append("\n");
+            sb.Append("  WorldTransform: ").Append(WorldTransform).Append("\n");
+            sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
+            sb.Append("  Dimensions: ").Append(Dimensions).Append("\n");
+            sb.Append("  Origin: ").Append(Origin).Append("\n");
+            sb.Append("  SortIndex: ").Append(SortIndex).Append("\n");
+            sb.Append("  Sorter: ").Append(Sorter).Append("\n");
+            sb.Append("  WorldPosition: ").Append(WorldPosition).Append("\n");
+            sb.Append("  WorldRotation: ").Append(WorldRotation).Append("\n");
+            sb.Append("  WorldScale: ").Append(WorldScale).Append("\n");
             sb.Append("  AspectRatio: ").Append(AspectRatio).Append("\n");
             sb.Append("  DofFocus: ").Append(DofFocus).Append("\n");
             sb.Append("  DofMaxBlur: ").Append(DofMaxBlur).Append("\n");
@@ -177,7 +190,7 @@ namespace tochiRes.osbTK.Model
         /// Returns the JSON string presentation of the object
         /// </summary>
         /// <returns>JSON string presentation of the object</returns>
-        public virtual string ToJson()
+        public override string ToJson()
         {
             return Newtonsoft.Json.JsonConvert.SerializeObject(this, Newtonsoft.Json.Formatting.Indented);
         }
@@ -189,6 +202,24 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // DofLevel (int) minimum
+            if (this.DofLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for DofLevel, must be a value greater than or equal to 0.", new [] { "DofLevel" });
+            }
+
+            // LodLevel (int) minimum
+            if (this.LodLevel < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for LodLevel, must be a value greater than or equal to 0.", new [] { "LodLevel" });
+            }
+
+            // Origin (int?) minimum
+            if (this.Origin < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Origin, must be a value greater than or equal to 0.", new [] { "Origin" });
+            }
+
             yield break;
         }
     }

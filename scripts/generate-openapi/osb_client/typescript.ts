@@ -10,9 +10,13 @@ import {
 } from '../layout';
 import { targets } from '../shared';
 import {
+  ancestorsOf,
   clientName,
   osbClientResultInfo,
   clear,
+  isConcreteRuntimeTag,
+  isValueTag,
+  valueRequestBinding,
   jsdoc,
   operationSummary,
   optionFor,
@@ -20,12 +24,14 @@ import {
   orderedProperties,
   ownOperations,
   parentOf,
+  runtimeValueTags,
   syntheticClientTags,
   parameterDescription,
   pascal,
   readContract,
   runtimeTags,
   tagConstants,
+  valueModelName,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
@@ -293,6 +299,10 @@ export function tsResultType(
       const raw = info.raw ? modelType(info.raw) : info.raw;
       return `${raw}[]`;
     }
+    case 'valueClient':
+      return clientType(info.raw ?? tag);
+    case 'sceneCameraClient':
+      return `${clientType('Camera2d')} | ${clientType('Camera3d')}`;
     default: {
       const mapped = info.raw ? modelType(info.raw) : info.raw;
       const raw = mapped === tag ? `${tag}Model` : mapped;
@@ -397,6 +407,19 @@ const generatorGetterNames = new Set([
   'getCamera',
   'getCamera2d',
   'getCamera3d',
+  'getObject2d',
+  'getObject3d',
+  'getSprite2d',
+  'getSprite3d',
+  'getLine2d',
+  'getLine3d',
+  'getTriangle2d',
+  'getTriangle3d',
+  'getMesh2d',
+  'getMesh3d',
+  'getAnimation2d',
+  'getAnimation3d',
+  'getControlPoint',
 ]);
 
 function tsGeneratorGetterMethod(
@@ -479,27 +502,35 @@ ${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(opt
     }`;
   }
   const noun = op.name.slice(3);
+  const allowEmpty = op.name === 'getWorld' || op.name === 'getControlPoint';
   const signatures = [
-    ...(op.name === 'getWorld'
-      ? [tsDoc(tag, op, option, []) + `    async getWorld(): Promise<${result}>;`]
+    ...(allowEmpty
+      ? [tsDoc(tag, op, option, []) + `    async ${op.name}(): Promise<${result}>;`]
       : []),
     tsDoc(tag, op, option, [{ name: 'index', description: `The ${noun} index to look up.` }]) +
       `    async ${op.name}(index: number): Promise<${result}>;`,
     tsDoc(tag, op, option, [{ name: 'name', description: `The ${noun} name to look up.` }]) +
       `    async ${op.name}(name: string): Promise<${result}>;`,
   ];
-  const request =
-    op.name === 'getWorld'
-      ? `const request = indexOrName === undefined ? {} : typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`
-      : `const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`;
+  const request = allowEmpty
+    ? `const request = indexOrName === undefined ? {} : typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`
+    : `const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };`;
   const info = osbClientResultInfo(tag, op);
   const body =
     info.kind === 'groupClient'
       ? `const handle = await this.api.${op.name}(request);
         return this.createGroupClient(handle.layer ?? 0);`
-      : `return this.api.${op.name}(request);`;
+      : info.kind === 'valueClient'
+        ? `const value = await this.api.${op.name}(request);
+        return this.createValueClient('${info.raw}', value) as ${result};`
+        : info.kind === 'sceneCameraClient'
+          ? `const value = await this.api.${op.name}(request) as { camera2d?: unknown; camera3d?: unknown };
+        return value.camera2d != null
+            ? (this.createValueClient('Camera2d', value.camera2d) as ${clientType('Camera2d')})
+            : (this.createValueClient('Camera3d', value.camera3d ?? {}) as ${clientType('Camera3d')});`
+          : `return this.api.${op.name}(request);`;
   return `${signatures.join('\n')}
-${tsDoc(tag, op, option, [{ name: 'indexOrName', description: `The ${noun} index or name to look up.` }])}    async ${op.name}(indexOrName${op.name === 'getWorld' ? '?' : ''}: number | string): Promise<${result}> {
+${tsDoc(tag, op, option, [{ name: 'indexOrName', description: `The ${noun} index or name to look up.` }])}    async ${op.name}(indexOrName${allowEmpty ? '?' : ''}: number | string): Promise<${result}> {
         ${request}
         ${body}
     }`;
@@ -510,7 +541,8 @@ function tsMethod(
   option: OptionModel | undefined,
   clientType: (name: string) => string = name => name,
   isStatic = false,
-  modelType: TsTypeMapper = identityType
+  modelType: TsTypeMapper = identityType,
+  contract?: Contract
 ): string {
   const getter = tsGeneratorGetterMethod(tag, op, option, clientType, modelType);
   if (getter) return getter;
@@ -523,9 +555,10 @@ function tsMethod(
   const isSample = tag === 'Sample';
   const isAnimation = tag === 'Animation';
   const isBound = isSprite || isAnimation || isSample;
+  const valueTag = isValueTag(tag);
   const clientApi = isAnimation
     ? 'this.animationApi'
-    : isStatic
+    : isStatic || valueTag
       ? `new ${tag}API(this.configuration)`
       : 'this.api';
   const boundFields = isSample
@@ -596,6 +629,30 @@ function tsMethod(
   if (tag === 'Generator' && op.name === 'configureContext') {
     call = `options as unknown as Parameters<GeneratorAPI['configureContext']>[0]`;
   }
+  if (valueTag) {
+    const candidate = op.body && contract ? valueRequestBinding(tag, op.body, contract) : undefined;
+    if (candidate) {
+      const target =
+        tag === 'Beatmap'
+          ? 'this.value'
+          : tag === 'ControlPoint'
+            ? 'this.value'
+            : tag === 'Camera2d' || tag === 'Camera3d'
+              ? 'this.value'
+              : tag === 'Scene2d' || tag === 'Scene3d'
+                ? 'this.value'
+                : tag === 'World'
+                  ? 'this.value'
+                  : 'this.value';
+      if (call === '' || call === '{}') {
+        call = `{ ${candidate}: ${target} } as Parameters<${tag}API['${apiMethod}']>[0]`;
+      } else if (call === 'options') {
+        call = `{ ...options, ${candidate}: ${target} } as Parameters<${tag}API['${apiMethod}']>[0]`;
+      } else {
+        call = `{ ...(${call}), ${candidate}: ${target} } as Parameters<${tag}API['${apiMethod}']>[0]`;
+      }
+    }
+  }
 
   const info = osbClientResultInfo(tag, op);
   if (info.kind === 'sprite') {
@@ -614,6 +671,14 @@ function tsMethod(
     statement = `        await ${clientApi}.${apiMethod}(${call});\n        return this.createAudioClient();`;
   } else if (info.kind === 'spriteClient') {
     statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer, handle.sprite);`;
+  } else if (info.kind === 'valueClient') {
+    const resultTag = info.raw ?? tag;
+    statement = `        const value = await ${clientApi}.${apiMethod}(${call});\n        return this.createValueClient('${resultTag}', value) as ${clientType(resultTag)};`;
+  } else if (info.kind === 'sceneCameraClient') {
+    statement = `        const value = await ${clientApi}.${apiMethod}(${call}) as { camera2d?: unknown; camera3d?: unknown };
+        return value.camera2d != null
+            ? (this.createValueClient('Camera2d', value.camera2d) as ${clientType('Camera2d')})
+            : (this.createValueClient('Camera3d', value.camera3d ?? {}) as ${clientType('Camera3d')});`;
   } else if (info.kind === 'void') {
     statement = `        await ${clientApi}.${apiMethod}(${call});`;
   } else if (info.property) {
@@ -763,7 +828,10 @@ function tsMethod(
     return `${[...signatures, ...genericSignatures].join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
   }
 
-  const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
+  const overload =
+    op.name !== 'configure' && option && option.properties.length > 0
+      ? orderedProperties(option)
+      : [];
   if (overload.length === 0) {
     const params =
       isLayer && op.body === 'HandleRequest'
@@ -974,7 +1042,7 @@ function emitTypeScript(contract: Contract): void {
     const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const isRuntime = runtimeBound.has(tag);
-    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const operations = ownOperations(contract, tag);
     const className = clientName(tag);
     const parent = parentOf(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
@@ -1003,7 +1071,27 @@ function emitTypeScript(contract: Contract): void {
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
+    const valueTag = isValueTag(tag);
+    const valueResultTags = new Set<string>();
+    if (valueTag) valueResultTags.add(tag);
+    if (tag === 'Generator') for (const name of runtimeValueTags) valueResultTags.add(name);
+    for (const owner of [tag, ...ancestorsOf(tag)]) {
+      for (const ownerOp of contract.operations.get(owner) ?? []) {
+        const ownerInfo = osbClientResultInfo(owner, ownerOp);
+        if (ownerInfo.kind === 'valueClient' && ownerInfo.raw) valueResultTags.add(ownerInfo.raw);
+        if (ownerInfo.kind === 'sceneCameraClient') {
+          valueResultTags.add('Camera2d');
+          valueResultTags.add('Camera3d');
+        }
+      }
+    }
     const results = new Set<string>();
+    if (valueTag) {
+      results.add(valueModelName(tag));
+      for (const ancestor of ancestorsOf(tag)) {
+        if (isValueTag(ancestor)) results.add(valueModelName(ancestor));
+      }
+    }
     const baseClientRefs = new Set<string>();
     const addClientRef = (name: string) => baseClientRefs.add(name);
     if (tag === 'Generator') {
@@ -1011,6 +1099,7 @@ function emitTypeScript(contract: Contract): void {
       addClientRef('Group');
       addClientRef('Sprite');
       addClientRef('Audio');
+      for (const name of runtimeValueTags) addClientRef(name);
     }
     if (isLayer) {
       addClientRef('Sprite');
@@ -1033,6 +1122,11 @@ function emitTypeScript(contract: Contract): void {
       if (info.kind === 'sample') addClientRef('Sample');
       if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
       if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
+      if (info.kind === 'valueClient' && info.raw) addClientRef(info.raw);
+      if (info.kind === 'sceneCameraClient') {
+        addClientRef('Camera2d');
+        addClientRef('Camera3d');
+      }
       const option = optionFor(contract, op);
       if (option) {
         for (const property of option.properties) {
@@ -1070,7 +1164,7 @@ function emitTypeScript(contract: Contract): void {
         }
       }
     }
-    const collidingNames = new Set<string>([tag, className, ...options]);
+    const collidingNames = new Set<string>([tag, className, ...options, ...baseClientRefs]);
     const modelAliases = new Map<string, string>();
     for (const type of results) {
       if (collidingNames.has(type)) modelAliases.set(type, `${type}Model`);
@@ -1098,10 +1192,12 @@ function emitTypeScript(contract: Contract): void {
           : []),
       ...(isRuntime
         ? [
-            `import type { ${tag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(tag))}';`,
+            valueTag
+              ? `import { ${tag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(tag))}';`
+              : `import type { ${tag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(tag))}';`,
           ]
         : []),
-      ...(!isRuntime && parent
+      ...((!isRuntime || valueTag) && parent
         ? [
             `import { ${parent} as ${parent}Base } from '${relativeSpecifier(baseDirSegments, baseClassPath(parent))}';`,
           ]
@@ -1154,7 +1250,9 @@ function emitTypeScript(contract: Contract): void {
     }
     const clientType = (name: string) => (name === className ? `${name}Runtime` : name);
     const methods = operations
-      .map(op => tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime, modelType))
+      .map(op =>
+        tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime, modelType, contract)
+      )
       .join('\n\n');
     const extras =
       tag === 'Sprite'
@@ -1162,8 +1260,18 @@ function emitTypeScript(contract: Contract): void {
         : tag === 'Group'
           ? `\n\n${tsSpriteExtras().replaceAll('sprite', 'group').replaceAll('Sprite', 'Group')}`
           : '';
+    const valueModelRaw = valueModelName(tag);
+    const valueModelTs = modelAliases.get(valueModelRaw) ?? valueModelRaw;
+    const valueChain = [
+      ...new Set([tag, ...ancestorsOf(tag)].filter(isValueTag).map(valueModelName)),
+    ].map(model => modelAliases.get(model) ?? model);
+    const declaredValueTs = valueChain.join(' & ');
     let constructor: string;
-    if (isLayer) {
+    if (valueTag) {
+      constructor = parent
+        ? `    constructor(\n        configuration: Configuration,\n        value: ${valueModelTs}\n    ) {\n        super(configuration, value as never);\n    }\n\n    declare readonly value: ${declaredValueTs};`
+        : `    constructor(\n        protected readonly configuration: Configuration,\n        readonly value: ${valueModelTs}\n    ) {}`;
+    } else if (isLayer) {
       constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: ${tag}API,\n        readonly handle: number\n    ) {}`;
     } else if (isAnimation) {
       constructor = `    private readonly animationApi: AnimationAPI;\n\n    /** Creates a new \`${className}\` base client. */\n    constructor(\n        configuration: Configuration,\n        api: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = api;\n    }`;
@@ -1180,7 +1288,8 @@ function emitTypeScript(contract: Contract): void {
         `    /** Creates the public layer client for a layer handle. */\n    protected abstract createLayerClient(handle: number): ${clientType('Layer')};`,
         `    /** Creates the public group client for a layer handle. */\n    protected abstract createGroupClient(handle: number): ${clientType('Group')};`,
         `    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): ${clientType('Sprite')};`,
-        `    /** Creates the public audio client sharing this generator runtime. */\n    protected abstract createAudioClient(): ${clientType('Audio')};`
+        `    /** Creates the public audio client sharing this generator runtime. */\n    protected abstract createAudioClient(): ${clientType('Audio')};`,
+        `    /** Creates a public runtime value client from a factory result. */\n    protected createValueClient(tag: string, value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
       );
     } else if (isLayer) {
       baseHooks.push(
@@ -1193,8 +1302,16 @@ function emitTypeScript(contract: Contract): void {
       baseHooks.push(
         `    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): ${clientType('Sample')};`
       );
+    } else if (valueTag) {
+      baseHooks.push(
+        `    /** Creates a public runtime value client from an operation result. */\n    protected createValueClient(tag: string, value: unknown): unknown {\n        throw new Error(\`Unsupported runtime value client: \${tag}\`);\n    }`
+      );
     }
-    const baseInheritance = isAnimation ? ' extends Sprite' : '';
+    const baseInheritance = isAnimation
+      ? ' extends Sprite'
+      : valueTag && parent
+        ? ` extends ${parent}Base`
+        : '';
     let baseText: string;
     if (!isRuntime) {
       const baseDoc = jsdoc(`The stateless osbClient \`${className}\` base client.`);
@@ -1217,7 +1334,9 @@ function emitTypeScript(contract: Contract): void {
       isRuntime
         ? tag === 'Generator'
           ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
-          : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
+          : valueTag
+            ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
+            : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
         : tag === 'IO'
           ? `import { ioConfiguration } from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
           : `import { statelessConfiguration } from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`,
@@ -1255,6 +1374,25 @@ function emitTypeScript(contract: Contract): void {
       publicImports.push(
         `import type { GeneratorOptions } from '${relativeSpecifier(publicDirSegments, ['client', 'options'])}';`
       );
+    }
+    const valueModelRawPublic = valueModelName(tag);
+    const valueModelAliasPublic =
+      valueModelRawPublic === className ||
+      [...baseClientRefs].includes(valueModelRawPublic) ||
+      valueResultTags.has(valueModelRawPublic)
+        ? `${valueModelRawPublic}Model`
+        : valueModelRawPublic;
+    if (valueTag) {
+      publicImports.push(
+        `import type { GeneratorOptions } from '${relativeSpecifier(publicDirSegments, ['client', 'options'])}';`,
+        `import type { ${valueModelRawPublic}${valueModelAliasPublic !== valueModelRawPublic ? ` as ${valueModelAliasPublic}` : ''} } from '${relativeSpecifier(publicDirSegments, modelImportPath(valueModelRawPublic))}';`
+      );
+      for (const resultTag of [...valueResultTags].sort()) {
+        if (resultTag === tag || baseClientRefs.has(resultTag)) continue;
+        publicImports.push(
+          `import { ${resultTag}Impl } from '${relativeSpecifier(publicDirSegments, publicClassPath(resultTag))}';`
+        );
+      }
     }
     // Deduplicate imports (Generator imports the same classes it references as hooks).
     const dedupedPublicImports = [...new Set(publicImports)];
@@ -1299,6 +1437,13 @@ function emitTypeScript(contract: Contract): void {
         super(resolved.configuration, new ${tag}API(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }`;
+      const valueCases = [...runtimeValueTags]
+        .sort()
+        .map(
+          valueTagName =>
+            `            case '${valueTagName}':\n                return new ${valueTagName}Impl(this.configuration, value as never);`
+        )
+        .join('\n');
       const publicHooks = `
     protected createLayerClient(handle: number): Layer {
         return new LayerImpl(this.configuration, handle);
@@ -1314,8 +1459,49 @@ function emitTypeScript(contract: Contract): void {
 
     protected createAudioClient(): Audio {
         return new AudioImpl(this.configuration);
+    }
+
+    protected createValueClient(tag: string, value: unknown): unknown {
+        switch (tag) {
+${valueCases}
+            default:
+                throw new Error(\`Unknown runtime value client: \${tag}\`);
+        }
     }`;
       publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${constructorDoc}${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className};\n    }${publicHooks}\n}\n`;
+    } else if (valueTag) {
+      const valueCases = [...valueResultTags]
+        .sort()
+        .map(resultTag => {
+          const implName = resultTag === tag ? `${className}Impl` : `${resultTag}Impl`;
+          return `            case '${resultTag}':\n                return new ${implName}(this.configuration, value as never);`;
+        })
+        .join('\n');
+      const classDoc = jsdoc(
+        `The osbClient \`${className}\` runtime value client.\n\nInitialize it directly or obtain it from the \`Generator\` factories; remember to call \`dispose()\` after use when initialized explicitly.`
+      );
+      const publicConstructor = `    /** Creates a new \`${className}\` client with the default runtime configuration. Remember to dispose it after use when initialized explicitly. */
+    constructor();
+    /** Creates a new \`${className}\` client bound to the given value model. Remember to dispose it after use when initialized explicitly. */
+    constructor(value: ${valueModelAliasPublic}, configuration?: Configuration);
+    /** Creates a new \`${className}\` client using the given generator options. Remember to dispose it after use when initialized explicitly. */
+    constructor(options: GeneratorOptions);
+    /** Creates a new \`${className}\` client. Remember to dispose it after use when initialized explicitly. */
+    constructor(valueOrOptions?: ${valueModelAliasPublic} | GeneratorOptions, configuration?: Configuration) {
+        const isOptions = (input: unknown): input is GeneratorOptions =>
+            typeof input === 'object' &&
+            input !== null &&
+            ('configuration' in input || 'width' in input || 'height' in input || 'filesystem' in input);
+        const options: GeneratorOptions = isOptions(valueOrOptions) ? valueOrOptions : {};
+        const value = (isOptions(valueOrOptions) ? {} : (valueOrOptions ?? {})) as ${valueModelAliasPublic};
+        const resolved = configuration
+            ? { configuration, dispose: () => {} }
+            : resolveRuntimeConfiguration(options.configuration ?? undefined, options.width ?? 640, options.height ?? 480, options.filesystem);
+        super(resolved.configuration, value);
+        registerClientLifecycle(this, resolved.dispose);
+    }`;
+      const valueHook = `\n\n    protected createValueClient(tag: string, value: unknown): unknown {\n        switch (tag) {\n${valueCases}\n            default:\n                throw new Error(\`Unknown runtime value client: \${tag}\`);\n        }\n    }`;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className}Base;\n    }\n\n    static [Symbol.hasInstance](value: unknown): boolean {\n        return value instanceof ${className}Base;\n    }${valueHook}\n}\n\n/** Internal concrete \`${className}\` implementation returned by the runtime value factories. */\nexport class ${className}Impl extends ${className} {\n    /** Creates the concrete \`${className}\` implementation sharing the parent runtime configuration. */\n    constructor(configuration: Configuration, value: ${valueModelAliasPublic}) {\n        super(value, configuration);\n    }\n}\n`;
     } else {
       const classDoc = jsdoc(
         `The abstract osbClient \`${className}\` client.\n\nObtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`

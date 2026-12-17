@@ -168,7 +168,7 @@ public class MathTanRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathTanRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathTanRequest.class) {
          return null; // this class only serializes 'MathTanRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

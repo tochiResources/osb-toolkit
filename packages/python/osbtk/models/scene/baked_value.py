@@ -17,27 +17,27 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from osbtk.models.scene.baked_value_one_of import BakedValueOneOf
-from osbtk.models.scene.baked_value_one_of1 import BakedValueOneOf1
-from osbtk.models.scene.baked_value_one_of2 import BakedValueOneOf2
+from osbtk.models.scene.baked_value_color import BakedValueColor
+from osbtk.models.scene.baked_value_scalar import BakedValueScalar
+from osbtk.models.scene.baked_value_vector2 import BakedValueVector2
 from pydantic import StrictStr, Field
 from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
-BAKEDVALUE_ONE_OF_SCHEMAS = ["BakedValueOneOf", "BakedValueOneOf1", "BakedValueOneOf2"]
+BAKEDVALUE_ONE_OF_SCHEMAS = ["BakedValueColor", "BakedValueScalar", "BakedValueVector2"]
 
 class BakedValue(BaseModel):
     """
     A baked command's endpoint value.
     """
-    # data type: BakedValueOneOf
-    oneof_schema_1_validator: Optional[BakedValueOneOf] = None
-    # data type: BakedValueOneOf1
-    oneof_schema_2_validator: Optional[BakedValueOneOf1] = None
-    # data type: BakedValueOneOf2
-    oneof_schema_3_validator: Optional[BakedValueOneOf2] = None
-    actual_instance: Optional[Union[BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2]] = None
-    one_of_schemas: Set[str] = { "BakedValueOneOf", "BakedValueOneOf1", "BakedValueOneOf2" }
+    # data type: BakedValueScalar
+    oneof_schema_1_validator: Optional[BakedValueScalar] = None
+    # data type: BakedValueVector2
+    oneof_schema_2_validator: Optional[BakedValueVector2] = None
+    # data type: BakedValueColor
+    oneof_schema_3_validator: Optional[BakedValueColor] = None
+    actual_instance: Optional[Union[BakedValueColor, BakedValueScalar, BakedValueVector2]] = None
+    one_of_schemas: Set[str] = { "BakedValueColor", "BakedValueScalar", "BakedValueVector2" }
 
     model_config = ConfigDict(
         validate_assignment=True,
@@ -60,27 +60,27 @@ class BakedValue(BaseModel):
         instance = BakedValue.model_construct()
         error_messages = []
         match = 0
-        # validate data type: BakedValueOneOf
-        if not isinstance(v, BakedValueOneOf):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueOneOf`")
+        # validate data type: BakedValueScalar
+        if not isinstance(v, BakedValueScalar):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueScalar`")
         else:
             match += 1
-        # validate data type: BakedValueOneOf1
-        if not isinstance(v, BakedValueOneOf1):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueOneOf1`")
+        # validate data type: BakedValueVector2
+        if not isinstance(v, BakedValueVector2):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueVector2`")
         else:
             match += 1
-        # validate data type: BakedValueOneOf2
-        if not isinstance(v, BakedValueOneOf2):
-            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueOneOf2`")
+        # validate data type: BakedValueColor
+        if not isinstance(v, BakedValueColor):
+            error_messages.append(f"Error! Input type `{type(v)}` is not `BakedValueColor`")
         else:
             match += 1
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when setting `actual_instance` in BakedValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when setting `actual_instance` in BakedValue with oneOf schemas: BakedValueColor, BakedValueScalar, BakedValueVector2. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when setting `actual_instance` in BakedValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when setting `actual_instance` in BakedValue with oneOf schemas: BakedValueColor, BakedValueScalar, BakedValueVector2. Details: " + ", ".join(error_messages))
         else:
             return v
 
@@ -95,31 +95,31 @@ class BakedValue(BaseModel):
         error_messages = []
         match = 0
 
-        # deserialize data into BakedValueOneOf
+        # deserialize data into BakedValueScalar
         try:
-            instance.actual_instance = BakedValueOneOf.from_json(json_str)
+            instance.actual_instance = BakedValueScalar.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into BakedValueOneOf1
+        # deserialize data into BakedValueVector2
         try:
-            instance.actual_instance = BakedValueOneOf1.from_json(json_str)
+            instance.actual_instance = BakedValueVector2.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
-        # deserialize data into BakedValueOneOf2
+        # deserialize data into BakedValueColor
         try:
-            instance.actual_instance = BakedValueOneOf2.from_json(json_str)
+            instance.actual_instance = BakedValueColor.from_json(json_str)
             match += 1
         except (ValidationError, ValueError) as e:
             error_messages.append(str(e))
 
         if match > 1:
             # more than 1 match
-            raise ValueError("Multiple matches found when deserializing the JSON string into BakedValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("Multiple matches found when deserializing the JSON string into BakedValue with oneOf schemas: BakedValueColor, BakedValueScalar, BakedValueVector2. Details: " + ", ".join(error_messages))
         elif match == 0:
             # no match
-            raise ValueError("No match found when deserializing the JSON string into BakedValue with oneOf schemas: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2. Details: " + ", ".join(error_messages))
+            raise ValueError("No match found when deserializing the JSON string into BakedValue with oneOf schemas: BakedValueColor, BakedValueScalar, BakedValueVector2. Details: " + ", ".join(error_messages))
         else:
             return instance
 
@@ -133,7 +133,7 @@ class BakedValue(BaseModel):
         else:
             return json.dumps(self.actual_instance)
 
-    def to_dict(self) -> Optional[Union[Dict[str, Any], BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2]]:
+    def to_dict(self) -> Optional[Union[Dict[str, Any], BakedValueColor, BakedValueScalar, BakedValueVector2]]:
         """Returns the dict representation of the actual instance"""
         if self.actual_instance is None:
             return None

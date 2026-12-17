@@ -81,6 +81,8 @@ type Node3d struct {
 	Name NullableString `json:"name,omitempty"`
 	// Opacity keyframes.
 	Opacity []Keyframe1 `json:"opacity,omitempty"`
+	// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+	Orientation []Keyframe4 `json:"orientation,omitempty"`
 	// Whether Line3dEx caps rotate with the line direction.
 	OrientedCaps NullableBool `json:"orientedCaps,omitempty"`
 	// The sprite anchor origin id (`0..8`).
@@ -95,8 +97,6 @@ type Node3d struct {
 	Rotation []Keyframe3 `json:"rotation,omitempty"`
 	// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
 	RotationMode NullableLegacyAxis `json:"rotationMode,omitempty"`
-	// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
-	RotationQuaternion []Keyframe4 `json:"rotationQuaternion,omitempty"`
 	// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
 	RotationX []Keyframe1 `json:"rotationX,omitempty"`
 	// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
@@ -1325,6 +1325,38 @@ func (o *Node3d) SetOpacity(v []Keyframe1) {
 	o.Opacity = v
 }
 
+// GetOrientation returns the Orientation field value if set, zero value otherwise.
+func (o *Node3d) GetOrientation() []Keyframe4 {
+	if o == nil || IsNil(o.Orientation) {
+		var ret []Keyframe4
+		return ret
+	}
+	return o.Orientation
+}
+
+// GetOrientationOk returns a tuple with the Orientation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3d) GetOrientationOk() ([]Keyframe4, bool) {
+	if o == nil || IsNil(o.Orientation) {
+		return nil, false
+	}
+	return o.Orientation, true
+}
+
+// HasOrientation returns a boolean if a field has been set.
+func (o *Node3d) HasOrientation() bool {
+	if o != nil && !IsNil(o.Orientation) {
+		return true
+	}
+
+	return false
+}
+
+// SetOrientation gets a reference to the given []Keyframe4 and assigns it to the Orientation field.
+func (o *Node3d) SetOrientation(v []Keyframe4) {
+	o.Orientation = v
+}
+
 // GetOrientedCaps returns the OrientedCaps field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node3d) GetOrientedCaps() bool {
 	if o == nil || IsNil(o.OrientedCaps.Get()) {
@@ -1580,38 +1612,6 @@ func (o *Node3d) SetRotationModeNil() {
 // UnsetRotationMode ensures that no value is present for RotationMode, not even an explicit nil
 func (o *Node3d) UnsetRotationMode() {
 	o.RotationMode.Unset()
-}
-
-// GetRotationQuaternion returns the RotationQuaternion field value if set, zero value otherwise.
-func (o *Node3d) GetRotationQuaternion() []Keyframe4 {
-	if o == nil || IsNil(o.RotationQuaternion) {
-		var ret []Keyframe4
-		return ret
-	}
-	return o.RotationQuaternion
-}
-
-// GetRotationQuaternionOk returns a tuple with the RotationQuaternion field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Node3d) GetRotationQuaternionOk() ([]Keyframe4, bool) {
-	if o == nil || IsNil(o.RotationQuaternion) {
-		return nil, false
-	}
-	return o.RotationQuaternion, true
-}
-
-// HasRotationQuaternion returns a boolean if a field has been set.
-func (o *Node3d) HasRotationQuaternion() bool {
-	if o != nil && !IsNil(o.RotationQuaternion) {
-		return true
-	}
-
-	return false
-}
-
-// SetRotationQuaternion gets a reference to the given []Keyframe4 and assigns it to the RotationQuaternion field.
-func (o *Node3d) SetRotationQuaternion(v []Keyframe4) {
-	o.RotationQuaternion = v
 }
 
 // GetRotationX returns the RotationX field value if set, zero value otherwise.
@@ -2396,6 +2396,9 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Opacity) {
 		toSerialize["opacity"] = o.Opacity
 	}
+	if !IsNil(o.Orientation) {
+		toSerialize["orientation"] = o.Orientation
+	}
 	if o.OrientedCaps.IsSet() {
 		toSerialize["orientedCaps"] = o.OrientedCaps.Get()
 	}
@@ -2416,9 +2419,6 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	}
 	if o.RotationMode.IsSet() {
 		toSerialize["rotationMode"] = o.RotationMode.Get()
-	}
-	if !IsNil(o.RotationQuaternion) {
-		toSerialize["rotationQuaternion"] = o.RotationQuaternion
 	}
 	if !IsNil(o.RotationX) {
 		toSerialize["rotationX"] = o.RotationX

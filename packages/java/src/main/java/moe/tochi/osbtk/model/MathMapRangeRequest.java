@@ -280,7 +280,7 @@ public class MathMapRangeRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathMapRangeRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathMapRangeRequest.class) {
          return null; // this class only serializes 'MathMapRangeRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

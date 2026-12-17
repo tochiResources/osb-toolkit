@@ -8,9 +8,13 @@ import moe.tochi.osbtk.api.ParsingAPI;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.ExportOsuRequest;
 import moe.tochi.osbtk.model.ExportOsuResult;
+import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.ObjParseOptions;
 import moe.tochi.osbtk.model.OszExportRequest;
 import moe.tochi.osbtk.model.OszImportRequest;
 import moe.tochi.osbtk.model.OszManifest;
+import moe.tochi.osbtk.model.ParseBytesRequest;
+import moe.tochi.osbtk.model.ParseObjRequest;
 import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.PointListResult;
@@ -20,10 +24,13 @@ import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.ExportOsuOptions;
 import moe.tochi.osbtk.client.OszExportOptions;
 import moe.tochi.osbtk.client.OszImportOptions;
+import moe.tochi.osbtk.client.ParseBytesOptions;
+import moe.tochi.osbtk.client.ParseObjOptions;
 import moe.tochi.osbtk.client.PathOptions;
 import moe.tochi.osbtk.client.SimplifyOptions;
 import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Parsing` base client.
@@ -112,6 +119,78 @@ public abstract class Parsing {
     }
 
     /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseGltf(List<Integer> bytes) throws ApiException {
+        return parseGltf(ParseBytesOptions.builder().bytes(bytes).build());
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     * @param parseOptions Parsing/material options.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseGltf(List<Integer> bytes, ObjParseOptions parseOptions) throws ApiException {
+        return parseGltf(ParseBytesOptions.builder().bytes(bytes).parseOptions(parseOptions).build());
+    }
+
+    /**
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseGltf(ParseBytesOptions options) throws ApiException {
+        return new ParsingAPI(configuration()).parseGltf(new ParseBytesRequest()
+            .bytes(options.bytes)
+            .parseOptions(options.parseOptions));
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param text The OBJ text.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseObj(String text) throws ApiException {
+        return parseObj(ParseObjOptions.builder().text(text).build());
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param text The OBJ text.
+     * @param parseOptions Parsing/material options.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseObj(String text, ObjParseOptions parseOptions) throws ApiException {
+        return parseObj(ParseObjOptions.builder().text(text).parseOptions(parseOptions).build());
+    }
+
+    /**
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     *
+     * @param options A text-based OBJ parsing request.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseObj(ParseObjOptions options) throws ApiException {
+        return new ParsingAPI(configuration()).parseObj(new ParseObjRequest()
+            .parseOptions(options.parseOptions)
+            .text(options.text));
+    }
+
+    /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
      * @param text The text payload.
@@ -178,6 +257,42 @@ public abstract class Parsing {
     public static moe.tochi.osbtk.model.Beatmap parseOsuFile(PathOptions options) throws ApiException {
         return new ParsingAPI(configuration()).parseOsuFile(new PathRequest()
             .path(options.path));
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseStl(List<Integer> bytes) throws ApiException {
+        return parseStl(ParseBytesOptions.builder().bytes(bytes).build());
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param bytes The file bytes.
+     * @param parseOptions Parsing/material options.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseStl(List<Integer> bytes, ObjParseOptions parseOptions) throws ApiException {
+        return parseStl(ParseBytesOptions.builder().bytes(bytes).parseOptions(parseOptions).build());
+    }
+
+    /**
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     *
+     * @param options A binary STL/GLB parsing request.
+     *
+     * @return The parsed mesh node
+     */
+    public static moe.tochi.osbtk.model.Node3d parseStl(ParseBytesOptions options) throws ApiException {
+        return new ParsingAPI(configuration()).parseStl(new ParseBytesRequest()
+            .bytes(options.bytes)
+            .parseOptions(options.parseOptions));
     }
 
     /**

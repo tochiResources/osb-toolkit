@@ -78,6 +78,11 @@ public final class Examples {
             }
             """;
 
+    /** Converts a runtime value wrapper into its generated model class. */
+    public static <T> T asModel(Object value, Class<T> model) {
+        return JSON.getGson().fromJson(JSON.getGson().toJson(value), model);
+    }
+
     /** A stateless generated client routed through the native JSON bridge. */
     public static ApiClient statelessClient() {
         OkHttpClient httpClient =

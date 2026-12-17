@@ -288,7 +288,7 @@ public class PlacedGlyphOutput {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!PlacedGlyphOutput.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != PlacedGlyphOutput.class) {
          return null; // this class only serializes 'PlacedGlyphOutput' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

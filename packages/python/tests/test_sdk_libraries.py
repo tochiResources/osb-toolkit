@@ -22,8 +22,13 @@ from osbtk.api import EasingAPI
 from osbtk.client import (
     Animation as OsbClientAnimation,
     Easing as OsbClientEasing,
+    Generator as OsbClientGenerator,
     Layer as OsbClientLayer,
+    Node2d as Node2dClient,
+    Node3d as Node3dClient,
     Sample as OsbClientSample,
+    Scene2d as Scene2dClient,
+    Scene3d as Scene3dClient,
     Sprite as OsbClientSprite,
 )
 from osbtk.client.options import (
@@ -45,13 +50,15 @@ from osbtk.models import (
     CurveSpec,
     Easing,
     Keyframe3,
-    Node2d,
+    Node2d as Node2dModel,
+    Node3d as Node3dModel,
     OptimizeOptions,
     OsbLoopType,
     OsbOrigin,
     RgbaColor,
-    Scene2d,
-    Scene3d,
+    Scene,
+    Scene2d as Scene2dModel,
+    Scene3d as Scene3dModel,
     Sprite2d,
     Shape,
     ShapeKind,
@@ -69,16 +76,37 @@ OSU = (
 
 class SdkTestsLibraries(unittest.TestCase):
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
-        leaf = client.scene2d.create_sprite(
+        scene2d = Scene2dClient()
+        leaf = scene2d.create_sprite(
             texturePath="sb/2d.png", origin=OsbOrigin.CENTRE
         )
-        subtree = client.scene2d.add_child(leaf, Scene2d(root=client.scene2d.create_node(None, "root")))
-        node = client.scene3d.create_sprite(texturePath="sb/3d.png")
+        root = scene2d.create_node(None, "root")
+        with_leaf = root.add_child(Node2dModel.from_dict(leaf.value.to_dict()))
+        subtree = Scene2dModel(
+            root=Node2dModel.from_dict(with_leaf.value.to_dict())
+        )
+        scene3d = Scene3dClient()
+        node_client = scene3d.create_sprite(texturePath="sb/3d.png")
+        node = Node3dModel.from_dict(node_client.value.to_dict())
         node.scene2d = subtree
-        scene = client.scene3d.add_child(node, Scene3d(nodes=[]))
-        self.assertIsNotNone(client.scene3d.time_range(scene))
-        baked = client.scene3d.generate(Scene3d(nodes=scene.nodes))
-        paths = {sprite.sprite_path for sprite in baked.sprites}
+        scene_root = scene3d.add_child(node)
+        scene = Scene3dModel(
+            nodes=[
+                Node3dModel.from_dict(child.to_dict())
+                for child in (scene_root.value.children or [])
+            ]
+        )
+        self.assertIsNotNone(Scene3dClient(scene).time_range())
+        generator = OsbClientGenerator()
+        try:
+            baked = generator.generate_scene(Scene(scene3d=scene))
+        finally:
+            generator.close()
+        paths = {
+            sprite.texture_path
+            for layer in baked.layers
+            for sprite in layer.sprites
+        }
         self.assertIn("sb/3d.png", paths)
         self.assertIn("sb/2d.png", paths)
 

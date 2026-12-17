@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Box2;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Return the width and height of a 2D bounding box as a vector.

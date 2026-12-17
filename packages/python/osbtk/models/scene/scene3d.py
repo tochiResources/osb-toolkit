@@ -132,7 +132,7 @@ class Scene3d(BaseModel):
         })
         return _obj
 
-from osbtk.models.scene.node3d import Node3d
+from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.timeline.timeline_context import TimelineContext
 # TODO: Rewrite to not use raise_errors
 Scene3d.model_rebuild(raise_errors=False)

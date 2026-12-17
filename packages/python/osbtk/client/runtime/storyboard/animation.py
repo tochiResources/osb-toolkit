@@ -5,7 +5,7 @@ from osbtk.api.storyboard.animation_api import AnimationAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.api_client import ApiClient
 from osbtk.client_support import ClientSessions
-from typing import Any, Optional
+from typing import Any, Optional, Union
 from osbtk.client._base.runtime.storyboard.animation import Animation as AnimationBase
 from osbtk.client.runtime.storyboard.sprite import Sprite
 
@@ -32,7 +32,7 @@ class Animation(Sprite, AnimationBase):
     @staticmethod
     def instance_of(value: object) -> bool:
         """Whether `value` is a `Animation` client."""
-        return isinstance(value, Animation)
+        return isinstance(value, AnimationBase)
 
 
 class AnimationImpl(Animation):

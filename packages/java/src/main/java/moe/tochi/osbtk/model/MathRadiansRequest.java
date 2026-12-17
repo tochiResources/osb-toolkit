@@ -168,7 +168,7 @@ public class MathRadiansRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathRadiansRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathRadiansRequest.class) {
          return null; // this class only serializes 'MathRadiansRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

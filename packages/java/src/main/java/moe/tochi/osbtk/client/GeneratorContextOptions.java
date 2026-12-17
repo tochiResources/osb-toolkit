@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.FilesystemContext;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Configure generator context paths and metadata.

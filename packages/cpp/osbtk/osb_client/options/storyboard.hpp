@@ -10,6 +10,52 @@
 
 namespace osbtk::osb_client {
 
+/// A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).
+struct BeatmapCreateOptions {
+    /// Approach rate.
+    std::optional<double> approach_rate;
+    /// The map artist.
+    std::optional<std::string> artist;
+    /// The audio filename.
+    std::optional<std::string> audio_filename;
+    /// The mapset background filename.
+    std::optional<std::string> background_path;
+    /// Editor bookmark timestamps.
+    std::optional<std::vector<double>> bookmarks;
+    /// Break intervals.
+    std::optional<std::vector<BeatmapBreak>> breaks;
+    /// Circle size.
+    std::optional<double> circle_size;
+    /// Combo colors.
+    std::optional<std::vector<sdk::Color4>> combo_colors;
+    /// The map creator.
+    std::optional<std::string> creator;
+    /// The `.osu` format version.
+    std::optional<int> format_version;
+    /// Hit objects.
+    std::optional<std::vector<HitObject>> hit_objects;
+    /// HP drain rate.
+    std::optional<double> hp_drain_rate;
+    /// The beatmap id.
+    std::optional<int> id;
+    /// The ruleset mode.
+    std::optional<int> mode;
+    /// Overall difficulty.
+    std::optional<double> overall_difficulty;
+    /// Slider velocity multiplier.
+    std::optional<double> slider_multiplier;
+    /// Slider tick rate.
+    std::optional<double> slider_tick_rate;
+    /// Stack leniency.
+    std::optional<double> stack_leniency;
+    /// Timing points.
+    std::optional<std::vector<ControlPointModel>> timing_points;
+    /// The map title.
+    std::optional<std::string> title;
+    /// The difficulty name.
+    std::optional<std::string> version;
+};
+
 /// A request naming a beatmap difficulty.
 struct BeatmapNameOptions {
     /// The beatmap difficulty name (`version`).
@@ -34,6 +80,32 @@ struct CommandOptions {
     std::optional<sdk::CommandValue> start;
     /// The command start time in milliseconds.
     double start_time = 0.0;
+};
+
+/// A `ControlPoint` create request.
+struct ControlPointCreateOptions {
+    /// Beat duration in milliseconds.
+    std::optional<double> beat_duration;
+    /// Beats per measure.
+    std::optional<int> beat_per_measure;
+    /// The custom sample-set index.
+    std::optional<int> custom_sample_set;
+    /// The osu! effect flags bitfield.
+    std::optional<int> effect_flags;
+    /// Whether kiai time is active.
+    std::optional<bool> is_kiai;
+    /// Whether the first bar line is omitted.
+    std::optional<bool> omit_first_bar_line;
+    /// The sample set.
+    std::optional<std::string> sample_set;
+    /// Slider velocity multiplier.
+    std::optional<double> speed_multiplier;
+    /// The point's start time in milliseconds.
+    std::optional<double> time;
+    /// Whether this is a red line.
+    std::optional<bool> timing_change;
+    /// The default sample volume.
+    std::optional<double> volume;
 };
 
 /// Create an animation sprite.
@@ -292,6 +364,522 @@ struct LayerHandleOptions {
     std::optional<std::string> name;
     /// The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
     std::optional<sdk::OsbLayer> osb_layer;
+};
+
+/// A `Line3d.createEx` request (extended line with separate start/end thickness).
+struct Line3dExCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// Cap overlap distance.
+    std::optional<double> cap_overlap;
+    /// Optional cap texture path.
+    std::optional<std::string> cap_sprite;
+    /// Minimum visible edge height.
+    std::optional<double> edge_overlap;
+    /// Optional edge texture path.
+    std::optional<std::string> edge_sprite;
+    /// Whether the end cap is enabled.
+    std::optional<bool> enable_end_cap;
+    /// Whether the start cap is enabled.
+    std::optional<bool> enable_start_cap;
+    /// Initial end thickness multiplier.
+    std::optional<double> end_thickness;
+    /// Whether caps rotate with the line direction.
+    std::optional<bool> oriented_caps;
+    /// The line anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// Initial start thickness multiplier.
+    std::optional<double> start_thickness;
+    /// The body texture path.
+    std::string texture_path = "";
+};
+
+/// A request to reflect a 2D mesh state across its local axes.
+struct Mesh2dRotationFlipOptions {
+    /// Whether to negate the rotation.
+    std::optional<bool> flip;
+    /// The state to update.
+    Object2dState state = {};
+};
+
+/// A request to reflect a 3D mesh state across its local axes.
+struct Mesh3dRotationFlipOptions {
+    /// Whether to negate the rotation.
+    std::optional<bool> flip;
+    /// The state to update.
+    Object3dState state = {};
+};
+
+/// A node screen-bounds query.
+struct Node2dBoundsOptions {
+    /// A custom bounds rectangle.
+    std::optional<Box2> bounds;
+    /// An additional origin offset.
+    std::optional<sdk::Vector2> origin_offset;
+    /// The sprite size including depth.
+    sdk::Vector3 size = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A node command-clear request.
+struct Node2dClearOptions {
+    /// Whether overlapping commands are trimmed.
+    std::optional<bool> clean_cut;
+    /// The range start in milliseconds.
+    std::optional<double> from_time;
+    /// The optional command kind to clear.
+    std::optional<std::string> kind;
+    /// The range end in milliseconds.
+    std::optional<double> to_time;
+};
+
+/// A 2D node command request (also used by scene-embedded nodes).
+struct Node2dCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The command's end value payload.
+    std::optional<sdk::CommandValue> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The command kind.
+    std::optional<std::string> kind;
+    /// The parameter kind for a parameter command.
+    std::optional<std::string> parameter;
+    /// The command's start value payload.
+    std::optional<sdk::CommandValue> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A node loop-group start request.
+struct Node2dLoopOptions {
+    /// The number of iterations.
+    std::optional<double> count;
+    /// The loop start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A node name update request.
+struct Node2dNameOptions {
+    /// The new display name.
+    std::optional<std::string> name;
+};
+
+/// An orientation command request for a 2D node using quaternion interpolation.
+struct Node2dOrientationOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending orientation quaternion.
+    std::optional<sdk::Vector4> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The axes locked during quaternion interpolation.
+    std::optional<std::vector<sdk::ChannelAxis>> locked_axes;
+    /// The starting orientation quaternion.
+    std::optional<sdk::Vector4> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A parameter command request for a 2D node.
+struct Node2dParameterCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending scalar amount.
+    std::optional<double> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The parameter kind.
+    std::optional<std::string> parameter;
+    /// The starting scalar amount.
+    std::optional<double> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A scalar command request for a 2D node.
+struct Node2dScalarCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending scalar value.
+    std::optional<double> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The starting scalar value.
+    std::optional<double> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A node trigger-group start request.
+struct Node2dTriggerOptions {
+    /// The trigger end time in milliseconds.
+    std::optional<double> end_time;
+    /// The trigger group index.
+    std::optional<int> group;
+    /// The trigger name.
+    std::optional<std::string> name;
+    /// The trigger start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A vector command request for a 2D node.
+struct Node2dVectorCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending vector value.
+    std::optional<sdk::Vector2> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The starting vector value.
+    std::optional<sdk::Vector2> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A node screen-bounds query in 3D.
+struct Node3dBoundsOptions {
+    /// A custom bounds rectangle.
+    std::optional<Box2> bounds;
+    /// An additional origin offset.
+    std::optional<sdk::Vector2> origin_offset;
+    /// The sprite size including depth.
+    sdk::Vector3 size = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A 3D node command-clear request.
+struct Node3dClearOptions {
+    /// Whether overlapping commands are trimmed.
+    std::optional<bool> clean_cut;
+    /// The range start in milliseconds.
+    std::optional<double> from_time;
+    /// The optional command kind to clear.
+    std::optional<std::string> kind;
+    /// The range end in milliseconds.
+    std::optional<double> to_time;
+};
+
+/// A 3D node command request.
+struct Node3dCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The command's end value payload.
+    std::optional<sdk::CommandValue> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The command kind.
+    std::optional<std::string> kind;
+    /// The parameter kind for a parameter command.
+    std::optional<std::string> parameter;
+    /// The command's start value payload.
+    std::optional<sdk::CommandValue> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 3D node loop-group start request.
+struct Node3dLoopOptions {
+    /// The number of iterations.
+    std::optional<double> count;
+    /// The loop start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 3D node name update request.
+struct Node3dNameOptions {
+    /// The new display name.
+    std::optional<std::string> name;
+};
+
+/// An orientation command request for a 3D node using quaternion interpolation.
+struct Node3dOrientationOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending orientation quaternion.
+    std::optional<sdk::Vector4> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The axes locked during quaternion interpolation.
+    std::optional<std::vector<sdk::ChannelAxis>> locked_axes;
+    /// The starting orientation quaternion.
+    std::optional<sdk::Vector4> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A parameter command request for a 3D node.
+struct Node3dParameterCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending scalar amount.
+    std::optional<double> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The parameter kind.
+    std::optional<std::string> parameter;
+    /// The starting scalar amount.
+    std::optional<double> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A scalar command request for a 3D node.
+struct Node3dScalarCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending scalar value.
+    std::optional<double> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The starting scalar value.
+    std::optional<double> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 3D node trigger-group start request.
+struct Node3dTriggerOptions {
+    /// The trigger end time in milliseconds.
+    std::optional<double> end_time;
+    /// The trigger group index.
+    std::optional<int> group;
+    /// The trigger name.
+    std::optional<std::string> name;
+    /// The trigger start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A vector command request for a 3D node.
+struct Node3dVectorCommandOptions {
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The ending vector value.
+    std::optional<sdk::Vector3> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The starting vector value.
+    std::optional<sdk::Vector3> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// Append a child to a 2D object.
+struct Object2dAddChildOptions {
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    Node2dChild child = {};
+};
+
+/// Append several children to a 2D object.
+struct Object2dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    std::vector<Node2dChild> children = {};
+};
+
+/// An additive-blend mutation request for a 2D sprite.
+struct Object2dAdditiveOptions {
+    /// Whether additive blending is enabled.
+    std::optional<bool> additive;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 2D object color mutation request.
+struct Object2dColorOptions {
+    /// A constant color value.
+    std::optional<sdk::Color4> color;
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The color at the end.
+    std::optional<sdk::Color4> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The color at the start.
+    std::optional<sdk::Color4> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 2D object exclusion mutation request.
+struct Object2dExcludeOptions {
+    /// Whether the object is excluded from output.
+    bool exclude = false;
+};
+
+/// A 2D object fade-opacity mutation request.
+struct Object2dFadeOptions {
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The opacity at the end.
+    std::optional<double> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// A constant opacity value.
+    std::optional<double> opacity;
+    /// The opacity at the start.
+    std::optional<double> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// Remove a child from a 2D object by index.
+struct Object2dRemoveChildOptions {
+    /// The zero-based child index.
+    int index = 0;
+};
+
+/// Remove several children from a 2D object by index.
+struct Object2dRemoveChildrenOptions {
+    /// The zero-based child indexes.
+    std::vector<int> indexes = {};
+};
+
+/// A request to sample a 2D node.
+struct Object2dStateOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// An active-state query for a 2D object.
+struct Object2dTimeOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A `.osb` write request for a 2D object.
+struct Object2dWriteOsbOptions {
+    /// Optional writer/export settings.
+    std::optional<ExportSettings> export_settings;
+};
+
+/// Append a child to a 3D object.
+struct Object3dAddChildOptions {
+    /// The child node, storyboard sprite or storyboard layer/group to append.
+    Node3dChild child = {};
+};
+
+/// Append several children to a 3D object.
+struct Object3dAddChildrenOptions {
+    /// The child nodes, storyboard sprites and storyboard layers/groups to append.
+    std::vector<Node3dChild> children = {};
+};
+
+/// An additive-blend mutation request for a 3D sprite.
+struct Object3dAdditiveOptions {
+    /// Whether additive blending is enabled.
+    std::optional<bool> additive;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 3D object color mutation request.
+struct Object3dColorOptions {
+    /// A constant color value.
+    std::optional<sdk::Color4> color;
+    /// An optional cubic-bezier easing.
+    std::optional<CubicBezierEasing> cubic_bezier;
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The color at the end.
+    std::optional<sdk::Color4> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// The color at the start.
+    std::optional<sdk::Color4> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A 3D object exclusion mutation request.
+struct Object3dExcludeOptions {
+    /// Whether the object is excluded from output.
+    bool exclude = false;
+};
+
+/// A 3D object fade-opacity mutation request.
+struct Object3dFadeOptions {
+    /// The easing function.
+    std::optional<std::string> easing;
+    /// The opacity at the end.
+    std::optional<double> end;
+    /// The command end time in milliseconds.
+    std::optional<double> end_time;
+    /// A constant opacity value.
+    std::optional<double> opacity;
+    /// The opacity at the start.
+    std::optional<double> start;
+    /// The command start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// Remove a child from a 3D object by index.
+struct Object3dRemoveChildOptions {
+    /// The zero-based child index.
+    int index = 0;
+};
+
+/// Remove several children from a 3D object by index.
+struct Object3dRemoveChildrenOptions {
+    /// The zero-based child indexes.
+    std::vector<int> indexes = {};
+};
+
+/// A request to sample a 3D node.
+struct Object3dStateOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// An active-state query for a 3D object.
+struct Object3dTimeOptions {
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A `.osb` write request for a 3D object.
+struct Object3dWriteOsbOptions {
+    /// Optional writer/export settings.
+    std::optional<ExportSettings> export_settings;
+};
+
+/// A request for the current object's parent in a tree.
+struct ParentOptions {
+    /// The root scene, when resolving a scene child parent.
+    std::optional<Scene2dModel> scene;
+    /// The root 3D scene, when resolving a scene child parent.
+    std::optional<Scene3dModel> scene3d;
 };
 
 /// An integer random request (`min..max` with an exclusive upper bound).

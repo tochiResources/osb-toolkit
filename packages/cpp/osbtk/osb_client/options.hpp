@@ -23,6 +23,7 @@
 #include "options/procedural.hpp"
 #include "options/scene.hpp"
 #include "options/storyboard.hpp"
+#include "options/storyboarding.hpp"
 #include "options/subdivision.hpp"
 #include "options/text.hpp"
 #include "options/timeline.hpp"

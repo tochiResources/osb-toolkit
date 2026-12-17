@@ -258,7 +258,7 @@ public class OriginResolveAnchorRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!OriginResolveAnchorRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != OriginResolveAnchorRequest.class) {
          return null; // this class only serializes 'OriginResolveAnchorRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

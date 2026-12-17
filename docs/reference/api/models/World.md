@@ -9,10 +9,10 @@
 | **endTime** | **Double** | The world&#39;s end time in milliseconds. | [optional] [default to null] |
 | **name** | **String** | A label for debugging. | [optional] [default to null] |
 | **opacity** | [**List**](Keyframe1.md) | World-root opacity keyframes applied to elements in the world. | [optional] [default to null] |
+| **orientation** | [**List**](Keyframe4.md) | World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world. | [optional] [default to null] |
 | **pivot** | [**List**](Keyframe3.md) | World-root pivot keyframes applied to elements in the world. | [optional] [default to null] |
 | **position** | [**List**](Keyframe3.md) | World-root position keyframes applied to elements in the world. | [optional] [default to null] |
 | **rotation** | [**List**](Keyframe3.md) | World-root Euler rotation keyframes in radians applied to elements in the world. | [optional] [default to null] |
-| **rotationQuaternion** | [**List**](Keyframe4.md) | World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world. | [optional] [default to null] |
 | **rotationX** | [**List**](Keyframe1.md) | World-root X-axis rotation keyframes applied to elements in the world. | [optional] [default to null] |
 | **rotationY** | [**List**](Keyframe1.md) | World-root Y-axis rotation keyframes applied to elements in the world. | [optional] [default to null] |
 | **rotationZ** | [**List**](Keyframe1.md) | World-root Z-axis rotation keyframes applied to elements in the world. | [optional] [default to null] |

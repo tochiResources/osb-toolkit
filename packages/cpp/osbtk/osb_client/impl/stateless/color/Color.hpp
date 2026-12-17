@@ -14,7 +14,7 @@ inline Json ColorBase::adjust_hue(sdk::Color4 color, double degrees) {
     ColorAdjustHueOptions positional_options;
     positional_options.color = color;
     positional_options.degrees = degrees;
-    return adjust_hue(positional_options);
+    return ColorBase::adjust_hue(positional_options);
 }
 
 inline Json ColorBase::apply(const ColorApplyOptions& options) {
@@ -25,7 +25,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op) {
     ColorApplyOptions positional_options;
     positional_options.color = color;
     positional_options.op = op;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha) {
@@ -33,7 +33,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.color = color;
     positional_options.op = op;
     positional_options.alpha = alpha;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount) {
@@ -42,7 +42,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.op = op;
     positional_options.alpha = alpha;
     positional_options.amount = amount;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component) {
@@ -52,7 +52,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.alpha = alpha;
     positional_options.amount = amount;
     positional_options.component = component;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees) {
@@ -63,7 +63,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.amount = amount;
     positional_options.component = component;
     positional_options.degrees = degrees;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other) {
@@ -75,7 +75,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.component = component;
     positional_options.degrees = degrees;
     positional_options.other = other;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space) {
@@ -88,7 +88,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.degrees = degrees;
     positional_options.other = other;
     positional_options.space = space;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value) {
@@ -102,7 +102,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.other = other;
     positional_options.space = space;
     positional_options.value = value;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value, std::optional<double> weight) {
@@ -117,7 +117,7 @@ inline Json ColorBase::apply(sdk::Color4 color, sdk::ColorApplyOp op, std::optio
     positional_options.space = space;
     positional_options.value = value;
     positional_options.weight = weight;
-    return apply(positional_options);
+    return ColorBase::apply(positional_options);
 }
 
 inline Json ColorBase::apply_channel(const ColorApplyChannelOptions& options) {
@@ -128,7 +128,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op) {
     ColorApplyChannelOptions positional_options;
     positional_options.channel = channel;
     positional_options.op = op;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha) {
@@ -136,7 +136,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.channel = channel;
     positional_options.op = op;
     positional_options.alpha = alpha;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount) {
@@ -145,7 +145,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.op = op;
     positional_options.alpha = alpha;
     positional_options.amount = amount;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component) {
@@ -155,7 +155,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.alpha = alpha;
     positional_options.amount = amount;
     positional_options.component = component;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees) {
@@ -166,7 +166,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.amount = amount;
     positional_options.component = component;
     positional_options.degrees = degrees;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other) {
@@ -178,7 +178,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.component = component;
     positional_options.degrees = degrees;
     positional_options.other = other;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space) {
@@ -191,7 +191,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.degrees = degrees;
     positional_options.other = other;
     positional_options.space = space;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value) {
@@ -205,7 +205,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.other = other;
     positional_options.space = space;
     positional_options.value = value;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, std::optional<double> alpha, std::optional<double> amount, std::optional<int> component, std::optional<double> degrees, std::optional<sdk::Color4> other, std::optional<sdk::ColorSpace> space, std::optional<double> value, std::optional<double> weight) {
@@ -220,7 +220,7 @@ inline Json ColorBase::apply_channel(Channel2d channel, sdk::ColorApplyOp op, st
     positional_options.space = space;
     positional_options.value = value;
     positional_options.weight = weight;
-    return apply_channel(positional_options);
+    return ColorBase::apply_channel(positional_options);
 }
 
 inline Json ColorBase::call(const HelperOptions& options) {
@@ -230,14 +230,14 @@ inline Json ColorBase::call(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ColorBase::call(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return call(positional_options);
+    return ColorBase::call(positional_options);
 }
 
 inline Json ColorBase::call(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return call(positional_options);
+    return ColorBase::call(positional_options);
 }
 
 inline Json ColorBase::complement(const ColorComplementOptions& options) {
@@ -247,7 +247,7 @@ inline Json ColorBase::complement(const ColorComplementOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::complement(T&& value) {
     ColorComplementOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return complement(positional_options);
+    return ColorBase::complement(positional_options);
 }
 
 inline Json ColorBase::darken(const ColorDarkenOptions& options) {
@@ -258,7 +258,7 @@ inline Json ColorBase::darken(double amount, sdk::Color4 color) {
     ColorDarkenOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return darken(positional_options);
+    return ColorBase::darken(positional_options);
 }
 
 inline Json ColorBase::desaturate(const ColorDesaturateOptions& options) {
@@ -269,7 +269,7 @@ inline Json ColorBase::desaturate(double amount, sdk::Color4 color) {
     ColorDesaturateOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return desaturate(positional_options);
+    return ColorBase::desaturate(positional_options);
 }
 
 inline Json ColorBase::fade(const ColorFadeOptions& options) {
@@ -280,7 +280,7 @@ inline Json ColorBase::fade(double alpha, sdk::Color4 color) {
     ColorFadeOptions positional_options;
     positional_options.alpha = alpha;
     positional_options.color = color;
-    return fade(positional_options);
+    return ColorBase::fade(positional_options);
 }
 
 inline Json ColorBase::fade_in(const ColorFadeInOptions& options) {
@@ -291,7 +291,7 @@ inline Json ColorBase::fade_in(double amount, sdk::Color4 color) {
     ColorFadeInOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return fade_in(positional_options);
+    return ColorBase::fade_in(positional_options);
 }
 
 inline Json ColorBase::fade_out(const ColorFadeOutOptions& options) {
@@ -302,7 +302,7 @@ inline Json ColorBase::fade_out(double amount, sdk::Color4 color) {
     ColorFadeOutOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return fade_out(positional_options);
+    return ColorBase::fade_out(positional_options);
 }
 
 inline Json ColorBase::from_space(const ColorFromSpaceOptions& options) {
@@ -312,14 +312,14 @@ inline Json ColorBase::from_space(const ColorFromSpaceOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Vector4, T>, int>> inline Json ColorBase::from_space(T&& value) {
     ColorFromSpaceOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    return from_space(positional_options);
+    return ColorBase::from_space(positional_options);
 }
 
 inline Json ColorBase::from_space(sdk::Vector4 value, std::optional<sdk::ColorSpace> space) {
     ColorFromSpaceOptions positional_options;
     positional_options.value = value;
     positional_options.space = space;
-    return from_space(positional_options);
+    return ColorBase::from_space(positional_options);
 }
 
 inline Json ColorBase::gradient(const ColorGradientOptions& options) {
@@ -330,7 +330,7 @@ inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t) {
     ColorGradientOptions positional_options;
     positional_options.stops = stops;
     positional_options.t = t;
-    return gradient(positional_options);
+    return ColorBase::gradient(positional_options);
 }
 
 inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat) {
@@ -338,7 +338,7 @@ inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t, std::opt
     positional_options.stops = stops;
     positional_options.t = t;
     positional_options.repeat = repeat;
-    return gradient(positional_options);
+    return ColorBase::gradient(positional_options);
 }
 
 inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t, std::optional<bool> repeat, std::optional<sdk::ColorSpace> space) {
@@ -347,7 +347,7 @@ inline Json ColorBase::gradient(std::vector<ColorStop> stops, double t, std::opt
     positional_options.t = t;
     positional_options.repeat = repeat;
     positional_options.space = space;
-    return gradient(positional_options);
+    return ColorBase::gradient(positional_options);
 }
 
 inline Json ColorBase::gradient_channel(const ColorGradientChannelOptions& options) {
@@ -357,14 +357,14 @@ inline Json ColorBase::gradient_channel(const ColorGradientChannelOptions& optio
 template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<ColorStop>, T>, int>> inline Json ColorBase::gradient_channel(T&& value) {
     ColorGradientChannelOptions positional_options;
     positional_options.stops = std::forward<T>(value);
-    return gradient_channel(positional_options);
+    return ColorBase::gradient_channel(positional_options);
 }
 
 inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count) {
     ColorGradientChannelOptions positional_options;
     positional_options.stops = stops;
     positional_options.count = count;
-    return gradient_channel(positional_options);
+    return ColorBase::gradient_channel(positional_options);
 }
 
 inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end) {
@@ -372,7 +372,7 @@ inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optio
     positional_options.stops = stops;
     positional_options.count = count;
     positional_options.end = end;
-    return gradient_channel(positional_options);
+    return ColorBase::gradient_channel(positional_options);
 }
 
 inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat) {
@@ -381,7 +381,7 @@ inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optio
     positional_options.count = count;
     positional_options.end = end;
     positional_options.repeat = repeat;
-    return gradient_channel(positional_options);
+    return ColorBase::gradient_channel(positional_options);
 }
 
 inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<sdk::ColorSpace> space) {
@@ -391,7 +391,7 @@ inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optio
     positional_options.end = end;
     positional_options.repeat = repeat;
     positional_options.space = space;
-    return gradient_channel(positional_options);
+    return ColorBase::gradient_channel(positional_options);
 }
 
 inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optional<int> count, std::optional<double> end, std::optional<bool> repeat, std::optional<sdk::ColorSpace> space, std::optional<double> start) {
@@ -402,7 +402,7 @@ inline Json ColorBase::gradient_channel(std::vector<ColorStop> stops, std::optio
     positional_options.repeat = repeat;
     positional_options.space = space;
     positional_options.start = start;
-    return gradient_channel(positional_options);
+    return ColorBase::gradient_channel(positional_options);
 }
 
 inline Json ColorBase::grayscale(const ColorGrayscaleOptions& options) {
@@ -412,7 +412,7 @@ inline Json ColorBase::grayscale(const ColorGrayscaleOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::grayscale(T&& value) {
     ColorGrayscaleOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return grayscale(positional_options);
+    return ColorBase::grayscale(positional_options);
 }
 
 inline Json ColorBase::invert(const ColorInvertOptions& options) {
@@ -422,7 +422,7 @@ inline Json ColorBase::invert(const ColorInvertOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::invert(T&& value) {
     ColorInvertOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return invert(positional_options);
+    return ColorBase::invert(positional_options);
 }
 
 inline Json ColorBase::lighten(const ColorLightenOptions& options) {
@@ -433,7 +433,7 @@ inline Json ColorBase::lighten(double amount, sdk::Color4 color) {
     ColorLightenOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return lighten(positional_options);
+    return ColorBase::lighten(positional_options);
 }
 
 inline Json ColorBase::mix(const ColorMixOptions& options) {
@@ -444,7 +444,7 @@ inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other) {
     ColorMixOptions positional_options;
     positional_options.color = color;
     positional_options.other = other;
-    return mix(positional_options);
+    return ColorBase::mix(positional_options);
 }
 
 inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other, std::optional<sdk::ColorSpace> space) {
@@ -452,7 +452,7 @@ inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other, std::optional<s
     positional_options.color = color;
     positional_options.other = other;
     positional_options.space = space;
-    return mix(positional_options);
+    return ColorBase::mix(positional_options);
 }
 
 inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other, std::optional<sdk::ColorSpace> space, std::optional<double> weight) {
@@ -461,7 +461,7 @@ inline Json ColorBase::mix(sdk::Color4 color, sdk::Color4 other, std::optional<s
     positional_options.other = other;
     positional_options.space = space;
     positional_options.weight = weight;
-    return mix(positional_options);
+    return ColorBase::mix(positional_options);
 }
 
 inline Json ColorBase::offset(const ColorOffsetOptions& options) {
@@ -472,7 +472,7 @@ inline Json ColorBase::offset(sdk::Color4 color, sdk::Vector4 delta) {
     ColorOffsetOptions positional_options;
     positional_options.color = color;
     positional_options.delta = delta;
-    return offset(positional_options);
+    return ColorBase::offset(positional_options);
 }
 
 inline Json ColorBase::offset(sdk::Color4 color, sdk::Vector4 delta, std::optional<sdk::ColorSpace> space) {
@@ -480,7 +480,7 @@ inline Json ColorBase::offset(sdk::Color4 color, sdk::Vector4 delta, std::option
     positional_options.color = color;
     positional_options.delta = delta;
     positional_options.space = space;
-    return offset(positional_options);
+    return ColorBase::offset(positional_options);
 }
 
 inline Json ColorBase::offset_channel(const ColorOffsetChannelOptions& options) {
@@ -491,7 +491,7 @@ inline Json ColorBase::offset_channel(Channel2d channel, sdk::Vector4 delta) {
     ColorOffsetChannelOptions positional_options;
     positional_options.channel = channel;
     positional_options.delta = delta;
-    return offset_channel(positional_options);
+    return ColorBase::offset_channel(positional_options);
 }
 
 inline Json ColorBase::offset_channel(Channel2d channel, sdk::Vector4 delta, std::optional<sdk::ColorSpace> space) {
@@ -499,7 +499,7 @@ inline Json ColorBase::offset_channel(Channel2d channel, sdk::Vector4 delta, std
     positional_options.channel = channel;
     positional_options.delta = delta;
     positional_options.space = space;
-    return offset_channel(positional_options);
+    return ColorBase::offset_channel(positional_options);
 }
 
 inline Json ColorBase::opacify(const ColorOpacifyOptions& options) {
@@ -510,7 +510,7 @@ inline Json ColorBase::opacify(double amount, sdk::Color4 color) {
     ColorOpacifyOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return opacify(positional_options);
+    return ColorBase::opacify(positional_options);
 }
 
 inline Json ColorBase::randomize(const ColorRandomizeOptions& options) {
@@ -520,14 +520,14 @@ inline Json ColorBase::randomize(const ColorRandomizeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::randomize(T&& value) {
     ColorRandomizeOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return randomize(positional_options);
+    return ColorBase::randomize(positional_options);
 }
 
 inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> max) {
     ColorRandomizeOptions positional_options;
     positional_options.color = color;
     positional_options.max = max;
-    return randomize(positional_options);
+    return ColorBase::randomize(positional_options);
 }
 
 inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min) {
@@ -535,7 +535,7 @@ inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> 
     positional_options.color = color;
     positional_options.max = max;
     positional_options.min = min;
-    return randomize(positional_options);
+    return ColorBase::randomize(positional_options);
 }
 
 inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed) {
@@ -544,7 +544,7 @@ inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> 
     positional_options.max = max;
     positional_options.min = min;
     positional_options.seed = seed;
-    return randomize(positional_options);
+    return ColorBase::randomize(positional_options);
 }
 
 inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<sdk::ColorSpace> space) {
@@ -554,7 +554,7 @@ inline Json ColorBase::randomize(sdk::Color4 color, std::optional<sdk::Vector4> 
     positional_options.min = min;
     positional_options.seed = seed;
     positional_options.space = space;
-    return randomize(positional_options);
+    return ColorBase::randomize(positional_options);
 }
 
 inline Json ColorBase::randomize_channel(const ColorRandomizeChannelOptions& options) {
@@ -564,14 +564,14 @@ inline Json ColorBase::randomize_channel(const ColorRandomizeChannelOptions& opt
 template <typename T, std::enable_if_t<std::is_constructible_v<Channel2d, T>, int>> inline Json ColorBase::randomize_channel(T&& value) {
     ColorRandomizeChannelOptions positional_options;
     positional_options.channel = std::forward<T>(value);
-    return randomize_channel(positional_options);
+    return ColorBase::randomize_channel(positional_options);
 }
 
 inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max) {
     ColorRandomizeChannelOptions positional_options;
     positional_options.channel = channel;
     positional_options.max = max;
-    return randomize_channel(positional_options);
+    return ColorBase::randomize_channel(positional_options);
 }
 
 inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min) {
@@ -579,7 +579,7 @@ inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::V
     positional_options.channel = channel;
     positional_options.max = max;
     positional_options.min = min;
-    return randomize_channel(positional_options);
+    return ColorBase::randomize_channel(positional_options);
 }
 
 inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed) {
@@ -588,7 +588,7 @@ inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::V
     positional_options.max = max;
     positional_options.min = min;
     positional_options.seed = seed;
-    return randomize_channel(positional_options);
+    return ColorBase::randomize_channel(positional_options);
 }
 
 inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::Vector4> max, std::optional<sdk::Vector4> min, std::optional<int> seed, std::optional<sdk::ColorSpace> space) {
@@ -598,7 +598,7 @@ inline Json ColorBase::randomize_channel(Channel2d channel, std::optional<sdk::V
     positional_options.min = min;
     positional_options.seed = seed;
     positional_options.space = space;
-    return randomize_channel(positional_options);
+    return ColorBase::randomize_channel(positional_options);
 }
 
 inline Json ColorBase::rotate_hue(const ColorRotateHueOptions& options) {
@@ -609,7 +609,7 @@ inline Json ColorBase::rotate_hue(sdk::Color4 color, double degrees) {
     ColorRotateHueOptions positional_options;
     positional_options.color = color;
     positional_options.degrees = degrees;
-    return rotate_hue(positional_options);
+    return ColorBase::rotate_hue(positional_options);
 }
 
 inline Json ColorBase::saturate(const ColorSaturateOptions& options) {
@@ -620,7 +620,7 @@ inline Json ColorBase::saturate(double amount, sdk::Color4 color) {
     ColorSaturateOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return saturate(positional_options);
+    return ColorBase::saturate(positional_options);
 }
 
 inline Json ColorBase::scale(const ColorScaleOptions& options) {
@@ -631,7 +631,7 @@ inline Json ColorBase::scale(sdk::Color4 color, sdk::Vector4 factor) {
     ColorScaleOptions positional_options;
     positional_options.color = color;
     positional_options.factor = factor;
-    return scale(positional_options);
+    return ColorBase::scale(positional_options);
 }
 
 inline Json ColorBase::scale(sdk::Color4 color, sdk::Vector4 factor, std::optional<sdk::ColorSpace> space) {
@@ -639,7 +639,7 @@ inline Json ColorBase::scale(sdk::Color4 color, sdk::Vector4 factor, std::option
     positional_options.color = color;
     positional_options.factor = factor;
     positional_options.space = space;
-    return scale(positional_options);
+    return ColorBase::scale(positional_options);
 }
 
 inline Json ColorBase::scale_channel(const ColorScaleChannelOptions& options) {
@@ -650,7 +650,7 @@ inline Json ColorBase::scale_channel(Channel2d channel, sdk::Vector4 factor) {
     ColorScaleChannelOptions positional_options;
     positional_options.channel = channel;
     positional_options.factor = factor;
-    return scale_channel(positional_options);
+    return ColorBase::scale_channel(positional_options);
 }
 
 inline Json ColorBase::scale_channel(Channel2d channel, sdk::Vector4 factor, std::optional<sdk::ColorSpace> space) {
@@ -658,7 +658,7 @@ inline Json ColorBase::scale_channel(Channel2d channel, sdk::Vector4 factor, std
     positional_options.channel = channel;
     positional_options.factor = factor;
     positional_options.space = space;
-    return scale_channel(positional_options);
+    return ColorBase::scale_channel(positional_options);
 }
 
 inline Json ColorBase::set_component(const ColorSetComponentOptions& options) {
@@ -670,7 +670,7 @@ inline Json ColorBase::set_component(sdk::Color4 color, int component, double va
     positional_options.color = color;
     positional_options.component = component;
     positional_options.value = value;
-    return set_component(positional_options);
+    return ColorBase::set_component(positional_options);
 }
 
 inline Json ColorBase::set_component(sdk::Color4 color, int component, double value, std::optional<sdk::ColorSpace> space) {
@@ -679,7 +679,7 @@ inline Json ColorBase::set_component(sdk::Color4 color, int component, double va
     positional_options.component = component;
     positional_options.value = value;
     positional_options.space = space;
-    return set_component(positional_options);
+    return ColorBase::set_component(positional_options);
 }
 
 inline Json ColorBase::shade(const ColorShadeOptions& options) {
@@ -689,14 +689,14 @@ inline Json ColorBase::shade(const ColorShadeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::shade(T&& value) {
     ColorShadeOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return shade(positional_options);
+    return ColorBase::shade(positional_options);
 }
 
 inline Json ColorBase::shade(sdk::Color4 color, std::optional<sdk::ColorSpace> space) {
     ColorShadeOptions positional_options;
     positional_options.color = color;
     positional_options.space = space;
-    return shade(positional_options);
+    return ColorBase::shade(positional_options);
 }
 
 inline Json ColorBase::shade(sdk::Color4 color, std::optional<sdk::ColorSpace> space, std::optional<double> weight) {
@@ -704,7 +704,7 @@ inline Json ColorBase::shade(sdk::Color4 color, std::optional<sdk::ColorSpace> s
     positional_options.color = color;
     positional_options.space = space;
     positional_options.weight = weight;
-    return shade(positional_options);
+    return ColorBase::shade(positional_options);
 }
 
 inline Json ColorBase::tint(const ColorTintOptions& options) {
@@ -714,14 +714,14 @@ inline Json ColorBase::tint(const ColorTintOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::tint(T&& value) {
     ColorTintOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return tint(positional_options);
+    return ColorBase::tint(positional_options);
 }
 
 inline Json ColorBase::tint(sdk::Color4 color, std::optional<sdk::ColorSpace> space) {
     ColorTintOptions positional_options;
     positional_options.color = color;
     positional_options.space = space;
-    return tint(positional_options);
+    return ColorBase::tint(positional_options);
 }
 
 inline Json ColorBase::tint(sdk::Color4 color, std::optional<sdk::ColorSpace> space, std::optional<double> weight) {
@@ -729,7 +729,7 @@ inline Json ColorBase::tint(sdk::Color4 color, std::optional<sdk::ColorSpace> sp
     positional_options.color = color;
     positional_options.space = space;
     positional_options.weight = weight;
-    return tint(positional_options);
+    return ColorBase::tint(positional_options);
 }
 
 inline Json ColorBase::to_space(const ColorToSpaceOptions& options) {
@@ -739,14 +739,14 @@ inline Json ColorBase::to_space(const ColorToSpaceOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::Color4, T>, int>> inline Json ColorBase::to_space(T&& value) {
     ColorToSpaceOptions positional_options;
     positional_options.color = std::forward<T>(value);
-    return to_space(positional_options);
+    return ColorBase::to_space(positional_options);
 }
 
 inline Json ColorBase::to_space(sdk::Color4 color, std::optional<sdk::ColorSpace> space) {
     ColorToSpaceOptions positional_options;
     positional_options.color = color;
     positional_options.space = space;
-    return to_space(positional_options);
+    return ColorBase::to_space(positional_options);
 }
 
 inline Json ColorBase::transparentize(const ColorTransparentizeOptions& options) {
@@ -757,7 +757,7 @@ inline Json ColorBase::transparentize(double amount, sdk::Color4 color) {
     ColorTransparentizeOptions positional_options;
     positional_options.amount = amount;
     positional_options.color = color;
-    return transparentize(positional_options);
+    return ColorBase::transparentize(positional_options);
 }
 
 inline Json ColorBase::with_alpha(const ColorWithAlphaOptions& options) {
@@ -768,7 +768,7 @@ inline Json ColorBase::with_alpha(double alpha, sdk::Color4 color) {
     ColorWithAlphaOptions positional_options;
     positional_options.alpha = alpha;
     positional_options.color = color;
-    return with_alpha(positional_options);
+    return ColorBase::with_alpha(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

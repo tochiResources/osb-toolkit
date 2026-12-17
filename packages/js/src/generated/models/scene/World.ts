@@ -41,20 +41,20 @@ import {
     Keyframe1ToJSON,
     Keyframe1ToJSONTyped,
 } from '../keyframe/Keyframe1';
-import type { TransformTimeline3d } from './TransformTimeline3d';
+import type { TransformTimeline3d } from '../storyboard/TransformTimeline3d';
 import {
     TransformTimeline3dFromJSON,
     TransformTimeline3dFromJSONTyped,
     TransformTimeline3dToJSON,
     TransformTimeline3dToJSONTyped,
-} from './TransformTimeline3d';
-import type { Node3d } from './Node3d';
+} from '../storyboard/TransformTimeline3d';
+import type { Node3d } from '../storyboard/Node3d';
 import {
     Node3dFromJSON,
     Node3dFromJSONTyped,
     Node3dToJSON,
     Node3dToJSONTyped,
-} from './Node3d';
+} from '../storyboard/Node3d';
 import type { SceneCameraValue } from './SceneCameraValue';
 import {
     SceneCameraValueFromJSON,
@@ -110,6 +110,10 @@ export interface World {
      */
     opacity?: Array<Keyframe1>;
     /**
+     * World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     */
+    orientation?: Array<Keyframe4>;
+    /**
      * World-root pivot keyframes applied to elements in the world.
      */
     pivot?: Array<Keyframe3>;
@@ -121,10 +125,6 @@ export interface World {
      * World-root Euler rotation keyframes in radians applied to elements in the world.
      */
     rotation?: Array<Keyframe3>;
-    /**
-     * World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
-     */
-    rotationQuaternion?: Array<Keyframe4>;
     /**
      * World-root X-axis rotation keyframes applied to elements in the world.
      */
@@ -196,10 +196,10 @@ export function WorldFromJSONTyped(json: any, ignoreDiscriminator: boolean): Wor
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
+        'orientation': json['orientation'] == null ? undefined : ((json['orientation'] as Array<any>).map(Keyframe4FromJSON)),
         'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromJSON)),
         'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
         'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
-        'rotationQuaternion': json['rotationQuaternion'] == null ? undefined : ((json['rotationQuaternion'] as Array<any>).map(Keyframe4FromJSON)),
         'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromJSON)),
         'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromJSON)),
         'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromJSON)),
@@ -236,10 +236,10 @@ export function WorldToJSONTyped(value?: World | null, ignoreDiscriminator: bool
         'endTime': value['endTime'],
         'name': value['name'],
         'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
+        'orientation': value['orientation'] == null ? undefined : ((value['orientation'] as Array<any>).map(Keyframe4ToJSON)),
         'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToJSON)),
         'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
         'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
-        'rotationQuaternion': value['rotationQuaternion'] == null ? undefined : ((value['rotationQuaternion'] as Array<any>).map(Keyframe4ToJSON)),
         'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToJSON)),
         'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToJSON)),
         'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToJSON)),

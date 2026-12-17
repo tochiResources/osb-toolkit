@@ -36,6 +36,8 @@ pub mod scene;
 pub use self::scene::*;
 pub mod storyboard;
 pub use self::storyboard::*;
+pub mod storyboarding;
+pub use self::storyboarding::*;
 pub mod subdivision;
 pub use self::subdivision::*;
 pub mod text;

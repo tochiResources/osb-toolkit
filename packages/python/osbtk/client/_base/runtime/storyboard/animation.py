@@ -5,14 +5,15 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.animation_api import AnimationAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.client._base.runtime.storyboard.sprite import Sprite
+from osbtk.models.storyboard.animation_info import AnimationInfo
+from osbtk.models.storyboard.animation_state import AnimationState
 from osbtk.models.api.media.frame_index_result import FrameIndexResult
 from osbtk.models.api.storyboard.handle_request import HandleRequest
-from osbtk.models.storyboard.sprite_info import SpriteInfo
 from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import SpriteTimeOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 
@@ -96,7 +97,7 @@ class Animation(Sprite):
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
         return self._animation_api.frame_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
-    def info(self) -> SpriteInfo:
+    def info(self) -> AnimationInfo:
         """Return the animation sprite's initial state and frame metadata.
 
         Returns:
@@ -111,6 +112,39 @@ class Animation(Sprite):
             The duration of one animation loop in milliseconds
         """
         return self._animation_api.loop_duration(HandleRequest(layer=self._layer, sprite=self._sprite)).value
+
+    @overload
+    def state_at(self, time: float) -> AnimationState:
+        """Sample the animation sprite's state at a time.
+
+        Args:
+            time: The sample time in milliseconds.
+
+        Returns:
+            The sampled animation sprite state
+        """
+        ...
+
+    @overload
+    def state_at(self, options: SpriteTimeOptions) -> AnimationState:
+        """Sample the animation sprite's state at a time.
+
+        Args:
+            options: A sprite handle pair plus a sample time.
+
+        Returns:
+            The sampled animation sprite state
+        """
+        ...
+
+    def state_at(self, *args: object, **kwargs: object) -> AnimationState:
+        """Sample the animation sprite's state at a time.
+
+        Returns:
+            The sampled animation sprite state
+        """
+        options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
+        return self._animation_api.state_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     @overload
     def texture_path_at(self, time: float) -> str:

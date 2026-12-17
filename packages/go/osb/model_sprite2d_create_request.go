@@ -23,6 +23,12 @@ var _ MappedNullable = &Sprite2dCreateRequest{}
 type Sprite2dCreateRequest struct {
 	// Whether the sprite composites additively.
 	Additive NullableBool `json:"additive,omitempty"`
+	// Optional animation frame delay in milliseconds.
+	FrameDelay NullableFloat64 `json:"frameDelay,omitempty"`
+	// Optional animation frame count.
+	Frames NullableInt32 `json:"frames,omitempty"`
+	// Optional animation loop mode.
+	LoopType NullableOsbLoopType `json:"loopType,omitempty"`
 	// An optional sprite node name for generator lookups.
 	Name NullableString `json:"name,omitempty"`
 	// The 2D anchor origin.
@@ -92,6 +98,135 @@ func (o *Sprite2dCreateRequest) SetAdditiveNil() {
 // UnsetAdditive ensures that no value is present for Additive, not even an explicit nil
 func (o *Sprite2dCreateRequest) UnsetAdditive() {
 	o.Additive.Unset()
+}
+
+// GetFrameDelay returns the FrameDelay field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Sprite2dCreateRequest) GetFrameDelay() float64 {
+	if o == nil || IsNil(o.FrameDelay.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.FrameDelay.Get()
+}
+
+// GetFrameDelayOk returns a tuple with the FrameDelay field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Sprite2dCreateRequest) GetFrameDelayOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.FrameDelay.Get(), o.FrameDelay.IsSet()
+}
+
+// HasFrameDelay returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasFrameDelay() bool {
+	if o != nil && o.FrameDelay.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFrameDelay gets a reference to the given NullableFloat64 and assigns it to the FrameDelay field.
+func (o *Sprite2dCreateRequest) SetFrameDelay(v float64) {
+	o.FrameDelay.Set(&v)
+}
+
+// SetFrameDelayNil sets the value for FrameDelay to be an explicit nil
+func (o *Sprite2dCreateRequest) SetFrameDelayNil() {
+	o.FrameDelay.Set(nil)
+}
+
+// UnsetFrameDelay ensures that no value is present for FrameDelay, not even an explicit nil
+func (o *Sprite2dCreateRequest) UnsetFrameDelay() {
+	o.FrameDelay.Unset()
+}
+
+// GetFrames returns the Frames field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Sprite2dCreateRequest) GetFrames() int32 {
+	if o == nil || IsNil(o.Frames.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Frames.Get()
+}
+
+// GetFramesOk returns a tuple with the Frames field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Sprite2dCreateRequest) GetFramesOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Frames.Get(), o.Frames.IsSet()
+}
+
+// HasFrames returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasFrames() bool {
+	if o != nil && o.Frames.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFrames gets a reference to the given NullableInt32 and assigns it to the Frames field.
+func (o *Sprite2dCreateRequest) SetFrames(v int32) {
+	o.Frames.Set(&v)
+}
+
+// SetFramesNil sets the value for Frames to be an explicit nil
+func (o *Sprite2dCreateRequest) SetFramesNil() {
+	o.Frames.Set(nil)
+}
+
+// UnsetFrames ensures that no value is present for Frames, not even an explicit nil
+func (o *Sprite2dCreateRequest) UnsetFrames() {
+	o.Frames.Unset()
+}
+
+// GetLoopType returns the LoopType field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Sprite2dCreateRequest) GetLoopType() OsbLoopType {
+	if o == nil || IsNil(o.LoopType.Get()) {
+		var ret OsbLoopType
+		return ret
+	}
+	return *o.LoopType.Get()
+}
+
+// GetLoopTypeOk returns a tuple with the LoopType field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Sprite2dCreateRequest) GetLoopTypeOk() (*OsbLoopType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.LoopType.Get(), o.LoopType.IsSet()
+}
+
+// HasLoopType returns a boolean if a field has been set.
+func (o *Sprite2dCreateRequest) HasLoopType() bool {
+	if o != nil && o.LoopType.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetLoopType gets a reference to the given NullableOsbLoopType and assigns it to the LoopType field.
+func (o *Sprite2dCreateRequest) SetLoopType(v OsbLoopType) {
+	o.LoopType.Set(&v)
+}
+
+// SetLoopTypeNil sets the value for LoopType to be an explicit nil
+func (o *Sprite2dCreateRequest) SetLoopTypeNil() {
+	o.LoopType.Set(nil)
+}
+
+// UnsetLoopType ensures that no value is present for LoopType, not even an explicit nil
+func (o *Sprite2dCreateRequest) UnsetLoopType() {
+	o.LoopType.Unset()
 }
 
 // GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -216,6 +351,15 @@ func (o Sprite2dCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.Additive.IsSet() {
 		toSerialize["additive"] = o.Additive.Get()
+	}
+	if o.FrameDelay.IsSet() {
+		toSerialize["frameDelay"] = o.FrameDelay.Get()
+	}
+	if o.Frames.IsSet() {
+		toSerialize["frames"] = o.Frames.Get()
+	}
+	if o.LoopType.IsSet() {
+		toSerialize["loopType"] = o.LoopType.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()

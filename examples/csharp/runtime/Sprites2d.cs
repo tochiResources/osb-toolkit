@@ -2,13 +2,15 @@
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
-using tochiRes.osbTK.Client.Libraries;
 using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
+using Object2dModel = tochiRes.osbTK.Model.Object2d;
+using Object2dRuntime = tochiRes.osbTK.Client.Runtime.Object2d;
 using Node2dModel = tochiRes.osbTK.Model.Node2d;
+using Scene2dRuntime = tochiRes.osbTK.Client.Runtime.Scene2d;
 
 using OsbExamples.Shared;
 
@@ -18,10 +20,11 @@ public static class Sprites2d
 {
     public static void Main()
     {
-        Node2dModel sprite2d = tochiRes.osbTK.Client.Libraries.Scene2d.CreateSprite(
+        using Scene2dRuntime scene = new();
+        var sprite2d = scene.CreateSprite(
             new Sprite2dCreateOptions { TexturePath = "sb/dot.png", Origin = OsbOrigin.Centre }
         );
-        Node2dModel triangle2d = tochiRes.osbTK.Client.Libraries.Triangle2d.Create(
+        var triangle2d = scene.CreateTriangle(
             new Triangle2dCreateOptions
             {
                 TexturePath = "sb/tri.png",
@@ -29,7 +32,7 @@ public static class Sprites2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2dModel line2d = tochiRes.osbTK.Client.Libraries.Line2d.Create(
+        var line2d = scene.CreateLine(
             new Line2dCreateOptions
             {
                 TexturePath = "sb/line.png",
@@ -37,7 +40,7 @@ public static class Sprites2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2dModel mesh2d = tochiRes.osbTK.Client.Libraries.Mesh2d.Create(
+        var mesh2d = scene.CreateMesh(
             new Mesh2dCreateOptions
             {
                 TexturePath = "sb/mesh.png",
@@ -46,29 +49,29 @@ public static class Sprites2d
             }
         );
 
-        Node2dModel node2d = tochiRes.osbTK.Client.Libraries.Node2d.Create(
+        var node2d = scene.CreateNode(
             new Node2dCreateOptions { Layer = OsbLayer.Foreground, Name = "root" }
         );
-        Node2dModel node2dWithChild = tochiRes.osbTK.Client.Libraries.Node2d.AddChild(
-            new Node2dAddChildOptions { Child = sprite2d, Node = node2d }
+        Node2dModel spriteModel = ExampleHelpers.AsModel<Node2dModel>(sprite2d.Value);
+        Node2dModel triangleModel = ExampleHelpers.AsModel<Node2dModel>(triangle2d.Value);
+        Node2dModel lineModel = ExampleHelpers.AsModel<Node2dModel>(line2d.Value);
+        Node2dModel meshModel = ExampleHelpers.AsModel<Node2dModel>(mesh2d.Value);
+        using var root = new Object2dRuntime(
+            ExampleHelpers.AsModel<Object2dModel>(node2d.Value)
         );
-        TimeRangeResult node2dRange = tochiRes.osbTK.Client.Libraries.Node2d.TimeRange(node2dWithChild);
-        Node2dModel object2dWithChild = tochiRes.osbTK.Client.Libraries.Object2d.AddChild(
-            new Node2dAddChildOptions { Child = sprite2d, Node = node2d }
-        );
-        Object2dState object2dState = tochiRes.osbTK.Client.Libraries.Object2d.StateAt(
-            new Object2dStateOptions { Node = object2dWithChild, Time = 0 }
-        );
+        var object2dWithChild = root.AddChild(spriteModel);
+        TimeRangeResult node2dRange = object2dWithChild.TimeRange();
+        Object2dState object2dState = object2dWithChild.StateAt(0);
 
         ExampleHelpers.Print(
             new
             {
                 created = new
                 {
-                    sprite = sprite2d.Sprite is not null,
-                    triangle = triangle2d.Triangle is not null,
-                    line = line2d.Line is not null,
-                    mesh = mesh2d.Mesh is not null,
+                    sprite = spriteModel.Sprite is not null,
+                    triangle = triangleModel.Triangle is not null,
+                    line = lineModel.Line is not null,
+                    mesh = meshModel.Mesh is not null,
                 },
                 node2dRange,
                 object2dState,

@@ -168,7 +168,7 @@ public class MathLogRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathLogRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathLogRequest.class) {
          return null; // this class only serializes 'MathLogRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

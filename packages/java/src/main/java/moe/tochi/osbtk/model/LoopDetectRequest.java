@@ -273,7 +273,7 @@ public class LoopDetectRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!LoopDetectRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != LoopDetectRequest.class) {
          return null; // this class only serializes 'LoopDetectRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

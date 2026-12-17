@@ -14,6 +14,11 @@
 
 import * as runtime from '../../runtime';
 import {
+    type ApplyEasingRequest,
+    ApplyEasingRequestFromJSON,
+    ApplyEasingRequestToJSON,
+} from '../../models/api/easing/ApplyEasingRequest';
+import {
     type EasingAmplifyBezierRequest,
     EasingAmplifyBezierRequestFromJSON,
     EasingAmplifyBezierRequestToJSON,
@@ -89,6 +94,11 @@ import {
     EasingStretchEasingRequestToJSON,
 } from '../../models/api/easing/EasingStretchEasingRequest';
 import {
+    type EasingValueRequest,
+    EasingValueRequestFromJSON,
+    EasingValueRequestToJSON,
+} from '../../models/api/easing/EasingValueRequest';
+import {
     type HelperRequest,
     HelperRequestFromJSON,
     HelperRequestToJSON,
@@ -118,6 +128,13 @@ export interface ApiEasingAPIAmplifyEasingRequest {
     easingAmplifyEasingRequest: EasingAmplifyEasingRequest;
 }
 
+export interface ApiEasingAPIApplyEasingOperationRequest {
+    /**
+     * 
+     */
+    applyEasingRequest: ApplyEasingRequest;
+}
+
 export interface ApiEasingAPIBezierValueRequest {
     /**
      * 
@@ -144,6 +161,13 @@ export interface ApiEasingAPIComposeEasingRequest {
      * 
      */
     easingComposeEasingRequest: EasingComposeEasingRequest;
+}
+
+export interface ApiEasingAPIEasingValueOperationRequest {
+    /**
+     * 
+     */
+    easingValueRequest: EasingValueRequest;
 }
 
 export interface ApiEasingAPIMirrorEasingRequest {
@@ -309,6 +333,55 @@ export class EasingAPI extends runtime.BaseAPI {
      */
     async amplifyEasing(easingAmplifyEasingRequest: EasingAmplifyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingResult> {
         const response = await this._amplifyEasingRaw({ easingAmplifyEasingRequest: easingAmplifyEasingRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for applyEasing without sending the request
+     */
+    protected async _applyEasingRequestOpts(requestParameters: ApiEasingAPIApplyEasingOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['applyEasingRequest'] == null) {
+            throw new runtime.RequiredError(
+                'applyEasingRequest',
+                'Required parameter "applyEasingRequest" was null or undefined when calling applyEasing().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.applyEasing`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: ApplyEasingRequestToJSON(requestParameters['applyEasingRequest']),
+        };
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * Evaluate a named easing function at a normalized time in 0..1.
+     */
+    protected async _applyEasingRaw(requestParameters: ApiEasingAPIApplyEasingOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EasingResult>> {
+        const requestOptions = await this._applyEasingRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => EasingResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * Evaluate a named easing function at a normalized time in 0..1.
+     */
+    async applyEasing(applyEasingRequest: ApplyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingResult> {
+        const response = await this._applyEasingRaw({ applyEasingRequest: applyEasingRequest }, initOverrides);
         return await response.value();
     }
 
@@ -505,6 +578,55 @@ export class EasingAPI extends runtime.BaseAPI {
      */
     async composeEasing(easingComposeEasingRequest: EasingComposeEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingResult> {
         const response = await this._composeEasingRaw({ easingComposeEasingRequest: easingComposeEasingRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for easingValue without sending the request
+     */
+    protected async _easingValueRequestOpts(requestParameters: ApiEasingAPIEasingValueOperationRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['easingValueRequest'] == null) {
+            throw new runtime.RequiredError(
+                'easingValueRequest',
+                'Required parameter "easingValueRequest" was null or undefined when calling easingValue().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Easing.easingValue`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: EasingValueRequestToJSON(requestParameters['easingValueRequest']),
+        };
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     */
+    protected async _easingValueRaw(requestParameters: ApiEasingAPIEasingValueOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<EasingResult>> {
+        const requestOptions = await this._easingValueRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => EasingResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     */
+    async easingValue(easingValueRequest: EasingValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<EasingResult> {
+        const response = await this._easingValueRaw({ easingValueRequest: easingValueRequest }, initOverrides);
         return await response.value();
     }
 

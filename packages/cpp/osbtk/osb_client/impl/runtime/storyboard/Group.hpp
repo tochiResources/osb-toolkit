@@ -13,7 +13,7 @@ inline void GroupBase::add_index(const GroupAddIndexOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline void GroupBase::add_index(T&& value) {
     GroupAddIndexOptions positional_options;
     positional_options.index = std::forward<T>(value);
-    add_index(positional_options);
+    GroupBase::add_index(positional_options);
 }
 
 inline void GroupBase::change_position(const GroupChangePositionOptions& options) {
@@ -23,7 +23,7 @@ inline void GroupBase::change_position(const GroupChangePositionOptions& options
 template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int>> inline void GroupBase::change_position(T&& value) {
     GroupChangePositionOptions positional_options;
     positional_options.osb_layer = std::forward<T>(value);
-    change_position(positional_options);
+    GroupBase::change_position(positional_options);
 }
 
 inline bool GroupBase::clear_all_commands(const GroupClearOptions& options) {
@@ -32,20 +32,20 @@ inline bool GroupBase::clear_all_commands(const GroupClearOptions& options) {
 
 inline bool GroupBase::clear_all_commands() {
     GroupClearOptions positional_options;
-    return clear_all_commands(positional_options);
+    return GroupBase::clear_all_commands(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline bool GroupBase::clear_all_commands(T&& value) {
     GroupClearOptions positional_options;
     positional_options.clean_cut = std::forward<T>(value);
-    return clear_all_commands(positional_options);
+    return GroupBase::clear_all_commands(positional_options);
 }
 
 inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time) {
     GroupClearOptions positional_options;
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
-    return clear_all_commands(positional_options);
+    return GroupBase::clear_all_commands(positional_options);
 }
 
 inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
@@ -53,7 +53,7 @@ inline bool GroupBase::clear_all_commands(std::optional<bool> clean_cut, std::op
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
     positional_options.to_time = to_time;
-    return clear_all_commands(positional_options);
+    return GroupBase::clear_all_commands(positional_options);
 }
 
 inline bool GroupBase::clear_commands(const GroupClearCommandsOptions& options) {
@@ -63,14 +63,14 @@ inline bool GroupBase::clear_commands(const GroupClearCommandsOptions& options) 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline bool GroupBase::clear_commands(T&& value) {
     GroupClearCommandsOptions positional_options;
     positional_options.kind = std::forward<T>(value);
-    return clear_commands(positional_options);
+    return GroupBase::clear_commands(positional_options);
 }
 
 inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut) {
     GroupClearCommandsOptions positional_options;
     positional_options.kind = kind;
     positional_options.clean_cut = clean_cut;
-    return clear_commands(positional_options);
+    return GroupBase::clear_commands(positional_options);
 }
 
 inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time) {
@@ -78,7 +78,7 @@ inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clea
     positional_options.kind = kind;
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
-    return clear_commands(positional_options);
+    return GroupBase::clear_commands(positional_options);
 }
 
 inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clean_cut, std::optional<double> from_time, std::optional<double> to_time) {
@@ -87,7 +87,7 @@ inline bool GroupBase::clear_commands(std::string kind, std::optional<bool> clea
     positional_options.clean_cut = clean_cut;
     positional_options.from_time = from_time;
     positional_options.to_time = to_time;
-    return clear_commands(positional_options);
+    return GroupBase::clear_commands(positional_options);
 }
 
 inline void GroupBase::command(const GroupCommandOptions& options) {
@@ -100,7 +100,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
     positional_options.easing = easing;
-    command(positional_options);
+    GroupBase::command(positional_options);
 }
 
 inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start) {
@@ -110,7 +110,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.end_time = end_time;
     positional_options.easing = easing;
     positional_options.start = start;
-    command(positional_options);
+    GroupBase::command(positional_options);
 }
 
 inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
@@ -121,7 +121,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.easing = easing;
     positional_options.start = start;
     positional_options.end = end;
-    command(positional_options);
+    GroupBase::command(positional_options);
 }
 
 inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
@@ -133,7 +133,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.start = start;
     positional_options.end = end;
     positional_options.parameter = parameter;
-    command(positional_options);
+    GroupBase::command(positional_options);
 }
 
 inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::string easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<CubicBezierEasing> cubic_bezier) {
@@ -146,7 +146,7 @@ inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, 
     positional_options.end = end;
     positional_options.parameter = parameter;
     positional_options.cubic_bezier = cubic_bezier;
-    command(positional_options);
+    GroupBase::command(positional_options);
 }
 
 inline Json GroupBase::command_stats() {
@@ -171,7 +171,7 @@ inline Animation GroupBase::create_animation(std::string path, int frames, doubl
     positional_options.loop_type = loop_type;
     positional_options.origin = origin;
     positional_options.position = position;
-    return create_animation(positional_options);
+    return GroupBase::create_animation(positional_options);
 }
 
 inline Animation GroupBase::create_animation(std::string path, int frames, double frame_delay, sdk::OsbLoopType loop_type, sdk::OsbOrigin origin, sdk::Vector2 position, std::string layer) {
@@ -183,7 +183,7 @@ inline Animation GroupBase::create_animation(std::string path, int frames, doubl
     positional_options.origin = origin;
     positional_options.position = position;
     positional_options.layer = layer;
-    return create_animation(positional_options);
+    return GroupBase::create_animation(positional_options);
 }
 
 inline Group GroupBase::create_group() {
@@ -201,7 +201,7 @@ inline Sample GroupBase::create_sample(std::string path, double time) {
     CreateSampleOptions positional_options;
     positional_options.path = path;
     positional_options.time = time;
-    return create_sample(positional_options);
+    return GroupBase::create_sample(positional_options);
 }
 
 inline Sample GroupBase::create_sample(std::string path, double time, double volume) {
@@ -209,7 +209,7 @@ inline Sample GroupBase::create_sample(std::string path, double time, double vol
     positional_options.path = path;
     positional_options.time = time;
     positional_options.volume = volume;
-    return create_sample(positional_options);
+    return GroupBase::create_sample(positional_options);
 }
 
 inline Sample GroupBase::create_sample(std::string path, double time, double volume, std::string layer) {
@@ -218,7 +218,7 @@ inline Sample GroupBase::create_sample(std::string path, double time, double vol
     positional_options.time = time;
     positional_options.volume = volume;
     positional_options.layer = layer;
-    return create_sample(positional_options);
+    return GroupBase::create_sample(positional_options);
 }
 
 inline Sprite GroupBase::create_sprite(const CreateSpriteOptions& options) {
@@ -231,7 +231,7 @@ inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin) 
     CreateSpriteOptions positional_options;
     positional_options.path = path;
     positional_options.origin = origin;
-    return create_sprite(positional_options);
+    return GroupBase::create_sprite(positional_options);
 }
 
 inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position) {
@@ -239,7 +239,7 @@ inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     positional_options.path = path;
     positional_options.origin = origin;
     positional_options.position = position;
-    return create_sprite(positional_options);
+    return GroupBase::create_sprite(positional_options);
 }
 
 inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer) {
@@ -248,7 +248,7 @@ inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     positional_options.origin = origin;
     positional_options.position = position;
     positional_options.layer = layer;
-    return create_sprite(positional_options);
+    return GroupBase::create_sprite(positional_options);
 }
 
 inline int GroupBase::discard() {
@@ -271,7 +271,7 @@ inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time) {
     GroupBoundsOptions positional_options;
     positional_options.size = size;
     positional_options.time = time;
-    return in_screen_bounds(positional_options);
+    return GroupBase::in_screen_bounds(positional_options);
 }
 
 inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds) {
@@ -279,7 +279,7 @@ inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::opt
     positional_options.size = size;
     positional_options.time = time;
     positional_options.bounds = bounds;
-    return in_screen_bounds(positional_options);
+    return GroupBase::in_screen_bounds(positional_options);
 }
 
 inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::optional<Box2> bounds, std::optional<sdk::Vector2> origin_offset) {
@@ -288,7 +288,7 @@ inline bool GroupBase::in_screen_bounds(sdk::Vector2 size, double time, std::opt
     positional_options.time = time;
     positional_options.bounds = bounds;
     positional_options.origin_offset = origin_offset;
-    return in_screen_bounds(positional_options);
+    return GroupBase::in_screen_bounds(positional_options);
 }
 
 inline Json GroupBase::indexes() {
@@ -302,7 +302,7 @@ inline bool GroupBase::is_active(const GroupTimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline bool GroupBase::is_active(T&& value) {
     GroupTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return is_active(positional_options);
+    return GroupBase::is_active(positional_options);
 }
 
 inline void GroupBase::move_to_bottom() {
@@ -320,7 +320,7 @@ inline void GroupBase::reverse_depth(const GroupReverseDepthOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<bool, T>, int>> inline void GroupBase::reverse_depth(T&& value) {
     GroupReverseDepthOptions positional_options;
     positional_options.value = std::forward<T>(value);
-    reverse_depth(positional_options);
+    GroupBase::reverse_depth(positional_options);
 }
 
 inline Json GroupBase::samples() {
@@ -333,20 +333,20 @@ inline sdk::SpriteState GroupBase::set_initial_state(const GroupInitialStateOpti
 
 inline sdk::SpriteState GroupBase::set_initial_state() {
     GroupInitialStateOptions positional_options;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<bool>, T>, int>> inline sdk::SpriteState GroupBase::set_initial_state(T&& value) {
     GroupInitialStateOptions positional_options;
     positional_options.additive = std::forward<T>(value);
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor) {
     GroupInitialStateOptions positional_options;
     positional_options.additive = additive;
     positional_options.anchor = anchor;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color) {
@@ -354,7 +354,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.additive = additive;
     positional_options.anchor = anchor;
     positional_options.color = color;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h) {
@@ -363,7 +363,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.anchor = anchor;
     positional_options.color = color;
     positional_options.flip_h = flip_h;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v) {
@@ -373,7 +373,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.color = color;
     positional_options.flip_h = flip_h;
     positional_options.flip_v = flip_v;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity) {
@@ -384,7 +384,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.flip_h = flip_h;
     positional_options.flip_v = flip_v;
     positional_options.opacity = opacity;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position) {
@@ -396,7 +396,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.flip_v = flip_v;
     positional_options.opacity = opacity;
     positional_options.position = position;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation) {
@@ -409,7 +409,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.opacity = opacity;
     positional_options.position = position;
     positional_options.rotation = rotation;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additive, std::optional<sdk::Vector2> anchor, std::optional<sdk::Color4> color, std::optional<bool> flip_h, std::optional<bool> flip_v, std::optional<double> opacity, std::optional<sdk::Vector2> position, std::optional<double> rotation, std::optional<sdk::Vector2> scale) {
@@ -423,7 +423,7 @@ inline sdk::SpriteState GroupBase::set_initial_state(std::optional<bool> additiv
     positional_options.position = position;
     positional_options.rotation = rotation;
     positional_options.scale = scale;
-    return set_initial_state(positional_options);
+    return GroupBase::set_initial_state(positional_options);
 }
 
 inline Json GroupBase::sprites() {
@@ -437,7 +437,7 @@ inline sdk::SpriteState GroupBase::state_at(const GroupTimeOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline sdk::SpriteState GroupBase::state_at(T&& value) {
     GroupTimeOptions positional_options;
     positional_options.time = std::forward<T>(value);
-    return state_at(positional_options);
+    return GroupBase::state_at(positional_options);
 }
 
 inline Json GroupBase::time_range() {

@@ -46,6 +46,7 @@ import moe.tochi.osbtk.client.CommandShiftCommandsOptions;
 import moe.tochi.osbtk.client.CommandSplitCommandsOptions;
 import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Command` base client.

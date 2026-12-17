@@ -308,7 +308,7 @@ public class KeyframeMirrorRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!KeyframeMirrorRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != KeyframeMirrorRequest.class) {
          return null; // this class only serializes 'KeyframeMirrorRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

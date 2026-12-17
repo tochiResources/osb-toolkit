@@ -4,12 +4,12 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.text.text_api import TextAPI
 from osbtk.models.text.glyph_atlas import GlyphAtlas
-from osbtk.models.scene.node3d import Node3d
+from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.api.text.text_layout_request import TextLayoutRequest
 from osbtk.models.api.text.text_layout_result import TextLayoutResult
 from osbtk.models.text.text_options import TextOptions
 from osbtk.client.options import TextLayoutOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

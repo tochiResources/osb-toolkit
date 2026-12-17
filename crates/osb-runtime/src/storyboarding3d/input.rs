@@ -112,7 +112,7 @@ pub struct NodeInput {
     pub rotation_z: Vec<Keyframe1>,
     /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
     #[serde(default)]
-    pub rotation_quaternion: Vec<Keyframe4>,
+    pub orientation: Vec<Keyframe4>,
     /// The local pivot rotation/scale act about.
     #[serde(default)]
     pub pivot: Vec<Keyframe3>,
@@ -292,7 +292,7 @@ pub struct TransformTimeline3dInput {
     #[serde(default)]
     pub rotation_z: TimelineInput,
     #[serde(default)]
-    pub rotation_quaternion: TimelineInput,
+    pub orientation: TimelineInput,
     #[serde(default)]
     pub pivot: TimelineInput,
     #[serde(default)]
@@ -714,7 +714,7 @@ impl NodeInput {
         ease_1(&mut self.rotation_x, easing, samples);
         ease_1(&mut self.rotation_y, easing, samples);
         ease_1(&mut self.rotation_z, easing, samples);
-        ease_4(&mut self.rotation_quaternion, easing, samples);
+        ease_4(&mut self.orientation, easing, samples);
         ease_3(&mut self.pivot, easing, samples);
         ease_2(&mut self.sprite_scale, easing, samples);
         ease_1(&mut self.sprite_rotation, easing, samples);
@@ -728,7 +728,7 @@ impl NodeInput {
             ease_timeline(&mut timeline.rotation_x, easing, samples);
             ease_timeline(&mut timeline.rotation_y, easing, samples);
             ease_timeline(&mut timeline.rotation_z, easing, samples);
-            ease_timeline(&mut timeline.rotation_quaternion, easing, samples);
+            ease_timeline(&mut timeline.orientation, easing, samples);
             ease_timeline(&mut timeline.pivot, easing, samples);
             ease_timeline(&mut timeline.z_depth, easing, samples);
             ease_timeline(&mut timeline.color, easing, samples);
@@ -747,7 +747,7 @@ impl NodeInput {
         bezier_1(&mut self.rotation_x, bezier, samples);
         bezier_1(&mut self.rotation_y, bezier, samples);
         bezier_1(&mut self.rotation_z, bezier, samples);
-        bezier_4(&mut self.rotation_quaternion, bezier, samples);
+        bezier_4(&mut self.orientation, bezier, samples);
         bezier_3(&mut self.pivot, bezier, samples);
         bezier_2(&mut self.sprite_scale, bezier, samples);
         bezier_1(&mut self.sprite_rotation, bezier, samples);
@@ -761,7 +761,7 @@ impl NodeInput {
             bezier_timeline(&mut timeline.rotation_x, bezier, samples);
             bezier_timeline(&mut timeline.rotation_y, bezier, samples);
             bezier_timeline(&mut timeline.rotation_z, bezier, samples);
-            bezier_timeline(&mut timeline.rotation_quaternion, bezier, samples);
+            bezier_timeline(&mut timeline.orientation, bezier, samples);
             bezier_timeline(&mut timeline.pivot, bezier, samples);
             bezier_timeline(&mut timeline.z_depth, bezier, samples);
             bezier_timeline(&mut timeline.color, bezier, samples);
@@ -783,7 +783,7 @@ impl NodeInput {
         retime_1(&mut self.rotation_x, factor, anchor);
         retime_1(&mut self.rotation_y, factor, anchor);
         retime_1(&mut self.rotation_z, factor, anchor);
-        retime_4(&mut self.rotation_quaternion, factor, anchor);
+        retime_4(&mut self.orientation, factor, anchor);
         retime_3(&mut self.pivot, factor, anchor);
         retime_2(&mut self.sprite_scale, factor, anchor);
         retime_1(&mut self.sprite_rotation, factor, anchor);
@@ -797,7 +797,7 @@ impl NodeInput {
             retime_timeline(&mut timeline.rotation_x, factor, anchor);
             retime_timeline(&mut timeline.rotation_y, factor, anchor);
             retime_timeline(&mut timeline.rotation_z, factor, anchor);
-            retime_timeline(&mut timeline.rotation_quaternion, factor, anchor);
+            retime_timeline(&mut timeline.orientation, factor, anchor);
             retime_timeline(&mut timeline.pivot, factor, anchor);
             retime_timeline(&mut timeline.z_depth, factor, anchor);
             retime_timeline(&mut timeline.color, factor, anchor);
@@ -1298,8 +1298,8 @@ pub fn build_node_base(input: &NodeInput) -> Node3d {
     for kf in &input.rotation_z {
         node.rotation_z.add(kf.time, kf.value);
     }
-    for kf in &input.rotation_quaternion {
-        node.rotation_quaternion.add(
+    for kf in &input.orientation {
+        node.orientation.add(
             kf.time,
             Quaternion::new(kf.value[0], kf.value[1], kf.value[2], kf.value[3]),
         );
@@ -1423,7 +1423,7 @@ fn build_transform_timeline3d(input: &TransformTimeline3dInput) -> TransformTime
         rotation_x: build_timeline(&input.rotation_x),
         rotation_y: build_timeline(&input.rotation_y),
         rotation_z: build_timeline(&input.rotation_z),
-        rotation_quaternion: build_timeline(&input.rotation_quaternion),
+        orientation: build_timeline(&input.orientation),
         pivot: build_timeline(&input.pivot),
         z_depth: build_timeline(&input.z_depth),
         color: build_timeline(&input.color),

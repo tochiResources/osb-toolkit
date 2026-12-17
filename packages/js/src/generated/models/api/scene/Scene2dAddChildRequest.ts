@@ -20,13 +20,13 @@ import {
     Scene2dToJSON,
     Scene2dToJSONTyped,
 } from '../../scene/Scene2d';
-import type { Node2dChild } from '../../scene/Node2dChild';
+import type { Node2dChild } from '../../storyboard/Node2dChild';
 import {
     Node2dChildFromJSON,
     Node2dChildFromJSONTyped,
     Node2dChildToJSON,
     Node2dChildToJSONTyped,
-} from '../../scene/Node2dChild';
+} from '../../storyboard/Node2dChild';
 
 /**
  * A `Scene2d.addChild` request: append a child node, sprite or group to a

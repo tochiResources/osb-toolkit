@@ -33,7 +33,7 @@ public static class AnimationsAndSamples
                 );
                 double animationEnd = animation.EndTime();
                 FrameIndexResult animationFrame = animation.FrameAt(100);
-                SpriteInfo animationInfo = animation.Info();
+                AnimationInfo animationInfo = animation.Info();
                 double loopDuration = animation.LoopDuration();
                 string texturePath = animation.TexturePathAt(100);
 

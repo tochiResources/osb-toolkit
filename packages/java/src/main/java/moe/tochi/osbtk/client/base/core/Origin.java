@@ -19,6 +19,7 @@ import moe.tochi.osbtk.client.OriginInScreenBoundsOptions;
 import moe.tochi.osbtk.client.OriginResolveAnchor3dOptions;
 import moe.tochi.osbtk.client.OriginResolveAnchorOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Origin` base client.

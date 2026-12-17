@@ -24,7 +24,7 @@ func main() {
 	}
 
 	axis := osb.LEGACYAXIS_UNIT_X
-	orientation := osb.SpriteOrientationOneOfAsSpriteOrientation(&osb.SpriteOrientationOneOf{
+	orientation := osb.SpriteOrientationLegacyAsSpriteOrientation(&osb.SpriteOrientationLegacy{
 		Mode: "legacy",
 		Axis: &axis,
 	})

@@ -12,6 +12,7 @@ import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.client.ImageProcessOptions;
 import moe.tochi.osbtk.client.PathOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Image` base client.

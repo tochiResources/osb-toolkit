@@ -54,6 +54,7 @@ import moe.tochi.osbtk.client.GroupInitialStateOptions;
 import moe.tochi.osbtk.client.GroupReverseDepthOptions;
 import moe.tochi.osbtk.client.GroupTimeOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract OsbClient `Group` base client.

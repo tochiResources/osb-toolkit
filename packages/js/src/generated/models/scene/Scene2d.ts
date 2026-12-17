@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../../runtime';
-import type { Node2d } from './Node2d';
+import type { Node2d } from '../storyboard/Node2d';
 import {
     Node2dFromJSON,
     Node2dFromJSONTyped,
     Node2dToJSON,
     Node2dToJSONTyped,
-} from './Node2d';
+} from '../storyboard/Node2d';
 import type { TimelineContext } from '../timeline/TimelineContext';
 import {
     TimelineContextFromJSON,

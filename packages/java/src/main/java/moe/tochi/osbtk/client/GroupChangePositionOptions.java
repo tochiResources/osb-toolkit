@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.OsbLayer;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Move a group to another osu! layer (`ChangePosition`).

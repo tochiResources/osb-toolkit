@@ -25,12 +25,12 @@ import moe.tochi.osbtk.model.AutoFlipSettings;
 import moe.tochi.osbtk.model.AxisAnchor;
 import moe.tochi.osbtk.model.BillboardKind;
 import moe.tochi.osbtk.model.LegacyAxis;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf1;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf2;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf3;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf4;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf5;
+import moe.tochi.osbtk.model.SpriteOrientationAutoFlip;
+import moe.tochi.osbtk.model.SpriteOrientationBillboard;
+import moe.tochi.osbtk.model.SpriteOrientationFree;
+import moe.tochi.osbtk.model.SpriteOrientationHybrid;
+import moe.tochi.osbtk.model.SpriteOrientationLegacy;
+import moe.tochi.osbtk.model.SpriteOrientationMesh;
 
 
 
@@ -75,16 +75,16 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!SpriteOrientation.class.isAssignableFrom(type.getRawType())) {
+            if (type.getRawType() != SpriteOrientation.class) {
                 return null; // this class only serializes 'SpriteOrientation' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<SpriteOrientationOneOf> adapterSpriteOrientationOneOf = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationOneOf.class));
-            final TypeAdapter<SpriteOrientationOneOf1> adapterSpriteOrientationOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationOneOf1.class));
-            final TypeAdapter<SpriteOrientationOneOf2> adapterSpriteOrientationOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationOneOf2.class));
-            final TypeAdapter<SpriteOrientationOneOf3> adapterSpriteOrientationOneOf3 = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationOneOf3.class));
-            final TypeAdapter<SpriteOrientationOneOf4> adapterSpriteOrientationOneOf4 = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationOneOf4.class));
-            final TypeAdapter<SpriteOrientationOneOf5> adapterSpriteOrientationOneOf5 = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationOneOf5.class));
+            final TypeAdapter<SpriteOrientationLegacy> adapterSpriteOrientationLegacy = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationLegacy.class));
+            final TypeAdapter<SpriteOrientationAutoFlip> adapterSpriteOrientationAutoFlip = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationAutoFlip.class));
+            final TypeAdapter<SpriteOrientationFree> adapterSpriteOrientationFree = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationFree.class));
+            final TypeAdapter<SpriteOrientationMesh> adapterSpriteOrientationMesh = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationMesh.class));
+            final TypeAdapter<SpriteOrientationBillboard> adapterSpriteOrientationBillboard = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationBillboard.class));
+            final TypeAdapter<SpriteOrientationHybrid> adapterSpriteOrientationHybrid = gson.getDelegateAdapter(this, TypeToken.get(SpriteOrientationHybrid.class));
 
             return (TypeAdapter<T>) new TypeAdapter<SpriteOrientation>() {
                 @Override
@@ -94,43 +94,43 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
                         return;
                     }
 
-                    // check if the actual instance is of the type `SpriteOrientationOneOf`
-                    if (value.getActualInstance() instanceof SpriteOrientationOneOf) {
-                        JsonElement element = adapterSpriteOrientationOneOf.toJsonTree((SpriteOrientationOneOf)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteOrientationLegacy`
+                    if (value.getActualInstance() instanceof SpriteOrientationLegacy) {
+                        JsonElement element = adapterSpriteOrientationLegacy.toJsonTree((SpriteOrientationLegacy)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteOrientationOneOf1`
-                    if (value.getActualInstance() instanceof SpriteOrientationOneOf1) {
-                        JsonElement element = adapterSpriteOrientationOneOf1.toJsonTree((SpriteOrientationOneOf1)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteOrientationAutoFlip`
+                    if (value.getActualInstance() instanceof SpriteOrientationAutoFlip) {
+                        JsonElement element = adapterSpriteOrientationAutoFlip.toJsonTree((SpriteOrientationAutoFlip)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteOrientationOneOf2`
-                    if (value.getActualInstance() instanceof SpriteOrientationOneOf2) {
-                        JsonElement element = adapterSpriteOrientationOneOf2.toJsonTree((SpriteOrientationOneOf2)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteOrientationFree`
+                    if (value.getActualInstance() instanceof SpriteOrientationFree) {
+                        JsonElement element = adapterSpriteOrientationFree.toJsonTree((SpriteOrientationFree)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteOrientationOneOf3`
-                    if (value.getActualInstance() instanceof SpriteOrientationOneOf3) {
-                        JsonElement element = adapterSpriteOrientationOneOf3.toJsonTree((SpriteOrientationOneOf3)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteOrientationMesh`
+                    if (value.getActualInstance() instanceof SpriteOrientationMesh) {
+                        JsonElement element = adapterSpriteOrientationMesh.toJsonTree((SpriteOrientationMesh)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteOrientationOneOf4`
-                    if (value.getActualInstance() instanceof SpriteOrientationOneOf4) {
-                        JsonElement element = adapterSpriteOrientationOneOf4.toJsonTree((SpriteOrientationOneOf4)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteOrientationBillboard`
+                    if (value.getActualInstance() instanceof SpriteOrientationBillboard) {
+                        JsonElement element = adapterSpriteOrientationBillboard.toJsonTree((SpriteOrientationBillboard)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `SpriteOrientationOneOf5`
-                    if (value.getActualInstance() instanceof SpriteOrientationOneOf5) {
-                        JsonElement element = adapterSpriteOrientationOneOf5.toJsonTree((SpriteOrientationOneOf5)value.getActualInstance());
+                    // check if the actual instance is of the type `SpriteOrientationHybrid`
+                    if (value.getActualInstance() instanceof SpriteOrientationHybrid) {
+                        JsonElement element = adapterSpriteOrientationHybrid.toJsonTree((SpriteOrientationHybrid)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh");
                 }
 
                 @Override
@@ -142,77 +142,77 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize SpriteOrientationOneOf
+                    // deserialize SpriteOrientationLegacy
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteOrientationOneOf.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteOrientationOneOf;
+                        SpriteOrientationLegacy.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteOrientationLegacy;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationOneOf'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationLegacy'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationOneOf'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationLegacy failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationLegacy'", e);
                     }
-                    // deserialize SpriteOrientationOneOf1
+                    // deserialize SpriteOrientationAutoFlip
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteOrientationOneOf1.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteOrientationOneOf1;
+                        SpriteOrientationAutoFlip.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteOrientationAutoFlip;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationOneOf1'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationAutoFlip'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf1 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationOneOf1'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationAutoFlip failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationAutoFlip'", e);
                     }
-                    // deserialize SpriteOrientationOneOf2
+                    // deserialize SpriteOrientationFree
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteOrientationOneOf2.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteOrientationOneOf2;
+                        SpriteOrientationFree.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteOrientationFree;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationOneOf2'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationFree'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf2 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationOneOf2'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationFree failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationFree'", e);
                     }
-                    // deserialize SpriteOrientationOneOf3
+                    // deserialize SpriteOrientationMesh
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteOrientationOneOf3.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteOrientationOneOf3;
+                        SpriteOrientationMesh.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteOrientationMesh;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationOneOf3'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationMesh'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf3 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationOneOf3'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationMesh failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationMesh'", e);
                     }
-                    // deserialize SpriteOrientationOneOf4
+                    // deserialize SpriteOrientationBillboard
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteOrientationOneOf4.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteOrientationOneOf4;
+                        SpriteOrientationBillboard.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteOrientationBillboard;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationOneOf4'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationBillboard'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf4 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationOneOf4'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationBillboard failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationBillboard'", e);
                     }
-                    // deserialize SpriteOrientationOneOf5
+                    // deserialize SpriteOrientationHybrid
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        SpriteOrientationOneOf5.validateJsonElement(jsonElement);
-                        actualAdapter = adapterSpriteOrientationOneOf5;
+                        SpriteOrientationHybrid.validateJsonElement(jsonElement);
+                        actualAdapter = adapterSpriteOrientationHybrid;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationOneOf5'");
+                        log.log(Level.FINER, "Input data matches schema 'SpriteOrientationHybrid'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf5 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationOneOf5'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationHybrid failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'SpriteOrientationHybrid'", e);
                     }
 
                     if (match == 1) {
@@ -240,12 +240,12 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
     }
 
     static {
-        schemas.put("SpriteOrientationOneOf", SpriteOrientationOneOf.class);
-        schemas.put("SpriteOrientationOneOf1", SpriteOrientationOneOf1.class);
-        schemas.put("SpriteOrientationOneOf2", SpriteOrientationOneOf2.class);
-        schemas.put("SpriteOrientationOneOf3", SpriteOrientationOneOf3.class);
-        schemas.put("SpriteOrientationOneOf4", SpriteOrientationOneOf4.class);
-        schemas.put("SpriteOrientationOneOf5", SpriteOrientationOneOf5.class);
+        schemas.put("SpriteOrientationLegacy", SpriteOrientationLegacy.class);
+        schemas.put("SpriteOrientationAutoFlip", SpriteOrientationAutoFlip.class);
+        schemas.put("SpriteOrientationFree", SpriteOrientationFree.class);
+        schemas.put("SpriteOrientationMesh", SpriteOrientationMesh.class);
+        schemas.put("SpriteOrientationBillboard", SpriteOrientationBillboard.class);
+        schemas.put("SpriteOrientationHybrid", SpriteOrientationHybrid.class);
     }
 
     @Override
@@ -256,50 +256,50 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5
+     * SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (instance instanceof SpriteOrientationOneOf) {
+        if (instance instanceof SpriteOrientationLegacy) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteOrientationOneOf1) {
+        if (instance instanceof SpriteOrientationAutoFlip) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteOrientationOneOf2) {
+        if (instance instanceof SpriteOrientationFree) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteOrientationOneOf3) {
+        if (instance instanceof SpriteOrientationMesh) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteOrientationOneOf4) {
+        if (instance instanceof SpriteOrientationBillboard) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof SpriteOrientationOneOf5) {
+        if (instance instanceof SpriteOrientationHybrid) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5");
+        throw new RuntimeException("Invalid instance type. Must be SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5
+     * SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh
      *
-     * @return The actual instance (SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5)
+     * @return The actual instance (SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -308,75 +308,75 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `SpriteOrientationOneOf`. If the actual instance is not `SpriteOrientationOneOf`,
+     * Get the actual instance of `SpriteOrientationLegacy`. If the actual instance is not `SpriteOrientationLegacy`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteOrientationOneOf`
-     * @throws ClassCastException if the instance is not `SpriteOrientationOneOf`
+     * @return The actual instance of `SpriteOrientationLegacy`
+     * @throws ClassCastException if the instance is not `SpriteOrientationLegacy`
      */
     @SuppressWarnings("unchecked")
-    public SpriteOrientationOneOf getSpriteOrientationOneOf() throws ClassCastException {
-        return (SpriteOrientationOneOf)super.getActualInstance();
+    public SpriteOrientationLegacy getSpriteOrientationLegacy() throws ClassCastException {
+        return (SpriteOrientationLegacy)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteOrientationOneOf1`. If the actual instance is not `SpriteOrientationOneOf1`,
+     * Get the actual instance of `SpriteOrientationAutoFlip`. If the actual instance is not `SpriteOrientationAutoFlip`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteOrientationOneOf1`
-     * @throws ClassCastException if the instance is not `SpriteOrientationOneOf1`
+     * @return The actual instance of `SpriteOrientationAutoFlip`
+     * @throws ClassCastException if the instance is not `SpriteOrientationAutoFlip`
      */
     @SuppressWarnings("unchecked")
-    public SpriteOrientationOneOf1 getSpriteOrientationOneOf1() throws ClassCastException {
-        return (SpriteOrientationOneOf1)super.getActualInstance();
+    public SpriteOrientationAutoFlip getSpriteOrientationAutoFlip() throws ClassCastException {
+        return (SpriteOrientationAutoFlip)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteOrientationOneOf2`. If the actual instance is not `SpriteOrientationOneOf2`,
+     * Get the actual instance of `SpriteOrientationFree`. If the actual instance is not `SpriteOrientationFree`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteOrientationOneOf2`
-     * @throws ClassCastException if the instance is not `SpriteOrientationOneOf2`
+     * @return The actual instance of `SpriteOrientationFree`
+     * @throws ClassCastException if the instance is not `SpriteOrientationFree`
      */
     @SuppressWarnings("unchecked")
-    public SpriteOrientationOneOf2 getSpriteOrientationOneOf2() throws ClassCastException {
-        return (SpriteOrientationOneOf2)super.getActualInstance();
+    public SpriteOrientationFree getSpriteOrientationFree() throws ClassCastException {
+        return (SpriteOrientationFree)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteOrientationOneOf3`. If the actual instance is not `SpriteOrientationOneOf3`,
+     * Get the actual instance of `SpriteOrientationMesh`. If the actual instance is not `SpriteOrientationMesh`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteOrientationOneOf3`
-     * @throws ClassCastException if the instance is not `SpriteOrientationOneOf3`
+     * @return The actual instance of `SpriteOrientationMesh`
+     * @throws ClassCastException if the instance is not `SpriteOrientationMesh`
      */
     @SuppressWarnings("unchecked")
-    public SpriteOrientationOneOf3 getSpriteOrientationOneOf3() throws ClassCastException {
-        return (SpriteOrientationOneOf3)super.getActualInstance();
+    public SpriteOrientationMesh getSpriteOrientationMesh() throws ClassCastException {
+        return (SpriteOrientationMesh)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteOrientationOneOf4`. If the actual instance is not `SpriteOrientationOneOf4`,
+     * Get the actual instance of `SpriteOrientationBillboard`. If the actual instance is not `SpriteOrientationBillboard`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteOrientationOneOf4`
-     * @throws ClassCastException if the instance is not `SpriteOrientationOneOf4`
+     * @return The actual instance of `SpriteOrientationBillboard`
+     * @throws ClassCastException if the instance is not `SpriteOrientationBillboard`
      */
     @SuppressWarnings("unchecked")
-    public SpriteOrientationOneOf4 getSpriteOrientationOneOf4() throws ClassCastException {
-        return (SpriteOrientationOneOf4)super.getActualInstance();
+    public SpriteOrientationBillboard getSpriteOrientationBillboard() throws ClassCastException {
+        return (SpriteOrientationBillboard)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `SpriteOrientationOneOf5`. If the actual instance is not `SpriteOrientationOneOf5`,
+     * Get the actual instance of `SpriteOrientationHybrid`. If the actual instance is not `SpriteOrientationHybrid`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `SpriteOrientationOneOf5`
-     * @throws ClassCastException if the instance is not `SpriteOrientationOneOf5`
+     * @return The actual instance of `SpriteOrientationHybrid`
+     * @throws ClassCastException if the instance is not `SpriteOrientationHybrid`
      */
     @SuppressWarnings("unchecked")
-    public SpriteOrientationOneOf5 getSpriteOrientationOneOf5() throws ClassCastException {
-        return (SpriteOrientationOneOf5)super.getActualInstance();
+    public SpriteOrientationHybrid getSpriteOrientationHybrid() throws ClassCastException {
+        return (SpriteOrientationHybrid)super.getActualInstance();
     }
 
     /**
@@ -389,56 +389,56 @@ public class SpriteOrientation extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with SpriteOrientationOneOf
+        // validate the json string with SpriteOrientationLegacy
         try {
-            SpriteOrientationOneOf.validateJsonElement(jsonElement);
+            SpriteOrientationLegacy.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationLegacy failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteOrientationOneOf1
+        // validate the json string with SpriteOrientationAutoFlip
         try {
-            SpriteOrientationOneOf1.validateJsonElement(jsonElement);
+            SpriteOrientationAutoFlip.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf1 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationAutoFlip failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteOrientationOneOf2
+        // validate the json string with SpriteOrientationFree
         try {
-            SpriteOrientationOneOf2.validateJsonElement(jsonElement);
+            SpriteOrientationFree.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf2 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationFree failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteOrientationOneOf3
+        // validate the json string with SpriteOrientationMesh
         try {
-            SpriteOrientationOneOf3.validateJsonElement(jsonElement);
+            SpriteOrientationMesh.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf3 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationMesh failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteOrientationOneOf4
+        // validate the json string with SpriteOrientationBillboard
         try {
-            SpriteOrientationOneOf4.validateJsonElement(jsonElement);
+            SpriteOrientationBillboard.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf4 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationBillboard failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with SpriteOrientationOneOf5
+        // validate the json string with SpriteOrientationHybrid
         try {
-            SpriteOrientationOneOf5.validateJsonElement(jsonElement);
+            SpriteOrientationHybrid.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationOneOf5 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for SpriteOrientationHybrid failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SpriteOrientation with oneOf schemas: SpriteOrientationOneOf, SpriteOrientationOneOf1, SpriteOrientationOneOf2, SpriteOrientationOneOf3, SpriteOrientationOneOf4, SpriteOrientationOneOf5. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for SpriteOrientation with oneOf schemas: SpriteOrientationAutoFlip, SpriteOrientationBillboard, SpriteOrientationFree, SpriteOrientationHybrid, SpriteOrientationLegacy, SpriteOrientationMesh. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

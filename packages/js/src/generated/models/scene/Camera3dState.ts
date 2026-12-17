@@ -12,7 +12,29 @@
  * Do not edit the class manually.
  */
 
+import type { Node3dState } from '../storyboard/Node3dState';
 import { mapValues } from '../../runtime';
+import type { Color4 } from '../color/Color4';
+import {
+    Color4FromJSON,
+    Color4FromJSONTyped,
+    Color4ToJSON,
+    Color4ToJSONTyped,
+} from '../color/Color4';
+import type { SorterType } from '../storyboard/SorterType';
+import {
+    SorterTypeFromJSON,
+    SorterTypeFromJSONTyped,
+    SorterTypeToJSON,
+    SorterTypeToJSONTyped,
+} from '../storyboard/SorterType';
+import type { Vector3 } from '../core/Vector3';
+import {
+    Vector3FromJSON,
+    Vector3FromJSONTyped,
+    Vector3ToJSON,
+    Vector3ToJSONTyped,
+} from '../core/Vector3';
 import type { Matrix4 } from '../core/Matrix4';
 import {
     Matrix4FromJSON,
@@ -22,72 +44,63 @@ import {
 } from '../core/Matrix4';
 
 /**
- * The sampled camera values needed by the orientation/subdivision algorithms.
+ * Sampled state of a 3D camera.
  * @export
  * @interface Camera3dState
  */
-export interface Camera3dState {
+export interface Camera3dState extends Node3dState {
     /**
      * The camera aspect ratio.
      */
-    aspectRatio: number;
+    aspectRatio?: number;
     /**
      * DOF focus.
      */
-    dofFocus: number;
+    dofFocus?: number;
     /**
      * DOF max blur.
      */
-    dofMaxBlur: number;
+    dofMaxBlur?: number;
     /**
      * DOF range.
      */
-    dofRange: number;
+    dofRange?: number;
     /**
      * Far clip.
      */
-    farClip: number;
+    farClip?: number;
     /**
      * Far fade.
      */
-    farFade: number;
+    farFade?: number;
     /**
      * The focus distance.
      */
-    focusDistance: number;
+    focusDistance?: number;
     /**
      * Near clip.
      */
-    nearClip: number;
+    nearClip?: number;
     /**
      * Near fade.
      */
-    nearFade: number;
+    nearFade?: number;
     /**
      * Screen pixels per world unit.
      */
-    resolutionScale: number;
+    resolutionScale?: number;
     /**
      * The camera view-projection matrix.
      */
-    viewProjection: Matrix4;
+    viewProjection?: Matrix4;
 }
+
+
 
 /**
  * Check if a given object implements the Camera3dState interface.
  */
 export function instanceOfCamera3dState(value: object): value is Camera3dState {
-    if (!('aspectRatio' in value) || value['aspectRatio'] === undefined) return false;
-    if (!('dofFocus' in value) || value['dofFocus'] === undefined) return false;
-    if (!('dofMaxBlur' in value) || value['dofMaxBlur'] === undefined) return false;
-    if (!('dofRange' in value) || value['dofRange'] === undefined) return false;
-    if (!('farClip' in value) || value['farClip'] === undefined) return false;
-    if (!('farFade' in value) || value['farFade'] === undefined) return false;
-    if (!('focusDistance' in value) || value['focusDistance'] === undefined) return false;
-    if (!('nearClip' in value) || value['nearClip'] === undefined) return false;
-    if (!('nearFade' in value) || value['nearFade'] === undefined) return false;
-    if (!('resolutionScale' in value) || value['resolutionScale'] === undefined) return false;
-    if (!('viewProjection' in value) || value['viewProjection'] === undefined) return false;
     return true;
 }
 
@@ -107,17 +120,39 @@ export function Camera3dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
     }
     return {
         
-        'aspectRatio': json['aspectRatio'],
-        'dofFocus': json['dofFocus'],
-        'dofMaxBlur': json['dofMaxBlur'],
-        'dofRange': json['dofRange'],
-        'farClip': json['farClip'],
-        'farFade': json['farFade'],
-        'focusDistance': json['focusDistance'],
-        'nearClip': json['nearClip'],
-        'nearFade': json['nearFade'],
-        'resolutionScale': json['resolutionScale'],
-        'viewProjection': Matrix4FromJSON(json['viewProjection']),
+        'color': json['color'] == null ? undefined : Color4FromJSON(json['color']),
+        'determinant': json['determinant'] == null ? undefined : json['determinant'],
+        'dofDisabled': json['dofDisabled'] == null ? undefined : json['dofDisabled'],
+        'dofLevel': json['dofLevel'] == null ? undefined : json['dofLevel'],
+        'lodDisabled': json['lodDisabled'] == null ? undefined : json['lodDisabled'],
+        'lodLevel': json['lodLevel'] == null ? undefined : json['lodLevel'],
+        'opacity': json['opacity'] == null ? undefined : json['opacity'],
+        'position': json['position'] == null ? undefined : Vector3FromJSON(json['position']),
+        'rotation': json['rotation'] == null ? undefined : Vector3FromJSON(json['rotation']),
+        'rotationBefore': json['rotationBefore'] == null ? undefined : Vector3FromJSON(json['rotationBefore']),
+        'rotationXyz': json['rotationXyz'] == null ? undefined : Vector3FromJSON(json['rotationXyz']),
+        'scale': json['scale'] == null ? undefined : Vector3FromJSON(json['scale']),
+        'time': json['time'] == null ? undefined : json['time'],
+        'worldTransform': json['worldTransform'] == null ? undefined : Matrix4FromJSON(json['worldTransform']),
+        'zDepth': json['zDepth'] == null ? undefined : json['zDepth'],
+        'dimensions': json['dimensions'] == null ? undefined : Vector3FromJSON(json['dimensions']),
+        'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
+        'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
+        'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
+        'worldPosition': json['worldPosition'] == null ? undefined : Vector3FromJSON(json['worldPosition']),
+        'worldRotation': json['worldRotation'] == null ? undefined : Vector3FromJSON(json['worldRotation']),
+        'worldScale': json['worldScale'] == null ? undefined : Vector3FromJSON(json['worldScale']),
+        'aspectRatio': json['aspectRatio'] == null ? undefined : json['aspectRatio'],
+        'dofFocus': json['dofFocus'] == null ? undefined : json['dofFocus'],
+        'dofMaxBlur': json['dofMaxBlur'] == null ? undefined : json['dofMaxBlur'],
+        'dofRange': json['dofRange'] == null ? undefined : json['dofRange'],
+        'farClip': json['farClip'] == null ? undefined : json['farClip'],
+        'farFade': json['farFade'] == null ? undefined : json['farFade'],
+        'focusDistance': json['focusDistance'] == null ? undefined : json['focusDistance'],
+        'nearClip': json['nearClip'] == null ? undefined : json['nearClip'],
+        'nearFade': json['nearFade'] == null ? undefined : json['nearFade'],
+        'resolutionScale': json['resolutionScale'] == null ? undefined : json['resolutionScale'],
+        'viewProjection': json['viewProjection'] == null ? undefined : Matrix4FromJSON(json['viewProjection']),
     };
 }
 
@@ -138,6 +173,28 @@ export function Camera3dStateToJSONTyped(value?: Camera3dState | null, ignoreDis
 
     return {
         
+        'color': Color4ToJSON(value['color']),
+        'determinant': value['determinant'],
+        'dofDisabled': value['dofDisabled'],
+        'dofLevel': value['dofLevel'],
+        'lodDisabled': value['lodDisabled'],
+        'lodLevel': value['lodLevel'],
+        'opacity': value['opacity'],
+        'position': Vector3ToJSON(value['position']),
+        'rotation': Vector3ToJSON(value['rotation']),
+        'rotationBefore': Vector3ToJSON(value['rotationBefore']),
+        'rotationXyz': Vector3ToJSON(value['rotationXyz']),
+        'scale': Vector3ToJSON(value['scale']),
+        'time': value['time'],
+        'worldTransform': Matrix4ToJSON(value['worldTransform']),
+        'zDepth': value['zDepth'],
+        'dimensions': Vector3ToJSON(value['dimensions']),
+        'origin': value['origin'],
+        'sortIndex': value['sortIndex'],
+        'sorter': SorterTypeToJSON(value['sorter']),
+        'worldPosition': Vector3ToJSON(value['worldPosition']),
+        'worldRotation': Vector3ToJSON(value['worldRotation']),
+        'worldScale': Vector3ToJSON(value['worldScale']),
         'aspectRatio': value['aspectRatio'],
         'dofFocus': value['dofFocus'],
         'dofMaxBlur': value['dofMaxBlur'],

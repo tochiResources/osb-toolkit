@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.OsbOrigin;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Create a 2D mesh node with optional texture, origin and bitmap size.

@@ -1,0 +1,705 @@
+package runtime
+
+import (
+	"context"
+	osb "github.com/tochiResources/osb-toolkit/packages/go/osb"
+	osbClient "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
+	"net/http"
+)
+
+// object3dBase is the abstract generated base client for Object3d.
+type object3dBase struct {
+	api         *osb.Object3dService
+	value       any
+	session     *osb.ClientSession
+	ownsSession bool
+	closed      bool
+}
+
+func newObject3dBase(api *osb.Object3dService, session *osb.ClientSession, owns bool, values ...any) *object3dBase {
+	var value any
+	if len(values) > 0 {
+		value = values[0]
+	}
+	return &object3dBase{api: api, session: session, ownsSession: owns, value: value}
+}
+
+// Close releases this client's native bridge if it owns one.
+func (c *object3dBase) Close() {
+	if c.closed {
+		return
+	}
+	c.closed = true
+	if c.ownsSession && c.session != nil {
+		c.session.Close()
+	}
+}
+
+// Closed reports whether this client has been closed.
+func (c *object3dBase) Closed() bool {
+	if c.closed {
+		return true
+	}
+	return c.session != nil && c.session.Closed()
+}
+
+// StateAt: Sample a 3D object node's world transform, opacity and depth state at a time.
+//
+// ctx: The request context.
+// options: A request to sample a 3D node.
+//
+// returns: The sampled 3D object state
+func (c *object3dBase) StateAt(ctx context.Context, options osbClient.Object3dStateOptions) (*osb.Object3dState, *http.Response, error) {
+	body := osb.NewObject3dStateRequest(runtimeBindingValue[osb.Node3d](c.value), options.Time)
+	return c.api.StateAt(ctx).Object3dStateRequest(*body).Execute()
+}
+
+// AddChild: Append a child object to a 2D (3D) parent object and return the updated object.
+//
+// ctx: The request context.
+// options: Append a child to a 3D object.
+//
+// returns: Append a child object to a 2D (3D) parent object and return the updated object.
+func (c *object3dBase) AddChild(ctx context.Context, options osbClient.Object3dAddChildOptions) (*Object3d, *http.Response, error) {
+	body := osb.NewObject3dAddChildRequest(options.Child, runtimeBindingValue[osb.Object3d](c.value))
+	value, resp, err := c.api.AddChild(ctx).Object3dAddChildRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
+}
+
+// AddChildren: Append several children to a 2D (3D) parent object and return the updated object.
+//
+// ctx: The request context.
+// options: Append several children to a 3D object.
+//
+// returns: Append several children to a 2D (3D) parent object and return the updated object.
+func (c *object3dBase) AddChildren(ctx context.Context, options osbClient.Object3dAddChildrenOptions) (*Object3d, *http.Response, error) {
+	body := osb.NewObject3dAddChildrenRequest(options.Children, runtimeBindingValue[osb.Object3d](c.value))
+	value, resp, err := c.api.AddChildren(ctx).Object3dAddChildrenRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
+}
+
+// AnchorAt: Sample the 2D (3D) object's local anchor at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's local anchor at a time.
+func (c *object3dBase) AnchorAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector3, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.AnchorAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// Color: Apply a color command to the 2D (3D) object and its descendants.
+//
+// ctx: The request context.
+// options: A 3D object color mutation request.
+//
+// returns: Apply a color command to the 2D (3D) object and its descendants.
+func (c *object3dBase) Color(ctx context.Context, options osbClient.Object3dColorOptions) (*http.Response, error) {
+	body := osb.NewObject3dColorRequest()
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.CubicBezier != nil {
+		body.SetCubicBezier(*options.CubicBezier)
+	}
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	if c.value != nil {
+		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Start != nil {
+		body.SetStart(*options.Start)
+	}
+	if options.StartTime != nil {
+		body.SetStartTime(*options.StartTime)
+	}
+	_, resp, err := c.api.Color(ctx).Object3dColorRequest(*body).Execute()
+	return resp, err
+}
+
+// ColorAt: Sample the 2D (3D) object's color at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's color at a time.
+func (c *object3dBase) ColorAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ColorAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// ColorHsb: Apply a color-HSB command to the 2D (3D) object and its descendants.
+//
+// ctx: The request context.
+// options: A 3D object color mutation request.
+//
+// returns: Apply a color-HSB command to the 2D (3D) object and its descendants.
+func (c *object3dBase) ColorHsb(ctx context.Context, options osbClient.Object3dColorOptions) (*http.Response, error) {
+	body := osb.NewObject3dColorRequest()
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.CubicBezier != nil {
+		body.SetCubicBezier(*options.CubicBezier)
+	}
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	if c.value != nil {
+		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Start != nil {
+		body.SetStart(*options.Start)
+	}
+	if options.StartTime != nil {
+		body.SetStartTime(*options.StartTime)
+	}
+	_, resp, err := c.api.ColorHsb(ctx).Object3dColorRequest(*body).Execute()
+	return resp, err
+}
+
+// ColorHsbAt: Sample the 2D (3D) object's color-HSB value at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's color-HSB value at a time.
+func (c *object3dBase) ColorHsbAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ColorHsbAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// Configure: Configure the 2D (3D) object's state, flags and children and return its information.
+//
+// ctx: The request context.
+// options: Update a 3D object's initial state and flags.
+//
+// returns: Configure the 2D (3D) object's state, flags and children and return its information.
+func (c *object3dBase) Configure(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Object3dInfo, *http.Response, error) {
+	body := osb.NewObject3dConfigureRequest()
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.CommandSplitThreshold != nil {
+		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
+	}
+	if options.Dimensions != nil {
+		body.SetDimensions(*options.Dimensions)
+	}
+	if options.DofDisabled != nil {
+		body.SetDofDisabled(*options.DofDisabled)
+	}
+	if options.DofLevel != nil {
+		body.SetDofLevel(*options.DofLevel)
+	}
+	if options.End != nil {
+		body.SetEnd(options.End)
+	}
+	if options.Exclude != nil {
+		body.SetExclude(*options.Exclude)
+	}
+	if options.Faces != nil {
+		body.SetFaces(options.Faces)
+	}
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	if options.LodDisabled != nil {
+		body.SetLodDisabled(*options.LodDisabled)
+	}
+	if options.LodLevel != nil {
+		body.SetLodLevel(*options.LodLevel)
+	}
+	if options.Materials != nil {
+		body.SetMaterials(options.Materials)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if c.value != nil {
+		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Opacity != nil {
+		body.SetOpacity(*options.Opacity)
+	}
+	if options.Orientation != nil {
+		body.SetOrientation(*options.Orientation)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.Pivot != nil {
+		body.SetPivot(*options.Pivot)
+	}
+	if options.Points != nil {
+		body.SetPoints(options.Points)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.RotationX != nil {
+		body.SetRotationX(*options.RotationX)
+	}
+	if options.RotationY != nil {
+		body.SetRotationY(*options.RotationY)
+	}
+	if options.RotationZ != nil {
+		body.SetRotationZ(*options.RotationZ)
+	}
+	if options.Scale != nil {
+		body.SetScale(*options.Scale)
+	}
+	if options.Start != nil {
+		body.SetStart(options.Start)
+	}
+	if options.TexturePath != nil {
+		body.SetTexturePath(*options.TexturePath)
+	}
+	if options.Thickness != nil {
+		body.SetThickness(options.Thickness)
+	}
+	if options.Vertices != nil {
+		body.SetVertices(options.Vertices)
+	}
+	if options.ZDepth != nil {
+		body.SetZDepth(*options.ZDepth)
+	}
+	return c.api.Configure(ctx).Object3dConfigureRequest(*body).Execute()
+}
+
+// Fade: Apply an opacity fade command to the 2D (3D) object and its descendants.
+//
+// ctx: The request context.
+// options: A 3D object fade-opacity mutation request.
+//
+// returns: Apply an opacity fade command to the 2D (3D) object and its descendants.
+func (c *object3dBase) Fade(ctx context.Context, options osbClient.Object3dFadeOptions) (*http.Response, error) {
+	body := osb.NewObject3dFadeRequest()
+	if options.Easing != nil {
+		body.SetEasing(*options.Easing)
+	}
+	if options.End != nil {
+		body.SetEnd(*options.End)
+	}
+	if options.EndTime != nil {
+		body.SetEndTime(*options.EndTime)
+	}
+	if c.value != nil {
+		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Opacity != nil {
+		body.SetOpacity(*options.Opacity)
+	}
+	if options.Start != nil {
+		body.SetStart(*options.Start)
+	}
+	if options.StartTime != nil {
+		body.SetStartTime(*options.StartTime)
+	}
+	_, resp, err := c.api.Fade(ctx).Object3dFadeRequest(*body).Execute()
+	return resp, err
+}
+
+// Info: Return the 2D (3D) object's identity, hierarchy and configuration information.
+//
+// ctx: The request context.
+//
+// returns: Return the 2D (3D) object's identity, hierarchy and configuration information.
+func (c *object3dBase) Info(ctx context.Context) (*osb.Object3dInfo, *http.Response, error) {
+	body := osb.NewObject3dRequest(runtimeBindingValue[osb.Object3d](c.value))
+	return c.api.Info(ctx).Object3dRequest(*body).Execute()
+}
+
+// IsActive: Return whether the 2D (3D) object has active commands at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Return whether the 2D (3D) object has active commands at a time.
+func (c *object3dBase) IsActive(ctx context.Context, options osbClient.Object3dTimeOptions) (bool, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.IsActive(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// OpacityAt: Sample the 2D (3D) object's opacity at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's opacity at a time.
+func (c *object3dBase) OpacityAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.OpacityAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// Parent: Return the 2D (3D) object's parent in its scene tree, when present.
+//
+// ctx: The request context.
+// options: A request for the current object's parent in a tree.
+//
+// returns: Return the 2D (3D) object's parent in its scene tree, when present.
+func (c *object3dBase) Parent(ctx context.Context, options osbClient.ParentOptions) (*osb.OptionalObject3dResult, *http.Response, error) {
+	body := osb.NewParentRequest()
+	if c.value != nil {
+		body.SetChild3d(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Scene != nil {
+		body.SetScene(*options.Scene)
+	}
+	if options.Scene3d != nil {
+		body.SetScene3d(*options.Scene3d)
+	}
+	return c.api.Parent(ctx).ParentRequest(*body).Execute()
+}
+
+// PositionAt: Sample the 2D (3D) object's local position at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's local position at a time.
+func (c *object3dBase) PositionAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector3, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.PositionAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// RemoveChild: Remove a child by index from a 2D (3D) parent object and return the updated object.
+//
+// ctx: The request context.
+// options: Remove a child from a 3D object by index.
+//
+// returns: Remove a child by index from a 2D (3D) parent object and return the updated object.
+func (c *object3dBase) RemoveChild(ctx context.Context, options osbClient.Object3dRemoveChildOptions) (*Object3d, *http.Response, error) {
+	body := osb.NewObject3dRemoveChildRequest(options.Index, runtimeBindingValue[osb.Object3d](c.value))
+	value, resp, err := c.api.RemoveChild(ctx).Object3dRemoveChildRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
+}
+
+// RemoveChildren: Remove several children by index from a 2D (3D) parent object and return the updated object.
+//
+// ctx: The request context.
+// options: Remove several children from a 3D object by index.
+//
+// returns: Remove several children by index from a 2D (3D) parent object and return the updated object.
+func (c *object3dBase) RemoveChildren(ctx context.Context, options osbClient.Object3dRemoveChildrenOptions) (*Object3d, *http.Response, error) {
+	body := osb.NewObject3dRemoveChildrenRequest(options.Indexes, runtimeBindingValue[osb.Object3d](c.value))
+	value, resp, err := c.api.RemoveChildren(ctx).Object3dRemoveChildrenRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
+}
+
+// RotationAt: Sample the 2D (3D) object's local rotation at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's local rotation at a time.
+func (c *object3dBase) RotationAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.RotationAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ScaleAt: Sample the 2D (3D) object's local scale at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's local scale at a time.
+func (c *object3dBase) ScaleAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector3, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.ScaleAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// SetExclude: Set whether the 2D (3D) object is excluded from output.
+//
+// ctx: The request context.
+// options: A 3D object exclusion mutation request.
+//
+// returns: Set whether the 2D (3D) object is excluded from output.
+func (c *object3dBase) SetExclude(ctx context.Context, options osbClient.Object3dExcludeOptions) (*http.Response, error) {
+	body := osb.NewObject3dExcludeRequest(options.Exclude, runtimeBindingValue[osb.Object3d](c.value))
+	_, resp, err := c.api.SetExclude(ctx).Object3dExcludeRequest(*body).Execute()
+	return resp, err
+}
+
+// SetInitialState: Update the 2D (3D) object's initial state and return its information.
+//
+// ctx: The request context.
+// options: Update a 3D object's initial state and flags.
+//
+// returns: Update the 2D (3D) object's initial state and return its information.
+func (c *object3dBase) SetInitialState(ctx context.Context, options osbClient.Object3dConfigureOptions) (*osb.Object3dInfo, *http.Response, error) {
+	body := osb.NewObject3dConfigureRequest()
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.BitmapSize != nil {
+		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.CommandSplitThreshold != nil {
+		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
+	}
+	if options.Dimensions != nil {
+		body.SetDimensions(*options.Dimensions)
+	}
+	if options.DofDisabled != nil {
+		body.SetDofDisabled(*options.DofDisabled)
+	}
+	if options.DofLevel != nil {
+		body.SetDofLevel(*options.DofLevel)
+	}
+	if options.End != nil {
+		body.SetEnd(options.End)
+	}
+	if options.Exclude != nil {
+		body.SetExclude(*options.Exclude)
+	}
+	if options.Faces != nil {
+		body.SetFaces(options.Faces)
+	}
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	if options.LodDisabled != nil {
+		body.SetLodDisabled(*options.LodDisabled)
+	}
+	if options.LodLevel != nil {
+		body.SetLodLevel(*options.LodLevel)
+	}
+	if options.Materials != nil {
+		body.SetMaterials(options.Materials)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if c.value != nil {
+		body.SetObject(runtimeBindingValue[osb.Object3d](c.value))
+	}
+	if options.Opacity != nil {
+		body.SetOpacity(*options.Opacity)
+	}
+	if options.Orientation != nil {
+		body.SetOrientation(*options.Orientation)
+	}
+	if options.Origin != nil {
+		body.SetOrigin(*options.Origin)
+	}
+	if options.Pivot != nil {
+		body.SetPivot(*options.Pivot)
+	}
+	if options.Points != nil {
+		body.SetPoints(options.Points)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.RotationX != nil {
+		body.SetRotationX(*options.RotationX)
+	}
+	if options.RotationY != nil {
+		body.SetRotationY(*options.RotationY)
+	}
+	if options.RotationZ != nil {
+		body.SetRotationZ(*options.RotationZ)
+	}
+	if options.Scale != nil {
+		body.SetScale(*options.Scale)
+	}
+	if options.Start != nil {
+		body.SetStart(options.Start)
+	}
+	if options.TexturePath != nil {
+		body.SetTexturePath(*options.TexturePath)
+	}
+	if options.Thickness != nil {
+		body.SetThickness(options.Thickness)
+	}
+	if options.Vertices != nil {
+		body.SetVertices(options.Vertices)
+	}
+	if options.ZDepth != nil {
+		body.SetZDepth(*options.ZDepth)
+	}
+	return c.api.SetInitialState(ctx).Object3dConfigureRequest(*body).Execute()
+}
+
+// TimeRange: Return the 2D (3D) object subtree's keyframed time span.
+//
+// ctx: The request context.
+//
+// returns: Return the 2D (3D) object subtree's keyframed time span.
+func (c *object3dBase) TimeRange(ctx context.Context) (*osb.TimeRangeResult, *http.Response, error) {
+	body := osb.NewObject3dTimeRangeRequest(runtimeBindingValue[osb.Object3d](c.value))
+	return c.api.TimeRange(ctx).Object3dTimeRangeRequest(*body).Execute()
+}
+
+// WorldAnchorAt: Sample the 2D (3D) object's world anchor at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's world anchor at a time.
+func (c *object3dBase) WorldAnchorAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector3, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.WorldAnchorAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// WorldColorAt: Sample the 2D (3D) object's world color at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's world color at a time.
+func (c *object3dBase) WorldColorAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Color4, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.WorldColorAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// WorldOpacityAt: Sample the 2D (3D) object's world opacity at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's world opacity at a time.
+func (c *object3dBase) WorldOpacityAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.WorldOpacityAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// WorldPositionAt: Sample the 2D (3D) object's world position at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's world position at a time.
+func (c *object3dBase) WorldPositionAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector3, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.WorldPositionAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}
+
+// WorldRotationAt: Sample the 2D (3D) object's world rotation at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's world rotation at a time.
+func (c *object3dBase) WorldRotationAt(ctx context.Context, options osbClient.Object3dTimeOptions) (float64, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.WorldRotationAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// WorldScaleAt: Sample the 2D (3D) object's world scale at a time.
+//
+// ctx: The request context.
+// options: An active-state query for a 3D object.
+//
+// returns: Sample the 2D (3D) object's world scale at a time.
+func (c *object3dBase) WorldScaleAt(ctx context.Context, options osbClient.Object3dTimeOptions) (*osb.Vector3, *http.Response, error) {
+	body := osb.NewObject3dTimeRequest(runtimeBindingValue[osb.Object3d](c.value), options.Time)
+	value, resp, err := c.api.WorldScaleAt(ctx).Object3dTimeRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	result := value.GetValue()
+	return &result, resp, nil
+}

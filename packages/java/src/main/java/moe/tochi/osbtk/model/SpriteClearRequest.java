@@ -288,7 +288,7 @@ public class SpriteClearRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SpriteClearRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SpriteClearRequest.class) {
          return null; // this class only serializes 'SpriteClearRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

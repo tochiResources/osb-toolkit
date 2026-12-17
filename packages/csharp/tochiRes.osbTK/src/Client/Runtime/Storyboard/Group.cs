@@ -25,7 +25,7 @@ public abstract class Group : GroupBase, IDisposable
     /// <summary>
     /// Returns whether `value` is a `Group` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Group;
+    public static bool InstanceOf(object value) => value is GroupBase;
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
     protected override Sprite CreateSpriteClient(int layer, int sprite) => Sprite.CreateClient(ClientConfiguration, layer, sprite);

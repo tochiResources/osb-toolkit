@@ -105,6 +105,28 @@ pub struct SpriteInfo {
     pub trigger_count: usize,
 }
 
+/// A sprite's initial state and metadata for an animation sprite.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct AnimationInfo {
+    /// Shared sprite information.
+    #[serde(flatten)]
+    pub sprite: SpriteInfo,
+}
+
+/// A sprite's sampled state for an animation sprite.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+pub struct AnimationState {
+    /// Shared sprite state.
+    #[serde(flatten)]
+    pub sprite: SpriteState,
+    /// The active animation frame, when animated.
+    #[serde(default)]
+    pub animation_frame: Option<usize>,
+    /// The active animation frame texture path, when animated.
+    #[serde(default)]
+    pub animation_frame_texture_path: Option<String>,
+}
+
 /// A stable handle to a sprite in a runtime's storyboard.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct Handle {

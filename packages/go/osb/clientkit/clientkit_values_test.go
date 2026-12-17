@@ -216,60 +216,73 @@ func TestGoldenEasingAndTimeline(t *testing.T) {
 }
 
 func TestScene3dEmbedsScene2d(t *testing.T) {
-	client := newClient(t)
 	ctx := context.Background()
-	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
-	if err != nil {
-		t.Fatal(err)
-	}
-	defer sb.Close()
-
+	scene2dClient := osbClientRuntime.NewScene2d()
+	defer scene2dClient.Close()
 	origin := osb.OSBORIGIN_CENTRE
-	leaf, _, err := client.Scene2d.CreateSprite(ctx, osbClient.Sprite2dCreateOptions{
+	leaf, _, err := scene2dClient.CreateSprite(ctx, osbClient.Sprite2dCreateOptions{
 		TexturePath: "sb/2d.png",
 		Origin:      &origin,
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	_ = sb
-	subtree, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
-		Child: osb.Node2dAsNode2dChild(leaf),
-		Scene: osb.Scene2d{},
+	subtreeClient, _, err := scene2dClient.CreateNode(ctx, osbClient.Node2dCreateOptions{Name: stringPtr("root")})
+	if err != nil {
+		t.Fatal(err)
+	}
+	withLeaf, _, err := subtreeClient.AddChild(ctx, osbClient.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(node2dFromValue(t, leaf.Value())),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
+	subtree := osb.Scene2d{Root: node2dFromValue(t, withLeaf.Value())}
 
-	node, _, err := client.Scene3d.CreateSprite(ctx, osbClient.Sprite3dCreateOptions{
+	scene3dClient := osbClientRuntime.NewScene3d()
+	defer scene3dClient.Close()
+	nodeClient, _, err := scene3dClient.CreateSprite(ctx, osbClient.Sprite3dCreateOptions{
 		TexturePath: "sb/3d.png",
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	node3d := *node
-	node3d.Scene2d = *osb.NewNullableScene2d(subtree)
-	scene, _, err := client.Scene3d.AddChild(ctx, osbClient.Scene3dAddChildOptions{
+	node3d := *node3dFromValue(t, nodeClient.Value())
+	node3d.SetScene2d(subtree)
+	sceneRoot, _, err := scene3dClient.AddChild(ctx, osbClient.Object3dAddChildOptions{
 		Child: osb.Node3dAsNode3dChild(&node3d),
-		Scene: osb.Scene3d{Nodes: []osb.Node3d{}},
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, _, err := client.Scene3d.TimeRange(ctx, osbClient.Scene3dTimeRangeOptions{Scene: *scene}); err != nil {
+	sceneRootValue, ok := sceneRoot.Value().(*osb.Object3d)
+	if !ok {
+		t.Fatalf("scene3d root value: %T", sceneRoot.Value())
+	}
+	sceneModel := osb.Scene3d{Nodes: sceneRootValue.Children}
+	sceneWithValue := osbClientRuntime.NewScene3dWithValue(sceneModel)
+	defer sceneWithValue.Close()
+	if _, _, err := sceneWithValue.TimeRange(ctx); err != nil {
 		t.Fatal(err)
 	}
-	baked, _, err := client.Scene3d.Generate(ctx, osbClient.Scene3dGenerateOptions{
-		Input: osb.Scene3d{Nodes: scene.Nodes},
+	generator, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer generator.Close()
+	baked, _, err := generator.GenerateScene(ctx, osbClient.SceneGenerateOptions{
+		Scene: sceneValue(nil, &sceneModel),
 	})
 	if err != nil {
 		t.Fatal(err)
 	}
 	paths := map[string]bool{}
-	for _, sprite := range baked.Sprites {
-		paths[sprite.SpritePath] = true
+	for _, layer := range baked.Layers {
+		for _, sprite := range layer.Sprites {
+			paths[sprite.TexturePath] = true
+		}
 	}
 	if !paths["sb/3d.png"] || !paths["sb/2d.png"] {
-		t.Fatalf("baked sprites: %+v", baked.Sprites)
+		t.Fatalf("baked sprites: %+v", baked.Layers)
 	}
 }

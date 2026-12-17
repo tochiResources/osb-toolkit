@@ -8,7 +8,7 @@ from osbtk.models.image.image_options import ImageOptions
 from osbtk.models.api.image.image_process_request import ImageProcessRequest
 from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.client.options import ImageProcessOptions, PathOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

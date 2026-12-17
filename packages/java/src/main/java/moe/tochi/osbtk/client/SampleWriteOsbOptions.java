@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ExportSettings;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Write one sample to its `.osb` text line with writer settings.

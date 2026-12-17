@@ -4,7 +4,7 @@ import moe.tochi.osbtk.api.OrientationAPI;
 import moe.tochi.osbtk.model.LegacyAxis;
 import moe.tochi.osbtk.model.ResolvedSpriteOutput;
 import moe.tochi.osbtk.model.SpriteOrientation;
-import moe.tochi.osbtk.model.SpriteOrientationOneOf;
+import moe.tochi.osbtk.model.SpriteOrientationLegacy;
 import shared.Examples;
 
 /** Orientation library: resolving sprite orientation against a 3D camera context. */
@@ -15,8 +15,8 @@ public final class Orientation {
 
         SpriteOrientation orientation =
                 new SpriteOrientation(
-                        new SpriteOrientationOneOf()
-                                .mode(SpriteOrientationOneOf.ModeEnum.LEGACY)
+                        new SpriteOrientationLegacy()
+                                .mode(SpriteOrientationLegacy.ModeEnum.LEGACY)
                                 .axis(LegacyAxis.UNIT_X));
         ResolvedSpriteOutput resolved =
                 moe.tochi.osbtk.client.libraries.Orientation.resolve(Examples.cameraContext(), orientation);

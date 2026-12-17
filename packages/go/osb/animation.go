@@ -254,7 +254,7 @@ func (r AnimationAPIInfoRequest) HandleRequest(handleRequest HandleRequest) Anim
 	return r
 }
 
-func (r AnimationAPIInfoRequest) Execute() (*SpriteInfo, *http.Response, error) {
+func (r AnimationAPIInfoRequest) Execute() (*AnimationInfo, *http.Response, error) {
 	return r.ApiService.infoExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *AnimationService) Info(ctx context.Context) AnimationAPIInfoRequest {
 
 // Execute executes the request
 //
-//	@return SpriteInfo
-func (a *AnimationService) infoExecute(r AnimationAPIInfoRequest) (*SpriteInfo, *http.Response, error) {
+//	@return AnimationInfo
+func (a *AnimationService) infoExecute(r AnimationAPIInfoRequest) (*AnimationInfo, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SpriteInfo
+		localVarReturnValue *AnimationInfo
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AnimationService.Info")
@@ -428,6 +428,117 @@ func (a *AnimationService) loopDurationExecute(r AnimationAPILoopDurationRequest
 	}
 	// body params
 	localVarPostBody = r.handleRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
+type AnimationAPIStateAtRequest struct {
+	ctx               context.Context
+	ApiService        *AnimationService
+	spriteTimeRequest *SpriteTimeRequest
+}
+
+func (r AnimationAPIStateAtRequest) SpriteTimeRequest(spriteTimeRequest SpriteTimeRequest) AnimationAPIStateAtRequest {
+	r.spriteTimeRequest = &spriteTimeRequest
+	return r
+}
+
+func (r AnimationAPIStateAtRequest) Execute() (*AnimationState, *http.Response, error) {
+	return r.ApiService.stateAtExecute(r)
+}
+
+/*
+StateAt Sample the animation sprite's state at a time.
+
+Sample the animation sprite's state at a time.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return AnimationAPIStateAtRequest
+*/
+func (a *AnimationService) StateAt(ctx context.Context) AnimationAPIStateAtRequest {
+	return AnimationAPIStateAtRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return AnimationState
+func (a *AnimationService) stateAtExecute(r AnimationAPIStateAtRequest) (*AnimationState, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *AnimationState
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "AnimationService.StateAt")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Animation.stateAt"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.spriteTimeRequest == nil {
+		return localVarReturnValue, nil, reportError("spriteTimeRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.spriteTimeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

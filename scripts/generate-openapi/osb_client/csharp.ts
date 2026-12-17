@@ -9,6 +9,12 @@ import {
   osbClientResultInfo,
   clear,
   isBindingProperty,
+  isValueTag,
+  valueRequestBinding,
+  valueBindingKeys,
+  valueModelName,
+  runtimeValueTags,
+  ancestorsOf,
   operationSummary,
   optionFor,
   optionsDescription,
@@ -36,11 +42,14 @@ function csharpType(
   const types = Array.isArray(inner.type)
     ? inner.type.filter((type: string) => type !== 'null')
     : [inner.type];
+  const nullable =
+    (Array.isArray(inner.type) && inner.type.includes('null')) ||
+    Boolean(property.property.oneOf?.some((part: any) => part.type === 'null'));
   if (inner.$ref) {
     const name = refName(inner)!;
     const type = qualified ? `Model.${name}` : name;
     const isEnum = Array.isArray(contract.schemas[name]?.enum);
-    return isEnum && !property.required ? `${type}?` : type;
+    return isEnum && nullable ? `${type}?` : type;
   }
   if (types.includes('array')) {
     const item = csharpType(
@@ -50,13 +59,20 @@ function csharpType(
     );
     return `List<${item}>`;
   }
+  if (inner.additionalProperties) {
+    return `Dictionary<string, ${csharpType(
+      { name: property.name, property: inner.additionalProperties ?? {}, required: true },
+      contract,
+      qualified
+    )}>`;
+  }
   switch (types[0]) {
     case 'integer':
-      return property.required ? 'int' : 'int?';
+      return nullable ? 'int?' : 'int';
     case 'number':
-      return property.required ? 'double' : 'double?';
+      return nullable ? 'double?' : 'double';
     case 'boolean':
-      return property.required ? 'bool' : 'bool?';
+      return nullable ? 'bool?' : 'bool';
     case 'string':
       return 'string';
     case 'object':
@@ -187,10 +203,28 @@ public sealed class GeneratorOptions : GeneratorContextOptions
   writeFileSync(join(dir, 'Options.cs'), text, 'utf8');
 }
 
-function csharpRequest(tag: string, source: string, contract: Contract): string {
+function csharpRequest(
+  tag: string,
+  source: string,
+  contract: Contract,
+  valueExpr?: string
+): string {
   if (!requestModelGenerated(contract, source)) return 'new { }';
   const spriteBound = tag === 'Sprite' || tag === 'Animation';
+  const binding = isValueTag(tag) ? valueRequestBinding(tag, source, contract) : undefined;
+  const bindingKeys = valueBindingKeys(source, contract);
   const properties = allRequestProperties(source, contract).map(property => {
+    if (bindingKeys.has(property.name)) {
+      if (property.name !== binding) return 'null';
+      const type = csharpType(
+        { name: property.name, property: property.property, required: property.required },
+        contract,
+        true
+      );
+      return valueExpr === 'this.RawValue'
+        ? `BindModel<${type}>(this.RawValue)`
+        : `(${type})(object)${valueExpr ?? 'null'}`;
+    }
     if (isBindingProperty(property.name, property.property)) {
       if (property.name === 'layerHandle')
         return tag === 'Layer' || tag === 'Group' ? 'this.handle' : 'null';
@@ -395,6 +429,19 @@ const csharpGeneratorGetterNames = new Set([
   'getCamera',
   'getCamera2d',
   'getCamera3d',
+  'getObject2d',
+  'getObject3d',
+  'getSprite2d',
+  'getSprite3d',
+  'getLine2d',
+  'getLine3d',
+  'getTriangle2d',
+  'getTriangle3d',
+  'getMesh2d',
+  'getMesh3d',
+  'getAnimation2d',
+  'getAnimation3d',
+  'getControlPoint',
 ]);
 
 function csharpGeneratorGetterMethod(
@@ -455,6 +502,7 @@ ${resultBody}
     ].join('\n\n');
   }
   const noun = op.name.slice(3);
+  const info = osbClientResultInfo(tag, op);
   const lookup = (
     paramName: string,
     paramType: string,
@@ -469,12 +517,20 @@ ${resultBody}
         return CreateGroupClient(handle.Layer);
     }`;
     }
+    if (info.kind === 'valueClient') {
+      return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) => (${result})CreateValueClient("${info.raw}", ${call});`;
+    }
+    if (info.kind === 'sceneCameraClient') {
+      return `${docs([{ name: paramName, description: docText }])}    public object ${method}(${paramType} ${paramName}) { var value = ${call}; return value.Camera2d is not null ? CreateValueClient("Camera2d", value.Camera2d) : CreateValueClient("Camera3d", (object)value.Camera3d ?? value); }`;
+    }
     return `${docs([{ name: paramName, description: docText }])}    public ${result} ${method}(${paramType} ${paramName}) => ${call};`;
   };
   return [
     ...(op.name === 'getWorld'
       ? [
-          `${docs([])}    public ${result} ${method}() => api.${method}(new Model.GeneratorObjectRequest { });`,
+          info.kind === 'valueClient'
+            ? `${docs([])}    public ${result} ${method}() => (${result})CreateValueClient("${info.raw}", api.${method}(new Model.GeneratorObjectRequest { }));`
+            : `${docs([])}    public ${result} ${method}() => api.${method}(new Model.GeneratorObjectRequest { });`,
         ]
       : []),
     lookup('Index', 'int', 'Index', `The ${noun} index to look up.`),
@@ -509,6 +565,18 @@ function csharpConstants(constants: TagConstant[]): string {
     .join('\n\n');
 }
 
+/** A default wire model expression for a runtime value client constructor. */
+function csharpDefaultValueModel(tag: string): string {
+  const model = valueModelName(tag);
+  if (tag === 'Scene3d') {
+    return 'new Model.Scene3d(nodes: new global::System.Collections.Generic.List<Model.Node3d>())';
+  }
+  if (tag === 'Beatmap') {
+    return 'new Model.Beatmap(artist: string.Empty, audioFilename: string.Empty, bookmarks: new global::System.Collections.Generic.List<double>(), breaks: new global::System.Collections.Generic.List<Model.BeatmapBreak>(), comboColors: new global::System.Collections.Generic.List<Model.Color4>(), creator: string.Empty, hitObjects: new global::System.Collections.Generic.List<Model.HitObject>(), timingPoints: new global::System.Collections.Generic.List<Model.ControlPoint>(), title: string.Empty, varVersion: string.Empty)';
+  }
+  return `new Model.${model}()`;
+}
+
 function emitCSharp(contract: Contract): void {
   const dir = join(targets.csharp, '..', 'Client');
   clear(dir);
@@ -522,7 +590,7 @@ function emitCSharp(contract: Contract): void {
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
-    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const operations = ownOperations(contract, tag);
     const parent = parentOf(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
     const isLayer = tag === 'Layer' || tag === 'Group';
@@ -561,8 +629,26 @@ function emitCSharp(contract: Contract): void {
       if (info.kind === 'sample') addClientRef('Sample');
       if (info.kind === 'layerObject' || info.kind === 'layerClient') addClientRef('Layer');
       if (info.kind === 'groupObject' || info.kind === 'groupClient') addClientRef('Group');
+      if (info.kind === 'valueClient' && info.raw) addClientRef(info.raw);
     }
     const clientType = (name: string) => `${name}Runtime`;
+    const valueTagEarly = isValueTag(tag);
+    const valueResultTags = new Set<string>();
+    if (valueTagEarly) valueResultTags.add(tag);
+    if (tag === 'Generator') for (const name of runtimeValueTags) valueResultTags.add(name);
+    for (const owner of [tag, ...ancestorsOf(tag)]) {
+      for (const ownerOp of contract.operations.get(owner) ?? []) {
+        const ownerInfo = osbClientResultInfo(owner, ownerOp);
+        if (ownerInfo.kind === 'valueClient' && ownerInfo.raw) valueResultTags.add(ownerInfo.raw);
+        if (ownerInfo.kind === 'sceneCameraClient') {
+          valueResultTags.add('Camera2d');
+          valueResultTags.add('Camera3d');
+        }
+      }
+    }
+    const valueApi = valueTagEarly
+      ? `(new ${tag}API(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration))`
+      : apiField;
 
     // ---------------------------------------------------------------------
     // Abstract generated base/subset class (not part of the public barrels).
@@ -580,30 +666,44 @@ function emitCSharp(contract: Contract): void {
           call = csharpRequest(tag, op.body, contract);
         } else if (option) {
           args = hasOptions ? `${option.name} options` : '';
-          call = csharpRequest(tag, option.source, contract);
+          call = csharpRequest(
+            tag,
+            option.source,
+            contract,
+            valueTagEarly ? 'this.RawValue' : undefined
+          );
         } else if (bound && op.body === 'HandleRequest') {
           call = csharpRequest(tag, 'HandleRequest', contract);
         }
         const result = csharpResult(tag, op.name, op, clientType);
         const method = pascal(op.name);
-        const apiMethod = op.name === 'new' ? 'CallNew' : method;
+        const apiMethod =
+          op.name === 'new' ? 'CallNew' : op.name === 'parameter' ? 'CallParameter' : method;
         const info = osbClientResultInfo(tag, op);
         const selfType = clientType(tag);
+        const hidesParent =
+          isRuntime &&
+          parent &&
+          ancestorsOf(tag).some(ancestor =>
+            (contract.operations.get(ancestor) ?? []).some(
+              ancestorOp => ancestorOp.name === op.name && ancestorOp.body === op.body
+            )
+          );
         let text: string;
         if (isLayer && op.name === 'createSprite') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateSpriteClient(handle.Layer, handle.Sprite);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSpriteClient(handle.Layer, handle.Sprite);\n    }`;
         } else if (isLayer && op.name === 'createAnimation') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateAnimationClient(handle.Layer, handle.Sprite);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateAnimationClient(handle.Layer, handle.Sprite);\n    }`;
         } else if (isLayer && op.name === 'createSample') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
         } else if (isSample && op.name === 'create') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
         } else if (isLayer && op.name === 'createGroup') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
         } else if (tag === 'Generator' && info.kind === 'groupClient') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
         } else if (tag === 'Generator' && info.kind === 'audioClient') {
-          text = `    public ${result} ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return CreateAudioClient();\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        ${valueApi}.${apiMethod}(${call});\n        return CreateAudioClient();\n    }`;
         } else if (
           tag === 'Generator' &&
           (info.kind === 'layerClient' || info.kind === 'spriteClient')
@@ -612,22 +712,29 @@ function emitCSharp(contract: Contract): void {
             info.kind === 'layerClient'
               ? 'return CreateLayerClient(handle.Layer);'
               : 'return CreateSpriteClient(handle.Layer, handle.Sprite);';
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        ${value}\n    }`;
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        ${value}\n    }`;
         } else if (info.kind === 'void' && isSprite) {
-          text = `    public ${selfType} ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this is ${selfType} self ? self : ${selfType}.CreateClient(ClientConfiguration, layer, sprite);\n    }`;
+          text = `    public ${selfType} ${method}(${args})\n    {\n        ${valueApi}.${apiMethod}(${call});\n        return this is ${selfType} self ? self : ${selfType}.CreateClient(ClientConfiguration, layer, sprite);\n    }`;
         } else if (info.kind === 'void' && isLayer) {
-          text = `    public ${selfType} ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return (${selfType})this;\n    }`;
+          text = `    public ${selfType} ${method}(${args})\n    {\n        ${valueApi}.${apiMethod}(${call});\n        return (${selfType})this;\n    }`;
         } else if (info.kind === 'void') {
-          text = `    public void ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n    }`;
+          text = `    public void ${method}(${args})\n    {\n        ${valueApi}.${apiMethod}(${call});\n    }`;
+        } else if (info.kind === 'valueClient') {
+          text = `    public ${result} ${method}(${args}) => (${result})CreateValueClient("${info.raw}", ${valueApi}.${apiMethod}(${call}));`;
+        } else if (info.kind === 'sceneCameraClient') {
+          text = `    public object ${method}(${args}) { var value = ${valueApi}.${apiMethod}(${call}); return value.Camera2d is not null ? CreateValueClient("Camera2d", value.Camera2d) : CreateValueClient("Camera3d", (object)value.Camera3d ?? value); }`;
         } else {
           const hide = tag === 'Animation' && op.name === 'info' ? 'new ' : '';
           const virtual = tag === 'Generator' && op.name === 'generate' ? 'virtual ' : '';
           const access = info.property
             ? `.${info.property === 'version' ? 'VarVersion' : pascal(info.property)}`
             : '';
-          text = `    public ${hide}${virtual}${result} ${method}(${args}) => ${apiField}.${apiMethod}(${call})${access};`;
+          text = `    public ${hide}${virtual}${result} ${method}(${args}) => ${valueApi}.${apiMethod}(${call})${access};`;
         }
-        const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
+        const overload =
+          op.name !== 'configure' && option && option.properties.length > 0
+            ? orderedProperties(option)
+            : [];
         const overloadResult =
           result === 'void' && isSprite
             ? selfType
@@ -679,7 +786,8 @@ function emitCSharp(contract: Contract): void {
               ? [{ name: 'options', description: optionsDescription(option!) }]
               : [];
         const doc = xmlMethodDoc(tag, op, option, docParams, result !== 'void');
-        return [...overloads, `${doc}${text}`].join('\n\n');
+        const rendered = [...overloads, `${doc}${text}`].join('\n\n');
+        return hidesParent ? rendered.replace(/^(    )public /gm, '$1public new ') : rendered;
       })
       .join('\n\n');
     const baseMethodsText = isRuntime
@@ -692,6 +800,9 @@ function emitCSharp(contract: Contract): void {
     const constantsText = csharpConstants(tagConstants(contract, tag));
     const hide = parent ? 'new ' : '';
     const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static ${hide}Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${apiTag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${hide}${apiTag}API Api =>\n        new ${apiTag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);${constantsText ? `\n\n${constantsText}` : ''}`;
+    const valueTag = valueTagEarly;
+    const valueModel = valueModelName(tag);
+    const defaultValueModel = valueTag ? csharpDefaultValueModel(tag) : '';
     const baseMember = isLayer
       ? `    private readonly ${tag}API api;\n    private readonly int handle;\n\n${baseCtorDoc}    protected ${tag}(Configuration configuration, ${tag}API api, int handle)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.handle = handle;\n    }`
       : isAnimation
@@ -700,7 +811,9 @@ function emitCSharp(contract: Contract): void {
           ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${baseCtorDoc}    protected Sample(Configuration configuration, SampleAPI api, int layer, int sample)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
           : bound
             ? `    private readonly ${tag}API api;\n    /// <summary>\n    /// The bound layer handle.\n    /// </summary>\n    protected readonly int layer;\n    /// <summary>\n    /// The bound sprite handle.\n    /// </summary>\n    protected readonly int sprite;\n\n${baseCtorDoc}    protected ${tag}(Configuration configuration, ${tag}API api, int layer, int sprite)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-            : `    private readonly ${tag}API api;\n\n${baseCtorDoc}    protected ${className}(Configuration configuration, ${tag}API api)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n    }`;
+            : valueTag
+              ? `    private readonly ${tag}API api;${parent ? '' : `\n    /// <summary>The bound runtime value model.</summary>\n    protected object RawValue { get; set; }`}\n\n${baseCtorDoc}    protected ${className}(Configuration configuration, ${tag}API api, object value = null)${parent ? ' : base(configuration, null, value)' : ''}\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        RawValue = value ?? ${defaultValueModel};\n    }`
+              : `    private readonly ${tag}API api;\n\n${baseCtorDoc}    protected ${className}(Configuration configuration, ${tag}API api)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n    }`;
     const baseAccessors = isAnimation
       ? ''
       : isLayer
@@ -730,21 +843,36 @@ function emitCSharp(contract: Contract): void {
         '    /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>\n    protected abstract SampleRuntime CreateSampleClient(int layer, int sample);'
       );
     }
+    if (tag === 'Generator' || (valueTag && !parent)) {
+      baseHooks.push(
+        '    /// <summary>Wraps a runtime value factory result as its public client.</summary>\n    protected virtual object CreateValueClient(string tag, object value) => value;'
+      );
+    }
+    if (valueTag && !parent) {
+      baseHooks.push(
+        '    /// <summary>Coerces the bound value model to a generated request property model.</summary>\n    protected static T BindModel<T>(object value)\n    {\n        if (value is T model)\n        {\n            return model;\n        }\n        return global::Newtonsoft.Json.JsonConvert.DeserializeObject<T>(\n            global::Newtonsoft.Json.JsonConvert.SerializeObject(value),\n            new global::Newtonsoft.Json.JsonSerializerSettings\n            {\n                NullValueHandling = global::Newtonsoft.Json.NullValueHandling.Ignore,\n            });\n    }'
+      );
+    }
     const baseAliases = [...baseClientRefs]
       .sort()
       .map(
         name =>
           `using ${name}Runtime = global::tochiRes.osbTK.Client.${pascal(tagSection(name, runtimeBound.has(name)))}.${name};`
       );
-    const baseInheritance = isAnimation ? ' : Sprite' : ' : IDisposable';
-    const lifecycleBlock = isAnimation
-      ? ''
-      : `\n    private IDisposable _clientLifetime;\n\n    /// <summary>\n    /// The client configuration used to construct child clients.\n    /// </summary>\n    protected Configuration ClientConfiguration { get; set; }\n\n    /// <summary>\n    /// Whether <see cref=\"Dispose\"/> has released this client's native bridge.\n    /// </summary>\n    public bool IsDisposed { get; private set; }\n\n    /// <summary>\n    /// Registers the bridge session owned by this client.\n    /// </summary>\n    protected void InitializeClient(Configuration configuration, IDisposable lifetime)\n    {\n        ClientConfiguration = configuration;\n        _clientLifetime = lifetime;\n    }\n\n    /// <summary>\n    /// Releases the client's native bridge.\n    /// </summary>\n    public virtual void Dispose()\n    {\n        if (IsDisposed)\n        {\n            return;\n        }\n        IsDisposed = true;\n        _clientLifetime?.Dispose();\n        _clientLifetime = null!;\n        GC.SuppressFinalize(this);\n    }`;
+    const baseInheritance = isAnimation
+      ? ' : Sprite'
+      : valueTag && parent
+        ? ` : ${parent}`
+        : ' : IDisposable';
+    const lifecycleBlock =
+      isAnimation || (valueTag && parent)
+        ? ''
+        : `\n    private IDisposable _clientLifetime;\n\n    /// <summary>\n    /// The client configuration used to construct child clients.\n    /// </summary>\n    protected Configuration ClientConfiguration { get; set; }\n\n    /// <summary>\n    /// Whether <see cref=\"Dispose\"/> has released this client's native bridge.\n    /// </summary>\n    public bool IsDisposed { get; private set; }\n\n    /// <summary>\n    /// Registers the bridge session owned by this client.\n    /// </summary>\n    protected void InitializeClient(Configuration configuration, IDisposable lifetime)\n    {\n        ClientConfiguration = configuration;\n        _clientLifetime = lifetime;\n    }\n\n    /// <summary>\n    /// Releases the client's native bridge.\n    /// </summary>\n    public virtual void Dispose()\n    {\n        if (IsDisposed)\n        {\n            return;\n        }\n        IsDisposed = true;\n        _clientLifetime?.Dispose();\n        _clientLifetime = null!;\n        GC.SuppressFinalize(this);\n    }`;
     let baseText: string;
     if (!isRuntime) {
       baseText = `#nullable disable\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The abstract stateless OsbClient \`${className}\` base client.`, '')}public abstract class ${className}${parent ? ` : ${parent}` : ''}\n{\n${statelessBaseMember}\n\n${baseMethodsText}\n}\n`;
     } else {
-      baseText = `#nullable disable\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The abstract OsbClient \`${className}\` base client.`, '')}public abstract class ${className}${baseInheritance}\n{\n${baseMember}${lifecycleBlock}${baseAccessors}\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodsText}\n}\n`;
+      baseText = `#nullable disable\n#pragma warning disable CS0108, CS0109, CS0114\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The abstract OsbClient \`${className}\` base client.`, '')}public abstract class ${className}${baseInheritance}\n{\n${baseMember}${lifecycleBlock}${baseAccessors}\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodsText}\n}\n`;
     }
     writeFileSync(join(baseOutDir, `${className}.cs`), baseText, 'utf8');
 
@@ -813,7 +941,9 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
             ? 'Configuration configuration, SpriteAPI api, ClientLease lease, int layer, int sprite'
             : isSample
               ? 'Configuration configuration, SampleAPI api, ClientLease lease, int layer, int sample'
-              : `Configuration configuration, ${tag}API api, ClientLease lease`;
+              : valueTag
+                ? `Configuration configuration, ${tag}API api, ClientLease lease, object value = null`
+                : `Configuration configuration, ${tag}API api, ClientLease lease`;
       const baseArgs = isLayer
         ? 'configuration, api, handle'
         : isAnimation
@@ -822,22 +952,67 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
             ? 'configuration, api, layer, sprite'
             : isSample
               ? 'configuration, api, layer, sample'
-              : 'configuration, api';
+              : valueTag
+                ? 'configuration, api, value'
+                : 'configuration, api';
       const factoryParams = isLayer
         ? 'Configuration configuration, int handle'
         : isAnimation || isSprite
           ? 'Configuration configuration, int layer, int sprite'
           : isSample
             ? 'Configuration configuration, int layer, int sample'
-            : 'Configuration configuration = null';
+            : valueTag
+              ? 'Configuration configuration = null, object value = null'
+              : 'Configuration configuration = null';
       const extraCall = isLayer
         ? ', handle'
         : isAnimation || isSprite
           ? ', layer, sprite'
           : isSample
             ? ', layer, sample'
-            : '';
-      publicCtor = `    private ${className}(${parameters})
+            : valueTag
+              ? ', value'
+              : '';
+      const valuePublicCtor = valueTag
+        ? `    /// <summary>Creates a new \`${className}\` client with the default runtime configuration. Remember to dispose it after use when initialized explicitly.</summary>
+    public ${className}()
+        : this(new GeneratorOptions())
+    {
+    }
+
+    /// <summary>Creates a new \`${className}\` client using the given generator options. Remember to dispose it after use when initialized explicitly.</summary>
+    public ${className}(GeneratorOptions options)
+        : this(ClientSessions.Runtime(
+            (options ?? throw new ArgumentNullException(nameof(options))).Configuration,
+            options.Width ?? 640,
+            options.Height ?? 480,
+            options.Filesystem))
+    {
+    }
+
+    /// <summary>Creates a new \`${className}\` client bound to the given value model. Remember to dispose it after use when initialized explicitly.</summary>
+    public ${className}(Model.${valueModelName(tag)} value, GeneratorOptions options = null)
+        : this(value, ClientSessions.Runtime(
+            (options ?? new GeneratorOptions()).Configuration,
+            (options ?? new GeneratorOptions()).Width ?? 640,
+            (options ?? new GeneratorOptions()).Height ?? 480,
+            (options ?? new GeneratorOptions()).Filesystem))
+    {
+    }
+
+    private ${className}(object value, ClientLease lease)
+        : this(lease.Configuration, new ${tag}API(lease.Transport, lease.Transport, lease.Configuration), lease, value)
+    {
+    }
+
+    private ${className}(ClientLease lease)
+        : this(lease.Configuration, new ${tag}API(lease.Transport, lease.Transport, lease.Configuration), lease)
+    {
+    }
+
+`
+        : '';
+      publicCtor = `${valuePublicCtor}    private ${className}(${parameters})
         : base(${baseArgs})
     {
         InitializeClient(lease.Configuration, lease);
@@ -866,13 +1041,30 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
         '    /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>\n    protected override Sample CreateSampleClient(int layer, int sample) => Sample.CreateClient(ClientConfiguration, layer, sample);'
       );
     }
+    if (tag === 'Generator' || valueTag) {
+      const cases = [...valueResultTags]
+        .sort()
+        .map(resultTag => {
+          const target =
+            resultTag === tag
+              ? className
+              : `global::tochiRes.osbTK.Client.${pascal(tagSection(resultTag, runtimeBound.has(resultTag)))}.${resultTag}`;
+          return `            case "${resultTag}":\n                return ${target}.CreateClient(ClientConfiguration, value);`;
+        })
+        .join('\n');
+      publicHooks.push(
+        `    /// <summary>Wraps a runtime value factory result as its public client.</summary>\n    protected override object CreateValueClient(string tag, object value)\n    {\n        switch (tag)\n        {\n${cases}\n            default:\n                throw new ArgumentException($"Unknown runtime value client: {tag}", nameof(tag));\n        }\n    }`
+      );
+    }
     const implCtorArgs = isLayer
       ? 'ClientLease lease, int handle'
       : isAnimation || isSprite || isSample
         ? isSample
           ? 'ClientLease lease, int layer, int sample'
           : 'ClientLease lease, int layer, int sprite'
-        : 'ClientLease lease';
+        : valueTag
+          ? 'ClientLease lease, object value = null'
+          : 'ClientLease lease';
     const implBaseArgs = isLayer
       ? `lease.Configuration, ${apiCtor(`${tag}API`).replace('lease.', 'lease.')}, lease, handle`
       : isAnimation
@@ -881,7 +1073,9 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
           ? `lease.Configuration, ${apiCtor('SpriteAPI')}, lease, layer, sprite`
           : isSample
             ? `lease.Configuration, ${apiCtor('SampleAPI')}, lease, layer, sample`
-            : `lease.Configuration, ${apiCtor(`${tag}API`)}, lease`;
+            : valueTag
+              ? `lease.Configuration, ${apiCtor(`${tag}API`)}, lease, value`
+              : `lease.Configuration, ${apiCtor(`${tag}API`)}, lease`;
     const implType =
       tag === 'Generator'
         ? ''
@@ -889,7 +1083,9 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
     const classDoc =
       tag === 'Generator'
         ? `The OsbClient \`Generator\` client. This is the only runtime client initialized explicitly. Remember to call \`Dispose()\` after use to release its native runtime.`
-        : `The abstract OsbClient \`${className}\` client. Obtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`;
+        : valueTag
+          ? `The OsbClient \`${className}\` runtime value client. Initialize it directly or obtain it from the \`Generator\` factories; remember to call \`Dispose()\` after use when initialized explicitly.`
+          : `The abstract OsbClient \`${className}\` client. Obtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`;
     publicText = `#nullable disable
 using System;
 using tochiRes.osbTK.Api;
@@ -900,11 +1096,11 @@ using ${className}Base = global::tochiRes.osbTK.Client.Base.${pascal(section)}.$
 
 namespace tochiRes.osbTK.Client.${pascal(section)};
 
-${xml(classDoc, '')}public abstract class ${className} : ${className}Base, IDisposable
+${xml(classDoc, '')}public ${valueTag ? '' : 'abstract '}class ${className} : ${className}Base, IDisposable
 {
-${publicCtor}
+${valueTag ? '    /// <summary>The bound runtime value model.</summary>\n    public object Value => RawValue;\n\n' : ''}${publicCtor}
 
-${xml(`Returns whether \`value\` is a \`${className}\` instance.`, '    ')}    public static bool InstanceOf(object value) => value is ${isSprite ? 'SpriteBase' : className};
+${xml(`Returns whether \`value\` is a \`${className}\` instance.`, '    ')}    public static bool InstanceOf(object value) => value is ${className}Base;
 
 ${publicHooks.join('\n\n')}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : tag === 'Animation' ? `\n\n${csharpSpriteExtras('Animation')}` : tag === 'Group' ? `\n\n${csharpGroupExtras()}` : ''}${implType}
 }
@@ -962,6 +1158,10 @@ function csharpResult(
       return `Model.${info.raw}`;
     case 'modelArray':
       return `List<Model.${info.raw}>`;
+    case 'valueClient':
+      return clientType(info.raw ?? tag);
+    case 'sceneCameraClient':
+      return 'object';
     case 'layer':
       return 'int';
     default:

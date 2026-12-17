@@ -4,6 +4,7 @@ import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import java.util.List;
+import java.util.Map;
 
 /**
  * Repeat a keyframe channel several times, optionally ping-ponging copies.

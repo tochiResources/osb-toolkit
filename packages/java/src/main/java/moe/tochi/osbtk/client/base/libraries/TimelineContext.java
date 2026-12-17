@@ -27,6 +27,7 @@ import moe.tochi.osbtk.client.TimelineContextSelectDifficultyOptions;
 import moe.tochi.osbtk.client.TimelineContextSelectMapsetOptions;
 import moe.tochi.osbtk.client.TimelineContextTimeOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `TimelineContext` base client.

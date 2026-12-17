@@ -50,6 +50,10 @@ type ClientAPI struct {
 
 	AnimationAPI *AnimationService
 
+	Animation2dAPI *Animation2dService
+
+	Animation3dAPI *Animation3dService
+
 	AudioAPI *AudioService
 
 	BeatmapAPI *BeatmapService
@@ -64,13 +68,13 @@ type ClientAPI struct {
 
 	ControlPointAPI *ControlPointService
 
-	CoreAPI *CoreService
-
 	CurveAPI *CurveService
 
 	DiagnosticsAPI *DiagnosticsService
 
 	EasingAPI *EasingService
+
+	EngineAPI *EngineService
 
 	GeneratorAPI *GeneratorService
 
@@ -130,6 +134,10 @@ type ClientAPI struct {
 
 	SpriteAPI *SpriteService
 
+	Sprite2dAPI *Sprite2dService
+
+	Sprite3dAPI *Sprite3dService
+
 	StoryboardFieldAPI *StoryboardFieldService
 
 	SubdivisionAPI *SubdivisionService
@@ -164,6 +172,8 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 
 	// API Services
 	c.AnimationAPI = (*AnimationService)(&c.common)
+	c.Animation2dAPI = (*Animation2dService)(&c.common)
+	c.Animation3dAPI = (*Animation3dService)(&c.common)
 	c.AudioAPI = (*AudioService)(&c.common)
 	c.BeatmapAPI = (*BeatmapService)(&c.common)
 	c.Camera2dAPI = (*Camera2dService)(&c.common)
@@ -171,10 +181,10 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.ColorAPI = (*ColorService)(&c.common)
 	c.CommandAPI = (*CommandService)(&c.common)
 	c.ControlPointAPI = (*ControlPointService)(&c.common)
-	c.CoreAPI = (*CoreService)(&c.common)
 	c.CurveAPI = (*CurveService)(&c.common)
 	c.DiagnosticsAPI = (*DiagnosticsService)(&c.common)
 	c.EasingAPI = (*EasingService)(&c.common)
+	c.EngineAPI = (*EngineService)(&c.common)
 	c.GeneratorAPI = (*GeneratorService)(&c.common)
 	c.GroupAPI = (*GroupService)(&c.common)
 	c.HelpersAPI = (*HelpersService)(&c.common)
@@ -204,6 +214,8 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.Scene2dAPI = (*Scene2dService)(&c.common)
 	c.Scene3dAPI = (*Scene3dService)(&c.common)
 	c.SpriteAPI = (*SpriteService)(&c.common)
+	c.Sprite2dAPI = (*Sprite2dService)(&c.common)
+	c.Sprite3dAPI = (*Sprite3dService)(&c.common)
 	c.StoryboardFieldAPI = (*StoryboardFieldService)(&c.common)
 	c.SubdivisionAPI = (*SubdivisionService)(&c.common)
 	c.TextAPI = (*TextService)(&c.common)

@@ -11,6 +11,7 @@ import moe.tochi.osbtk.model.ResolvedSpriteOutput;
 import moe.tochi.osbtk.model.SpriteOrientation;
 import moe.tochi.osbtk.client.OrientationResolveOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `Orientation` base client.

@@ -171,7 +171,7 @@ public class MathColorToRgba8Request {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathColorToRgba8Request.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathColorToRgba8Request.class) {
          return null; // this class only serializes 'MathColorToRgba8Request' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

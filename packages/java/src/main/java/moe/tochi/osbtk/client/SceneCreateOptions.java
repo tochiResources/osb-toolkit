@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import java.util.List;
+import java.util.Map;
 
 /**
  * A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.

@@ -235,7 +235,7 @@ public class TimelineReverseRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!TimelineReverseRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != TimelineReverseRequest.class) {
          return null; // this class only serializes 'TimelineReverseRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

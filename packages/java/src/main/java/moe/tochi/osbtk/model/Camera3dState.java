@@ -21,7 +21,11 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Matrix4;
+import moe.tochi.osbtk.model.SorterType;
+import moe.tochi.osbtk.model.Vector3;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,98 +52,179 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The sampled camera values needed by the orientation/subdivision algorithms.
+ * Sampled state of a 3D camera.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
-public class Camera3dState {
+public class Camera3dState extends Node3dState {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
   public static final String SERIALIZED_NAME_ASPECT_RATIO = "aspectRatio";
   @SerializedName(SERIALIZED_NAME_ASPECT_RATIO)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double aspectRatio;
 
   public static final String SERIALIZED_NAME_DOF_FOCUS = "dofFocus";
   @SerializedName(SERIALIZED_NAME_DOF_FOCUS)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double dofFocus;
 
   public static final String SERIALIZED_NAME_DOF_MAX_BLUR = "dofMaxBlur";
   @SerializedName(SERIALIZED_NAME_DOF_MAX_BLUR)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double dofMaxBlur;
 
   public static final String SERIALIZED_NAME_DOF_RANGE = "dofRange";
   @SerializedName(SERIALIZED_NAME_DOF_RANGE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double dofRange;
 
   public static final String SERIALIZED_NAME_FAR_CLIP = "farClip";
   @SerializedName(SERIALIZED_NAME_FAR_CLIP)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double farClip;
 
   public static final String SERIALIZED_NAME_FAR_FADE = "farFade";
   @SerializedName(SERIALIZED_NAME_FAR_FADE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double farFade;
 
   public static final String SERIALIZED_NAME_FOCUS_DISTANCE = "focusDistance";
   @SerializedName(SERIALIZED_NAME_FOCUS_DISTANCE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double focusDistance;
 
   public static final String SERIALIZED_NAME_NEAR_CLIP = "nearClip";
   @SerializedName(SERIALIZED_NAME_NEAR_CLIP)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double nearClip;
 
   public static final String SERIALIZED_NAME_NEAR_FADE = "nearFade";
   @SerializedName(SERIALIZED_NAME_NEAR_FADE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double nearFade;
 
   public static final String SERIALIZED_NAME_RESOLUTION_SCALE = "resolutionScale";
   @SerializedName(SERIALIZED_NAME_RESOLUTION_SCALE)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Double resolutionScale;
 
   public static final String SERIALIZED_NAME_VIEW_PROJECTION = "viewProjection";
   @SerializedName(SERIALIZED_NAME_VIEW_PROJECTION)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private Matrix4 viewProjection;
 
   public Camera3dState() {
   }
 
-  /**
-   * Creates a new {@code Camera3dState} with its required fields populated.
-   *
-   * @param aspectRatio the aspectRatio value
-   * @param dofFocus the dofFocus value
-   * @param dofMaxBlur the dofMaxBlur value
-   * @param dofRange the dofRange value
-   * @param farClip the farClip value
-   * @param farFade the farFade value
-   * @param focusDistance the focusDistance value
-   * @param nearClip the nearClip value
-   * @param nearFade the nearFade value
-   * @param resolutionScale the resolutionScale value
-   * @param viewProjection the viewProjection value
-   */
-  public Camera3dState(Double aspectRatio, Double dofFocus, Double dofMaxBlur, Double dofRange, Double farClip, Double farFade, Double focusDistance, Double nearClip, Double nearFade, Double resolutionScale, Matrix4 viewProjection) {
-    this.aspectRatio = java.util.Objects.requireNonNull(aspectRatio, "aspectRatio");
-    this.dofFocus = java.util.Objects.requireNonNull(dofFocus, "dofFocus");
-    this.dofMaxBlur = java.util.Objects.requireNonNull(dofMaxBlur, "dofMaxBlur");
-    this.dofRange = java.util.Objects.requireNonNull(dofRange, "dofRange");
-    this.farClip = java.util.Objects.requireNonNull(farClip, "farClip");
-    this.farFade = java.util.Objects.requireNonNull(farFade, "farFade");
-    this.focusDistance = java.util.Objects.requireNonNull(focusDistance, "focusDistance");
-    this.nearClip = java.util.Objects.requireNonNull(nearClip, "nearClip");
-    this.nearFade = java.util.Objects.requireNonNull(nearFade, "nearFade");
-    this.resolutionScale = java.util.Objects.requireNonNull(resolutionScale, "resolutionScale");
-    this.viewProjection = java.util.Objects.requireNonNull(viewProjection, "viewProjection");
-  }
 
-  public Camera3dState aspectRatio(@javax.annotation.Nonnull Double aspectRatio) {
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  public Camera3dState aspectRatio(@javax.annotation.Nullable Double aspectRatio) {
     this.aspectRatio = aspectRatio;
     return this;
   }
@@ -148,17 +233,17 @@ public class Camera3dState {
    * The camera aspect ratio.
    * @return aspectRatio
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getAspectRatio() {
     return aspectRatio;
   }
 
-  public void setAspectRatio(@javax.annotation.Nonnull Double aspectRatio) {
+  public void setAspectRatio(@javax.annotation.Nullable Double aspectRatio) {
     this.aspectRatio = aspectRatio;
   }
 
 
-  public Camera3dState dofFocus(@javax.annotation.Nonnull Double dofFocus) {
+  public Camera3dState dofFocus(@javax.annotation.Nullable Double dofFocus) {
     this.dofFocus = dofFocus;
     return this;
   }
@@ -167,17 +252,17 @@ public class Camera3dState {
    * DOF focus.
    * @return dofFocus
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getDofFocus() {
     return dofFocus;
   }
 
-  public void setDofFocus(@javax.annotation.Nonnull Double dofFocus) {
+  public void setDofFocus(@javax.annotation.Nullable Double dofFocus) {
     this.dofFocus = dofFocus;
   }
 
 
-  public Camera3dState dofMaxBlur(@javax.annotation.Nonnull Double dofMaxBlur) {
+  public Camera3dState dofMaxBlur(@javax.annotation.Nullable Double dofMaxBlur) {
     this.dofMaxBlur = dofMaxBlur;
     return this;
   }
@@ -186,17 +271,17 @@ public class Camera3dState {
    * DOF max blur.
    * @return dofMaxBlur
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getDofMaxBlur() {
     return dofMaxBlur;
   }
 
-  public void setDofMaxBlur(@javax.annotation.Nonnull Double dofMaxBlur) {
+  public void setDofMaxBlur(@javax.annotation.Nullable Double dofMaxBlur) {
     this.dofMaxBlur = dofMaxBlur;
   }
 
 
-  public Camera3dState dofRange(@javax.annotation.Nonnull Double dofRange) {
+  public Camera3dState dofRange(@javax.annotation.Nullable Double dofRange) {
     this.dofRange = dofRange;
     return this;
   }
@@ -205,17 +290,17 @@ public class Camera3dState {
    * DOF range.
    * @return dofRange
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getDofRange() {
     return dofRange;
   }
 
-  public void setDofRange(@javax.annotation.Nonnull Double dofRange) {
+  public void setDofRange(@javax.annotation.Nullable Double dofRange) {
     this.dofRange = dofRange;
   }
 
 
-  public Camera3dState farClip(@javax.annotation.Nonnull Double farClip) {
+  public Camera3dState farClip(@javax.annotation.Nullable Double farClip) {
     this.farClip = farClip;
     return this;
   }
@@ -224,17 +309,17 @@ public class Camera3dState {
    * Far clip.
    * @return farClip
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getFarClip() {
     return farClip;
   }
 
-  public void setFarClip(@javax.annotation.Nonnull Double farClip) {
+  public void setFarClip(@javax.annotation.Nullable Double farClip) {
     this.farClip = farClip;
   }
 
 
-  public Camera3dState farFade(@javax.annotation.Nonnull Double farFade) {
+  public Camera3dState farFade(@javax.annotation.Nullable Double farFade) {
     this.farFade = farFade;
     return this;
   }
@@ -243,17 +328,17 @@ public class Camera3dState {
    * Far fade.
    * @return farFade
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getFarFade() {
     return farFade;
   }
 
-  public void setFarFade(@javax.annotation.Nonnull Double farFade) {
+  public void setFarFade(@javax.annotation.Nullable Double farFade) {
     this.farFade = farFade;
   }
 
 
-  public Camera3dState focusDistance(@javax.annotation.Nonnull Double focusDistance) {
+  public Camera3dState focusDistance(@javax.annotation.Nullable Double focusDistance) {
     this.focusDistance = focusDistance;
     return this;
   }
@@ -262,17 +347,17 @@ public class Camera3dState {
    * The focus distance.
    * @return focusDistance
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getFocusDistance() {
     return focusDistance;
   }
 
-  public void setFocusDistance(@javax.annotation.Nonnull Double focusDistance) {
+  public void setFocusDistance(@javax.annotation.Nullable Double focusDistance) {
     this.focusDistance = focusDistance;
   }
 
 
-  public Camera3dState nearClip(@javax.annotation.Nonnull Double nearClip) {
+  public Camera3dState nearClip(@javax.annotation.Nullable Double nearClip) {
     this.nearClip = nearClip;
     return this;
   }
@@ -281,17 +366,17 @@ public class Camera3dState {
    * Near clip.
    * @return nearClip
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getNearClip() {
     return nearClip;
   }
 
-  public void setNearClip(@javax.annotation.Nonnull Double nearClip) {
+  public void setNearClip(@javax.annotation.Nullable Double nearClip) {
     this.nearClip = nearClip;
   }
 
 
-  public Camera3dState nearFade(@javax.annotation.Nonnull Double nearFade) {
+  public Camera3dState nearFade(@javax.annotation.Nullable Double nearFade) {
     this.nearFade = nearFade;
     return this;
   }
@@ -300,17 +385,17 @@ public class Camera3dState {
    * Near fade.
    * @return nearFade
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getNearFade() {
     return nearFade;
   }
 
-  public void setNearFade(@javax.annotation.Nonnull Double nearFade) {
+  public void setNearFade(@javax.annotation.Nullable Double nearFade) {
     this.nearFade = nearFade;
   }
 
 
-  public Camera3dState resolutionScale(@javax.annotation.Nonnull Double resolutionScale) {
+  public Camera3dState resolutionScale(@javax.annotation.Nullable Double resolutionScale) {
     this.resolutionScale = resolutionScale;
     return this;
   }
@@ -319,17 +404,17 @@ public class Camera3dState {
    * Screen pixels per world unit.
    * @return resolutionScale
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Double getResolutionScale() {
     return resolutionScale;
   }
 
-  public void setResolutionScale(@javax.annotation.Nonnull Double resolutionScale) {
+  public void setResolutionScale(@javax.annotation.Nullable Double resolutionScale) {
     this.resolutionScale = resolutionScale;
   }
 
 
-  public Camera3dState viewProjection(@javax.annotation.Nonnull Matrix4 viewProjection) {
+  public Camera3dState viewProjection(@javax.annotation.Nullable Matrix4 viewProjection) {
     this.viewProjection = viewProjection;
     return this;
   }
@@ -338,12 +423,12 @@ public class Camera3dState {
    * The camera view-projection matrix.
    * @return viewProjection
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public Matrix4 getViewProjection() {
     return viewProjection;
   }
 
-  public void setViewProjection(@javax.annotation.Nonnull Matrix4 viewProjection) {
+  public void setViewProjection(@javax.annotation.Nullable Matrix4 viewProjection) {
     this.viewProjection = viewProjection;
   }
 
@@ -358,7 +443,29 @@ public class Camera3dState {
       return false;
     }
     Camera3dState camera3dState = (Camera3dState) o;
-    return Objects.equals(this.aspectRatio, camera3dState.aspectRatio) &&
+    return Objects.equals(super.getColor(), camera3dState.getColor()) &&
+        Objects.equals(super.getDeterminant(), camera3dState.getDeterminant()) &&
+        Objects.equals(super.getDofDisabled(), camera3dState.getDofDisabled()) &&
+        Objects.equals(super.getDofLevel(), camera3dState.getDofLevel()) &&
+        Objects.equals(super.getLodDisabled(), camera3dState.getLodDisabled()) &&
+        Objects.equals(super.getLodLevel(), camera3dState.getLodLevel()) &&
+        Objects.equals(super.getOpacity(), camera3dState.getOpacity()) &&
+        Objects.equals(super.getPosition(), camera3dState.getPosition()) &&
+        Objects.equals(super.getRotation(), camera3dState.getRotation()) &&
+        Objects.equals(super.getRotationBefore(), camera3dState.getRotationBefore()) &&
+        Objects.equals(super.getRotationXyz(), camera3dState.getRotationXyz()) &&
+        Objects.equals(super.getScale(), camera3dState.getScale()) &&
+        Objects.equals(super.getTime(), camera3dState.getTime()) &&
+        Objects.equals(super.getWorldTransform(), camera3dState.getWorldTransform()) &&
+        Objects.equals(super.getzDepth(), camera3dState.getzDepth()) &&
+        Objects.equals(super.getDimensions(), camera3dState.getDimensions()) &&
+        Objects.equals(super.getOrigin(), camera3dState.getOrigin()) &&
+        Objects.equals(super.getSortIndex(), camera3dState.getSortIndex()) &&
+        Objects.equals(super.getSorter(), camera3dState.getSorter()) &&
+        Objects.equals(super.getWorldPosition(), camera3dState.getWorldPosition()) &&
+        Objects.equals(super.getWorldRotation(), camera3dState.getWorldRotation()) &&
+        Objects.equals(super.getWorldScale(), camera3dState.getWorldScale()) &&
+        Objects.equals(this.aspectRatio, camera3dState.aspectRatio) &&
         Objects.equals(this.dofFocus, camera3dState.dofFocus) &&
         Objects.equals(this.dofMaxBlur, camera3dState.dofMaxBlur) &&
         Objects.equals(this.dofRange, camera3dState.dofRange) &&
@@ -371,15 +478,48 @@ public class Camera3dState {
         Objects.equals(this.viewProjection, camera3dState.viewProjection);
   }
 
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
+  }
+
   @Override
   public int hashCode() {
-    return Objects.hash(aspectRatio, dofFocus, dofMaxBlur, dofRange, farClip, farFade, focusDistance, nearClip, nearFade, resolutionScale, viewProjection);
+    return Objects.hash(super.getColor(), super.getDeterminant(), super.getDofDisabled(), super.getDofLevel(), super.getLodDisabled(), super.getLodLevel(), super.getOpacity(), super.getPosition(), super.getRotation(), super.getRotationBefore(), super.getRotationXyz(), super.getScale(), super.getTime(), super.getWorldTransform(), super.getzDepth(), super.getDimensions(), super.getOrigin(), super.getSortIndex(), super.getSorter(), super.getWorldPosition(), super.getWorldRotation(), super.getWorldScale(), aspectRatio, dofFocus, dofMaxBlur, dofRange, farClip, farFade, focusDistance, nearClip, nearFade, resolutionScale, viewProjection);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Camera3dState {\n");
+    sb.append("    color: ").append(toIndentedString(super.getColor())).append("\n");
+    sb.append("    determinant: ").append(toIndentedString(super.getDeterminant())).append("\n");
+    sb.append("    dofDisabled: ").append(toIndentedString(super.getDofDisabled())).append("\n");
+    sb.append("    dofLevel: ").append(toIndentedString(super.getDofLevel())).append("\n");
+    sb.append("    lodDisabled: ").append(toIndentedString(super.getLodDisabled())).append("\n");
+    sb.append("    lodLevel: ").append(toIndentedString(super.getLodLevel())).append("\n");
+    sb.append("    opacity: ").append(toIndentedString(super.getOpacity())).append("\n");
+    sb.append("    position: ").append(toIndentedString(super.getPosition())).append("\n");
+    sb.append("    rotation: ").append(toIndentedString(super.getRotation())).append("\n");
+    sb.append("    rotationBefore: ").append(toIndentedString(super.getRotationBefore())).append("\n");
+    sb.append("    rotationXyz: ").append(toIndentedString(super.getRotationXyz())).append("\n");
+    sb.append("    scale: ").append(toIndentedString(super.getScale())).append("\n");
+    sb.append("    time: ").append(toIndentedString(super.getTime())).append("\n");
+    sb.append("    worldTransform: ").append(toIndentedString(super.getWorldTransform())).append("\n");
+    sb.append("    zDepth: ").append(toIndentedString(super.getzDepth())).append("\n");
+    sb.append("    dimensions: ").append(toIndentedString(super.getDimensions())).append("\n");
+    sb.append("    origin: ").append(toIndentedString(super.getOrigin())).append("\n");
+    sb.append("    sortIndex: ").append(toIndentedString(super.getSortIndex())).append("\n");
+    sb.append("    sorter: ").append(toIndentedString(super.getSorter())).append("\n");
+    sb.append("    worldPosition: ").append(toIndentedString(super.getWorldPosition())).append("\n");
+    sb.append("    worldRotation: ").append(toIndentedString(super.getWorldRotation())).append("\n");
+    sb.append("    worldScale: ").append(toIndentedString(super.getWorldScale())).append("\n");
     sb.append("    aspectRatio: ").append(toIndentedString(aspectRatio)).append("\n");
     sb.append("    dofFocus: ").append(toIndentedString(dofFocus)).append("\n");
     sb.append("    dofMaxBlur: ").append(toIndentedString(dofMaxBlur)).append("\n");
@@ -409,10 +549,10 @@ public class Camera3dState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"));
+    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth", "dimensions", "origin", "sortIndex", "sorter", "worldPosition", "worldRotation", "worldScale", "aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -435,23 +575,66 @@ public class Camera3dState {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Camera3dState` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : Camera3dState.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `viewProjection`
-      Matrix4.validateJsonElement(jsonObj.get("viewProjection"));
+      // validate the optional field `color`
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        Color4.validateJsonElement(jsonObj.get("color"));
+      }
+      // validate the optional field `position`
+      if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("position"));
+      }
+      // validate the optional field `rotation`
+      if (jsonObj.get("rotation") != null && !jsonObj.get("rotation").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("rotation"));
+      }
+      // validate the optional field `rotationBefore`
+      if (jsonObj.get("rotationBefore") != null && !jsonObj.get("rotationBefore").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("rotationBefore"));
+      }
+      // validate the optional field `rotationXyz`
+      if (jsonObj.get("rotationXyz") != null && !jsonObj.get("rotationXyz").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("rotationXyz"));
+      }
+      // validate the optional field `scale`
+      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("scale"));
+      }
+      // validate the optional field `worldTransform`
+      if (jsonObj.get("worldTransform") != null && !jsonObj.get("worldTransform").isJsonNull()) {
+        Matrix4.validateJsonElement(jsonObj.get("worldTransform"));
+      }
+      // validate the optional field `dimensions`
+      if (jsonObj.get("dimensions") != null && !jsonObj.get("dimensions").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("dimensions"));
+      }
+      // validate the optional field `sorter`
+      if (jsonObj.get("sorter") != null && !jsonObj.get("sorter").isJsonNull()) {
+        SorterType.validateJsonElement(jsonObj.get("sorter"));
+      }
+      // validate the optional field `worldPosition`
+      if (jsonObj.get("worldPosition") != null && !jsonObj.get("worldPosition").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("worldPosition"));
+      }
+      // validate the optional field `worldRotation`
+      if (jsonObj.get("worldRotation") != null && !jsonObj.get("worldRotation").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("worldRotation"));
+      }
+      // validate the optional field `worldScale`
+      if (jsonObj.get("worldScale") != null && !jsonObj.get("worldScale").isJsonNull()) {
+        Vector3.validateJsonElement(jsonObj.get("worldScale"));
+      }
+      // validate the optional field `viewProjection`
+      if (jsonObj.get("viewProjection") != null && !jsonObj.get("viewProjection").isJsonNull()) {
+        Matrix4.validateJsonElement(jsonObj.get("viewProjection"));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!Camera3dState.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != Camera3dState.class) {
          return null; // this class only serializes 'Camera3dState' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

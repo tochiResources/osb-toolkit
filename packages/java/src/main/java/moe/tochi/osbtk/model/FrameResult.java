@@ -231,7 +231,7 @@ public class FrameResult {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!FrameResult.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != FrameResult.class) {
          return null; // this class only serializes 'FrameResult' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

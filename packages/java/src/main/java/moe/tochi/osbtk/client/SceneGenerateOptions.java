@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Scene;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A `Generator.generateScene` request: the scene to bake.

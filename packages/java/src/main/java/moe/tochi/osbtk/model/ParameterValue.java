@@ -21,9 +21,9 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ParameterValueOneOf;
-import moe.tochi.osbtk.model.ParameterValueOneOf1;
-import moe.tochi.osbtk.model.ParameterValueOneOf2;
+import moe.tochi.osbtk.model.ParameterValueAdditive;
+import moe.tochi.osbtk.model.ParameterValueFlipHorizontal;
+import moe.tochi.osbtk.model.ParameterValueFlipVertical;
 
 
 
@@ -68,13 +68,13 @@ public class ParameterValue extends AbstractOpenApiSchema {
         @SuppressWarnings("unchecked")
         @Override
         public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-            if (!ParameterValue.class.isAssignableFrom(type.getRawType())) {
+            if (type.getRawType() != ParameterValue.class) {
                 return null; // this class only serializes 'ParameterValue' and its subtypes
             }
             final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-            final TypeAdapter<ParameterValueOneOf> adapterParameterValueOneOf = gson.getDelegateAdapter(this, TypeToken.get(ParameterValueOneOf.class));
-            final TypeAdapter<ParameterValueOneOf1> adapterParameterValueOneOf1 = gson.getDelegateAdapter(this, TypeToken.get(ParameterValueOneOf1.class));
-            final TypeAdapter<ParameterValueOneOf2> adapterParameterValueOneOf2 = gson.getDelegateAdapter(this, TypeToken.get(ParameterValueOneOf2.class));
+            final TypeAdapter<ParameterValueFlipHorizontal> adapterParameterValueFlipHorizontal = gson.getDelegateAdapter(this, TypeToken.get(ParameterValueFlipHorizontal.class));
+            final TypeAdapter<ParameterValueFlipVertical> adapterParameterValueFlipVertical = gson.getDelegateAdapter(this, TypeToken.get(ParameterValueFlipVertical.class));
+            final TypeAdapter<ParameterValueAdditive> adapterParameterValueAdditive = gson.getDelegateAdapter(this, TypeToken.get(ParameterValueAdditive.class));
 
             return (TypeAdapter<T>) new TypeAdapter<ParameterValue>() {
                 @Override
@@ -84,25 +84,25 @@ public class ParameterValue extends AbstractOpenApiSchema {
                         return;
                     }
 
-                    // check if the actual instance is of the type `ParameterValueOneOf`
-                    if (value.getActualInstance() instanceof ParameterValueOneOf) {
-                        JsonElement element = adapterParameterValueOneOf.toJsonTree((ParameterValueOneOf)value.getActualInstance());
+                    // check if the actual instance is of the type `ParameterValueFlipHorizontal`
+                    if (value.getActualInstance() instanceof ParameterValueFlipHorizontal) {
+                        JsonElement element = adapterParameterValueFlipHorizontal.toJsonTree((ParameterValueFlipHorizontal)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `ParameterValueOneOf1`
-                    if (value.getActualInstance() instanceof ParameterValueOneOf1) {
-                        JsonElement element = adapterParameterValueOneOf1.toJsonTree((ParameterValueOneOf1)value.getActualInstance());
+                    // check if the actual instance is of the type `ParameterValueFlipVertical`
+                    if (value.getActualInstance() instanceof ParameterValueFlipVertical) {
+                        JsonElement element = adapterParameterValueFlipVertical.toJsonTree((ParameterValueFlipVertical)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    // check if the actual instance is of the type `ParameterValueOneOf2`
-                    if (value.getActualInstance() instanceof ParameterValueOneOf2) {
-                        JsonElement element = adapterParameterValueOneOf2.toJsonTree((ParameterValueOneOf2)value.getActualInstance());
+                    // check if the actual instance is of the type `ParameterValueAdditive`
+                    if (value.getActualInstance() instanceof ParameterValueAdditive) {
+                        JsonElement element = adapterParameterValueAdditive.toJsonTree((ParameterValueAdditive)value.getActualInstance());
                         elementAdapter.write(out, element);
                         return;
                     }
-                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2");
+                    throw new IOException("Failed to serialize as the type doesn't match oneOf schemas: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical");
                 }
 
                 @Override
@@ -114,41 +114,41 @@ public class ParameterValue extends AbstractOpenApiSchema {
                     ArrayList<String> errorMessages = new ArrayList<>();
                     TypeAdapter actualAdapter = elementAdapter;
 
-                    // deserialize ParameterValueOneOf
+                    // deserialize ParameterValueFlipHorizontal
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        ParameterValueOneOf.validateJsonElement(jsonElement);
-                        actualAdapter = adapterParameterValueOneOf;
+                        ParameterValueFlipHorizontal.validateJsonElement(jsonElement);
+                        actualAdapter = adapterParameterValueFlipHorizontal;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'ParameterValueOneOf'");
+                        log.log(Level.FINER, "Input data matches schema 'ParameterValueFlipHorizontal'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueOneOf failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'ParameterValueOneOf'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueFlipHorizontal failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ParameterValueFlipHorizontal'", e);
                     }
-                    // deserialize ParameterValueOneOf1
+                    // deserialize ParameterValueFlipVertical
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        ParameterValueOneOf1.validateJsonElement(jsonElement);
-                        actualAdapter = adapterParameterValueOneOf1;
+                        ParameterValueFlipVertical.validateJsonElement(jsonElement);
+                        actualAdapter = adapterParameterValueFlipVertical;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'ParameterValueOneOf1'");
+                        log.log(Level.FINER, "Input data matches schema 'ParameterValueFlipVertical'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueOneOf1 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'ParameterValueOneOf1'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueFlipVertical failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ParameterValueFlipVertical'", e);
                     }
-                    // deserialize ParameterValueOneOf2
+                    // deserialize ParameterValueAdditive
                     try {
                         // validate the JSON object to see if any exception is thrown
-                        ParameterValueOneOf2.validateJsonElement(jsonElement);
-                        actualAdapter = adapterParameterValueOneOf2;
+                        ParameterValueAdditive.validateJsonElement(jsonElement);
+                        actualAdapter = adapterParameterValueAdditive;
                         match++;
-                        log.log(Level.FINER, "Input data matches schema 'ParameterValueOneOf2'");
+                        log.log(Level.FINER, "Input data matches schema 'ParameterValueAdditive'");
                     } catch (Exception e) {
                         // deserialization failed, continue
-                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueOneOf2 failed with `%s`.", e.getMessage()));
-                        log.log(Level.FINER, "Input data does not match schema 'ParameterValueOneOf2'", e);
+                        errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueAdditive failed with `%s`.", e.getMessage()));
+                        log.log(Level.FINER, "Input data does not match schema 'ParameterValueAdditive'", e);
                     }
 
                     if (match == 1) {
@@ -176,9 +176,9 @@ public class ParameterValue extends AbstractOpenApiSchema {
     }
 
     static {
-        schemas.put("ParameterValueOneOf", ParameterValueOneOf.class);
-        schemas.put("ParameterValueOneOf1", ParameterValueOneOf1.class);
-        schemas.put("ParameterValueOneOf2", ParameterValueOneOf2.class);
+        schemas.put("ParameterValueFlipHorizontal", ParameterValueFlipHorizontal.class);
+        schemas.put("ParameterValueFlipVertical", ParameterValueFlipVertical.class);
+        schemas.put("ParameterValueAdditive", ParameterValueAdditive.class);
     }
 
     @Override
@@ -189,35 +189,35 @@ public class ParameterValue extends AbstractOpenApiSchema {
     /**
      * Set the instance that matches the oneOf child schema, check
      * the instance parameter is valid against the oneOf child schemas:
-     * ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2
+     * ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical
      *
      * It could be an instance of the 'oneOf' schemas.
      */
     @Override
     public void setActualInstance(Object instance) {
-        if (instance instanceof ParameterValueOneOf) {
+        if (instance instanceof ParameterValueFlipHorizontal) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof ParameterValueOneOf1) {
+        if (instance instanceof ParameterValueFlipVertical) {
             super.setActualInstance(instance);
             return;
         }
 
-        if (instance instanceof ParameterValueOneOf2) {
+        if (instance instanceof ParameterValueAdditive) {
             super.setActualInstance(instance);
             return;
         }
 
-        throw new RuntimeException("Invalid instance type. Must be ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2");
+        throw new RuntimeException("Invalid instance type. Must be ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical");
     }
 
     /**
      * Get the actual instance, which can be the following:
-     * ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2
+     * ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical
      *
-     * @return The actual instance (ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2)
+     * @return The actual instance (ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical)
      */
     @SuppressWarnings("unchecked")
     @Override
@@ -226,39 +226,39 @@ public class ParameterValue extends AbstractOpenApiSchema {
     }
 
     /**
-     * Get the actual instance of `ParameterValueOneOf`. If the actual instance is not `ParameterValueOneOf`,
+     * Get the actual instance of `ParameterValueFlipHorizontal`. If the actual instance is not `ParameterValueFlipHorizontal`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `ParameterValueOneOf`
-     * @throws ClassCastException if the instance is not `ParameterValueOneOf`
+     * @return The actual instance of `ParameterValueFlipHorizontal`
+     * @throws ClassCastException if the instance is not `ParameterValueFlipHorizontal`
      */
     @SuppressWarnings("unchecked")
-    public ParameterValueOneOf getParameterValueOneOf() throws ClassCastException {
-        return (ParameterValueOneOf)super.getActualInstance();
+    public ParameterValueFlipHorizontal getParameterValueFlipHorizontal() throws ClassCastException {
+        return (ParameterValueFlipHorizontal)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `ParameterValueOneOf1`. If the actual instance is not `ParameterValueOneOf1`,
+     * Get the actual instance of `ParameterValueFlipVertical`. If the actual instance is not `ParameterValueFlipVertical`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `ParameterValueOneOf1`
-     * @throws ClassCastException if the instance is not `ParameterValueOneOf1`
+     * @return The actual instance of `ParameterValueFlipVertical`
+     * @throws ClassCastException if the instance is not `ParameterValueFlipVertical`
      */
     @SuppressWarnings("unchecked")
-    public ParameterValueOneOf1 getParameterValueOneOf1() throws ClassCastException {
-        return (ParameterValueOneOf1)super.getActualInstance();
+    public ParameterValueFlipVertical getParameterValueFlipVertical() throws ClassCastException {
+        return (ParameterValueFlipVertical)super.getActualInstance();
     }
 
     /**
-     * Get the actual instance of `ParameterValueOneOf2`. If the actual instance is not `ParameterValueOneOf2`,
+     * Get the actual instance of `ParameterValueAdditive`. If the actual instance is not `ParameterValueAdditive`,
      * the ClassCastException will be thrown.
      *
-     * @return The actual instance of `ParameterValueOneOf2`
-     * @throws ClassCastException if the instance is not `ParameterValueOneOf2`
+     * @return The actual instance of `ParameterValueAdditive`
+     * @throws ClassCastException if the instance is not `ParameterValueAdditive`
      */
     @SuppressWarnings("unchecked")
-    public ParameterValueOneOf2 getParameterValueOneOf2() throws ClassCastException {
-        return (ParameterValueOneOf2)super.getActualInstance();
+    public ParameterValueAdditive getParameterValueAdditive() throws ClassCastException {
+        return (ParameterValueAdditive)super.getActualInstance();
     }
 
     /**
@@ -271,32 +271,32 @@ public class ParameterValue extends AbstractOpenApiSchema {
         // validate oneOf schemas one by one
         int validCount = 0;
         ArrayList<String> errorMessages = new ArrayList<>();
-        // validate the json string with ParameterValueOneOf
+        // validate the json string with ParameterValueFlipHorizontal
         try {
-            ParameterValueOneOf.validateJsonElement(jsonElement);
+            ParameterValueFlipHorizontal.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueOneOf failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueFlipHorizontal failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with ParameterValueOneOf1
+        // validate the json string with ParameterValueFlipVertical
         try {
-            ParameterValueOneOf1.validateJsonElement(jsonElement);
+            ParameterValueFlipVertical.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueOneOf1 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueFlipVertical failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
-        // validate the json string with ParameterValueOneOf2
+        // validate the json string with ParameterValueAdditive
         try {
-            ParameterValueOneOf2.validateJsonElement(jsonElement);
+            ParameterValueAdditive.validateJsonElement(jsonElement);
             validCount++;
         } catch (Exception e) {
-            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueOneOf2 failed with `%s`.", e.getMessage()));
+            errorMessages.add(String.format(java.util.Locale.ROOT, "Deserialization for ParameterValueAdditive failed with `%s`.", e.getMessage()));
             // continue to the next one
         }
         if (validCount != 1) {
-            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for ParameterValue with oneOf schemas: ParameterValueOneOf, ParameterValueOneOf1, ParameterValueOneOf2. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
+            throw new IOException(String.format(java.util.Locale.ROOT, "The JSON string is invalid for ParameterValue with oneOf schemas: ParameterValueAdditive, ParameterValueFlipHorizontal, ParameterValueFlipVertical. %d class(es) match the result, expected 1. Detailed failure message for oneOf schemas: %s. JSON: %s", validCount, errorMessages, jsonElement.toString()));
         }
     }
 

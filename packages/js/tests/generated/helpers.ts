@@ -300,15 +300,21 @@ export function sectionPath(tag: string): string {
 /** The generated scene-object client inheritance tree shared across SDKs. */
 export const sceneObjectParents: Record<string, string> = {
   Node2d: 'Object2d',
-  Sprite2d: 'Object2d',
+  Sprite2d: 'Node2d',
   Line2d: 'Sprite2d',
   Triangle2d: 'Sprite2d',
   Mesh2d: 'Sprite2d',
+  Animation2d: 'Sprite2d',
+  Camera2d: 'Node2d',
+  Scene2d: 'Object2d',
   Node3d: 'Object3d',
-  Sprite3d: 'Object3d',
+  Sprite3d: 'Node3d',
   Line3d: 'Sprite3d',
   Triangle3d: 'Sprite3d',
   Mesh3d: 'Sprite3d',
+  Animation3d: 'Sprite3d',
+  Camera3d: 'Node3d',
+  Scene3d: 'Object3d',
 };
 
 /** Concatenates one client class's generated source with its ancestor classes. */

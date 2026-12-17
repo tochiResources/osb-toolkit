@@ -2,6 +2,7 @@ package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.ObjParseOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A text-based OBJ parsing request.

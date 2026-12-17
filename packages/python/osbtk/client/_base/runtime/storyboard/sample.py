@@ -12,7 +12,7 @@ from osbtk.models.api.storyboard.sample_write_osb_request import SampleWriteOsbR
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
 

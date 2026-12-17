@@ -38,10 +38,10 @@ namespace tochiRes.osbTK.Model
     {
         /// <summary>
         /// Initializes a new instance of the <see cref="BakedValue" /> class
-        /// with the <see cref="BakedValueOneOf" /> class
+        /// with the <see cref="BakedValueScalar" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of BakedValueOneOf.</param>
-        public BakedValue(BakedValueOneOf actualInstance)
+        /// <param name="actualInstance">An instance of BakedValueScalar.</param>
+        public BakedValue(BakedValueScalar actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -50,10 +50,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BakedValue" /> class
-        /// with the <see cref="BakedValueOneOf1" /> class
+        /// with the <see cref="BakedValueVector2" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of BakedValueOneOf1.</param>
-        public BakedValue(BakedValueOneOf1 actualInstance)
+        /// <param name="actualInstance">An instance of BakedValueVector2.</param>
+        public BakedValue(BakedValueVector2 actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -62,10 +62,10 @@ namespace tochiRes.osbTK.Model
 
         /// <summary>
         /// Initializes a new instance of the <see cref="BakedValue" /> class
-        /// with the <see cref="BakedValueOneOf2" /> class
+        /// with the <see cref="BakedValueColor" /> class
         /// </summary>
-        /// <param name="actualInstance">An instance of BakedValueOneOf2.</param>
-        public BakedValue(BakedValueOneOf2 actualInstance)
+        /// <param name="actualInstance">An instance of BakedValueColor.</param>
+        public BakedValue(BakedValueColor actualInstance)
         {
             this.IsNullable = false;
             this.SchemaType= "oneOf";
@@ -86,53 +86,53 @@ namespace tochiRes.osbTK.Model
             }
             set
             {
-                if (value.GetType() == typeof(BakedValueOneOf) || value is BakedValueOneOf)
+                if (value.GetType() == typeof(BakedValueColor) || value is BakedValueColor)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(BakedValueOneOf1) || value is BakedValueOneOf1)
+                else if (value.GetType() == typeof(BakedValueScalar) || value is BakedValueScalar)
                 {
                     this._actualInstance = value;
                 }
-                else if (value.GetType() == typeof(BakedValueOneOf2) || value is BakedValueOneOf2)
+                else if (value.GetType() == typeof(BakedValueVector2) || value is BakedValueVector2)
                 {
                     this._actualInstance = value;
                 }
                 else
                 {
-                    throw new ArgumentException("Invalid instance found. Must be the following types: BakedValueOneOf, BakedValueOneOf1, BakedValueOneOf2");
+                    throw new ArgumentException("Invalid instance found. Must be the following types: BakedValueColor, BakedValueScalar, BakedValueVector2");
                 }
             }
         }
 
         /// <summary>
-        /// Get the actual instance of `BakedValueOneOf`. If the actual instance is not `BakedValueOneOf`,
+        /// Get the actual instance of `BakedValueScalar`. If the actual instance is not `BakedValueScalar`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of BakedValueOneOf</returns>
-        public BakedValueOneOf GetBakedValueOneOf()
+        /// <returns>An instance of BakedValueScalar</returns>
+        public BakedValueScalar GetBakedValueScalar()
         {
-            return (BakedValueOneOf)this.ActualInstance;
+            return (BakedValueScalar)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `BakedValueOneOf1`. If the actual instance is not `BakedValueOneOf1`,
+        /// Get the actual instance of `BakedValueVector2`. If the actual instance is not `BakedValueVector2`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of BakedValueOneOf1</returns>
-        public BakedValueOneOf1 GetBakedValueOneOf1()
+        /// <returns>An instance of BakedValueVector2</returns>
+        public BakedValueVector2 GetBakedValueVector2()
         {
-            return (BakedValueOneOf1)this.ActualInstance;
+            return (BakedValueVector2)this.ActualInstance;
         }
 
         /// <summary>
-        /// Get the actual instance of `BakedValueOneOf2`. If the actual instance is not `BakedValueOneOf2`,
+        /// Get the actual instance of `BakedValueColor`. If the actual instance is not `BakedValueColor`,
         /// the InvalidClassException will be thrown
         /// </summary>
-        /// <returns>An instance of BakedValueOneOf2</returns>
-        public BakedValueOneOf2 GetBakedValueOneOf2()
+        /// <returns>An instance of BakedValueColor</returns>
+        public BakedValueColor GetBakedValueColor()
         {
-            return (BakedValueOneOf2)this.ActualInstance;
+            return (BakedValueColor)this.ActualInstance;
         }
 
         /// <summary>
@@ -176,61 +176,61 @@ namespace tochiRes.osbTK.Model
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueOneOf).GetProperty("AdditionalProperties") == null)
+                if (typeof(BakedValueColor).GetProperty("AdditionalProperties") == null)
                 {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueOneOf>(jsonString, BakedValue.SerializerSettings));
+                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueColor>(jsonString, BakedValue.SerializerSettings));
                 }
                 else
                 {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueOneOf>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
+                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueColor>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("BakedValueOneOf");
+                matchedTypes.Add("BakedValueColor");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueOneOf: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueColor: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueOneOf1).GetProperty("AdditionalProperties") == null)
+                if (typeof(BakedValueScalar).GetProperty("AdditionalProperties") == null)
                 {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueOneOf1>(jsonString, BakedValue.SerializerSettings));
+                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueScalar>(jsonString, BakedValue.SerializerSettings));
                 }
                 else
                 {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueOneOf1>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
+                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueScalar>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("BakedValueOneOf1");
+                matchedTypes.Add("BakedValueScalar");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueOneOf1: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueScalar: {1}", jsonString, exception.ToString()));
             }
 
             try
             {
                 // if it does not contains "AdditionalProperties", use SerializerSettings to deserialize
-                if (typeof(BakedValueOneOf2).GetProperty("AdditionalProperties") == null)
+                if (typeof(BakedValueVector2).GetProperty("AdditionalProperties") == null)
                 {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueOneOf2>(jsonString, BakedValue.SerializerSettings));
+                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueVector2>(jsonString, BakedValue.SerializerSettings));
                 }
                 else
                 {
-                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueOneOf2>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
+                    newBakedValue = new BakedValue(JsonConvert.DeserializeObject<BakedValueVector2>(jsonString, BakedValue.AdditionalPropertiesSerializerSettings));
                 }
-                matchedTypes.Add("BakedValueOneOf2");
+                matchedTypes.Add("BakedValueVector2");
                 match++;
             }
             catch (Exception exception)
             {
                 // deserialization failed, try the next one
-                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueOneOf2: {1}", jsonString, exception.ToString()));
+                System.Diagnostics.Debug.WriteLine(string.Format("Failed to deserialize `{0}` into BakedValueVector2: {1}", jsonString, exception.ToString()));
             }
 
             if (match == 0)

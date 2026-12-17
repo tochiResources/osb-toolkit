@@ -50,6 +50,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="controlPointValueRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <returns>ControlPoint</returns>
+        ControlPoint Configure(ControlPointConfigureRequest controlPointConfigureRequest);
+
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <returns>ApiResponse of ControlPoint</returns>
+        /// <summary>
         /// Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <remarks>
@@ -100,6 +120,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="controlPointValueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ControlPoint</returns>
+        System.Threading.Tasks.Task<ControlPoint> ConfigureAsync(ControlPointConfigureRequest controlPointConfigureRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <remarks>
+        /// Update the control point runtime value&#39;s fields and return it.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ControlPoint)</returns>
         /// <summary>
         /// Return whether the control point is inherited rather than a red timing point.
         /// </summary>
@@ -446,6 +488,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Bpm", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it. Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <returns>ControlPoint</returns>
+        public ControlPoint Configure(ControlPointConfigureRequest controlPointConfigureRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ControlPoint> localVarResponse = _ConfigureWithHttpInfo(controlPointConfigureRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it. Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <returns>ApiResponse of ControlPoint</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ControlPoint> _ConfigureWithHttpInfo(ControlPointConfigureRequest controlPointConfigureRequest)
+        {
+            // verify the required parameter 'controlPointConfigureRequest' is set
+            if (controlPointConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'controlPointConfigureRequest' when calling ControlPointAPI->Configure");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = controlPointConfigureRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<ControlPoint>("/runtime/ControlPoint.configure", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it. Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ControlPoint</returns>
+        public async System.Threading.Tasks.Task<ControlPoint> ConfigureAsync(ControlPointConfigureRequest controlPointConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<ControlPoint> localVarResponse = await _ConfigureWithHttpInfoAsync(controlPointConfigureRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Update the control point runtime value&#39;s fields and return it. Update the control point runtime value&#39;s fields and return it.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="controlPointConfigureRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (ControlPoint)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ControlPoint>> _ConfigureWithHttpInfoAsync(ControlPointConfigureRequest controlPointConfigureRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'controlPointConfigureRequest' is set
+            if (controlPointConfigureRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'controlPointConfigureRequest' when calling ControlPointAPI->Configure");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = controlPointConfigureRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ControlPoint>("/runtime/ControlPoint.configure", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("Configure", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

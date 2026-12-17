@@ -22,8 +22,15 @@ from osbtk.api import EasingAPI
 from osbtk.client import (
     Animation as OsbClientAnimation,
     Easing as OsbClientEasing,
+    Generator as OsbClientGenerator,
     Layer as OsbClientLayer,
+    Node2d as Node2dClient,
+    Node3d as Node3dClient,
+    Object2d as Object2dClient,
+    Object3d as Object3dClient,
     Sample as OsbClientSample,
+    Scene2d as Scene2dClient,
+    Scene3d as Scene3dClient,
     Sprite as OsbClientSprite,
 )
 from osbtk.client.options import (
@@ -46,16 +53,19 @@ from osbtk.models import (
     CurveSpec,
     Easing,
     Keyframe3,
-    Node2d,
-    Node3d,
+    Node2d as Node2dModel,
+    Node3d as Node3dModel,
     Node3dKind,
+    Object2d as Object2dModel,
+    Object3d as Object3dModel,
     OptimizeOptions,
     OsbLayer,
     OsbLoopType,
     OsbOrigin,
     RgbaColor,
-    Scene2d,
-    Scene3d,
+    Scene,
+    Scene2d as Scene2dModel,
+    Scene3d as Scene3dModel,
     Sprite2d,
     Shape,
     ShapeKind,
@@ -198,10 +208,10 @@ class SdkTestsRuntime(unittest.TestCase):
                     self.assertEqual(sprite_index, sprite.index)
         finally:
             sb.close()
-        node = Node2d(name="root")
+        node = Node2dModel(name="root")
         self.assertEqual(0, node.index)
         self.assertNotIn("index", node.to_dict())
-        parsed = Node2d.from_dict({"index": 3, "name": "n"})
+        parsed = Node2dModel.from_dict({"index": 3, "name": "n"})
         self.assertEqual(3, parsed.index)
 
     def test_maps_reserved_option_names_to_wire_fields(self) -> None:
@@ -261,27 +271,42 @@ class SdkTestsRuntime(unittest.TestCase):
         self.assertAlmostEqual(scaled["keys"][1]["value"][1], 8.0, 6)
 
     def test_bakes_a_typed_2d_scene(self) -> None:
-        root = client.scene2d.create_node(None, "root")
-        sprite = client.scene2d.create_sprite(
+        scene2d = Scene2dClient()
+        root = scene2d.create_node(None, "root")
+        sprite = scene2d.create_sprite(
             texturePath="sb/dot.png", origin=OsbOrigin.CENTRE
         )
-        line = client.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
-        self.assertIsNotNone(line.line)
-        triangle = client.triangle2d.create("sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT)
-        self.assertIsNotNone(triangle.triangle)
-        mesh = client.mesh2d.create(
-            texturePath="sb/mesh.png", bitmapSize=[100.0, 100.0], origin=OsbOrigin.TOPLEFT
+        line = scene2d.create_line(
+            "sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT
         )
-        self.assertIsNotNone(mesh.mesh)
-        scene = client.scene2d.add_child(sprite, Scene2d(root=root))
-        scene = client.scene2d.add_child(line, scene)
-        scene = client.scene2d.add_child(triangle, scene)
-        scene = client.scene2d.add_child(mesh, scene)
-        self.assertIsNotNone(client.scene2d.time_range(scene))
-        storyboard = client.scene2d.generate(scene)
-        self.assertEqual(4, sum(len(layer.sprites) for layer in storyboard.layers))
-
-
+        self.assertIsNotNone(line.value.line)
+        triangle = scene2d.create_triangle(
+            "sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT
+        )
+        self.assertIsNotNone(triangle.value.triangle)
+        mesh = scene2d.create_mesh(
+            texturePath="sb/mesh.png",
+            bitmapSize=[100.0, 100.0],
+            origin=OsbOrigin.TOPLEFT,
+        )
+        self.assertIsNotNone(mesh.value.mesh)
+        parent = root
+        for leaf in [sprite, line, triangle, mesh]:
+            parent = parent.add_child(
+                Node2dModel.from_dict(leaf.value.to_dict())
+            )
+        scene = Scene2dModel(
+            root=Node2dModel.from_dict(parent.value.to_dict())
+        )
+        self.assertIsNotNone(Scene2dClient(scene).time_range())
+        generator = OsbClientGenerator()
+        try:
+            storyboard = generator.generate_scene(Scene(scene2d=scene))
+        finally:
+            generator.close()
+        self.assertEqual(
+            4, sum(len(layer.sprites) for layer in storyboard.layers)
+        )
 
     def test_adds_generic_storyboard_sprites_and_layers_as_children(self) -> None:
         sb = Generator()
@@ -293,48 +318,79 @@ class SdkTestsRuntime(unittest.TestCase):
         layer = next(entry for entry in storyboard.layers if entry.identifier == "Foreground")
         sprite = layer.sprites[0]
 
-        scene = client.scene2d.add_children(
-            [sprite, layer],
-            Scene2d(root=client.scene2d.create_node(None, "root")),
-        )
-        children = scene.root.children
+        scene2d = Scene2dClient()
+        root = scene2d.create_node(None, "root")
+        with_children = root.add_children([sprite, layer])
+        children = with_children.value.children or []
         self.assertEqual([0, 1], [child.index for child in children])
         self.assertEqual("sb/dot.png", children[0].sprite.texture_path)
         self.assertEqual(OsbOrigin.CENTRE, children[0].sprite.origin)
         self.assertEqual(OsbLayer.FOREGROUND, children[1].layer)
         self.assertEqual(1, len(children[1].children))
-        baked = client.scene2d.generate(scene)
-        self.assertTrue(
-            any(
-                entry.texture_path == "sb/dot.png"
-                for baked_layer in baked.layers
-                for entry in baked_layer.sprites
+        scene = Scene2dModel(
+            root=Node2dModel.from_dict(with_children.value.to_dict())
+        )
+        generator = OsbClientGenerator()
+        try:
+            baked = generator.generate_scene(Scene(scene2d=scene))
+            self.assertTrue(
+                any(
+                    entry.texture_path == "sb/dot.png"
+                    for baked_layer in baked.layers
+                    for entry in baked_layer.sprites
+                )
             )
-        )
-        node = client.node2d.add_child(sprite, Node2d(name="root"))
-        self.assertEqual(1, len(node.children))
-        object_node = client.object2d.add_children([layer], Node2d(name="object"))
-        self.assertEqual(1, len(object_node.children[0].children))
+            node = Node2dClient(Node2dModel(name="root")).add_child(sprite)
+            self.assertEqual(1, len(node.value.children or []))
+            object_node = Object2dClient(
+                Object2dModel.from_dict({"name": "object"})
+            ).add_children([layer])
+            self.assertEqual(
+                1, len(object_node.value.children[0].children or [])
+            )
 
-        scene3d = client.scene3d.add_children([sprite, layer], Scene3d(nodes=[]))
-        self.assertEqual(2, len(scene3d.nodes))
-        self.assertEqual([0, 1], [entry.index for entry in scene3d.nodes])
-        self.assertEqual(Node3dKind.SPRITE, scene3d.nodes[0].kind)
-        self.assertEqual("sb/dot.png", scene3d.nodes[0].sprite)
-        self.assertEqual(Node3dKind.GROUP, scene3d.nodes[1].kind)
-        self.assertEqual(OsbLayer.FOREGROUND, scene3d.nodes[1].layer)
-        self.assertTrue(scene3d.nodes[1].children_inherit_layer)
-        self.assertEqual("sb/dot.png", scene3d.nodes[1].children[0].sprite)
-        baked3d = client.scene3d.generate(
-            Scene3d(nodes=scene3d.nodes, options=BakeOptions(endTime=0.0))
-        )
-        self.assertTrue(any(entry.sprite_path == "sb/dot.png" for entry in baked3d.sprites))
-        node3d = client.node3d.add_children([sprite], Node3d(kind=Node3dKind.GROUP))
-        self.assertEqual(Node3dKind.SPRITE, node3d.children[0].kind)
-        object3d = client.object3d.add_child(layer, Node3d())
-        self.assertEqual(Node3dKind.GROUP, object3d.children[0].kind)
-        with self.assertRaises(ApiException):
-            client.scene3d.add_children([Node3d(isCamera=True)], Scene3d(nodes=[]))
+            scene3d = Scene3dClient(Scene3dModel(nodes=[]))
+            scene3d_root = scene3d.add_children([sprite, layer])
+            scene3d_model = Scene3dModel(
+                nodes=list(scene3d_root.value.children or []),
+                options=BakeOptions(endTime=0.0),
+            )
+            self.assertEqual(2, len(scene3d_model.nodes))
+            self.assertEqual(
+                [0, 1], [entry.index for entry in scene3d_model.nodes]
+            )
+            self.assertEqual(Node3dKind.SPRITE, scene3d_model.nodes[0].kind)
+            self.assertEqual("sb/dot.png", scene3d_model.nodes[0].sprite)
+            self.assertEqual(Node3dKind.GROUP, scene3d_model.nodes[1].kind)
+            self.assertEqual(OsbLayer.FOREGROUND, scene3d_model.nodes[1].layer)
+            self.assertTrue(scene3d_model.nodes[1].children_inherit_layer)
+            self.assertEqual(
+                "sb/dot.png", scene3d_model.nodes[1].children[0].sprite
+            )
+            baked3d = generator.generate_scene(Scene(scene3d=scene3d_model))
+            self.assertTrue(
+                any(
+                    entry.texture_path == "sb/dot.png"
+                    for baked_layer in baked3d.layers
+                    for entry in baked_layer.sprites
+                )
+            )
+            node3d = Node3dClient(
+                Node3dModel(kind=Node3dKind.GROUP)
+            ).add_children([sprite])
+            self.assertEqual(
+                Node3dKind.SPRITE, node3d.value.children[0].kind
+            )
+            object3d = Object3dClient(Object3dModel.from_dict({})).add_child(layer)
+            self.assertEqual(
+                Node3dKind.GROUP, object3d.value.children[0].kind
+            )
+            with self.assertRaises(ApiException):
+                Node3dClient(Node3dModel()).add_children(
+                    [Node3dModel(isCamera=True)]
+                )
+        finally:
+            generator.close()
 
 
 if __name__ == "__main__":

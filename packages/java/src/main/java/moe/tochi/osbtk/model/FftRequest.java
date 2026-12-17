@@ -425,7 +425,7 @@ public class FftRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!FftRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != FftRequest.class) {
          return null; // this class only serializes 'FftRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

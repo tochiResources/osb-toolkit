@@ -13,34 +13,34 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../../runtime';
-import type { ParameterValueOneOf } from './ParameterValueOneOf';
+import type { ParameterValueAdditive } from './ParameterValueAdditive';
 import {
-    instanceOfParameterValueOneOf,
-    ParameterValueOneOfFromJSON,
-    ParameterValueOneOfFromJSONTyped,
-    ParameterValueOneOfToJSON,
-} from './ParameterValueOneOf';
-import type { ParameterValueOneOf1 } from './ParameterValueOneOf1';
+    instanceOfParameterValueAdditive,
+    ParameterValueAdditiveFromJSON,
+    ParameterValueAdditiveFromJSONTyped,
+    ParameterValueAdditiveToJSON,
+} from './ParameterValueAdditive';
+import type { ParameterValueFlipHorizontal } from './ParameterValueFlipHorizontal';
 import {
-    instanceOfParameterValueOneOf1,
-    ParameterValueOneOf1FromJSON,
-    ParameterValueOneOf1FromJSONTyped,
-    ParameterValueOneOf1ToJSON,
-} from './ParameterValueOneOf1';
-import type { ParameterValueOneOf2 } from './ParameterValueOneOf2';
+    instanceOfParameterValueFlipHorizontal,
+    ParameterValueFlipHorizontalFromJSON,
+    ParameterValueFlipHorizontalFromJSONTyped,
+    ParameterValueFlipHorizontalToJSON,
+} from './ParameterValueFlipHorizontal';
+import type { ParameterValueFlipVertical } from './ParameterValueFlipVertical';
 import {
-    instanceOfParameterValueOneOf2,
-    ParameterValueOneOf2FromJSON,
-    ParameterValueOneOf2FromJSONTyped,
-    ParameterValueOneOf2ToJSON,
-} from './ParameterValueOneOf2';
+    instanceOfParameterValueFlipVertical,
+    ParameterValueFlipVerticalFromJSON,
+    ParameterValueFlipVerticalFromJSONTyped,
+    ParameterValueFlipVerticalToJSON,
+} from './ParameterValueFlipVertical';
 
 /**
  * @type ParameterValue
  * A parameter command's numeric payload.
  * @export
  */
-export type ParameterValue = ParameterValueOneOf | ParameterValueOneOf1 | ParameterValueOneOf2;
+export type ParameterValue = ParameterValueAdditive | ParameterValueFlipHorizontal | ParameterValueFlipVertical;
 
 /**
  * Decodes JSON data into `ParameterValue`.
@@ -59,14 +59,14 @@ export function ParameterValueFromJSONTyped(json: any, ignoreDiscriminator: bool
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfParameterValueOneOf(json)) {
-        return ParameterValueOneOfFromJSONTyped(json, true);
+    if (instanceOfParameterValueAdditive(json)) {
+        return ParameterValueAdditiveFromJSONTyped(json, true);
     }
-    if (instanceOfParameterValueOneOf1(json)) {
-        return ParameterValueOneOf1FromJSONTyped(json, true);
+    if (instanceOfParameterValueFlipHorizontal(json)) {
+        return ParameterValueFlipHorizontalFromJSONTyped(json, true);
     }
-    if (instanceOfParameterValueOneOf2(json)) {
-        return ParameterValueOneOf2FromJSONTyped(json, true);
+    if (instanceOfParameterValueFlipVertical(json)) {
+        return ParameterValueFlipVerticalFromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -88,14 +88,14 @@ export function ParameterValueToJSONTyped(value?: ParameterValue | null, ignoreD
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfParameterValueOneOf(value)) {
-        return ParameterValueOneOfToJSON(value as ParameterValueOneOf);
+    if (instanceOfParameterValueAdditive(value)) {
+        return ParameterValueAdditiveToJSON(value as ParameterValueAdditive);
     }
-    if (instanceOfParameterValueOneOf1(value)) {
-        return ParameterValueOneOf1ToJSON(value as ParameterValueOneOf1);
+    if (instanceOfParameterValueFlipHorizontal(value)) {
+        return ParameterValueFlipHorizontalToJSON(value as ParameterValueFlipHorizontal);
     }
-    if (instanceOfParameterValueOneOf2(value)) {
-        return ParameterValueOneOf2ToJSON(value as ParameterValueOneOf2);
+    if (instanceOfParameterValueFlipVertical(value)) {
+        return ParameterValueFlipVerticalToJSON(value as ParameterValueFlipVertical);
     }
     return {};
 }

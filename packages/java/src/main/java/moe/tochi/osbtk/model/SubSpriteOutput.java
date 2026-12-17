@@ -372,7 +372,7 @@ public class SubSpriteOutput {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!SubSpriteOutput.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != SubSpriteOutput.class) {
          return null; // this class only serializes 'SubSpriteOutput' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

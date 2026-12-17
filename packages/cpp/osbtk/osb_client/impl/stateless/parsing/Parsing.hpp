@@ -13,7 +13,7 @@ inline Json ParsingBase::export_osu(const ExportOsuOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<BeatmapModel, T>, int>> inline Json ParsingBase::export_osu(T&& value) {
     ExportOsuOptions positional_options;
     positional_options.beatmap = std::forward<T>(value);
-    return export_osu(positional_options);
+    return ParsingBase::export_osu(positional_options);
 }
 
 inline Json ParsingBase::export_osz(const OszExportOptions& options) {
@@ -24,7 +24,7 @@ inline Json ParsingBase::export_osz(std::vector<std::string> files, std::string 
     OszExportOptions positional_options;
     positional_options.files = files;
     positional_options.output = output;
-    return export_osz(positional_options);
+    return ParsingBase::export_osz(positional_options);
 }
 
 inline Json ParsingBase::import_osz(const OszImportOptions& options) {
@@ -35,7 +35,41 @@ inline Json ParsingBase::import_osz(std::string output_dir, std::string path) {
     OszImportOptions positional_options;
     positional_options.output_dir = output_dir;
     positional_options.path = path;
-    return import_osz(positional_options);
+    return ParsingBase::import_osz(positional_options);
+}
+
+inline Json ParsingBase::parse_gltf(const ParseBytesOptions& options) {
+    return detail::call(configuration(), "Parsing.parseGltf", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json ParsingBase::parse_gltf(T&& value) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return ParsingBase::parse_gltf(positional_options);
+}
+
+inline Json ParsingBase::parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = bytes;
+    positional_options.parse_options = parse_options;
+    return ParsingBase::parse_gltf(positional_options);
+}
+
+inline Json ParsingBase::parse_obj(const ParseObjOptions& options) {
+    return detail::call(configuration(), "Parsing.parseObj", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ParsingBase::parse_obj(T&& value) {
+    ParseObjOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return ParsingBase::parse_obj(positional_options);
+}
+
+inline Json ParsingBase::parse_obj(std::string text, std::optional<ObjParseOptions> parse_options) {
+    ParseObjOptions positional_options;
+    positional_options.text = text;
+    positional_options.parse_options = parse_options;
+    return ParsingBase::parse_obj(positional_options);
 }
 
 inline Json ParsingBase::parse_osb(const TextRequestOptions& options) {
@@ -45,7 +79,7 @@ inline Json ParsingBase::parse_osb(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json ParsingBase::parse_osb(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return parse_osb(positional_options);
+    return ParsingBase::parse_osb(positional_options);
 }
 
 inline sdk::Beatmap ParsingBase::parse_osu(const TextRequestOptions& options) {
@@ -55,7 +89,7 @@ inline sdk::Beatmap ParsingBase::parse_osu(const TextRequestOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline sdk::Beatmap ParsingBase::parse_osu(T&& value) {
     TextRequestOptions positional_options;
     positional_options.text = std::forward<T>(value);
-    return parse_osu(positional_options);
+    return ParsingBase::parse_osu(positional_options);
 }
 
 inline sdk::Beatmap ParsingBase::parse_osu_file(const PathOptions& options) {
@@ -65,7 +99,24 @@ inline sdk::Beatmap ParsingBase::parse_osu_file(const PathOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline sdk::Beatmap ParsingBase::parse_osu_file(T&& value) {
     PathOptions positional_options;
     positional_options.path = std::forward<T>(value);
-    return parse_osu_file(positional_options);
+    return ParsingBase::parse_osu_file(positional_options);
+}
+
+inline Json ParsingBase::parse_stl(const ParseBytesOptions& options) {
+    return detail::call(configuration(), "Parsing.parseStl", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json ParsingBase::parse_stl(T&& value) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return ParsingBase::parse_stl(positional_options);
+}
+
+inline Json ParsingBase::parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = bytes;
+    positional_options.parse_options = parse_options;
+    return ParsingBase::parse_stl(positional_options);
 }
 
 inline sdk::PointList ParsingBase::simplify(const SimplifyOptions& options) {
@@ -76,7 +127,7 @@ inline sdk::PointList ParsingBase::simplify(std::vector<sdk::Vector2> points, do
     SimplifyOptions positional_options;
     positional_options.points = points;
     positional_options.tolerance = tolerance;
-    return simplify(positional_options);
+    return ParsingBase::simplify(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

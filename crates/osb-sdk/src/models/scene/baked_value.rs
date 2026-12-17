@@ -16,14 +16,14 @@ use serde::{Deserialize, Serialize};
 #[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
 #[serde(untagged)]
 pub enum BakedValue {
-    BakedValueOneOf(Box<models::BakedValueOneOf>),
-    BakedValueOneOf1(Box<models::BakedValueOneOf1>),
-    BakedValueOneOf2(Box<models::BakedValueOneOf2>),
+    BakedValueScalar(Box<models::BakedValueScalar>),
+    BakedValueVector2(Box<models::BakedValueVector2>),
+    BakedValueColor(Box<models::BakedValueColor>),
 }
 
 impl Default for BakedValue {
     fn default() -> Self {
-        Self::BakedValueOneOf(Default::default())
+        Self::BakedValueScalar(Default::default())
     }
 }
 ///

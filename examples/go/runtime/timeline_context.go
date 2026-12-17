@@ -14,6 +14,7 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
@@ -79,7 +80,14 @@ func main() {
 		panic(err)
 	}
 
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	sceneClient := osbClientRuntime.NewScene2d()
+	defer sceneClient.Close()
+	rootName := "root"
+	root, _, err := sceneClient.CreateNode(ctx, options.Node2dCreateOptions{Name: &rootName})
+	if err != nil {
+		panic(err)
+	}
+	sprite, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
 		Name:        shared.Ptr("dot"),
 		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
@@ -87,18 +95,22 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	sceneName := "timeline-scene"
-	var sceneInput osb.Scene2d
-	sceneInput.SetName(sceneName)
-	scene, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{
-		Child: osb.Node2dAsNode2dChild(sprite),
-		Scene: sceneInput,
+	spriteModel := shared.AsModel[osb.Node2d](sprite.Value())
+	rootObject := osbClientRuntime.NewObject2dWithValue(shared.AsModel[osb.Object2d](root.Value()))
+	defer rootObject.Close()
+	withChild, _, err := rootObject.AddChild(ctx, options.Object2dAddChildOptions{
+		Child: osb.Node2dAsNode2dChild(&spriteModel),
 	})
 	if err != nil {
 		panic(err)
 	}
+	rootModel := shared.AsModel[osb.Node2d](withChild.Value())
+	sceneName := "timeline-scene"
+	var sceneInput osb.Scene2d
+	sceneInput.SetName(sceneName)
+	sceneInput.Root = &rootModel
 	var timelineScene osb.Scene
-	timelineScene.SetScene2d(*scene)
+	timelineScene.SetScene2d(sceneInput)
 	timeline, _, err = client.TimelineContext.AddScene(ctx, options.TimelineContextAddSceneOptions{
 		Timeline: *timeline,
 		Scene:    timelineScene,
@@ -107,26 +119,28 @@ func main() {
 		panic(err)
 	}
 
-	world, _, err := client.World.Create(ctx, options.WorldCreateOptions{Name: shared.Ptr("timeline-world")})
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
-	world, _, err = client.World.AddTimeline(ctx, options.WorldAddTimelineOptions{
-		World:    *world,
+	defer sb.Close()
+	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{Name: shared.Ptr("timeline-world")})
+	if err != nil {
+		panic(err)
+	}
+	withTimeline, _, err := world.AddTimeline(ctx, options.WorldAddTimelineOptions{
 		Timeline: *timeline,
 	})
 	if err != nil {
 		panic(err)
 	}
-	activeTimeline, _, err := client.World.ActiveTimeline(ctx, options.WorldTimeOptions{
-		World: *world,
-		Time:  shared.Ptr(1000.0),
+	activeTimeline, _, err := withTimeline.ActiveTimeline(ctx, options.WorldTimeOptions{
+		Time: shared.Ptr(1000.0),
 	})
 	if err != nil {
 		panic(err)
 	}
-	baked, _, err := client.World.Generate(ctx, options.WorldGenerateOptions{
-		World: *world,
+	baked, _, err := withTimeline.Generate(ctx, options.WorldGenerateOptions{
 		Options: &osb.BakeOptions{
 			StartTime: *osb.NewNullableFloat64(shared.Ptr(0.0)),
 			EndTime:   *osb.NewNullableFloat64(shared.Ptr(0.0)),

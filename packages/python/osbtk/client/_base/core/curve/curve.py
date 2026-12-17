@@ -22,7 +22,7 @@ from osbtk.models.api.curve.point_list_result import PointListResult
 from osbtk.models.api.curve.stroke_request import StrokeRequest
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import ArcOptions, BooleanOptions, CurveDistanceOptions, CurveOffsetOptions, CurveOptions, CurvePointOptions, CurveSampleOptions, EllipseOptions, FitOptions, LineIntersectOptions, StrokeOptions, to_kwargs
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
 

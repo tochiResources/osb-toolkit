@@ -34,7 +34,7 @@ public abstract class Layer extends moe.tochi.osbtk.client.base.runtime.Layer im
      * @return true when the value is a `Layer` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Layer;
+        return value instanceof moe.tochi.osbtk.client.base.runtime.Layer;
     }
 
     /**

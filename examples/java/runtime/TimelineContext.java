@@ -2,6 +2,7 @@ package runtime;
 
 import java.util.List;
 
+import moe.tochi.osbtk.client.Node2dCreateOptions;
 import moe.tochi.osbtk.client.Sprite2dCreateOptions;
 import moe.tochi.osbtk.client.TimelineContextAddSceneOptions;
 import moe.tochi.osbtk.client.TimelineContextAssignMapsetOptions;
@@ -12,7 +13,7 @@ import moe.tochi.osbtk.client.WorldAddTimelineOptions;
 import moe.tochi.osbtk.client.WorldCreateOptions;
 import moe.tochi.osbtk.client.WorldGenerateOptions;
 import moe.tochi.osbtk.client.WorldTimeOptions;
-import moe.tochi.osbtk.client.Scene2dAddChildOptions;
+import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakeOptions;
 import moe.tochi.osbtk.model.Mapset;
@@ -22,7 +23,6 @@ import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimelineContextInfo;
-import moe.tochi.osbtk.model.World;
 import shared.Examples;
 
 /** Runtime timeline context: mapset assignment, difficulty selection, timeline-hosted scenes and world baking. */
@@ -56,48 +56,67 @@ public final class TimelineContext {
         TimelineContextInfo info = moe.tochi.osbtk.client.libraries.TimelineContext.contextInfo(
                 TimelineContextTimeOptions.builder().timeline(timeline).time(1000.0).build());
 
-        Node2d sprite = moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
-                Sprite2dCreateOptions.builder()
-                        .texturePath("sb/dot.png")
-                        .name("dot")
-                        .origin(OsbOrigin.CENTRE)
-                        .build());
-        Scene2d scene = moe.tochi.osbtk.client.libraries.Scene2d.addChild(
-                Scene2dAddChildOptions.builder()
-                        .child(sprite)
-                        .scene(new Scene2d().name("timeline-scene"))
-                        .build());
+        Scene2d scene;
+        try (moe.tochi.osbtk.client.runtime.Scene2d sceneClient =
+                new moe.tochi.osbtk.client.runtime.Scene2d()) {
+            moe.tochi.osbtk.client.runtime.Node2d root =
+                    sceneClient.createNode(Node2dCreateOptions.builder().build());
+            moe.tochi.osbtk.client.runtime.Sprite2d sprite =
+                    sceneClient.createSprite(
+                            Sprite2dCreateOptions.builder()
+                                    .texturePath("sb/dot.png")
+                                    .name("dot")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            try (moe.tochi.osbtk.client.runtime.Object2d rootObject =
+                    new moe.tochi.osbtk.client.runtime.Object2d(root.value())) {
+                moe.tochi.osbtk.client.runtime.Object2d withChild =
+                        rootObject.addChild(Examples.asModel(sprite.value(), Node2d.class));
+                Node2d rootModel = Examples.asModel(withChild.value(), Node2d.class);
+                scene =
+                        new Scene2d()
+                                .name("timeline-scene")
+                                .root(rootModel);
+            }
+        }
         timeline = moe.tochi.osbtk.client.libraries.TimelineContext.addScene(
                 TimelineContextAddSceneOptions.builder()
                         .timeline(timeline)
                         .scene(new Scene().scene2d(scene))
                         .build());
 
-        World world = moe.tochi.osbtk.client.libraries.World.create(
-                WorldCreateOptions.builder().name("timeline-world").build());
-        world = moe.tochi.osbtk.client.libraries.World.addTimeline(
-                WorldAddTimelineOptions.builder().world(world).timeline(timeline).build());
-        ActiveItemResult activeTimeline = moe.tochi.osbtk.client.libraries.World.activeTimeline(
-                WorldTimeOptions.builder().world(world).time(1000.0).build());
-        Storyboard baked = moe.tochi.osbtk.client.libraries.World.generate(
-                WorldGenerateOptions.builder()
-                        .world(world)
-                        .options(new BakeOptions().startTime(0.0).endTime(0.0))
-                        .build());
+        try (Generator generator = new Generator();
+                moe.tochi.osbtk.client.runtime.World world =
+                        generator.createWorld(
+                                WorldCreateOptions.builder()
+                                        .name("timeline-world")
+                                        .build())) {
+            moe.tochi.osbtk.client.runtime.World withTimeline =
+                    world.addTimeline(
+                            WorldAddTimelineOptions.builder().timeline(timeline).build());
+            ActiveItemResult activeTimeline =
+                    withTimeline.activeTimeline(
+                            WorldTimeOptions.builder().time(1000.0).build());
+            Storyboard baked =
+                    withTimeline.generate(
+                            WorldGenerateOptions.builder()
+                                    .options(new BakeOptions().startTime(0.0).endTime(0.0))
+                                    .build());
 
-        int sprites = baked.getLayers().stream()
-                .mapToInt(layer -> layer.getSprites().size())
-                .sum();
-        System.out.println(
-                Examples.map(
-                        "timeline", timeline.getName(),
-                        "mapset", info.getActiveMapset(),
-                        "difficulty", info.getActiveDifficulty(),
-                        "activeBeatmap", active.getBeatmap() != null ? active.getBeatmap().getVersion() : null,
-                        "bpm", info.getBpm(),
-                        "activeTimeline", Examples.map(
-                                "found", activeTimeline.getFound(),
-                                "name", activeTimeline.getName()),
-                        "sprites", sprites));
+            int sprites = baked.getLayers().stream()
+                    .mapToInt(layer -> layer.getSprites().size())
+                    .sum();
+            System.out.println(
+                    Examples.map(
+                            "timeline", timeline.getName(),
+                            "mapset", info.getActiveMapset(),
+                            "difficulty", info.getActiveDifficulty(),
+                            "activeBeatmap", active.getBeatmap() != null ? active.getBeatmap().getVersion() : null,
+                            "bpm", info.getBpm(),
+                            "activeTimeline", Examples.map(
+                                    "found", activeTimeline.getFound(),
+                                    "name", activeTimeline.getName()),
+                            "sprites", sprites));
+        }
     }
 }

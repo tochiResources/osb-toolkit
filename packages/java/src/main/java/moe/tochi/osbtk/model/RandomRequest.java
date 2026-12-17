@@ -196,7 +196,7 @@ public class RandomRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!RandomRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != RandomRequest.class) {
          return null; // this class only serializes 'RandomRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

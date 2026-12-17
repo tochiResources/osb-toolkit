@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client;
 import moe.tochi.osbtk.model.GlyphAtlas;
 import moe.tochi.osbtk.model.TextOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * A text layout/plane request.

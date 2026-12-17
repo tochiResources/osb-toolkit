@@ -13,14 +13,14 @@ inline Json HelpersBase::call(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json HelpersBase::call(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return call(positional_options);
+    return HelpersBase::call(positional_options);
 }
 
 inline Json HelpersBase::call(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return call(positional_options);
+    return HelpersBase::call(positional_options);
 }
 
 inline Json HelpersBase::commands(const HelperOptions& options) {
@@ -32,14 +32,14 @@ inline Json HelpersBase::commands(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json HelpersBase::commands(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return commands(positional_options);
+    return HelpersBase::commands(positional_options);
 }
 
 inline Json HelpersBase::commands(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return commands(positional_options);
+    return HelpersBase::commands(positional_options);
 }
 
 inline Json HelpersBase::keyframes(const HelperOptions& options) {
@@ -51,14 +51,14 @@ inline Json HelpersBase::keyframes(const HelperOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json HelpersBase::keyframes(T&& value) {
     HelperOptions positional_options;
     positional_options.name = std::forward<T>(value);
-    return keyframes(positional_options);
+    return HelpersBase::keyframes(positional_options);
 }
 
 inline Json HelpersBase::keyframes(std::string name, std::string input) {
     HelperOptions positional_options;
     positional_options.name = name;
     positional_options.input_json = input;
-    return keyframes(positional_options);
+    return HelpersBase::keyframes(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

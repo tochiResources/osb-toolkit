@@ -14,7 +14,7 @@ inline Json TextBase::layout(GlyphAtlas atlas, std::string text) {
     TextLayoutOptions positional_options;
     positional_options.atlas = atlas;
     positional_options.text = text;
-    return layout(positional_options);
+    return TextBase::layout(positional_options);
 }
 
 inline Json TextBase::layout(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options) {
@@ -22,7 +22,7 @@ inline Json TextBase::layout(GlyphAtlas atlas, std::string text, std::optional<T
     positional_options.atlas = atlas;
     positional_options.text = text;
     positional_options.layout_options = layout_options;
-    return layout(positional_options);
+    return TextBase::layout(positional_options);
 }
 
 inline Json TextBase::plane(const TextLayoutOptions& options) {
@@ -33,7 +33,7 @@ inline Json TextBase::plane(GlyphAtlas atlas, std::string text) {
     TextLayoutOptions positional_options;
     positional_options.atlas = atlas;
     positional_options.text = text;
-    return plane(positional_options);
+    return TextBase::plane(positional_options);
 }
 
 inline Json TextBase::plane(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options) {
@@ -41,7 +41,7 @@ inline Json TextBase::plane(GlyphAtlas atlas, std::string text, std::optional<Te
     positional_options.atlas = atlas;
     positional_options.text = text;
     positional_options.layout_options = layout_options;
-    return plane(positional_options);
+    return TextBase::plane(positional_options);
 }
 
 } // namespace osbtk::osb_client::detail

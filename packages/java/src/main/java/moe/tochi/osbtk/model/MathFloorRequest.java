@@ -168,7 +168,7 @@ public class MathFloorRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathFloorRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathFloorRequest.class) {
          return null; // this class only serializes 'MathFloorRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

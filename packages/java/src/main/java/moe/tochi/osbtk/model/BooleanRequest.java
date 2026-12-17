@@ -266,7 +266,7 @@ public class BooleanRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!BooleanRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != BooleanRequest.class) {
          return null; // this class only serializes 'BooleanRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

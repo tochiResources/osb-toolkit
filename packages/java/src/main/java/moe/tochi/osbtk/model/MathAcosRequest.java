@@ -168,7 +168,7 @@ public class MathAcosRequest {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (!MathAcosRequest.class.isAssignableFrom(type.getRawType())) {
+       if (type.getRawType() != MathAcosRequest.class) {
          return null; // this class only serializes 'MathAcosRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);

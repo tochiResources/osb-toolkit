@@ -23,8 +23,8 @@ from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
-from osbtk.models.scene.node3d import Node3d
-from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
+from osbtk.models.storyboard.node3d import Node3d
+from osbtk.models.storyboard.transform_timeline3d import TransformTimeline3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python

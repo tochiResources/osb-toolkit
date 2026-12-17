@@ -17,32 +17,34 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
-from typing import Any, ClassVar, Dict, List, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt
+from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
+from osbtk.models.color.color4 import Color4
 from osbtk.models.core.matrix4 import Matrix4
+from osbtk.models.storyboard.sorter_type import SorterType
+from osbtk.models.core.vector3 import Vector3
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
 
-_MODEL_FIELD_UNSET: Any = object()
-
-
-class Camera3dState(BaseModel):
+from osbtk.models.storyboard.node3d_state import Node3dState
+class Camera3dState(Node3dState):
     """
-    The sampled camera values needed by the orientation/subdivision algorithms.
+    Sampled state of a 3D camera.
     """ # noqa: E501
-    aspect_ratio: Union[StrictFloat, StrictInt] = Field(description="The camera aspect ratio.", alias="aspectRatio")
-    dof_focus: Union[StrictFloat, StrictInt] = Field(description="DOF focus.", alias="dofFocus")
-    dof_max_blur: Union[StrictFloat, StrictInt] = Field(description="DOF max blur.", alias="dofMaxBlur")
-    dof_range: Union[StrictFloat, StrictInt] = Field(description="DOF range.", alias="dofRange")
-    far_clip: Union[StrictFloat, StrictInt] = Field(description="Far clip.", alias="farClip")
-    far_fade: Union[StrictFloat, StrictInt] = Field(description="Far fade.", alias="farFade")
-    focus_distance: Union[StrictFloat, StrictInt] = Field(description="The focus distance.", alias="focusDistance")
-    near_clip: Union[StrictFloat, StrictInt] = Field(description="Near clip.", alias="nearClip")
-    near_fade: Union[StrictFloat, StrictInt] = Field(description="Near fade.", alias="nearFade")
-    resolution_scale: Union[StrictFloat, StrictInt] = Field(description="Screen pixels per world unit.", alias="resolutionScale")
-    view_projection: Matrix4 = Field(description="The camera view-projection matrix.", alias="viewProjection")
-    __properties: ClassVar[List[str]] = ["aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"]
+    aspect_ratio: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The camera aspect ratio.", alias="aspectRatio")
+    dof_focus: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="DOF focus.", alias="dofFocus")
+    dof_max_blur: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="DOF max blur.", alias="dofMaxBlur")
+    dof_range: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="DOF range.", alias="dofRange")
+    far_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Far clip.", alias="farClip")
+    far_fade: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Far fade.", alias="farFade")
+    focus_distance: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The focus distance.", alias="focusDistance")
+    near_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Near clip.", alias="nearClip")
+    near_fade: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Near fade.", alias="nearFade")
+    resolution_scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Screen pixels per world unit.", alias="resolutionScale")
+    view_projection: Optional[Matrix4] = Field(default=None, description="The camera view-projection matrix.", alias="viewProjection")
+    __properties: ClassVar[List[str]] = ["color", "determinant", "dofDisabled", "dofLevel", "lodDisabled", "lodLevel", "opacity", "position", "rotation", "rotationBefore", "rotationXyz", "scale", "time", "worldTransform", "zDepth", "dimensions", "origin", "sortIndex", "sorter", "worldPosition", "worldRotation", "worldScale", "aspectRatio", "dofFocus", "dofMaxBlur", "dofRange", "farClip", "farFade", "focusDistance", "nearClip", "nearFade", "resolutionScale", "viewProjection"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -51,46 +53,6 @@ class Camera3dState(BaseModel):
         protected_namespaces=(),
     )
 
-
-    def __init__(
-        self,
-        aspect_ratio: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        dof_focus: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        dof_max_blur: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        dof_range: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        far_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        far_fade: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        focus_distance: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        near_clip: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        near_fade: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        resolution_scale: Union[StrictFloat, StrictInt] = _MODEL_FIELD_UNSET,
-        view_projection: Matrix4 = _MODEL_FIELD_UNSET,
-        **data: Any,
-    ) -> None:
-        """Initializes the model with its required fields populated."""
-        if aspect_ratio is not _MODEL_FIELD_UNSET:
-            data["aspect_ratio"] = aspect_ratio
-        if dof_focus is not _MODEL_FIELD_UNSET:
-            data["dof_focus"] = dof_focus
-        if dof_max_blur is not _MODEL_FIELD_UNSET:
-            data["dof_max_blur"] = dof_max_blur
-        if dof_range is not _MODEL_FIELD_UNSET:
-            data["dof_range"] = dof_range
-        if far_clip is not _MODEL_FIELD_UNSET:
-            data["far_clip"] = far_clip
-        if far_fade is not _MODEL_FIELD_UNSET:
-            data["far_fade"] = far_fade
-        if focus_distance is not _MODEL_FIELD_UNSET:
-            data["focus_distance"] = focus_distance
-        if near_clip is not _MODEL_FIELD_UNSET:
-            data["near_clip"] = near_clip
-        if near_fade is not _MODEL_FIELD_UNSET:
-            data["near_fade"] = near_fade
-        if resolution_scale is not _MODEL_FIELD_UNSET:
-            data["resolution_scale"] = resolution_scale
-        if view_projection is not _MODEL_FIELD_UNSET:
-            data["view_projection"] = view_projection
-        super().__init__(**data)
 
     def to_str(self) -> str:
         """Returns the string representation of the model using alias"""
@@ -123,9 +85,57 @@ class Camera3dState(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of color
+        if self.color:
+            _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of position
+        if self.position:
+            _dict['position'] = self.position.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation
+        if self.rotation:
+            _dict['rotation'] = self.rotation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_before
+        if self.rotation_before:
+            _dict['rotationBefore'] = self.rotation_before.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_xyz
+        if self.rotation_xyz:
+            _dict['rotationXyz'] = self.rotation_xyz.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of scale
+        if self.scale:
+            _dict['scale'] = self.scale.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_transform
+        if self.world_transform:
+            _dict['worldTransform'] = self.world_transform.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of dimensions
+        if self.dimensions:
+            _dict['dimensions'] = self.dimensions.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_position
+        if self.world_position:
+            _dict['worldPosition'] = self.world_position.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_rotation
+        if self.world_rotation:
+            _dict['worldRotation'] = self.world_rotation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of world_scale
+        if self.world_scale:
+            _dict['worldScale'] = self.world_scale.to_dict()
         # override the default output from pydantic by calling `to_dict()` of view_projection
         if self.view_projection:
             _dict['viewProjection'] = self.view_projection.to_dict()
+        # set to None if origin (nullable) is None
+        # and model_fields_set contains the field
+        if self.origin is None and "origin" in self.model_fields_set:
+            _dict['origin'] = None
+
+        # set to None if sort_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.sort_index is None and "sort_index" in self.model_fields_set:
+            _dict['sortIndex'] = None
+
+        # set to None if sorter (nullable) is None
+        # and model_fields_set contains the field
+        if self.sorter is None and "sorter" in self.model_fields_set:
+            _dict['sorter'] = None
+
         return _dict
 
     @classmethod
@@ -138,6 +148,28 @@ class Camera3dState(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
+            "determinant": obj.get("determinant"),
+            "dofDisabled": obj.get("dofDisabled"),
+            "dofLevel": obj.get("dofLevel"),
+            "lodDisabled": obj.get("lodDisabled"),
+            "lodLevel": obj.get("lodLevel"),
+            "opacity": obj.get("opacity"),
+            "position": Vector3.from_dict(obj["position"]) if obj.get("position") is not None else None,
+            "rotation": Vector3.from_dict(obj["rotation"]) if obj.get("rotation") is not None else None,
+            "rotationBefore": Vector3.from_dict(obj["rotationBefore"]) if obj.get("rotationBefore") is not None else None,
+            "rotationXyz": Vector3.from_dict(obj["rotationXyz"]) if obj.get("rotationXyz") is not None else None,
+            "scale": Vector3.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
+            "time": obj.get("time"),
+            "worldTransform": Matrix4.from_dict(obj["worldTransform"]) if obj.get("worldTransform") is not None else None,
+            "zDepth": obj.get("zDepth"),
+            "dimensions": Vector3.from_dict(obj["dimensions"]) if obj.get("dimensions") is not None else None,
+            "origin": obj.get("origin"),
+            "sortIndex": obj.get("sortIndex"),
+            "sorter": obj.get("sorter"),
+            "worldPosition": Vector3.from_dict(obj["worldPosition"]) if obj.get("worldPosition") is not None else None,
+            "worldRotation": Vector3.from_dict(obj["worldRotation"]) if obj.get("worldRotation") is not None else None,
+            "worldScale": Vector3.from_dict(obj["worldScale"]) if obj.get("worldScale") is not None else None,
             "aspectRatio": obj.get("aspectRatio"),
             "dofFocus": obj.get("dofFocus"),
             "dofMaxBlur": obj.get("dofMaxBlur"),

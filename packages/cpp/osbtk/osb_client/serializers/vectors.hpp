@@ -20,6 +20,12 @@ inline std::string json(const std::vector<double>& value) {
     });
 }
 
+inline std::string json(const std::vector<ChannelKeyframe>& value) {
+    return detail::array_json(value, [](const ChannelKeyframe& item) {
+        return json(item);
+    });
+}
+
 inline std::string json(const std::vector<BeatmapBreak>& value) {
     return detail::array_json(value, [](const BeatmapBreak& item) {
         return json(item);
@@ -44,8 +50,44 @@ inline std::string json(const std::vector<ControlPointModel>& value) {
     });
 }
 
-inline std::string json(const std::vector<ChannelKeyframe>& value) {
-    return detail::array_json(value, [](const ChannelKeyframe& item) {
+inline std::string json(const std::vector<StoryboardCommand>& value) {
+    return detail::array_json(value, [](const StoryboardCommand& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardLoop>& value) {
+    return detail::array_json(value, [](const StoryboardLoop& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardTrigger>& value) {
+    return detail::array_json(value, [](const StoryboardTrigger& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardSample>& value) {
+    return detail::array_json(value, [](const StoryboardSample& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardSprite>& value) {
+    return detail::array_json(value, [](const StoryboardSprite& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardLayer>& value) {
+    return detail::array_json(value, [](const StoryboardLayer& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<BeatmapModel>& value) {
+    return detail::array_json(value, [](const BeatmapModel& item) {
         return json(item);
     });
 }
@@ -58,12 +100,6 @@ inline std::string json(const std::vector<int>& value) {
 
 inline std::string json(const std::vector<MeshFace>& value) {
     return detail::array_json(value, [](const MeshFace& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardCommand>& value) {
-    return detail::array_json(value, [](const StoryboardCommand& item) {
         return json(item);
     });
 }
@@ -146,42 +182,6 @@ inline std::string json(const std::vector<sdk::Vector3>& value) {
     });
 }
 
-inline std::string json(const std::vector<StoryboardLoop>& value) {
-    return detail::array_json(value, [](const StoryboardLoop& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardTrigger>& value) {
-    return detail::array_json(value, [](const StoryboardTrigger& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardSample>& value) {
-    return detail::array_json(value, [](const StoryboardSample& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardSprite>& value) {
-    return detail::array_json(value, [](const StoryboardSprite& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<StoryboardLayer>& value) {
-    return detail::array_json(value, [](const StoryboardLayer& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<BeatmapModel>& value) {
-    return detail::array_json(value, [](const BeatmapModel& item) {
-        return json(item);
-    });
-}
-
 inline std::string json(const std::vector<Mapset>& value) {
     return detail::array_json(value, [](const Mapset& item) {
         return json(item);
@@ -233,6 +233,12 @@ inline std::string json(const std::vector<EasingSegment>& value) {
 inline std::string json(const std::vector<LoopSample>& value) {
     return detail::array_json(value, [](const LoopSample& item) {
         return json(item);
+    });
+}
+
+inline std::string json(const std::vector<sdk::ChannelAxis>& value) {
+    return detail::array_json(value, [](const sdk::ChannelAxis& item) {
+        return sdk::detail::quote(sdk::to_string(item));
     });
 }
 

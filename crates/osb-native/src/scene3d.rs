@@ -4,6 +4,7 @@
 /// Bakes a `Scene3d` JSON value, embedding any nested `scene2d` subtrees
 /// and selecting the active camera (the active-command camera with the largest
 /// index, falling back to the largest-index camera or the legacy camera).
+#[allow(dead_code)]
 pub fn generate_scene3d(value: &Value) -> String {
     let Some(input_value) = value.get("input") else {
         return error_json("Scene3d.generate requires `input`");
@@ -70,6 +71,7 @@ use crate::helpers::parse_scene2d;
 use crate::{error_json, to_json};
 
 /// `Scene3d.addChild`: append a node to the scene's root list.
+#[allow(dead_code)]
 pub fn add_child(value: &Value) -> String {
     let request: osb_api::storyboarding3d::Scene3dAddChildRequest =
         match serde_json::from_value(value.clone()) {
@@ -91,6 +93,7 @@ pub fn add_child(value: &Value) -> String {
 }
 
 /// `Scene3d.addChildren`: append multiple children to the scene's root list.
+#[allow(dead_code)]
 pub fn add_children(value: &Value) -> String {
     let request: osb_api::storyboarding3d::Scene3dAddChildrenRequest =
         match serde_json::from_value(value.clone()) {
@@ -117,6 +120,7 @@ pub fn add_children(value: &Value) -> String {
 }
 
 /// `Scene3d.timeRange`: the keyframed span of the scene's nodes and timelines.
+#[allow(dead_code)]
 pub fn time_range(value: &Value) -> String {
     let Some(scene) = value.get("scene") else {
         return error_json("Scene3d.timeRange requires `scene`");
@@ -133,6 +137,7 @@ pub fn time_range(value: &Value) -> String {
     to_json(&json!({ "start": start, "end": end }))
 }
 
+#[allow(dead_code)]
 fn collect_times(value: &Value, times: &mut Vec<f64>) {
     match value {
         Value::Object(object) => {

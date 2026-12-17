@@ -1,13 +1,35 @@
 #nullable disable
+#pragma warning disable CS0108, CS0109, CS0114
 using System;
 using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using Animation2dRuntime = global::tochiRes.osbTK.Client.Runtime.Animation2d;
+using Animation3dRuntime = global::tochiRes.osbTK.Client.Runtime.Animation3d;
 using AudioRuntime = global::tochiRes.osbTK.Client.Runtime.Audio;
+using BeatmapRuntime = global::tochiRes.osbTK.Client.Runtime.Beatmap;
+using Camera2dRuntime = global::tochiRes.osbTK.Client.Runtime.Camera2d;
+using Camera3dRuntime = global::tochiRes.osbTK.Client.Runtime.Camera3d;
+using ControlPointRuntime = global::tochiRes.osbTK.Client.Runtime.ControlPoint;
 using GroupRuntime = global::tochiRes.osbTK.Client.Runtime.Group;
 using LayerRuntime = global::tochiRes.osbTK.Client.Runtime.Layer;
+using Line2dRuntime = global::tochiRes.osbTK.Client.Runtime.Line2d;
+using Line3dRuntime = global::tochiRes.osbTK.Client.Runtime.Line3d;
+using Mesh2dRuntime = global::tochiRes.osbTK.Client.Runtime.Mesh2d;
+using Mesh3dRuntime = global::tochiRes.osbTK.Client.Runtime.Mesh3d;
+using Node2dRuntime = global::tochiRes.osbTK.Client.Runtime.Node2d;
+using Node3dRuntime = global::tochiRes.osbTK.Client.Runtime.Node3d;
+using Object2dRuntime = global::tochiRes.osbTK.Client.Runtime.Object2d;
+using Object3dRuntime = global::tochiRes.osbTK.Client.Runtime.Object3d;
+using Scene2dRuntime = global::tochiRes.osbTK.Client.Runtime.Scene2d;
+using Scene3dRuntime = global::tochiRes.osbTK.Client.Runtime.Scene3d;
 using SpriteRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite;
+using Sprite2dRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite2d;
+using Sprite3dRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite3d;
+using Triangle2dRuntime = global::tochiRes.osbTK.Client.Runtime.Triangle2d;
+using Triangle3dRuntime = global::tochiRes.osbTK.Client.Runtime.Triangle3d;
+using WorldRuntime = global::tochiRes.osbTK.Client.Runtime.World;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
@@ -73,6 +95,9 @@ public abstract class Generator : IDisposable
 
     /// <summary>Creates the public audio client sharing this generator runtime.</summary>
     protected abstract AudioRuntime CreateAudioClient();
+
+    /// <summary>Wraps a runtime value factory result as its public client.</summary>
+    protected virtual object CreateValueClient(string tag, object value) => value;
 
     /// <summary>
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
@@ -466,6 +491,174 @@ public abstract class Generator : IDisposable
     public Model.ControlPointsResult ControlPoints() => api.ControlPoints();
 
     /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath, bool? Additive) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath, bool? Additive, double? FrameDelay) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <param name="Origin">The 2D anchor origin.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name, Model.OsbOrigin? Origin) =>
+        this.CreateAnimation2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 2D animation object value.
+    /// </summary>
+    /// <param name="options">Create a 2D sprite node value.</param>
+    /// <returns>Create a 2D animation object value.</returns>
+    public Animation2dRuntime CreateAnimation2d(Sprite2dCreateOptions options) => (Animation2dRuntime)CreateValueClient("Animation2d", api.CreateAnimation2d(new Model.Sprite2dCreateRequest(options.Additive, options.FrameDelay, options.Frames, options.LoopType, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath, bool? Additive) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath, bool? Additive, double? FrameDelay) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <param name="Origin">The 3D anchor origin id (`0..8`).</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name, int? Origin) =>
+        this.CreateAnimation3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 3D animation object value.
+    /// </summary>
+    /// <param name="options">Create a 3D sprite node value.</param>
+    /// <returns>Create a 3D animation object value.</returns>
+    public Animation3dRuntime CreateAnimation3d(Sprite3dCreateOptions options) => (Animation3dRuntime)CreateValueClient("Animation3d", api.CreateAnimation3d(new Model.Sprite3dCreateRequest(options.Additive, options.FrameDelay, options.Frames, options.LoopType, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
     /// Create an audio client bound to this generator's runtime.
     /// </summary>
     /// <returns>The audio client is ready</returns>
@@ -476,10 +669,402 @@ public abstract class Generator : IDisposable
     }
 
     /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap() =>
+        this.CreateBeatmap(new BeatmapCreateOptions {  });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <param name="SliderMultiplier">Slider velocity multiplier.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty, SliderMultiplier = SliderMultiplier });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <param name="SliderMultiplier">Slider velocity multiplier.</param>
+    /// <param name="SliderTickRate">Slider tick rate.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty, SliderMultiplier = SliderMultiplier, SliderTickRate = SliderTickRate });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <param name="SliderMultiplier">Slider velocity multiplier.</param>
+    /// <param name="SliderTickRate">Slider tick rate.</param>
+    /// <param name="StackLeniency">Stack leniency.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty, SliderMultiplier = SliderMultiplier, SliderTickRate = SliderTickRate, StackLeniency = StackLeniency });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <param name="SliderMultiplier">Slider velocity multiplier.</param>
+    /// <param name="SliderTickRate">Slider tick rate.</param>
+    /// <param name="StackLeniency">Stack leniency.</param>
+    /// <param name="TimingPoints">Timing points.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<Model.ControlPoint> TimingPoints) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty, SliderMultiplier = SliderMultiplier, SliderTickRate = SliderTickRate, StackLeniency = StackLeniency, TimingPoints = TimingPoints });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <param name="SliderMultiplier">Slider velocity multiplier.</param>
+    /// <param name="SliderTickRate">Slider tick rate.</param>
+    /// <param name="StackLeniency">Stack leniency.</param>
+    /// <param name="TimingPoints">Timing points.</param>
+    /// <param name="Title">The map title.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<Model.ControlPoint> TimingPoints, string Title) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty, SliderMultiplier = SliderMultiplier, SliderTickRate = SliderTickRate, StackLeniency = StackLeniency, TimingPoints = TimingPoints, Title = Title });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="ApproachRate">Approach rate.</param>
+    /// <param name="Artist">The map artist.</param>
+    /// <param name="AudioFilename">The audio filename.</param>
+    /// <param name="BackgroundPath">The mapset background filename.</param>
+    /// <param name="Bookmarks">Editor bookmark timestamps.</param>
+    /// <param name="Breaks">Break intervals.</param>
+    /// <param name="CircleSize">Circle size.</param>
+    /// <param name="ComboColors">Combo colors.</param>
+    /// <param name="Creator">The map creator.</param>
+    /// <param name="FormatVersion">The `.osu` format version.</param>
+    /// <param name="HitObjects">Hit objects.</param>
+    /// <param name="HpDrainRate">HP drain rate.</param>
+    /// <param name="Id">The beatmap id.</param>
+    /// <param name="Mode">The ruleset mode.</param>
+    /// <param name="OverallDifficulty">Overall difficulty.</param>
+    /// <param name="SliderMultiplier">Slider velocity multiplier.</param>
+    /// <param name="SliderTickRate">Slider tick rate.</param>
+    /// <param name="StackLeniency">Stack leniency.</param>
+    /// <param name="TimingPoints">Timing points.</param>
+    /// <param name="Title">The map title.</param>
+    /// <param name="Version">The difficulty name.</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(double ApproachRate, string Artist, string AudioFilename, string BackgroundPath, List<double> Bookmarks, List<Model.BeatmapBreak> Breaks, double CircleSize, List<Model.Color4> ComboColors, string Creator, int FormatVersion, List<Model.HitObject> HitObjects, double HpDrainRate, int Id, int Mode, double OverallDifficulty, double SliderMultiplier, double SliderTickRate, double StackLeniency, List<Model.ControlPoint> TimingPoints, string Title, string Version) =>
+        this.CreateBeatmap(new BeatmapCreateOptions { ApproachRate = ApproachRate, Artist = Artist, AudioFilename = AudioFilename, BackgroundPath = BackgroundPath, Bookmarks = Bookmarks, Breaks = Breaks, CircleSize = CircleSize, ComboColors = ComboColors, Creator = Creator, FormatVersion = FormatVersion, HitObjects = HitObjects, HpDrainRate = HpDrainRate, Id = Id, Mode = Mode, OverallDifficulty = OverallDifficulty, SliderMultiplier = SliderMultiplier, SliderTickRate = SliderTickRate, StackLeniency = StackLeniency, TimingPoints = TimingPoints, Title = Title, Version = Version });
+
+    /// <summary>
+    /// Create a beatmap value from typed fields and return the runtime Beatmap client.
+    /// </summary>
+    /// <param name="options">A `Sprite2d.create` / `Sprite3d.create` request (used by generator factories).</param>
+    /// <returns>Create a beatmap value from typed fields and return the runtime Beatmap client.</returns>
+    public BeatmapRuntime CreateBeatmap(BeatmapCreateOptions options) => (BeatmapRuntime)CreateValueClient("Beatmap", api.CreateBeatmap(new Model.BeatmapCreateRequest(options.ApproachRate, options.Artist, options.AudioFilename, options.BackgroundPath, options.Bookmarks, options.Breaks, options.CircleSize, options.ComboColors, options.Creator, options.FormatVersion, options.HitObjects, options.HpDrainRate, options.Id, options.Mode, options.OverallDifficulty, options.SliderMultiplier, options.SliderTickRate, options.StackLeniency, options.TimingPoints, options.Title, options.Version)));
+
+    /// <summary>
     /// Create an empty 2D camera value for use in a world.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
-    public Model.Camera2d CreateCamera2d() =>
+    public Camera2dRuntime CreateCamera2d() =>
         this.CreateCamera2d(new GeneratorCamera2dCreateOptions {  });
 
     /// <summary>
@@ -487,7 +1072,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <returns>A new 2D camera value</returns>
-    public Model.Camera2d CreateCamera2d(int? Index) =>
+    public Camera2dRuntime CreateCamera2d(int? Index) =>
         this.CreateCamera2d(new GeneratorCamera2dCreateOptions { Index = Index });
 
     /// <summary>
@@ -496,7 +1081,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">An optional camera selection index.</param>
     /// <param name="Name">An optional camera name for generator lookups.</param>
     /// <returns>A new 2D camera value</returns>
-    public Model.Camera2d CreateCamera2d(int? Index, string Name) =>
+    public Camera2dRuntime CreateCamera2d(int? Index, string Name) =>
         this.CreateCamera2d(new GeneratorCamera2dCreateOptions { Index = Index, Name = Name });
 
     /// <summary>
@@ -504,13 +1089,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create a 2D camera value for a generator runtime.</param>
     /// <returns>A new 2D camera value</returns>
-    public Model.Camera2d CreateCamera2d(GeneratorCamera2dCreateOptions options) => api.CreateCamera2d(new Model.GeneratorCamera2dCreateRequest(options.Index, options.Name));
+    public Camera2dRuntime CreateCamera2d(GeneratorCamera2dCreateOptions options) => (Camera2dRuntime)CreateValueClient("Camera2d", api.CreateCamera2d(new Model.GeneratorCamera2dCreateRequest(options.Index, options.Name)));
 
     /// <summary>
     /// Create an empty 3D camera value for use in a world.
     /// </summary>
     /// <returns>A new 3D camera value</returns>
-    public Model.Camera3d CreateCamera3d() =>
+    public Camera3dRuntime CreateCamera3d() =>
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions {  });
 
     /// <summary>
@@ -518,7 +1103,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <returns>A new 3D camera value</returns>
-    public Model.Camera3d CreateCamera3d(int? Index) =>
+    public Camera3dRuntime CreateCamera3d(int? Index) =>
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions { Index = Index });
 
     /// <summary>
@@ -527,7 +1112,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">An optional camera selection index.</param>
     /// <param name="Kind">The 3D projection kind (default perspective).</param>
     /// <returns>A new 3D camera value</returns>
-    public Model.Camera3d CreateCamera3d(int? Index, Model.Camera3dKind? Kind) =>
+    public Camera3dRuntime CreateCamera3d(int? Index, Model.Camera3dKind? Kind) =>
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions { Index = Index, Kind = Kind });
 
     /// <summary>
@@ -537,7 +1122,7 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">The 3D projection kind (default perspective).</param>
     /// <param name="Name">An optional camera name for generator lookups.</param>
     /// <returns>A new 3D camera value</returns>
-    public Model.Camera3d CreateCamera3d(int? Index, Model.Camera3dKind? Kind, string Name) =>
+    public Camera3dRuntime CreateCamera3d(int? Index, Model.Camera3dKind? Kind, string Name) =>
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions { Index = Index, Kind = Kind, Name = Name });
 
     /// <summary>
@@ -545,7 +1130,164 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create a 3D camera value for a generator runtime.</param>
     /// <returns>A new 3D camera value</returns>
-    public Model.Camera3d CreateCamera3d(GeneratorCamera3dCreateOptions options) => api.CreateCamera3d(new Model.GeneratorCamera3dCreateRequest(options.Index, options.Kind, options.Name));
+    public Camera3dRuntime CreateCamera3d(GeneratorCamera3dCreateOptions options) => (Camera3dRuntime)CreateValueClient("Camera3d", api.CreateCamera3d(new Model.GeneratorCamera3dCreateRequest(options.Index, options.Kind, options.Name)));
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint() =>
+        this.CreateControlPoint(new ControlPointCreateOptions {  });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <param name="OmitFirstBarLine">Whether the first bar line is omitted.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai, OmitFirstBarLine = OmitFirstBarLine });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <param name="OmitFirstBarLine">Whether the first bar line is omitted.</param>
+    /// <param name="SampleSet">The sample set.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, Model.SampleSet SampleSet) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai, OmitFirstBarLine = OmitFirstBarLine, SampleSet = SampleSet });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <param name="OmitFirstBarLine">Whether the first bar line is omitted.</param>
+    /// <param name="SampleSet">The sample set.</param>
+    /// <param name="SpeedMultiplier">Slider velocity multiplier.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, Model.SampleSet SampleSet, double SpeedMultiplier) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai, OmitFirstBarLine = OmitFirstBarLine, SampleSet = SampleSet, SpeedMultiplier = SpeedMultiplier });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <param name="OmitFirstBarLine">Whether the first bar line is omitted.</param>
+    /// <param name="SampleSet">The sample set.</param>
+    /// <param name="SpeedMultiplier">Slider velocity multiplier.</param>
+    /// <param name="Time">The point's start time in milliseconds.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, Model.SampleSet SampleSet, double SpeedMultiplier, double Time) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai, OmitFirstBarLine = OmitFirstBarLine, SampleSet = SampleSet, SpeedMultiplier = SpeedMultiplier, Time = Time });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <param name="OmitFirstBarLine">Whether the first bar line is omitted.</param>
+    /// <param name="SampleSet">The sample set.</param>
+    /// <param name="SpeedMultiplier">Slider velocity multiplier.</param>
+    /// <param name="Time">The point's start time in milliseconds.</param>
+    /// <param name="TimingChange">Whether this is a red line.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, Model.SampleSet SampleSet, double SpeedMultiplier, double Time, bool TimingChange) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai, OmitFirstBarLine = OmitFirstBarLine, SampleSet = SampleSet, SpeedMultiplier = SpeedMultiplier, Time = Time, TimingChange = TimingChange });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="BeatDuration">Beat duration in milliseconds.</param>
+    /// <param name="BeatPerMeasure">Beats per measure.</param>
+    /// <param name="CustomSampleSet">The custom sample-set index.</param>
+    /// <param name="EffectFlags">The osu! effect flags bitfield.</param>
+    /// <param name="IsKiai">Whether kiai time is active.</param>
+    /// <param name="OmitFirstBarLine">Whether the first bar line is omitted.</param>
+    /// <param name="SampleSet">The sample set.</param>
+    /// <param name="SpeedMultiplier">Slider velocity multiplier.</param>
+    /// <param name="Time">The point's start time in milliseconds.</param>
+    /// <param name="TimingChange">Whether this is a red line.</param>
+    /// <param name="Volume">The default sample volume.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(double BeatDuration, int BeatPerMeasure, int CustomSampleSet, int EffectFlags, bool IsKiai, bool OmitFirstBarLine, Model.SampleSet SampleSet, double SpeedMultiplier, double Time, bool TimingChange, double Volume) =>
+        this.CreateControlPoint(new ControlPointCreateOptions { BeatDuration = BeatDuration, BeatPerMeasure = BeatPerMeasure, CustomSampleSet = CustomSampleSet, EffectFlags = EffectFlags, IsKiai = IsKiai, OmitFirstBarLine = OmitFirstBarLine, SampleSet = SampleSet, SpeedMultiplier = SpeedMultiplier, Time = Time, TimingChange = TimingChange, Volume = Volume });
+
+    /// <summary>
+    /// Create a control-point value from typed fields and return the runtime ControlPoint client.
+    /// </summary>
+    /// <param name="options">A `ControlPoint` create request.</param>
+    /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
+    public ControlPointRuntime CreateControlPoint(ControlPointCreateOptions options) => (ControlPointRuntime)CreateValueClient("ControlPoint", api.CreateControlPoint(new Model.ControlPointCreateRequest(options.BeatDuration, options.BeatPerMeasure, options.CustomSampleSet, options.EffectFlags, options.IsKiai, options.OmitFirstBarLine, options.SampleSet, options.SpeedMultiplier, options.Time, options.TimingChange, options.Volume)));
 
     /// <summary>
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -605,10 +1347,343 @@ public abstract class Generator : IDisposable
     }
 
     /// <summary>
+    /// Create a 2D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <returns>Create a 2D line object value.</returns>
+    public Line2dRuntime CreateLine2d(string TexturePath) =>
+        this.CreateLine2d(new Line2dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 2D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>Create a 2D line object value.</returns>
+    public Line2dRuntime CreateLine2d(string TexturePath, List<double> BitmapSize) =>
+        this.CreateLine2d(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// Create a 2D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Origin">The line anchor origin.</param>
+    /// <returns>Create a 2D line object value.</returns>
+    public Line2dRuntime CreateLine2d(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
+        this.CreateLine2d(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+
+    /// <summary>
+    /// Create a 2D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Origin">The line anchor origin.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
+    /// <returns>Create a 2D line object value.</returns>
+    public Line2dRuntime CreateLine2d(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin, string Name) =>
+        this.CreateLine2d(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin, Name = Name });
+
+    /// <summary>
+    /// Create a 2D line object value.
+    /// </summary>
+    /// <param name="options">Create a 2D line node referencing a line texture with optional origin and bitmap size.</param>
+    /// <returns>Create a 2D line object value.</returns>
+    public Line2dRuntime CreateLine2d(Line2dCreateOptions options) => (Line2dRuntime)CreateValueClient("Line2d", api.CreateLine2d(new Model.Line2dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
+    /// Create a 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <returns>Create a 3D line object value.</returns>
+    public Line3dRuntime CreateLine3d(string TexturePath) =>
+        this.CreateLine3d(new Line3dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>Create a 3D line object value.</returns>
+    public Line3dRuntime CreateLine3d(string TexturePath, List<double> BitmapSize) =>
+        this.CreateLine3d(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// Create a 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
+    /// <returns>Create a 3D line object value.</returns>
+    public Line3dRuntime CreateLine3d(string TexturePath, List<double> BitmapSize, string Name) =>
+        this.CreateLine3d(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
+    /// <param name="Origin">The line anchor origin id (`0..8`).</param>
+    /// <returns>Create a 3D line object value.</returns>
+    public Line3dRuntime CreateLine3d(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+        this.CreateLine3d(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 3D line object value.
+    /// </summary>
+    /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
+    /// <returns>Create a 3D line object value.</returns>
+    public Line3dRuntime CreateLine3d(Line3dCreateOptions options) => (Line3dRuntime)CreateValueClient("Line3d", api.CreateLine3d(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
+    /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
+    /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
+    /// <param name="EndThickness">Initial end thickness multiplier.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
+    /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
+    /// <param name="EndThickness">Initial end thickness multiplier.</param>
+    /// <param name="OrientedCaps">Whether caps rotate with the line direction.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
+    /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
+    /// <param name="EndThickness">Initial end thickness multiplier.</param>
+    /// <param name="OrientedCaps">Whether caps rotate with the line direction.</param>
+    /// <param name="Origin">The line anchor origin id (`0..8`).</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps, Origin = Origin });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="TexturePath">The body texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="CapOverlap">Cap overlap distance.</param>
+    /// <param name="CapSprite">Optional cap texture path.</param>
+    /// <param name="EdgeOverlap">Minimum visible edge height.</param>
+    /// <param name="EdgeSprite">Optional edge texture path.</param>
+    /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
+    /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
+    /// <param name="EndThickness">Initial end thickness multiplier.</param>
+    /// <param name="OrientedCaps">Whether caps rotate with the line direction.</param>
+    /// <param name="Origin">The line anchor origin id (`0..8`).</param>
+    /// <param name="StartThickness">Initial start thickness multiplier.</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin, double? StartThickness) =>
+        this.CreateLine3dEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps, Origin = Origin, StartThickness = StartThickness });
+
+    /// <summary>
+    /// Create an extended 3D line object value.
+    /// </summary>
+    /// <param name="options">A `Line3d.createEx` request (extended line with separate start/end thickness).</param>
+    /// <returns>Create an extended 3D line object value.</returns>
+    public Line3dRuntime CreateLine3dEx(Line3dExCreateOptions options) => (Line3dRuntime)CreateValueClient("Line3d", api.CreateLine3dEx(new Model.Line3dExCreateRequest(options.BitmapSize, options.CapOverlap, options.CapSprite, options.EdgeOverlap, options.EdgeSprite, options.EnableEndCap, options.EnableStartCap, options.EndThickness, options.OrientedCaps, options.Origin, options.StartThickness, options.TexturePath)));
+
+    /// <summary>
+    /// Create a 2D mesh object value.
+    /// </summary>
+    /// <returns>Create a 2D mesh object value.</returns>
+    public Mesh2dRuntime CreateMesh2d() =>
+        this.CreateMesh2d(new Mesh2dCreateOptions {  });
+
+    /// <summary>
+    /// Create a 2D mesh object value.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>Create a 2D mesh object value.</returns>
+    public Mesh2dRuntime CreateMesh2d(List<double> BitmapSize) =>
+        this.CreateMesh2d(new Mesh2dCreateOptions { BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// Create a 2D mesh object value.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <returns>Create a 2D mesh object value.</returns>
+    public Mesh2dRuntime CreateMesh2d(List<double> BitmapSize, string Name) =>
+        this.CreateMesh2d(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 2D mesh object value.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <param name="Origin">The texture anchor origin.</param>
+    /// <returns>Create a 2D mesh object value.</returns>
+    public Mesh2dRuntime CreateMesh2d(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin) =>
+        this.CreateMesh2d(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 2D mesh object value.
+    /// </summary>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <param name="Origin">The texture anchor origin.</param>
+    /// <param name="TexturePath">The default texture path.</param>
+    /// <returns>Create a 2D mesh object value.</returns>
+    public Mesh2dRuntime CreateMesh2d(List<double> BitmapSize, string Name, Model.OsbOrigin? Origin, string TexturePath) =>
+        this.CreateMesh2d(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin, TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 2D mesh object value.
+    /// </summary>
+    /// <param name="options">Create a 2D mesh node with optional texture, origin and bitmap size.</param>
+    /// <returns>Create a 2D mesh object value.</returns>
+    public Mesh2dRuntime CreateMesh2d(Mesh2dCreateOptions options) => (Mesh2dRuntime)CreateValueClient("Mesh2d", api.CreateMesh2d(new Model.Mesh2dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
+    /// Create a 3D mesh object value.
+    /// </summary>
+    /// <returns>Create a 3D mesh object value.</returns>
+    public Mesh3dRuntime CreateMesh3d() =>
+        this.CreateMesh3d(new Mesh3dCreateOptions {  });
+
+    /// <summary>
+    /// Create a 3D mesh object value.
+    /// </summary>
+    /// <param name="Name">A label for debugging.</param>
+    /// <returns>Create a 3D mesh object value.</returns>
+    public Mesh3dRuntime CreateMesh3d(string Name) =>
+        this.CreateMesh3d(new Mesh3dCreateOptions { Name = Name });
+
+    /// <summary>
+    /// Create a 3D mesh object value.
+    /// </summary>
+    /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
+    /// <returns>Create a 3D mesh object value.</returns>
+    public Mesh3dRuntime CreateMesh3d(Mesh3dCreateOptions options) => (Mesh3dRuntime)CreateValueClient("Mesh3d", api.CreateMesh3d(new Model.Mesh3dCreateRequest(options.Name)));
+
+    /// <summary>
     /// Create an empty 2D group node with an optional layer and name.
     /// </summary>
     /// <returns>A new 2D group node value</returns>
-    public Model.Node2d CreateNode2d() =>
+    public Node2dRuntime CreateNode2d() =>
         this.CreateNode2d(new Node2dCreateOptions {  });
 
     /// <summary>
@@ -616,7 +1691,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <returns>A new 2D group node value</returns>
-    public Model.Node2d CreateNode2d(Model.OsbLayer? Layer) =>
+    public Node2dRuntime CreateNode2d(Model.OsbLayer? Layer) =>
         this.CreateNode2d(new Node2dCreateOptions { Layer = Layer });
 
     /// <summary>
@@ -625,7 +1700,7 @@ public abstract class Generator : IDisposable
     /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 2D group node value</returns>
-    public Model.Node2d CreateNode2d(Model.OsbLayer? Layer, string Name) =>
+    public Node2dRuntime CreateNode2d(Model.OsbLayer? Layer, string Name) =>
         this.CreateNode2d(new Node2dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
@@ -633,13 +1708,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create an empty 2D group node with an optional name and layer.</param>
     /// <returns>A new 2D group node value</returns>
-    public Model.Node2d CreateNode2d(Node2dCreateOptions options) => api.CreateNode2d(new Model.Node2dCreateRequest(options.Layer, null, options.Name));
+    public Node2dRuntime CreateNode2d(Node2dCreateOptions options) => (Node2dRuntime)CreateValueClient("Node2d", api.CreateNode2d(new Model.Node2dCreateRequest(options.Layer, null, options.Name)));
 
     /// <summary>
     /// Create an empty 3D group node with an optional layer and name.
     /// </summary>
     /// <returns>A new 3D group node value</returns>
-    public Model.Node3d CreateNode3d() =>
+    public Node3dRuntime CreateNode3d() =>
         this.CreateNode3d(new Node3dCreateOptions {  });
 
     /// <summary>
@@ -647,7 +1722,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <returns>A new 3D group node value</returns>
-    public Model.Node3d CreateNode3d(Model.OsbLayer? Layer) =>
+    public Node3dRuntime CreateNode3d(Model.OsbLayer? Layer) =>
         this.CreateNode3d(new Node3dCreateOptions { Layer = Layer });
 
     /// <summary>
@@ -656,7 +1731,7 @@ public abstract class Generator : IDisposable
     /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D group node value</returns>
-    public Model.Node3d CreateNode3d(Model.OsbLayer? Layer, string Name) =>
+    public Node3dRuntime CreateNode3d(Model.OsbLayer? Layer, string Name) =>
         this.CreateNode3d(new Node3dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
@@ -664,13 +1739,75 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">A `Node3d.create` request: an empty group node.</param>
     /// <returns>A new 3D group node value</returns>
-    public Model.Node3d CreateNode3d(Node3dCreateOptions options) => api.CreateNode3d(new Model.Node3dCreateRequest(options.Layer, null, options.Name));
+    public Node3dRuntime CreateNode3d(Node3dCreateOptions options) => (Node3dRuntime)CreateValueClient("Node3d", api.CreateNode3d(new Model.Node3dCreateRequest(options.Layer, null, options.Name)));
+
+    /// <summary>
+    /// Create an empty 2D object value.
+    /// </summary>
+    /// <returns>Create an empty 2D object value.</returns>
+    public Object2dRuntime CreateObject2d() =>
+        this.CreateObject2d(new Node2dCreateOptions {  });
+
+    /// <summary>
+    /// Create an empty 2D object value.
+    /// </summary>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
+    /// <returns>Create an empty 2D object value.</returns>
+    public Object2dRuntime CreateObject2d(Model.OsbLayer? Layer) =>
+        this.CreateObject2d(new Node2dCreateOptions { Layer = Layer });
+
+    /// <summary>
+    /// Create an empty 2D object value.
+    /// </summary>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <returns>Create an empty 2D object value.</returns>
+    public Object2dRuntime CreateObject2d(Model.OsbLayer? Layer, string Name) =>
+        this.CreateObject2d(new Node2dCreateOptions { Layer = Layer, Name = Name });
+
+    /// <summary>
+    /// Create an empty 2D object value.
+    /// </summary>
+    /// <param name="options">Create an empty 2D group node with an optional name and layer.</param>
+    /// <returns>Create an empty 2D object value.</returns>
+    public Object2dRuntime CreateObject2d(Node2dCreateOptions options) => (Object2dRuntime)CreateValueClient("Object2d", api.CreateObject2d(new Model.Node2dCreateRequest(options.Layer, null, options.Name)));
+
+    /// <summary>
+    /// Create an empty 3D object value.
+    /// </summary>
+    /// <returns>Create an empty 3D object value.</returns>
+    public Object3dRuntime CreateObject3d() =>
+        this.CreateObject3d(new Node3dCreateOptions {  });
+
+    /// <summary>
+    /// Create an empty 3D object value.
+    /// </summary>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
+    /// <returns>Create an empty 3D object value.</returns>
+    public Object3dRuntime CreateObject3d(Model.OsbLayer? Layer) =>
+        this.CreateObject3d(new Node3dCreateOptions { Layer = Layer });
+
+    /// <summary>
+    /// Create an empty 3D object value.
+    /// </summary>
+    /// <param name="Layer">The target layer: an osu! layer assignment or a storyboard layer handle.</param>
+    /// <param name="Name">A label for debugging.</param>
+    /// <returns>Create an empty 3D object value.</returns>
+    public Object3dRuntime CreateObject3d(Model.OsbLayer? Layer, string Name) =>
+        this.CreateObject3d(new Node3dCreateOptions { Layer = Layer, Name = Name });
+
+    /// <summary>
+    /// Create an empty 3D object value.
+    /// </summary>
+    /// <param name="options">A `Node3d.create` request: an empty group node.</param>
+    /// <returns>Create an empty 3D object value.</returns>
+    public Object3dRuntime CreateObject3d(Node3dCreateOptions options) => (Object3dRuntime)CreateValueClient("Object3d", api.CreateObject3d(new Model.Node3dCreateRequest(options.Layer, null, options.Name)));
 
     /// <summary>
     /// Create an empty 2D scene value for building a baked storyboard.
     /// </summary>
     /// <returns>A new empty 2D scene value</returns>
-    public Model.Scene2d CreateScene2d() =>
+    public Scene2dRuntime CreateScene2d() =>
         this.CreateScene2d(new SceneCreateOptions {  });
 
     /// <summary>
@@ -678,7 +1815,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">An optional scene selection index.</param>
     /// <returns>A new empty 2D scene value</returns>
-    public Model.Scene2d CreateScene2d(int? Index) =>
+    public Scene2dRuntime CreateScene2d(int? Index) =>
         this.CreateScene2d(new SceneCreateOptions { Index = Index });
 
     /// <summary>
@@ -687,7 +1824,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">An optional scene selection index.</param>
     /// <param name="Name">An optional scene name for generator lookups.</param>
     /// <returns>A new empty 2D scene value</returns>
-    public Model.Scene2d CreateScene2d(int? Index, string Name) =>
+    public Scene2dRuntime CreateScene2d(int? Index, string Name) =>
         this.CreateScene2d(new SceneCreateOptions { Index = Index, Name = Name });
 
     /// <summary>
@@ -695,13 +1832,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.</param>
     /// <returns>A new empty 2D scene value</returns>
-    public Model.Scene2d CreateScene2d(SceneCreateOptions options) => api.CreateScene2d(new Model.SceneCreateRequest(options.Index, options.Name));
+    public Scene2dRuntime CreateScene2d(SceneCreateOptions options) => (Scene2dRuntime)CreateValueClient("Scene2d", api.CreateScene2d(new Model.SceneCreateRequest(options.Index, options.Name)));
 
     /// <summary>
     /// Create an empty 3D scene value for building a baked storyboard.
     /// </summary>
     /// <returns>A new empty 3D scene value</returns>
-    public Model.Scene3d CreateScene3d() =>
+    public Scene3dRuntime CreateScene3d() =>
         this.CreateScene3d(new SceneCreateOptions {  });
 
     /// <summary>
@@ -709,7 +1846,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">An optional scene selection index.</param>
     /// <returns>A new empty 3D scene value</returns>
-    public Model.Scene3d CreateScene3d(int? Index) =>
+    public Scene3dRuntime CreateScene3d(int? Index) =>
         this.CreateScene3d(new SceneCreateOptions { Index = Index });
 
     /// <summary>
@@ -718,7 +1855,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">An optional scene selection index.</param>
     /// <param name="Name">An optional scene name for generator lookups.</param>
     /// <returns>A new empty 3D scene value</returns>
-    public Model.Scene3d CreateScene3d(int? Index, string Name) =>
+    public Scene3dRuntime CreateScene3d(int? Index, string Name) =>
         this.CreateScene3d(new SceneCreateOptions { Index = Index, Name = Name });
 
     /// <summary>
@@ -726,7 +1863,175 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.</param>
     /// <returns>A new empty 3D scene value</returns>
-    public Model.Scene3d CreateScene3d(SceneCreateOptions options) => api.CreateScene3d(new Model.SceneCreateRequest(options.Index, options.Name));
+    public Scene3dRuntime CreateScene3d(SceneCreateOptions options) => (Scene3dRuntime)CreateValueClient("Scene3d", api.CreateScene3d(new Model.SceneCreateRequest(options.Index, options.Name)));
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath, bool? Additive) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath, bool? Additive, double? FrameDelay) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <param name="Origin">The 2D anchor origin.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name, Model.OsbOrigin? Origin) =>
+        this.CreateSprite2d(new Sprite2dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 2D sprite object value.
+    /// </summary>
+    /// <param name="options">Create a 2D sprite node value.</param>
+    /// <returns>Create a 2D sprite object value.</returns>
+    public Sprite2dRuntime CreateSprite2d(Sprite2dCreateOptions options) => (Sprite2dRuntime)CreateValueClient("Sprite2d", api.CreateSprite2d(new Model.Sprite2dCreateRequest(options.Additive, options.FrameDelay, options.Frames, options.LoopType, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath, bool? Additive) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath, bool? Additive, double? FrameDelay) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="FrameDelay">Optional animation frame delay in milliseconds.</param>
+    /// <param name="Frames">Optional animation frame count.</param>
+    /// <param name="LoopType">Optional animation loop mode.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <param name="Origin">The 3D anchor origin id (`0..8`).</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(string TexturePath, bool? Additive, double? FrameDelay, int? Frames, Model.OsbLoopType? LoopType, string Name, int? Origin) =>
+        this.CreateSprite3d(new Sprite3dCreateOptions { TexturePath = TexturePath, Additive = Additive, FrameDelay = FrameDelay, Frames = Frames, LoopType = LoopType, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 3D sprite object value.
+    /// </summary>
+    /// <param name="options">Create a 3D sprite node value.</param>
+    /// <returns>Create a 3D sprite object value.</returns>
+    public Sprite3dRuntime CreateSprite3d(Sprite3dCreateOptions options) => (Sprite3dRuntime)CreateValueClient("Sprite3d", api.CreateSprite3d(new Model.Sprite3dCreateRequest(options.Additive, options.FrameDelay, options.Frames, options.LoopType, options.Name, options.Origin, options.TexturePath)));
 
     /// <summary>
     /// Create a timeline context and append it to the runtime's world when one exists.
@@ -760,10 +2065,100 @@ public abstract class Generator : IDisposable
     public Model.TimelineContext CreateTimeline(GeneratorTimelineCreateOptions options) => api.CreateTimeline(new Model.GeneratorTimelineCreateRequest(options.Index, options.Name));
 
     /// <summary>
+    /// Create a 2D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <returns>Create a 2D triangle object value.</returns>
+    public Triangle2dRuntime CreateTriangle2d(string TexturePath) =>
+        this.CreateTriangle2d(new Triangle2dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 2D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>Create a 2D triangle object value.</returns>
+    public Triangle2dRuntime CreateTriangle2d(string TexturePath, List<double> BitmapSize) =>
+        this.CreateTriangle2d(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// Create a 2D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Origin">The triangle anchor origin.</param>
+    /// <returns>Create a 2D triangle object value.</returns>
+    public Triangle2dRuntime CreateTriangle2d(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
+        this.CreateTriangle2d(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+
+    /// <summary>
+    /// Create a 2D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Origin">The triangle anchor origin.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
+    /// <returns>Create a 2D triangle object value.</returns>
+    public Triangle2dRuntime CreateTriangle2d(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin, string Name) =>
+        this.CreateTriangle2d(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin, Name = Name });
+
+    /// <summary>
+    /// Create a 2D triangle object value.
+    /// </summary>
+    /// <param name="options">Create a 2D triangle node with optional texture, origin and bitmap size.</param>
+    /// <returns>Create a 2D triangle object value.</returns>
+    public Triangle2dRuntime CreateTriangle2d(Triangle2dCreateOptions options) => (Triangle2dRuntime)CreateValueClient("Triangle2d", api.CreateTriangle2d(new Model.Triangle2dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
+    /// Create a 3D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <returns>Create a 3D triangle object value.</returns>
+    public Triangle3dRuntime CreateTriangle3d(string TexturePath) =>
+        this.CreateTriangle3d(new Triangle3dCreateOptions { TexturePath = TexturePath });
+
+    /// <summary>
+    /// Create a 3D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <returns>Create a 3D triangle object value.</returns>
+    public Triangle3dRuntime CreateTriangle3d(string TexturePath, List<double> BitmapSize) =>
+        this.CreateTriangle3d(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
+
+    /// <summary>
+    /// Create a 3D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
+    /// <returns>Create a 3D triangle object value.</returns>
+    public Triangle3dRuntime CreateTriangle3d(string TexturePath, List<double> BitmapSize, string Name) =>
+        this.CreateTriangle3d(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 3D triangle object value.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
+    /// <param name="Origin">The triangle anchor origin id (`0..8`).</param>
+    /// <returns>Create a 3D triangle object value.</returns>
+    public Triangle3dRuntime CreateTriangle3d(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+        this.CreateTriangle3d(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 3D triangle object value.
+    /// </summary>
+    /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
+    /// <returns>Create a 3D triangle object value.</returns>
+    public Triangle3dRuntime CreateTriangle3d(Triangle3dCreateOptions options) => (Triangle3dRuntime)CreateValueClient("Triangle3d", api.CreateTriangle3d(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath)));
+
+    /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld() =>
+    public WorldRuntime CreateWorld() =>
         this.CreateWorld(new WorldCreateOptions {  });
 
     /// <summary>
@@ -771,7 +2166,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children) =>
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children) =>
         this.CreateWorld(new WorldCreateOptions { Children = Children });
 
     /// <summary>
@@ -780,7 +2175,7 @@ public abstract class Generator : IDisposable
     /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
     /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color) =>
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color) =>
         this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color });
 
     /// <summary>
@@ -790,7 +2185,7 @@ public abstract class Generator : IDisposable
     /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind) =>
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind) =>
         this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind });
 
     /// <summary>
@@ -801,7 +2196,7 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name) =>
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name) =>
         this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name });
 
     /// <summary>
@@ -813,7 +2208,7 @@ public abstract class Generator : IDisposable
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity) =>
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity) =>
         this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity });
 
     /// <summary>
@@ -824,10 +2219,10 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
-    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -837,11 +2232,11 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
-    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -851,28 +2246,12 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
-    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
-    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
-    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation });
-
-    /// <summary>
-    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    /// </summary>
-    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
-    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
-    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
-    /// <param name="Name">An optional label for the world.</param>
-    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
-    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -882,14 +2261,30 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -899,15 +2294,15 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -917,16 +2312,16 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -936,17 +2331,17 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="Scale">World-root scale keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -956,18 +2351,18 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="Scale">World-root scale keyframes applied to elements in the world.</param>
     /// <param name="Space">The world space configuration.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -977,10 +2372,10 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
@@ -988,8 +2383,8 @@ public abstract class Generator : IDisposable
     /// <param name="Space">The world space configuration.</param>
     /// <param name="Timeline">The world node's per-field transform timeline applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space, Model.TransformTimeline3d Timeline) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space, Timeline = Timeline });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space, Model.TransformTimeline3d Timeline) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space, Timeline = Timeline });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -999,10 +2394,10 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Orientation">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
     /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
     /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
-    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
     /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
     /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
@@ -1011,15 +2406,15 @@ public abstract class Generator : IDisposable
     /// <param name="Timeline">The world node's per-field transform timeline applied to elements in the world.</param>
     /// <param name="ZDepth">World-root depth-offset keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space, Model.TransformTimeline3d Timeline, List<Model.Keyframe1> ZDepth) =>
-        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space, Timeline = Timeline, ZDepth = ZDepth });
+    public WorldRuntime CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe4> Orientation, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space, Model.TransformTimeline3d Timeline, List<Model.Keyframe1> ZDepth) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Orientation = Orientation, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space, Timeline = Timeline, ZDepth = ZDepth });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
     /// <param name="options">Wire request for `World.create` / `Generator.createWorld` with its payload fields.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(WorldCreateOptions options) => api.CreateWorld(new Model.WorldCreateRequest(options.Children, options.Color, options.Kind, options.Name, options.Opacity, options.Pivot, options.Position, options.Rotation, options.RotationQuaternion, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Space, options.Timeline, options.ZDepth));
+    public WorldRuntime CreateWorld(WorldCreateOptions options) => (WorldRuntime)CreateValueClient("World", api.CreateWorld(new Model.WorldCreateRequest(options.Children, options.Color, options.Kind, options.Name, options.Opacity, options.Orientation, options.Pivot, options.Position, options.Rotation, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Space, options.Timeline, options.ZDepth)));
 
     /// <summary>
     /// Build and return the storyboard model authored through the generator runtime.
@@ -1043,11 +2438,39 @@ public abstract class Generator : IDisposable
     public Model.Storyboard GenerateScene(SceneGenerateOptions options) => api.GenerateScene(new Model.SceneGenerateRequest(options.Scene));
 
     /// <summary>
+    /// Find an animation object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Animation2d index to look up.</param>
+    /// <returns>Find an animation object in the generator's 2d scene by index or name.</returns>
+    public Animation2dRuntime GetAnimation2d(int Index) => (Animation2dRuntime)CreateValueClient("Animation2d", api.GetAnimation2d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find an animation object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Animation2d name to look up.</param>
+    /// <returns>Find an animation object in the generator's 2d scene by index or name.</returns>
+    public Animation2dRuntime GetAnimation2d(string Name) => (Animation2dRuntime)CreateValueClient("Animation2d", api.GetAnimation2d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find an animation object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Animation3d index to look up.</param>
+    /// <returns>Find an animation object in the generator's 3d scene by index or name.</returns>
+    public Animation3dRuntime GetAnimation3d(int Index) => (Animation3dRuntime)CreateValueClient("Animation3d", api.GetAnimation3d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find an animation object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Animation3d name to look up.</param>
+    /// <returns>Find an animation object in the generator's 3d scene by index or name.</returns>
+    public Animation3dRuntime GetAnimation3d(string Name) => (Animation3dRuntime)CreateValueClient("Animation3d", api.GetAnimation3d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
     /// Return a loaded beatmap by difficulty name, or null when it is missing.
     /// </summary>
     /// <param name="Name">The beatmap difficulty name (`version`).</param>
     /// <returns>The named beatmap, or null</returns>
-    public Model.Beatmap GetBeatmap(string Name) =>
+    public BeatmapRuntime GetBeatmap(string Name) =>
         this.GetBeatmap(new BeatmapNameOptions { Name = Name });
 
     /// <summary>
@@ -1055,7 +2478,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">A request naming a beatmap difficulty.</param>
     /// <returns>The named beatmap, or null</returns>
-    public Model.Beatmap GetBeatmap(BeatmapNameOptions options) => api.GetBeatmap(new Model.BeatmapNameRequest(options.Name));
+    public BeatmapRuntime GetBeatmap(BeatmapNameOptions options) => (BeatmapRuntime)CreateValueClient("Beatmap", api.GetBeatmap(new Model.BeatmapNameRequest(options.Name)));
 
     /// <summary>
     /// Read image dimensions and metadata from an arbitrary file path.
@@ -1077,42 +2500,56 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The Camera index to look up.</param>
     /// <returns>The matching camera value</returns>
-    public Model.SceneCameraValue GetCamera(int Index) => api.GetCamera(new Model.GeneratorObjectRequest { Index = Index });
+    public object GetCamera(int Index) { var value = api.GetCamera(new Model.GeneratorObjectRequest { Index = Index }); return value.Camera2d is not null ? CreateValueClient("Camera2d", value.Camera2d) : CreateValueClient("Camera3d", (object)value.Camera3d ?? value); }
 
     /// <summary>
     /// Find a generator or world camera by index or name.
     /// </summary>
     /// <param name="Name">The Camera name to look up.</param>
     /// <returns>The matching camera value</returns>
-    public Model.SceneCameraValue GetCamera(string Name) => api.GetCamera(new Model.GeneratorObjectRequest { Name = Name });
+    public object GetCamera(string Name) { var value = api.GetCamera(new Model.GeneratorObjectRequest { Name = Name }); return value.Camera2d is not null ? CreateValueClient("Camera2d", value.Camera2d) : CreateValueClient("Camera3d", (object)value.Camera3d ?? value); }
 
     /// <summary>
     /// Find a 2D generator or world camera by index or name.
     /// </summary>
     /// <param name="Index">The Camera2d index to look up.</param>
     /// <returns>The matching 2D camera value</returns>
-    public Model.Camera2d GetCamera2d(int Index) => api.GetCamera2d(new Model.GeneratorObjectRequest { Index = Index });
+    public Camera2dRuntime GetCamera2d(int Index) => (Camera2dRuntime)CreateValueClient("Camera2d", api.GetCamera2d(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find a 2D generator or world camera by index or name.
     /// </summary>
     /// <param name="Name">The Camera2d name to look up.</param>
     /// <returns>The matching 2D camera value</returns>
-    public Model.Camera2d GetCamera2d(string Name) => api.GetCamera2d(new Model.GeneratorObjectRequest { Name = Name });
+    public Camera2dRuntime GetCamera2d(string Name) => (Camera2dRuntime)CreateValueClient("Camera2d", api.GetCamera2d(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Find a 3D generator or world camera by index or name.
     /// </summary>
     /// <param name="Index">The Camera3d index to look up.</param>
     /// <returns>The matching 3D camera value</returns>
-    public Model.Camera3d GetCamera3d(int Index) => api.GetCamera3d(new Model.GeneratorObjectRequest { Index = Index });
+    public Camera3dRuntime GetCamera3d(int Index) => (Camera3dRuntime)CreateValueClient("Camera3d", api.GetCamera3d(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find a 3D generator or world camera by index or name.
     /// </summary>
     /// <param name="Name">The Camera3d name to look up.</param>
     /// <returns>The matching 3D camera value</returns>
-    public Model.Camera3d GetCamera3d(string Name) => api.GetCamera3d(new Model.GeneratorObjectRequest { Name = Name });
+    public Camera3dRuntime GetCamera3d(string Name) => (Camera3dRuntime)CreateValueClient("Camera3d", api.GetCamera3d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a control point in the generator's active beatmap by index or name.
+    /// </summary>
+    /// <param name="Index">The ControlPoint index to look up.</param>
+    /// <returns>Find a control point in the generator's active beatmap by index or name.</returns>
+    public ControlPointRuntime GetControlPoint(int Index) => (ControlPointRuntime)CreateValueClient("ControlPoint", api.GetControlPoint(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a control point in the generator's active beatmap by index or name.
+    /// </summary>
+    /// <param name="Name">The ControlPoint name to look up.</param>
+    /// <returns>Find a control point in the generator's active beatmap by index or name.</returns>
+    public ControlPointRuntime GetControlPoint(string Name) => (ControlPointRuntime)CreateValueClient("ControlPoint", api.GetControlPoint(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
@@ -1337,6 +2774,34 @@ public abstract class Generator : IDisposable
     }
 
     /// <summary>
+    /// Find a line object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Line2d index to look up.</param>
+    /// <returns>Find a line object in the generator's 2d scene by index or name.</returns>
+    public Line2dRuntime GetLine2d(int Index) => (Line2dRuntime)CreateValueClient("Line2d", api.GetLine2d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a line object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Line2d name to look up.</param>
+    /// <returns>Find a line object in the generator's 2d scene by index or name.</returns>
+    public Line2dRuntime GetLine2d(string Name) => (Line2dRuntime)CreateValueClient("Line2d", api.GetLine2d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a line object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Line3d index to look up.</param>
+    /// <returns>Find a line object in the generator's 3d scene by index or name.</returns>
+    public Line3dRuntime GetLine3d(int Index) => (Line3dRuntime)CreateValueClient("Line3d", api.GetLine3d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a line object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Line3d name to look up.</param>
+    /// <returns>Find a line object in the generator's 3d scene by index or name.</returns>
+    public Line3dRuntime GetLine3d(string Name) => (Line3dRuntime)CreateValueClient("Line3d", api.GetLine3d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
     /// Read image dimensions from a path relative to the mapset root.
     /// </summary>
     /// <param name="Path">The input file path.</param>
@@ -1352,46 +2817,102 @@ public abstract class Generator : IDisposable
     public Model.BitmapInfo GetMapsetBitmap(PathOptions options) => api.GetMapsetBitmap(new Model.PathRequest(options.Path));
 
     /// <summary>
+    /// Find a mesh object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Mesh2d index to look up.</param>
+    /// <returns>Find a mesh object in the generator's 2d scene by index or name.</returns>
+    public Mesh2dRuntime GetMesh2d(int Index) => (Mesh2dRuntime)CreateValueClient("Mesh2d", api.GetMesh2d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a mesh object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Mesh2d name to look up.</param>
+    /// <returns>Find a mesh object in the generator's 2d scene by index or name.</returns>
+    public Mesh2dRuntime GetMesh2d(string Name) => (Mesh2dRuntime)CreateValueClient("Mesh2d", api.GetMesh2d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a mesh object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Mesh3d index to look up.</param>
+    /// <returns>Find a mesh object in the generator's 3d scene by index or name.</returns>
+    public Mesh3dRuntime GetMesh3d(int Index) => (Mesh3dRuntime)CreateValueClient("Mesh3d", api.GetMesh3d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a mesh object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Mesh3d name to look up.</param>
+    /// <returns>Find a mesh object in the generator's 3d scene by index or name.</returns>
+    public Mesh3dRuntime GetMesh3d(string Name) => (Mesh3dRuntime)CreateValueClient("Mesh3d", api.GetMesh3d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
     /// Find a generator or scene node by index or name.
     /// </summary>
     /// <param name="Index">The Node index to look up.</param>
     /// <returns>The matching node value</returns>
-    public Model.Node3d GetNode(int Index) => api.GetNode(new Model.GeneratorObjectRequest { Index = Index });
+    public Node3dRuntime GetNode(int Index) => (Node3dRuntime)CreateValueClient("Node3d", api.GetNode(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find a generator or scene node by index or name.
     /// </summary>
     /// <param name="Name">The Node name to look up.</param>
     /// <returns>The matching node value</returns>
-    public Model.Node3d GetNode(string Name) => api.GetNode(new Model.GeneratorObjectRequest { Name = Name });
+    public Node3dRuntime GetNode(string Name) => (Node3dRuntime)CreateValueClient("Node3d", api.GetNode(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Find a generator or 2D scene node by index or name.
     /// </summary>
     /// <param name="Index">The Node2d index to look up.</param>
     /// <returns>The matching 2D node value</returns>
-    public Model.Node2d GetNode2d(int Index) => api.GetNode2d(new Model.GeneratorObjectRequest { Index = Index });
+    public Node2dRuntime GetNode2d(int Index) => (Node2dRuntime)CreateValueClient("Node2d", api.GetNode2d(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find a generator or 2D scene node by index or name.
     /// </summary>
     /// <param name="Name">The Node2d name to look up.</param>
     /// <returns>The matching 2D node value</returns>
-    public Model.Node2d GetNode2d(string Name) => api.GetNode2d(new Model.GeneratorObjectRequest { Name = Name });
+    public Node2dRuntime GetNode2d(string Name) => (Node2dRuntime)CreateValueClient("Node2d", api.GetNode2d(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Find a generator or 3D scene node by index or name.
     /// </summary>
     /// <param name="Index">The Node3d index to look up.</param>
     /// <returns>The matching 3D node value</returns>
-    public Model.Node3d GetNode3d(int Index) => api.GetNode3d(new Model.GeneratorObjectRequest { Index = Index });
+    public Node3dRuntime GetNode3d(int Index) => (Node3dRuntime)CreateValueClient("Node3d", api.GetNode3d(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find a generator or 3D scene node by index or name.
     /// </summary>
     /// <param name="Name">The Node3d name to look up.</param>
     /// <returns>The matching 3D node value</returns>
-    public Model.Node3d GetNode3d(string Name) => api.GetNode3d(new Model.GeneratorObjectRequest { Name = Name });
+    public Node3dRuntime GetNode3d(string Name) => (Node3dRuntime)CreateValueClient("Node3d", api.GetNode3d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a object object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Object2d index to look up.</param>
+    /// <returns>Find a object object in the generator's 2d scene by index or name.</returns>
+    public Object2dRuntime GetObject2d(int Index) => (Object2dRuntime)CreateValueClient("Object2d", api.GetObject2d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a object object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Object2d name to look up.</param>
+    /// <returns>Find a object object in the generator's 2d scene by index or name.</returns>
+    public Object2dRuntime GetObject2d(string Name) => (Object2dRuntime)CreateValueClient("Object2d", api.GetObject2d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a object object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Object3d index to look up.</param>
+    /// <returns>Find a object object in the generator's 3d scene by index or name.</returns>
+    public Object3dRuntime GetObject3d(int Index) => (Object3dRuntime)CreateValueClient("Object3d", api.GetObject3d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a object object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Object3d name to look up.</param>
+    /// <returns>Find a object object in the generator's 3d scene by index or name.</returns>
+    public Object3dRuntime GetObject3d(string Name) => (Object3dRuntime)CreateValueClient("Object3d", api.GetObject3d(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Read image dimensions from a path relative to the project root.
@@ -1413,34 +2934,90 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The Scene index to look up.</param>
     /// <returns>The matching scene value</returns>
-    public Model.Scene GetScene(int Index) => api.GetScene(new Model.GeneratorObjectRequest { Index = Index });
+    public Scene2dRuntime GetScene(int Index) => (Scene2dRuntime)CreateValueClient("Scene2d", api.GetScene(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find a generator scene by index or name.
     /// </summary>
     /// <param name="Name">The Scene name to look up.</param>
     /// <returns>The matching scene value</returns>
-    public Model.Scene GetScene(string Name) => api.GetScene(new Model.GeneratorObjectRequest { Name = Name });
+    public Scene2dRuntime GetScene(string Name) => (Scene2dRuntime)CreateValueClient("Scene2d", api.GetScene(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a sprite object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Sprite2d index to look up.</param>
+    /// <returns>Find a sprite object in the generator's 2d scene by index or name.</returns>
+    public Sprite2dRuntime GetSprite2d(int Index) => (Sprite2dRuntime)CreateValueClient("Sprite2d", api.GetSprite2d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a sprite object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Sprite2d name to look up.</param>
+    /// <returns>Find a sprite object in the generator's 2d scene by index or name.</returns>
+    public Sprite2dRuntime GetSprite2d(string Name) => (Sprite2dRuntime)CreateValueClient("Sprite2d", api.GetSprite2d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a sprite object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Sprite3d index to look up.</param>
+    /// <returns>Find a sprite object in the generator's 3d scene by index or name.</returns>
+    public Sprite3dRuntime GetSprite3d(int Index) => (Sprite3dRuntime)CreateValueClient("Sprite3d", api.GetSprite3d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a sprite object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Sprite3d name to look up.</param>
+    /// <returns>Find a sprite object in the generator's 3d scene by index or name.</returns>
+    public Sprite3dRuntime GetSprite3d(string Name) => (Sprite3dRuntime)CreateValueClient("Sprite3d", api.GetSprite3d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a triangle object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Triangle2d index to look up.</param>
+    /// <returns>Find a triangle object in the generator's 2d scene by index or name.</returns>
+    public Triangle2dRuntime GetTriangle2d(int Index) => (Triangle2dRuntime)CreateValueClient("Triangle2d", api.GetTriangle2d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a triangle object in the generator's 2d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Triangle2d name to look up.</param>
+    /// <returns>Find a triangle object in the generator's 2d scene by index or name.</returns>
+    public Triangle2dRuntime GetTriangle2d(string Name) => (Triangle2dRuntime)CreateValueClient("Triangle2d", api.GetTriangle2d(new Model.GeneratorObjectRequest { Name = Name }));
+
+    /// <summary>
+    /// Find a triangle object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Index">The Triangle3d index to look up.</param>
+    /// <returns>Find a triangle object in the generator's 3d scene by index or name.</returns>
+    public Triangle3dRuntime GetTriangle3d(int Index) => (Triangle3dRuntime)CreateValueClient("Triangle3d", api.GetTriangle3d(new Model.GeneratorObjectRequest { Index = Index }));
+
+    /// <summary>
+    /// Find a triangle object in the generator's 3d scene by index or name.
+    /// </summary>
+    /// <param name="Name">The Triangle3d name to look up.</param>
+    /// <returns>Find a triangle object in the generator's 3d scene by index or name.</returns>
+    public Triangle3dRuntime GetTriangle3d(string Name) => (Triangle3dRuntime)CreateValueClient("Triangle3d", api.GetTriangle3d(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Find the generator runtime's world by index or name.
     /// </summary>
     /// <returns>The matching world value</returns>
-    public Model.World GetWorld() => api.GetWorld(new Model.GeneratorObjectRequest { });
+    public WorldRuntime GetWorld() => (WorldRuntime)CreateValueClient("World", api.GetWorld(new Model.GeneratorObjectRequest { }));
 
     /// <summary>
     /// Find the generator runtime's world by index or name.
     /// </summary>
     /// <param name="Index">The World index to look up.</param>
     /// <returns>The matching world value</returns>
-    public Model.World GetWorld(int Index) => api.GetWorld(new Model.GeneratorObjectRequest { Index = Index });
+    public WorldRuntime GetWorld(int Index) => (WorldRuntime)CreateValueClient("World", api.GetWorld(new Model.GeneratorObjectRequest { Index = Index }));
 
     /// <summary>
     /// Find the generator runtime's world by index or name.
     /// </summary>
     /// <param name="Name">The World name to look up.</param>
     /// <returns>The matching world value</returns>
-    public Model.World GetWorld(string Name) => api.GetWorld(new Model.GeneratorObjectRequest { Name = Name });
+    public WorldRuntime GetWorld(string Name) => (WorldRuntime)CreateValueClient("World", api.GetWorld(new Model.GeneratorObjectRequest { Name = Name }));
 
     /// <summary>
     /// Return the hit objects from the loaded beatmap.

@@ -132,6 +132,117 @@ func (a *ControlPointService) bpmExecute(r ControlPointAPIBpmRequest) (*ScalarRe
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type ControlPointAPIConfigureRequest struct {
+	ctx                          context.Context
+	ApiService                   *ControlPointService
+	controlPointConfigureRequest *ControlPointConfigureRequest
+}
+
+func (r ControlPointAPIConfigureRequest) ControlPointConfigureRequest(controlPointConfigureRequest ControlPointConfigureRequest) ControlPointAPIConfigureRequest {
+	r.controlPointConfigureRequest = &controlPointConfigureRequest
+	return r
+}
+
+func (r ControlPointAPIConfigureRequest) Execute() (*ControlPoint, *http.Response, error) {
+	return r.ApiService.configureExecute(r)
+}
+
+/*
+Configure Update the control point runtime value's fields and return it.
+
+Update the control point runtime value's fields and return it.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return ControlPointAPIConfigureRequest
+*/
+func (a *ControlPointService) Configure(ctx context.Context) ControlPointAPIConfigureRequest {
+	return ControlPointAPIConfigureRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return ControlPoint
+func (a *ControlPointService) configureExecute(r ControlPointAPIConfigureRequest) (*ControlPoint, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *ControlPoint
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ControlPointService.Configure")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/ControlPoint.configure"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.controlPointConfigureRequest == nil {
+		return localVarReturnValue, nil, reportError("controlPointConfigureRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.controlPointConfigureRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type ControlPointAPIIsInheritedRequest struct {
 	ctx                      context.Context
 	ApiService               *ControlPointService

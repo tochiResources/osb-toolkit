@@ -14,6 +14,7 @@ import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.client.AtlasOptions;
 import moe.tochi.osbtk.client.RenderShapesOptions;
 import java.util.List;
+import java.util.Map;
 
 /**
  * The abstract stateless OsbClient `ImageGen` base client.

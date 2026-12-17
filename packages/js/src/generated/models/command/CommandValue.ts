@@ -13,48 +13,48 @@
  */
 
 import { parseDate, parseDateTime, serializeDate, serializeDateTime } from '../../runtime';
-import type { BakedValueOneOf } from '../scene/BakedValueOneOf';
+import type { CommandValueColor } from './CommandValueColor';
 import {
-    instanceOfBakedValueOneOf,
-    BakedValueOneOfFromJSON,
-    BakedValueOneOfFromJSONTyped,
-    BakedValueOneOfToJSON,
-} from '../scene/BakedValueOneOf';
-import type { BakedValueOneOf1 } from '../scene/BakedValueOneOf1';
+    instanceOfCommandValueColor,
+    CommandValueColorFromJSON,
+    CommandValueColorFromJSONTyped,
+    CommandValueColorToJSON,
+} from './CommandValueColor';
+import type { CommandValueNone } from './CommandValueNone';
 import {
-    instanceOfBakedValueOneOf1,
-    BakedValueOneOf1FromJSON,
-    BakedValueOneOf1FromJSONTyped,
-    BakedValueOneOf1ToJSON,
-} from '../scene/BakedValueOneOf1';
-import type { CommandValueOneOf } from './CommandValueOneOf';
+    instanceOfCommandValueNone,
+    CommandValueNoneFromJSON,
+    CommandValueNoneFromJSONTyped,
+    CommandValueNoneToJSON,
+} from './CommandValueNone';
+import type { CommandValueParameter } from './CommandValueParameter';
 import {
-    instanceOfCommandValueOneOf,
-    CommandValueOneOfFromJSON,
-    CommandValueOneOfFromJSONTyped,
-    CommandValueOneOfToJSON,
-} from './CommandValueOneOf';
-import type { CommandValueOneOf1 } from './CommandValueOneOf1';
+    instanceOfCommandValueParameter,
+    CommandValueParameterFromJSON,
+    CommandValueParameterFromJSONTyped,
+    CommandValueParameterToJSON,
+} from './CommandValueParameter';
+import type { CommandValueScalar } from './CommandValueScalar';
 import {
-    instanceOfCommandValueOneOf1,
-    CommandValueOneOf1FromJSON,
-    CommandValueOneOf1FromJSONTyped,
-    CommandValueOneOf1ToJSON,
-} from './CommandValueOneOf1';
-import type { CommandValueOneOf2 } from './CommandValueOneOf2';
+    instanceOfCommandValueScalar,
+    CommandValueScalarFromJSON,
+    CommandValueScalarFromJSONTyped,
+    CommandValueScalarToJSON,
+} from './CommandValueScalar';
+import type { CommandValueVector2 } from './CommandValueVector2';
 import {
-    instanceOfCommandValueOneOf2,
-    CommandValueOneOf2FromJSON,
-    CommandValueOneOf2FromJSONTyped,
-    CommandValueOneOf2ToJSON,
-} from './CommandValueOneOf2';
+    instanceOfCommandValueVector2,
+    CommandValueVector2FromJSON,
+    CommandValueVector2FromJSONTyped,
+    CommandValueVector2ToJSON,
+} from './CommandValueVector2';
 
 /**
  * @type CommandValue
  * A command's endpoint value.
  * @export
  */
-export type CommandValue = BakedValueOneOf | BakedValueOneOf1 | CommandValueOneOf | CommandValueOneOf1 | CommandValueOneOf2;
+export type CommandValue = CommandValueColor | CommandValueNone | CommandValueParameter | CommandValueScalar | CommandValueVector2;
 
 /**
  * Decodes JSON data into `CommandValue`.
@@ -73,20 +73,20 @@ export function CommandValueFromJSONTyped(json: any, ignoreDiscriminator: boolea
     if (typeof json !== 'object') {
         return json;
     }
-    if (instanceOfBakedValueOneOf(json)) {
-        return BakedValueOneOfFromJSONTyped(json, true);
+    if (instanceOfCommandValueColor(json)) {
+        return CommandValueColorFromJSONTyped(json, true);
     }
-    if (instanceOfBakedValueOneOf1(json)) {
-        return BakedValueOneOf1FromJSONTyped(json, true);
+    if (instanceOfCommandValueNone(json)) {
+        return CommandValueNoneFromJSONTyped(json, true);
     }
-    if (instanceOfCommandValueOneOf(json)) {
-        return CommandValueOneOfFromJSONTyped(json, true);
+    if (instanceOfCommandValueParameter(json)) {
+        return CommandValueParameterFromJSONTyped(json, true);
     }
-    if (instanceOfCommandValueOneOf1(json)) {
-        return CommandValueOneOf1FromJSONTyped(json, true);
+    if (instanceOfCommandValueScalar(json)) {
+        return CommandValueScalarFromJSONTyped(json, true);
     }
-    if (instanceOfCommandValueOneOf2(json)) {
-        return CommandValueOneOf2FromJSONTyped(json, true);
+    if (instanceOfCommandValueVector2(json)) {
+        return CommandValueVector2FromJSONTyped(json, true);
     }
     return {} as any;
 }
@@ -108,20 +108,20 @@ export function CommandValueToJSONTyped(value?: CommandValue | null, ignoreDiscr
     if (typeof value !== 'object') {
         return value;
     }
-    if (instanceOfBakedValueOneOf(value)) {
-        return BakedValueOneOfToJSON(value as BakedValueOneOf);
+    if (instanceOfCommandValueColor(value)) {
+        return CommandValueColorToJSON(value as CommandValueColor);
     }
-    if (instanceOfBakedValueOneOf1(value)) {
-        return BakedValueOneOf1ToJSON(value as BakedValueOneOf1);
+    if (instanceOfCommandValueNone(value)) {
+        return CommandValueNoneToJSON(value as CommandValueNone);
     }
-    if (instanceOfCommandValueOneOf(value)) {
-        return CommandValueOneOfToJSON(value as CommandValueOneOf);
+    if (instanceOfCommandValueParameter(value)) {
+        return CommandValueParameterToJSON(value as CommandValueParameter);
     }
-    if (instanceOfCommandValueOneOf1(value)) {
-        return CommandValueOneOf1ToJSON(value as CommandValueOneOf1);
+    if (instanceOfCommandValueScalar(value)) {
+        return CommandValueScalarToJSON(value as CommandValueScalar);
     }
-    if (instanceOfCommandValueOneOf2(value)) {
-        return CommandValueOneOf2ToJSON(value as CommandValueOneOf2);
+    if (instanceOfCommandValueVector2(value)) {
+        return CommandValueVector2ToJSON(value as CommandValueVector2);
     }
     return {};
 }
