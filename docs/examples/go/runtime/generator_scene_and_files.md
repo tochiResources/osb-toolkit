@@ -47,7 +47,7 @@ func main() {
 
 	err := clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 
-		generated, _, err := sb.Generate(ctx)
+		generated, _, err := sb.Generate(ctx, options.GeneratorGenerateOptions{})
 		if err != nil {
 			panic(err)
 		}

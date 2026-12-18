@@ -621,3 +621,60 @@ const context = await sb.activeContext({ time: 0 });
 The stateless `World.*` and `TimelineContext.*` clients provide the same value
 operations (`assignMapset`, `assignDifficulty`, `selectMapset`,
 `selectDifficulty`, `activeBeatmap`, `contextInfo`) for editor tooling.
+
+## Layer objects, command sampling and generate options
+
+Objects created through `Layer2d`/`Layer3d` are stored by the runtime with an
+`id`. Plain 2D sprites and animations are backed by storyboard sprites; texts,
+groups, lines, triangles, meshes and every 3D object record their commands as
+keyframes and are baked when the storyboard is generated. Baked sprites are
+written where the object was created, so the output stays in layer -> sprite ->
+start-time order.
+
+**Command sampling.** A bake samples keyframes every `timeStep` milliseconds
+(16 by default) and reduces each command kind with its own sampling model:
+`Generator.createSampling` covers every kind, and `createSamplingMove`,
+`createSamplingMoveX`, `createSamplingMoveY`, `createSamplingScale`,
+`createSamplingScaleVec`, `createSamplingRotate`, `createSamplingFade` and
+`createSamplingColor` cover one kind. A sampling chooses the algorithm (`Raw`,
+`DouglasPeucker` (the default), `Visvalingam` or `EasingFit`, which fits named
+`OsbEasing` curves), the tolerance, rounding decimals and the start/end
+thresholds: keyframes within a threshold of a command set's start or end are
+kept as sampled, which preserves imported keyframes (for example from After
+Effects) at a layer's edges. `Generator.configureSampling*` sets the
+generator's own sampling; `Generator.sampling` reads it.
+
+**In/out points.** Sprites, animations, samples, layers and nodes have nullable
+`inPoint`/`outPoint` values, set with their `configure` operations (unset
+resolves to the command set's lifecycle). Generation keeps commands inside the
+range, cutting them the way texture swaps do so motion stays continuous.
+
+**Generate options.** `Generator.createGenerateOptions` combines a time step,
+a sampling, include/exclude filters (`createGenerateFilter`: layers, names, ids,
+texture paths and command kinds), easing intensities
+(`createEasingIntensity`), time offsets (`createCommandOffset`) and loops
+(`createCommandLoop`, like `startLoopGroup`). Each can target every command or
+specific kinds.
+
+```ts
+const storyboard = await createStoryboard(async generator => {
+  const layer = await generator.getLayer2d('Foreground');
+  const text = await layer.createText('hello', { x: 320, y: 240 }, TextUnit.Letter, { size: 24 });
+  await text.move(OsbEasing.OutCubic, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 120 });
+  await text.configure({ inPoint: 250 });
+
+  const options = await generator.createGenerateOptions({
+    sampling: { move: await generator.createSamplingMove(SamplingAlgorithm.EasingFit, 0.5) },
+    offsets: [await generator.createCommandOffset(1000)],
+    loops: [await generator.createCommandLoop(4, null, ['fade'])],
+  });
+  return generator.generate(options);
+});
+```
+
+`Generator.generate` and `Generator.generateScene` apply the options to the
+generated storyboard. `Generator.applyGenerate` applies the same post-process to
+the layer objects themselves: keyframed objects get it on their stored
+keyframes (sampled, clipped, intensities baked, offsets applied, loops unrolled),
+and plain sprites on their commands. You can then inspect them with `commands`
+or the object values without generating a storyboard.

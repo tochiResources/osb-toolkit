@@ -128,7 +128,7 @@ function splitHeader(source: string, language: Language): { header: string[]; bo
   const header: string[] = [];
   if (language.dir === 'python' && /^("""|''')/.test(lines[index]?.trim() ?? '')) {
     const quote = lines[index]!.trim().slice(0, 3);
-    let first = lines[index]!.trim().slice(3);
+    const first = lines[index]!.trim().slice(3);
     if (first.endsWith(quote)) {
       header.push(first.slice(0, -3));
       index++;
