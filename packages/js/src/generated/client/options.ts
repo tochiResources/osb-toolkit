@@ -4964,6 +4964,46 @@ export function isLayer2dSpriteCreateOptions(value: unknown): value is Layer2dSp
 }
 
 /**
+ * Create a text on a 2D layer: a parent node at `position` holding one centred
+ * sprite child per letter, word, sentence, line or paragraph, in reading order.
+ */
+export interface Layer2dTextCreateOptions {
+    /**
+     * The point of the text placed at `position`.
+     */
+    anchor?: OsbOrigin;
+    /**
+     * The mapset-relative directory the unit images are written to.
+     */
+    directory?: string;
+    /**
+     * An optional node name.
+     */
+    name?: string | null;
+    /**
+     * Where the text's anchor is placed.
+     */
+    position?: Vector2;
+    /**
+     * The text style.
+     */
+    style?: TextStyle;
+    /**
+     * The text to render.
+     */
+    text: string;
+    /**
+     * Which units become separate sprites.
+     */
+    unit?: TextUnit;
+}
+
+/** Type guard for {@link Layer2dTextCreateOptions}. */
+export function isLayer2dTextCreateOptions(value: unknown): value is Layer2dTextCreateOptions {
+    return typeof value === 'object' && value !== null && ('text' in value);
+}
+
+/**
  * Create a 2D triangle on a layer.
  */
 export interface Layer2dTriangleCreateOptions {
@@ -5147,6 +5187,47 @@ export interface Layer3dSpriteCreateOptions {
 /** Type guard for {@link Layer3dSpriteCreateOptions}. */
 export function isLayer3dSpriteCreateOptions(value: unknown): value is Layer3dSpriteCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
+ * Create a text on a 3D layer: a parent node at `position` holding one centred
+ * sprite child per letter, word, sentence, line or paragraph, in reading order,
+ * laid out on the node's XY plane.
+ */
+export interface Layer3dTextCreateOptions {
+    /**
+     * The point of the text placed at `position`.
+     */
+    anchor?: OsbOrigin;
+    /**
+     * The mapset-relative directory the unit images are written to.
+     */
+    directory?: string;
+    /**
+     * An optional node name.
+     */
+    name?: string | null;
+    /**
+     * Where the text's anchor is placed.
+     */
+    position?: Vector3;
+    /**
+     * The text style.
+     */
+    style?: TextStyle;
+    /**
+     * The text to render.
+     */
+    text: string;
+    /**
+     * Which units become separate sprites.
+     */
+    unit?: TextUnit;
+}
+
+/** Type guard for {@link Layer3dTextCreateOptions}. */
+export function isLayer3dTextCreateOptions(value: unknown): value is Layer3dTextCreateOptions {
+    return typeof value === 'object' && value !== null && ('text' in value);
 }
 
 /**
@@ -7701,6 +7782,21 @@ export function isObject2dFadeOptions(value: unknown): value is Object2dFadeOpti
 }
 
 /**
+ * Look up a child of a 2D object by index.
+ */
+export interface Object2dGetChildOptions {
+    /**
+     * The zero-based child index.
+     */
+    index: number;
+}
+
+/** Type guard for {@link Object2dGetChildOptions}. */
+export function isObject2dGetChildOptions(value: unknown): value is Object2dGetChildOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
  * Remove a child from a 2D object by index.
  */
 export interface Object2dRemoveChildOptions {
@@ -7960,6 +8056,21 @@ export interface Object3dFadeOptions {
 /** Type guard for {@link Object3dFadeOptions}. */
 export function isObject3dFadeOptions(value: unknown): value is Object3dFadeOptions {
     return typeof value === 'object' && value !== null && ('startTime' in value);
+}
+
+/**
+ * Look up a child of a 3D object by index.
+ */
+export interface Object3dGetChildOptions {
+    /**
+     * The zero-based child index.
+     */
+    index: number;
+}
+
+/** Type guard for {@link Object3dGetChildOptions}. */
+export function isObject3dGetChildOptions(value: unknown): value is Object3dGetChildOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
 }
 
 /**

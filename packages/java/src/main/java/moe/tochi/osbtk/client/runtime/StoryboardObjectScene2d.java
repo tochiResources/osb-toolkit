@@ -102,6 +102,9 @@ public class StoryboardObjectScene2d extends moe.tochi.osbtk.client.base.runtime
         if ("Layer3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Layer3d.createClient(clientConfiguration, value);
         }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
         if ("Object2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object2d.createClient(clientConfiguration, value);
         }

@@ -125,6 +125,24 @@ public:
     /// Create a 2D sprite on the layer; the layer is assigned from this layer.
     Sprite2d create_sprite(std::string texture_path, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name, Layer2dSpriteCreateOptions positional_options);
 
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node2d create_text(const Layer2dTextCreateOptions& options);
+
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Node2d create_text(T&& value);
+
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node2d create_text(std::string text, std::optional<sdk::Vector2> position);
+
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node2d create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
+
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node2d create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
+
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node2d create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, Layer2dTextCreateOptions positional_options);
+
     /// Create a 2D triangle on the layer; the layer is assigned from this layer.
     Triangle2d create_triangle(const Layer2dTriangleCreateOptions& options);
 
@@ -270,6 +288,24 @@ public:
 
     /// Create a 3D sprite on the layer; the layer is assigned from this layer.
     Sprite3d create_sprite(std::string texture_path, std::optional<int> origin, std::optional<std::string> name, Layer3dSpriteCreateOptions positional_options);
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node3d create_text(const Layer3dTextCreateOptions& options);
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Node3d create_text(T&& value);
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node3d create_text(std::string text, std::optional<sdk::Vector3> position);
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node3d create_text(std::string text, std::optional<sdk::Vector3> position, std::optional<std::string> unit);
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node3d create_text(std::string text, std::optional<sdk::Vector3> position, std::optional<std::string> unit, std::optional<TextStyle> style);
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    Node3d create_text(std::string text, std::optional<sdk::Vector3> position, std::optional<std::string> unit, std::optional<TextStyle> style, Layer3dTextCreateOptions positional_options);
 
     /// Create a 3D triangle on the layer; the layer is assigned from this layer.
     Triangle3d create_triangle(const Layer3dTriangleCreateOptions& options);
@@ -435,6 +471,12 @@ public:
     /// Apply an opacity fade command to the 2D object and its descendants.
     void fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    Node2d get_child(const Object2dGetChildOptions& options);
+
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Node2d get_child(T&& value);
+
     /// Return the 2D object's identity, hierarchy and configuration information.
     Json info();
 
@@ -593,16 +635,16 @@ public:
     /// Sample a 3D object node's world transform, opacity and depth state at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json state_at(T&& value);
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     Object3d add_child(const Object3dAddChildOptions& options);
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     template <typename T, std::enable_if_t<std::is_constructible_v<Node3dChild, T>, int> = 0> Object3d add_child(T&& value);
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     Object3d add_children(const Object3dAddChildrenOptions& options);
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<Node3dChild>, T>, int> = 0> Object3d add_children(T&& value);
 
     /// Sample the 2D (3D) object's local anchor at a time.
@@ -680,6 +722,12 @@ public:
     /// Apply an opacity fade command to the 2D (3D) object and its descendants.
     void fade(std::optional<sdk::EasingValue> easing, double start_time, std::optional<double> end_time, std::optional<double> start_fade, std::optional<double> end_fade);
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    Node3d get_child(const Object3dGetChildOptions& options);
+
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Node3d get_child(T&& value);
+
     /// Return the 2D (3D) object's identity, hierarchy and configuration information.
     Json info();
 
@@ -728,16 +776,16 @@ public:
     /// Sample the 3D object's local Z position at a time.
     template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> double position_z_at(T&& value);
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     Object3d remove_child(const Object3dRemoveChildOptions& options);
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Object3d remove_child(T&& value);
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     Object3d remove_children(const Object3dRemoveChildrenOptions& options);
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int> = 0> Object3d remove_children(T&& value);
 
     /// Sample the 2D (3D) object's local rotation at a time.
@@ -915,25 +963,13 @@ public:
     void command(const Node2dCommandOptions& options);
 
     /// Append a transform command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void command(T&& value);
+    void command(std::optional<std::string> kind, std::optional<double> time, std::optional<sdk::CommandValue> value);
 
     /// Append a transform command to the 2d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
+    void command(std::optional<std::string> kind, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Append a transform command to the 2d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a transform command to the 2d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start);
-
-    /// Append a transform command to the 2d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end);
-
-    /// Append a transform command to the 2d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter);
-
-    /// Append a transform command to the 2d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<std::string> kind);
+    void command(std::optional<std::string> kind, std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Return command statistics for the 2d node.
     Json command_stats();
@@ -1017,22 +1053,13 @@ public:
     void orientation(const Node2dOrientationOptions& options);
 
     /// Append a quaternion orientation command to the 2d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void orientation(T&& value);
+    void orientation(std::optional<double> time, std::optional<sdk::Vector4> orientation);
 
     /// Append a quaternion orientation command to the 2d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
+    void orientation(std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start_orientation, std::optional<sdk::Vector4> end_orientation);
 
     /// Append a quaternion orientation command to the 2d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a quaternion orientation command to the 2d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start);
-
-    /// Append a quaternion orientation command to the 2d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end);
-
-    /// Append a quaternion orientation command to the 2d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end, std::optional<std::vector<sdk::ChannelAxis>> locked_axes);
+    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start_orientation, std::optional<sdk::Vector4> end_orientation);
 
     /// Sample the 2d node's orientation quaternion at a time.
     Json orientation_at(const Object2dTimeOptions& options);
@@ -1258,25 +1285,13 @@ public:
     void command(const Node3dCommandOptions& options);
 
     /// Append a transform command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void command(T&& value);
+    void command(std::optional<std::string> kind, std::optional<double> time, std::optional<sdk::CommandValue> value);
 
     /// Append a transform command to the 3d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
+    void command(std::optional<std::string> kind, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Append a transform command to the 3d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a transform command to the 3d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start);
-
-    /// Append a transform command to the 3d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end);
-
-    /// Append a transform command to the 3d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter);
-
-    /// Append a transform command to the 3d node.
-    void command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<std::string> kind);
+    void command(std::optional<std::string> kind, std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Return command statistics for the 3d node.
     Json command_stats();
@@ -1378,22 +1393,13 @@ public:
     void orientation(const Node3dOrientationOptions& options);
 
     /// Append a quaternion orientation command to the 3d node.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void orientation(T&& value);
+    void orientation(std::optional<double> time, std::optional<sdk::Vector4> orientation);
 
     /// Append a quaternion orientation command to the 3d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
+    void orientation(std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start_orientation, std::optional<sdk::Vector4> end_orientation);
 
     /// Append a quaternion orientation command to the 3d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Append a quaternion orientation command to the 3d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start);
-
-    /// Append a quaternion orientation command to the 3d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end);
-
-    /// Append a quaternion orientation command to the 3d node.
-    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end, std::optional<std::vector<sdk::ChannelAxis>> locked_axes);
+    void orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start_orientation, std::optional<sdk::Vector4> end_orientation);
 
     /// Sample the 3d node's orientation quaternion at a time.
     Json orientation_at(const Object3dTimeOptions& options);
@@ -1586,16 +1592,10 @@ public:
     void additive(const Object2dAdditiveOptions& options);
 
     /// Apply an additive-blend command to the 2d sprite.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void additive(T&& value);
+    void additive(std::optional<double> time);
 
     /// Apply an additive-blend command to the 2d sprite.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply an additive-blend command to the 2d sprite.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply an additive-blend command to the 2d sprite.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<bool> additive);
+    void additive(std::optional<double> start_time, std::optional<double> end_time);
 
     /// Return whether the 2d sprite is additive at a time.
     bool additive_at(const Object2dTimeOptions& options);
@@ -1656,16 +1656,10 @@ public:
     void additive(const Object3dAdditiveOptions& options);
 
     /// Apply an additive-blend command to the 3d sprite.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int> = 0> void additive(T&& value);
+    void additive(std::optional<double> time);
 
     /// Apply an additive-blend command to the 3d sprite.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time);
-
-    /// Apply an additive-blend command to the 3d sprite.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time);
-
-    /// Apply an additive-blend command to the 3d sprite.
-    void additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<bool> additive);
+    void additive(std::optional<double> start_time, std::optional<double> end_time);
 
     /// Return whether the 3d sprite is additive at a time.
     bool additive_at(const Object3dTimeOptions& options);
@@ -2117,19 +2111,13 @@ public:
     void command(const CommandOptions& options);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time);
+    void command(sdk::CommandRequestKind kind, double time, std::optional<sdk::CommandValue> value);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start);
-
-    /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end);
-
-    /// Append a typed sprite command such as move, scale, fade or parameter.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter);
+    void command(sdk::CommandRequestKind kind, std::optional<sdk::EasingValue> easing, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Return command counts, costs, bounds and diagnostics for the sprite.
     Json command_stats();
@@ -2393,19 +2381,13 @@ public:
     void command(const GroupCommandOptions& options);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time);
+    void command(sdk::CommandRequestKind kind, double time, std::optional<sdk::CommandValue> value);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing);
+    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start);
-
-    /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end);
-
-    /// Append a transform command to the group that applies vector math to all descendant sprites.
-    void command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter);
+    void command(sdk::CommandRequestKind kind, std::optional<sdk::EasingValue> easing, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value);
 
     /// Return command counts, costs, bounds and diagnostics for the group transform.
     Json command_stats();
@@ -2449,23 +2431,23 @@ public:
     /// Create a sprite inside this group and return its layer/sprite handle.
     Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer);
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(const LayerTextCreateOptions& options);
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(const LayerTextCreateOptions& options);
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json create_text(T&& value);
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Group create_text(T&& value);
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position);
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position);
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options);
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options);
 
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.
     int discard();
@@ -2630,23 +2612,23 @@ public:
     /// Create a sprite on a layer or group and return its layer/sprite handle.
     Sprite create_sprite(std::string path, sdk::OsbOrigin origin, std::optional<sdk::Vector2> position, std::string layer);
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(const LayerTextCreateOptions& options);
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(const LayerTextCreateOptions& options);
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Json create_text(T&& value);
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> Group create_text(T&& value);
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position);
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position);
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit);
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style);
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-    Json create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options);
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+    Group create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options);
 
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     int discard();

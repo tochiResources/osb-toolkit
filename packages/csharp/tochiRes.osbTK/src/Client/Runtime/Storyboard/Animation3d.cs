@@ -73,6 +73,8 @@ public class Animation3d : Animation3dBase, IDisposable
         {
             case "Animation3d":
                 return Animation3d.CreateClient(ClientConfiguration, value);
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
             default:

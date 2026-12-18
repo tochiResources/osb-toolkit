@@ -73,6 +73,8 @@ public class Camera3d : Camera3dBase, IDisposable
         {
             case "Camera3d":
                 return Camera3d.CreateClient(ClientConfiguration, value);
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
             default:

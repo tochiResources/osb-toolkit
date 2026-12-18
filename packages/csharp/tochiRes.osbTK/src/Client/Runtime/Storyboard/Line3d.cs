@@ -73,6 +73,8 @@ public class Line3d : Line3dBase, IDisposable
         {
             case "Line3d":
                 return Line3d.CreateClient(ClientConfiguration, value);
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
             default:

@@ -161,6 +161,49 @@ inline Sprite3d Layer3dBase::create_sprite(std::string texture_path, std::option
     return Layer3dBase::create_sprite(positional_options);
 }
 
+inline Node3d Layer3dBase::create_text(const Layer3dTextCreateOptions& options) {
+    Json response = detail::call(*library_, "Layer3d.createText", detail::merge_json("{\"layer\":" + detail::encode_json(value_) + "}", request_json(options)));
+            return Node3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Node3d Layer3dBase::create_text(T&& value) {
+    Layer3dTextCreateOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return Layer3dBase::create_text(positional_options);
+}
+
+inline Node3d Layer3dBase::create_text(std::string text, std::optional<sdk::Vector3> position) {
+    Layer3dTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    return Layer3dBase::create_text(positional_options);
+}
+
+inline Node3d Layer3dBase::create_text(std::string text, std::optional<sdk::Vector3> position, std::optional<std::string> unit) {
+    Layer3dTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    return Layer3dBase::create_text(positional_options);
+}
+
+inline Node3d Layer3dBase::create_text(std::string text, std::optional<sdk::Vector3> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
+    Layer3dTextCreateOptions positional_options;
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    positional_options.style = style;
+    return Layer3dBase::create_text(positional_options);
+}
+
+inline Node3d Layer3dBase::create_text(std::string text, std::optional<sdk::Vector3> position, std::optional<std::string> unit, std::optional<TextStyle> style, Layer3dTextCreateOptions positional_options) {
+    positional_options.text = text;
+    positional_options.position = position;
+    positional_options.unit = unit;
+    positional_options.style = style;
+    return Layer3dBase::create_text(positional_options);
+}
+
 inline Triangle3d Layer3dBase::create_triangle(const Layer3dTriangleCreateOptions& options) {
     Json response = detail::call(*library_, "Layer3d.createTriangle", detail::merge_json("{\"layer\":" + detail::encode_json(value_) + "}", request_json(options)));
             return Triangle3d(response, *library_);

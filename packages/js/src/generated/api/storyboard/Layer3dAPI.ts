@@ -39,10 +39,20 @@ import {
     Layer3dSpriteCreateRequestToJSON,
 } from '../../models/api/storyboard/Layer3dSpriteCreateRequest';
 import {
+    type Layer3dTextCreateRequest,
+    Layer3dTextCreateRequestFromJSON,
+    Layer3dTextCreateRequestToJSON,
+} from '../../models/api/text/Layer3dTextCreateRequest';
+import {
     type Layer3dTriangleCreateRequest,
     Layer3dTriangleCreateRequestFromJSON,
     Layer3dTriangleCreateRequestToJSON,
 } from '../../models/api/storyboard/Layer3dTriangleCreateRequest';
+import {
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../../models/storyboard/Node3d';
 import {
     type Object3d,
     Object3dFromJSON,
@@ -82,6 +92,13 @@ export interface ApiLayer3dAPICreateSpriteRequest {
      * 
      */
     layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest;
+}
+
+export interface ApiLayer3dAPICreateTextRequest {
+    /**
+     * 
+     */
+    layer3dTextCreateRequest: Layer3dTextCreateRequest;
 }
 
 export interface ApiLayer3dAPICreateTriangleRequest {
@@ -373,6 +390,55 @@ export class Layer3dAPI extends runtime.BaseAPI {
      */
     async createSprite(layer3dSpriteCreateRequest: Layer3dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._createSpriteRaw({ layer3dSpriteCreateRequest: layer3dSpriteCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createText without sending the request
+     */
+    protected async _createTextRequestOpts(requestParameters: ApiLayer3dAPICreateTextRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer3dTextCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer3dTextCreateRequest',
+                'Required parameter "layer3dTextCreateRequest" was null or undefined when calling createText().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer3d.createText`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer3dTextCreateRequestToJSON(requestParameters['layer3dTextCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    protected async _createTextRaw(requestParameters: ApiLayer3dAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._createTextRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(layer3dTextCreateRequest: Layer3dTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._createTextRaw({ layer3dTextCreateRequest: layer3dTextCreateRequest }, initOverrides);
         return await response.value();
     }
 

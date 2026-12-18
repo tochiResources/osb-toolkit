@@ -73,6 +73,8 @@ public class Mesh3d : Mesh3dBase, IDisposable
         {
             case "Mesh3d":
                 return Mesh3d.CreateClient(ClientConfiguration, value);
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
             default:

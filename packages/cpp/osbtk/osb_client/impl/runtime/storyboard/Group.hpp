@@ -60,53 +60,34 @@ inline void GroupBase::command(const GroupCommandOptions& options) {
     sb_->exec("Group.command", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, double time, std::optional<sdk::CommandValue> value) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = value;
+    positional_options.end = value;
     GroupBase::command(positional_options);
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    positional_options.easing = easing;
+    positional_options.start = start_value;
+    positional_options.end = end_value;
     GroupBase::command(positional_options);
 }
 
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start) {
+inline void GroupBase::command(sdk::CommandRequestKind kind, std::optional<sdk::EasingValue> easing, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value) {
     GroupCommandOptions positional_options;
     positional_options.kind = kind;
+    positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    GroupBase::command(positional_options);
-}
-
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
-    GroupCommandOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    positional_options.end = end;
-    GroupBase::command(positional_options);
-}
-
-inline void GroupBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
-    GroupCommandOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.parameter = parameter;
+    positional_options.start = start_value;
+    positional_options.end = end_value;
     GroupBase::command(positional_options);
 }
 
@@ -212,24 +193,25 @@ inline Sprite GroupBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     return GroupBase::create_sprite(positional_options);
 }
 
-inline Json GroupBase::create_text(const LayerTextCreateOptions& options) {
-    return sb_->exec("Group.createText", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+inline Group GroupBase::create_text(const LayerTextCreateOptions& options) {
+    sdk::Json handle = sb_->exec("Group.createText", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json GroupBase::create_text(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Group GroupBase::create_text(T&& value) {
     LayerTextCreateOptions positional_options;
     positional_options.text = std::forward<T>(value);
     return GroupBase::create_text(positional_options);
 }
 
-inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position) {
+inline Group GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position) {
     LayerTextCreateOptions positional_options;
     positional_options.text = text;
     positional_options.position = position;
     return GroupBase::create_text(positional_options);
 }
 
-inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit) {
+inline Group GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit) {
     LayerTextCreateOptions positional_options;
     positional_options.text = text;
     positional_options.position = position;
@@ -237,7 +219,7 @@ inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2>
     return GroupBase::create_text(positional_options);
 }
 
-inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
+inline Group GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
     LayerTextCreateOptions positional_options;
     positional_options.text = text;
     positional_options.position = position;
@@ -246,7 +228,7 @@ inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2>
     return GroupBase::create_text(positional_options);
 }
 
-inline Json GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options) {
+inline Group GroupBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options) {
     positional_options.text = text;
     positional_options.position = position;
     positional_options.unit = unit;

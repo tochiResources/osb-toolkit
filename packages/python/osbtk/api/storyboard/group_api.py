@@ -44,7 +44,6 @@ from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
 from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsResult
 from osbtk.models.storyboard.sprite_state import SpriteState
 from osbtk.models.api.storyboard.sprites_result import SpritesResult
-from osbtk.models.text.text_group import TextGroup
 from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 
 from osbtk.api_client import ApiClient, RequestSerialized
@@ -3084,10 +3083,10 @@ class GroupAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    ) -> LayerHandle:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
-        Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+        Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         :param layer_text_create_request: (required)
         :type layer_text_create_request: LayerTextCreateRequest
@@ -3122,7 +3121,7 @@ class GroupAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TextGroup",
+            '200': "LayerHandle",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3151,10 +3150,10 @@ class GroupAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TextGroup]:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    ) -> ApiResponse[LayerHandle]:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
-        Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+        Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         :param layer_text_create_request: (required)
         :type layer_text_create_request: LayerTextCreateRequest
@@ -3189,7 +3188,7 @@ class GroupAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TextGroup",
+            '200': "LayerHandle",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3219,9 +3218,9 @@ class GroupAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
-        Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+        Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         :param layer_text_create_request: (required)
         :type layer_text_create_request: LayerTextCreateRequest
@@ -3256,7 +3255,7 @@ class GroupAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TextGroup",
+            '200': "LayerHandle",
         }
         response_data = self.api_client.call_api(
             *_param,

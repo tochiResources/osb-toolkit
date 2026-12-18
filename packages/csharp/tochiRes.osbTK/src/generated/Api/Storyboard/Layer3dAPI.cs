@@ -130,6 +130,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="layer3dSpriteCreateRequest"></param>
         /// <returns>ApiResponse of Object3d</returns>
         /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <returns>Node3d</returns>
+        Node3d CreateText(Layer3dTextCreateRequest layer3dTextCreateRequest);
+
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        /// <summary>
         /// Create a 3D triangle on the layer; the layer is assigned from this layer.
         /// </summary>
         /// <remarks>
@@ -368,6 +388,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="layer3dSpriteCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object3d)</returns>
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> CreateTextAsync(Layer3dTextCreateRequest layer3dTextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Create a 3D triangle on the layer; the layer is assigned from this layer.
         /// </summary>
@@ -1292,6 +1334,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <returns>Node3d</returns>
+        public Node3d CreateText(Layer3dTextCreateRequest layer3dTextCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _CreateTextWithHttpInfo(layer3dTextCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _CreateTextWithHttpInfo(Layer3dTextCreateRequest layer3dTextCreateRequest)
+        {
+            // verify the required parameter 'layer3dTextCreateRequest' is set
+            if (layer3dTextCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layer3dTextCreateRequest' when calling Layer3dAPI->CreateText");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layer3dTextCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Layer3d.createText", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateText", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> CreateTextAsync(Layer3dTextCreateRequest layer3dTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _CreateTextWithHttpInfoAsync(layer3dTextCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer3dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _CreateTextWithHttpInfoAsync(Layer3dTextCreateRequest layer3dTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'layer3dTextCreateRequest' is set
+            if (layer3dTextCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layer3dTextCreateRequest' when calling Layer3dAPI->CreateText");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layer3dTextCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Layer3d.createText", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateText", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

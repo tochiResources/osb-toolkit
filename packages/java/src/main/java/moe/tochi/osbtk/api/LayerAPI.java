@@ -47,7 +47,6 @@ import moe.tochi.osbtk.model.OkResult;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SpritesResult;
-import moe.tochi.osbtk.model.TextGroup;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -864,7 +863,7 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The text group, its unit sprites and the layout </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The group holding the text&#39;s unit sprites, in reading order </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call createTextCall(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest, final ApiCallback _callback) throws ApiException {
@@ -924,45 +923,45 @@ public class LayerAPI {
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
      * @param layerTextCreateRequest  (required)
-     * @return TextGroup
+     * @return LayerHandle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The text group, its unit sprites and the layout </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The group holding the text&#39;s unit sprites, in reading order </td><td>  -  </td></tr>
      </table>
      */
-    public TextGroup createText(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest) throws ApiException {
-        ApiResponse<TextGroup> localVarResp = _createTextWithHttpInfo(layerTextCreateRequest);
+    public LayerHandle createText(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createTextWithHttpInfo(layerTextCreateRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
      * @param layerTextCreateRequest  (required)
-     * @return ApiResponse&lt;TextGroup&gt;
+     * @return ApiResponse&lt;LayerHandle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The text group, its unit sprites and the layout </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The group holding the text&#39;s unit sprites, in reading order </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TextGroup> _createTextWithHttpInfo(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest) throws ApiException {
+    protected ApiResponse<LayerHandle> _createTextWithHttpInfo(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createTextValidateBeforeCall(layerTextCreateRequest, null);
-        Type localVarReturnType = new TypeToken<TextGroup>(){}.getType();
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units. (asynchronously)
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units. (asynchronously)
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
      * @param layerTextCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -971,13 +970,13 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The text group, its unit sprites and the layout </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The group holding the text&#39;s unit sprites, in reading order </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTextAsync(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest, final ApiCallback<TextGroup> _callback) throws ApiException {
+    public okhttp3.Call createTextAsync(@javax.annotation.Nonnull LayerTextCreateRequest layerTextCreateRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTextValidateBeforeCall(layerTextCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<TextGroup>(){}.getType();
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

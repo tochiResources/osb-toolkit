@@ -13,9 +13,10 @@ import type { Scene2d } from '../../../../models/scene/Scene2d';
 import type { Scene3d } from '../../../../models/scene/Scene3d';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector3 } from '../../../../models/core/Vector3';
+import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Object3d as Object3dRuntime } from '../../../runtime/storyboard/Object3d';
-import type { Object3dAddChildOptions, Object3dAddChildrenOptions, Object3dColorOptions, Object3dConfigureOptions, Object3dExcludeOptions, Object3dFadeOptions, Object3dRemoveChildOptions, Object3dRemoveChildrenOptions, Object3dStateOptions, Object3dTimeOptions, ParentOptions } from '../../../options';
-import { isObject3dAddChildOptions, isObject3dAddChildrenOptions, isObject3dColorOptions, isObject3dConfigureOptions, isObject3dExcludeOptions, isObject3dFadeOptions, isObject3dRemoveChildOptions, isObject3dRemoveChildrenOptions, isObject3dStateOptions, isObject3dTimeOptions, isParentOptions } from '../../../options';
+import type { Object3dAddChildOptions, Object3dAddChildrenOptions, Object3dColorOptions, Object3dConfigureOptions, Object3dExcludeOptions, Object3dFadeOptions, Object3dGetChildOptions, Object3dRemoveChildOptions, Object3dRemoveChildrenOptions, Object3dStateOptions, Object3dTimeOptions, ParentOptions } from '../../../options';
+import { isObject3dAddChildOptions, isObject3dAddChildrenOptions, isObject3dColorOptions, isObject3dConfigureOptions, isObject3dExcludeOptions, isObject3dFadeOptions, isObject3dGetChildOptions, isObject3dRemoveChildOptions, isObject3dRemoveChildrenOptions, isObject3dStateOptions, isObject3dTimeOptions, isParentOptions } from '../../../options';
 import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
@@ -80,27 +81,27 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param child The child node, storyboard sprite or storyboard layer/group to append.
      *
-     * @returns Append a child object to a 2D (3D) parent object and return the updated object.
+     * @returns Append a child object to a 3D parent object and return the updated object.
      */
     async addChild(child: Node3dChild): Promise<Object3dRuntime>;
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param options Append a child to a 3D object.
      *
-     * @returns Append a child object to a 2D (3D) parent object and return the updated object.
+     * @returns Append a child object to a 3D parent object and return the updated object.
      */
     async addChild(options: Object3dAddChildOptions): Promise<Object3dRuntime>;
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param options Append a child to a 3D object.
      *
-     * @returns Append a child object to a 2D (3D) parent object and return the updated object.
+     * @returns Append a child object to a 3D parent object and return the updated object.
      */
     async addChild(...args: unknown[]): Promise<Object3dRuntime> {
         const options: Object3dAddChildOptions =
@@ -116,27 +117,27 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      *
      * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
      *
-     * @returns Append several children to a 2D (3D) parent object and return the updated object.
+     * @returns Append several children to a 3D parent object and return the updated object.
      */
     async addChildren(children: Node3dChild[]): Promise<Object3dRuntime>;
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      *
      * @param options Append several children to a 3D object.
      *
-     * @returns Append several children to a 2D (3D) parent object and return the updated object.
+     * @returns Append several children to a 3D parent object and return the updated object.
      */
     async addChildren(options: Object3dAddChildrenOptions): Promise<Object3dRuntime>;
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      *
      * @param options Append several children to a 3D object.
      *
-     * @returns Append several children to a 2D (3D) parent object and return the updated object.
+     * @returns Append several children to a 3D parent object and return the updated object.
      */
     async addChildren(...args: unknown[]): Promise<Object3dRuntime> {
         const options: Object3dAddChildrenOptions =
@@ -560,6 +561,42 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     *
+     * @param index The zero-based child index.
+     *
+     * @returns Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    async getChild(index: number): Promise<Node3d>;
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     *
+     * @param options Look up a child of a 3D object by index.
+     *
+     * @returns Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    async getChild(options: Object3dGetChildOptions): Promise<Node3d>;
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     *
+     * @param options Look up a child of a 3D object by index.
+     *
+     * @returns Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    async getChild(...args: unknown[]): Promise<Node3d> {
+        const options: Object3dGetChildOptions =
+            args.length === 1 && isObject3dGetChildOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as Object3dGetChildOptions)
+            : (() => {
+                  throw new TypeError(`getChild: unsupported arguments`);
+              })();
+        const value = await new Object3dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object3dAPI['getChild']>[0]);
+        return this.createValueClient('Node3d', value) as Node3d;
+    }
+
+    /**
      * Return the 2D (3D) object's identity, hierarchy and configuration information.
      *
      * @returns Return the 2D (3D) object's identity, hierarchy and configuration information.
@@ -833,27 +870,27 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      *
      * @param index The zero-based child index.
      *
-     * @returns Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * @returns Remove a child by index from a 3D parent object and return the updated object.
      */
     async removeChild(index: number): Promise<Object3dRuntime>;
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      *
      * @param options Remove a child from a 3D object by index.
      *
-     * @returns Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * @returns Remove a child by index from a 3D parent object and return the updated object.
      */
     async removeChild(options: Object3dRemoveChildOptions): Promise<Object3dRuntime>;
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      *
      * @param options Remove a child from a 3D object by index.
      *
-     * @returns Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * @returns Remove a child by index from a 3D parent object and return the updated object.
      */
     async removeChild(...args: unknown[]): Promise<Object3dRuntime> {
         const options: Object3dRemoveChildOptions =
@@ -869,27 +906,27 @@ export abstract class Object3d implements Disposable {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      *
      * @param indexes The zero-based child indexes.
      *
-     * @returns Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * @returns Remove several children by index from a 3D parent object and return the updated object.
      */
     async removeChildren(indexes: number[]): Promise<Object3dRuntime>;
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      *
      * @param options Remove several children from a 3D object by index.
      *
-     * @returns Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * @returns Remove several children by index from a 3D parent object and return the updated object.
      */
     async removeChildren(options: Object3dRemoveChildrenOptions): Promise<Object3dRuntime>;
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      *
      * @param options Remove several children from a 3D object by index.
      *
-     * @returns Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * @returns Remove several children by index from a 3D parent object and return the updated object.
      */
     async removeChildren(...args: unknown[]): Promise<Object3dRuntime> {
         const options: Object3dRemoveChildrenOptions =

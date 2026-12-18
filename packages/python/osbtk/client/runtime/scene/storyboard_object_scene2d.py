@@ -49,6 +49,9 @@ class StoryboardObjectScene2d(StoryboardObjectScene2dBase):
         if tag == "Layer3d":
             from osbtk.client.runtime.storyboard.layer3d import Layer3dImpl
             return Layer3dImpl(self._configuration, value)
+        if tag == "Node2d":
+            from osbtk.client.runtime.storyboard.node2d import Node2dImpl
+            return Node2dImpl(self._configuration, value)
         if tag == "Object2d":
             from osbtk.client.runtime.storyboard.object2d import Object2dImpl
             return Object2dImpl(self._configuration, value)

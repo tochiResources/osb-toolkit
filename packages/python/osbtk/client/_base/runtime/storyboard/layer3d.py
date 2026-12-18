@@ -9,11 +9,16 @@ from osbtk.models.api.storyboard.layer3d_line_ex_create_request import Layer3dLi
 from osbtk.models.api.storyboard.layer3d_mesh_create_request import Layer3dMeshCreateRequest
 from osbtk.models.api.storyboard.layer3d_object_request import Layer3dObjectRequest
 from osbtk.models.api.storyboard.layer3d_sprite_create_request import Layer3dSpriteCreateRequest
+from osbtk.models.api.text.layer3d_text_create_request import Layer3dTextCreateRequest
 from osbtk.models.api.storyboard.layer3d_triangle_create_request import Layer3dTriangleCreateRequest
 from osbtk.models.core.osb_loop_type import OsbLoopType
+from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.text.text_style import TextStyle
+from osbtk.models.text.text_unit import TextUnit
+from osbtk.models.core.vector3 import Vector3
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Layer3dLineCreateOptions, Layer3dLineExCreateOptions, Layer3dMeshCreateOptions, Layer3dObjectOptions, Layer3dSpriteCreateOptions, Layer3dTriangleCreateOptions, to_kwargs
+from osbtk.client.options import Layer3dLineCreateOptions, Layer3dLineExCreateOptions, Layer3dMeshCreateOptions, Layer3dObjectOptions, Layer3dSpriteCreateOptions, Layer3dTextCreateOptions, Layer3dTriangleCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -425,6 +430,96 @@ class Layer3d(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], Layer3dSpriteCreateOptions) else Layer3dSpriteCreateOptions(*args, **kwargs)
         return self._create_value_client("Sprite3d", Layer3dAPI(self._configuration).create_sprite(Layer3dSpriteCreateRequest(**to_kwargs(options), layer=self._bind_value(Layer3dModel, self._value))))
+
+    @overload
+    def create_text(self, text: str) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Args:
+            text: The text to render.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector3]) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Args:
+            text: The text to render.
+            position: Where the text's anchor is placed.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector3], unit: Optional[TextUnit]) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Args:
+            text: The text to render.
+            position: Where the text's anchor is placed.
+            unit: Which units become separate sprites.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector3], unit: Optional[TextUnit], style: Optional[TextStyle]) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Args:
+            text: The text to render.
+            position: Where the text's anchor is placed.
+            unit: Which units become separate sprites.
+            style: The text style.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        ...
+
+    @overload
+    def create_text(self, text: str, position: Optional[Vector3], unit: Optional[TextUnit], style: Optional[TextStyle], *, anchor: Optional[OsbOrigin] = None, directory: Optional[str] = None, name: Optional[str] = None) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Args:
+            text: The text to render.
+            position: Where the text's anchor is placed.
+            unit: Which units become separate sprites.
+            style: The text style.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        ...
+
+    @overload
+    def create_text(self, options: Layer3dTextCreateOptions) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Args:
+            options: Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        ...
+
+    def create_text(self, *args: object, **kwargs: object) -> Node3d:
+        """Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+
+        Returns:
+            Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+        """
+        options = args[0] if args and isinstance(args[0], Layer3dTextCreateOptions) else Layer3dTextCreateOptions(*args, **kwargs)
+        return self._create_value_client("Node3d", Layer3dAPI(self._configuration).create_text(Layer3dTextCreateRequest(**to_kwargs(options), layer=self._bind_value(Layer3dModel, self._value))))
 
     @overload
     def create_triangle(self, texturePath: str) -> Triangle3d:

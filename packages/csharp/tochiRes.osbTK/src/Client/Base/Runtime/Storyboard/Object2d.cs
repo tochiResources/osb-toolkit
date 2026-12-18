@@ -5,6 +5,7 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using Node2dRuntime = global::tochiRes.osbTK.Client.Runtime.Node2d;
 using Object2dRuntime = global::tochiRes.osbTK.Client.Runtime.Object2d;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
@@ -321,6 +322,21 @@ public abstract class Object2d : IDisposable
     {
         (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Fade(new Model.Object2dFadeRequest(easing: options.Easing, end: options.End, endTime: options.EndTime, varObject: BindModel<Model.Object2d>(this.RawValue), opacity: options.Opacity, start: options.Start, startTime: options.StartTime));
     }
+
+    /// <summary>
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    /// </summary>
+    /// <param name="index">The zero-based child index.</param>
+    /// <returns>Return the child at an index of a 2D parent object, such as one unit of a text.</returns>
+    public Node2dRuntime GetChild(int index) =>
+        this.GetChild(new Object2dGetChildOptions { Index = index });
+
+    /// <summary>
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    /// </summary>
+    /// <param name="options">Look up a child of a 2D object by index.</param>
+    /// <returns>Return the child at an index of a 2D parent object, such as one unit of a text.</returns>
+    public Node2dRuntime GetChild(Object2dGetChildOptions options) => (Node2dRuntime)CreateValueClient("Node2d", (new Object2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).GetChild(new Model.Object2dGetChildRequest(index: options.Index, varObject: BindModel<Model.Object2d>(this.RawValue))));
 
     /// <summary>
     /// Return the 2D object's identity, hierarchy and configuration information.

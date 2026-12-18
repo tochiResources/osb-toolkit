@@ -43,6 +43,9 @@ class Triangle2d(Triangle2dBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
+        if tag == "Node2d":
+            from osbtk.client.runtime.storyboard.node2d import Node2dImpl
+            return Node2dImpl(self._configuration, value)
         if tag == "Object2d":
             from osbtk.client.runtime.storyboard.object2d import Object2dImpl
             return Object2dImpl(self._configuration, value)

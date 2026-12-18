@@ -71,6 +71,8 @@ public class Object2d : Object2dBase, IDisposable
     {
         switch (tag)
         {
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return Object2d.CreateClient(ClientConfiguration, value);
             default:

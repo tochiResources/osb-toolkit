@@ -21,8 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Handle;
-import moe.tochi.osbtk.model.TextUnitImage;
+import moe.tochi.osbtk.model.Object3d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -49,69 +48,59 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * One sprite of a created text.
+ * Look up a child of a 3D object by index.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
-public class TextSprite {
-  public static final String SERIALIZED_NAME_SPRITE = "sprite";
-  @SerializedName(SERIALIZED_NAME_SPRITE)
+public class Object3dGetChildRequest {
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nonnull
-  private Handle sprite;
+  private Integer index;
 
-  public static final String SERIALIZED_NAME_UNIT = "unit";
-  @SerializedName(SERIALIZED_NAME_UNIT)
+  public static final String SERIALIZED_NAME_OBJECT = "object";
+  @SerializedName(SERIALIZED_NAME_OBJECT)
   @javax.annotation.Nonnull
-  private TextUnitImage unit;
+  private Object3d _object;
 
-  public TextSprite() {
+  public Object3dGetChildRequest() {
   }
 
-  /**
-   * Creates a new {@code TextSprite} with its required fields populated.
-   *
-   * @param sprite the sprite value
-   * @param unit the unit value
-   */
-  public TextSprite(Handle sprite, TextUnitImage unit) {
-    this.sprite = java.util.Objects.requireNonNull(sprite, "sprite");
-    this.unit = java.util.Objects.requireNonNull(unit, "unit");
-  }
-
-  public TextSprite sprite(@javax.annotation.Nonnull Handle sprite) {
-    this.sprite = sprite;
+  public Object3dGetChildRequest index(@javax.annotation.Nonnull Integer index) {
+    this.index = index;
     return this;
   }
 
   /**
-   * The sprite handle.
-   * @return sprite
+   * The zero-based child index.
+   * minimum: 0
+   * @return index
    */
   @javax.annotation.Nonnull
-  public Handle getSprite() {
-    return sprite;
+  public Integer getIndex() {
+    return index;
   }
 
-  public void setSprite(@javax.annotation.Nonnull Handle sprite) {
-    this.sprite = sprite;
+  public void setIndex(@javax.annotation.Nonnull Integer index) {
+    this.index = index;
   }
 
 
-  public TextSprite unit(@javax.annotation.Nonnull TextUnitImage unit) {
-    this.unit = unit;
+  public Object3dGetChildRequest _object(@javax.annotation.Nonnull Object3d _object) {
+    this._object = _object;
     return this;
   }
 
   /**
-   * The unit rendered by the sprite.
-   * @return unit
+   * The 3D parent object.
+   * @return _object
    */
   @javax.annotation.Nonnull
-  public TextUnitImage getUnit() {
-    return unit;
+  public Object3d getObject() {
+    return _object;
   }
 
-  public void setUnit(@javax.annotation.Nonnull TextUnitImage unit) {
-    this.unit = unit;
+  public void setObject(@javax.annotation.Nonnull Object3d _object) {
+    this._object = _object;
   }
 
 
@@ -124,22 +113,22 @@ public class TextSprite {
     if (o == null || getClass() != o.getClass()) {
       return false;
     }
-    TextSprite textSprite = (TextSprite) o;
-    return Objects.equals(this.sprite, textSprite.sprite) &&
-        Objects.equals(this.unit, textSprite.unit);
+    Object3dGetChildRequest object3dGetChildRequest = (Object3dGetChildRequest) o;
+    return Objects.equals(this.index, object3dGetChildRequest.index) &&
+        Objects.equals(this._object, object3dGetChildRequest._object);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(sprite, unit);
+    return Objects.hash(index, _object);
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
-    sb.append("class TextSprite {\n");
-    sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
-    sb.append("    unit: ").append(toIndentedString(unit)).append("\n");
+    sb.append("class Object3dGetChildRequest {\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
+    sb.append("    _object: ").append(toIndentedString(_object)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -158,66 +147,64 @@ public class TextSprite {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("sprite", "unit"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "object"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("sprite", "unit"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("index", "object"));
   }
 
   /**
    * Validates the JSON Element and throws an exception if issues found
    *
    * @param jsonElement JSON Element
-   * @throws IOException if the JSON Element is invalid with respect to TextSprite
+   * @throws IOException if the JSON Element is invalid with respect to Object3dGetChildRequest
    */
   public static void validateJsonElement(JsonElement jsonElement) throws IOException {
       if (jsonElement == null) {
-        if (!TextSprite.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in TextSprite is not found in the empty JSON string", TextSprite.openapiRequiredFields.toString()));
+        if (!Object3dGetChildRequest.openapiRequiredFields.isEmpty()) { // has required fields but JSON element is null
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field(s) %s in Object3dGetChildRequest is not found in the empty JSON string", Object3dGetChildRequest.openapiRequiredFields.toString()));
         }
       }
 
       Set<Map.Entry<String, JsonElement>> entries = jsonElement.getAsJsonObject().entrySet();
       // check to see if the JSON string contains additional fields
       for (Map.Entry<String, JsonElement> entry : entries) {
-        if (!TextSprite.openapiFields.contains(entry.getKey())) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `TextSprite` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        if (!Object3dGetChildRequest.openapiFields.contains(entry.getKey())) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Object3dGetChildRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
 
       // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : TextSprite.openapiRequiredFields) {
+      for (String requiredField : Object3dGetChildRequest.openapiRequiredFields) {
         if (jsonElement.getAsJsonObject().get(requiredField) == null) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the required field `sprite`
-      Handle.validateJsonElement(jsonObj.get("sprite"));
-      // validate the required field `unit`
-      TextUnitImage.validateJsonElement(jsonObj.get("unit"));
+      // validate the required field `object`
+      Object3d.validateJsonElement(jsonObj.get("object"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {
     @SuppressWarnings("unchecked")
     @Override
     public <T> TypeAdapter<T> create(Gson gson, TypeToken<T> type) {
-       if (type.getRawType() != TextSprite.class) {
-         return null; // this class only serializes 'TextSprite' and its subtypes
+       if (type.getRawType() != Object3dGetChildRequest.class) {
+         return null; // this class only serializes 'Object3dGetChildRequest' and its subtypes
        }
        final TypeAdapter<JsonElement> elementAdapter = gson.getAdapter(JsonElement.class);
-       final TypeAdapter<TextSprite> thisAdapter
-                        = gson.getDelegateAdapter(this, TypeToken.get(TextSprite.class));
+       final TypeAdapter<Object3dGetChildRequest> thisAdapter
+                        = gson.getDelegateAdapter(this, TypeToken.get(Object3dGetChildRequest.class));
 
-       return (TypeAdapter<T>) new TypeAdapter<TextSprite>() {
+       return (TypeAdapter<T>) new TypeAdapter<Object3dGetChildRequest>() {
            @Override
-           public void write(JsonWriter out, TextSprite value) throws IOException {
+           public void write(JsonWriter out, Object3dGetChildRequest value) throws IOException {
              JsonObject obj = thisAdapter.toJsonTree(value).getAsJsonObject();
              elementAdapter.write(out, obj);
            }
 
            @Override
-           public TextSprite read(JsonReader in) throws IOException {
+           public Object3dGetChildRequest read(JsonReader in) throws IOException {
              JsonElement jsonElement = elementAdapter.read(in);
              validateJsonElement(jsonElement);
              return thisAdapter.fromJsonTree(jsonElement);
@@ -228,18 +215,18 @@ public class TextSprite {
   }
 
   /**
-   * Create an instance of TextSprite given an JSON string
+   * Create an instance of Object3dGetChildRequest given an JSON string
    *
    * @param jsonString JSON string
-   * @return An instance of TextSprite
-   * @throws IOException if the JSON string is invalid with respect to TextSprite
+   * @return An instance of Object3dGetChildRequest
+   * @throws IOException if the JSON string is invalid with respect to Object3dGetChildRequest
    */
-  public static TextSprite fromJson(String jsonString) throws IOException {
-    return JSON.getGson().fromJson(jsonString, TextSprite.class);
+  public static Object3dGetChildRequest fromJson(String jsonString) throws IOException {
+    return JSON.getGson().fromJson(jsonString, Object3dGetChildRequest.class);
   }
 
   /**
-   * Convert an instance of TextSprite to an JSON string
+   * Convert an instance of Object3dGetChildRequest to an JSON string
    *
    * @return JSON string
    */

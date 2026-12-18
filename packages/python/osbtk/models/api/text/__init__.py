@@ -4,6 +4,8 @@
 from importlib import import_module
 
 _EXPORTS = {
+    "Layer2dTextCreateRequest": "layer2d_text_create_request",
+    "Layer3dTextCreateRequest": "layer3d_text_create_request",
     "LayerTextCreateRequest": "layer_text_create_request",
     "TextLayoutRequest": "text_layout_request",
     "TextLayoutResult": "text_layout_result",

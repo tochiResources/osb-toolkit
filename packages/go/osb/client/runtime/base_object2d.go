@@ -290,6 +290,21 @@ func (c *object2dBase) Fade(ctx context.Context, options osbClient.Object2dFadeO
 	return resp, err
 }
 
+// GetChild: Return the child at an index of a 2D parent object, such as one unit of a text.
+//
+// ctx: The request context.
+// options: Look up a child of a 2D object by index.
+//
+// returns: Return the child at an index of a 2D parent object, such as one unit of a text.
+func (c *object2dBase) GetChild(ctx context.Context, options osbClient.Object2dGetChildOptions) (*Node2d, *http.Response, error) {
+	body := osb.NewObject2dGetChildRequest(options.Index, runtimeBindingValue[osb.Object2d](c.value))
+	value, resp, err := c.api.GetChild(ctx).Object2dGetChildRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node2d", value).(*Node2d), resp, nil
+}
+
 // Info: Return the 2D object's identity, hierarchy and configuration information.
 //
 // ctx: The request context.

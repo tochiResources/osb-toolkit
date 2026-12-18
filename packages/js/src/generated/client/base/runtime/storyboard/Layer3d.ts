@@ -3,13 +3,18 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../../br
 import { Layer3dAPI } from '../../../../api/storyboard/Layer3dAPI';
 import type { Layer3d as Layer3dModel } from '../../../../models/storyboard/Layer3d';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
+import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
+import type { TextStyle } from '../../../../models/text/TextStyle';
+import type { TextUnit } from '../../../../models/text/TextUnit';
+import type { Vector3 } from '../../../../models/core/Vector3';
 import type { Animation3d } from '../../../runtime/storyboard/Animation3d';
 import type { Line3d } from '../../../runtime/storyboard/Line3d';
 import type { Mesh3d } from '../../../runtime/storyboard/Mesh3d';
+import type { Node3d } from '../../../runtime/storyboard/Node3d';
 import type { Sprite3d } from '../../../runtime/storyboard/Sprite3d';
 import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
-import type { Layer3dLineCreateOptions, Layer3dLineExCreateOptions, Layer3dMeshCreateOptions, Layer3dObjectOptions, Layer3dSpriteCreateOptions, Layer3dTriangleCreateOptions } from '../../../options';
-import { isLayer3dLineCreateOptions, isLayer3dLineExCreateOptions, isLayer3dMeshCreateOptions, isLayer3dObjectOptions, isLayer3dSpriteCreateOptions, isLayer3dTriangleCreateOptions } from '../../../options';
+import type { Layer3dLineCreateOptions, Layer3dLineExCreateOptions, Layer3dMeshCreateOptions, Layer3dObjectOptions, Layer3dSpriteCreateOptions, Layer3dTextCreateOptions, Layer3dTriangleCreateOptions } from '../../../options';
+import { isLayer3dLineCreateOptions, isLayer3dLineExCreateOptions, isLayer3dMeshCreateOptions, isLayer3dObjectOptions, isLayer3dSpriteCreateOptions, isLayer3dTextCreateOptions, isLayer3dTriangleCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer3d` base client.
@@ -380,6 +385,92 @@ export abstract class Layer3d implements Disposable {
               })();
         const value = await new Layer3dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer3dAPI['createSprite']>[0]);
         return this.createValueClient('Sprite3d', value) as Sprite3d;
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string): Promise<Node3d>;
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector3): Promise<Node3d>;
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector3, unit: TextUnit): Promise<Node3d>;
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector3, unit: TextUnit, style: TextStyle): Promise<Node3d>;
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     * @param options The remaining options (`anchor`, `directory`, `name`).
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector3, unit: TextUnit, style: TextStyle, options?: Omit<Layer3dTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<Node3d>;
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param options Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(options: Layer3dTextCreateOptions): Promise<Node3d>;
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param options Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+     *
+     * @returns Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(...args: unknown[]): Promise<Node3d> {
+        const options: Layer3dTextCreateOptions =
+            args.length === 1 && isLayer3dTextCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as Layer3dTextCreateOptions)
+            : args.length === 2
+            ? ({ text: args[0], position: args[1] } as Layer3dTextCreateOptions)
+            : args.length === 3
+            ? ({ text: args[0], position: args[1], unit: args[2] } as Layer3dTextCreateOptions)
+            : args.length === 4
+            ? ({ text: args[0], position: args[1], unit: args[2], style: args[3] } as Layer3dTextCreateOptions)
+            : args.length === 5
+            ? ({ ...(args[4] as object | undefined), text: args[0], position: args[1], unit: args[2], style: args[3] } as Layer3dTextCreateOptions)
+            : (() => {
+                  throw new TypeError(`createText: unsupported arguments`);
+              })();
+        const value = await new Layer3dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer3dAPI['createText']>[0]);
+        return this.createValueClient('Node3d', value) as Node3d;
     }
 
     /**

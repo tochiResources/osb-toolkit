@@ -30,10 +30,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
@@ -41,19 +41,19 @@ namespace tochiRes.osbTK.Api
         Object3d AddChild(Object3dAddChildRequest object3dAddChildRequest);
 
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
         /// <returns>ApiResponse of Object3d</returns>
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -61,10 +61,10 @@ namespace tochiRes.osbTK.Api
         Object3d AddChildren(Object3dAddChildrenRequest object3dAddChildrenRequest);
 
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -270,6 +270,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dFadeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <returns>Node3d</returns>
+        Node3d GetChild(Object3dGetChildRequest object3dGetChildRequest);
+
+        /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        /// <summary>
         /// Return the 2D (3D) object&#39;s identity, hierarchy and configuration information.
         /// </summary>
         /// <remarks>
@@ -430,10 +450,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="object3dTimeRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
@@ -441,19 +461,19 @@ namespace tochiRes.osbTK.Api
         Object3d RemoveChild(Object3dRemoveChildRequest object3dRemoveChildRequest);
 
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
         /// <returns>ApiResponse of Object3d</returns>
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -461,10 +481,10 @@ namespace tochiRes.osbTK.Api
         Object3d RemoveChildren(Object3dRemoveChildrenRequest object3dRemoveChildrenRequest);
 
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -819,10 +839,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
@@ -831,20 +851,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object3d> AddChildAsync(Object3dAddChildRequest object3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object3d)</returns>
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -853,10 +873,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object3d> AddChildrenAsync(Object3dAddChildrenRequest object3dAddChildrenRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -1083,6 +1103,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> GetChildAsync(Object3dGetChildRequest object3dGetChildRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        /// <summary>
         /// Return the 2D (3D) object&#39;s identity, hierarchy and configuration information.
         /// </summary>
         /// <remarks>
@@ -1259,10 +1301,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
@@ -1271,20 +1313,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object3d> RemoveChildAsync(Object3dRemoveChildRequest object3dRemoveChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object3d)</returns>
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -1293,10 +1335,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object3d> RemoveChildrenAsync(Object3dRemoveChildrenRequest object3dRemoveChildrenRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <remarks>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -1890,7 +1932,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object. Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object. Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
@@ -1902,7 +1944,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object. Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object. Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
@@ -1946,7 +1988,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object. Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object. Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
@@ -1959,7 +2001,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append a child object to a 2D (3D) parent object and return the updated object. Append a child object to a 2D (3D) parent object and return the updated object.
+        /// Append a child object to a 3D parent object and return the updated object. Append a child object to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildRequest"></param>
@@ -2007,7 +2049,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object. Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object. Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -2019,7 +2061,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object. Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object. Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -2063,7 +2105,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object. Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object. Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -2076,7 +2118,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Append several children to a 2D (3D) parent object and return the updated object. Append several children to a 2D (3D) parent object and return the updated object.
+        /// Append several children to a 3D parent object and return the updated object. Append several children to a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dAddChildrenRequest"></param>
@@ -3294,6 +3336,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text. Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <returns>Node3d</returns>
+        public Node3d GetChild(Object3dGetChildRequest object3dGetChildRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _GetChildWithHttpInfo(object3dGetChildRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text. Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _GetChildWithHttpInfo(Object3dGetChildRequest object3dGetChildRequest)
+        {
+            // verify the required parameter 'object3dGetChildRequest' is set
+            if (object3dGetChildRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dGetChildRequest' when calling Object3dAPI->GetChild");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dGetChildRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Object3d.getChild", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text. Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> GetChildAsync(Object3dGetChildRequest object3dGetChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _GetChildWithHttpInfoAsync(object3dGetChildRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 3D parent object, such as one unit of a text. Return the child at an index of a 3D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _GetChildWithHttpInfoAsync(Object3dGetChildRequest object3dGetChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dGetChildRequest' is set
+            if (object3dGetChildRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dGetChildRequest' when calling Object3dAPI->GetChild");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dGetChildRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Object3d.getChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Return the 2D (3D) object&#39;s identity, hierarchy and configuration information. Return the 2D (3D) object&#39;s identity, hierarchy and configuration information.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -4230,7 +4389,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object. Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object. Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
@@ -4242,7 +4401,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object. Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object. Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
@@ -4286,7 +4445,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object. Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object. Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
@@ -4299,7 +4458,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove a child by index from a 2D (3D) parent object and return the updated object. Remove a child by index from a 2D (3D) parent object and return the updated object.
+        /// Remove a child by index from a 3D parent object and return the updated object. Remove a child by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildRequest"></param>
@@ -4347,7 +4506,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object. Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object. Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -4359,7 +4518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object. Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object. Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -4403,7 +4562,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object. Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object. Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>
@@ -4416,7 +4575,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Remove several children by index from a 2D (3D) parent object and return the updated object. Remove several children by index from a 2D (3D) parent object and return the updated object.
+        /// Remove several children by index from a 3D parent object and return the updated object. Remove several children by index from a 3D parent object and return the updated object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dRemoveChildrenRequest"></param>

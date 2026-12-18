@@ -99,6 +99,9 @@ public class Camera2d extends moe.tochi.osbtk.client.base.runtime.Camera2d imple
         if ("Camera2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Camera2d.createClient(clientConfiguration, value);
         }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
         if ("Object2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object2d.createClient(clientConfiguration, value);
         }

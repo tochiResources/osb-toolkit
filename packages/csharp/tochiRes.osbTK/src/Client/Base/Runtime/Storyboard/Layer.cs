@@ -247,53 +247,53 @@ public abstract class Layer : IDisposable
     }
 
     /// <summary>
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text) =>
         this.CreateText(new LayerTextCreateOptions { Text = text });
 
     /// <summary>
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position) =>
         this.CreateText(new LayerTextCreateOptions { Text = text, Position = position });
 
     /// <summary>
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
     /// <param name="unit">How the text is split into sprites.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position, Model.TextUnit? unit) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit) =>
         this.CreateText(new LayerTextCreateOptions { Text = text, Position = position, Unit = unit });
 
     /// <summary>
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
     /// <param name="unit">How the text is split into sprites.</param>
     /// <param name="style">The style.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style) =>
         this.CreateText(new LayerTextCreateOptions { Text = text, Position = position, Unit = unit, Style = style });
 
     /// <summary>
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
     /// <param name="unit">How the text is split into sprites.</param>
     /// <param name="style">The style.</param>
     /// <param name="options">The remaining options; the positional values above take precedence.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style, LayerTextCreateOptions options)
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style, LayerTextCreateOptions options)
     {
         options.Text = text;
         options.Position = position;
@@ -303,11 +303,15 @@ public abstract class Layer : IDisposable
     }
 
     /// <summary>
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="options">A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(LayerTextCreateOptions options) => api.CreateText(new Model.LayerTextCreateRequest(anchor: options.Anchor, directory: options.Directory, layer: this.handle, position: options.Position, style: options.Style, text: options.Text, unit: options.Unit));
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(LayerTextCreateOptions options)
+    {
+        var handle = api.CreateText(new Model.LayerTextCreateRequest(anchor: options.Anchor, directory: options.Directory, layer: this.handle, position: options.Position, style: options.Style, text: options.Text, unit: options.Unit));
+        return CreateGroupClient(handle.Layer);
+    }
 
     /// <summary>
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.

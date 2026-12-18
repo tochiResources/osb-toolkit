@@ -113,11 +113,6 @@ import {
     SpritesResultFromJSON,
     SpritesResultToJSON,
 } from '../../models/api/storyboard/SpritesResult';
-import {
-    type TextGroup,
-    TextGroupFromJSON,
-    TextGroupToJSON,
-} from '../../models/text/TextGroup';
 
 export interface ApiLayerAPIAddIndexRequest {
     /**
@@ -581,21 +576,21 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      */
-    protected async _createTextRaw(requestParameters: ApiLayerAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TextGroup>> {
+    protected async _createTextRaw(requestParameters: ApiLayerAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
         const requestOptions = await this._createTextRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TextGroupFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group\'s sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      */
-    async createText(layerTextCreateRequest: LayerTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TextGroup> {
+    async createText(layerTextCreateRequest: LayerTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._createTextRaw({ layerTextCreateRequest: layerTextCreateRequest }, initOverrides);
         return await response.value();
     }

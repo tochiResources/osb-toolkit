@@ -54,12 +54,12 @@ func (c *object3dBase) StateAt(ctx context.Context, options osbClient.Object3dSt
 	return c.api.StateAt(ctx).Object3dStateRequest(*body).Execute()
 }
 
-// AddChild: Append a child object to a 2D (3D) parent object and return the updated object.
+// AddChild: Append a child object to a 3D parent object and return the updated object.
 //
 // ctx: The request context.
 // options: Append a child to a 3D object.
 //
-// returns: Append a child object to a 2D (3D) parent object and return the updated object.
+// returns: Append a child object to a 3D parent object and return the updated object.
 func (c *object3dBase) AddChild(ctx context.Context, options osbClient.Object3dAddChildOptions) (*Object3d, *http.Response, error) {
 	body := osb.NewObject3dAddChildRequest(options.Child, runtimeBindingValue[osb.Object3d](c.value))
 	value, resp, err := c.api.AddChild(ctx).Object3dAddChildRequest(*body).Execute()
@@ -69,12 +69,12 @@ func (c *object3dBase) AddChild(ctx context.Context, options osbClient.Object3dA
 	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
 }
 
-// AddChildren: Append several children to a 2D (3D) parent object and return the updated object.
+// AddChildren: Append several children to a 3D parent object and return the updated object.
 //
 // ctx: The request context.
 // options: Append several children to a 3D object.
 //
-// returns: Append several children to a 2D (3D) parent object and return the updated object.
+// returns: Append several children to a 3D parent object and return the updated object.
 func (c *object3dBase) AddChildren(ctx context.Context, options osbClient.Object3dAddChildrenOptions) (*Object3d, *http.Response, error) {
 	body := osb.NewObject3dAddChildrenRequest(options.Children, runtimeBindingValue[osb.Object3d](c.value))
 	value, resp, err := c.api.AddChildren(ctx).Object3dAddChildrenRequest(*body).Execute()
@@ -305,6 +305,21 @@ func (c *object3dBase) Fade(ctx context.Context, options osbClient.Object3dFadeO
 	return resp, err
 }
 
+// GetChild: Return the child at an index of a 3D parent object, such as one unit of a text.
+//
+// ctx: The request context.
+// options: Look up a child of a 3D object by index.
+//
+// returns: Return the child at an index of a 3D parent object, such as one unit of a text.
+func (c *object3dBase) GetChild(ctx context.Context, options osbClient.Object3dGetChildOptions) (*Node3d, *http.Response, error) {
+	body := osb.NewObject3dGetChildRequest(options.Index, runtimeBindingValue[osb.Object3d](c.value))
+	value, resp, err := c.api.GetChild(ctx).Object3dGetChildRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node3d", value).(*Node3d), resp, nil
+}
+
 // Info: Return the 2D (3D) object's identity, hierarchy and configuration information.
 //
 // ctx: The request context.
@@ -426,12 +441,12 @@ func (c *object3dBase) PositionZAt(ctx context.Context, options osbClient.Object
 	return value.Value, resp, nil
 }
 
-// RemoveChild: Remove a child by index from a 2D (3D) parent object and return the updated object.
+// RemoveChild: Remove a child by index from a 3D parent object and return the updated object.
 //
 // ctx: The request context.
 // options: Remove a child from a 3D object by index.
 //
-// returns: Remove a child by index from a 2D (3D) parent object and return the updated object.
+// returns: Remove a child by index from a 3D parent object and return the updated object.
 func (c *object3dBase) RemoveChild(ctx context.Context, options osbClient.Object3dRemoveChildOptions) (*Object3d, *http.Response, error) {
 	body := osb.NewObject3dRemoveChildRequest(options.Index, runtimeBindingValue[osb.Object3d](c.value))
 	value, resp, err := c.api.RemoveChild(ctx).Object3dRemoveChildRequest(*body).Execute()
@@ -441,12 +456,12 @@ func (c *object3dBase) RemoveChild(ctx context.Context, options osbClient.Object
 	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
 }
 
-// RemoveChildren: Remove several children by index from a 2D (3D) parent object and return the updated object.
+// RemoveChildren: Remove several children by index from a 3D parent object and return the updated object.
 //
 // ctx: The request context.
 // options: Remove several children from a 3D object by index.
 //
-// returns: Remove several children by index from a 2D (3D) parent object and return the updated object.
+// returns: Remove several children by index from a 3D parent object and return the updated object.
 func (c *object3dBase) RemoveChildren(ctx context.Context, options osbClient.Object3dRemoveChildrenOptions) (*Object3d, *http.Response, error) {
 	body := osb.NewObject3dRemoveChildrenRequest(options.Indexes, runtimeBindingValue[osb.Object3d](c.value))
 	value, resp, err := c.api.RemoveChildren(ctx).Object3dRemoveChildrenRequest(*body).Execute()

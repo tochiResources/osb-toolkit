@@ -99,6 +99,9 @@ public class Animation2d extends moe.tochi.osbtk.client.base.runtime.Animation2d
         if ("Animation2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Animation2d.createClient(clientConfiguration, value);
         }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
         if ("Object2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object2d.createClient(clientConfiguration, value);
         }

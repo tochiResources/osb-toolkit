@@ -79,6 +79,8 @@ public class Layer2d : Layer2dBase, IDisposable
                 return global::tochiRes.osbTK.Client.Runtime.Line2d.CreateClient(ClientConfiguration, value);
             case "Mesh2d":
                 return global::tochiRes.osbTK.Client.Runtime.Mesh2d.CreateClient(ClientConfiguration, value);
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Sprite2d":
                 return global::tochiRes.osbTK.Client.Runtime.Sprite2d.CreateClient(ClientConfiguration, value);
             case "Triangle2d":

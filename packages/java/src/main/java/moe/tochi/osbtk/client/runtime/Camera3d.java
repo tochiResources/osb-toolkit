@@ -99,6 +99,9 @@ public class Camera3d extends moe.tochi.osbtk.client.base.runtime.Camera3d imple
         if ("Camera3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Camera3d.createClient(clientConfiguration, value);
         }
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
         if ("Object3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object3d.createClient(clientConfiguration, value);
         }

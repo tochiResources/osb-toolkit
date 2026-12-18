@@ -99,6 +99,9 @@ public class Mesh2d extends moe.tochi.osbtk.client.base.runtime.Mesh2d implement
         if ("Mesh2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Mesh2d.createClient(clientConfiguration, value);
         }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
         if ("Object2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object2d.createClient(clientConfiguration, value);
         }

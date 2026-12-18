@@ -250,25 +250,25 @@ namespace tochiRes.osbTK.Api
         /// <param name="createSpriteRequest"></param>
         /// <returns>ApiResponse of Handle</returns>
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <remarks>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
-        /// <returns>TextGroup</returns>
-        TextGroup CreateText(LayerTextCreateRequest layerTextCreateRequest);
+        /// <returns>LayerHandle</returns>
+        LayerHandle CreateText(LayerTextCreateRequest layerTextCreateRequest);
 
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <remarks>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
-        /// <returns>ApiResponse of TextGroup</returns>
+        /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
         /// Discard the group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
@@ -861,27 +861,27 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Handle)</returns>
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <remarks>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TextGroup</returns>
-        System.Threading.Tasks.Task<TextGroup> CreateTextAsync(LayerTextCreateRequest layerTextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of LayerHandle</returns>
+        System.Threading.Tasks.Task<LayerHandle> CreateTextAsync(LayerTextCreateRequest layerTextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <remarks>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TextGroup)</returns>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
         /// Discard the group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
@@ -2757,24 +2757,24 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
-        /// <returns>TextGroup</returns>
-        public TextGroup CreateText(LayerTextCreateRequest layerTextCreateRequest)
+        /// <returns>LayerHandle</returns>
+        public LayerHandle CreateText(LayerTextCreateRequest layerTextCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TextGroup> localVarResponse = _CreateTextWithHttpInfo(layerTextCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateTextWithHttpInfo(layerTextCreateRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
-        /// <returns>ApiResponse of TextGroup</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TextGroup> _CreateTextWithHttpInfo(LayerTextCreateRequest layerTextCreateRequest)
+        /// <returns>ApiResponse of LayerHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateTextWithHttpInfo(LayerTextCreateRequest layerTextCreateRequest)
         {
             // verify the required parameter 'layerTextCreateRequest' is set
             if (layerTextCreateRequest == null)
@@ -2801,7 +2801,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TextGroup>("/runtime/Group.createText", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Group.createText", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2813,26 +2813,26 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TextGroup</returns>
-        public async System.Threading.Tasks.Task<TextGroup> CreateTextAsync(LayerTextCreateRequest layerTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of LayerHandle</returns>
+        public async System.Threading.Tasks.Task<LayerHandle> CreateTextAsync(LayerTextCreateRequest layerTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TextGroup> localVarResponse = await _CreateTextWithHttpInfoAsync(layerTextCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateTextWithHttpInfoAsync(layerTextCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at &#x60;position&#x60;, so group commands animate the whole text and sprite commands single units.
+        /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units. Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at &#x60;position&#x60;. The group&#39;s sprites are the units in reading order (&#x60;Group.getSprite(index)&#x60;), so group commands animate the whole text and sprite commands single units.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerTextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TextGroup)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TextGroup>> _CreateTextWithHttpInfoAsync(LayerTextCreateRequest layerTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateTextWithHttpInfoAsync(LayerTextCreateRequest layerTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'layerTextCreateRequest' is set
             if (layerTextCreateRequest == null)
@@ -2862,7 +2862,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TextGroup>("/runtime/Group.createText", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Group.createText", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

@@ -99,6 +99,9 @@ public class Line2d extends moe.tochi.osbtk.client.base.runtime.Line2d implement
         if ("Line2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Line2d.createClient(clientConfiguration, value);
         }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
         if ("Object2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object2d.createClient(clientConfiguration, value);
         }

@@ -96,6 +96,9 @@ public class Sprite3d extends moe.tochi.osbtk.client.base.runtime.Sprite3d imple
     /** Wraps a runtime value factory result as its public client. */
     @Override
     protected Object createValueClient(String tag, Object value) {
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
         if ("Object3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object3d.createClient(clientConfiguration, value);
         }

@@ -463,6 +463,7 @@ from osbtk.models.api.storyboard.object2d_color_request import Object2dColorRequ
 from osbtk.models.api.storyboard.object2d_configure_request import Object2dConfigureRequest
 from osbtk.models.api.storyboard.object2d_exclude_request import Object2dExcludeRequest
 from osbtk.models.api.storyboard.object2d_fade_request import Object2dFadeRequest
+from osbtk.models.api.storyboard.object2d_get_child_request import Object2dGetChildRequest
 from osbtk.models.api.storyboard.object2d_remove_child_request import Object2dRemoveChildRequest
 from osbtk.models.api.storyboard.object2d_remove_children_request import Object2dRemoveChildrenRequest
 from osbtk.models.api.storyboard.object2d_request import Object2dRequest
@@ -477,6 +478,7 @@ from osbtk.models.api.storyboard.object3d_color_request import Object3dColorRequ
 from osbtk.models.api.storyboard.object3d_configure_request import Object3dConfigureRequest
 from osbtk.models.api.storyboard.object3d_exclude_request import Object3dExcludeRequest
 from osbtk.models.api.storyboard.object3d_fade_request import Object3dFadeRequest
+from osbtk.models.api.storyboard.object3d_get_child_request import Object3dGetChildRequest
 from osbtk.models.api.storyboard.object3d_remove_child_request import Object3dRemoveChildRequest
 from osbtk.models.api.storyboard.object3d_remove_children_request import Object3dRemoveChildrenRequest
 from osbtk.models.api.storyboard.object3d_request import Object3dRequest
@@ -522,6 +524,8 @@ from osbtk.models.api.storyboarding.origin_resolve_anchor3d_request import Origi
 from osbtk.models.api.subdivision.subdivision_request import SubdivisionRequest
 from osbtk.models.api.subdivision.subdivision_result import SubdivisionResult
 from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
+from osbtk.models.api.text.layer2d_text_create_request import Layer2dTextCreateRequest
+from osbtk.models.api.text.layer3d_text_create_request import Layer3dTextCreateRequest
 from osbtk.models.api.text.text_layout_request import TextLayoutRequest
 from osbtk.models.api.text.text_layout_result import TextLayoutResult
 from osbtk.models.api.text.text_measure_request import TextMeasureRequest
@@ -773,12 +777,10 @@ from osbtk.models.text.text_align import TextAlign
 from osbtk.models.text.text_direction import TextDirection
 from osbtk.models.text.text_font import TextFont
 from osbtk.models.text.text_glyph import TextGlyph
-from osbtk.models.text.text_group import TextGroup
 from osbtk.models.text.text_image import TextImage
 from osbtk.models.text.text_line import TextLine
 from osbtk.models.text.text_metrics import TextMetrics
 from osbtk.models.text.text_options import TextOptions
-from osbtk.models.text.text_sprite import TextSprite
 from osbtk.models.text.text_style import TextStyle
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.text.text_unit_image import TextUnitImage

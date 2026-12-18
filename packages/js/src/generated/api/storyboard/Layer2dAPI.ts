@@ -34,10 +34,20 @@ import {
     Layer2dSpriteCreateRequestToJSON,
 } from '../../models/api/storyboard/Layer2dSpriteCreateRequest';
 import {
+    type Layer2dTextCreateRequest,
+    Layer2dTextCreateRequestFromJSON,
+    Layer2dTextCreateRequestToJSON,
+} from '../../models/api/text/Layer2dTextCreateRequest';
+import {
     type Layer2dTriangleCreateRequest,
     Layer2dTriangleCreateRequestFromJSON,
     Layer2dTriangleCreateRequestToJSON,
 } from '../../models/api/storyboard/Layer2dTriangleCreateRequest';
+import {
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../../models/storyboard/Node2d';
 import {
     type Object2d,
     Object2dFromJSON,
@@ -70,6 +80,13 @@ export interface ApiLayer2dAPICreateSpriteRequest {
      * 
      */
     layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest;
+}
+
+export interface ApiLayer2dAPICreateTextRequest {
+    /**
+     * 
+     */
+    layer2dTextCreateRequest: Layer2dTextCreateRequest;
 }
 
 export interface ApiLayer2dAPICreateTriangleRequest {
@@ -312,6 +329,55 @@ export class Layer2dAPI extends runtime.BaseAPI {
      */
     async createSprite(layer2dSpriteCreateRequest: Layer2dSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2d> {
         const response = await this._createSpriteRaw({ layer2dSpriteCreateRequest: layer2dSpriteCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createText without sending the request
+     */
+    protected async _createTextRequestOpts(requestParameters: ApiLayer2dAPICreateTextRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['layer2dTextCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'layer2dTextCreateRequest',
+                'Required parameter "layer2dTextCreateRequest" was null or undefined when calling createText().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer2d.createText`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Layer2dTextCreateRequestToJSON(requestParameters['layer2dTextCreateRequest']),
+        };
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    protected async _createTextRaw(requestParameters: ApiLayer2dAPICreateTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._createTextRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(layer2dTextCreateRequest: Layer2dTextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._createTextRaw({ layer2dTextCreateRequest: layer2dTextCreateRequest }, initOverrides);
         return await response.value();
     }
 

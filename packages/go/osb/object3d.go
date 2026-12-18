@@ -37,9 +37,9 @@ func (r Object3dAPIAddChildRequest) Execute() (*Object3d, *http.Response, error)
 }
 
 /*
-AddChild Append a child object to a 2D (3D) parent object and return the updated object.
+AddChild Append a child object to a 3D parent object and return the updated object.
 
-Append a child object to a 2D (3D) parent object and return the updated object.
+Append a child object to a 3D parent object and return the updated object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIAddChildRequest
@@ -148,9 +148,9 @@ func (r Object3dAPIAddChildrenRequest) Execute() (*Object3d, *http.Response, err
 }
 
 /*
-AddChildren Append several children to a 2D (3D) parent object and return the updated object.
+AddChildren Append several children to a 3D parent object and return the updated object.
 
-Append several children to a 2D (3D) parent object and return the updated object.
+Append several children to a 3D parent object and return the updated object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIAddChildrenRequest
@@ -1353,6 +1353,117 @@ func (a *Object3dService) fadeExecute(r Object3dAPIFadeRequest) (*OkResult, *htt
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type Object3dAPIGetChildRequest struct {
+	ctx                     context.Context
+	ApiService              *Object3dService
+	object3dGetChildRequest *Object3dGetChildRequest
+}
+
+func (r Object3dAPIGetChildRequest) Object3dGetChildRequest(object3dGetChildRequest Object3dGetChildRequest) Object3dAPIGetChildRequest {
+	r.object3dGetChildRequest = &object3dGetChildRequest
+	return r
+}
+
+func (r Object3dAPIGetChildRequest) Execute() (*Node3d, *http.Response, error) {
+	return r.ApiService.getChildExecute(r)
+}
+
+/*
+GetChild Return the child at an index of a 3D parent object, such as one unit of a text.
+
+Return the child at an index of a 3D parent object, such as one unit of a text.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Object3dAPIGetChildRequest
+*/
+func (a *Object3dService) GetChild(ctx context.Context) Object3dAPIGetChildRequest {
+	return Object3dAPIGetChildRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3d
+func (a *Object3dService) getChildExecute(r Object3dAPIGetChildRequest) (*Node3d, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3d
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.GetChild")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Object3d.getChild"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.object3dGetChildRequest == nil {
+		return localVarReturnValue, nil, reportError("object3dGetChildRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.object3dGetChildRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type Object3dAPIInfoRequest struct {
 	ctx             context.Context
 	ApiService      *Object3dService
@@ -2257,9 +2368,9 @@ func (r Object3dAPIRemoveChildRequest) Execute() (*Object3d, *http.Response, err
 }
 
 /*
-RemoveChild Remove a child by index from a 2D (3D) parent object and return the updated object.
+RemoveChild Remove a child by index from a 3D parent object and return the updated object.
 
-Remove a child by index from a 2D (3D) parent object and return the updated object.
+Remove a child by index from a 3D parent object and return the updated object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIRemoveChildRequest
@@ -2368,9 +2479,9 @@ func (r Object3dAPIRemoveChildrenRequest) Execute() (*Object3d, *http.Response, 
 }
 
 /*
-RemoveChildren Remove several children by index from a 2D (3D) parent object and return the updated object.
+RemoveChildren Remove several children by index from a 3D parent object and return the updated object.
 
-Remove several children by index from a 2D (3D) parent object and return the updated object.
+Remove several children by index from a 3D parent object and return the updated object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIRemoveChildrenRequest

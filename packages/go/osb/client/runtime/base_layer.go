@@ -145,13 +145,13 @@ func (c *layerBase) CreateSprite(ctx context.Context, options osbClient.CreateSp
 	return newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil
 }
 
-// CreateText: Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+// CreateText: Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 //
 // ctx: The request context.
 // options: A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
 //
-// returns: The text group, its unit sprites and the layout
-func (c *layerBase) CreateText(ctx context.Context, options osbClient.LayerTextCreateOptions) (*osb.TextGroup, *http.Response, error) {
+// returns: The group holding the text's unit sprites, in reading order
+func (c *layerBase) CreateText(ctx context.Context, options osbClient.LayerTextCreateOptions) (*Group, *http.Response, error) {
 	body := osb.NewLayerTextCreateRequest(c.handle, options.Text)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
@@ -168,7 +168,11 @@ func (c *layerBase) CreateText(ctx context.Context, options osbClient.LayerTextC
 	if options.Unit != nil {
 		body.SetUnit(*options.Unit)
 	}
-	return c.api.CreateText(ctx).LayerTextCreateRequest(*body).Execute()
+	handle, resp, err := c.api.CreateText(ctx).LayerTextCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newGroupFromSession(c.session, handle.Layer, false), resp, nil
 }
 
 // Discard: Discard the layer or group and its contents from the storyboard, returning the top-level layer count.

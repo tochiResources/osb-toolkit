@@ -6,6 +6,7 @@ import {
 } from '../../../bridge';
 import { Object3dAPI } from '../../../api/storyboard/Object3dAPI';
 import { Object3d as Object3dBase } from '../../base/runtime/storyboard/Object3d';
+import { Node3d, Node3dImpl } from './Node3d';
 import type { GeneratorOptions } from '../../options';
 import type { Object3d as Object3dModel } from '../../../models/storyboard/Object3d';
 
@@ -49,6 +50,8 @@ export class Object3d extends Object3dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'Node3d':
+                return new Node3dImpl(this.configuration, value as never);
             case 'Object3d':
                 return new Object3dImpl(this.configuration, value as never);
             default:

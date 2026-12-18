@@ -73,8 +73,11 @@ class Sprite2d(Node2dBase, ABC):
         raise RuntimeError(f"Unsupported runtime value client: {tag}")
 
     @overload
-    def additive(self) -> None:
+    def additive(self, time: float) -> None:
         """Apply an additive-blend command to the 2d sprite.
+
+        Args:
+            time: The command start time in milliseconds.
 
         Returns:
             Apply an additive-blend command to the 2d sprite.
@@ -82,53 +85,12 @@ class Sprite2d(Node2dBase, ABC):
         ...
 
     @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def additive(self, startTime: float, endTime: float) -> None:
         """Apply an additive-blend command to the 2d sprite.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Apply an additive-blend command to the 2d sprite.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Apply an additive-blend command to the 2d sprite.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-
-        Returns:
-            Apply an additive-blend command to the 2d sprite.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
-        """Apply an additive-blend command to the 2d sprite.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-
-        Returns:
-            Apply an additive-blend command to the 2d sprite.
-        """
-        ...
-
-    @overload
-    def additive(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], additive: Optional[bool]) -> None:
-        """Apply an additive-blend command to the 2d sprite.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            additive: Whether additive blending is enabled.
 
         Returns:
             Apply an additive-blend command to the 2d sprite.
@@ -153,7 +115,16 @@ class Sprite2d(Node2dBase, ABC):
         Returns:
             Apply an additive-blend command to the 2d sprite.
         """
-        options = args[0] if args and isinstance(args[0], Object2dAdditiveOptions) else Object2dAdditiveOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Object2dAdditiveOptions):
+            options = args[0]
+        elif len(args) == 1:
+            options = Object2dAdditiveOptions(startTime=args[0], endTime=args[0])
+        elif len(args) == 2:
+            options = Object2dAdditiveOptions(startTime=args[0], endTime=args[1])
+        elif not args:
+            options = Object2dAdditiveOptions(**kwargs)
+        else:
+            raise TypeError("additive: unsupported arguments")
         Sprite2dAPI(self._configuration).additive(Object2dAdditiveRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload

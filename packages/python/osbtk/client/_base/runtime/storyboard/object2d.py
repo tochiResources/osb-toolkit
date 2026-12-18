@@ -14,6 +14,7 @@ from osbtk.models.api.storyboard.object2d_color_request import Object2dColorRequ
 from osbtk.models.api.storyboard.object2d_configure_request import Object2dConfigureRequest
 from osbtk.models.api.storyboard.object2d_exclude_request import Object2dExcludeRequest
 from osbtk.models.api.storyboard.object2d_fade_request import Object2dFadeRequest
+from osbtk.models.api.storyboard.object2d_get_child_request import Object2dGetChildRequest
 from osbtk.models.storyboard.object2d_info import Object2dInfo
 from osbtk.models.api.storyboard.object2d_remove_child_request import Object2dRemoveChildRequest
 from osbtk.models.api.storyboard.object2d_remove_children_request import Object2dRemoveChildrenRequest
@@ -31,7 +32,7 @@ from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Object2dAddChildOptions, Object2dAddChildrenOptions, Object2dColorOptions, Object2dConfigureOptions, Object2dExcludeOptions, Object2dFadeOptions, Object2dRemoveChildOptions, Object2dRemoveChildrenOptions, Object2dStateOptions, Object2dTimeOptions, ParentOptions, to_kwargs
+from osbtk.client.options import Object2dAddChildOptions, Object2dAddChildrenOptions, Object2dColorOptions, Object2dConfigureOptions, Object2dExcludeOptions, Object2dFadeOptions, Object2dGetChildOptions, Object2dRemoveChildOptions, Object2dRemoveChildrenOptions, Object2dStateOptions, Object2dTimeOptions, ParentOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -588,6 +589,39 @@ class Object2d(Disposable, ABC):
         else:
             raise TypeError("fade: unsupported arguments")
         Object2dAPI(self._configuration).fade(Object2dFadeRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value)))
+
+    @overload
+    def get_child(self, index: int) -> Node2d:
+        """Return the child at an index of a 2D parent object, such as one unit of a text.
+
+        Args:
+            index: The zero-based child index.
+
+        Returns:
+            Return the child at an index of a 2D parent object, such as one unit of a text.
+        """
+        ...
+
+    @overload
+    def get_child(self, options: Object2dGetChildOptions) -> Node2d:
+        """Return the child at an index of a 2D parent object, such as one unit of a text.
+
+        Args:
+            options: Look up a child of a 2D object by index.
+
+        Returns:
+            Return the child at an index of a 2D parent object, such as one unit of a text.
+        """
+        ...
+
+    def get_child(self, *args: object, **kwargs: object) -> Node2d:
+        """Return the child at an index of a 2D parent object, such as one unit of a text.
+
+        Returns:
+            Return the child at an index of a 2D parent object, such as one unit of a text.
+        """
+        options = args[0] if args and isinstance(args[0], Object2dGetChildOptions) else Object2dGetChildOptions(*args, **kwargs)
+        return self._create_value_client("Node2d", Object2dAPI(self._configuration).get_child(Object2dGetChildRequest(**to_kwargs(options), object=self._bind_value(Object2dModel, self._value))))
 
     def info(self) -> Object2dInfo:
         """Return the 2D object's identity, hierarchy and configuration information.

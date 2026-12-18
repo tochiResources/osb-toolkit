@@ -9,6 +9,7 @@ import { Layer3d as Layer3dBase } from '../../base/runtime/storyboard/Layer3d';
 import { Animation3d, Animation3dImpl } from './Animation3d';
 import { Line3d, Line3dImpl } from './Line3d';
 import { Mesh3d, Mesh3dImpl } from './Mesh3d';
+import { Node3d, Node3dImpl } from './Node3d';
 import { Sprite3d, Sprite3dImpl } from './Sprite3d';
 import { Triangle3d, Triangle3dImpl } from './Triangle3d';
 import type { GeneratorOptions } from '../../options';
@@ -62,6 +63,8 @@ export class Layer3d extends Layer3dBase implements Disposable {
                 return new Line3dImpl(this.configuration, value as never);
             case 'Mesh3d':
                 return new Mesh3dImpl(this.configuration, value as never);
+            case 'Node3d':
+                return new Node3dImpl(this.configuration, value as never);
             case 'Sprite3d':
                 return new Sprite3dImpl(this.configuration, value as never);
             case 'Triangle3d':

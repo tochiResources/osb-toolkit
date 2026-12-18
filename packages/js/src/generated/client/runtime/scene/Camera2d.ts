@@ -8,6 +8,7 @@ import { Camera2dAPI } from '../../../api/scene/Camera2dAPI';
 import { Camera2d as Camera2dBase } from '../../base/runtime/scene/Camera2d';
 import type { GeneratorOptions } from '../../options';
 import type { Camera2d as Camera2dModel } from '../../../models/scene/Camera2d';
+import { Node2dImpl } from '../storyboard/Node2d';
 import { Object2dImpl } from '../storyboard/Object2d';
 
 /**
@@ -52,6 +53,8 @@ export class Camera2d extends Camera2dBase implements Disposable {
         switch (tag) {
             case 'Camera2d':
                 return new Camera2dImpl(this.configuration, value as never);
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             default:

@@ -99,6 +99,9 @@ public class Line3d extends moe.tochi.osbtk.client.base.runtime.Line3d implement
         if ("Line3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Line3d.createClient(clientConfiguration, value);
         }
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
         if ("Object3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object3d.createClient(clientConfiguration, value);
         }

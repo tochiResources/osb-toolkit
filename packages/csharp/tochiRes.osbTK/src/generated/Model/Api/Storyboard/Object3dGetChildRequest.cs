@@ -29,50 +29,45 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// One sprite of a created text.
+    /// Look up a child of a 3D object by index.
     /// </summary>
-    [DataContract(Name = "TextSprite")]
-    public partial class TextSprite : IValidatableObject
+    [DataContract(Name = "Object3dGetChildRequest")]
+    public partial class Object3dGetChildRequest : IValidatableObject
     {
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextSprite" /> class.
+        /// Initializes a new instance of the <see cref="Object3dGetChildRequest" /> class.
         /// </summary>
         [JsonConstructorAttribute]
-        protected TextSprite() { }
+        protected Object3dGetChildRequest() { }
         /// <summary>
-        /// Initializes a new instance of the <see cref="TextSprite" /> class.
+        /// Initializes a new instance of the <see cref="Object3dGetChildRequest" /> class.
         /// </summary>
-        /// <param name="sprite">The sprite handle. (required).</param>
-        /// <param name="unit">The unit rendered by the sprite. (required).</param>
-        public TextSprite(Handle sprite = default, TextUnitImage unit = default)
+        /// <param name="index">The zero-based child index. (required).</param>
+        /// <param name="varObject">The 3D parent object. (required).</param>
+        public Object3dGetChildRequest(int index = default, Object3d varObject = default)
         {
-            // to ensure "sprite" is required (not null)
-            if (sprite == null)
+            this.Index = index;
+            // to ensure "varObject" is required (not null)
+            if (varObject == null)
             {
-                throw new ArgumentNullException("sprite is a required property for TextSprite and cannot be null");
+                throw new ArgumentNullException("varObject is a required property for Object3dGetChildRequest and cannot be null");
             }
-            this.Sprite = sprite;
-            // to ensure "unit" is required (not null)
-            if (unit == null)
-            {
-                throw new ArgumentNullException("unit is a required property for TextSprite and cannot be null");
-            }
-            this.Unit = unit;
+            this.Object = varObject;
         }
 
         /// <summary>
-        /// The sprite handle.
+        /// The zero-based child index.
         /// </summary>
-        /// <value>The sprite handle.</value>
-        [DataMember(Name = "sprite", IsRequired = true, EmitDefaultValue = true)]
-        public Handle Sprite { get; set; }
+        /// <value>The zero-based child index.</value>
+        [DataMember(Name = "index", IsRequired = true, EmitDefaultValue = true)]
+        public int Index { get; set; }
 
         /// <summary>
-        /// The unit rendered by the sprite.
+        /// The 3D parent object.
         /// </summary>
-        /// <value>The unit rendered by the sprite.</value>
-        [DataMember(Name = "unit", IsRequired = true, EmitDefaultValue = true)]
-        public TextUnitImage Unit { get; set; }
+        /// <value>The 3D parent object.</value>
+        [DataMember(Name = "object", IsRequired = true, EmitDefaultValue = true)]
+        public Object3d Object { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -81,9 +76,9 @@ namespace tochiRes.osbTK.Model
         public override string ToString()
         {
             StringBuilder sb = new StringBuilder();
-            sb.Append("class TextSprite {\n");
-            sb.Append("  Sprite: ").Append(Sprite).Append("\n");
-            sb.Append("  Unit: ").Append(Unit).Append("\n");
+            sb.Append("class Object3dGetChildRequest {\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
+            sb.Append("  Object: ").Append(Object).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }
@@ -104,6 +99,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Index (int) minimum
+            if (this.Index < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
             yield break;
         }
     }

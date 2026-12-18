@@ -160,6 +160,39 @@ func (c *layer2dBase) CreateSprite(ctx context.Context, options osbClient.Layer2
 	return newRuntimeValueClient(c.session, "Sprite2d", value).(*Sprite2d), resp, nil
 }
 
+// CreateText: Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+//
+// ctx: The request context.
+// options: Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.
+//
+// returns: Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+func (c *layer2dBase) CreateText(ctx context.Context, options osbClient.Layer2dTextCreateOptions) (*Node2d, *http.Response, error) {
+	body := osb.NewLayer2dTextCreateRequest(runtimeBindingValue[osb.Layer2d](c.value), options.Text)
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Style != nil {
+		body.SetStyle(*options.Style)
+	}
+	if options.Unit != nil {
+		body.SetUnit(*options.Unit)
+	}
+	value, resp, err := c.api.CreateText(ctx).Layer2dTextCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node2d", value).(*Node2d), resp, nil
+}
+
 // CreateTriangle: Create a 2D triangle on the layer; the layer is assigned from this layer.
 //
 // ctx: The request context.

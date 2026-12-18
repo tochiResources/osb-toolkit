@@ -24,7 +24,6 @@ import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SpritesResult;
-import moe.tochi.osbtk.model.TextGroup;
 import moe.tochi.osbtk.model.TextStyle;
 import moe.tochi.osbtk.model.TextUnit;
 import moe.tochi.osbtk.model.Vector2;
@@ -359,57 +358,57 @@ public abstract class Layer implements AutoCloseable {
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      *
-     * @return The text group, its unit sprites and the layout
+     * @return The group holding the text's unit sprites, in reading order
      */
-    public moe.tochi.osbtk.model.TextGroup createText(String text) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Group createText(String text) throws ApiException {
         return createText(LayerTextCreateOptions.builder().text(text).build());
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      *
-     * @return The text group, its unit sprites and the layout
+     * @return The group holding the text's unit sprites, in reading order
      */
-    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Group createText(String text, Vector2 position) throws ApiException {
         return createText(LayerTextCreateOptions.builder().text(text).position(position).build());
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      * @param unit How the text is split into sprites.
      *
-     * @return The text group, its unit sprites and the layout
+     * @return The group holding the text's unit sprites, in reading order
      */
-    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position, TextUnit unit) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Group createText(String text, Vector2 position, TextUnit unit) throws ApiException {
         return createText(LayerTextCreateOptions.builder().text(text).position(position).unit(unit).build());
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      * @param unit How the text is split into sprites.
      * @param style The style.
      *
-     * @return The text group, its unit sprites and the layout
+     * @return The group holding the text's unit sprites, in reading order
      */
-    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position, TextUnit unit, TextStyle style) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Group createText(String text, Vector2 position, TextUnit unit, TextStyle style) throws ApiException {
         return createText(LayerTextCreateOptions.builder().text(text).position(position).unit(unit).style(style).build());
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
@@ -417,21 +416,21 @@ public abstract class Layer implements AutoCloseable {
      * @param style The style.
      * @param options A builder holding the remaining options; the positional values above take precedence.
      *
-     * @return The text group, its unit sprites and the layout
+     * @return The group holding the text's unit sprites, in reading order
      */
-    public moe.tochi.osbtk.model.TextGroup createText(String text, Vector2 position, TextUnit unit, TextStyle style, LayerTextCreateOptions.Builder options) throws ApiException {
+    public moe.tochi.osbtk.client.runtime.Group createText(String text, Vector2 position, TextUnit unit, TextStyle style, LayerTextCreateOptions.Builder options) throws ApiException {
         return createText(options.text(text).position(position).unit(unit).style(style).build());
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
      *
-     * @return The text group, its unit sprites and the layout
+     * @return The group holding the text's unit sprites, in reading order
      */
-    public moe.tochi.osbtk.model.TextGroup createText(LayerTextCreateOptions options) throws ApiException {
-        return api.createText(new LayerTextCreateRequest()
+    public moe.tochi.osbtk.client.runtime.Group createText(LayerTextCreateOptions options) throws ApiException {
+        LayerHandle handle = api.createText(new LayerTextCreateRequest()
             .anchor(options.anchor)
             .directory(options.directory)
             .layer(this.handle)
@@ -439,6 +438,7 @@ public abstract class Layer implements AutoCloseable {
             .style(options.style)
             .text(options.text)
             .unit(options.unit));
+        return createGroupClient(handle.getLayer());
     }
 
     /**

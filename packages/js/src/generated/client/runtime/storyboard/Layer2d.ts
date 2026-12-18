@@ -9,6 +9,7 @@ import { Layer2d as Layer2dBase } from '../../base/runtime/storyboard/Layer2d';
 import { Animation2d, Animation2dImpl } from './Animation2d';
 import { Line2d, Line2dImpl } from './Line2d';
 import { Mesh2d, Mesh2dImpl } from './Mesh2d';
+import { Node2d, Node2dImpl } from './Node2d';
 import { Sprite2d, Sprite2dImpl } from './Sprite2d';
 import { Triangle2d, Triangle2dImpl } from './Triangle2d';
 import type { GeneratorOptions } from '../../options';
@@ -62,6 +63,8 @@ export class Layer2d extends Layer2dBase implements Disposable {
                 return new Line2dImpl(this.configuration, value as never);
             case 'Mesh2d':
                 return new Mesh2dImpl(this.configuration, value as never);
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Sprite2d':
                 return new Sprite2dImpl(this.configuration, value as never);
             case 'Triangle2d':

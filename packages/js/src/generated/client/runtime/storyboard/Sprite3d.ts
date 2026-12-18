@@ -7,7 +7,8 @@ import {
 import { Sprite3dAPI } from '../../../api/storyboard/Sprite3dAPI';
 import { Sprite3d as Sprite3dBase } from '../../base/runtime/storyboard/Sprite3d';
 import type { GeneratorOptions } from '../../options';
-import type { Node3d } from '../../../models/storyboard/Node3d';
+import type { Node3d as Node3dModel } from '../../../models/storyboard/Node3d';
+import { Node3dImpl } from './Node3d';
 import { Object3dImpl } from './Object3d';
 
 /**
@@ -19,17 +20,17 @@ export class Sprite3d extends Sprite3dBase implements Disposable {
     /** Creates a new `Sprite3d` client with the default runtime configuration. Remember to dispose it after use when initialized explicitly. */
     constructor();
     /** Creates a new `Sprite3d` client bound to the given value model. Remember to dispose it after use when initialized explicitly. */
-    constructor(value: Node3d, configuration?: Configuration);
+    constructor(value: Node3dModel, configuration?: Configuration);
     /** Creates a new `Sprite3d` client using the given generator options. Remember to dispose it after use when initialized explicitly. */
     constructor(options: GeneratorOptions);
     /** Creates a new `Sprite3d` client. Remember to dispose it after use when initialized explicitly. */
-    constructor(valueOrOptions?: Node3d | GeneratorOptions, configuration?: Configuration) {
+    constructor(valueOrOptions?: Node3dModel | GeneratorOptions, configuration?: Configuration) {
         const isOptions = (input: unknown): input is GeneratorOptions =>
             typeof input === 'object' &&
             input !== null &&
             ('configuration' in input || 'width' in input || 'height' in input || 'filesystem' in input);
         const options: GeneratorOptions = isOptions(valueOrOptions) ? valueOrOptions : {};
-        const value = (isOptions(valueOrOptions) ? {} : (valueOrOptions ?? {})) as Node3d;
+        const value = (isOptions(valueOrOptions) ? {} : (valueOrOptions ?? {})) as Node3dModel;
         const resolved = configuration
             ? { configuration, dispose: () => {} }
             : resolveRuntimeConfiguration(options.configuration ?? undefined, options.width ?? 640, options.height ?? 480, options.filesystem);
@@ -50,6 +51,8 @@ export class Sprite3d extends Sprite3dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'Node3d':
+                return new Node3dImpl(this.configuration, value as never);
             case 'Object3d':
                 return new Object3dImpl(this.configuration, value as never);
             case 'Sprite3d':
@@ -63,7 +66,7 @@ export class Sprite3d extends Sprite3dBase implements Disposable {
 /** Internal concrete `Sprite3d` implementation returned by the runtime value factories. */
 export class Sprite3dImpl extends Sprite3d {
     /** Creates the concrete `Sprite3d` implementation sharing the parent runtime configuration. */
-    constructor(configuration: Configuration, value: Node3d) {
+    constructor(configuration: Configuration, value: Node3dModel) {
         super(value, configuration);
     }
 }

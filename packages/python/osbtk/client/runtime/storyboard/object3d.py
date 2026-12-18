@@ -43,6 +43,9 @@ class Object3d(Object3dBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
+        if tag == "Node3d":
+            from osbtk.client.runtime.storyboard.node3d import Node3dImpl
+            return Node3dImpl(self._configuration, value)
         if tag == "Object3d":
             return Object3dImpl(configuration=self._configuration, value=value)
         raise RuntimeError(f"Unknown runtime value client: {tag}")

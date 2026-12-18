@@ -20,8 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
-from osbtk.models.text.text_metrics import TextMetrics
-from osbtk.models.text.text_sprite import TextSprite
+from osbtk.models.storyboard.object3d import Object3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,14 +28,13 @@ from pydantic_core import to_jsonable_python
 _MODEL_FIELD_UNSET: Any = object()
 
 
-class TextGroup(BaseModel):
+class Object3dGetChildRequest(BaseModel):
     """
-    A text created on a layer.
+    Look up a child of a 3D object by index.
     """ # noqa: E501
-    group: Annotated[int, Field(strict=True, ge=0)] = Field(description="The group holding the text's sprites, as accepted by `Generator.getGroup`.")
-    metrics: TextMetrics = Field(description="The measured layout.")
-    sprites: List[TextSprite] = Field(description="The unit sprites in reading order.")
-    __properties: ClassVar[List[str]] = ["group", "metrics", "sprites"]
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The zero-based child index.")
+    object: Object3d = Field(description="The 3D parent object.")
+    __properties: ClassVar[List[str]] = ["index", "object"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -48,18 +46,15 @@ class TextGroup(BaseModel):
 
     def __init__(
         self,
-        group: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
-        metrics: TextMetrics = _MODEL_FIELD_UNSET,
-        sprites: List[TextSprite] = _MODEL_FIELD_UNSET,
+        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        object: Object3d = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
-        if group is not _MODEL_FIELD_UNSET:
-            data["group"] = group
-        if metrics is not _MODEL_FIELD_UNSET:
-            data["metrics"] = metrics
-        if sprites is not _MODEL_FIELD_UNSET:
-            data["sprites"] = sprites
+        if index is not _MODEL_FIELD_UNSET:
+            data["index"] = index
+        if object is not _MODEL_FIELD_UNSET:
+            data["object"] = object
         super().__init__(**data)
 
     def to_str(self) -> str:
@@ -72,7 +67,7 @@ class TextGroup(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of TextGroup from a JSON string"""
+        """Create an instance of Object3dGetChildRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -93,20 +88,14 @@ class TextGroup(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of metrics
-        if self.metrics:
-            _dict['metrics'] = self.metrics.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in sprites (list)
-        _items = []
-        if self.sprites:
-            for _item_sprites in self.sprites:
-                _items.append(_item_sprites.to_dict() if _item_sprites is not None else None)
-            _dict['sprites'] = _items
+        # override the default output from pydantic by calling `to_dict()` of object
+        if self.object:
+            _dict['object'] = self.object.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of TextGroup from a dict"""
+        """Create an instance of Object3dGetChildRequest from a dict"""
         if obj is None:
             return None
 
@@ -114,9 +103,8 @@ class TextGroup(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "group": obj.get("group"),
-            "metrics": TextMetrics.from_dict(obj["metrics"]) if obj.get("metrics") is not None else None,
-            "sprites": [TextSprite.from_dict(_item) for _item in obj["sprites"]] if obj.get("sprites") is not None else None
+            "index": obj.get("index"),
+            "object": Object3d.from_dict(obj["object"]) if obj.get("object") is not None else None
         })
         return _obj
 

@@ -71,6 +71,8 @@ public class Object3d : Object3dBase, IDisposable
     {
         switch (tag)
         {
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return Object3d.CreateClient(ClientConfiguration, value);
             default:

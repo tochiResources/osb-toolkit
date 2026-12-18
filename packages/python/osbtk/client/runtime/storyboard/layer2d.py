@@ -54,6 +54,9 @@ class Layer2d(Layer2dBase):
         if tag == "Mesh2d":
             from osbtk.client.runtime.storyboard.mesh2d import Mesh2dImpl
             return Mesh2dImpl(self._configuration, value)
+        if tag == "Node2d":
+            from osbtk.client.runtime.storyboard.node2d import Node2dImpl
+            return Node2dImpl(self._configuration, value)
         if tag == "Sprite2d":
             from osbtk.client.runtime.storyboard.sprite2d import Sprite2dImpl
             return Sprite2dImpl(self._configuration, value)

@@ -199,6 +199,39 @@ func (c *layer3dBase) CreateSprite(ctx context.Context, options osbClient.Layer3
 	return newRuntimeValueClient(c.session, "Sprite3d", value).(*Sprite3d), resp, nil
 }
 
+// CreateText: Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+//
+// ctx: The request context.
+// options: Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+//
+// returns: Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+func (c *layer3dBase) CreateText(ctx context.Context, options osbClient.Layer3dTextCreateOptions) (*Node3d, *http.Response, error) {
+	body := osb.NewLayer3dTextCreateRequest(runtimeBindingValue[osb.Layer3d](c.value), options.Text)
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Directory != nil {
+		body.SetDirectory(*options.Directory)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Style != nil {
+		body.SetStyle(*options.Style)
+	}
+	if options.Unit != nil {
+		body.SetUnit(*options.Unit)
+	}
+	value, resp, err := c.api.CreateText(ctx).Layer3dTextCreateRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newRuntimeValueClient(c.session, "Node3d", value).(*Node3d), resp, nil
+}
+
 // CreateTriangle: Create a 3D triangle on the layer; the layer is assigned from this layer.
 //
 // ctx: The request context.

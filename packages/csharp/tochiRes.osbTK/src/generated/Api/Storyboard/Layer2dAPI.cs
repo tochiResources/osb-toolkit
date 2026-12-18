@@ -110,6 +110,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="layer2dSpriteCreateRequest"></param>
         /// <returns>ApiResponse of Object2d</returns>
         /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        Node2d CreateText(Layer2dTextCreateRequest layer2dTextCreateRequest);
+
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        /// <summary>
         /// Create a 2D triangle on the layer; the layer is assigned from this layer.
         /// </summary>
         /// <remarks>
@@ -326,6 +346,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="layer2dSpriteCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Object2d)</returns>
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateTextAsync(Layer2dTextCreateRequest layer2dTextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <remarks>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
         /// <summary>
         /// Create a 2D triangle on the layer; the layer is assigned from this layer.
         /// </summary>
@@ -1133,6 +1175,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("CreateSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <returns>Node2d</returns>
+        public Node2d CreateText(Layer2dTextCreateRequest layer2dTextCreateRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateTextWithHttpInfo(layer2dTextCreateRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateTextWithHttpInfo(Layer2dTextCreateRequest layer2dTextCreateRequest)
+        {
+            // verify the required parameter 'layer2dTextCreateRequest' is set
+            if (layer2dTextCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layer2dTextCreateRequest' when calling Layer2dAPI->CreateText");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layer2dTextCreateRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2d>("/runtime/Layer2d.createText", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateText", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateTextAsync(Layer2dTextCreateRequest layer2dTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateTextWithHttpInfoAsync(layer2dTextCreateRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="layer2dTextCreateRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateTextWithHttpInfoAsync(Layer2dTextCreateRequest layer2dTextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'layer2dTextCreateRequest' is set
+            if (layer2dTextCreateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layer2dTextCreateRequest' when calling Layer2dAPI->CreateText");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = layer2dTextCreateRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/runtime/Layer2d.createText", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateText", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

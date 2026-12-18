@@ -2389,8 +2389,8 @@ impl CommandColorCreateOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: models::Color4) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -2433,7 +2433,7 @@ impl CommandCreateOptions {
         start: models::CommandValue,
     ) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             end: Some(start.clone()),
             kind,
             start_time,
@@ -2732,7 +2732,7 @@ impl CommandParameterCreateOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, parameter: models::ParameterType) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             parameter,
             ..Self::default()
@@ -2937,8 +2937,8 @@ impl CommandScalarCreateOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -3140,8 +3140,8 @@ impl CommandVectorCreateOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: models::Vector2) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -6748,6 +6748,60 @@ impl From<(String,)> for Layer2dSpriteCreateOptions {
     }
 }
 
+/// Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer2dTextCreateOptions {
+    /// The text to render.
+    pub text: String,
+    /// Where the text's anchor is placed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector2>,
+    /// Which units become separate sprites.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unit: Option<models::TextUnit>,
+    /// The text style.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<models::TextStyle>,
+    /// The point of the text placed at `position`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::OsbOrigin>,
+    /// The mapset-relative directory the unit images are written to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional node name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer2dTextCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(text: String) -> Self {
+        Self {
+            text,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for Layer2dTextCreateOptions {
+    fn from(value: String) -> Self {
+        Self {
+            text: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for Layer2dTextCreateOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            text: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// Create a 2D triangle on a layer.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -6991,6 +7045,60 @@ impl From<(String,)> for Layer3dSpriteCreateOptions {
     fn from(value: (String,)) -> Self {
         Self {
             texture_path: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Layer3dTextCreateOptions {
+    /// The text to render.
+    pub text: String,
+    /// Where the text's anchor is placed.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<models::Vector3>,
+    /// Which units become separate sprites.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub unit: Option<models::TextUnit>,
+    /// The text style.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub style: Option<models::TextStyle>,
+    /// The point of the text placed at `position`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub anchor: Option<models::OsbOrigin>,
+    /// The mapset-relative directory the unit images are written to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub directory: Option<String>,
+    /// An optional node name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl Layer3dTextCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(text: String) -> Self {
+        Self {
+            text,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<String> for Layer3dTextCreateOptions {
+    fn from(value: String) -> Self {
+        Self {
+            text: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(String,)> for Layer3dTextCreateOptions {
+    fn from(value: (String,)) -> Self {
+        Self {
+            text: value.0,
             ..Self::default()
         }
     }
@@ -9220,7 +9328,7 @@ impl Node2dParameterCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             ..Self::default()
         }
@@ -9262,8 +9370,8 @@ impl Node2dScalarCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -9292,9 +9400,8 @@ impl Node2dToggleCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
-            ..Self::default()
         }
     }
 }
@@ -9359,8 +9466,8 @@ impl Node2dVectorCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: models::Vector2) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -9636,7 +9743,7 @@ impl Node3dParameterCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             ..Self::default()
         }
@@ -9678,8 +9785,8 @@ impl Node3dScalarCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -9708,9 +9815,8 @@ impl Node3dToggleCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
-            ..Self::default()
         }
     }
 }
@@ -9775,8 +9881,8 @@ impl Node3dVectorCommandOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64, start: models::Vector3) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
-            end: Some(start.clone()),
+            end_time: Some(start_time),
+            end: Some(start),
             start_time,
             start,
             ..Self::default()
@@ -9896,7 +10002,7 @@ impl Object2dColorOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             ..Self::default()
         }
@@ -10006,7 +10112,7 @@ impl Object2dFadeOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             ..Self::default()
         }
@@ -10022,6 +10128,33 @@ impl From<(f64,)> for Object2dFadeOptions {
 impl From<f64> for Object2dFadeOptions {
     fn from(value: f64) -> Self {
         Self::new(value)
+    }
+}
+
+/// Look up a child of a 2D object by index.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dGetChildOptions {
+    /// The zero-based child index.
+    pub index: i32,
+}
+
+impl Object2dGetChildOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for Object2dGetChildOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for Object2dGetChildOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
     }
 }
 
@@ -10255,7 +10388,7 @@ impl Object3dColorOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             ..Self::default()
         }
@@ -10365,7 +10498,7 @@ impl Object3dFadeOptions {
     /// Creates options with its required fields populated.
     pub fn new(start_time: f64) -> Self {
         Self {
-            end_time: Some(start_time.clone()),
+            end_time: Some(start_time),
             start_time,
             ..Self::default()
         }
@@ -10381,6 +10514,33 @@ impl From<(f64,)> for Object3dFadeOptions {
 impl From<f64> for Object3dFadeOptions {
     fn from(value: f64) -> Self {
         Self::new(value)
+    }
+}
+
+/// Look up a child of a 3D object by index.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dGetChildOptions {
+    /// The zero-based child index.
+    pub index: i32,
+}
+
+impl Object3dGetChildOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(index: i32) -> Self {
+        Self { index }
+    }
+}
+
+impl From<i32> for Object3dGetChildOptions {
+    fn from(value: i32) -> Self {
+        Self { index: value }
+    }
+}
+
+impl From<(i32,)> for Object3dGetChildOptions {
+    fn from(value: (i32,)) -> Self {
+        Self { index: value.0 }
     }
 }
 
@@ -15613,6 +15773,20 @@ pub trait Layer2dOps: Sized + Serialize {
         Ok(Sprite2d::new(value))
     }
 
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    fn create_text(&self, options: impl Into<Layer2dTextCreateOptions>) -> Result<Node2d, Error> {
+        let options: Layer2dTextCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Layer2d.createText"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
     /// Create a 2D triangle on the layer; the layer is assigned from this layer.
     fn create_triangle(
         &self,
@@ -15783,6 +15957,20 @@ pub trait Layer3dOps: Sized + Serialize {
         let request = serde_json::Value::Object(request);
         let value = crate::client::call::<models::Node3d>(request)?;
         Ok(Sprite3d::new(value))
+    }
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    fn create_text(&self, options: impl Into<Layer3dTextCreateOptions>) -> Result<Node3d, Error> {
+        let options: Layer3dTextCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Layer3d.createText"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
     }
 
     /// Create a 3D triangle on the layer; the layer is assigned from this layer.
@@ -17567,6 +17755,20 @@ pub trait Object2dOps: Sized + Serialize {
         Ok(())
     }
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        let options: Object2dGetChildOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object2d.getChild"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node2d>(request)?;
+        Ok(Node2d::new(value))
+    }
+
     /// Return the 2D object's identity, hierarchy and configuration information.
     fn info(&self) -> Result<models::Object2dInfo, Error> {
         let mut request = serde_json::Map::new();
@@ -17989,7 +18191,7 @@ pub trait Object3dOps: Sized + Serialize {
         crate::client::call::<models::Object3dState>(request)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     fn add_child(&self, options: impl Into<Object3dAddChildOptions>) -> Result<Object3d, Error> {
         let options: Object3dAddChildOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
@@ -18003,7 +18205,7 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(Object3d::new(value))
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -18189,6 +18391,20 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(())
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        let options: Object3dGetChildOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("object".to_string(), serde_json::to_value(self)?);
+        request.insert("op".to_string(), json!("Object3d.getChild"));
+        let request = serde_json::Value::Object(request);
+        let value = crate::client::call::<models::Node3d>(request)?;
+        Ok(Node3d::new(value))
+    }
+
     /// Return the 2D (3D) object's identity, hierarchy and configuration information.
     fn info(&self) -> Result<models::Object3dInfo, Error> {
         let mut request = serde_json::Map::new();
@@ -18325,7 +18541,7 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(serde_json::from_value::<f64>(value)?)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -18342,7 +18558,7 @@ pub trait Object3dOps: Sized + Serialize {
         Ok(Object3d::new(value))
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -20481,6 +20697,11 @@ impl Animation2d {
         <Self as Object2dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
         <Self as Object2dOps>::is_active(self, options)
@@ -20973,7 +21194,7 @@ impl Animation3d {
         <Self as Node3dOps>::z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -20981,7 +21202,7 @@ impl Animation3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -21027,6 +21248,11 @@ impl Animation3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -21055,7 +21281,7 @@ impl Animation3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -21063,7 +21289,7 @@ impl Animation3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -21685,6 +21911,11 @@ impl Camera2d {
         <Self as Object2dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
         <Self as Object2dOps>::is_active(self, options)
@@ -22137,7 +22368,7 @@ impl Camera3d {
         <Self as Node3dOps>::world_z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -22145,7 +22376,7 @@ impl Camera3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -22191,6 +22422,11 @@ impl Camera3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -22219,7 +22455,7 @@ impl Camera3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -22227,7 +22463,7 @@ impl Camera3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -22444,6 +22680,14 @@ impl Layer2d {
         <Self as Layer2dOps>::create_sprite(self, options)
     }
 
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    pub fn create_text(
+        &self,
+        options: impl Into<Layer2dTextCreateOptions>,
+    ) -> Result<Node2d, Error> {
+        <Self as Layer2dOps>::create_text(self, options)
+    }
+
     /// Create a 2D triangle on the layer; the layer is assigned from this layer.
     pub fn create_triangle(
         &self,
@@ -22559,6 +22803,14 @@ impl Layer3d {
         options: impl Into<Layer3dSpriteCreateOptions>,
     ) -> Result<Sprite3d, Error> {
         <Self as Layer3dOps>::create_sprite(self, options)
+    }
+
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    pub fn create_text(
+        &self,
+        options: impl Into<Layer3dTextCreateOptions>,
+    ) -> Result<Node3d, Error> {
+        <Self as Layer3dOps>::create_text(self, options)
     }
 
     /// Create a 3D triangle on the layer; the layer is assigned from this layer.
@@ -22994,6 +23246,11 @@ impl Line2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
     }
 
     /// Return whether the 2D object has active commands at a time.
@@ -23475,7 +23732,7 @@ impl Line3d {
         <Self as Node3dOps>::z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -23483,7 +23740,7 @@ impl Line3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -23529,6 +23786,11 @@ impl Line3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -23557,7 +23819,7 @@ impl Line3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -23565,7 +23827,7 @@ impl Line3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -24037,6 +24299,11 @@ impl Mesh2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
     }
 
     /// Return whether the 2D object has active commands at a time.
@@ -24537,7 +24804,7 @@ impl Mesh3d {
         <Self as Node3dOps>::z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -24545,7 +24812,7 @@ impl Mesh3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -24591,6 +24858,11 @@ impl Mesh3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -24619,7 +24891,7 @@ impl Mesh3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -24627,7 +24899,7 @@ impl Mesh3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -25012,6 +25284,11 @@ impl Node2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
     }
 
     /// Return whether the 2D object has active commands at a time.
@@ -25428,7 +25705,7 @@ impl Node3d {
         <Self as Node3dOps>::z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -25436,7 +25713,7 @@ impl Node3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -25490,6 +25767,11 @@ impl Node3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -25523,7 +25805,7 @@ impl Node3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -25531,7 +25813,7 @@ impl Node3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -25713,6 +25995,11 @@ impl Object2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
     }
 
     /// Return the 2D object's identity, hierarchy and configuration information.
@@ -25903,7 +26190,7 @@ impl Object3d {
         <Self as Object3dOps>::state_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -25911,7 +26198,7 @@ impl Object3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -25981,6 +26268,11 @@ impl Object3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return the 2D (3D) object's identity, hierarchy and configuration information.
     pub fn info(&self) -> Result<models::Object3dInfo, Error> {
         <Self as Object3dOps>::info(self)
@@ -26027,7 +26319,7 @@ impl Object3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -26035,7 +26327,7 @@ impl Object3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -26399,6 +26691,11 @@ impl Scene2d {
         <Self as Object2dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
         <Self as Object2dOps>::is_active(self, options)
@@ -26682,7 +26979,7 @@ impl Scene3d {
         <Self as StoryboardObjectScene3dOps>::get_layer3d(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -26690,7 +26987,7 @@ impl Scene3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -26744,6 +27041,11 @@ impl Scene3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -26772,7 +27074,7 @@ impl Scene3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -26780,7 +27082,7 @@ impl Scene3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -27211,6 +27513,11 @@ impl Sprite2d {
     /// Apply an opacity fade command to the 2D object and its descendants.
     pub fn fade(&self, options: impl Into<Object2dFadeOptions>) -> Result<(), Error> {
         <Self as Object2dOps>::fade(self, options)
+    }
+
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
     }
 
     /// Return whether the 2D object has active commands at a time.
@@ -27670,7 +27977,7 @@ impl Sprite3d {
         <Self as Node3dOps>::z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -27678,7 +27985,7 @@ impl Sprite3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -27724,6 +28031,11 @@ impl Sprite3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -27752,7 +28064,7 @@ impl Sprite3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -27760,7 +28072,7 @@ impl Sprite3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -27995,6 +28307,11 @@ impl StoryboardObjectScene2d {
         <Self as Object2dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
+    }
+
     /// Return the 2D object's identity, hierarchy and configuration information.
     pub fn info(&self) -> Result<models::Object2dInfo, Error> {
         <Self as Object2dOps>::info(self)
@@ -28194,7 +28511,7 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::state_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -28202,7 +28519,7 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -28272,6 +28589,11 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return the 2D (3D) object's identity, hierarchy and configuration information.
     pub fn info(&self) -> Result<models::Object3dInfo, Error> {
         <Self as Object3dOps>::info(self)
@@ -28318,7 +28640,7 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -28326,7 +28648,7 @@ impl StoryboardObjectScene3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -28819,6 +29141,11 @@ impl Triangle2d {
         <Self as Object2dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 2D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object2dGetChildOptions>) -> Result<Node2d, Error> {
+        <Self as Object2dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object2dTimeOptions>) -> Result<bool, Error> {
         <Self as Object2dOps>::is_active(self, options)
@@ -29285,7 +29612,7 @@ impl Triangle3d {
         <Self as Node3dOps>::z_depth_at(self, options)
     }
 
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     pub fn add_child(
         &self,
         options: impl Into<Object3dAddChildOptions>,
@@ -29293,7 +29620,7 @@ impl Triangle3d {
         <Self as Object3dOps>::add_child(self, options)
     }
 
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     pub fn add_children(
         &self,
         options: impl Into<Object3dAddChildrenOptions>,
@@ -29339,6 +29666,11 @@ impl Triangle3d {
         <Self as Object3dOps>::fade(self, options)
     }
 
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    pub fn get_child(&self, options: impl Into<Object3dGetChildOptions>) -> Result<Node3d, Error> {
+        <Self as Object3dOps>::get_child(self, options)
+    }
+
     /// Return whether the 2D (3D) object has active commands at a time.
     pub fn is_active(&self, options: impl Into<Object3dTimeOptions>) -> Result<bool, Error> {
         <Self as Object3dOps>::is_active(self, options)
@@ -29367,7 +29699,7 @@ impl Triangle3d {
         <Self as Object3dOps>::position_z_at(self, options)
     }
 
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     pub fn remove_child(
         &self,
         options: impl Into<Object3dRemoveChildOptions>,
@@ -29375,7 +29707,7 @@ impl Triangle3d {
         <Self as Object3dOps>::remove_child(self, options)
     }
 
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     pub fn remove_children(
         &self,
         options: impl Into<Object3dRemoveChildrenOptions>,
@@ -36190,11 +36522,11 @@ impl<'a> Layer<'a> {
         })
     }
 
-    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     pub fn create_text(
         &mut self,
         options: impl Into<LayerTextCreateOptions>,
-    ) -> Result<models::TextGroup, Error> {
+    ) -> Result<Group<'_>, Error> {
         let options: LayerTextCreateOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -36203,7 +36535,11 @@ impl<'a> Layer<'a> {
         request.insert("layer".to_string(), json!(self.handle.layer));
         request.insert("op".to_string(), json!("Layer.createText"));
         let request = serde_json::Value::Object(request);
-        self.sb.exec::<models::TextGroup>(request)
+        let handle = self.sb.exec::<models::LayerHandle>(request)?;
+        Ok(Group {
+            sb: &mut *self.sb,
+            handle,
+        })
     }
 
     /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
@@ -36517,11 +36853,11 @@ impl<'a> Group<'a> {
         })
     }
 
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     pub fn create_text(
         &mut self,
         options: impl Into<LayerTextCreateOptions>,
-    ) -> Result<models::TextGroup, Error> {
+    ) -> Result<Group<'_>, Error> {
         let options: LayerTextCreateOptions = options.into();
         let mut request = match serde_json::to_value(options)? {
             serde_json::Value::Object(object) => object,
@@ -36530,7 +36866,11 @@ impl<'a> Group<'a> {
         request.insert("layer".to_string(), json!(self.handle.layer));
         request.insert("op".to_string(), json!("Group.createText"));
         let request = serde_json::Value::Object(request);
-        self.sb.exec::<models::TextGroup>(request)
+        let handle = self.sb.exec::<models::LayerHandle>(request)?;
+        Ok(Group {
+            sb: &mut *self.sb,
+            handle,
+        })
     }
 
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.

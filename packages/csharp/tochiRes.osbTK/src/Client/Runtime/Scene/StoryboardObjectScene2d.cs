@@ -75,6 +75,8 @@ public class StoryboardObjectScene2d : StoryboardObjectScene2dBase, IDisposable
                 return global::tochiRes.osbTK.Client.Runtime.Layer2d.CreateClient(ClientConfiguration, value);
             case "Layer3d":
                 return global::tochiRes.osbTK.Client.Runtime.Layer3d.CreateClient(ClientConfiguration, value);
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
             case "StoryboardObjectScene2d":

@@ -89,135 +89,21 @@ public abstract class Sprite2d extends Node2d implements AutoCloseable {
 
     /**
      * Apply an additive-blend command to the 2d sprite.
+     *
+     * @param time The command start time in milliseconds.
      */
-    public void additive() throws ApiException {
-        additive(Object2dAdditiveOptions.builder().build());
+    public void additive(Double time) throws ApiException {
+        additive(Object2dAdditiveOptions.builder().startTime(time).endTime(time).build());
     }
 
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
-     * @param easing The easing function.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param additive Whether additive blending is enabled.
-     */
-    public void additive(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Boolean additive) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).endTime(endTime).additive(additive).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param additive Whether additive blending is enabled.
-     */
-    public void additive(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Boolean additive) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).endTime(endTime).additive(additive).build());
-    }
-
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param additive Whether additive blending is enabled.
-     */
-    public void additive(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Boolean additive) throws ApiException {
-        additive(Object2dAdditiveOptions.builder().easing(easing).startTime(startTime).endTime(endTime).additive(additive).build());
+    public void additive(Double startTime, Double endTime) throws ApiException {
+        additive(Object2dAdditiveOptions.builder().startTime(startTime).endTime(endTime).build());
     }
 
     /**

@@ -29,6 +29,7 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.ColorResult;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Object3d;
 import moe.tochi.osbtk.model.Object3dAddChildRequest;
 import moe.tochi.osbtk.model.Object3dAddChildrenRequest;
@@ -36,6 +37,7 @@ import moe.tochi.osbtk.model.Object3dColorRequest;
 import moe.tochi.osbtk.model.Object3dConfigureRequest;
 import moe.tochi.osbtk.model.Object3dExcludeRequest;
 import moe.tochi.osbtk.model.Object3dFadeRequest;
+import moe.tochi.osbtk.model.Object3dGetChildRequest;
 import moe.tochi.osbtk.model.Object3dInfo;
 import moe.tochi.osbtk.model.Object3dRemoveChildRequest;
 import moe.tochi.osbtk.model.Object3dRemoveChildrenRequest;
@@ -104,7 +106,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append a child object to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addChildCall(@javax.annotation.Nonnull Object3dAddChildRequest object3dAddChildRequest, final ApiCallback _callback) throws ApiException {
@@ -164,8 +166,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      * @param object3dAddChildRequest  (required)
      * @return Object3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -173,7 +175,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append a child object to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public Object3d addChild(@javax.annotation.Nonnull Object3dAddChildRequest object3dAddChildRequest) throws ApiException {
@@ -182,8 +184,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      * @param object3dAddChildRequest  (required)
      * @return ApiResponse&lt;Object3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -191,7 +193,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append a child object to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Object3d> _addChildWithHttpInfo(@javax.annotation.Nonnull Object3dAddChildRequest object3dAddChildRequest) throws ApiException {
@@ -201,8 +203,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object. (asynchronously)
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object. (asynchronously)
+     * Append a child object to a 3D parent object and return the updated object.
      * @param object3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -211,7 +213,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append a child object to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append a child object to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Object3dAddChildRequest object3dAddChildRequest, final ApiCallback<Object3d> _callback) throws ApiException {
@@ -231,7 +233,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append several children to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addChildrenCall(@javax.annotation.Nonnull Object3dAddChildrenRequest object3dAddChildrenRequest, final ApiCallback _callback) throws ApiException {
@@ -291,8 +293,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      * @param object3dAddChildrenRequest  (required)
      * @return Object3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -300,7 +302,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append several children to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public Object3d addChildren(@javax.annotation.Nonnull Object3dAddChildrenRequest object3dAddChildrenRequest) throws ApiException {
@@ -309,8 +311,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      * @param object3dAddChildrenRequest  (required)
      * @return ApiResponse&lt;Object3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -318,7 +320,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append several children to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Object3d> _addChildrenWithHttpInfo(@javax.annotation.Nonnull Object3dAddChildrenRequest object3dAddChildrenRequest) throws ApiException {
@@ -328,8 +330,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object. (asynchronously)
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object. (asynchronously)
+     * Append several children to a 3D parent object and return the updated object.
      * @param object3dAddChildrenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -338,7 +340,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Append several children to a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Append several children to a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call addChildrenAsync(@javax.annotation.Nonnull Object3dAddChildrenRequest object3dAddChildrenRequest, final ApiCallback<Object3d> _callback) throws ApiException {
@@ -1619,6 +1621,133 @@ public class Object3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for getChild
+     * @param object3dGetChildRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the child at an index of a 3D parent object, such as one unit of a text. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getChildCall(@javax.annotation.Nonnull Object3dGetChildRequest object3dGetChildRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = object3dGetChildRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Object3d.getChild";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call getChildValidateBeforeCall(@javax.annotation.Nonnull Object3dGetChildRequest object3dGetChildRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'object3dGetChildRequest' is set
+        if (object3dGetChildRequest == null) {
+            throw new ApiException("Missing the required parameter 'object3dGetChildRequest' when calling getChild(Async)");
+        }
+
+        return getChildCall(object3dGetChildRequest, _callback);
+
+    }
+
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * @param object3dGetChildRequest  (required)
+     * @return Node3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the child at an index of a 3D parent object, such as one unit of a text. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3d getChild(@javax.annotation.Nonnull Object3dGetChildRequest object3dGetChildRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _getChildWithHttpInfo(object3dGetChildRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * @param object3dGetChildRequest  (required)
+     * @return ApiResponse&lt;Node3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the child at an index of a 3D parent object, such as one unit of a text. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3d> _getChildWithHttpInfo(@javax.annotation.Nonnull Object3dGetChildRequest object3dGetChildRequest) throws ApiException {
+        okhttp3.Call localVarCall = getChildValidateBeforeCall(object3dGetChildRequest, null);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text. (asynchronously)
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * @param object3dGetChildRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Return the child at an index of a 3D parent object, such as one unit of a text. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call getChildAsync(@javax.annotation.Nonnull Object3dGetChildRequest object3dGetChildRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = getChildValidateBeforeCall(object3dGetChildRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for info
      * @param object3dRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -2644,7 +2773,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove a child by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call removeChildCall(@javax.annotation.Nonnull Object3dRemoveChildRequest object3dRemoveChildRequest, final ApiCallback _callback) throws ApiException {
@@ -2704,8 +2833,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      * @param object3dRemoveChildRequest  (required)
      * @return Object3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2713,7 +2842,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove a child by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public Object3d removeChild(@javax.annotation.Nonnull Object3dRemoveChildRequest object3dRemoveChildRequest) throws ApiException {
@@ -2722,8 +2851,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      * @param object3dRemoveChildRequest  (required)
      * @return ApiResponse&lt;Object3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2731,7 +2860,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove a child by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Object3d> _removeChildWithHttpInfo(@javax.annotation.Nonnull Object3dRemoveChildRequest object3dRemoveChildRequest) throws ApiException {
@@ -2741,8 +2870,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object. (asynchronously)
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object. (asynchronously)
+     * Remove a child by index from a 3D parent object and return the updated object.
      * @param object3dRemoveChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2751,7 +2880,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove a child by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove a child by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call removeChildAsync(@javax.annotation.Nonnull Object3dRemoveChildRequest object3dRemoveChildRequest, final ApiCallback<Object3d> _callback) throws ApiException {
@@ -2771,7 +2900,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove several children by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call removeChildrenCall(@javax.annotation.Nonnull Object3dRemoveChildrenRequest object3dRemoveChildrenRequest, final ApiCallback _callback) throws ApiException {
@@ -2831,8 +2960,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      * @param object3dRemoveChildrenRequest  (required)
      * @return Object3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2840,7 +2969,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove several children by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public Object3d removeChildren(@javax.annotation.Nonnull Object3dRemoveChildrenRequest object3dRemoveChildrenRequest) throws ApiException {
@@ -2849,8 +2978,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      * @param object3dRemoveChildrenRequest  (required)
      * @return ApiResponse&lt;Object3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2858,7 +2987,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove several children by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<Object3d> _removeChildrenWithHttpInfo(@javax.annotation.Nonnull Object3dRemoveChildrenRequest object3dRemoveChildrenRequest) throws ApiException {
@@ -2868,8 +2997,8 @@ public class Object3dAPI {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object. (asynchronously)
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object. (asynchronously)
+     * Remove several children by index from a 3D parent object and return the updated object.
      * @param object3dRemoveChildrenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2878,7 +3007,7 @@ public class Object3dAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> Remove several children by index from a 2D (3D) parent object and return the updated object. </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> Remove several children by index from a 3D parent object and return the updated object. </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call removeChildrenAsync(@javax.annotation.Nonnull Object3dRemoveChildrenRequest object3dRemoveChildrenRequest, final ApiCallback<Object3d> _callback) throws ApiException {

@@ -148,62 +148,51 @@ export abstract class Sprite implements Disposable {
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
+     * @param time The command start time in milliseconds.
+     * @param value The typed start value (scalar, point, color or parameter).
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number): Promise<void>;
+    async command(kind: CommandRequestKind, time: number, value: CommandValue | null): Promise<void>;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing): Promise<void>;
+    async command(kind: CommandRequestKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing, start: CommandValue | null): Promise<void>;
+    async command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
+     * @param options The remaining options (`parameter`).
      *
      * @returns The command was appended to the sprite
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing, start: CommandValue | null, end: CommandValue | null): Promise<void>;
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     * @param parameter The parameter kind for a `parameter` command.
-     *
-     * @returns The command was appended to the sprite
-     */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): Promise<void>;
+    async command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<CommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
@@ -224,15 +213,13 @@ export abstract class Sprite implements Disposable {
             args.length === 1 && isCommandOptions(args[0])
             ? args[0]
             : args.length === 3
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2] } as CommandOptions)
-            : args.length === 4
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3] } as CommandOptions)
+            ? ({ kind: args[0], startTime: args[1], endTime: args[1], start: args[2], end: args[2] } as CommandOptions)
             : args.length === 5
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4] } as CommandOptions)
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as CommandOptions)
             : args.length === 6
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5] } as CommandOptions)
+            ? ({ kind: args[0], easing: args[1], startTime: args[2], endTime: args[3], start: args[4], end: args[5] } as CommandOptions)
             : args.length === 7
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5], parameter: args[6] } as CommandOptions)
+            ? ({ ...(args[6] as object | undefined), kind: args[0], easing: args[1], startTime: args[2], endTime: args[3], start: args[4], end: args[5] } as CommandOptions)
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();

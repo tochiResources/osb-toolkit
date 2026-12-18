@@ -188,6 +188,17 @@ inline void Object2dBase::fade(std::optional<sdk::EasingValue> easing, double st
     Object2dBase::fade(positional_options);
 }
 
+inline Node2d Object2dBase::get_child(const Object2dGetChildOptions& options) {
+    Json response = detail::call(*library_, "Object2d.getChild", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+            return Node2d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Node2d Object2dBase::get_child(T&& value) {
+    Object2dGetChildOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return Object2dBase::get_child(positional_options);
+}
+
 inline Json Object2dBase::info() {
     return detail::call(*library_, "Object2d.info", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", "{}"));
 }

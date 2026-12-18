@@ -4,13 +4,17 @@ import { Layer2dAPI } from '../../../../api/storyboard/Layer2dAPI';
 import type { Layer2d as Layer2dModel } from '../../../../models/storyboard/Layer2d';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
+import type { TextStyle } from '../../../../models/text/TextStyle';
+import type { TextUnit } from '../../../../models/text/TextUnit';
+import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Animation2d } from '../../../runtime/storyboard/Animation2d';
 import type { Line2d } from '../../../runtime/storyboard/Line2d';
 import type { Mesh2d } from '../../../runtime/storyboard/Mesh2d';
+import type { Node2d } from '../../../runtime/storyboard/Node2d';
 import type { Sprite2d } from '../../../runtime/storyboard/Sprite2d';
 import type { Triangle2d } from '../../../runtime/storyboard/Triangle2d';
-import type { Layer2dLineCreateOptions, Layer2dMeshCreateOptions, Layer2dObjectOptions, Layer2dSpriteCreateOptions, Layer2dTriangleCreateOptions } from '../../../options';
-import { isLayer2dLineCreateOptions, isLayer2dMeshCreateOptions, isLayer2dObjectOptions, isLayer2dSpriteCreateOptions, isLayer2dTriangleCreateOptions } from '../../../options';
+import type { Layer2dLineCreateOptions, Layer2dMeshCreateOptions, Layer2dObjectOptions, Layer2dSpriteCreateOptions, Layer2dTextCreateOptions, Layer2dTriangleCreateOptions } from '../../../options';
+import { isLayer2dLineCreateOptions, isLayer2dMeshCreateOptions, isLayer2dObjectOptions, isLayer2dSpriteCreateOptions, isLayer2dTextCreateOptions, isLayer2dTriangleCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer2d` base client.
@@ -331,6 +335,92 @@ export abstract class Layer2d implements Disposable {
               })();
         const value = await new Layer2dAPI(this.configuration).createSprite({ ...options, layer: this.value } as Parameters<Layer2dAPI['createSprite']>[0]);
         return this.createValueClient('Sprite2d', value) as Sprite2d;
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string): Promise<Node2d>;
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector2): Promise<Node2d>;
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit): Promise<Node2d>;
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<Node2d>;
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     * @param options The remaining options (`anchor`, `directory`, `name`).
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<Layer2dTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<Node2d>;
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param options Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(options: Layer2dTextCreateOptions): Promise<Node2d>;
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param options Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.
+     *
+     * @returns Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    async createText(...args: unknown[]): Promise<Node2d> {
+        const options: Layer2dTextCreateOptions =
+            args.length === 1 && isLayer2dTextCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ text: args[0] } as Layer2dTextCreateOptions)
+            : args.length === 2
+            ? ({ text: args[0], position: args[1] } as Layer2dTextCreateOptions)
+            : args.length === 3
+            ? ({ text: args[0], position: args[1], unit: args[2] } as Layer2dTextCreateOptions)
+            : args.length === 4
+            ? ({ text: args[0], position: args[1], unit: args[2], style: args[3] } as Layer2dTextCreateOptions)
+            : args.length === 5
+            ? ({ ...(args[4] as object | undefined), text: args[0], position: args[1], unit: args[2], style: args[3] } as Layer2dTextCreateOptions)
+            : (() => {
+                  throw new TypeError(`createText: unsupported arguments`);
+              })();
+        const value = await new Layer2dAPI(this.configuration).createText({ ...options, layer: this.value } as Parameters<Layer2dAPI['createText']>[0]);
+        return this.createValueClient('Node2d', value) as Node2d;
     }
 
     /**

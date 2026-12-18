@@ -14,6 +14,7 @@ import moe.tochi.osbtk.model.Object2dColorRequest;
 import moe.tochi.osbtk.model.Object2dConfigureRequest;
 import moe.tochi.osbtk.model.Object2dExcludeRequest;
 import moe.tochi.osbtk.model.Object2dFadeRequest;
+import moe.tochi.osbtk.model.Object2dGetChildRequest;
 import moe.tochi.osbtk.model.Object2dInfo;
 import moe.tochi.osbtk.model.Object2dRemoveChildRequest;
 import moe.tochi.osbtk.model.Object2dRemoveChildrenRequest;
@@ -35,6 +36,7 @@ import moe.tochi.osbtk.client.Object2dColorOptions;
 import moe.tochi.osbtk.client.Object2dConfigureOptions;
 import moe.tochi.osbtk.client.Object2dExcludeOptions;
 import moe.tochi.osbtk.client.Object2dFadeOptions;
+import moe.tochi.osbtk.client.Object2dGetChildOptions;
 import moe.tochi.osbtk.client.Object2dRemoveChildOptions;
 import moe.tochi.osbtk.client.Object2dRemoveChildrenOptions;
 import moe.tochi.osbtk.client.Object2dStateOptions;
@@ -605,6 +607,30 @@ public abstract class Object2d implements AutoCloseable {
             .opacity(options.opacity)
             .start(options.start)
             .startTime(options.startTime));
+    }
+
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     *
+     * @param index The zero-based child index.
+     *
+     * @return Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d getChild(Integer index) throws ApiException {
+        return getChild(Object2dGetChildOptions.builder().index(index).build());
+    }
+
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     *
+     * @param options Look up a child of a 2D object by index.
+     *
+     * @return Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d getChild(Object2dGetChildOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node2d) createValueClient("Node2d", api.getChild(new Object2dGetChildRequest()
+            .index(options.index)
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))));
     }
 
     /**

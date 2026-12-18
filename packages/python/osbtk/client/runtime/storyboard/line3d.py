@@ -45,6 +45,9 @@ class Line3d(Line3dBase):
         """Wraps an operation result as its public runtime value client."""
         if tag == "Line3d":
             return Line3dImpl(configuration=self._configuration, value=value)
+        if tag == "Node3d":
+            from osbtk.client.runtime.storyboard.node3d import Node3dImpl
+            return Node3dImpl(self._configuration, value)
         if tag == "Object3d":
             from osbtk.client.runtime.storyboard.object3d import Object3dImpl
             return Object3dImpl(self._configuration, value)

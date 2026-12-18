@@ -13,9 +13,10 @@ import type { Scene2d } from '../../../../models/scene/Scene2d';
 import type { Scene3d } from '../../../../models/scene/Scene3d';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
+import type { Node2d } from '../../../runtime/storyboard/Node2d';
 import type { Object2d as Object2dRuntime } from '../../../runtime/storyboard/Object2d';
-import type { Object2dAddChildOptions, Object2dAddChildrenOptions, Object2dColorOptions, Object2dConfigureOptions, Object2dExcludeOptions, Object2dFadeOptions, Object2dRemoveChildOptions, Object2dRemoveChildrenOptions, Object2dStateOptions, Object2dTimeOptions, ParentOptions } from '../../../options';
-import { isObject2dAddChildOptions, isObject2dAddChildrenOptions, isObject2dColorOptions, isObject2dConfigureOptions, isObject2dExcludeOptions, isObject2dFadeOptions, isObject2dRemoveChildOptions, isObject2dRemoveChildrenOptions, isObject2dStateOptions, isObject2dTimeOptions, isParentOptions } from '../../../options';
+import type { Object2dAddChildOptions, Object2dAddChildrenOptions, Object2dColorOptions, Object2dConfigureOptions, Object2dExcludeOptions, Object2dFadeOptions, Object2dGetChildOptions, Object2dRemoveChildOptions, Object2dRemoveChildrenOptions, Object2dStateOptions, Object2dTimeOptions, ParentOptions } from '../../../options';
+import { isObject2dAddChildOptions, isObject2dAddChildrenOptions, isObject2dColorOptions, isObject2dConfigureOptions, isObject2dExcludeOptions, isObject2dFadeOptions, isObject2dGetChildOptions, isObject2dRemoveChildOptions, isObject2dRemoveChildrenOptions, isObject2dStateOptions, isObject2dTimeOptions, isParentOptions } from '../../../options';
 import type { CommandEasing, CubicBezierEasingInput } from '../../../options';
 import { isCommandEasing, normalizeCommandEasing } from '../../../options';
 
@@ -522,6 +523,42 @@ export abstract class Object2d implements Disposable {
                   throw new TypeError(`fade: unsupported arguments`);
               })();
         await new Object2dAPI(this.configuration).fade({ ...(({ ...options, easing: normalizeCommandEasing(options.easing) }) as Parameters<Object2dAPI['fade']>[0]), object: this.value } as Parameters<Object2dAPI['fade']>[0]);
+    }
+
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     *
+     * @param index The zero-based child index.
+     *
+     * @returns Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    async getChild(index: number): Promise<Node2d>;
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     *
+     * @param options Look up a child of a 2D object by index.
+     *
+     * @returns Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    async getChild(options: Object2dGetChildOptions): Promise<Node2d>;
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     *
+     * @param options Look up a child of a 2D object by index.
+     *
+     * @returns Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    async getChild(...args: unknown[]): Promise<Node2d> {
+        const options: Object2dGetChildOptions =
+            args.length === 1 && isObject2dGetChildOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ index: args[0] } as Object2dGetChildOptions)
+            : (() => {
+                  throw new TypeError(`getChild: unsupported arguments`);
+              })();
+        const value = await new Object2dAPI(this.configuration).getChild({ ...options, object: this.value } as Parameters<Object2dAPI['getChild']>[0]);
+        return this.createValueClient('Node2d', value) as Node2d;
     }
 
     /**

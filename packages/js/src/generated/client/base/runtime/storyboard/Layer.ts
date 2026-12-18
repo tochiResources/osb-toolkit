@@ -7,7 +7,6 @@ import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { SamplesResult } from '../../../../models/api/storyboard/SamplesResult';
 import type { SpritesResult } from '../../../../models/api/storyboard/SpritesResult';
-import type { TextGroup } from '../../../../models/text/TextGroup';
 import type { TextStyle } from '../../../../models/text/TextStyle';
 import type { TextUnit } from '../../../../models/text/TextUnit';
 import type { Vector2 } from '../../../../models/core/Vector2';
@@ -383,45 +382,45 @@ export abstract class Layer implements Disposable {
     }
 
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string): Promise<TextGroup>;
+    async createText(text: string): Promise<Group>;
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2): Promise<TextGroup>;
+    async createText(text: string, position: Vector2): Promise<Group>;
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      * @param unit How the text is split into sprites.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit): Promise<TextGroup>;
+    async createText(text: string, position: Vector2, unit: TextUnit): Promise<Group>;
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      * @param unit How the text is split into sprites.
      * @param style The style.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<TextGroup>;
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<Group>;
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
@@ -429,25 +428,25 @@ export abstract class Layer implements Disposable {
      * @param style The style.
      * @param options The remaining options (`anchor`, `directory`).
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<TextGroup>;
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<Group>;
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(options: LayerTextCreateOptions): Promise<TextGroup>;
+    async createText(options: LayerTextCreateOptions): Promise<Group>;
     /**
-     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(...args: unknown[]): Promise<TextGroup> {
+    async createText(...args: unknown[]): Promise<Group> {
         const options: LayerTextCreateOptions =
             args.length === 1 && isLayerTextCreateOptions(args[0])
             ? args[0]
@@ -464,7 +463,8 @@ export abstract class Layer implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        return this.api.createText({ layer: this.handle, ...options });
+        const handle = await this.api.createText({ layer: this.handle, ...options });
+        return this.createGroupClient(handle.layer ?? this.handle);
     }
 
     /**

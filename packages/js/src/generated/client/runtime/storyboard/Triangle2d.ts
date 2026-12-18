@@ -8,6 +8,7 @@ import { Triangle2dAPI } from '../../../api/storyboard/Triangle2dAPI';
 import { Triangle2d as Triangle2dBase } from '../../base/runtime/storyboard/Triangle2d';
 import type { GeneratorOptions } from '../../options';
 import type { Object2d as Object2dModel } from '../../../models/storyboard/Object2d';
+import { Node2dImpl } from './Node2d';
 import { Object2dImpl } from './Object2d';
 
 /**
@@ -50,6 +51,8 @@ export class Triangle2d extends Triangle2dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             case 'Triangle2d':

@@ -8,6 +8,7 @@ import { Camera3dAPI } from '../../../api/scene/Camera3dAPI';
 import { Camera3d as Camera3dBase } from '../../base/runtime/scene/Camera3d';
 import type { GeneratorOptions } from '../../options';
 import type { Camera3d as Camera3dModel } from '../../../models/scene/Camera3d';
+import { Node3dImpl } from '../storyboard/Node3d';
 import { Object3dImpl } from '../storyboard/Object3d';
 
 /**
@@ -52,6 +53,8 @@ export class Camera3d extends Camera3dBase implements Disposable {
         switch (tag) {
             case 'Camera3d':
                 return new Camera3dImpl(this.configuration, value as never);
+            case 'Node3d':
+                return new Node3dImpl(this.configuration, value as never);
             case 'Object3d':
                 return new Object3dImpl(this.configuration, value as never);
             default:

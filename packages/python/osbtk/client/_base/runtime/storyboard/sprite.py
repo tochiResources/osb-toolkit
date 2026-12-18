@@ -193,13 +193,13 @@ class Sprite(Disposable, ABC):
         return self._api.clear_commands(SpriteClearCommandsRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float) -> None:
+    def command(self, kind: CommandRequestKind, time: float, value: CommandValue) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
+            time: The command start time in milliseconds.
+            value: The typed start value (scalar, point, color or parameter).
 
         Returns:
             The command was appended to the sprite
@@ -207,14 +207,15 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
+            startValue: The typed start value (scalar, point, color or parameter).
+            endValue: The typed end value (scalar, point, color or parameter).
 
         Returns:
             The command was appended to the sprite
@@ -222,15 +223,16 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue]) -> None:
+    def command(self, kind: CommandRequestKind, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind.
+            easing: The easing function or custom cubic-bezier curve.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
-            start: The typed start value (scalar, point, color or parameter).
+            startValue: The typed start value (scalar, point, color or parameter).
+            endValue: The typed end value (scalar, point, color or parameter).
 
         Returns:
             The command was appended to the sprite
@@ -238,34 +240,16 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue], end: Optional[CommandValue]) -> None:
+    def command(self, kind: CommandRequestKind, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue, *, parameter: Optional[ParameterType] = None) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind.
+            easing: The easing function or custom cubic-bezier curve.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
-            start: The typed start value (scalar, point, color or parameter).
-            end: The typed end value (scalar, point, color or parameter).
-
-        Returns:
-            The command was appended to the sprite
-        """
-        ...
-
-    @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType]) -> None:
-        """Append a typed sprite command such as move, scale, fade or parameter.
-
-        Args:
-            kind: The command kind.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
-            start: The typed start value (scalar, point, color or parameter).
-            end: The typed end value (scalar, point, color or parameter).
-            parameter: The parameter kind for a `parameter` command.
+            startValue: The typed start value (scalar, point, color or parameter).
+            endValue: The typed end value (scalar, point, color or parameter).
 
         Returns:
             The command was appended to the sprite
@@ -290,7 +274,20 @@ class Sprite(Disposable, ABC):
         Returns:
             The command was appended to the sprite
         """
-        options = args[0] if args and isinstance(args[0], CommandOptions) else CommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], CommandOptions):
+            options = args[0]
+        elif len(args) == 3:
+            options = CommandOptions(kind=args[0], startTime=args[1], endTime=args[1], start=args[2], end=args[2])
+        elif len(args) == 5:
+            options = CommandOptions(kind=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif len(args) == 6:
+            options = CommandOptions(kind=args[0], easing=args[1], startTime=args[2], endTime=args[3], start=args[4], end=args[5])
+        elif len(args) == 6:
+            options = CommandOptions(kind=args[0], easing=args[1], startTime=args[2], endTime=args[3], start=args[4], end=args[5])
+        elif not args:
+            options = CommandOptions(**kwargs)
+        else:
+            raise TypeError("command: unsupported arguments")
         options.kind = normalize_command_kind(options.kind)
         options.start = normalize_command_value(options.start)
         options.end = normalize_command_value(options.end)

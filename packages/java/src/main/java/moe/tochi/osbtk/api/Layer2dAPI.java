@@ -31,7 +31,9 @@ import moe.tochi.osbtk.model.Layer2dLineCreateRequest;
 import moe.tochi.osbtk.model.Layer2dMeshCreateRequest;
 import moe.tochi.osbtk.model.Layer2dObjectRequest;
 import moe.tochi.osbtk.model.Layer2dSpriteCreateRequest;
+import moe.tochi.osbtk.model.Layer2dTextCreateRequest;
 import moe.tochi.osbtk.model.Layer2dTriangleCreateRequest;
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Object2d;
 
 import java.lang.reflect.Type;
@@ -582,6 +584,133 @@ public class Layer2dAPI {
 
         okhttp3.Call localVarCall = createSpriteValidateBeforeCall(layer2dSpriteCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<Object2d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createText
+     * @param layer2dTextCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTextCall(@javax.annotation.Nonnull Layer2dTextCreateRequest layer2dTextCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layer2dTextCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer2d.createText";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTextValidateBeforeCall(@javax.annotation.Nonnull Layer2dTextCreateRequest layer2dTextCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layer2dTextCreateRequest' is set
+        if (layer2dTextCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layer2dTextCreateRequest' when calling createText(Async)");
+        }
+
+        return createTextCall(layer2dTextCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * @param layer2dTextCreateRequest  (required)
+     * @return Node2d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node2d createText(@javax.annotation.Nonnull Layer2dTextCreateRequest layer2dTextCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createTextWithHttpInfo(layer2dTextCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * @param layer2dTextCreateRequest  (required)
+     * @return ApiResponse&lt;Node2d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node2d> _createTextWithHttpInfo(@javax.annotation.Nonnull Layer2dTextCreateRequest layer2dTextCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTextValidateBeforeCall(layer2dTextCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. (asynchronously)
+     * Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * @param layer2dTextCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 2D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTextAsync(@javax.annotation.Nonnull Layer2dTextCreateRequest layer2dTextCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTextValidateBeforeCall(layer2dTextCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

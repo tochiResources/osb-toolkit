@@ -38,7 +38,6 @@ from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsRes
 from osbtk.models.storyboard.sprite_state import SpriteState
 from osbtk.models.api.storyboard.sprites_result import SpritesResult
 from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
-from osbtk.models.text.text_group import TextGroup
 from osbtk.models.text.text_style import TextStyle
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.api.timeline.time_range_result import TimeRangeResult
@@ -284,13 +283,13 @@ class Group(Disposable, ABC):
         return self._api.clear_commands(GroupClearCommandsRequest(layer=self._handle, **to_kwargs(options))).value
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float) -> None:
+    def command(self, kind: CommandRequestKind, time: float, value: CommandValue) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
+            time: The command start time in milliseconds.
+            value: The typed start value (scalar, point, color or parameter).
 
         Returns:
             The transform command was appended to the group
@@ -298,14 +297,15 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
+            startValue: The typed start value (scalar, point, color or parameter).
+            endValue: The typed end value (scalar, point, color or parameter).
 
         Returns:
             The transform command was appended to the group
@@ -313,15 +313,16 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue]) -> None:
+    def command(self, kind: CommandRequestKind, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
+            easing: The easing function or custom cubic-bezier curve.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
-            start: The typed start value (scalar, point, color or parameter).
+            startValue: The typed start value (scalar, point, color or parameter).
+            endValue: The typed end value (scalar, point, color or parameter).
 
         Returns:
             The transform command was appended to the group
@@ -329,34 +330,16 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue], end: Optional[CommandValue]) -> None:
+    def command(self, kind: CommandRequestKind, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue, *, parameter: Optional[ParameterType] = None) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
             kind: The command kind.
+            easing: The easing function or custom cubic-bezier curve.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
-            start: The typed start value (scalar, point, color or parameter).
-            end: The typed end value (scalar, point, color or parameter).
-
-        Returns:
-            The transform command was appended to the group
-        """
-        ...
-
-    @overload
-    def command(self, kind: CommandRequestKind, startTime: float, endTime: float, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType]) -> None:
-        """Append a transform command to the group that applies vector math to all descendant sprites.
-
-        Args:
-            kind: The command kind.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            easing: The easing function or custom cubic-bezier curve.
-            start: The typed start value (scalar, point, color or parameter).
-            end: The typed end value (scalar, point, color or parameter).
-            parameter: The parameter kind for a `parameter` command.
+            startValue: The typed start value (scalar, point, color or parameter).
+            endValue: The typed end value (scalar, point, color or parameter).
 
         Returns:
             The transform command was appended to the group
@@ -381,7 +364,20 @@ class Group(Disposable, ABC):
         Returns:
             The transform command was appended to the group
         """
-        options = args[0] if args and isinstance(args[0], GroupCommandOptions) else GroupCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], GroupCommandOptions):
+            options = args[0]
+        elif len(args) == 3:
+            options = GroupCommandOptions(kind=args[0], startTime=args[1], endTime=args[1], start=args[2], end=args[2])
+        elif len(args) == 5:
+            options = GroupCommandOptions(kind=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif len(args) == 6:
+            options = GroupCommandOptions(kind=args[0], easing=args[1], startTime=args[2], endTime=args[3], start=args[4], end=args[5])
+        elif len(args) == 6:
+            options = GroupCommandOptions(kind=args[0], easing=args[1], startTime=args[2], endTime=args[3], start=args[4], end=args[5])
+        elif not args:
+            options = GroupCommandOptions(**kwargs)
+        else:
+            raise TypeError("command: unsupported arguments")
         options.kind = normalize_command_kind(options.kind)
         options.start = normalize_command_value(options.start)
         options.end = normalize_command_value(options.end)
@@ -599,62 +595,47 @@ class Group(Disposable, ABC):
         return self._create_sprite_client(handle.layer, handle.sprite)
 
     @overload
-    def create_text(self, text: str) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, text: str, position: Optional[Vector2]) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-
-        Args:
-            text: The text.
-            position: The group position in storyboard pixels.
-
-        Returns:
-            The text group, its unit sprites and the layout
-        """
-        ...
-
-    @overload
-    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit]) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2]) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
             position: The group position in storyboard pixels.
-            unit: How the text is split into sprites.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle]) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit]) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
             position: The group position in storyboard pixels.
             unit: How the text is split into sprites.
-            style: The style.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle], *, anchor: Optional[OsbOrigin] = None, directory: Optional[str] = None) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle]) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
@@ -663,30 +644,46 @@ class Group(Disposable, ABC):
             style: The style.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, options: LayerTextCreateOptions) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle], *, anchor: Optional[OsbOrigin] = None, directory: Optional[str] = None) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+            position: The group position in storyboard pixels.
+            unit: How the text is split into sprites.
+            style: The style.
+
+        Returns:
+            The group holding the text's unit sprites, in reading order
+        """
+        ...
+
+    @overload
+    def create_text(self, options: LayerTextCreateOptions) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             options: A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
-    def create_text(self, *args: object, **kwargs: object) -> TextGroup:
-        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, *args: object, **kwargs: object) -> GroupRuntime:
+        """Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         options = args[0] if args and isinstance(args[0], LayerTextCreateOptions) else LayerTextCreateOptions(*args, **kwargs)
-        return self._api.create_text(LayerTextCreateRequest(layer=self._handle, **to_kwargs(options)))
+        handle = self._api.create_text(LayerTextCreateRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_group_client(handle.layer)
 
     def discard(self) -> int:
         """Discard the group and its contents from the storyboard, returning the top-level layer count.

@@ -49,47 +49,20 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
-     * @returns Apply an additive-blend command to the 2d sprite.
-     */
-    async additive(): Promise<void>;
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
      *
      * @returns Apply an additive-blend command to the 2d sprite.
      */
-    async additive(easing: CommandEasing): Promise<void>;
+    async additive(time: number): Promise<void>;
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     *
-     * @returns Apply an additive-blend command to the 2d sprite.
-     */
-    async additive(easing: CommandEasing, startTime: number): Promise<void>;
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
      *
      * @returns Apply an additive-blend command to the 2d sprite.
      */
-    async additive(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Apply an additive-blend command to the 2d sprite.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param additive Whether additive blending is enabled.
-     *
-     * @returns Apply an additive-blend command to the 2d sprite.
-     */
-    async additive(easing: CommandEasing, startTime: number, endTime: number, additive: boolean | null): Promise<void>;
+    async additive(startTime: number, endTime: number): Promise<void>;
     /**
      * Apply an additive-blend command to the 2d sprite.
      *
@@ -109,16 +82,10 @@ export abstract class Sprite2d extends Node2dBase implements Disposable {
         const options: Object2dAdditiveOptions =
             args.length === 1 && isObject2dAdditiveOptions(args[0])
             ? args[0]
-            : args.length === 0
-            ? ({  } as Object2dAdditiveOptions)
             : args.length === 1
-            ? ({ easing: args[0] } as Object2dAdditiveOptions)
+            ? ({ startTime: args[0], endTime: args[0] } as Object2dAdditiveOptions)
             : args.length === 2
-            ? ({ easing: args[0], startTime: args[1] } as Object2dAdditiveOptions)
-            : args.length === 3
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2] } as Object2dAdditiveOptions)
-            : args.length === 4
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], additive: args[3] } as Object2dAdditiveOptions)
+            ? ({ startTime: args[0], endTime: args[1] } as Object2dAdditiveOptions)
             : (() => {
                   throw new TypeError(`additive: unsupported arguments`);
               })();

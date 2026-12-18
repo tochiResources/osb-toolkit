@@ -99,6 +99,9 @@ public class Animation3d extends moe.tochi.osbtk.client.base.runtime.Animation3d
         if ("Animation3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Animation3d.createClient(clientConfiguration, value);
         }
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
         if ("Object3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object3d.createClient(clientConfiguration, value);
         }

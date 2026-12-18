@@ -99,6 +99,9 @@ public class Mesh3d extends moe.tochi.osbtk.client.base.runtime.Mesh3d implement
         if ("Mesh3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Mesh3d.createClient(clientConfiguration, value);
         }
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
         if ("Object3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Object3d.createClient(clientConfiguration, value);
         }

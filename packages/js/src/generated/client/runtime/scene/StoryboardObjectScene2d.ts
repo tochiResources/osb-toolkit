@@ -10,6 +10,7 @@ import { Layer2d, Layer2dImpl } from '../storyboard/Layer2d';
 import { Layer3d, Layer3dImpl } from '../storyboard/Layer3d';
 import type { GeneratorOptions } from '../../options';
 import type { Scene2d } from '../../../models/scene/Scene2d';
+import { Node2dImpl } from '../storyboard/Node2d';
 import { Object2dImpl } from '../storyboard/Object2d';
 
 /**
@@ -56,6 +57,8 @@ export class StoryboardObjectScene2d extends StoryboardObjectScene2dBase impleme
                 return new Layer2dImpl(this.configuration, value as never);
             case 'Layer3d':
                 return new Layer3dImpl(this.configuration, value as never);
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             case 'StoryboardObjectScene2d':

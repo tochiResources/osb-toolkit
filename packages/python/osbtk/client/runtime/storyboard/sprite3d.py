@@ -43,6 +43,9 @@ class Sprite3d(Sprite3dBase):
 
     def _create_value_client(self, tag: str, value: Any) -> Any:
         """Wraps an operation result as its public runtime value client."""
+        if tag == "Node3d":
+            from osbtk.client.runtime.storyboard.node3d import Node3dImpl
+            return Node3dImpl(self._configuration, value)
         if tag == "Object3d":
             from osbtk.client.runtime.storyboard.object3d import Object3dImpl
             return Object3dImpl(self._configuration, value)

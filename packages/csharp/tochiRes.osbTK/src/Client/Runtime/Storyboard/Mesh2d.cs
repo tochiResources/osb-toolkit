@@ -73,6 +73,8 @@ public class Mesh2d : Mesh2dBase, IDisposable
         {
             case "Mesh2d":
                 return Mesh2d.CreateClient(ClientConfiguration, value);
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
             default:

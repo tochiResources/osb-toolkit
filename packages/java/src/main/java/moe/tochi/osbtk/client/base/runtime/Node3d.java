@@ -546,261 +546,113 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a transform command to the 3d node.
-     */
-    public void command() throws ApiException {
-        command(Node3dCommandOptions.builder().build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void command(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     */
-    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     */
-    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     */
-    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start, CommandValue end) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
-     */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
-     */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
-     */
-    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).build());
-    }
-
-    /**
-     * Append a transform command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
      * @param kind The command kind.
+     * @param time The command start time in milliseconds.
+     * @param value The command's start value payload.
      */
-    public void command(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).kind(kind).build());
+    public void command(StoryboardCommandKind kind, Double time, CommandValue value) throws ApiException {
+        command(Node3dCommandOptions.builder().kind(kind).startTime(time).endTime(time).start(value).end(value).build());
     }
 
     /**
      * Append a transform command to the 3d node.
      *
-     * @param easing The easing function.
+     * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
-     * @param kind The command kind.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
      */
-    public void command(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).kind(kind).build());
+    public void command(StoryboardCommandKind kind, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(Node3dCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a transform command to the 3d node.
      *
+     * @param kind The command kind.
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
-     * @param kind The command kind.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
      */
-    public void command(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue start, CommandValue end, ParameterType parameter, StoryboardCommandKind kind) throws ApiException {
-        command(Node3dCommandOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).parameter(parameter).kind(kind).build());
+    public void command(StoryboardCommandKind kind, moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(Node3dCommandOptions.builder().kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
+    }
+
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     */
+    public void command(StoryboardCommandKind kind, moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(Node3dCommandOptions.builder().kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
+    }
+
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     */
+    public void command(StoryboardCommandKind kind, moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(Node3dCommandOptions.builder().kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
+    }
+
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     */
+    public void command(StoryboardCommandKind kind, moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue, Node3dCommandOptions.Builder options) throws ApiException {
+        command(options.kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
+    }
+
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     */
+    public void command(StoryboardCommandKind kind, moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue, Node3dCommandOptions.Builder options) throws ApiException {
+        command(options.kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
+    }
+
+    /**
+     * Append a transform command to the 3d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     */
+    public void command(StoryboardCommandKind kind, moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue, Node3dCommandOptions.Builder options) throws ApiException {
+        command(options.kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
@@ -1316,66 +1168,24 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
 
     /**
      * Append a quaternion orientation command to the 3d node.
+     *
+     * @param time The command start time in milliseconds.
+     * @param orientation The starting orientation quaternion.
      */
-    public void orientation() throws ApiException {
-        orientation(Node3dOrientationOptions.builder().build());
+    public void orientation(Double time, Vector4 orientation) throws ApiException {
+        orientation(Node3dOrientationOptions.builder().startTime(time).endTime(time).start(orientation).end(orientation).build());
     }
 
     /**
      * Append a quaternion orientation command to the 3d node.
      *
-     * @param easing The easing function.
-     */
-    public void orientation(moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     */
-    public void orientation(moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
      */
-    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     */
-    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).build());
+    public void orientation(Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation) throws ApiException {
+        orientation(Node3dOrientationOptions.builder().startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**
@@ -1384,9 +1194,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
      */
-    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation) throws ApiException {
+        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**
@@ -1395,9 +1207,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
      */
-    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation) throws ApiException {
+        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**
@@ -1406,9 +1220,11 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
      */
-    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).build());
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation) throws ApiException {
+        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**
@@ -1417,10 +1233,12 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 start) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation, Node3dOrientationOptions.Builder options) throws ApiException {
+        orientation(options.easing(easing).startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**
@@ -1429,10 +1247,12 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 start) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
+    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation, Node3dOrientationOptions.Builder options) throws ApiException {
+        orientation(options.easing(easing).startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**
@@ -1441,91 +1261,12 @@ public abstract class Node3d extends Object3d implements AutoCloseable {
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 start) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     */
-    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     */
-    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     */
-    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 start, Vector4 end) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     */
-    public void orientation(moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).lockedAxes(lockedAxes).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     */
-    public void orientation(moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).lockedAxes(lockedAxes).build());
-    }
-
-    /**
-     * Append a quaternion orientation command to the 3d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     */
-    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 start, Vector4 end, List<ChannelAxis> lockedAxes) throws ApiException {
-        orientation(Node3dOrientationOptions.builder().easing(easing).startTime(startTime).endTime(endTime).start(start).end(end).lockedAxes(lockedAxes).build());
+    public void orientation(moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, Vector4 startOrientation, Vector4 endOrientation, Node3dOrientationOptions.Builder options) throws ApiException {
+        orientation(options.easing(easing).startTime(startTime).endTime(endTime).start(startOrientation).end(endOrientation).build());
     }
 
     /**

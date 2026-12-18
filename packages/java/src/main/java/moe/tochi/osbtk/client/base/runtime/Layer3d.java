@@ -10,13 +10,19 @@ import moe.tochi.osbtk.model.Layer3dLineExCreateRequest;
 import moe.tochi.osbtk.model.Layer3dMeshCreateRequest;
 import moe.tochi.osbtk.model.Layer3dObjectRequest;
 import moe.tochi.osbtk.model.Layer3dSpriteCreateRequest;
+import moe.tochi.osbtk.model.Layer3dTextCreateRequest;
 import moe.tochi.osbtk.model.Layer3dTriangleCreateRequest;
 import moe.tochi.osbtk.model.OsbLoopType;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.TextStyle;
+import moe.tochi.osbtk.model.TextUnit;
+import moe.tochi.osbtk.model.Vector3;
 import moe.tochi.osbtk.client.Layer3dLineCreateOptions;
 import moe.tochi.osbtk.client.Layer3dLineExCreateOptions;
 import moe.tochi.osbtk.client.Layer3dMeshCreateOptions;
 import moe.tochi.osbtk.client.Layer3dObjectOptions;
 import moe.tochi.osbtk.client.Layer3dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Layer3dTextCreateOptions;
 import moe.tochi.osbtk.client.Layer3dTriangleCreateOptions;
 import java.util.List;
 import java.util.Map;
@@ -444,6 +450,90 @@ public abstract class Layer3d implements AutoCloseable {
             .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     *
+     * @return Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createText(String text) throws ApiException {
+        return createText(Layer3dTextCreateOptions.builder().text(text).build());
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     *
+     * @return Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createText(String text, Vector3 position) throws ApiException {
+        return createText(Layer3dTextCreateOptions.builder().text(text).position(position).build());
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     *
+     * @return Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createText(String text, Vector3 position, TextUnit unit) throws ApiException {
+        return createText(Layer3dTextCreateOptions.builder().text(text).position(position).unit(unit).build());
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     *
+     * @return Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createText(String text, Vector3 position, TextUnit unit, TextStyle style) throws ApiException {
+        return createText(Layer3dTextCreateOptions.builder().text(text).position(position).unit(unit).style(style).build());
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createText(String text, Vector3 position, TextUnit unit, TextStyle style, Layer3dTextCreateOptions.Builder options) throws ApiException {
+        return createText(options.text(text).position(position).unit(unit).style(style).build());
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param options Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+     *
+     * @return Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d createText(Layer3dTextCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.createText(new Layer3dTextCreateRequest()
+            .anchor(options.anchor)
+            .directory(options.directory)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer3d.class, this.value))
+            .name(options.name)
+            .position(options.position)
+            .style(options.style)
+            .text(options.text)
+            .unit(options.unit)));
     }
 
     /**

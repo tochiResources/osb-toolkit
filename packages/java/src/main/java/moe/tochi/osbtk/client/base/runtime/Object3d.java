@@ -14,6 +14,7 @@ import moe.tochi.osbtk.model.Object3dColorRequest;
 import moe.tochi.osbtk.model.Object3dConfigureRequest;
 import moe.tochi.osbtk.model.Object3dExcludeRequest;
 import moe.tochi.osbtk.model.Object3dFadeRequest;
+import moe.tochi.osbtk.model.Object3dGetChildRequest;
 import moe.tochi.osbtk.model.Object3dInfo;
 import moe.tochi.osbtk.model.Object3dRemoveChildRequest;
 import moe.tochi.osbtk.model.Object3dRemoveChildrenRequest;
@@ -35,6 +36,7 @@ import moe.tochi.osbtk.client.Object3dColorOptions;
 import moe.tochi.osbtk.client.Object3dConfigureOptions;
 import moe.tochi.osbtk.client.Object3dExcludeOptions;
 import moe.tochi.osbtk.client.Object3dFadeOptions;
+import moe.tochi.osbtk.client.Object3dGetChildOptions;
 import moe.tochi.osbtk.client.Object3dRemoveChildOptions;
 import moe.tochi.osbtk.client.Object3dRemoveChildrenOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
@@ -167,44 +169,44 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param child The child node, storyboard sprite or storyboard layer/group to append.
      *
-     * @return Append a child object to a 2D (3D) parent object and return the updated object.
+     * @return Append a child object to a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d addChild(moe.tochi.osbtk.model.StoryboardSprite child) throws ApiException {
         return addChild(Object3dAddChildOptions.builder().child(child).build());
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param child The child node, storyboard sprite or storyboard layer/group to append.
      *
-     * @return Append a child object to a 2D (3D) parent object and return the updated object.
+     * @return Append a child object to a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d addChild(moe.tochi.osbtk.model.StoryboardLayer child) throws ApiException {
         return addChild(Object3dAddChildOptions.builder().child(child).build());
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param child The child node, storyboard sprite or storyboard layer/group to append.
      *
-     * @return Append a child object to a 2D (3D) parent object and return the updated object.
+     * @return Append a child object to a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d addChild(moe.tochi.osbtk.model.Node3d child) throws ApiException {
         return addChild(Object3dAddChildOptions.builder().child(child).build());
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      *
      * @param options Append a child to a 3D object.
      *
-     * @return Append a child object to a 2D (3D) parent object and return the updated object.
+     * @return Append a child object to a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d addChild(Object3dAddChildOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.addChild(new Object3dAddChildRequest()
@@ -213,22 +215,22 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      *
      * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
      *
-     * @return Append several children to a 2D (3D) parent object and return the updated object.
+     * @return Append several children to a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d addChildren(List<Node3dChild> children) throws ApiException {
         return addChildren(Object3dAddChildrenOptions.builder().children(children).build());
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      *
      * @param options Append several children to a 3D object.
      *
-     * @return Append several children to a 2D (3D) parent object and return the updated object.
+     * @return Append several children to a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d addChildren(Object3dAddChildrenOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.addChildren(new Object3dAddChildrenRequest()
@@ -632,6 +634,30 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     *
+     * @param index The zero-based child index.
+     *
+     * @return Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d getChild(Integer index) throws ApiException {
+        return getChild(Object3dGetChildOptions.builder().index(index).build());
+    }
+
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     *
+     * @param options Look up a child of a 3D object by index.
+     *
+     * @return Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    public moe.tochi.osbtk.client.runtime.Node3d getChild(Object3dGetChildOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node3d) createValueClient("Node3d", api.getChild(new Object3dGetChildRequest()
+            .index(options.index)
+            ._object(bindValue(moe.tochi.osbtk.model.Object3d.class, this.value))));
+    }
+
+    /**
      * Return the 2D (3D) object's identity, hierarchy and configuration information.
      *
      * @return Return the 2D (3D) object's identity, hierarchy and configuration information.
@@ -833,22 +859,22 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      *
      * @param index The zero-based child index.
      *
-     * @return Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * @return Remove a child by index from a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d removeChild(Integer index) throws ApiException {
         return removeChild(Object3dRemoveChildOptions.builder().index(index).build());
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      *
      * @param options Remove a child from a 3D object by index.
      *
-     * @return Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * @return Remove a child by index from a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d removeChild(Object3dRemoveChildOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.removeChild(new Object3dRemoveChildRequest()
@@ -857,22 +883,22 @@ public abstract class Object3d implements AutoCloseable {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      *
      * @param indexes The zero-based child indexes.
      *
-     * @return Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * @return Remove several children by index from a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d removeChildren(List<Integer> indexes) throws ApiException {
         return removeChildren(Object3dRemoveChildrenOptions.builder().indexes(indexes).build());
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      *
      * @param options Remove several children from a 3D object by index.
      *
-     * @return Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * @return Remove several children by index from a 3D parent object and return the updated object.
      */
     public moe.tochi.osbtk.client.runtime.Object3d removeChildren(Object3dRemoveChildrenOptions options) throws ApiException {
         return (moe.tochi.osbtk.client.runtime.Object3d) createValueClient("Object3d", api.removeChildren(new Object3dRemoveChildrenRequest()

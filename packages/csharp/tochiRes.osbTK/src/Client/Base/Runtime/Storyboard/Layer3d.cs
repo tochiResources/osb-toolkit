@@ -8,6 +8,7 @@ using Model = tochiRes.osbTK.Model;
 using Animation3dRuntime = global::tochiRes.osbTK.Client.Runtime.Animation3d;
 using Line3dRuntime = global::tochiRes.osbTK.Client.Runtime.Line3d;
 using Mesh3dRuntime = global::tochiRes.osbTK.Client.Runtime.Mesh3d;
+using Node3dRuntime = global::tochiRes.osbTK.Client.Runtime.Node3d;
 using Sprite3dRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite3d;
 using Triangle3dRuntime = global::tochiRes.osbTK.Client.Runtime.Triangle3d;
 
@@ -314,6 +315,69 @@ public abstract class Layer3d : IDisposable
     /// <param name="options">Create a 3D sprite or animation on a layer.</param>
     /// <returns>Create a 3D sprite on the layer; the layer is assigned from this layer.</returns>
     public Sprite3dRuntime CreateSprite(Layer3dSpriteCreateOptions options) => (Sprite3dRuntime)CreateValueClient("Sprite3d", (new Layer3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateSprite(new Model.Layer3dSpriteCreateRequest(additive: options.Additive, frameDelay: options.FrameDelay, frames: options.Frames, layer: BindModel<Model.Layer3d>(this.RawValue), loopType: options.LoopType, name: options.Name, origin: options.Origin, texturePath: options.TexturePath)));
+
+    /// <summary>
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <returns>Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node3dRuntime CreateText(string text) =>
+        this.CreateText(new Layer3dTextCreateOptions { Text = text });
+
+    /// <summary>
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <returns>Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node3dRuntime CreateText(string text, Model.Vector3 position) =>
+        this.CreateText(new Layer3dTextCreateOptions { Text = text, Position = position });
+
+    /// <summary>
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <param name="unit">Which units become separate sprites.</param>
+    /// <returns>Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node3dRuntime CreateText(string text, Model.Vector3 position, Model.TextUnit? unit) =>
+        this.CreateText(new Layer3dTextCreateOptions { Text = text, Position = position, Unit = unit });
+
+    /// <summary>
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <param name="unit">Which units become separate sprites.</param>
+    /// <param name="style">The text style.</param>
+    /// <returns>Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node3dRuntime CreateText(string text, Model.Vector3 position, Model.TextUnit? unit, Model.TextStyle style) =>
+        this.CreateText(new Layer3dTextCreateOptions { Text = text, Position = position, Unit = unit, Style = style });
+
+    /// <summary>
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <param name="unit">Which units become separate sprites.</param>
+    /// <param name="style">The text style.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node3dRuntime CreateText(string text, Model.Vector3 position, Model.TextUnit? unit, Model.TextStyle style, Layer3dTextCreateOptions options)
+    {
+        options.Text = text;
+        options.Position = position;
+        options.Unit = unit;
+        options.Style = style;
+        return this.CreateText(options);
+    }
+
+    /// <summary>
+    /// Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="options">Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.</param>
+    /// <returns>Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node3dRuntime CreateText(Layer3dTextCreateOptions options) => (Node3dRuntime)CreateValueClient("Node3d", (new Layer3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateText(new Model.Layer3dTextCreateRequest(anchor: options.Anchor, directory: options.Directory, layer: BindModel<Model.Layer3d>(this.RawValue), name: options.Name, position: options.Position, style: options.Style, text: options.Text, unit: options.Unit)));
 
     /// <summary>
     /// Create a 3D triangle on the layer; the layer is assigned from this layer.

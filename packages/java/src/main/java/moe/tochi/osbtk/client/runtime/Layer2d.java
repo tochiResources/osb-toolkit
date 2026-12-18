@@ -108,6 +108,9 @@ public class Layer2d extends moe.tochi.osbtk.client.base.runtime.Layer2d impleme
         if ("Mesh2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Mesh2d.createClient(clientConfiguration, value);
         }
+        if ("Node2d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node2d.createClient(clientConfiguration, value);
+        }
         if ("Sprite2d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Sprite2d.createClient(clientConfiguration, value);
         }

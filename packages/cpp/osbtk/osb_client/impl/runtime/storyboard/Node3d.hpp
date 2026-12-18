@@ -186,66 +186,34 @@ inline void Node3dBase::command(const Node3dCommandOptions& options) {
     detail::call(*library_, "Node3d.command", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::command(T&& value) {
+inline void Node3dBase::command(std::optional<std::string> kind, std::optional<double> time, std::optional<sdk::CommandValue> value) {
     Node3dCommandOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
-    Node3dCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
-    Node3dCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start) {
-    Node3dCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
-    Node3dCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
-    Node3dCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.parameter = parameter;
-    Node3dBase::command(positional_options);
-}
-
-inline void Node3dBase::command(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter, std::optional<std::string> kind) {
-    Node3dCommandOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.parameter = parameter;
     positional_options.kind = kind;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = value;
+    positional_options.end = value;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<std::string> kind, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value) {
+    Node3dCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_value;
+    positional_options.end = end_value;
+    Node3dBase::command(positional_options);
+}
+
+inline void Node3dBase::command(std::optional<std::string> kind, std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value) {
+    Node3dCommandOptions positional_options;
+    positional_options.kind = kind;
+    positional_options.easing = easing;
+    positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_value;
+    positional_options.end = end_value;
     Node3dBase::command(positional_options);
 }
 
@@ -464,54 +432,31 @@ inline void Node3dBase::orientation(const Node3dOrientationOptions& options) {
     detail::call(*library_, "Node3d.orientation", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Node3dBase::orientation(T&& value) {
+inline void Node3dBase::orientation(std::optional<double> time, std::optional<sdk::Vector4> orientation) {
     Node3dOrientationOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = orientation;
+    positional_options.end = orientation;
     Node3dBase::orientation(positional_options);
 }
 
-inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+inline void Node3dBase::orientation(std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start_orientation, std::optional<sdk::Vector4> end_orientation) {
     Node3dOrientationOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
+    positional_options.end_time = end_time;
+    positional_options.start = start_orientation;
+    positional_options.end = end_orientation;
     Node3dBase::orientation(positional_options);
 }
 
-inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
+inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start_orientation, std::optional<sdk::Vector4> end_orientation) {
     Node3dOrientationOptions positional_options;
     positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start) {
-    Node3dOrientationOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end) {
-    Node3dOrientationOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    Node3dBase::orientation(positional_options);
-}
-
-inline void Node3dBase::orientation(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<sdk::Vector4> start, std::optional<sdk::Vector4> end, std::optional<std::vector<sdk::ChannelAxis>> locked_axes) {
-    Node3dOrientationOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.locked_axes = locked_axes;
+    positional_options.start = start_orientation;
+    positional_options.end = end_orientation;
     Node3dBase::orientation(positional_options);
 }
 

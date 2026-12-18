@@ -71,6 +71,8 @@ public class Sprite2d : Sprite2dBase, IDisposable
     {
         switch (tag)
         {
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
             case "Sprite2d":

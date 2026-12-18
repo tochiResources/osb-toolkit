@@ -14,6 +14,7 @@ from osbtk.models.api.storyboard.object3d_color_request import Object3dColorRequ
 from osbtk.models.api.storyboard.object3d_configure_request import Object3dConfigureRequest
 from osbtk.models.api.storyboard.object3d_exclude_request import Object3dExcludeRequest
 from osbtk.models.api.storyboard.object3d_fade_request import Object3dFadeRequest
+from osbtk.models.api.storyboard.object3d_get_child_request import Object3dGetChildRequest
 from osbtk.models.storyboard.object3d_info import Object3dInfo
 from osbtk.models.api.storyboard.object3d_remove_child_request import Object3dRemoveChildRequest
 from osbtk.models.api.storyboard.object3d_remove_children_request import Object3dRemoveChildrenRequest
@@ -31,7 +32,7 @@ from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.models.core.vector3 import Vector3
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import Object3dAddChildOptions, Object3dAddChildrenOptions, Object3dColorOptions, Object3dConfigureOptions, Object3dExcludeOptions, Object3dFadeOptions, Object3dRemoveChildOptions, Object3dRemoveChildrenOptions, Object3dStateOptions, Object3dTimeOptions, ParentOptions, to_kwargs
+from osbtk.client.options import Object3dAddChildOptions, Object3dAddChildrenOptions, Object3dColorOptions, Object3dConfigureOptions, Object3dExcludeOptions, Object3dFadeOptions, Object3dGetChildOptions, Object3dRemoveChildOptions, Object3dRemoveChildrenOptions, Object3dStateOptions, Object3dTimeOptions, ParentOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -124,66 +125,66 @@ class Object3d(Disposable, ABC):
 
     @overload
     def add_child(self, child: Union[StoryboardSprite, StoryboardLayer, Node3d]) -> Object3dRuntime:
-        """Append a child object to a 2D (3D) parent object and return the updated object.
+        """Append a child object to a 3D parent object and return the updated object.
 
         Args:
             child: The child node, storyboard sprite or storyboard layer/group to append.
 
         Returns:
-            Append a child object to a 2D (3D) parent object and return the updated object.
+            Append a child object to a 3D parent object and return the updated object.
         """
         ...
 
     @overload
     def add_child(self, options: Object3dAddChildOptions) -> Object3dRuntime:
-        """Append a child object to a 2D (3D) parent object and return the updated object.
+        """Append a child object to a 3D parent object and return the updated object.
 
         Args:
             options: Append a child to a 3D object.
 
         Returns:
-            Append a child object to a 2D (3D) parent object and return the updated object.
+            Append a child object to a 3D parent object and return the updated object.
         """
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Object3dRuntime:
-        """Append a child object to a 2D (3D) parent object and return the updated object.
+        """Append a child object to a 3D parent object and return the updated object.
 
         Returns:
-            Append a child object to a 2D (3D) parent object and return the updated object.
+            Append a child object to a 3D parent object and return the updated object.
         """
         options = args[0] if args and isinstance(args[0], Object3dAddChildOptions) else Object3dAddChildOptions(*args, **kwargs)
         return self._create_value_client("Object3d", Object3dAPI(self._configuration).add_child(Object3dAddChildRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))))
 
     @overload
     def add_children(self, children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]) -> Object3dRuntime:
-        """Append several children to a 2D (3D) parent object and return the updated object.
+        """Append several children to a 3D parent object and return the updated object.
 
         Args:
             children: The child nodes, storyboard sprites and storyboard layers/groups to append.
 
         Returns:
-            Append several children to a 2D (3D) parent object and return the updated object.
+            Append several children to a 3D parent object and return the updated object.
         """
         ...
 
     @overload
     def add_children(self, options: Object3dAddChildrenOptions) -> Object3dRuntime:
-        """Append several children to a 2D (3D) parent object and return the updated object.
+        """Append several children to a 3D parent object and return the updated object.
 
         Args:
             options: Append several children to a 3D object.
 
         Returns:
-            Append several children to a 2D (3D) parent object and return the updated object.
+            Append several children to a 3D parent object and return the updated object.
         """
         ...
 
     def add_children(self, *args: object, **kwargs: object) -> Object3dRuntime:
-        """Append several children to a 2D (3D) parent object and return the updated object.
+        """Append several children to a 3D parent object and return the updated object.
 
         Returns:
-            Append several children to a 2D (3D) parent object and return the updated object.
+            Append several children to a 3D parent object and return the updated object.
         """
         options = args[0] if args and isinstance(args[0], Object3dAddChildrenOptions) else Object3dAddChildrenOptions(*args, **kwargs)
         return self._create_value_client("Object3d", Object3dAPI(self._configuration).add_children(Object3dAddChildrenRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))))
@@ -622,6 +623,39 @@ class Object3d(Disposable, ABC):
             raise TypeError("fade: unsupported arguments")
         Object3dAPI(self._configuration).fade(Object3dFadeRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value)))
 
+    @overload
+    def get_child(self, index: int) -> Node3d:
+        """Return the child at an index of a 3D parent object, such as one unit of a text.
+
+        Args:
+            index: The zero-based child index.
+
+        Returns:
+            Return the child at an index of a 3D parent object, such as one unit of a text.
+        """
+        ...
+
+    @overload
+    def get_child(self, options: Object3dGetChildOptions) -> Node3d:
+        """Return the child at an index of a 3D parent object, such as one unit of a text.
+
+        Args:
+            options: Look up a child of a 3D object by index.
+
+        Returns:
+            Return the child at an index of a 3D parent object, such as one unit of a text.
+        """
+        ...
+
+    def get_child(self, *args: object, **kwargs: object) -> Node3d:
+        """Return the child at an index of a 3D parent object, such as one unit of a text.
+
+        Returns:
+            Return the child at an index of a 3D parent object, such as one unit of a text.
+        """
+        options = args[0] if args and isinstance(args[0], Object3dGetChildOptions) else Object3dGetChildOptions(*args, **kwargs)
+        return self._create_value_client("Node3d", Object3dAPI(self._configuration).get_child(Object3dGetChildRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))))
+
     def info(self) -> Object3dInfo:
         """Return the 2D (3D) object's identity, hierarchy and configuration information.
 
@@ -884,66 +918,66 @@ class Object3d(Disposable, ABC):
 
     @overload
     def remove_child(self, index: int) -> Object3dRuntime:
-        """Remove a child by index from a 2D (3D) parent object and return the updated object.
+        """Remove a child by index from a 3D parent object and return the updated object.
 
         Args:
             index: The zero-based child index.
 
         Returns:
-            Remove a child by index from a 2D (3D) parent object and return the updated object.
+            Remove a child by index from a 3D parent object and return the updated object.
         """
         ...
 
     @overload
     def remove_child(self, options: Object3dRemoveChildOptions) -> Object3dRuntime:
-        """Remove a child by index from a 2D (3D) parent object and return the updated object.
+        """Remove a child by index from a 3D parent object and return the updated object.
 
         Args:
             options: Remove a child from a 3D object by index.
 
         Returns:
-            Remove a child by index from a 2D (3D) parent object and return the updated object.
+            Remove a child by index from a 3D parent object and return the updated object.
         """
         ...
 
     def remove_child(self, *args: object, **kwargs: object) -> Object3dRuntime:
-        """Remove a child by index from a 2D (3D) parent object and return the updated object.
+        """Remove a child by index from a 3D parent object and return the updated object.
 
         Returns:
-            Remove a child by index from a 2D (3D) parent object and return the updated object.
+            Remove a child by index from a 3D parent object and return the updated object.
         """
         options = args[0] if args and isinstance(args[0], Object3dRemoveChildOptions) else Object3dRemoveChildOptions(*args, **kwargs)
         return self._create_value_client("Object3d", Object3dAPI(self._configuration).remove_child(Object3dRemoveChildRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))))
 
     @overload
     def remove_children(self, indexes: List[int]) -> Object3dRuntime:
-        """Remove several children by index from a 2D (3D) parent object and return the updated object.
+        """Remove several children by index from a 3D parent object and return the updated object.
 
         Args:
             indexes: The zero-based child indexes.
 
         Returns:
-            Remove several children by index from a 2D (3D) parent object and return the updated object.
+            Remove several children by index from a 3D parent object and return the updated object.
         """
         ...
 
     @overload
     def remove_children(self, options: Object3dRemoveChildrenOptions) -> Object3dRuntime:
-        """Remove several children by index from a 2D (3D) parent object and return the updated object.
+        """Remove several children by index from a 3D parent object and return the updated object.
 
         Args:
             options: Remove several children from a 3D object by index.
 
         Returns:
-            Remove several children by index from a 2D (3D) parent object and return the updated object.
+            Remove several children by index from a 3D parent object and return the updated object.
         """
         ...
 
     def remove_children(self, *args: object, **kwargs: object) -> Object3dRuntime:
-        """Remove several children by index from a 2D (3D) parent object and return the updated object.
+        """Remove several children by index from a 3D parent object and return the updated object.
 
         Returns:
-            Remove several children by index from a 2D (3D) parent object and return the updated object.
+            Remove several children by index from a 3D parent object and return the updated object.
         """
         options = args[0] if args and isinstance(args[0], Object3dRemoveChildrenOptions) else Object3dRemoveChildrenOptions(*args, **kwargs)
         return self._create_value_client("Object3d", Object3dAPI(self._configuration).remove_children(Object3dRemoveChildrenRequest(**to_kwargs(options), object=self._bind_value(Object3dModel, self._value))))

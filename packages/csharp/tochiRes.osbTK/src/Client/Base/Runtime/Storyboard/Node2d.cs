@@ -235,78 +235,55 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a transform command to the 2d node.
     /// </summary>
-    public void Command() =>
-        this.Command(new Node2dCommandOptions {  });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    public void Command(Model.EasingValue easing) =>
-        this.Command(new Node2dCommandOptions { Easing = easing });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    public void Command(Model.EasingValue easing, double startTime) =>
-        this.Command(new Node2dCommandOptions { Easing = easing, StartTime = startTime });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    public void Command(Model.EasingValue easing, double startTime, double endTime) =>
-        this.Command(new Node2dCommandOptions { Easing = easing, StartTime = startTime, EndTime = endTime });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The command's start value payload.</param>
-    public void Command(Model.EasingValue easing, double startTime, double endTime, Model.CommandValue start) =>
-        this.Command(new Node2dCommandOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The command's start value payload.</param>
-    /// <param name="end">The command's end value payload.</param>
-    public void Command(Model.EasingValue easing, double startTime, double endTime, Model.CommandValue start, Model.CommandValue end) =>
-        this.Command(new Node2dCommandOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start, End = end });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The command's start value payload.</param>
-    /// <param name="end">The command's end value payload.</param>
-    /// <param name="parameter">The parameter kind for a parameter command.</param>
-    public void Command(Model.EasingValue easing, double startTime, double endTime, Model.CommandValue start, Model.CommandValue end, Model.ParameterType? parameter) =>
-        this.Command(new Node2dCommandOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start, End = end, Parameter = parameter });
-
-    /// <summary>
-    /// Append a transform command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The command's start value payload.</param>
-    /// <param name="end">The command's end value payload.</param>
-    /// <param name="parameter">The parameter kind for a parameter command.</param>
     /// <param name="kind">The command kind.</param>
-    public void Command(Model.EasingValue easing, double startTime, double endTime, Model.CommandValue start, Model.CommandValue end, Model.ParameterType? parameter, Model.StoryboardCommandKind? kind) =>
-        this.Command(new Node2dCommandOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start, End = end, Parameter = parameter, Kind = kind });
+    /// <param name="time">The command start time in milliseconds.</param>
+    /// <param name="value">The command's start value payload.</param>
+    public void Command(Model.StoryboardCommandKind kind, double time, Model.CommandValue value) =>
+        this.Command(new Node2dCommandOptions { Kind = kind, StartTime = time, EndTime = time, Start = value, End = value });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="kind">The command kind.</param>
+    /// <param name="startTime">The command start time in milliseconds.</param>
+    /// <param name="endTime">The command end time in milliseconds.</param>
+    /// <param name="startValue">The command's start value payload.</param>
+    /// <param name="endValue">The command's end value payload.</param>
+    public void Command(Model.StoryboardCommandKind kind, double startTime, double endTime, Model.CommandValue startValue, Model.CommandValue endValue) =>
+        this.Command(new Node2dCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime, Start = startValue, End = endValue });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="kind">The command kind.</param>
+    /// <param name="easing">The easing function.</param>
+    /// <param name="startTime">The command start time in milliseconds.</param>
+    /// <param name="endTime">The command end time in milliseconds.</param>
+    /// <param name="startValue">The command's start value payload.</param>
+    /// <param name="endValue">The command's end value payload.</param>
+    public void Command(Model.StoryboardCommandKind kind, Model.EasingValue easing, double startTime, double endTime, Model.CommandValue startValue, Model.CommandValue endValue) =>
+        this.Command(new Node2dCommandOptions { Kind = kind, Easing = easing, StartTime = startTime, EndTime = endTime, Start = startValue, End = endValue });
+
+    /// <summary>
+    /// Append a transform command to the 2d node.
+    /// </summary>
+    /// <param name="kind">The command kind.</param>
+    /// <param name="easing">The easing function.</param>
+    /// <param name="startTime">The command start time in milliseconds.</param>
+    /// <param name="endTime">The command end time in milliseconds.</param>
+    /// <param name="startValue">The command's start value payload.</param>
+    /// <param name="endValue">The command's end value payload.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    public void Command(Model.StoryboardCommandKind kind, Model.EasingValue easing, double startTime, double endTime, Model.CommandValue startValue, Model.CommandValue endValue, Node2dCommandOptions options)
+    {
+        options.Kind = kind;
+        options.Easing = easing;
+        options.StartTime = startTime;
+        options.EndTime = endTime;
+        options.Start = startValue;
+        options.End = endValue;
+        this.Command(options);
+    }
 
     /// <summary>
     /// Append a transform command to the 2d node.
@@ -545,23 +522,20 @@ public abstract class Node2d : Object2d
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
     /// </summary>
-    public void Orientation() =>
-        this.Orientation(new Node2dOrientationOptions {  });
+    /// <param name="time">The command start time in milliseconds.</param>
+    /// <param name="orientation">The starting orientation quaternion.</param>
+    public void Orientation(double time, Model.Vector4 orientation) =>
+        this.Orientation(new Node2dOrientationOptions { StartTime = time, EndTime = time, Start = orientation, End = orientation });
 
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
     /// </summary>
-    /// <param name="easing">The easing function.</param>
-    public void Orientation(Model.EasingValue easing) =>
-        this.Orientation(new Node2dOrientationOptions { Easing = easing });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
-    public void Orientation(Model.EasingValue easing, double startTime) =>
-        this.Orientation(new Node2dOrientationOptions { Easing = easing, StartTime = startTime });
+    /// <param name="endTime">The command end time in milliseconds.</param>
+    /// <param name="startOrientation">The starting orientation quaternion.</param>
+    /// <param name="endOrientation">The ending orientation quaternion.</param>
+    public void Orientation(double startTime, double endTime, Model.Vector4 startOrientation, Model.Vector4 endOrientation) =>
+        this.Orientation(new Node2dOrientationOptions { StartTime = startTime, EndTime = endTime, Start = startOrientation, End = endOrientation });
 
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
@@ -569,8 +543,10 @@ public abstract class Node2d : Object2d
     /// <param name="easing">The easing function.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
     /// <param name="endTime">The command end time in milliseconds.</param>
-    public void Orientation(Model.EasingValue easing, double startTime, double endTime) =>
-        this.Orientation(new Node2dOrientationOptions { Easing = easing, StartTime = startTime, EndTime = endTime });
+    /// <param name="startOrientation">The starting orientation quaternion.</param>
+    /// <param name="endOrientation">The ending orientation quaternion.</param>
+    public void Orientation(Model.EasingValue easing, double startTime, double endTime, Model.Vector4 startOrientation, Model.Vector4 endOrientation) =>
+        this.Orientation(new Node2dOrientationOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = startOrientation, End = endOrientation });
 
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.
@@ -578,32 +554,18 @@ public abstract class Node2d : Object2d
     /// <param name="easing">The easing function.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
     /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The starting orientation quaternion.</param>
-    public void Orientation(Model.EasingValue easing, double startTime, double endTime, Model.Vector4 start) =>
-        this.Orientation(new Node2dOrientationOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The starting orientation quaternion.</param>
-    /// <param name="end">The ending orientation quaternion.</param>
-    public void Orientation(Model.EasingValue easing, double startTime, double endTime, Model.Vector4 start, Model.Vector4 end) =>
-        this.Orientation(new Node2dOrientationOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start, End = end });
-
-    /// <summary>
-    /// Append a quaternion orientation command to the 2d node.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="start">The starting orientation quaternion.</param>
-    /// <param name="end">The ending orientation quaternion.</param>
-    /// <param name="lockedAxes">The axes locked during quaternion interpolation.</param>
-    public void Orientation(Model.EasingValue easing, double startTime, double endTime, Model.Vector4 start, Model.Vector4 end, List<Model.ChannelAxis> lockedAxes) =>
-        this.Orientation(new Node2dOrientationOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Start = start, End = end, LockedAxes = lockedAxes });
+    /// <param name="startOrientation">The starting orientation quaternion.</param>
+    /// <param name="endOrientation">The ending orientation quaternion.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    public void Orientation(Model.EasingValue easing, double startTime, double endTime, Model.Vector4 startOrientation, Model.Vector4 endOrientation, Node2dOrientationOptions options)
+    {
+        options.Easing = easing;
+        options.StartTime = startTime;
+        options.EndTime = endTime;
+        options.Start = startOrientation;
+        options.End = endOrientation;
+        this.Orientation(options);
+    }
 
     /// <summary>
     /// Append a quaternion orientation command to the 2d node.

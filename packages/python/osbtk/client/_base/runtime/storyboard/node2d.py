@@ -481,113 +481,63 @@ class Node2d(Object2dBase, ABC):
         return Node2dAPI(self._configuration).clear_commands(Node2dClearRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value))).value
 
     @overload
-    def command(self) -> None:
-        """Append a transform command to the 2d node.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def command(self, kind: StoryboardCommandKind, time: float, value: CommandValue) -> None:
         """Append a transform command to the 2d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a transform command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
-        """Append a transform command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue]) -> None:
-        """Append a transform command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The command's start value payload.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue], end: Optional[CommandValue]) -> None:
-        """Append a transform command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The command's start value payload.
-            end: The command's end value payload.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType]) -> None:
-        """Append a transform command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The command's start value payload.
-            end: The command's end value payload.
-            parameter: The parameter kind for a parameter command.
-
-        Returns:
-            Append a transform command to the 2d node.
-        """
-        ...
-
-    @overload
-    def command(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[CommandValue], end: Optional[CommandValue], parameter: Optional[ParameterType], kind: Optional[StoryboardCommandKind]) -> None:
-        """Append a transform command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The command's start value payload.
-            end: The command's end value payload.
-            parameter: The parameter kind for a parameter command.
             kind: The command kind.
+            time: The command start time in milliseconds.
+            value: The command's start value payload.
+
+        Returns:
+            Append a transform command to the 2d node.
+        """
+        ...
+
+    @overload
+    def command(self, kind: StoryboardCommandKind, startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue) -> None:
+        """Append a transform command to the 2d node.
+
+        Args:
+            kind: The command kind.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startValue: The command's start value payload.
+            endValue: The command's end value payload.
+
+        Returns:
+            Append a transform command to the 2d node.
+        """
+        ...
+
+    @overload
+    def command(self, kind: StoryboardCommandKind, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue) -> None:
+        """Append a transform command to the 2d node.
+
+        Args:
+            kind: The command kind.
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startValue: The command's start value payload.
+            endValue: The command's end value payload.
+
+        Returns:
+            Append a transform command to the 2d node.
+        """
+        ...
+
+    @overload
+    def command(self, kind: StoryboardCommandKind, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startValue: CommandValue, endValue: CommandValue, *, parameter: Optional[ParameterType] = None) -> None:
+        """Append a transform command to the 2d node.
+
+        Args:
+            kind: The command kind.
+            easing: The easing function.
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startValue: The command's start value payload.
+            endValue: The command's end value payload.
 
         Returns:
             Append a transform command to the 2d node.
@@ -612,7 +562,20 @@ class Node2d(Object2dBase, ABC):
         Returns:
             Append a transform command to the 2d node.
         """
-        options = args[0] if args and isinstance(args[0], Node2dCommandOptions) else Node2dCommandOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node2dCommandOptions):
+            options = args[0]
+        elif len(args) == 3:
+            options = Node2dCommandOptions(kind=args[0], startTime=args[1], endTime=args[1], start=args[2], end=args[2])
+        elif len(args) == 5:
+            options = Node2dCommandOptions(kind=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif len(args) == 6:
+            options = Node2dCommandOptions(kind=args[0], easing=args[1], startTime=args[2], endTime=args[3], start=args[4], end=args[5])
+        elif len(args) == 6:
+            options = Node2dCommandOptions(kind=args[0], easing=args[1], startTime=args[2], endTime=args[3], start=args[4], end=args[5])
+        elif not args:
+            options = Node2dCommandOptions(**kwargs)
+        else:
+            raise TypeError("command: unsupported arguments")
         options.kind = normalize_command_kind(options.kind)
         options.start = normalize_command_value(options.start)
         options.end = normalize_command_value(options.end)
@@ -1045,8 +1008,12 @@ class Node2d(Object2dBase, ABC):
         Node2dAPI(self._configuration).move_y(Node2dScalarCommandRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload
-    def orientation(self) -> None:
+    def orientation(self, time: float, orientation: Vector4) -> None:
         """Append a quaternion orientation command to the 2d node.
+
+        Args:
+            time: The command start time in milliseconds.
+            orientation: The starting orientation quaternion.
 
         Returns:
             Append a quaternion orientation command to the 2d node.
@@ -1054,24 +1021,14 @@ class Node2d(Object2dBase, ABC):
         ...
 
     @overload
-    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]]) -> None:
+    def orientation(self, startTime: float, endTime: float, startOrientation: Vector4, endOrientation: Vector4) -> None:
         """Append a quaternion orientation command to the 2d node.
 
         Args:
-            easing: The easing function.
-
-        Returns:
-            Append a quaternion orientation command to the 2d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float]) -> None:
-        """Append a quaternion orientation command to the 2d node.
-
-        Args:
-            easing: The easing function.
             startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            startOrientation: The starting orientation quaternion.
+            endOrientation: The ending orientation quaternion.
 
         Returns:
             Append a quaternion orientation command to the 2d node.
@@ -1079,13 +1036,15 @@ class Node2d(Object2dBase, ABC):
         ...
 
     @overload
-    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float]) -> None:
+    def orientation(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startOrientation: Vector4, endOrientation: Vector4) -> None:
         """Append a quaternion orientation command to the 2d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
+            startOrientation: The starting orientation quaternion.
+            endOrientation: The ending orientation quaternion.
 
         Returns:
             Append a quaternion orientation command to the 2d node.
@@ -1093,47 +1052,15 @@ class Node2d(Object2dBase, ABC):
         ...
 
     @overload
-    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector4]) -> None:
+    def orientation(self, easing: Union[OsbEasing, CubicBezierEasing, Easing], startTime: float, endTime: float, startOrientation: Vector4, endOrientation: Vector4, *, lockedAxes: Optional[List[ChannelAxis]] = None) -> None:
         """Append a quaternion orientation command to the 2d node.
 
         Args:
             easing: The easing function.
             startTime: The command start time in milliseconds.
             endTime: The command end time in milliseconds.
-            start: The starting orientation quaternion.
-
-        Returns:
-            Append a quaternion orientation command to the 2d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector4], end: Optional[Vector4]) -> None:
-        """Append a quaternion orientation command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting orientation quaternion.
-            end: The ending orientation quaternion.
-
-        Returns:
-            Append a quaternion orientation command to the 2d node.
-        """
-        ...
-
-    @overload
-    def orientation(self, easing: Optional[Union[OsbEasing, CubicBezierEasing, Easing]], startTime: Optional[float], endTime: Optional[float], start: Optional[Vector4], end: Optional[Vector4], lockedAxes: Optional[List[ChannelAxis]]) -> None:
-        """Append a quaternion orientation command to the 2d node.
-
-        Args:
-            easing: The easing function.
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            start: The starting orientation quaternion.
-            end: The ending orientation quaternion.
-            lockedAxes: The axes locked during quaternion interpolation.
+            startOrientation: The starting orientation quaternion.
+            endOrientation: The ending orientation quaternion.
 
         Returns:
             Append a quaternion orientation command to the 2d node.
@@ -1158,7 +1085,20 @@ class Node2d(Object2dBase, ABC):
         Returns:
             Append a quaternion orientation command to the 2d node.
         """
-        options = args[0] if args and isinstance(args[0], Node2dOrientationOptions) else Node2dOrientationOptions(*args, **kwargs)
+        if len(args) == 1 and isinstance(args[0], Node2dOrientationOptions):
+            options = args[0]
+        elif len(args) == 2:
+            options = Node2dOrientationOptions(startTime=args[0], endTime=args[0], start=args[1], end=args[1])
+        elif len(args) == 4:
+            options = Node2dOrientationOptions(startTime=args[0], endTime=args[1], start=args[2], end=args[3])
+        elif len(args) == 5:
+            options = Node2dOrientationOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif len(args) == 5:
+            options = Node2dOrientationOptions(easing=args[0], startTime=args[1], endTime=args[2], start=args[3], end=args[4])
+        elif not args:
+            options = Node2dOrientationOptions(**kwargs)
+        else:
+            raise TypeError("orientation: unsupported arguments")
         Node2dAPI(self._configuration).orientation(Node2dOrientationRequest(**to_kwargs(options), object=self._bind_value(Object2d, self._value)))
 
     @overload

@@ -180,10 +180,10 @@ public abstract class Group : IDisposable
     /// Append a transform command to the group that applies vector math to all descendant sprites.
     /// </summary>
     /// <param name="kind">The command kind.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    public GroupRuntime Command(Model.CommandRequestKind kind, double startTime, double endTime) =>
-        this.Command(new GroupCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime });
+    /// <param name="time">The command start time in milliseconds.</param>
+    /// <param name="value">The typed start value (scalar, point, color or parameter).</param>
+    public GroupRuntime Command(Model.CommandRequestKind kind, double time, Model.CommandValue value) =>
+        this.Command(new GroupCommandOptions { Kind = kind, StartTime = time, EndTime = time, Start = value, End = value });
 
     /// <summary>
     /// Append a transform command to the group that applies vector math to all descendant sprites.
@@ -191,45 +191,43 @@ public abstract class Group : IDisposable
     /// <param name="kind">The command kind.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
     /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="easing">The easing function or custom cubic-bezier curve.</param>
-    public GroupRuntime Command(Model.CommandRequestKind kind, double startTime, double endTime, Model.EasingValue easing) =>
-        this.Command(new GroupCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime, Easing = easing });
+    /// <param name="startValue">The typed start value (scalar, point, color or parameter).</param>
+    /// <param name="endValue">The typed end value (scalar, point, color or parameter).</param>
+    public GroupRuntime Command(Model.CommandRequestKind kind, double startTime, double endTime, Model.CommandValue startValue, Model.CommandValue endValue) =>
+        this.Command(new GroupCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime, Start = startValue, End = endValue });
 
     /// <summary>
     /// Append a transform command to the group that applies vector math to all descendant sprites.
     /// </summary>
     /// <param name="kind">The command kind.</param>
+    /// <param name="easing">The easing function or custom cubic-bezier curve.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
     /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="easing">The easing function or custom cubic-bezier curve.</param>
-    /// <param name="start">The typed start value (scalar, point, color or parameter).</param>
-    public GroupRuntime Command(Model.CommandRequestKind kind, double startTime, double endTime, Model.EasingValue easing, Model.CommandValue start) =>
-        this.Command(new GroupCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime, Easing = easing, Start = start });
+    /// <param name="startValue">The typed start value (scalar, point, color or parameter).</param>
+    /// <param name="endValue">The typed end value (scalar, point, color or parameter).</param>
+    public GroupRuntime Command(Model.CommandRequestKind kind, Model.EasingValue easing, double startTime, double endTime, Model.CommandValue startValue, Model.CommandValue endValue) =>
+        this.Command(new GroupCommandOptions { Kind = kind, Easing = easing, StartTime = startTime, EndTime = endTime, Start = startValue, End = endValue });
 
     /// <summary>
     /// Append a transform command to the group that applies vector math to all descendant sprites.
     /// </summary>
     /// <param name="kind">The command kind.</param>
+    /// <param name="easing">The easing function or custom cubic-bezier curve.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
     /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="easing">The easing function or custom cubic-bezier curve.</param>
-    /// <param name="start">The typed start value (scalar, point, color or parameter).</param>
-    /// <param name="end">The typed end value (scalar, point, color or parameter).</param>
-    public GroupRuntime Command(Model.CommandRequestKind kind, double startTime, double endTime, Model.EasingValue easing, Model.CommandValue start, Model.CommandValue end) =>
-        this.Command(new GroupCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime, Easing = easing, Start = start, End = end });
-
-    /// <summary>
-    /// Append a transform command to the group that applies vector math to all descendant sprites.
-    /// </summary>
-    /// <param name="kind">The command kind.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="easing">The easing function or custom cubic-bezier curve.</param>
-    /// <param name="start">The typed start value (scalar, point, color or parameter).</param>
-    /// <param name="end">The typed end value (scalar, point, color or parameter).</param>
-    /// <param name="parameter">The parameter kind for a `parameter` command.</param>
-    public GroupRuntime Command(Model.CommandRequestKind kind, double startTime, double endTime, Model.EasingValue easing, Model.CommandValue start, Model.CommandValue end, Model.ParameterType? parameter) =>
-        this.Command(new GroupCommandOptions { Kind = kind, StartTime = startTime, EndTime = endTime, Easing = easing, Start = start, End = end, Parameter = parameter });
+    /// <param name="startValue">The typed start value (scalar, point, color or parameter).</param>
+    /// <param name="endValue">The typed end value (scalar, point, color or parameter).</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    public GroupRuntime Command(Model.CommandRequestKind kind, Model.EasingValue easing, double startTime, double endTime, Model.CommandValue startValue, Model.CommandValue endValue, GroupCommandOptions options)
+    {
+        options.Kind = kind;
+        options.Easing = easing;
+        options.StartTime = startTime;
+        options.EndTime = endTime;
+        options.Start = startValue;
+        options.End = endValue;
+        return this.Command(options);
+    }
 
     /// <summary>
     /// Append a transform command to the group that applies vector math to all descendant sprites.
@@ -384,53 +382,53 @@ public abstract class Group : IDisposable
     }
 
     /// <summary>
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text) =>
         this.CreateText(new LayerTextCreateOptions { Text = text });
 
     /// <summary>
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position) =>
         this.CreateText(new LayerTextCreateOptions { Text = text, Position = position });
 
     /// <summary>
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
     /// <param name="unit">How the text is split into sprites.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position, Model.TextUnit? unit) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit) =>
         this.CreateText(new LayerTextCreateOptions { Text = text, Position = position, Unit = unit });
 
     /// <summary>
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
     /// <param name="unit">How the text is split into sprites.</param>
     /// <param name="style">The style.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style) =>
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style) =>
         this.CreateText(new LayerTextCreateOptions { Text = text, Position = position, Unit = unit, Style = style });
 
     /// <summary>
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="text">The text.</param>
     /// <param name="position">The group position in storyboard pixels.</param>
     /// <param name="unit">How the text is split into sprites.</param>
     /// <param name="style">The style.</param>
     /// <param name="options">The remaining options; the positional values above take precedence.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style, LayerTextCreateOptions options)
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style, LayerTextCreateOptions options)
     {
         options.Text = text;
         options.Position = position;
@@ -440,11 +438,15 @@ public abstract class Group : IDisposable
     }
 
     /// <summary>
-    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    /// Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
     /// </summary>
     /// <param name="options">A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.</param>
-    /// <returns>The text group, its unit sprites and the layout</returns>
-    public Model.TextGroup CreateText(LayerTextCreateOptions options) => api.CreateText(new Model.LayerTextCreateRequest(anchor: options.Anchor, directory: options.Directory, layer: this.handle, position: options.Position, style: options.Style, text: options.Text, unit: options.Unit));
+    /// <returns>The group holding the text's unit sprites, in reading order</returns>
+    public GroupRuntime CreateText(LayerTextCreateOptions options)
+    {
+        var handle = api.CreateText(new Model.LayerTextCreateRequest(anchor: options.Anchor, directory: options.Directory, layer: this.handle, position: options.Position, style: options.Style, text: options.Text, unit: options.Unit));
+        return CreateGroupClient(handle.Layer);
+    }
 
     /// <summary>
     /// Discard the group and its contents from the storyboard, returning the top-level layer count.

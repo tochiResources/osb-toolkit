@@ -5,6 +5,7 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using Node3dRuntime = global::tochiRes.osbTK.Client.Runtime.Node3d;
 using Object3dRuntime = global::tochiRes.osbTK.Client.Runtime.Object3d;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
@@ -97,33 +98,33 @@ public abstract class Object3d : IDisposable
     public Model.Object3dState StateAt(Object3dStateOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).StateAt(new Model.Object3dStateRequest(node: BindModel<Model.Node3d>(this.RawValue), time: options.Time));
 
     /// <summary>
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="child">The child node, storyboard sprite or storyboard layer/group to append.</param>
-    /// <returns>Append a child object to a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Append a child object to a 3D parent object and return the updated object.</returns>
     public Object3dRuntime AddChild(Model.Node3dChild child) =>
         this.AddChild(new Object3dAddChildOptions { Child = child });
 
     /// <summary>
-    /// Append a child object to a 2D (3D) parent object and return the updated object.
+    /// Append a child object to a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="options">Append a child to a 3D object.</param>
-    /// <returns>Append a child object to a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Append a child object to a 3D parent object and return the updated object.</returns>
     public Object3dRuntime AddChild(Object3dAddChildOptions options) => (Object3dRuntime)CreateValueClient("Object3d", (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AddChild(new Model.Object3dAddChildRequest(child: options.Child, varObject: BindModel<Model.Object3d>(this.RawValue))));
 
     /// <summary>
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="children">The child nodes, storyboard sprites and storyboard layers/groups to append.</param>
-    /// <returns>Append several children to a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Append several children to a 3D parent object and return the updated object.</returns>
     public Object3dRuntime AddChildren(List<Model.Node3dChild> children) =>
         this.AddChildren(new Object3dAddChildrenOptions { Children = children });
 
     /// <summary>
-    /// Append several children to a 2D (3D) parent object and return the updated object.
+    /// Append several children to a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="options">Append several children to a 3D object.</param>
-    /// <returns>Append several children to a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Append several children to a 3D parent object and return the updated object.</returns>
     public Object3dRuntime AddChildren(Object3dAddChildrenOptions options) => (Object3dRuntime)CreateValueClient("Object3d", (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).AddChildren(new Model.Object3dAddChildrenRequest(children: options.Children, varObject: BindModel<Model.Object3d>(this.RawValue))));
 
     /// <summary>
@@ -338,6 +339,21 @@ public abstract class Object3d : IDisposable
     }
 
     /// <summary>
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    /// </summary>
+    /// <param name="index">The zero-based child index.</param>
+    /// <returns>Return the child at an index of a 3D parent object, such as one unit of a text.</returns>
+    public Node3dRuntime GetChild(int index) =>
+        this.GetChild(new Object3dGetChildOptions { Index = index });
+
+    /// <summary>
+    /// Return the child at an index of a 3D parent object, such as one unit of a text.
+    /// </summary>
+    /// <param name="options">Look up a child of a 3D object by index.</param>
+    /// <returns>Return the child at an index of a 3D parent object, such as one unit of a text.</returns>
+    public Node3dRuntime GetChild(Object3dGetChildOptions options) => (Node3dRuntime)CreateValueClient("Node3d", (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).GetChild(new Model.Object3dGetChildRequest(index: options.Index, varObject: BindModel<Model.Object3d>(this.RawValue))));
+
+    /// <summary>
     /// Return the 2D (3D) object's identity, hierarchy and configuration information.
     /// </summary>
     /// <returns>Return the 2D (3D) object's identity, hierarchy and configuration information.</returns>
@@ -468,33 +484,33 @@ public abstract class Object3d : IDisposable
     public double PositionZAt(Object3dTimeOptions options) => (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).PositionZAt(new Model.Object3dTimeRequest(varObject: BindModel<Model.Object3d>(this.RawValue), time: options.Time)).Value;
 
     /// <summary>
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="index">The zero-based child index.</param>
-    /// <returns>Remove a child by index from a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Remove a child by index from a 3D parent object and return the updated object.</returns>
     public Object3dRuntime RemoveChild(int index) =>
         this.RemoveChild(new Object3dRemoveChildOptions { Index = index });
 
     /// <summary>
-    /// Remove a child by index from a 2D (3D) parent object and return the updated object.
+    /// Remove a child by index from a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="options">Remove a child from a 3D object by index.</param>
-    /// <returns>Remove a child by index from a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Remove a child by index from a 3D parent object and return the updated object.</returns>
     public Object3dRuntime RemoveChild(Object3dRemoveChildOptions options) => (Object3dRuntime)CreateValueClient("Object3d", (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RemoveChild(new Model.Object3dRemoveChildRequest(index: options.Index, varObject: BindModel<Model.Object3d>(this.RawValue))));
 
     /// <summary>
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="indexes">The zero-based child indexes.</param>
-    /// <returns>Remove several children by index from a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Remove several children by index from a 3D parent object and return the updated object.</returns>
     public Object3dRuntime RemoveChildren(List<int> indexes) =>
         this.RemoveChildren(new Object3dRemoveChildrenOptions { Indexes = indexes });
 
     /// <summary>
-    /// Remove several children by index from a 2D (3D) parent object and return the updated object.
+    /// Remove several children by index from a 3D parent object and return the updated object.
     /// </summary>
     /// <param name="options">Remove several children from a 3D object by index.</param>
-    /// <returns>Remove several children by index from a 2D (3D) parent object and return the updated object.</returns>
+    /// <returns>Remove several children by index from a 3D parent object and return the updated object.</returns>
     public Object3dRuntime RemoveChildren(Object3dRemoveChildrenOptions options) => (Object3dRuntime)CreateValueClient("Object3d", (new Object3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).RemoveChildren(new Model.Object3dRemoveChildrenRequest(indexes: options.Indexes, varObject: BindModel<Model.Object3d>(this.RawValue))));
 
     /// <summary>

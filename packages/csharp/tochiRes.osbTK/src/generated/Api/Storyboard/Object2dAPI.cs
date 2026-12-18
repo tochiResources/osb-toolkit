@@ -250,6 +250,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dFadeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <returns>Node2d</returns>
+        Node2d GetChild(Object2dGetChildRequest object2dGetChildRequest);
+
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        /// <summary>
         /// Return the 2D object&#39;s identity, hierarchy and configuration information.
         /// </summary>
         /// <remarks>
@@ -980,6 +1000,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="object2dFadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> GetChildAsync(Object2dGetChildRequest object2dGetChildRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <remarks>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
         /// <summary>
         /// Return the 2D object&#39;s identity, hierarchy and configuration information.
         /// </summary>
@@ -3002,6 +3044,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("Fade", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text. Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <returns>Node2d</returns>
+        public Node2d GetChild(Object2dGetChildRequest object2dGetChildRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _GetChildWithHttpInfo(object2dGetChildRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text. Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _GetChildWithHttpInfo(Object2dGetChildRequest object2dGetChildRequest)
+        {
+            // verify the required parameter 'object2dGetChildRequest' is set
+            if (object2dGetChildRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dGetChildRequest' when calling Object2dAPI->GetChild");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dGetChildRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node2d>("/runtime/Object2d.getChild", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetChild", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text. Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> GetChildAsync(Object2dGetChildRequest object2dGetChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _GetChildWithHttpInfoAsync(object2dGetChildRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Return the child at an index of a 2D parent object, such as one unit of a text. Return the child at an index of a 2D parent object, such as one unit of a text.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object2dGetChildRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _GetChildWithHttpInfoAsync(Object2dGetChildRequest object2dGetChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object2dGetChildRequest' is set
+            if (object2dGetChildRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object2dGetChildRequest' when calling Object2dAPI->GetChild");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object2dGetChildRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/runtime/Object2d.getChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetChild", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

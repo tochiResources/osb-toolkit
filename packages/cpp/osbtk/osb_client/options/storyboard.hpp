@@ -458,6 +458,24 @@ struct Layer2dSpriteCreateOptions {
     std::string texture_path = "";
 };
 
+/// Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.
+struct Layer2dTextCreateOptions {
+    /// The point of the text placed at `position`.
+    std::optional<sdk::OsbOrigin> anchor;
+    /// The mapset-relative directory the unit images are written to.
+    std::optional<std::string> directory;
+    /// An optional node name.
+    std::optional<std::string> name;
+    /// Where the text's anchor is placed.
+    std::optional<sdk::Vector2> position;
+    /// The text style.
+    std::optional<TextStyle> style;
+    /// The text to render.
+    std::string text = "";
+    /// Which units become separate sprites.
+    std::optional<std::string> unit;
+};
+
 /// Create a 2D triangle on a layer.
 struct Layer2dTriangleCreateOptions {
     /// The texture size used for scale conversion.
@@ -540,6 +558,24 @@ struct Layer3dSpriteCreateOptions {
     std::optional<int> origin;
     /// The sprite texture path.
     std::string texture_path = "";
+};
+
+/// Create a text on a 3D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order, laid out on the node's XY plane.
+struct Layer3dTextCreateOptions {
+    /// The point of the text placed at `position`.
+    std::optional<sdk::OsbOrigin> anchor;
+    /// The mapset-relative directory the unit images are written to.
+    std::optional<std::string> directory;
+    /// An optional node name.
+    std::optional<std::string> name;
+    /// Where the text's anchor is placed.
+    std::optional<sdk::Vector3> position;
+    /// The text style.
+    std::optional<TextStyle> style;
+    /// The text to render.
+    std::string text = "";
+    /// Which units become separate sprites.
+    std::optional<std::string> unit;
 };
 
 /// Create a 3D triangle on a layer.
@@ -1174,6 +1210,12 @@ struct Object2dFadeOptions {
     double start_time = 0.0;
 };
 
+/// Look up a child of a 2D object by index.
+struct Object2dGetChildOptions {
+    /// The zero-based child index.
+    int index = 0;
+};
+
 /// Remove a child from a 2D object by index.
 struct Object2dRemoveChildOptions {
     /// The zero-based child index.
@@ -1284,6 +1326,12 @@ struct Object3dFadeOptions {
     std::optional<double> start;
     /// The command start time in milliseconds.
     double start_time = 0.0;
+};
+
+/// Look up a child of a 3D object by index.
+struct Object3dGetChildOptions {
+    /// The zero-based child index.
+    int index = 0;
 };
 
 /// Remove a child from a 3D object by index.

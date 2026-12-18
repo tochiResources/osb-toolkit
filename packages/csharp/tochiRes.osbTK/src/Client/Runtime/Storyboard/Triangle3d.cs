@@ -71,6 +71,8 @@ public class Triangle3d : Triangle3dBase, IDisposable
     {
         switch (tag)
         {
+            case "Node3d":
+                return global::tochiRes.osbTK.Client.Runtime.Node3d.CreateClient(ClientConfiguration, value);
             case "Object3d":
                 return global::tochiRes.osbTK.Client.Runtime.Object3d.CreateClient(ClientConfiguration, value);
             case "Triangle3d":

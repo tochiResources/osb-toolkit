@@ -24,6 +24,11 @@ import {
     ColorResultToJSON,
 } from '../../models/api/color/ColorResult';
 import {
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../../models/storyboard/Node2d';
+import {
     type Object2d,
     Object2dFromJSON,
     Object2dToJSON,
@@ -58,6 +63,11 @@ import {
     Object2dFadeRequestFromJSON,
     Object2dFadeRequestToJSON,
 } from '../../models/api/storyboard/Object2dFadeRequest';
+import {
+    type Object2dGetChildRequest,
+    Object2dGetChildRequestFromJSON,
+    Object2dGetChildRequestToJSON,
+} from '../../models/api/storyboard/Object2dGetChildRequest';
 import {
     type Object2dInfo,
     Object2dInfoFromJSON,
@@ -204,6 +214,13 @@ export interface ApiObject2dAPIFadeRequest {
      * 
      */
     object2dFadeRequest: Object2dFadeRequest;
+}
+
+export interface ApiObject2dAPIGetChildRequest {
+    /**
+     * 
+     */
+    object2dGetChildRequest: Object2dGetChildRequest;
 }
 
 export interface ApiObject2dAPIInfoRequest {
@@ -915,6 +932,55 @@ export class Object2dAPI extends runtime.BaseAPI {
      */
     async fade(object2dFadeRequest: Object2dFadeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._fadeRaw({ object2dFadeRequest: object2dFadeRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getChild without sending the request
+     */
+    protected async _getChildRequestOpts(requestParameters: ApiObject2dAPIGetChildRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object2dGetChildRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object2dGetChildRequest',
+                'Required parameter "object2dGetChildRequest" was null or undefined when calling getChild().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object2d.getChild`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object2dGetChildRequestToJSON(requestParameters['object2dGetChildRequest']),
+        };
+    }
+
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    protected async _getChildRaw(requestParameters: ApiObject2dAPIGetChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
+        const requestOptions = await this._getChildRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     * Return the child at an index of a 2D parent object, such as one unit of a text.
+     */
+    async getChild(object2dGetChildRequest: Object2dGetChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
+        const response = await this._getChildRaw({ object2dGetChildRequest: object2dGetChildRequest }, initOverrides);
         return await response.value();
     }
 

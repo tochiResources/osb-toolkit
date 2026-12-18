@@ -1253,14 +1253,14 @@ func (r GroupAPICreateTextRequest) LayerTextCreateRequest(layerTextCreateRequest
 	return r
 }
 
-func (r GroupAPICreateTextRequest) Execute() (*TextGroup, *http.Response, error) {
+func (r GroupAPICreateTextRequest) Execute() (*LayerHandle, *http.Response, error) {
 	return r.ApiService.createTextExecute(r)
 }
 
 /*
-CreateText Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+CreateText Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
-Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GroupAPICreateTextRequest
@@ -1274,13 +1274,13 @@ func (a *GroupService) CreateText(ctx context.Context) GroupAPICreateTextRequest
 
 // Execute executes the request
 //
-//	@return TextGroup
-func (a *GroupService) createTextExecute(r GroupAPICreateTextRequest) (*TextGroup, *http.Response, error) {
+//	@return LayerHandle
+func (a *GroupService) createTextExecute(r GroupAPICreateTextRequest) (*LayerHandle, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TextGroup
+		localVarReturnValue *LayerHandle
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GroupService.CreateText")

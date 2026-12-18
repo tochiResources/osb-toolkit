@@ -32,7 +32,9 @@ import moe.tochi.osbtk.model.Layer3dLineExCreateRequest;
 import moe.tochi.osbtk.model.Layer3dMeshCreateRequest;
 import moe.tochi.osbtk.model.Layer3dObjectRequest;
 import moe.tochi.osbtk.model.Layer3dSpriteCreateRequest;
+import moe.tochi.osbtk.model.Layer3dTextCreateRequest;
 import moe.tochi.osbtk.model.Layer3dTriangleCreateRequest;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Object3d;
 
 import java.lang.reflect.Type;
@@ -710,6 +712,133 @@ public class Layer3dAPI {
 
         okhttp3.Call localVarCall = createSpriteValidateBeforeCall(layer3dSpriteCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<Object3d>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createText
+     * @param layer3dTextCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTextCall(@javax.annotation.Nonnull Layer3dTextCreateRequest layer3dTextCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = layer3dTextCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer3d.createText";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createTextValidateBeforeCall(@javax.annotation.Nonnull Layer3dTextCreateRequest layer3dTextCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'layer3dTextCreateRequest' is set
+        if (layer3dTextCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'layer3dTextCreateRequest' when calling createText(Async)");
+        }
+
+        return createTextCall(layer3dTextCreateRequest, _callback);
+
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * @param layer3dTextCreateRequest  (required)
+     * @return Node3d
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3d createText(@javax.annotation.Nonnull Layer3dTextCreateRequest layer3dTextCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createTextWithHttpInfo(layer3dTextCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * @param layer3dTextCreateRequest  (required)
+     * @return ApiResponse&lt;Node3d&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3d> _createTextWithHttpInfo(@javax.annotation.Nonnull Layer3dTextCreateRequest layer3dTextCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createTextValidateBeforeCall(layer3dTextCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. (asynchronously)
+     * Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units.
+     * @param layer3dTextCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> Create a text on the layer: a 3D node at &#x60;position&#x60; holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (&#x60;getChild(index)&#x60;), so node commands animate the whole text and child commands single units. </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createTextAsync(@javax.annotation.Nonnull Layer3dTextCreateRequest layer3dTextCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createTextValidateBeforeCall(layer3dTextCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

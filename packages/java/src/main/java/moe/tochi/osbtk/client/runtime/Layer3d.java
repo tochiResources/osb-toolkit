@@ -108,6 +108,9 @@ public class Layer3d extends moe.tochi.osbtk.client.base.runtime.Layer3d impleme
         if ("Mesh3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Mesh3d.createClient(clientConfiguration, value);
         }
+        if ("Node3d".equals(tag)) {
+            return moe.tochi.osbtk.client.runtime.Node3d.createClient(clientConfiguration, value);
+        }
         if ("Sprite3d".equals(tag)) {
             return moe.tochi.osbtk.client.runtime.Sprite3d.createClient(clientConfiguration, value);
         }

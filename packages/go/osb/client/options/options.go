@@ -2942,6 +2942,30 @@ func NewLayer2dSpriteCreateOptions(texturePath string) Layer2dSpriteCreateOption
 	return Layer2dSpriteCreateOptions{TexturePath: texturePath}
 }
 
+// Create a text on a 2D layer: a parent node at `position` holding one centred
+// sprite child per letter, word, sentence, line or paragraph, in reading order.
+type Layer2dTextCreateOptions struct {
+	// The point of the text placed at `position`.
+	Anchor *osb.OsbOrigin
+	// The mapset-relative directory the unit images are written to.
+	Directory *string
+	// An optional node name.
+	Name *string
+	// Where the text's anchor is placed.
+	Position *osb.Vector2
+	// The text style.
+	Style *osb.TextStyle
+	// The text to render.
+	Text string
+	// Which units become separate sprites.
+	Unit *osb.TextUnit
+}
+
+// NewLayer2dTextCreateOptions creates Layer2dTextCreateOptions with its required fields populated.
+func NewLayer2dTextCreateOptions(text string) Layer2dTextCreateOptions {
+	return Layer2dTextCreateOptions{Text: text}
+}
+
 // Create a 2D triangle on a layer.
 type Layer2dTriangleCreateOptions struct {
 	// The texture size used for scale conversion.
@@ -3044,6 +3068,31 @@ type Layer3dSpriteCreateOptions struct {
 // NewLayer3dSpriteCreateOptions creates Layer3dSpriteCreateOptions with its required fields populated.
 func NewLayer3dSpriteCreateOptions(texturePath string) Layer3dSpriteCreateOptions {
 	return Layer3dSpriteCreateOptions{TexturePath: texturePath}
+}
+
+// Create a text on a 3D layer: a parent node at `position` holding one centred
+// sprite child per letter, word, sentence, line or paragraph, in reading order,
+// laid out on the node's XY plane.
+type Layer3dTextCreateOptions struct {
+	// The point of the text placed at `position`.
+	Anchor *osb.OsbOrigin
+	// The mapset-relative directory the unit images are written to.
+	Directory *string
+	// An optional node name.
+	Name *string
+	// Where the text's anchor is placed.
+	Position *osb.Vector3
+	// The text style.
+	Style *osb.TextStyle
+	// The text to render.
+	Text string
+	// Which units become separate sprites.
+	Unit *osb.TextUnit
+}
+
+// NewLayer3dTextCreateOptions creates Layer3dTextCreateOptions with its required fields populated.
+func NewLayer3dTextCreateOptions(text string) Layer3dTextCreateOptions {
+	return Layer3dTextCreateOptions{Text: text}
 }
 
 // Create a 3D triangle on a layer.
@@ -4556,6 +4605,17 @@ func NewObject2dFadeOptions(startTime float64) Object2dFadeOptions {
 	return Object2dFadeOptions{StartTime: startTime, EndTime: &startTime}
 }
 
+// Look up a child of a 2D object by index.
+type Object2dGetChildOptions struct {
+	// The zero-based child index.
+	Index int32
+}
+
+// NewObject2dGetChildOptions creates Object2dGetChildOptions with its required fields populated.
+func NewObject2dGetChildOptions(index int32) Object2dGetChildOptions {
+	return Object2dGetChildOptions{Index: index}
+}
+
 // Remove a child from a 2D object by index.
 type Object2dRemoveChildOptions struct {
 	// The zero-based child index.
@@ -4713,6 +4773,17 @@ type Object3dFadeOptions struct {
 // NewObject3dFadeOptions creates Object3dFadeOptions with its required fields populated.
 func NewObject3dFadeOptions(startTime float64) Object3dFadeOptions {
 	return Object3dFadeOptions{StartTime: startTime, EndTime: &startTime}
+}
+
+// Look up a child of a 3D object by index.
+type Object3dGetChildOptions struct {
+	// The zero-based child index.
+	Index int32
+}
+
+// NewObject3dGetChildOptions creates Object3dGetChildOptions with its required fields populated.
+func NewObject3dGetChildOptions(index int32) Object3dGetChildOptions {
+	return Object3dGetChildOptions{Index: index}
 }
 
 // Remove a child from a 3D object by index.

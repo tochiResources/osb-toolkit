@@ -8,6 +8,7 @@ import { Sprite2dAPI } from '../../../api/storyboard/Sprite2dAPI';
 import { Sprite2d as Sprite2dBase } from '../../base/runtime/storyboard/Sprite2d';
 import type { GeneratorOptions } from '../../options';
 import type { Object2d as Object2dModel } from '../../../models/storyboard/Object2d';
+import { Node2dImpl } from './Node2d';
 import { Object2dImpl } from './Object2d';
 
 /**
@@ -50,6 +51,8 @@ export class Sprite2d extends Sprite2dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             case 'Sprite2d':

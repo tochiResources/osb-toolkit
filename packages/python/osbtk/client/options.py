@@ -2252,6 +2252,25 @@ class Layer2dSpriteCreateOptions:
     loopType: Optional[OsbLoopType] = None
 
 @dataclass
+class Layer2dTextCreateOptions:
+    """Create a text on a 2D layer: a parent node at `position` holding one centred
+sprite child per letter, word, sentence, line or paragraph, in reading order."""
+    # The text to render.
+    text: str
+    # Where the text's anchor is placed.
+    position: Optional[Vector2] = None
+    # Which units become separate sprites.
+    unit: Optional[TextUnit] = None
+    # The text style.
+    style: Optional[TextStyle] = None
+    # The point of the text placed at `position`.
+    anchor: Optional[OsbOrigin] = None
+    # The mapset-relative directory the unit images are written to.
+    directory: Optional[str] = None
+    # An optional node name.
+    name: Optional[str] = None
+
+@dataclass
 class Layer2dTriangleCreateOptions:
     """Create a 2D triangle on a layer."""
     # The triangle texture path.
@@ -2334,6 +2353,26 @@ class Layer3dSpriteCreateOptions:
     frames: Optional[int] = None
     # Optional animation loop mode.
     loopType: Optional[OsbLoopType] = None
+
+@dataclass
+class Layer3dTextCreateOptions:
+    """Create a text on a 3D layer: a parent node at `position` holding one centred
+sprite child per letter, word, sentence, line or paragraph, in reading order,
+laid out on the node's XY plane."""
+    # The text to render.
+    text: str
+    # Where the text's anchor is placed.
+    position: Optional[Vector3] = None
+    # Which units become separate sprites.
+    unit: Optional[TextUnit] = None
+    # The text style.
+    style: Optional[TextStyle] = None
+    # The point of the text placed at `position`.
+    anchor: Optional[OsbOrigin] = None
+    # The mapset-relative directory the unit images are written to.
+    directory: Optional[str] = None
+    # An optional node name.
+    name: Optional[str] = None
 
 @dataclass
 class Layer3dTriangleCreateOptions:
@@ -3466,6 +3505,12 @@ class Object2dFadeOptions:
     opacity: Optional[float] = None
 
 @dataclass
+class Object2dGetChildOptions:
+    """Look up a child of a 2D object by index."""
+    # The zero-based child index.
+    index: int
+
+@dataclass
 class Object2dRemoveChildOptions:
     """Remove a child from a 2D object by index."""
     # The zero-based child index.
@@ -3578,6 +3623,12 @@ class Object3dFadeOptions:
     end: Optional[float] = None
     # A constant opacity value.
     opacity: Optional[float] = None
+
+@dataclass
+class Object3dGetChildOptions:
+    """Look up a child of a 3D object by index."""
+    # The zero-based child index.
+    index: int
 
 @dataclass
 class Object3dRemoveChildOptions:

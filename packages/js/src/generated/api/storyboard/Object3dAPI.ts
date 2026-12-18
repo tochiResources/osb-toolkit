@@ -24,6 +24,11 @@ import {
     ColorResultToJSON,
 } from '../../models/api/color/ColorResult';
 import {
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../../models/storyboard/Node3d';
+import {
     type Object3d,
     Object3dFromJSON,
     Object3dToJSON,
@@ -58,6 +63,11 @@ import {
     Object3dFadeRequestFromJSON,
     Object3dFadeRequestToJSON,
 } from '../../models/api/storyboard/Object3dFadeRequest';
+import {
+    type Object3dGetChildRequest,
+    Object3dGetChildRequestFromJSON,
+    Object3dGetChildRequestToJSON,
+} from '../../models/api/storyboard/Object3dGetChildRequest';
 import {
     type Object3dInfo,
     Object3dInfoFromJSON,
@@ -211,6 +221,13 @@ export interface ApiObject3dAPIFadeRequest {
      * 
      */
     object3dFadeRequest: Object3dFadeRequest;
+}
+
+export interface ApiObject3dAPIGetChildRequest {
+    /**
+     * 
+     */
+    object3dGetChildRequest: Object3dGetChildRequest;
 }
 
 export interface ApiObject3dAPIInfoRequest {
@@ -437,8 +454,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      */
     protected async _addChildRaw(requestParameters: ApiObject3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -448,8 +465,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append a child object to a 2D (3D) parent object and return the updated object.
-     * Append a child object to a 2D (3D) parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
+     * Append a child object to a 3D parent object and return the updated object.
      */
     async addChild(object3dAddChildRequest: Object3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._addChildRaw({ object3dAddChildRequest: object3dAddChildRequest }, initOverrides);
@@ -486,8 +503,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      */
     protected async _addChildrenRaw(requestParameters: ApiObject3dAPIAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._addChildrenRequestOpts(requestParameters);
@@ -497,8 +514,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Append several children to a 2D (3D) parent object and return the updated object.
-     * Append several children to a 2D (3D) parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
+     * Append several children to a 3D parent object and return the updated object.
      */
     async addChildren(object3dAddChildrenRequest: Object3dAddChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._addChildrenRaw({ object3dAddChildrenRequest: object3dAddChildrenRequest }, initOverrides);
@@ -996,6 +1013,55 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getChild without sending the request
+     */
+    protected async _getChildRequestOpts(requestParameters: ApiObject3dAPIGetChildRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dGetChildRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dGetChildRequest',
+                'Required parameter "object3dGetChildRequest" was null or undefined when calling getChild().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Object3d.getChild`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dGetChildRequestToJSON(requestParameters['object3dGetChildRequest']),
+        };
+    }
+
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    protected async _getChildRaw(requestParameters: ApiObject3dAPIGetChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
+        const requestOptions = await this._getChildRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
+    }
+
+    /**
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     * Return the child at an index of a 3D parent object, such as one unit of a text.
+     */
+    async getChild(object3dGetChildRequest: Object3dGetChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
+        const response = await this._getChildRaw({ object3dGetChildRequest: object3dGetChildRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for info without sending the request
      */
     protected async _infoRequestOpts(requestParameters: ApiObject3dAPIInfoRequest): Promise<runtime.RequestOpts> {
@@ -1417,8 +1483,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      */
     protected async _removeChildRaw(requestParameters: ApiObject3dAPIRemoveChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._removeChildRequestOpts(requestParameters);
@@ -1428,8 +1494,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
-     * Remove a child by index from a 2D (3D) parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
+     * Remove a child by index from a 3D parent object and return the updated object.
      */
     async removeChild(object3dRemoveChildRequest: Object3dRemoveChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._removeChildRaw({ object3dRemoveChildRequest: object3dRemoveChildRequest }, initOverrides);
@@ -1466,8 +1532,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      */
     protected async _removeChildrenRaw(requestParameters: ApiObject3dAPIRemoveChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3d>> {
         const requestOptions = await this._removeChildrenRequestOpts(requestParameters);
@@ -1477,8 +1543,8 @@ export class Object3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
-     * Remove several children by index from a 2D (3D) parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
+     * Remove several children by index from a 3D parent object and return the updated object.
      */
     async removeChildren(object3dRemoveChildrenRequest: Object3dRemoveChildrenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3d> {
         const response = await this._removeChildrenRaw({ object3dRemoveChildrenRequest: object3dRemoveChildrenRequest }, initOverrides);

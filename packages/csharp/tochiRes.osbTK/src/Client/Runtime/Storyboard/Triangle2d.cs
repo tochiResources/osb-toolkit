@@ -71,6 +71,8 @@ public class Triangle2d : Triangle2dBase, IDisposable
     {
         switch (tag)
         {
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
             case "Triangle2d":

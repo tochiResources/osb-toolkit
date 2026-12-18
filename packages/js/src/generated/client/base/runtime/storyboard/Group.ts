@@ -18,7 +18,6 @@ import type { SpriteCommandsResult } from '../../../../models/api/storyboard/Spr
 import type { SpriteState } from '../../../../models/storyboard/SpriteState';
 import type { SpritesResult } from '../../../../models/api/storyboard/SpritesResult';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
-import type { TextGroup } from '../../../../models/text/TextGroup';
 import type { TextStyle } from '../../../../models/text/TextStyle';
 import type { TextUnit } from '../../../../models/text/TextUnit';
 import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
@@ -239,62 +238,51 @@ export abstract class Group implements Disposable {
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
      * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
+     * @param time The command start time in milliseconds.
+     * @param value The typed start value (scalar, point, color or parameter).
      *
      * @returns The transform command was appended to the group
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number): Promise<void>;
+    async command(kind: CommandRequestKind, time: number, value: CommandValue | null): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
      * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      *
      * @returns The transform command was appended to the group
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing): Promise<void>;
+    async command(kind: CommandRequestKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      *
      * @returns The transform command was appended to the group
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing, start: CommandValue | null): Promise<void>;
+    async command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
+     * @param options The remaining options (`parameter`).
      *
      * @returns The transform command was appended to the group
      */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing, start: CommandValue | null, end: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the group that applies vector math to all descendant sprites.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     * @param parameter The parameter kind for a `parameter` command.
-     *
-     * @returns The transform command was appended to the group
-     */
-    async command(kind: CommandRequestKind, startTime: number, endTime: number, easing: CommandEasing, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): Promise<void>;
+    async command(kind: CommandRequestKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<GroupCommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -315,15 +303,13 @@ export abstract class Group implements Disposable {
             args.length === 1 && isGroupCommandOptions(args[0])
             ? args[0]
             : args.length === 3
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2] } as GroupCommandOptions)
-            : args.length === 4
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3] } as GroupCommandOptions)
+            ? ({ kind: args[0], startTime: args[1], endTime: args[1], start: args[2], end: args[2] } as GroupCommandOptions)
             : args.length === 5
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4] } as GroupCommandOptions)
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as GroupCommandOptions)
             : args.length === 6
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5] } as GroupCommandOptions)
+            ? ({ kind: args[0], easing: args[1], startTime: args[2], endTime: args[3], start: args[4], end: args[5] } as GroupCommandOptions)
             : args.length === 7
-            ? ({ kind: args[0], startTime: args[1], endTime: args[2], easing: args[3], start: args[4], end: args[5], parameter: args[6] } as GroupCommandOptions)
+            ? ({ ...(args[6] as object | undefined), kind: args[0], easing: args[1], startTime: args[2], endTime: args[3], start: args[4], end: args[5] } as GroupCommandOptions)
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
@@ -610,45 +596,45 @@ export abstract class Group implements Disposable {
     }
 
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string): Promise<TextGroup>;
+    async createText(text: string): Promise<GroupRuntime>;
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2): Promise<TextGroup>;
+    async createText(text: string, position: Vector2): Promise<GroupRuntime>;
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      * @param unit How the text is split into sprites.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit): Promise<TextGroup>;
+    async createText(text: string, position: Vector2, unit: TextUnit): Promise<GroupRuntime>;
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
      * @param unit How the text is split into sprites.
      * @param style The style.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<TextGroup>;
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle): Promise<GroupRuntime>;
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param text The text.
      * @param position The group position in storyboard pixels.
@@ -656,25 +642,25 @@ export abstract class Group implements Disposable {
      * @param style The style.
      * @param options The remaining options (`anchor`, `directory`).
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<TextGroup>;
+    async createText(text: string, position: Vector2, unit: TextUnit, style: TextStyle, options?: Omit<LayerTextCreateOptions, 'text' | 'position' | 'unit' | 'style'>): Promise<GroupRuntime>;
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(options: LayerTextCreateOptions): Promise<TextGroup>;
+    async createText(options: LayerTextCreateOptions): Promise<GroupRuntime>;
     /**
-     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+     * Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
      *
      * @param options A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
      *
-     * @returns The text group, its unit sprites and the layout
+     * @returns The group holding the text's unit sprites, in reading order
      */
-    async createText(...args: unknown[]): Promise<TextGroup> {
+    async createText(...args: unknown[]): Promise<GroupRuntime> {
         const options: LayerTextCreateOptions =
             args.length === 1 && isLayerTextCreateOptions(args[0])
             ? args[0]
@@ -691,7 +677,8 @@ export abstract class Group implements Disposable {
             : (() => {
                   throw new TypeError(`createText: unsupported arguments`);
               })();
-        return this.api.createText({ layer: this.handle, ...options });
+        const handle = await this.api.createText({ layer: this.handle, ...options });
+        return this.createGroupClient(handle.layer ?? this.handle);
     }
 
     /**

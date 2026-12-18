@@ -198,6 +198,17 @@ inline void Object3dBase::fade(std::optional<sdk::EasingValue> easing, double st
     Object3dBase::fade(positional_options);
 }
 
+inline Node3d Object3dBase::get_child(const Object3dGetChildOptions& options) {
+    Json response = detail::call(*library_, "Object3d.getChild", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
+            return Node3d(response, *library_);
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Node3d Object3dBase::get_child(T&& value) {
+    Object3dGetChildOptions positional_options;
+    positional_options.index = std::forward<T>(value);
+    return Object3dBase::get_child(positional_options);
+}
+
 inline Json Object3dBase::info() {
     return detail::call(*library_, "Object3d.info", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", "{}"));
 }

@@ -10810,6 +10810,59 @@
         ],
         "description": "Create a 2D sprite or animation on a layer."
       },
+      "Layer2dTextCreateRequest": {
+        "description": "Create a text on a 2D layer: a parent node at `position` holding one centred\nsprite child per letter, word, sentence, line or paragraph, in reading order.",
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The point of the text placed at `position`.",
+            "x-osbtk-sdk-name": "Anchor"
+          },
+          "directory": {
+            "description": "The mapset-relative directory the unit images are written to.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Directory"
+          },
+          "layer": {
+            "$ref": "#/components/schemas/Layer2d",
+            "description": "The layer to create the text on.",
+            "x-osbtk-sdk-name": "Layer"
+          },
+          "name": {
+            "description": "An optional node name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Name"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "Where the text's anchor is placed.",
+            "x-osbtk-sdk-name": "Position"
+          },
+          "style": {
+            "$ref": "#/components/schemas/TextStyle",
+            "description": "The text style.",
+            "x-osbtk-sdk-name": "Style"
+          },
+          "text": {
+            "description": "The text to render.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Text"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/TextUnit",
+            "description": "Which units become separate sprites.",
+            "x-osbtk-sdk-name": "Unit"
+          }
+        },
+        "required": [
+          "layer",
+          "text"
+        ],
+        "type": "object"
+      },
       "Layer2dTriangleCreateRequest": {
         "allOf": [
           {
@@ -10970,6 +11023,59 @@
           }
         ],
         "description": "Create a 3D sprite or animation on a layer."
+      },
+      "Layer3dTextCreateRequest": {
+        "description": "Create a text on a 3D layer: a parent node at `position` holding one centred\nsprite child per letter, word, sentence, line or paragraph, in reading order,\nlaid out on the node's XY plane.",
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The point of the text placed at `position`.",
+            "x-osbtk-sdk-name": "Anchor"
+          },
+          "directory": {
+            "description": "The mapset-relative directory the unit images are written to.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Directory"
+          },
+          "layer": {
+            "$ref": "#/components/schemas/Layer3d",
+            "description": "The layer to create the text on.",
+            "x-osbtk-sdk-name": "Layer"
+          },
+          "name": {
+            "description": "An optional node name.",
+            "type": [
+              "string",
+              "null"
+            ],
+            "x-osbtk-sdk-name": "Name"
+          },
+          "position": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "Where the text's anchor is placed.",
+            "x-osbtk-sdk-name": "Position"
+          },
+          "style": {
+            "$ref": "#/components/schemas/TextStyle",
+            "description": "The text style.",
+            "x-osbtk-sdk-name": "Style"
+          },
+          "text": {
+            "description": "The text to render.",
+            "type": "string",
+            "x-osbtk-sdk-name": "Text"
+          },
+          "unit": {
+            "$ref": "#/components/schemas/TextUnit",
+            "description": "Which units become separate sprites.",
+            "x-osbtk-sdk-name": "Unit"
+          }
+        },
+        "required": [
+          "layer",
+          "text"
+        ],
+        "type": "object"
       },
       "Layer3dTriangleCreateRequest": {
         "allOf": [
@@ -16534,6 +16640,27 @@
         ],
         "type": "object"
       },
+      "Object2dGetChildRequest": {
+        "description": "Look up a child of a 2D object by index.",
+        "properties": {
+          "index": {
+            "description": "The zero-based child index.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Index"
+          },
+          "object": {
+            "$ref": "#/components/schemas/Object2d",
+            "description": "The 2D parent object.",
+            "x-osbtk-sdk-name": "Object"
+          }
+        },
+        "required": [
+          "object",
+          "index"
+        ],
+        "type": "object"
+      },
       "Object2dInfo": {
         "description": "Shared identity and hierarchy information for a 2D object.",
         "properties": {
@@ -17167,6 +17294,27 @@
         },
         "required": [
           "startTime"
+        ],
+        "type": "object"
+      },
+      "Object3dGetChildRequest": {
+        "description": "Look up a child of a 3D object by index.",
+        "properties": {
+          "index": {
+            "description": "The zero-based child index.",
+            "minimum": 0,
+            "type": "integer",
+            "x-osbtk-sdk-name": "Index"
+          },
+          "object": {
+            "$ref": "#/components/schemas/Object3d",
+            "description": "The 3D parent object.",
+            "x-osbtk-sdk-name": "Object"
+          }
+        },
+        "required": [
+          "object",
+          "index"
         ],
         "type": "object"
       },
@@ -22966,36 +23114,6 @@
         ],
         "type": "object"
       },
-      "TextGroup": {
-        "description": "A text created on a layer.",
-        "properties": {
-          "group": {
-            "description": "The group holding the text's sprites, as accepted by `Generator.getGroup`.",
-            "minimum": 0,
-            "type": "integer",
-            "x-osbtk-sdk-name": "Group"
-          },
-          "metrics": {
-            "$ref": "#/components/schemas/TextMetrics",
-            "description": "The measured layout.",
-            "x-osbtk-sdk-name": "Metrics"
-          },
-          "sprites": {
-            "description": "The unit sprites in reading order.",
-            "items": {
-              "$ref": "#/components/schemas/TextSprite"
-            },
-            "type": "array",
-            "x-osbtk-sdk-name": "Sprites"
-          }
-        },
-        "required": [
-          "group",
-          "sprites",
-          "metrics"
-        ],
-        "type": "object"
-      },
       "TextImage": {
         "description": "A rendered text image.",
         "properties": {
@@ -23301,26 +23419,6 @@
         },
         "required": [
           "text"
-        ],
-        "type": "object"
-      },
-      "TextSprite": {
-        "description": "One sprite of a created text.",
-        "properties": {
-          "sprite": {
-            "$ref": "#/components/schemas/Handle",
-            "description": "The sprite handle.",
-            "x-osbtk-sdk-name": "Sprite"
-          },
-          "unit": {
-            "$ref": "#/components/schemas/TextUnitImage",
-            "description": "The unit rendered by the sprite.",
-            "x-osbtk-sdk-name": "Unit"
-          }
-        },
-        "required": [
-          "sprite",
-          "unit"
         ],
         "type": "object"
       },
@@ -49534,7 +49632,7 @@
     },
     "/runtime/Group.createText": {
       "post": {
-        "description": "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+        "description": "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.",
         "operationId": "Group.createText",
         "requestBody": {
           "content": {
@@ -49551,18 +49649,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TextGroup"
+                  "$ref": "#/components/schemas/LayerHandle"
                 }
               }
             },
-            "description": "The text group, its unit sprites and the layout"
+            "description": "The group holding the text's unit sprites, in reading order"
           }
         },
         "tags": [
           "Group"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+        "summary": "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.",
         "x-osbtk-sdk-method": {
           "class": "Group",
           "method": "CreateText",
@@ -50583,7 +50681,7 @@
     },
     "/runtime/Layer.createText": {
       "post": {
-        "description": "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+        "description": "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.",
         "operationId": "Layer.createText",
         "requestBody": {
           "content": {
@@ -50600,18 +50698,18 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TextGroup"
+                  "$ref": "#/components/schemas/LayerHandle"
                 }
               }
             },
-            "description": "The text group, its unit sprites and the layout"
+            "description": "The group holding the text's unit sprites, in reading order"
           }
         },
         "tags": [
           "Layer"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+        "summary": "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.",
         "x-osbtk-sdk-method": {
           "class": "Layer",
           "method": "CreateText",
@@ -51309,6 +51407,53 @@
         }
       }
     },
+    "/runtime/Layer2d.createText": {
+      "post": {
+        "description": "Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.",
+        "operationId": "Layer2d.createText",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer2dTextCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units."
+          }
+        },
+        "tags": [
+          "Layer2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer2d",
+          "method": "CreateText",
+          "static": false,
+          "runtime": true,
+          "options": "Layer2dTextCreateOptions",
+          "constructor": {
+            "call": "NewLayer2dTextCreateOptions(required fields...)",
+            "parameters": [
+              "text"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Layer2d.createTriangle": {
       "post": {
         "description": "Create a 2D triangle on the layer; the layer is assigned from this layer.",
@@ -51778,6 +51923,53 @@
             "call": "NewLayer3dSpriteCreateOptions(required fields...)",
             "parameters": [
               "texturePath"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
+    "/runtime/Layer3d.createText": {
+      "post": {
+        "description": "Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.",
+        "operationId": "Layer3d.createText",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Layer3dTextCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units."
+          }
+        },
+        "tags": [
+          "Layer3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.",
+        "x-osbtk-sdk-method": {
+          "class": "Layer3d",
+          "method": "CreateText",
+          "static": false,
+          "runtime": true,
+          "options": "Layer3dTextCreateOptions",
+          "constructor": {
+            "call": "NewLayer3dTextCreateOptions(required fields...)",
+            "parameters": [
+              "text"
             ],
             "defaults": {}
           }
@@ -59774,6 +59966,53 @@
         }
       }
     },
+    "/runtime/Object2d.getChild": {
+      "post": {
+        "description": "Return the child at an index of a 2D parent object, such as one unit of a text.",
+        "operationId": "Object2d.getChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object2dGetChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node2d"
+                }
+              }
+            },
+            "description": "Return the child at an index of a 2D parent object, such as one unit of a text."
+          }
+        },
+        "tags": [
+          "Object2d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Return the child at an index of a 2D parent object, such as one unit of a text.",
+        "x-osbtk-sdk-method": {
+          "class": "Object2d",
+          "method": "GetChild",
+          "static": false,
+          "runtime": true,
+          "options": "Object2dGetChildOptions",
+          "constructor": {
+            "call": "NewObject2dGetChildOptions(required fields...)",
+            "parameters": [
+              "index"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Object2d.info": {
       "post": {
         "description": "Return the 2D object's identity, hierarchy and configuration information.",
@@ -60834,7 +61073,7 @@
     },
     "/runtime/Object3d.addChild": {
       "post": {
-        "description": "Append a child object to a 2D (3D) parent object and return the updated object.",
+        "description": "Append a child object to a 3D parent object and return the updated object.",
         "operationId": "Object3d.addChild",
         "requestBody": {
           "content": {
@@ -60855,14 +61094,14 @@
                 }
               }
             },
-            "description": "Append a child object to a 2D (3D) parent object and return the updated object."
+            "description": "Append a child object to a 3D parent object and return the updated object."
           }
         },
         "tags": [
           "Object3d"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Append a child object to a 2D (3D) parent object and return the updated object.",
+        "summary": "Append a child object to a 3D parent object and return the updated object.",
         "x-osbtk-sdk-method": {
           "class": "Object3d",
           "method": "AddChild",
@@ -60881,7 +61120,7 @@
     },
     "/runtime/Object3d.addChildren": {
       "post": {
-        "description": "Append several children to a 2D (3D) parent object and return the updated object.",
+        "description": "Append several children to a 3D parent object and return the updated object.",
         "operationId": "Object3d.addChildren",
         "requestBody": {
           "content": {
@@ -60902,14 +61141,14 @@
                 }
               }
             },
-            "description": "Append several children to a 2D (3D) parent object and return the updated object."
+            "description": "Append several children to a 3D parent object and return the updated object."
           }
         },
         "tags": [
           "Object3d"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Append several children to a 2D (3D) parent object and return the updated object.",
+        "summary": "Append several children to a 3D parent object and return the updated object.",
         "x-osbtk-sdk-method": {
           "class": "Object3d",
           "method": "AddChildren",
@@ -61394,6 +61633,53 @@
         }
       }
     },
+    "/runtime/Object3d.getChild": {
+      "post": {
+        "description": "Return the child at an index of a 3D parent object, such as one unit of a text.",
+        "operationId": "Object3d.getChild",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dGetChildRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3d"
+                }
+              }
+            },
+            "description": "Return the child at an index of a 3D parent object, such as one unit of a text."
+          }
+        },
+        "tags": [
+          "Object3d"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Return the child at an index of a 3D parent object, such as one unit of a text.",
+        "x-osbtk-sdk-method": {
+          "class": "Object3d",
+          "method": "GetChild",
+          "static": false,
+          "runtime": true,
+          "options": "Object3dGetChildOptions",
+          "constructor": {
+            "call": "NewObject3dGetChildOptions(required fields...)",
+            "parameters": [
+              "index"
+            ],
+            "defaults": {}
+          }
+        }
+      }
+    },
     "/runtime/Object3d.info": {
       "post": {
         "description": "Return the 2D (3D) object's identity, hierarchy and configuration information.",
@@ -61757,7 +62043,7 @@
     },
     "/runtime/Object3d.removeChild": {
       "post": {
-        "description": "Remove a child by index from a 2D (3D) parent object and return the updated object.",
+        "description": "Remove a child by index from a 3D parent object and return the updated object.",
         "operationId": "Object3d.removeChild",
         "requestBody": {
           "content": {
@@ -61778,14 +62064,14 @@
                 }
               }
             },
-            "description": "Remove a child by index from a 2D (3D) parent object and return the updated object."
+            "description": "Remove a child by index from a 3D parent object and return the updated object."
           }
         },
         "tags": [
           "Object3d"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Remove a child by index from a 2D (3D) parent object and return the updated object.",
+        "summary": "Remove a child by index from a 3D parent object and return the updated object.",
         "x-osbtk-sdk-method": {
           "class": "Object3d",
           "method": "RemoveChild",
@@ -61804,7 +62090,7 @@
     },
     "/runtime/Object3d.removeChildren": {
       "post": {
-        "description": "Remove several children by index from a 2D (3D) parent object and return the updated object.",
+        "description": "Remove several children by index from a 3D parent object and return the updated object.",
         "operationId": "Object3d.removeChildren",
         "requestBody": {
           "content": {
@@ -61825,14 +62111,14 @@
                 }
               }
             },
-            "description": "Remove several children by index from a 2D (3D) parent object and return the updated object."
+            "description": "Remove several children by index from a 3D parent object and return the updated object."
           }
         },
         "tags": [
           "Object3d"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Remove several children by index from a 2D (3D) parent object and return the updated object.",
+        "summary": "Remove several children by index from a 3D parent object and return the updated object.",
         "x-osbtk-sdk-method": {
           "class": "Object3d",
           "method": "RemoveChildren",

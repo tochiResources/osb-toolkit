@@ -45,6 +45,9 @@ class Line2d(Line2dBase):
         """Wraps an operation result as its public runtime value client."""
         if tag == "Line2d":
             return Line2dImpl(configuration=self._configuration, value=value)
+        if tag == "Node2d":
+            from osbtk.client.runtime.storyboard.node2d import Node2dImpl
+            return Node2dImpl(self._configuration, value)
         if tag == "Object2d":
             from osbtk.client.runtime.storyboard.object2d import Object2dImpl
             return Object2dImpl(self._configuration, value)

@@ -142,24 +142,25 @@ inline Sprite LayerBase::create_sprite(std::string path, sdk::OsbOrigin origin, 
     return LayerBase::create_sprite(positional_options);
 }
 
-inline Json LayerBase::create_text(const LayerTextCreateOptions& options) {
-    return sb_->exec("Layer.createText", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+inline Group LayerBase::create_text(const LayerTextCreateOptions& options) {
+    sdk::Json handle = sb_->exec("Layer.createText", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+    return create_group_client(static_cast<int>(handle.at("layer").number()));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json LayerBase::create_text(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Group LayerBase::create_text(T&& value) {
     LayerTextCreateOptions positional_options;
     positional_options.text = std::forward<T>(value);
     return LayerBase::create_text(positional_options);
 }
 
-inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position) {
+inline Group LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position) {
     LayerTextCreateOptions positional_options;
     positional_options.text = text;
     positional_options.position = position;
     return LayerBase::create_text(positional_options);
 }
 
-inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit) {
+inline Group LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit) {
     LayerTextCreateOptions positional_options;
     positional_options.text = text;
     positional_options.position = position;
@@ -167,7 +168,7 @@ inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2>
     return LayerBase::create_text(positional_options);
 }
 
-inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
+inline Group LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style) {
     LayerTextCreateOptions positional_options;
     positional_options.text = text;
     positional_options.position = position;
@@ -176,7 +177,7 @@ inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2>
     return LayerBase::create_text(positional_options);
 }
 
-inline Json LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options) {
+inline Group LayerBase::create_text(std::string text, std::optional<sdk::Vector2> position, std::optional<std::string> unit, std::optional<TextStyle> style, LayerTextCreateOptions positional_options) {
     positional_options.text = text;
     positional_options.position = position;
     positional_options.unit = unit;

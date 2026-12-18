@@ -73,6 +73,8 @@ public class Animation2d : Animation2dBase, IDisposable
         {
             case "Animation2d":
                 return Animation2d.CreateClient(ClientConfiguration, value);
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
             default:

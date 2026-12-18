@@ -54,6 +54,9 @@ class Layer3d(Layer3dBase):
         if tag == "Mesh3d":
             from osbtk.client.runtime.storyboard.mesh3d import Mesh3dImpl
             return Mesh3dImpl(self._configuration, value)
+        if tag == "Node3d":
+            from osbtk.client.runtime.storyboard.node3d import Node3dImpl
+            return Node3dImpl(self._configuration, value)
         if tag == "Sprite3d":
             from osbtk.client.runtime.storyboard.sprite3d import Sprite3dImpl
             return Sprite3dImpl(self._configuration, value)

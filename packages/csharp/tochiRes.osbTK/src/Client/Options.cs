@@ -11393,6 +11393,130 @@ public sealed class Layer2dSpriteCreateOptions
 }
 
 /// <summary>
+/// Create a text on a 2D layer: a parent node at `position` holding one centred
+/// sprite child per letter, word, sentence, line or paragraph, in reading order.
+/// </summary>
+public sealed class Layer2dTextCreateOptions
+{
+    /// <summary>
+    /// The point of the text placed at `position`.
+    /// </summary>
+    public OsbOrigin? Anchor { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory the unit images are written to.
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// An optional node name.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Where the text's anchor is placed.
+    /// </summary>
+    public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// The text style.
+    /// </summary>
+    public TextStyle Style { get; set; }
+
+    /// <summary>
+    /// The text to render.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// Which units become separate sprites.
+    /// </summary>
+    public TextUnit? Unit { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions.
+    /// </summary>
+    public Layer2dTextCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text)
+    {
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text, Vector2 Position)
+    {
+        this.Text = Text;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor, string Directory)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer2dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer2dTextCreateOptions(string Text, Vector2 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor, string Directory, string Name)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+        this.Directory = Directory;
+        this.Name = Name;
+    }
+}
+
+/// <summary>
 /// Create a 2D triangle on a layer.
 /// </summary>
 public sealed class Layer2dTriangleCreateOptions
@@ -11945,6 +12069,131 @@ public sealed class Layer3dSpriteCreateOptions
         this.FrameDelay = FrameDelay;
         this.Frames = Frames;
         this.LoopType = LoopType;
+    }
+}
+
+/// <summary>
+/// Create a text on a 3D layer: a parent node at `position` holding one centred
+/// sprite child per letter, word, sentence, line or paragraph, in reading order,
+/// laid out on the node's XY plane.
+/// </summary>
+public sealed class Layer3dTextCreateOptions
+{
+    /// <summary>
+    /// The point of the text placed at `position`.
+    /// </summary>
+    public OsbOrigin? Anchor { get; set; }
+
+    /// <summary>
+    /// The mapset-relative directory the unit images are written to.
+    /// </summary>
+    public string Directory { get; set; }
+
+    /// <summary>
+    /// An optional node name.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// Where the text's anchor is placed.
+    /// </summary>
+    public Vector3 Position { get; set; }
+
+    /// <summary>
+    /// The text style.
+    /// </summary>
+    public TextStyle Style { get; set; }
+
+    /// <summary>
+    /// The text to render.
+    /// </summary>
+    public string Text { get; set; }
+
+    /// <summary>
+    /// Which units become separate sprites.
+    /// </summary>
+    public TextUnit? Unit { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions.
+    /// </summary>
+    public Layer3dTextCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text)
+    {
+        this.Text = Text;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text, Vector3 Position)
+    {
+        this.Text = Text;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text, Vector3 Position, TextUnit? Unit)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text, Vector3 Position, TextUnit? Unit, TextStyle Style)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text, Vector3 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text, Vector3 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor, string Directory)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+        this.Directory = Directory;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Layer3dTextCreateOptions with positional values.
+    /// </summary>
+    public Layer3dTextCreateOptions(string Text, Vector3 Position, TextUnit? Unit, TextStyle Style, OsbOrigin? Anchor, string Directory, string Name)
+    {
+        this.Text = Text;
+        this.Position = Position;
+        this.Unit = Unit;
+        this.Style = Style;
+        this.Anchor = Anchor;
+        this.Directory = Directory;
+        this.Name = Name;
     }
 }
 
@@ -18568,6 +18817,30 @@ public sealed class Object2dFadeOptions
 }
 
 /// <summary>
+/// Look up a child of a 2D object by index.
+/// </summary>
+public sealed class Object2dGetChildOptions
+{
+    /// <summary>
+    /// The zero-based child index.
+    /// </summary>
+    public int Index { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dGetChildOptions.
+    /// </summary>
+    public Object2dGetChildOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dGetChildOptions with positional values.
+    /// </summary>
+    public Object2dGetChildOptions(int Index)
+    {
+        this.Index = Index;
+    }
+}
+
+/// <summary>
 /// Remove a child from a 2D object by index.
 /// </summary>
 public sealed class Object2dRemoveChildOptions
@@ -19178,6 +19451,30 @@ public sealed class Object3dFadeOptions
         this.Start = Start;
         this.End = End;
         this.Opacity = Opacity;
+    }
+}
+
+/// <summary>
+/// Look up a child of a 3D object by index.
+/// </summary>
+public sealed class Object3dGetChildOptions
+{
+    /// <summary>
+    /// The zero-based child index.
+    /// </summary>
+    public int Index { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dGetChildOptions.
+    /// </summary>
+    public Object3dGetChildOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dGetChildOptions with positional values.
+    /// </summary>
+    public Object3dGetChildOptions(int Index)
+    {
+        this.Index = Index;
     }
 }
 

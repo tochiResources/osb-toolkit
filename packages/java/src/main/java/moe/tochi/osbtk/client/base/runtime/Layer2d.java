@@ -9,13 +9,18 @@ import moe.tochi.osbtk.model.Layer2dLineCreateRequest;
 import moe.tochi.osbtk.model.Layer2dMeshCreateRequest;
 import moe.tochi.osbtk.model.Layer2dObjectRequest;
 import moe.tochi.osbtk.model.Layer2dSpriteCreateRequest;
+import moe.tochi.osbtk.model.Layer2dTextCreateRequest;
 import moe.tochi.osbtk.model.Layer2dTriangleCreateRequest;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.TextStyle;
+import moe.tochi.osbtk.model.TextUnit;
+import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.Layer2dLineCreateOptions;
 import moe.tochi.osbtk.client.Layer2dMeshCreateOptions;
 import moe.tochi.osbtk.client.Layer2dObjectOptions;
 import moe.tochi.osbtk.client.Layer2dSpriteCreateOptions;
+import moe.tochi.osbtk.client.Layer2dTextCreateOptions;
 import moe.tochi.osbtk.client.Layer2dTriangleCreateOptions;
 import java.util.List;
 import java.util.Map;
@@ -396,6 +401,90 @@ public abstract class Layer2d implements AutoCloseable {
             .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath)));
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     *
+     * @return Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d createText(String text) throws ApiException {
+        return createText(Layer2dTextCreateOptions.builder().text(text).build());
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     *
+     * @return Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d createText(String text, Vector2 position) throws ApiException {
+        return createText(Layer2dTextCreateOptions.builder().text(text).position(position).build());
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     *
+     * @return Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d createText(String text, Vector2 position, TextUnit unit) throws ApiException {
+        return createText(Layer2dTextCreateOptions.builder().text(text).position(position).unit(unit).build());
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     *
+     * @return Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d createText(String text, Vector2 position, TextUnit unit, TextStyle style) throws ApiException {
+        return createText(Layer2dTextCreateOptions.builder().text(text).position(position).unit(unit).style(style).build());
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param text The text to render.
+     * @param position Where the text's anchor is placed.
+     * @param unit Which units become separate sprites.
+     * @param style The text style.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d createText(String text, Vector2 position, TextUnit unit, TextStyle style, Layer2dTextCreateOptions.Builder options) throws ApiException {
+        return createText(options.text(text).position(position).unit(unit).style(style).build());
+    }
+
+    /**
+     * Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     *
+     * @param options Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.
+     *
+     * @return Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+     */
+    public moe.tochi.osbtk.client.runtime.Node2d createText(Layer2dTextCreateOptions options) throws ApiException {
+        return (moe.tochi.osbtk.client.runtime.Node2d) createValueClient("Node2d", api.createText(new Layer2dTextCreateRequest()
+            .anchor(options.anchor)
+            .directory(options.directory)
+            .layer(bindValue(moe.tochi.osbtk.model.Layer2d.class, this.value))
+            .name(options.name)
+            .position(options.position)
+            .style(options.style)
+            .text(options.text)
+            .unit(options.unit)));
     }
 
     /**

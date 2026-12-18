@@ -227,11 +227,11 @@ public abstract class Sprite implements AutoCloseable {
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
+     * @param time The command start time in milliseconds.
+     * @param value The typed start value (scalar, point, color or parameter).
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).build());
+    public void command(CommandRequestKind kind, Double time, CommandValue value) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(time).endTime(time).start(value).end(value).build());
     }
 
     /**
@@ -240,160 +240,98 @@ public abstract class Sprite implements AutoCloseable {
      * @param kind The command kind.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.OsbEasing easing) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).build());
+    public void command(CommandRequestKind kind, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.CubicBezierEasing easing) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).build());
+    public void command(CommandRequestKind kind, moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(CommandOptions.builder().kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.Easing easing) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).build());
+    public void command(CommandRequestKind kind, moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(CommandOptions.builder().kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.OsbEasing easing, CommandValue start) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).build());
+    public void command(CommandRequestKind kind, moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue) throws ApiException {
+        command(CommandOptions.builder().kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.CubicBezierEasing easing, CommandValue start) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).build());
+    public void command(CommandRequestKind kind, moe.tochi.osbtk.model.OsbEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue, CommandOptions.Builder options) throws ApiException {
+        command(options.kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.Easing easing, CommandValue start) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).build());
+    public void command(CommandRequestKind kind, moe.tochi.osbtk.model.CubicBezierEasing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue, CommandOptions.Builder options) throws ApiException {
+        command(options.kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**
      * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind.
+     * @param easing The easing function or custom cubic-bezier curve.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
+     * @param startValue The typed start value (scalar, point, color or parameter).
+     * @param endValue The typed end value (scalar, point, color or parameter).
+     * @param options A builder holding the remaining options; the positional values above take precedence.
      */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.OsbEasing easing, CommandValue start, CommandValue end) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.CubicBezierEasing easing, CommandValue start, CommandValue end) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.Easing easing, CommandValue start, CommandValue end) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     * @param parameter The parameter kind for a `parameter` command.
-     */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.OsbEasing easing, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     * @param parameter The parameter kind for a `parameter` command.
-     */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.CubicBezierEasing easing, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
-    }
-
-    /**
-     * Append a typed sprite command such as move, scale, fade or parameter.
-     *
-     * @param kind The command kind.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function or custom cubic-bezier curve.
-     * @param start The typed start value (scalar, point, color or parameter).
-     * @param end The typed end value (scalar, point, color or parameter).
-     * @param parameter The parameter kind for a `parameter` command.
-     */
-    public void command(CommandRequestKind kind, Double startTime, Double endTime, moe.tochi.osbtk.model.Easing easing, CommandValue start, CommandValue end, ParameterType parameter) throws ApiException {
-        command(CommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
+    public void command(CommandRequestKind kind, moe.tochi.osbtk.model.Easing easing, Double startTime, Double endTime, CommandValue startValue, CommandValue endValue, CommandOptions.Builder options) throws ApiException {
+        command(options.kind(kind).easing(easing).startTime(startTime).endTime(endTime).start(startValue).end(endValue).build());
     }
 
     /**

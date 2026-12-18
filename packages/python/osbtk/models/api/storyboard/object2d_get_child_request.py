@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.storyboard.handle import Handle
-from osbtk.models.text.text_unit_image import TextUnitImage
+from typing_extensions import Annotated
+from osbtk.models.storyboard.object2d import Object2d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,13 +28,13 @@ from pydantic_core import to_jsonable_python
 _MODEL_FIELD_UNSET: Any = object()
 
 
-class TextSprite(BaseModel):
+class Object2dGetChildRequest(BaseModel):
     """
-    One sprite of a created text.
+    Look up a child of a 2D object by index.
     """ # noqa: E501
-    sprite: Handle = Field(description="The sprite handle.")
-    unit: TextUnitImage = Field(description="The unit rendered by the sprite.")
-    __properties: ClassVar[List[str]] = ["sprite", "unit"]
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(description="The zero-based child index.")
+    object: Object2d = Field(description="The 2D parent object.")
+    __properties: ClassVar[List[str]] = ["index", "object"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -46,15 +46,15 @@ class TextSprite(BaseModel):
 
     def __init__(
         self,
-        sprite: Handle = _MODEL_FIELD_UNSET,
-        unit: TextUnitImage = _MODEL_FIELD_UNSET,
+        index: Annotated[int, Field(strict=True, ge=0)] = _MODEL_FIELD_UNSET,
+        object: Object2d = _MODEL_FIELD_UNSET,
         **data: Any,
     ) -> None:
         """Initializes the model with its required fields populated."""
-        if sprite is not _MODEL_FIELD_UNSET:
-            data["sprite"] = sprite
-        if unit is not _MODEL_FIELD_UNSET:
-            data["unit"] = unit
+        if index is not _MODEL_FIELD_UNSET:
+            data["index"] = index
+        if object is not _MODEL_FIELD_UNSET:
+            data["object"] = object
         super().__init__(**data)
 
     def to_str(self) -> str:
@@ -67,7 +67,7 @@ class TextSprite(BaseModel):
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
-        """Create an instance of TextSprite from a JSON string"""
+        """Create an instance of Object2dGetChildRequest from a JSON string"""
         return cls.from_dict(json.loads(json_str))
 
     def to_dict(self) -> Dict[str, Any]:
@@ -88,17 +88,14 @@ class TextSprite(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of sprite
-        if self.sprite:
-            _dict['sprite'] = self.sprite.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of unit
-        if self.unit:
-            _dict['unit'] = self.unit.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of object
+        if self.object:
+            _dict['object'] = self.object.to_dict()
         return _dict
 
     @classmethod
     def from_dict(cls, obj: Optional[Dict[str, Any]]) -> Optional[Self]:
-        """Create an instance of TextSprite from a dict"""
+        """Create an instance of Object2dGetChildRequest from a dict"""
         if obj is None:
             return None
 
@@ -106,8 +103,8 @@ class TextSprite(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "sprite": Handle.from_dict(obj["sprite"]) if obj.get("sprite") is not None else None,
-            "unit": TextUnitImage.from_dict(obj["unit"]) if obj.get("unit") is not None else None
+            "index": obj.get("index"),
+            "object": Object2d.from_dict(obj["object"]) if obj.get("object") is not None else None
         })
         return _obj
 

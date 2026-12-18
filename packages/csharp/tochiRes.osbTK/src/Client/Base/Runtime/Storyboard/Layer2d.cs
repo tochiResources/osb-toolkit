@@ -8,6 +8,7 @@ using Model = tochiRes.osbTK.Model;
 using Animation2dRuntime = global::tochiRes.osbTK.Client.Runtime.Animation2d;
 using Line2dRuntime = global::tochiRes.osbTK.Client.Runtime.Line2d;
 using Mesh2dRuntime = global::tochiRes.osbTK.Client.Runtime.Mesh2d;
+using Node2dRuntime = global::tochiRes.osbTK.Client.Runtime.Node2d;
 using Sprite2dRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite2d;
 using Triangle2dRuntime = global::tochiRes.osbTK.Client.Runtime.Triangle2d;
 
@@ -286,6 +287,69 @@ public abstract class Layer2d : IDisposable
     /// <param name="options">Create a 2D sprite or animation on a layer.</param>
     /// <returns>Create a 2D sprite on the layer; the layer is assigned from this layer.</returns>
     public Sprite2dRuntime CreateSprite(Layer2dSpriteCreateOptions options) => (Sprite2dRuntime)CreateValueClient("Sprite2d", (new Layer2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateSprite(new Model.Layer2dSpriteCreateRequest(additive: options.Additive, frameDelay: options.FrameDelay, frames: options.Frames, layer: BindModel<Model.Layer2d>(this.RawValue), loopType: options.LoopType, name: options.Name, origin: options.Origin, texturePath: options.TexturePath)));
+
+    /// <summary>
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <returns>Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node2dRuntime CreateText(string text) =>
+        this.CreateText(new Layer2dTextCreateOptions { Text = text });
+
+    /// <summary>
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <returns>Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node2dRuntime CreateText(string text, Model.Vector2 position) =>
+        this.CreateText(new Layer2dTextCreateOptions { Text = text, Position = position });
+
+    /// <summary>
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <param name="unit">Which units become separate sprites.</param>
+    /// <returns>Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node2dRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit) =>
+        this.CreateText(new Layer2dTextCreateOptions { Text = text, Position = position, Unit = unit });
+
+    /// <summary>
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <param name="unit">Which units become separate sprites.</param>
+    /// <param name="style">The text style.</param>
+    /// <returns>Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node2dRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style) =>
+        this.CreateText(new Layer2dTextCreateOptions { Text = text, Position = position, Unit = unit, Style = style });
+
+    /// <summary>
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="text">The text to render.</param>
+    /// <param name="position">Where the text's anchor is placed.</param>
+    /// <param name="unit">Which units become separate sprites.</param>
+    /// <param name="style">The text style.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node2dRuntime CreateText(string text, Model.Vector2 position, Model.TextUnit? unit, Model.TextStyle style, Layer2dTextCreateOptions options)
+    {
+        options.Text = text;
+        options.Position = position;
+        options.Unit = unit;
+        options.Style = style;
+        return this.CreateText(options);
+    }
+
+    /// <summary>
+    /// Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.
+    /// </summary>
+    /// <param name="options">Create a text on a 2D layer: a parent node at `position` holding one centred sprite child per letter, word, sentence, line or paragraph, in reading order.</param>
+    /// <returns>Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.</returns>
+    public Node2dRuntime CreateText(Layer2dTextCreateOptions options) => (Node2dRuntime)CreateValueClient("Node2d", (new Layer2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).CreateText(new Model.Layer2dTextCreateRequest(anchor: options.Anchor, directory: options.Directory, layer: BindModel<Model.Layer2d>(this.RawValue), name: options.Name, position: options.Position, style: options.Style, text: options.Text, unit: options.Unit)));
 
     /// <summary>
     /// Create a 2D triangle on the layer; the layer is assigned from this layer.

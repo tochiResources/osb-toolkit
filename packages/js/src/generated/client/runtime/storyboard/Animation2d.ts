@@ -8,6 +8,7 @@ import { Animation2dAPI } from '../../../api/storyboard/Animation2dAPI';
 import { Animation2d as Animation2dBase } from '../../base/runtime/storyboard/Animation2d';
 import type { GeneratorOptions } from '../../options';
 import type { Object2d as Object2dModel } from '../../../models/storyboard/Object2d';
+import { Node2dImpl } from './Node2d';
 import { Object2dImpl } from './Object2d';
 
 /**
@@ -52,6 +53,8 @@ export class Animation2d extends Animation2dBase implements Disposable {
         switch (tag) {
             case 'Animation2d':
                 return new Animation2dImpl(this.configuration, value as never);
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             default:

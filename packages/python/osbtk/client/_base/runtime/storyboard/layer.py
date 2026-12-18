@@ -19,7 +19,6 @@ from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.api.storyboard.samples_result import SamplesResult
 from osbtk.models.api.storyboard.sprites_result import SpritesResult
-from osbtk.models.text.text_group import TextGroup
 from osbtk.models.text.text_style import TextStyle
 from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.core.vector2 import Vector2
@@ -359,62 +358,47 @@ class Layer(Disposable, ABC):
         return self._create_sprite_client(handle.layer, handle.sprite)
 
     @overload
-    def create_text(self, text: str) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, text: str, position: Optional[Vector2]) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
-
-        Args:
-            text: The text.
-            position: The group position in storyboard pixels.
-
-        Returns:
-            The text group, its unit sprites and the layout
-        """
-        ...
-
-    @overload
-    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit]) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2]) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
             position: The group position in storyboard pixels.
-            unit: How the text is split into sprites.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle]) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit]) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
             position: The group position in storyboard pixels.
             unit: How the text is split into sprites.
-            style: The style.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle], *, anchor: Optional[OsbOrigin] = None, directory: Optional[str] = None) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle]) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             text: The text.
@@ -423,30 +407,46 @@ class Layer(Disposable, ABC):
             style: The style.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
     @overload
-    def create_text(self, options: LayerTextCreateOptions) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, text: str, position: Optional[Vector2], unit: Optional[TextUnit], style: Optional[TextStyle], *, anchor: Optional[OsbOrigin] = None, directory: Optional[str] = None) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
+
+        Args:
+            text: The text.
+            position: The group position in storyboard pixels.
+            unit: How the text is split into sprites.
+            style: The style.
+
+        Returns:
+            The group holding the text's unit sprites, in reading order
+        """
+        ...
+
+    @overload
+    def create_text(self, options: LayerTextCreateOptions) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Args:
             options: A request to create a text as a sprite group on a layer: one sprite per unit inside a group positioned at `position`, so group commands move the whole text and sprite commands move single units.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         ...
 
-    def create_text(self, *args: object, **kwargs: object) -> TextGroup:
-        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.
+    def create_text(self, *args: object, **kwargs: object) -> Group:
+        """Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.
 
         Returns:
-            The text group, its unit sprites and the layout
+            The group holding the text's unit sprites, in reading order
         """
         options = args[0] if args and isinstance(args[0], LayerTextCreateOptions) else LayerTextCreateOptions(*args, **kwargs)
-        return self._api.create_text(LayerTextCreateRequest(layer=self._handle, **to_kwargs(options)))
+        handle = self._api.create_text(LayerTextCreateRequest(layer=self._handle, **to_kwargs(options)))
+        return self._create_group_client(handle.layer)
 
     def discard(self) -> int:
         """Discard the layer or group and its contents from the storyboard, returning the top-level layer count.

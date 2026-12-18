@@ -40,53 +40,34 @@ inline void SpriteBase::command(const CommandOptions& options) {
     sb_->exec("Sprite.command", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double time, std::optional<sdk::CommandValue> value) {
     CommandOptions positional_options;
     positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
+    positional_options.start_time = time;
+    positional_options.end_time = time;
+    positional_options.start = value;
+    positional_options.end = value;
     SpriteBase::command(positional_options);
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value) {
     CommandOptions positional_options;
     positional_options.kind = kind;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    positional_options.easing = easing;
+    positional_options.start = start_value;
+    positional_options.end = end_value;
     SpriteBase::command(positional_options);
 }
 
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start) {
+inline void SpriteBase::command(sdk::CommandRequestKind kind, std::optional<sdk::EasingValue> easing, double start_time, double end_time, std::optional<sdk::CommandValue> start_value, std::optional<sdk::CommandValue> end_value) {
     CommandOptions positional_options;
     positional_options.kind = kind;
+    positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    SpriteBase::command(positional_options);
-}
-
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end) {
-    CommandOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    positional_options.end = end;
-    SpriteBase::command(positional_options);
-}
-
-inline void SpriteBase::command(sdk::CommandRequestKind kind, double start_time, double end_time, std::optional<sdk::EasingValue> easing, std::optional<sdk::CommandValue> start, std::optional<sdk::CommandValue> end, std::optional<std::string> parameter) {
-    CommandOptions positional_options;
-    positional_options.kind = kind;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.easing = easing;
-    positional_options.start = start;
-    positional_options.end = end;
-    positional_options.parameter = parameter;
+    positional_options.start = start_value;
+    positional_options.end = end_value;
     SpriteBase::command(positional_options);
 }
 

@@ -29,42 +29,17 @@ public abstract class Sprite3d : Node3d
     /// <summary>
     /// Apply an additive-blend command to the 3d sprite.
     /// </summary>
-    public void Additive() =>
-        this.Additive(new Object3dAdditiveOptions {  });
+    /// <param name="time">The command start time in milliseconds.</param>
+    public void Additive(double time) =>
+        this.Additive(new Object3dAdditiveOptions { StartTime = time, EndTime = time });
 
     /// <summary>
     /// Apply an additive-blend command to the 3d sprite.
     /// </summary>
-    /// <param name="easing">The easing function.</param>
-    public void Additive(Model.EasingValue easing) =>
-        this.Additive(new Object3dAdditiveOptions { Easing = easing });
-
-    /// <summary>
-    /// Apply an additive-blend command to the 3d sprite.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    public void Additive(Model.EasingValue easing, double startTime) =>
-        this.Additive(new Object3dAdditiveOptions { Easing = easing, StartTime = startTime });
-
-    /// <summary>
-    /// Apply an additive-blend command to the 3d sprite.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
     /// <param name="startTime">The command start time in milliseconds.</param>
     /// <param name="endTime">The command end time in milliseconds.</param>
-    public void Additive(Model.EasingValue easing, double startTime, double endTime) =>
-        this.Additive(new Object3dAdditiveOptions { Easing = easing, StartTime = startTime, EndTime = endTime });
-
-    /// <summary>
-    /// Apply an additive-blend command to the 3d sprite.
-    /// </summary>
-    /// <param name="easing">The easing function.</param>
-    /// <param name="startTime">The command start time in milliseconds.</param>
-    /// <param name="endTime">The command end time in milliseconds.</param>
-    /// <param name="additive">Whether additive blending is enabled.</param>
-    public void Additive(Model.EasingValue easing, double startTime, double endTime, bool? additive) =>
-        this.Additive(new Object3dAdditiveOptions { Easing = easing, StartTime = startTime, EndTime = endTime, Additive = additive });
+    public void Additive(double startTime, double endTime) =>
+        this.Additive(new Object3dAdditiveOptions { StartTime = startTime, EndTime = endTime });
 
     /// <summary>
     /// Apply an additive-blend command to the 3d sprite.

@@ -10,33 +10,17 @@ inline void Sprite2dBase::additive(const Object2dAdditiveOptions& options) {
     detail::call(*library_, "Sprite2d.additive", detail::merge_json("{\"object\":" + detail::encode_json(value_) + "}", request_json(options)));
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::EasingValue>, T>, int>> inline void Sprite2dBase::additive(T&& value) {
+inline void Sprite2dBase::additive(std::optional<double> time) {
     Object2dAdditiveOptions positional_options;
-    positional_options.easing = std::forward<T>(value);
+    positional_options.start_time = time;
+    positional_options.end_time = time;
     Sprite2dBase::additive(positional_options);
 }
 
-inline void Sprite2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time) {
+inline void Sprite2dBase::additive(std::optional<double> start_time, std::optional<double> end_time) {
     Object2dAdditiveOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    Sprite2dBase::additive(positional_options);
-}
-
-inline void Sprite2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time) {
-    Object2dAdditiveOptions positional_options;
-    positional_options.easing = easing;
     positional_options.start_time = start_time;
     positional_options.end_time = end_time;
-    Sprite2dBase::additive(positional_options);
-}
-
-inline void Sprite2dBase::additive(std::optional<sdk::EasingValue> easing, std::optional<double> start_time, std::optional<double> end_time, std::optional<bool> additive) {
-    Object2dAdditiveOptions positional_options;
-    positional_options.easing = easing;
-    positional_options.start_time = start_time;
-    positional_options.end_time = end_time;
-    positional_options.additive = additive;
     Sprite2dBase::additive(positional_options);
 }
 

@@ -6,6 +6,7 @@ import {
 } from '../../../bridge';
 import { Object2dAPI } from '../../../api/storyboard/Object2dAPI';
 import { Object2d as Object2dBase } from '../../base/runtime/storyboard/Object2d';
+import { Node2d, Node2dImpl } from './Node2d';
 import type { GeneratorOptions } from '../../options';
 import type { Object2d as Object2dModel } from '../../../models/storyboard/Object2d';
 
@@ -49,6 +50,8 @@ export class Object2d extends Object2dBase implements Disposable {
 
     protected createValueClient(tag: string, value: unknown): unknown {
         switch (tag) {
+            case 'Node2d':
+                return new Node2dImpl(this.configuration, value as never);
             case 'Object2d':
                 return new Object2dImpl(this.configuration, value as never);
             default:

@@ -73,6 +73,8 @@ public class Line2d : Line2dBase, IDisposable
         {
             case "Line2d":
                 return Line2d.CreateClient(ClientConfiguration, value);
+            case "Node2d":
+                return global::tochiRes.osbTK.Client.Runtime.Node2d.CreateClient(ClientConfiguration, value);
             case "Object2d":
                 return global::tochiRes.osbTK.Client.Runtime.Object2d.CreateClient(ClientConfiguration, value);
             default:

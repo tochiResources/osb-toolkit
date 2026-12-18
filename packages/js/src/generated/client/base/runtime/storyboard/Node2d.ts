@@ -399,86 +399,52 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a transform command to the 2d node.
      *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(easing: CommandEasing): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(easing: CommandEasing, startTime: number): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
-     *
-     * @returns Append a transform command to the 2d node.
-     */
-    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null): Promise<void>;
-    /**
-     * Append a transform command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The command's start value payload.
-     * @param end The command's end value payload.
-     * @param parameter The parameter kind for a parameter command.
      * @param kind The command kind.
+     * @param time The command start time in milliseconds.
+     * @param value The command's start value payload.
      *
      * @returns Append a transform command to the 2d node.
      */
-    async command(easing: CommandEasing, startTime: number, endTime: number, start: CommandValue | null, end: CommandValue | null, parameter: ParameterType | null, kind: StoryboardCommandKind): Promise<void>;
+    async command(kind: StoryboardCommandKind, time: number, value: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param kind The command kind.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(kind: StoryboardCommandKind, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the 2d node.
+     *
+     * @param kind The command kind.
+     * @param easing The easing function.
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startValue The command's start value payload.
+     * @param endValue The command's end value payload.
+     * @param options The remaining options (`parameter`).
+     *
+     * @returns Append a transform command to the 2d node.
+     */
+    async command(kind: StoryboardCommandKind, easing: CommandEasing, startTime: number, endTime: number, startValue: CommandValue | null, endValue: CommandValue | null, options?: Omit<Node2dCommandOptions, 'kind' | 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
     /**
      * Append a transform command to the 2d node.
      *
@@ -498,22 +464,14 @@ export abstract class Node2d extends Object2dBase implements Disposable {
         const options: Node2dCommandOptions =
             args.length === 1 && isNode2dCommandOptions(args[0])
             ? args[0]
-            : args.length === 0
-            ? ({  } as Node2dCommandOptions)
-            : args.length === 1
-            ? ({ easing: args[0] } as Node2dCommandOptions)
-            : args.length === 2
-            ? ({ easing: args[0], startTime: args[1] } as Node2dCommandOptions)
             : args.length === 3
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2] } as Node2dCommandOptions)
-            : args.length === 4
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3] } as Node2dCommandOptions)
+            ? ({ kind: args[0], startTime: args[1], endTime: args[1], start: args[2], end: args[2] } as Node2dCommandOptions)
             : args.length === 5
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node2dCommandOptions)
+            ? ({ kind: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node2dCommandOptions)
             : args.length === 6
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4], parameter: args[5] } as Node2dCommandOptions)
+            ? ({ kind: args[0], easing: args[1], startTime: args[2], endTime: args[3], start: args[4], end: args[5] } as Node2dCommandOptions)
             : args.length === 7
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4], parameter: args[5], kind: args[6] } as Node2dCommandOptions)
+            ? ({ ...(args[6] as object | undefined), kind: args[0], easing: args[1], startTime: args[2], endTime: args[3], start: args[4], end: args[5] } as Node2dCommandOptions)
             : (() => {
                   throw new TypeError(`command: unsupported arguments`);
               })();
@@ -897,72 +855,48 @@ export abstract class Node2d extends Object2dBase implements Disposable {
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param easing The easing function.
+     * @param time The command start time in milliseconds.
+     * @param orientation The starting orientation quaternion.
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(easing: CommandEasing): Promise<void>;
+    async orientation(time: number, orientation: Vector4): Promise<void>;
     /**
      * Append a quaternion orientation command to the 2d node.
      *
-     * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(easing: CommandEasing, startTime: number): Promise<void>;
+    async orientation(startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4): Promise<void>;
     /**
      * Append a quaternion orientation command to the 2d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(easing: CommandEasing, startTime: number, endTime: number): Promise<void>;
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4): Promise<void>;
     /**
      * Append a quaternion orientation command to the 2d node.
      *
      * @param easing The easing function.
      * @param startTime The command start time in milliseconds.
      * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
+     * @param startOrientation The starting orientation quaternion.
+     * @param endOrientation The ending orientation quaternion.
+     * @param options The remaining options (`lockedAxes`).
      *
      * @returns Append a quaternion orientation command to the 2d node.
      */
-    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4, end: Vector4): Promise<void>;
-    /**
-     * Append a quaternion orientation command to the 2d node.
-     *
-     * @param easing The easing function.
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param start The starting orientation quaternion.
-     * @param end The ending orientation quaternion.
-     * @param lockedAxes The axes locked during quaternion interpolation.
-     *
-     * @returns Append a quaternion orientation command to the 2d node.
-     */
-    async orientation(easing: CommandEasing, startTime: number, endTime: number, start: Vector4, end: Vector4, lockedAxes: ChannelAxis[]): Promise<void>;
+    async orientation(easing: CommandEasing, startTime: number, endTime: number, startOrientation: Vector4, endOrientation: Vector4, options?: Omit<Node2dOrientationOptions, 'easing' | 'startTime' | 'endTime' | 'start' | 'end'>): Promise<void>;
     /**
      * Append a quaternion orientation command to the 2d node.
      *
@@ -982,20 +916,14 @@ export abstract class Node2d extends Object2dBase implements Disposable {
         const options: Node2dOrientationOptions =
             args.length === 1 && isNode2dOrientationOptions(args[0])
             ? args[0]
-            : args.length === 0
-            ? ({  } as Node2dOrientationOptions)
-            : args.length === 1
-            ? ({ easing: args[0] } as Node2dOrientationOptions)
             : args.length === 2
-            ? ({ easing: args[0], startTime: args[1] } as Node2dOrientationOptions)
-            : args.length === 3
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2] } as Node2dOrientationOptions)
+            ? ({ startTime: args[0], endTime: args[0], start: args[1], end: args[1] } as Node2dOrientationOptions)
             : args.length === 4
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3] } as Node2dOrientationOptions)
+            ? ({ startTime: args[0], endTime: args[1], start: args[2], end: args[3] } as Node2dOrientationOptions)
             : args.length === 5
             ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node2dOrientationOptions)
             : args.length === 6
-            ? ({ easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4], lockedAxes: args[5] } as Node2dOrientationOptions)
+            ? ({ ...(args[5] as object | undefined), easing: args[0], startTime: args[1], endTime: args[2], start: args[3], end: args[4] } as Node2dOrientationOptions)
             : (() => {
                   throw new TypeError(`orientation: unsupported arguments`);
               })();
