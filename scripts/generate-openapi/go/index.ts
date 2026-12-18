@@ -1,8 +1,8 @@
-import { execSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readdirSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { execFormatterWithRetry } from '../fs-retry';
 import { runGenerator, targets } from '../shared';
 import {
   addGoMathConvenience,
@@ -56,11 +56,7 @@ export function generateGo(): void {
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the
     // emitters' osbClient clients and `clientkit`; `gofmt` recurses directories.
-    execSync('gofmt -w .', {
-      cwd: targets.go,
-      stdio: 'inherit',
-      shell: true,
-    });
+    execFormatterWithRetry('gofmt -w .', targets.go);
     console.log(`openapi: generated Go SDK into ${targets.go}`);
   } finally {
     rmSync(out, { recursive: true, force: true });

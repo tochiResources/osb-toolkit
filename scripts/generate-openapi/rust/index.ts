@@ -1,8 +1,8 @@
-import { execSync } from 'node:child_process';
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { execFormatterWithRetry } from '../fs-retry';
 import { emitRustOsbClient } from '../osb_client';
 import { restructureRustGenerated } from '../post-process/structure';
 import { root, runGenerator, targets } from '../shared';
@@ -1170,7 +1170,7 @@ impl std::ops::Mul<models::Vector4> for Matrix4 {
     writeFileSync(box2Path, box2, 'utf8');
     restructureRustGenerated(targets.rust);
     emitRustOsbClient();
-    execSync('cargo fmt -p osb-sdk', { cwd: root, stdio: 'inherit', shell: true });
+    execFormatterWithRetry('cargo fmt -p osb-sdk', root);
     console.log(`openapi: generated Rust SDK models into ${targets.rust}`);
   } finally {
     rmSync(out, { recursive: true, force: true });
