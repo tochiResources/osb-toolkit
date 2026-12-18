@@ -74,7 +74,7 @@ fn decode_hex(hex: &str) -> AeResult<Vec<u8>> {
         .bytes()
         .filter(|byte| !byte.is_ascii_whitespace())
         .collect();
-    if digits.len() % 2 != 0 {
+    if !digits.len().is_multiple_of(2) {
         return Err(AeError::Malformed("odd-length bdata".into()));
     }
     let value = |digit: u8| -> AeResult<u8> {
@@ -94,10 +94,7 @@ fn decode_hex(hex: &str) -> AeResult<Vec<u8>> {
 fn parse_xml(text: &str) -> AeResult<Element> {
     let mut parser = Parser { text, pos: 0 };
     let mut stack: Vec<Element> = Vec::new();
-    loop {
-        let Some(start) = parser.rest().find('<') else {
-            break;
-        };
+    while let Some(start) = parser.rest().find('<') {
         let chunk = &parser.rest()[..start];
         if let Some(open) = stack.last_mut() {
             open.text.push_str(&unescape(chunk));

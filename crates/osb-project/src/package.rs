@@ -42,7 +42,7 @@ pub fn write_manifest(
     Ok(())
 }
 
-fn walk(root: &Path, directory: &Path, out: &mut Vec<PathBuf>) -> ProjectResult<()> {
+fn walk(directory: &Path, out: &mut Vec<PathBuf>) -> ProjectResult<()> {
     let Ok(entries) = std::fs::read_dir(directory) else {
         return Ok(());
     };
@@ -51,7 +51,7 @@ fn walk(root: &Path, directory: &Path, out: &mut Vec<PathBuf>) -> ProjectResult<
     for entry in entries {
         let path = entry.path();
         if path.is_dir() {
-            walk(root, &path, out)?;
+            walk(&path, out)?;
         } else if path.is_file() {
             out.push(path);
         }
@@ -70,7 +70,7 @@ fn relative(root: &Path, path: &Path) -> String {
 pub fn open(root: &Path, manifest_file: Option<&str>) -> ProjectResult<ProjectInfo> {
     let manifest = read_manifest(root, manifest_file)?;
     let mut files = Vec::new();
-    walk(root, &root.join(&manifest.asset_root), &mut files)?;
+    walk(&root.join(&manifest.asset_root), &mut files)?;
     let assets = files.iter().map(|path| relative(root, path)).collect();
     let has_database = root.join(&manifest.db_file).is_file();
     Ok(ProjectInfo {
@@ -104,7 +104,7 @@ pub fn pack(
         });
     }
     let mut files = Vec::new();
-    walk(root, &root.join(&manifest.asset_root), &mut files)?;
+    walk(&root.join(&manifest.asset_root), &mut files)?;
     for path in files {
         entries.push(ArchiveEntry {
             path: relative(root, &path),

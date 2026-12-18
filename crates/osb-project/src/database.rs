@@ -47,11 +47,7 @@ fn table_rows(
     let mut statement = connection
         .prepare(&format!("SELECT * FROM {table} ORDER BY rowid"))
         .map_err(database)?;
-    let columns: Vec<String> = statement
-        .column_names()
-        .into_iter()
-        .map(str::to_string)
-        .collect();
+    let columns: Vec<String> = statement.column_names().map(str::to_string).collect();
     let rows = statement
         .query_map([], |row| {
             let mut object = Map::new();
