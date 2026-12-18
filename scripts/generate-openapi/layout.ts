@@ -48,6 +48,12 @@ export const coreTags = new Set([
   'Timeline',
   'Color',
   'Math',
+  'Vector2',
+  'Vector3',
+  'Vector4',
+  'Matrix4',
+  'Quaternion',
+  'Box2',
   'Command',
   'Origin',
   'Easing',
@@ -78,10 +84,18 @@ const tagCategories: Record<string, Category> = {
   ImageGen: 'image',
   Keyframe: 'keyframe',
   Layer: 'storyboard',
+  Layer2d: 'storyboard',
+  Layer3d: 'storyboard',
   Line2d: 'storyboard',
   Line3d: 'storyboard',
   Loop: 'loops',
   Math: 'core',
+  Vector2: 'core',
+  Vector3: 'core',
+  Vector4: 'core',
+  Matrix4: 'core',
+  Quaternion: 'core',
+  Box2: 'core',
   Media: 'media',
   Mesh2d: 'storyboard',
   Mesh3d: 'storyboard',
@@ -109,6 +123,11 @@ const tagCategories: Record<string, Category> = {
   Triangle2d: 'storyboard',
   Triangle3d: 'storyboard',
   World: 'scene',
+  World2d: 'scene',
+  World3d: 'scene',
+  StoryboardObjectGenerator: 'storyboard',
+  StoryboardObjectScene2d: 'scene',
+  StoryboardObjectScene3d: 'scene',
 };
 
 /** The semantic category folder for a contract tag. */
@@ -150,11 +169,12 @@ const modelRules: [RegExp, Category][] = [
   ],
   [/^Subdivision/, 'subdivision'],
   [/^Loop/, 'loops'],
-  [/^Text|^Glyph|^PlacedGlyph/, 'text'],
+  [/^Text|^Glyph|^PlacedGlyph|^LayerTextCreateRequest/, 'text'],
   [/^(?:Diagnostic|Diagnose)/, 'diagnostics'],
-  [/^(?:Parse|ObjParse|ExportOsu|ImportOsb|OszImport|OszExport)/, 'parsing'],
+  [/^(?:Parse|ObjParse|ImportOsb)/, 'parsing'],
+  [/^(?:ExportOsu|OszImport|OszExport|ExportOsb|ExportSettings|ExportStoryboard)/, 'io'],
   [/^OszManifest$/, 'beatmap'],
-  [/^(?:Optimize|ExportOsb|ExportSettings|ExportStoryboard)/, 'optimize'],
+  [/^Optimize/, 'optimize'],
   [/^Io|^IO/, 'io'],
   [
     /^Media|^(?:EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult|VideoCodec|PixelFormat)/,
@@ -178,7 +198,7 @@ const modelRules: [RegExp, Category][] = [
   [/^Generator/, 'storyboard'],
   [/^Storyboard/, 'storyboard'],
   [
-    /^(?:Group|LayerHandle|Handle|SampleHandle|SampleInfo|SampleExcludeRequest|SampleWriteOsbRequest|SampleHandleRequest|SamplesResult|CreateSprite|CreateAnimation|CreateSample|StartLoopGroup|StartTriggerGroup|AnimationMeta|SpriteInfo|SpriteState|SpriteBoundsRequest|SpriteClear|SpriteCommandsResult|SpriteCommandStats|SpriteCountResult|SpriteExcludeRequest|SpriteInitialState|SpriteNameRequest|SpriteTimeRequest|SpriteWriteOsb|SpritesResult)/,
+    /^(?:Group|Layer[23]d|LayerObjectRequest|LayerHandle|Handle|SampleHandle|SampleInfo|SampleExcludeRequest|SampleWriteOsbRequest|SampleHandleRequest|SamplesResult|CreateSprite|CreateAnimation|CreateSample|StartLoopGroup|StartTriggerGroup|AnimationMeta|SpriteInfo|SpriteState|SpriteSwitchTexture|SpriteBoundsRequest|SpriteClear|SpriteCommandsResult|SpriteCommandStats|SpriteCountResult|SpriteExcludeRequest|SpriteInitialState|SpriteNameRequest|SpriteTimeRequest|SpriteWriteOsb|SpritesResult)/,
     'storyboard',
   ],
   [/^Sprite/, 'storyboard'],
@@ -254,11 +274,36 @@ export function clientSegments(
   const runtime = operations.some(operation => operation.runtime);
   const section = tagSection(tag, runtime);
   const segments: string[] = [section];
-  if (sectionIsMixed(contract, section)) {
+  const mixed = sectionIsMixed(contract, section);
+  if (mixed) {
     segments.push(runtime ? 'runtime' : 'stateless');
   }
-  segments.push(tagCategory(tag));
+  // Only categories with several classes get their own folder; a lone class
+  // (or a category named like its section, e.g. `core/core`) sits one level up.
+  const category = tagCategory(tag);
+  if (category !== section && categorySize(contract, section, mixed, runtime, category) > 1) {
+    segments.push(category);
+  }
   return segments;
+}
+
+/** The number of classes sharing a category inside one client section folder. */
+function categorySize(
+  contract: { operations: Map<string, { runtime: boolean }[]> },
+  section: ClientSection,
+  mixed: boolean,
+  runtime: boolean,
+  category: Category
+): number {
+  let count = 0;
+  for (const [tag, operations] of contract.operations) {
+    if (operations.length === 0) continue;
+    const tagRuntime = operations.some(operation => operation.runtime);
+    if (tagSection(tag, tagRuntime) !== section) continue;
+    if (mixed && tagRuntime !== runtime) continue;
+    if (tagCategory(tag) === category) count++;
+  }
+  return count;
 }
 
 /** The folder segments for a generated clean base client class (under `client/`). */

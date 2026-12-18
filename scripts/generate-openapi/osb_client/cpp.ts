@@ -10,7 +10,9 @@ import {
   isValueTag,
   operationSummary,
   optionFor,
+  isCommandOperation,
   orderedProperties,
+  overloadSets,
   ownOperations,
   parentOf,
   readContract,
@@ -35,6 +37,12 @@ const cppOsbClientTags = [
   'Timeline',
   'Color',
   'Math',
+  'Vector2',
+  'Vector3',
+  'Vector4',
+  'Matrix4',
+  'Quaternion',
+  'Box2',
   'Command',
   'Origin',
   'Easing',
@@ -71,6 +79,13 @@ const cppOsbClientTags = [
   'Animation2d',
   'Animation3d',
   'World',
+  'World2d',
+  'World3d',
+  'Layer2d',
+  'Layer3d',
+  'StoryboardObjectGenerator',
+  'StoryboardObjectScene2d',
+  'StoryboardObjectScene3d',
   'TimelineContext',
   'Helpers',
 ] as const;
@@ -627,6 +642,8 @@ const cppModelAliases = new Map([
   ['TimelineContext', 'TimelineContextModel'],
   ['Triangle2d', 'Triangle2dModel'],
   ['World', 'WorldModel'],
+  ['Layer2d', 'Layer2dModel'],
+  ['Layer3d', 'Layer3dModel'],
 ]);
 
 function cppModelName(name: string): string {
@@ -1540,12 +1557,6 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.parse_beatmap(options.text);';
     case 'Parsing.parseOsb':
       return 'return impl_.parse_osb(options.text);';
-    case 'Parsing.exportOsu':
-      return 'return impl_.export_osu(request_json(options));';
-    case 'Parsing.importOsz':
-      return 'return impl_.import_osz(request_json(options));';
-    case 'Parsing.exportOsz':
-      return 'return impl_.export_osz(request_json(options));';
     case 'Curve.length':
       return 'return impl_.length(options.curve);';
     case 'Curve.boundingBox':
@@ -1556,8 +1567,6 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.tangent(options.curve, options.t);';
     case 'Curve.sample':
       return 'return impl_.sample(options.curve, options.count, options.by_arc_length);';
-    case 'Parsing.simplify':
-      return 'return curve_.simplify(options.points, options.tolerance);';
     case 'Curve.normal':
       return 'return impl_.normal(options.curve, options.t);';
     case 'Curve.curvature':
@@ -1637,7 +1646,7 @@ function cppBody(tag: string, op: Operation): string {
       return 'return impl_.encode_video(request_json(options));';
     case 'Media.extractAudio':
       return 'impl_.extract_audio(options.input, options.output);';
-    case 'Media.exportStoryboard':
+    case 'Media.exportStoryboardVideo':
       return 'return impl_.export_storyboard(request_json(options));';
     case 'Optimize.optimizeOsb':
       return [
@@ -1685,7 +1694,7 @@ function cppRuntimeBody(tag: string, op: Operation): string {
     case 'Generator.controlPointAt':
       return 'return sb_->exec("Generator.controlPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
     case 'Generator.importOsb':
-      return 'return static_cast<int>(sb_->exec("Generator.importOsb", "{\\"text\\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());';
+      return 'return static_cast<int>(sb_->exec("Generator.importOsb", "{\\"path\\":" + sdk::detail::quote(options.path) + "}").at("spriteCount").number());';
     case 'Generator.loadBeatmap':
       return 'return sb_->exec("Generator.loadBeatmap", "{\\"text\\":" + sdk::detail::quote(options.text) + "}");';
     case 'Generator.random':
@@ -2011,16 +2020,34 @@ function cppPositionalOverloads(
     );
     return { decls: [], defs: [] };
   }
-  const order = allProperties.filter(property => lookup.has(property.name));
-  const requiredCount = order.filter(property => property.required).length;
-  const start = requiredCount === 0 ? 0 : requiredCount;
+  if (isCommandOperation(op)) {
+    const decls: string[] = [];
+    const defs: string[] = [];
+    for (const set of overloadSets(op, option)) {
+      const params = set
+        .map(param => `${lookup.get(param.fields[0]!)!.type} ${cppIdentifier(snake(param.name))}`)
+        .join(', ');
+      const assignments = set.flatMap(param =>
+        param.fields.map(
+          field =>
+            `    positional_options.${cppIdentifier(lookup.get(field)!.name)} = ${cppIdentifier(snake(param.name))};`
+        )
+      );
+      decls.push(
+        `${info.doc}    ${runtime ? '' : 'static '}${info.result} ${info.name}(${params});`
+      );
+      defs.push(
+        `inline ${info.result} ${tag}Base::${info.name}(${params}) {\n    ${option.name} positional_options;\n${assignments.join('\n')}\n    ${info.result === 'void' ? '' : 'return '}${tag}Base::${info.name}(positional_options);\n}`
+      );
+    }
+    return { decls, defs };
+  }
   const decls: string[] = [];
   const defs: string[] = [];
-  for (let arity = start; arity <= order.length; arity++) {
-    const subset = order.slice(0, arity);
-    if (arity === 1) {
-      const property = subset[0]!;
-      const field = lookup.get(property.name)!;
+  for (const set of overloadSets(op, option)) {
+    if (set.some(param => !lookup.has(param.property.name))) continue;
+    if (set.length === 1 && !set.rest) {
+      const field = lookup.get(set[0]!.property.name)!;
       const condition = `std::enable_if_t<std::is_constructible_v<${field.type}, T>, int>`;
       decls.push(
         `${info.doc}    template <typename T, ${condition} = 0> ${runtime ? '' : 'static '}${info.result} ${info.name}(T&& value);`
@@ -2030,13 +2057,22 @@ function cppPositionalOverloads(
       );
       continue;
     }
-    const { params, assignments } = cppPositionalSignature(option, subset, lookup);
-    decls.push(`${info.doc}    ${runtime ? '' : 'static '}${info.result} ${info.name}(${params});`);
+    if (set.length === 0) continue;
+    const { params, assignments } = cppPositionalSignature(
+      option,
+      set.map(param => param.property),
+      lookup
+    );
+    const allParams = set.rest ? `${params}, ${option.name} positional_options` : params;
+    decls.push(
+      `${info.doc}    ${runtime ? '' : 'static '}${info.result} ${info.name}(${allParams});`
+    );
     const renamedAssignments = assignments.map(line =>
       line.replace(/\boptions\./, 'positional_options.')
     );
+    const declare = set.rest ? '' : `    ${option.name} positional_options;\n`;
     defs.push(
-      `inline ${info.result} ${tag}Base::${info.name}(${params}) {\n    ${option.name} positional_options;\n${renamedAssignments.join('\n')}${renamedAssignments.length ? '\n' : ''}    ${info.result === 'void' ? '' : 'return '}${tag}Base::${info.name}(positional_options);\n}`
+      `inline ${info.result} ${tag}Base::${info.name}(${allParams}) {\n${declare}${renamedAssignments.join('\n')}${renamedAssignments.length ? '\n' : ''}    ${info.result === 'void' ? '' : 'return '}${tag}Base::${info.name}(positional_options);\n}`
     );
   }
   return { decls, defs };
@@ -2360,7 +2396,27 @@ ${fields}
 };`;
 }
 
+/**
+ * Core math classes whose names match the `osb_client` math model structs
+ * (`Matrix4`, `Quaternion`, ...). Their bridge clients live in the nested
+ * `osb_client::core` namespace so both stay addressable.
+ */
+const cppNamespacedCoreTags = new Set([
+  'Vector2',
+  'Vector3',
+  'Vector4',
+  'Matrix4',
+  'Quaternion',
+  'Box2',
+]);
+
 function emitPublicClass(tag: string, runtime: boolean): string {
+  if (!runtime && cppNamespacedCoreTags.has(tag)) {
+    return `/// Bridge operations of the \`${tag}\` math class (the \`${tag}\` model keeps its local helpers).
+namespace core {
+${emitPublicClass(`__${tag}`, false).replaceAll(`__${tag}`, tag)}
+}  // namespace core`;
+  }
   if (!runtime) {
     return `/// The abstract stateless osb_client \`${tag}\` client. Call its static methods directly; it cannot be initialized explicitly.
 class ${tag} : public detail::${tag}Base {
@@ -3394,15 +3450,27 @@ public:
 
   const statelessImplFiles: string[] = [];
   const runtimeImplFiles: string[] = [];
+  // Categories holding a single class are not given their own folder.
+  const implCategorySize = new Map<string, number>();
+  for (const { tag, runtime } of allTags) {
+    const key = `${runtime ? 'runtime' : 'stateless'}/${tagCategory(tag)}`;
+    implCategorySize.set(key, (implCategorySize.get(key) ?? 0) + 1);
+  }
   for (const { tag, runtime } of allTags) {
     const definition = emitBaseDefinitions(tag, ownTagOps(tag), contract, runtime, useTypedSources);
     if (!definition.trim()) continue;
     const section = runtime ? 'runtime' : 'stateless';
     const category = tagCategory(tag);
-    const relative = `impl/${section}/${category}/${tag}.hpp`;
-    cppWriteDetail(relative, ['"../../../declarations.hpp"'], definition);
-    if (runtime) runtimeImplFiles.push(`"runtime/${category}/${tag}.hpp"`);
-    else statelessImplFiles.push(`"stateless/${category}/${tag}.hpp"`);
+    const nested = (implCategorySize.get(`${section}/${category}`) ?? 0) > 1;
+    const folder = nested ? `${section}/${category}` : section;
+    const relative = `impl/${folder}/${tag}.hpp`;
+    cppWriteDetail(
+      relative,
+      [nested ? '"../../../declarations.hpp"' : '"../../declarations.hpp"'],
+      definition
+    );
+    if (runtime) runtimeImplFiles.push(`"${folder}/${tag}.hpp"`);
+    else statelessImplFiles.push(`"${folder}/${tag}.hpp"`);
   }
   cppUmbrella(
     'osbtk/osb_client/impl/stateless.hpp',

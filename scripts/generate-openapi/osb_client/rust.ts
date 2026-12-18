@@ -19,6 +19,7 @@ import {
   tagConstants,
   valueModelName,
   valueRequestBinding,
+  instantCommandFields,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
@@ -315,7 +316,7 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::curve_tangent(options.curve, options.t)';
     case 'Curve.sample':
       return 'crate::Client::curve_sample(\n            options.curve,\n            options.count as usize,\n            options.by_arc_length.unwrap_or(false),\n        )';
-    case 'Parsing.simplify':
+    case 'Curve.simplify':
       return 'crate::Client::simplify(options.points, options.tolerance)';
     case 'Curve.normal':
       return 'crate::Client::curve_normal(options.curve, options.t)';
@@ -345,11 +346,11 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::parse_beatmap(&options.text)';
     case 'Parsing.parseOsb':
       return 'crate::Client::parse_osb(&options.text)';
-    case 'Parsing.exportOsu':
+    case 'IO.exportOsu':
       return 'crate::Client::export_osu(options.beatmap)';
-    case 'Parsing.importOsz':
+    case 'IO.importOsz':
       return 'crate::Client::import_osz(&options.path, &options.output_dir)';
-    case 'Parsing.exportOsz':
+    case 'IO.exportOsz':
       return 'crate::Client::export_osz(&options.output, options.files)';
     case 'Easing.getOriginVector':
       return 'crate::Client::get_origin_vector(options.origin, options.width, options.height)';
@@ -416,7 +417,7 @@ function rustBody(tag: string, op: Operation): string {
       return 'crate::Client::extract_frames(models::ExtractFramesRequest {\n            count: options.count.map(Some),\n            end: options.end.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height.map(Some),\n            input: options.input,\n            output_dir: options.output_dir,\n            pixel_format: options.pixel_format.map(Some),\n            start: options.start.map(Some),\n            width: options.width.map(Some),\n        })';
     case 'Media.encodeVideo':
       return 'crate::Client::encode_video(models::EncodeVideoRequest {\n            codec: options.codec.map(Some),\n            crf: options.crf.map(Some),\n            fps: options.fps,\n            input_pattern: options.input_pattern,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n        })';
-    case 'Media.exportStoryboard':
+    case 'Media.exportStoryboardVideo':
       return 'crate::Client::export_storyboard_video(models::StoryboardVideoRequest {\n            audio_path: options.audio_path.map(Some),\n            crf: options.crf.map(Some),\n            end: options.end.map(Some),\n            fps: options.fps.map(Some),\n            height: options.height,\n            output: options.output,\n            pixel_format: options.pixel_format.map(Some),\n            resolution_x: options.resolution_x.map(Some),\n            resolution_y: options.resolution_y.map(Some),\n            resource_dir: options.resource_dir,\n            start: options.start.map(Some),\n            text: options.text,\n            width: options.width,\n        })';
     case 'Media.extractAudio':
       return 'crate::Client::extract_audio(&options.input, &options.output)';
@@ -446,13 +447,14 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   if (tag === 'Generator' && op.name === 'getGroup') return "Group<'_>";
   if (tag === 'Generator' && op.name === 'createGroup') return "Group<'_>";
   if (tag === 'Generator' && op.name === 'createAudio') return "Audio<'_>";
-  if ((tag === 'Layer' || tag === 'Group') && op.name === 'createSprite') {
+  if ((tag === 'Layer' || tag === 'Group') && osbClientResultInfo(tag, op).kind === 'sprite') {
     return "Sprite<'_>";
   }
-  if ((tag === 'Layer' || tag === 'Group') && op.name === 'createAnimation') {
+  if ((tag === 'Layer' || tag === 'Group') && osbClientResultInfo(tag, op).kind === 'animation') {
     return "Animation<'_>";
   }
-  if ((tag === 'Layer' || tag === 'Group') && op.name === 'createSample') return "Sample<'_>";
+  if ((tag === 'Layer' || tag === 'Group') && osbClientResultInfo(tag, op).kind === 'sample')
+    return "Sample<'_>";
   if ((tag === 'Layer' || tag === 'Group') && op.name === 'createGroup') return "Group<'_>";
   return rustResultType(tag, op);
 }
@@ -548,7 +550,7 @@ function rustRuntimeBody(tag: string, op: Operation, contract?: Contract): strin
     case 'Generator.controlPointAt':
       return 'self.sb.exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))';
     case 'Generator.importOsb':
-      return 'let result: models::ImportOsbResult = self.sb.exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;\n        Ok(result.sprite_count)';
+      return 'let result: models::ImportOsbResult = self.sb.exec(json!({ "op": "Generator.importOsb", "path": options.path }))?;\n        Ok(result.sprite_count)';
     case 'Generator.getLayer':
       return [
         'let mut request = json!({ "op": "Generator.getLayer" });',
@@ -648,6 +650,18 @@ function rustRuntimeBody(tag: string, op: Operation, contract?: Contract): strin
         '        let handle: models::SampleHandle = self.sb.exec(request)?;',
         '        Ok(Sample { sb: &mut *self.sb, layer: handle.layer, sample: handle.sample })',
       ].join('\n');
+    case 'Layer.getSprite':
+      return 'let handle: models::Handle = self.sb.exec(json!({ "op": "Layer.getSprite", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(Sprite { sb: &mut *self.sb, handle })';
+    case 'Layer.getAnimation':
+      return 'let handle: models::Handle = self.sb.exec(json!({ "op": "Layer.getAnimation", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(Animation { sprite: Sprite { sb: &mut *self.sb, handle } })';
+    case 'Layer.getSample':
+      return 'let handle: models::SampleHandle = self.sb.exec(json!({ "op": "Layer.getSample", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(Sample { sb: &mut *self.sb, layer: handle.layer, sample: handle.sample })';
+    case 'Group.getSprite':
+      return 'let handle: models::Handle = self.sb.exec(json!({ "op": "Group.getSprite", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(Sprite { sb: &mut *self.sb, handle })';
+    case 'Group.getAnimation':
+      return 'let handle: models::Handle = self.sb.exec(json!({ "op": "Group.getAnimation", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(Animation { sprite: Sprite { sb: &mut *self.sb, handle } })';
+    case 'Group.getSample':
+      return 'let handle: models::SampleHandle = self.sb.exec(json!({ "op": "Group.getSample", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(Sample { sb: &mut *self.sb, layer: handle.layer, sample: handle.sample })';
     case 'Layer.createGroup':
       return 'let handle: models::LayerHandle = self.sb.exec(json!({ "op": "Layer.createGroup", "layer": self.handle.layer }))?;\n        Ok(Group { sb: &mut *self.sb, handle })';
     case 'Layer.createSprite':
@@ -1328,15 +1342,33 @@ export function emitRustOsbClient(): void {
       const params = required
         .map(property => `${snake(property.name)}: ${rustTypeName(property)}`)
         .join(', ');
+      const instant = instantCommandFields(option)
+        .map(
+          ([target, source]) =>
+            `                ${snake(target)}: Some(${snake(source)}.clone()),\n`
+        )
+        .join('');
       const body =
         required.length === 0
           ? '            Self::default()'
-          : `            Self {\n${required
+          : `            Self {\n${instant}${required
               .map(property => `                ${snake(property.name)},\n`)
               .join('')}${hasOptional ? '                ..Self::default()\n' : ''}            }`;
       const constructor = `\n\nimpl ${option.name} {\n    /// Creates options with its required fields populated.\n    pub fn new(${params}) -> Self {\n${body}\n    }\n}`;
       const conversions: string[] = [];
-      if (required.length === 1) {
+      if (instant && required.length > 0) {
+        const types = required.map(property => rustTypeName(property));
+        const tuple = types.length === 1 ? `(${types[0]},)` : `(${types.join(', ')})`;
+        const args = types.map((_, index) => `value.${index}`).join(', ');
+        conversions.push(
+          `impl From<${tuple}> for ${option.name} {\n    fn from(value: ${tuple}) -> Self {\n        Self::new(${args})\n    }\n}`
+        );
+        if (types.length === 1) {
+          conversions.push(
+            `impl From<${types[0]}> for ${option.name} {\n    fn from(value: ${types[0]}) -> Self {\n        Self::new(value)\n    }\n}`
+          );
+        }
+      } else if (required.length === 1) {
         const property = required[0]!;
         const type = rustTypeName(property);
         const field = snake(property.name);

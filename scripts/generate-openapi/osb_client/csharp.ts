@@ -19,10 +19,13 @@ import {
   optionFor,
   optionsDescription,
   orderedProperties,
+  overloadSets,
+  restParamName,
   ownOperations,
   parameterDescription,
   parentOf,
   syntheticClientTags,
+  commandValueNames,
   pascal,
   readContract,
   refName,
@@ -49,7 +52,9 @@ function csharpType(
     const name = refName(inner)!;
     const type = qualified ? `Model.${name}` : name;
     const isEnum = Array.isArray(contract.schemas[name]?.enum);
-    return isEnum && nullable ? `${type}?` : type;
+    // An optional enum must be nullable: its zero value is no enum member, and the
+    // server only fills its default when the field is left out.
+    return isEnum && (nullable || !property.required) ? `${type}?` : type;
   }
   if (types.includes('array')) {
     const item = csharpType(
@@ -234,14 +239,106 @@ function csharpRequest(
     }
     return `options.${pascal(property.name)}`;
   });
-  return `new Model.${source}(${properties.join(', ')})`;
+  // Named arguments: models composed with `allOf` order their constructor
+  // parameters parent-first, so positional order cannot be assumed.
+  const names = allRequestProperties(source, contract).map(property =>
+    csharpCtorParameter(property.name)
+  );
+  return `new Model.${source}(${properties.map((value, index) => `${names[index]}: ${value}`).join(', ')})`;
+}
+
+/** C# reserved words that must be escaped with `@` when used as identifiers. */
+const csharpKeywords = new Set([
+  'base',
+  'bool',
+  'byte',
+  'case',
+  'char',
+  'checked',
+  'class',
+  'const',
+  'decimal',
+  'default',
+  'delegate',
+  'do',
+  'double',
+  'else',
+  'enum',
+  'event',
+  'explicit',
+  'extern',
+  'false',
+  'finally',
+  'fixed',
+  'float',
+  'for',
+  'foreach',
+  'goto',
+  'if',
+  'implicit',
+  'in',
+  'int',
+  'interface',
+  'internal',
+  'is',
+  'lock',
+  'long',
+  'namespace',
+  'new',
+  'null',
+  'object',
+  'operator',
+  'out',
+  'override',
+  'params',
+  'private',
+  'protected',
+  'public',
+  'readonly',
+  'ref',
+  'return',
+  'sbyte',
+  'sealed',
+  'short',
+  'sizeof',
+  'static',
+  'string',
+  'struct',
+  'switch',
+  'this',
+  'throw',
+  'true',
+  'try',
+  'typeof',
+  'uint',
+  'ulong',
+  'unchecked',
+  'unsafe',
+  'ushort',
+  'using',
+  'virtual',
+  'void',
+  'volatile',
+  'while',
+]);
+
+/** The camelCase C# method parameter name for a wire property (keywords escaped). */
+export function csharpParameterName(name: string): string {
+  const camel = name.charAt(0).toLowerCase() + name.slice(1);
+  return csharpKeywords.has(camel) ? `@${camel}` : camel;
+}
+
+/** The openapi-generator C# constructor parameter name for a wire property. */
+function csharpCtorParameter(name: string): string {
+  const camel = name.charAt(0).toLowerCase() + name.slice(1);
+  return ['object', 'version', 'parameter', 'base'].includes(camel) ? `var${pascal(camel)}` : camel;
 }
 
 /** The typed command helpers on the OsbClient `Sprite` client (the three shapes). */
 function csharpSpriteExtras(typeName = 'Sprite'): string {
   const doc = (summary: string) => `    /// <summary>\n    /// ${summary}\n    /// </summary>\n`;
   const kindEnum = (kind: string) => kind.charAt(0).toUpperCase() + kind.slice(1);
-  const scalar = (name: string, kind: string) => {
+  const scalarRaw = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
     const k = kindEnum(kind);
     return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, double start, double end)
@@ -259,7 +356,9 @@ ${d}    public ${typeName} ${name}(double startTime, double endTime, double star
 ${d}    public ${typeName} ${name}(double time, double value) =>
         ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
-  const vector = (name: string, kind: string) => {
+  const scalar = (name: string, kind: string) =>
+    csharpRenameCommandParams(scalarRaw(name, kind), name);
+  const vectorRaw = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
     const k = kindEnum(kind);
     return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, Vector2 start, Vector2 end)
@@ -277,7 +376,9 @@ ${d}    public ${typeName} ${name}(double startTime, double endTime, Vector2 sta
 ${d}    public ${typeName} ${name}(double time, Vector2 value) =>
         ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
-  const color = (name: string, kind: string) => {
+  const vector = (name: string, kind: string) =>
+    csharpRenameCommandParams(vectorRaw(name, kind), name);
+  const colorRaw = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
     const k = kindEnum(kind);
     return `${d}    public ${typeName} ${name}(Model.EasingValue easing, double startTime, double endTime, Color4 start, Color4 end)
@@ -295,6 +396,8 @@ ${d}    public ${typeName} ${name}(double startTime, double endTime, Color4 star
 ${d}    public ${typeName} ${name}(double time, Color4 value) =>
         ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
+  const color = (name: string, kind: string) =>
+    csharpRenameCommandParams(colorRaw(name, kind), name);
   const parameter = (name: string, parameter: string) => {
     const d = doc(`Adds a \`${parameter}\` parameter command.`);
     return `${d}    public ${typeName} ${name}(double startTime, double endTime)
@@ -306,7 +409,7 @@ ${d}    public ${typeName} ${name}(double time, Color4 value) =>
 ${d}    public ${typeName} ${name}(double time) =>
         ${name}(time, time);`;
   };
-  const axisCommand = (name: string, kind: string, axis: 'x' | 'y', other: number) => {
+  const axisCommandRaw = (name: string, kind: string, axis: 'x' | 'y', other: number) => {
     const d = doc(`Adds a \`${kind}\` command on the ${axis.toUpperCase()} axis.`);
     const point = (value: string) =>
       `new Vector2(${axis === 'x' ? value : String(other)}, ${axis === 'y' ? value : String(other)})`;
@@ -323,6 +426,8 @@ ${d}    public ${typeName} ${name}(double startTime, double endTime, double star
 ${d}    public ${typeName} ${name}(double time, double value) =>
         ${name}(Model.OsbEasing.None, time, time, value, value);`;
   };
+  const axisCommand = (name: string, kind: string, axis: 'x' | 'y', other: number) =>
+    csharpRenameCommandParams(axisCommandRaw(name, kind, axis, other), name);
   const getter = (signature: string, summary: string, body: string) =>
     `${doc(summary)}    public ${signature} => ${body};`;
   return [
@@ -608,7 +713,7 @@ function csharpConstants(constants: TagConstant[]): string {
 /** A default wire model expression for a runtime value client constructor. */
 function csharpDefaultValueModel(tag: string): string {
   const model = valueModelName(tag);
-  if (tag === 'Scene3d') {
+  if (model === 'Scene3d') {
     return 'new Model.Scene3d(nodes: new global::System.Collections.Generic.List<Model.Node3d>())';
   }
   if (tag === 'Beatmap') {
@@ -730,11 +835,11 @@ function emitCSharp(contract: Contract): void {
             )
           );
         let text: string;
-        if (isLayer && op.name === 'createSprite') {
+        if (isLayer && osbClientResultInfo(tag, op).kind === 'sprite') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSpriteClient(handle.Layer, handle.Sprite);\n    }`;
-        } else if (isLayer && op.name === 'createAnimation') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'animation') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateAnimationClient(handle.Layer, handle.Sprite);\n    }`;
-        } else if (isLayer && op.name === 'createSample') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
         } else if (isSample && op.name === 'create') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${valueApi}.${apiMethod}(${call});\n        return CreateSampleClient(handle.Layer, handle.Sample);\n    }`;
@@ -783,37 +888,50 @@ function emitCSharp(contract: Contract): void {
               : result;
         const overloads: string[] = [];
         if (overload.length) {
-          const requiredCount = overload.filter(property => property.required).length;
-          const start = requiredCount === 0 ? 0 : requiredCount;
-          for (let arity = start; arity <= overload.length; arity++) {
-            const subset = overload.slice(0, arity);
-            const parameters = subset
-              .map(property => {
+          for (const set of overloadSets(op, option!)) {
+            const parameters = set
+              .map(param => {
                 const type = csharpType(
                   {
-                    name: property.name,
-                    property: property.schema,
-                    required: property.required,
+                    name: param.property.name,
+                    property: param.property.schema,
+                    required: param.property.required,
                   },
                   contract,
                   true
                 );
-                return `${type} ${pascal(property.name)}`;
+                return `${type} ${csharpParameterName(param.name)}`;
               })
               .join(', ');
-            const initializer = subset
-              .map(property => `${pascal(property.name)} = ${pascal(property.name)}`)
+            const initializer = set
+              .flatMap(param =>
+                param.fields.map(field => `${pascal(field)} = ${csharpParameterName(param.name)}`)
+              )
               .join(', ');
             const doc = xmlMethodDoc(
               tag,
               op,
               option,
-              subset.map(property => ({
-                name: pascal(property.name),
-                description: parameterDescription(property),
+              set.map(param => ({
+                name: csharpParameterName(param.name).replace(/^@/, ''),
+                description: parameterDescription(param.property),
               })),
               result !== 'void'
             );
+            if (set.rest) {
+              const assignments = set
+                .flatMap(param =>
+                  param.fields.map(
+                    field =>
+                      `        ${restParamName(set)}.${pascal(field)} = ${csharpParameterName(param.name)};\n`
+                  )
+                )
+                .join('');
+              overloads.push(
+                `${doc.replace(/(    \/\/\/ <returns>|$)/, `    /// <param name="${restParamName(set)}">The remaining options; the positional values above take precedence.</param>\n$1`)}    public ${overloadResult} ${method}(${parameters}, ${option.name} ${restParamName(set)})\n    {\n${assignments}        ${overloadResult === 'void' ? '' : 'return '}this.${method}(${restParamName(set)});\n    }`
+              );
+              continue;
+            }
             overloads.push(
               `${doc}    public ${overloadResult} ${method}(${parameters}) =>\n        this.${method}(new ${option.name} { ${initializer} });`
             );
@@ -1211,4 +1329,12 @@ function csharpResult(
 
 export function emitCSharpClient(): void {
   emitCSharp(readContract());
+}
+
+/** Renames the value parameters of a sprite command helper to the command's names. */
+function csharpRenameCommandParams(text: string, name: string): string {
+  const names = commandValueNames(name.charAt(0).toLowerCase() + name.slice(1));
+  return text.replace(/(?<![\w.'"])(start|end|value)(?![\w'"(])/g, word =>
+    word === 'start' ? names.start : word === 'end' ? names.end : names.single
+  );
 }

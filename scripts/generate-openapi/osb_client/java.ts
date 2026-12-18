@@ -18,10 +18,13 @@ import {
   optionFor,
   optionsDescription,
   orderedProperties,
+  overloadSets,
+  restParamName,
   ownOperations,
   parameterDescription,
   parentOf,
   syntheticClientTags,
+  commandValueNames,
   pascal,
   readContract,
   refName,
@@ -29,6 +32,7 @@ import {
   runtimeTags,
   tagConstants,
 } from './shared';
+import type { OverloadParam } from './shared';
 import type { Contract, Operation, OptionModel, TagConstant } from './shared';
 
 /** Java keywords that cannot be method names. */
@@ -508,7 +512,7 @@ ${doc(`Adds a \`${name}\` command with linear easing.`)}
     public void ${name}(${params.replace('OsbEasing easing, ', '').replace('Double startTime, Double endTime, ', 'Double startTime, Double endTime, ')}) throws ApiException {
         ${name}(OsbEasing.NONE, ${args.replace(/easing, /, '')});
     }`;
-  const scalar = (name: string, kind: string) => {
+  const scalarRaw = (name: string, kind: string) => {
     const params = 'Double startTime, Double endTime, Double start, Double end';
     const base = `${doc(`Adds a \`${kind}\` command using an easing and a scalar range.`)}
     public void ${name}(Double time, Double value) throws ApiException {
@@ -518,7 +522,9 @@ ${doc(`Adds a \`${name}\` command with linear easing.`)}
       `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.scalar(start)).end(CommandValue.scalar(end)).build());`;
     return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}\n\n${base}`;
   };
-  const vector = (name: string, kind: string) => {
+  const scalar = (name: string, kind: string) =>
+    javaRenameCommandParams(scalarRaw(name, kind), name);
+  const vectorRaw = (name: string, kind: string) => {
     const params = 'Double startTime, Double endTime, Vector2 start, Vector2 end';
     const base = `${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Vector2 value) throws ApiException {
@@ -528,7 +534,9 @@ ${doc(`Adds a \`${name}\` command with linear easing.`)}
       `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.vector2(start)).end(CommandValue.vector2(end)).build());`;
     return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}\n\n${base}`;
   };
-  const color = (name: string, kind: string) => {
+  const vector = (name: string, kind: string) =>
+    javaRenameCommandParams(vectorRaw(name, kind), name);
+  const colorRaw = (name: string, kind: string) => {
     const params = 'Double startTime, Double endTime, Color4 start, Color4 end';
     const base = `${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Color4 value) throws ApiException {
@@ -538,6 +546,7 @@ ${doc(`Adds a \`${name}\` command with linear easing.`)}
       `command(CommandOptions.builder().kind(CommandRequestKind.${kindEnum(kind)}).startTime(startTime).endTime(endTime).easing(${easing}).start(CommandValue.color(start)).end(CommandValue.color(end)).build());`;
     return `${easingOverloads(name, params, 'startTime, endTime, start, end', call)}\n\n${base}`;
   };
+  const color = (name: string, kind: string) => javaRenameCommandParams(colorRaw(name, kind), name);
   const parameter = (
     name: string,
     parameter: string
@@ -550,7 +559,7 @@ ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
     public void ${name}(Double time) throws ApiException {
         ${name}(time, time);
     }`;
-  const axis = (name: string, kind: string, axis: 'x' | 'y', other: number) => {
+  const axisRaw = (name: string, kind: string, axis: 'x' | 'y', other: number) => {
     const params = 'Double startTime, Double endTime, Double start, Double end';
     const call = (easing: string) => {
       const point = (v: string) =>
@@ -564,6 +573,8 @@ ${doc(`Sets the ${axis.toUpperCase()} axis at a single time.`)}
         ${name}(OsbEasing.NONE, time, time, value, value);
     }`;
   };
+  const axis = (name: string, kind: string, axis: 'x' | 'y', other: number) =>
+    javaRenameCommandParams(axisRaw(name, kind, axis, other), name);
   const getter = (signature: string, summary: string, body: string) =>
     `${doc(summary)}
     public ${signature} throws ApiException { return ${body}; }`;
@@ -902,10 +913,10 @@ function emitJava(contract: Contract): void {
       }
       if (info.kind === 'point') models.add('Vector2');
       if (info.kind === 'sceneCameraClient') models.add('SceneCameraValue');
-      if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
+      if (isLayer && ['sprite', 'animation'].includes(osbClientResultInfo(tag, op).kind)) {
         models.add('Handle');
       }
-      if (isLayer && op.name === 'createSample') models.add('SampleHandle');
+      if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') models.add('SampleHandle');
       if (isSample && op.name === 'create') models.add('SampleHandle');
       if (isLayer && op.name === 'createGroup') models.add('LayerHandle');
       if (tag === 'Generator' && (op.name === 'getLayer' || op.name === 'createGroup')) {
@@ -949,11 +960,11 @@ function emitJava(contract: Contract): void {
         const apiMethod = javaApiMethodName(op.name);
         const info = osbClientResultInfo(tag, op);
         let text: string;
-        if (isLayer && op.name === 'createSprite') {
+        if (isLayer && info.kind === 'sprite') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        Handle handle = ${apiField}.${apiMethod}(${call});\n        return createSpriteClient(handle.getLayer(), handle.getSprite());\n    }`;
-        } else if (isLayer && op.name === 'createAnimation') {
+        } else if (isLayer && info.kind === 'animation') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        Handle handle = ${apiField}.${apiMethod}(${call});\n        return createAnimationClient(handle.getLayer(), handle.getSprite());\n    }`;
-        } else if (isLayer && op.name === 'createSample') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        SampleHandle handle = ${apiField}.${apiMethod}(${call});\n        return createSampleClient(handle.getLayer(), handle.getSample());\n    }`;
         } else if (isLayer && op.name === 'createGroup') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        LayerHandle handle = ${apiField}.${apiMethod}(${call});\n        return createGroupClient(handle.getLayer());\n    }`;
@@ -984,19 +995,16 @@ function emitJava(contract: Contract): void {
         }
         const overloads: string[] = [];
         if (op.name !== 'configure' && option && option.properties.length > 0) {
-          const order = orderedProperties(option);
-          const requiredCount = order.filter(property => property.required).length;
-          const start = requiredCount === 0 ? 0 : requiredCount;
-          for (let arity = start; arity <= order.length; arity++) {
-            const subset = order.slice(0, arity);
-            let combos: { property: OptionProperty; type: string }[][] = [[]];
-            for (const property of subset) {
+          for (const set of overloadSets(op, option)) {
+            let combos: { param: OverloadParam; type: string }[][] = [[]];
+            for (const param of set) {
+              const property = param.property;
               const branches = javaUnionBranches(contract, property.schema);
               if (branches.length > 0) {
                 combos = combos.flatMap(combo =>
                   branches.map(branch => [
                     ...combo,
-                    { property, type: `moe.tochi.osbtk.model.${branch}` },
+                    { param, type: `moe.tochi.osbtk.model.${branch}` },
                   ])
                 );
               } else {
@@ -1009,31 +1017,42 @@ function emitJava(contract: Contract): void {
                   new RegExp(`\\b${tag}\\b`, 'g'),
                   `moe.tochi.osbtk.model.${tag}`
                 );
-                combos = combos.map(combo => [...combo, { property, type }]);
+                combos = combos.map(combo => [...combo, { param, type }]);
               }
             }
             for (const combo of combos) {
-              const parameters = combo
-                .map(entry => `${entry.type} ${entry.property.name}`)
-                .join(', ');
+              const parameters = combo.map(entry => `${entry.type} ${entry.param.name}`).join(', ');
               const setters = combo
-                .map(entry => `.${entry.property.name}(${entry.property.name})`)
+                .flatMap(entry => entry.param.fields.map(field => `.${field}(${entry.param.name})`))
                 .join('');
-              const invocation = `${name}(${option.name}.builder()${setters}.build());`;
+              const invocation = set.rest
+                ? `${name}(${restParamName(set)}${setters}.build());`
+                : `${name}(${option.name}.builder()${setters}.build());`;
               const body =
                 result === 'void' ? `        ${invocation}` : `        return ${invocation}`;
               const doc = javaMethodDoc(
                 tag,
                 op,
                 option,
-                subset.map(property => ({
-                  name: property.name,
-                  description: parameterDescription(property),
-                })),
+                [
+                  ...set.map(param => ({
+                    name: param.name,
+                    description: parameterDescription(param.property),
+                  })),
+                  ...(set.rest
+                    ? [
+                        {
+                          name: restParamName(set),
+                          description:
+                            'A builder holding the remaining options; the positional values above take precedence.',
+                        },
+                      ]
+                    : []),
+                ],
                 result !== 'void'
               );
               overloads.push(
-                `${doc}    public ${result} ${name}(${parameters}) throws ApiException {\n${body}\n    }`
+                `${doc}    public ${result} ${name}(${parameters}${set.rest ? `, ${option.name}.Builder ${restParamName(set)}` : ''}) throws ApiException {\n${body}\n    }`
               );
             }
           }
@@ -1273,4 +1292,12 @@ import moe.tochi.osbtk.model.EasingValue;
 
 export function emitJavaClient(): void {
   emitJava(readContract());
+}
+
+/** Renames the value parameters of a sprite command helper to the command's names. */
+function javaRenameCommandParams(text: string, name: string): string {
+  const names = commandValueNames(name.charAt(0).toLowerCase() + name.slice(1));
+  return text.replace(/(?<![\w.'"])(start|end|value)(?![\w'"(])/g, word =>
+    word === 'start' ? names.start : word === 'end' ? names.end : names.single
+  );
 }

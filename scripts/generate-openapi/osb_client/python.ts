@@ -20,7 +20,9 @@ import {
   valueRequestBinding,
   runtimeValueTags,
   optionsDescription,
+  isCommandOperation,
   orderedProperties,
+  overloadSets,
   ownOperations,
   parameterDescription,
   parentOf,
@@ -916,11 +918,11 @@ function emitPython(contract: Contract): void {
             ? `${tag}API(self._configuration)`
             : 'self._api';
         let body: string;
-        if (isLayer && op.name === 'createSprite') {
+        if (isLayer && osbClientResultInfo(tag, op).kind === 'sprite') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
-        } else if (isLayer && op.name === 'createAnimation') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'animation') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_animation_client(handle.layer, handle.sprite)`;
-        } else if (isLayer && op.name === 'createSample') {
+        } else if (isLayer && osbClientResultInfo(tag, op).kind === 'sample') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_sample_client(handle.layer, handle.sample)`;
         } else if (isLayer && op.name === 'createGroup') {
           body = `        handle = self._api.${name}(${call})\n        return self._create_group_client(handle.layer)`;
@@ -963,29 +965,42 @@ function emitPython(contract: Contract): void {
         if (overload.length === 0) {
           return `    def ${name}(self${args}) -> ${result}:\n${pythonMethodDoc(tag, op, option, docParams)}${body}`;
         }
-        const requiredCount = overload.filter(property => property.required).length;
-        const start = requiredCount === 0 ? 0 : requiredCount;
+        const sets = overloadSets(op, option!);
         const signatures: string[] = [];
-        for (let arity = start; arity <= overload.length; arity++) {
-          const subset = overload.slice(0, arity);
-          const parameters = subset
-            .map(property => {
+        for (const set of sets) {
+          const parameters = set
+            .map(param => {
               const type = pythonOptionType(contract, option, {
-                name: property.name,
-                schema: property.schema,
-                required: property.required,
+                name: param.property.name,
+                schema: param.property.schema,
+                required: param.property.required,
               });
-              return `${pythonIdentifier(property.name)}: ${type}`;
+              return `${pythonIdentifier(param.name)}: ${type}`;
             })
+            .concat(
+              set.rest
+                ? [
+                    '*',
+                    ...set.rest.map(property => {
+                      const type = pythonOptionType(contract, option, {
+                        name: property.name,
+                        schema: property.schema,
+                        required: false,
+                      });
+                      return `${pythonIdentifier(property.name)}: ${type} = None`;
+                    }),
+                  ]
+                : []
+            )
             .join(', ');
           signatures.push(
             `    @overload\n    def ${name}(self${parameters ? `, ${parameters}` : ''}) -> ${result}:\n${pythonMethodDoc(
               tag,
               op,
               option,
-              subset.map(property => ({
-                name: pythonIdentifier(property.name),
-                description: parameterDescription(property),
+              set.map(param => ({
+                name: pythonIdentifier(param.name),
+                description: parameterDescription(param.property),
               }))
             )}        ...`
           );
@@ -998,6 +1013,19 @@ function emitPython(contract: Contract): void {
             [{ name: 'options', description: optionsDescription(option) }]
           )}        ...`
         );
+        if (isCommandOperation(op)) {
+          const branches = sets
+            .map(
+              set =>
+                `        elif len(args) == ${set.length}:\n            options = ${option.name}(${set
+                  .flatMap((param, index) =>
+                    param.fields.map(field => `${pythonIdentifier(field)}=args[${index}]`)
+                  )
+                  .join(', ')})`
+            )
+            .join('\n');
+          return `${signatures.join('\n\n')}\n\n    def ${name}(self, *args: object, **kwargs: object) -> ${result}:\n${pythonMethodDoc(tag, op, option, docParams)}        if len(args) == 1 and isinstance(args[0], ${option.name}):\n            options = args[0]\n${branches}\n        elif not args:\n            options = ${option.name}(**kwargs)\n        else:\n            raise TypeError(\"${name}: unsupported arguments\")\n${body}`;
+        }
         return `${signatures.join('\n\n')}\n\n    def ${name}(self, *args: object, **kwargs: object) -> ${result}:\n${pythonMethodDoc(tag, op, option, docParams)}        options = args[0] if args and isinstance(args[0], ${option.name}) else ${option.name}(*args, **kwargs)\n${body}`;
       })
       .join('\n\n');

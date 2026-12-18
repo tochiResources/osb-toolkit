@@ -21,12 +21,16 @@ import {
   operationSummary,
   optionFor,
   optionsDescription,
+  isCommandOperation,
   orderedProperties,
+  overloadSets,
+  restParamName,
   ownOperations,
   parentOf,
   runtimeValueTags,
   syntheticClientTags,
   parameterDescription,
+  commandValueNames,
   pascal,
   readContract,
   runtimeTags,
@@ -873,55 +877,49 @@ function tsMethod(
     return `${tsDoc(tag, op, option, params)}    ${methodPrefix}async ${op.name}(${args}): Promise<${result}> {\n${statement}\n    }`;
   }
 
-  const first = overload[0];
-  const firstVar = `optionsOr${pascal(first.name)}`;
-  const implParam = (property: OptionProperty): string => {
-    const name = tsParamName(property.name);
-    return name === 'options' ? 'optionsValue' : name;
-  };
-  const implementation = [
-    `${firstVar}?: ${option.name} | ${tsPropertyTypeFor(option, first, modelType)}`,
-    ...overload
-      .slice(1)
-      .map(
-        property => `${implParam(property)}?: ${tsPropertyTypeFor(option, property, modelType)}`
-      ),
-  ].join(', ');
-  const fields = overload
-    .map(property => `${property.name}: ${property === first ? firstVar : implParam(property)}`)
-    .join(', ');
-  const prelude = `        const options: ${option.name} = ${tsGuardName(option)}(${firstVar})\n            ? ${firstVar}\n            : ({ ${fields} } as ${option.name});`;
-  const requiredCount = overload.filter(property => property.required).length;
-  const start = requiredCount === 0 ? 0 : requiredCount;
-  const signatures: string[] = [];
-  for (let arity = start; arity <= overload.length; arity++) {
-    const subset = overload.slice(0, arity);
-    const parameters = subset
-      .map(
-        property =>
-          `${tsParamName(property.name)}: ${tsPropertyTypeFor(option, property, modelType)}`
-      )
-      .join(', ');
-    const doc = tsDoc(
-      tag,
-      op,
-      option,
-      subset.map(property => ({
-        name: tsParamName(property.name),
-        description: parameterDescription(property),
-      }))
+  const sets = overloadSets(op, option);
+  const signatures = sets.map(set => {
+    const positional = set.map(
+      param => `${tsParamName(param.name)}: ${tsPropertyTypeFor(option, param.property, modelType)}`
     );
-    signatures.push(
-      `${doc}    ${methodPrefix}async ${op.name}(${parameters}): Promise<${result}>;`
-    );
-  }
+    const rest = set.rest
+      ? [
+          `${restParamName(set)}?: Omit<${option.name}, ${set.map(param => `'${param.property.name}'`).join(' | ') || 'never'}>`,
+        ]
+      : [];
+    const doc = tsDoc(tag, op, option, [
+      ...set.map(param => ({
+        name: tsParamName(param.name),
+        description: parameterDescription(param.property),
+      })),
+      ...(set.rest
+        ? [
+            {
+              name: restParamName(set),
+              description: `The remaining options (${set.rest.map(property => `\`${property.name}\``).join(', ')}).`,
+            },
+          ]
+        : []),
+    ]);
+    return `${doc}    ${methodPrefix}async ${op.name}(${[...positional, ...rest].join(', ')}): Promise<${result}>;`;
+  });
   signatures.push(
     `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
   );
+  const cases = sets
+    .map(set => {
+      const fields = set.flatMap((param, index) =>
+        param.fields.map(field => `${field}: args[${index}]`)
+      );
+      const spread = set.rest ? [`...(args[${set.length}] as object | undefined)`] : [];
+      return `args.length === ${set.length + (set.rest ? 1 : 0)}\n            ? ({ ${[...spread, ...fields].join(', ')} } as ${option.name})`;
+    })
+    .join('\n            : ');
+  const prelude = `        const options: ${option.name} =\n            args.length === 1 && ${tsGuardName(option)}(args[0])\n            ? args[0]\n            : ${cases}\n            : (() => {\n                  throw new TypeError(\`${op.name}: unsupported arguments\`);\n              })();`;
   const implementationDoc = tsDoc(tag, op, option, [
     { name: 'options', description: optionsDescription(option) },
   ]);
-  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
+  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(...args: unknown[]): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
 }
 
 /** The typed command helpers on the osbClient `Sprite` client (the three shapes). */
@@ -929,7 +927,7 @@ function tsSpriteExtras(): string {
   const point = '{ x: number; y: number }';
   const color = '{ r: number; g: number; b: number; a: number }';
   const doc = (text: string) => `    /**\n     * ${text}\n     */\n`;
-  const scalar = (name: string, kind: string): string => {
+  const scalarRaw = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
     return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
 ${d}    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
@@ -944,7 +942,8 @@ ${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: numb
         }
     }`;
   };
-  const vector = (name: string, kind: string): string => {
+  const scalar = (name: string, kind: string) => tsRenameCommandParams(scalarRaw(name, kind), name);
+  const vectorRaw = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
     return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
 ${d}    async ${name}(startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
@@ -959,7 +958,8 @@ ${d}    async ${name}(a: CommandEasing | number, b: number | ${point}, c?: numbe
         }
     }`;
   };
-  const rgba = (name: string, kind: string): string => {
+  const vector = (name: string, kind: string) => tsRenameCommandParams(vectorRaw(name, kind), name);
+  const rgbaRaw = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
     return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
 ${d}    async ${name}(startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
@@ -974,6 +974,7 @@ ${d}    async ${name}(a: CommandEasing | number, b: number | ${color}, c?: numbe
         }
     }`;
   };
+  const rgba = (name: string, kind: string) => tsRenameCommandParams(rgbaRaw(name, kind), name);
   const parameter = (name: string, parameter: string): string => {
     const d = doc(`Adds a \`${parameter}\` parameter command.`);
     return `${d}    async ${name}(startTime: number, endTime: number): Promise<void>;
@@ -990,7 +991,12 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
         });
     }`;
   };
-  const axisVector = (name: string, kind: string, axis: 'x' | 'y', otherValue: number): string => {
+  const axisVectorRaw = (
+    name: string,
+    kind: string,
+    axis: 'x' | 'y',
+    otherValue: number
+  ): string => {
     const d = doc(`Adds a \`${kind}\` command on the ${axis.toUpperCase()} axis.`);
     const pointExpr = `(v: number) => ({ x: ${axis === 'x' ? 'v' : String(otherValue)}, y: ${axis === 'y' ? 'v' : String(otherValue)} })`;
     return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
@@ -1007,6 +1013,8 @@ ${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: numb
         }
     }`;
   };
+  const axisVector = (name: string, kind: string, axis: 'x' | 'y', otherValue: number) =>
+    tsRenameCommandParams(axisVectorRaw(name, kind, axis, otherValue), name);
   const simple = (signature: string, summary: string, body: string): string =>
     `${doc(summary)}    ${signature} {\n${body}\n    }`;
   return [
@@ -1682,4 +1690,20 @@ ${valueCases}
 
 export function emitTypeScriptClient(): void {
   emitTypeScript(readContract());
+}
+
+/** Renames the value parameters of a sprite command helper's overload signatures. */
+function tsRenameCommandParams(text: string, name: string): string {
+  const names = commandValueNames(name);
+  return text
+    .split('\n')
+    .map(line =>
+      /^\s+async \w+\((?!a: )/.test(line)
+        ? line
+            .replace(/\bstart(?=: )/, names.start)
+            .replace(/\bend(?=: )/, names.end)
+            .replace(/\bvalue(?=: )/, names.single)
+        : line
+    )
+    .join('\n');
 }

@@ -54,6 +54,12 @@ const core = new Set([
   'Timeline',
   'Color',
   'Math',
+  'Vector2',
+  'Vector3',
+  'Vector4',
+  'Matrix4',
+  'Quaternion',
+  'Box2',
   'Command',
   'Origin',
   'Easing',
@@ -90,6 +96,13 @@ const runtime = new Set([
   'Camera2d',
   'Camera3d',
   'World',
+  'Layer2d',
+  'Layer3d',
+  'World2d',
+  'World3d',
+  'StoryboardObjectGenerator',
+  'StoryboardObjectScene2d',
+  'StoryboardObjectScene3d',
   'TimelineContext',
 ]);
 
@@ -102,6 +115,13 @@ export const runtimeValueTags = new Set([
   'Beatmap',
   'ControlPoint',
   'World',
+  'Layer2d',
+  'Layer3d',
+  'World2d',
+  'World3d',
+  'StoryboardObjectGenerator',
+  'StoryboardObjectScene2d',
+  'StoryboardObjectScene3d',
   'Object2d',
   'Object3d',
   'Node2d',
@@ -145,6 +165,14 @@ export function valueModelName(tag: string): string {
     case 'Mesh3d':
     case 'Animation3d':
       return 'Node3d';
+    case 'World2d':
+    case 'World3d':
+    case 'StoryboardObjectGenerator':
+      return 'World';
+    case 'StoryboardObjectScene2d':
+      return 'Scene2d';
+    case 'StoryboardObjectScene3d':
+      return 'Scene3d';
     default:
       return tag;
   }
@@ -172,7 +200,12 @@ export function valueBindingProperty(tag: string): string | undefined {
     case 'Scene3d':
       return 'scene';
     case 'World':
+    case 'World2d':
+    case 'World3d':
       return 'world';
+    case 'Layer2d':
+    case 'Layer3d':
+      return 'layer';
     case 'Object2d':
     case 'Object3d':
     case 'Node2d':
@@ -316,27 +349,6 @@ export function generatorValueFactoryTag(op: Operation): string | undefined {
     getNode: 'Node3d',
     createNode3d: 'Node3d',
     getNode3d: 'Node3d',
-    createSprite2d: 'Sprite2d',
-    getSprite2d: 'Sprite2d',
-    createSprite3d: 'Sprite3d',
-    getSprite3d: 'Sprite3d',
-    createLine2d: 'Line2d',
-    getLine2d: 'Line2d',
-    createLine3d: 'Line3d',
-    getLine3d: 'Line3d',
-    createLine3dEx: 'Line3d',
-    createTriangle2d: 'Triangle2d',
-    getTriangle2d: 'Triangle2d',
-    createTriangle3d: 'Triangle3d',
-    getTriangle3d: 'Triangle3d',
-    createMesh2d: 'Mesh2d',
-    getMesh2d: 'Mesh2d',
-    createMesh3d: 'Mesh3d',
-    getMesh3d: 'Mesh3d',
-    createAnimation2d: 'Animation2d',
-    getAnimation2d: 'Animation2d',
-    createAnimation3d: 'Animation3d',
-    getAnimation3d: 'Animation3d',
     createCamera2d: 'Camera2d',
     getCamera2d: 'Camera2d',
     createCamera3d: 'Camera3d',
@@ -346,6 +358,10 @@ export function generatorValueFactoryTag(op: Operation): string | undefined {
     getScene: 'Scene2d',
     createScene3d: 'Scene3d',
     createWorld: 'World',
+    createWorld2d: 'World2d',
+    createWorld3d: 'World3d',
+    getLayer2d: 'Layer2d',
+    getLayer3d: 'Layer3d',
     getWorld: 'World',
   };
   return map[op.name];
@@ -376,9 +392,31 @@ export function sceneValueFactoryTag(op: Operation): string | undefined {
   return map[op.name];
 }
 
+/** The runtime value tag produced by a `Layer2d`/`Layer3d` object factory, if any. */
+export function layerValueFactoryTag(op: Operation): string | undefined {
+  if (op.tag !== 'Layer2d' && op.tag !== 'Layer3d') return undefined;
+  const suffix = op.tag === 'Layer2d' ? '2d' : '3d';
+  const match = /^(?:create|get)(Sprite|Animation|Line|LineEx|Triangle|Mesh)$/.exec(op.name);
+  if (!match) return undefined;
+  const kind = match[1] === 'LineEx' ? 'Line' : match[1];
+  return `${kind}${suffix}`;
+}
+
+/** The axis-specific world class produced by `World2d.create` / `World3d.create`. */
+function worldValueFactoryTag(op: Operation): string | undefined {
+  return (op.tag === 'World2d' || op.tag === 'World3d') && op.name === 'create'
+    ? op.tag
+    : undefined;
+}
+
 /** Any runtime value tag produced by a factory-like operation. */
 export function valueFactoryTag(tag: string, op: Operation): string | undefined {
-  return generatorValueFactoryTag(op) ?? sceneValueFactoryTag(op);
+  return (
+    generatorValueFactoryTag(op) ??
+    sceneValueFactoryTag(op) ??
+    layerValueFactoryTag(op) ??
+    worldValueFactoryTag(op)
+  );
 }
 
 /** Whether `getCamera` returns the 2D-or-3D camera union wrapper. */
@@ -420,7 +458,8 @@ export const clientParent: Record<string, string | undefined> = {
   Triangle2d: 'Sprite2d',
   Mesh2d: 'Sprite2d',
   Camera2d: 'Node2d',
-  Scene2d: 'Object2d',
+  StoryboardObjectScene2d: 'Object2d',
+  Scene2d: 'StoryboardObjectScene2d',
   Object3d: undefined,
   Node3d: 'Object3d',
   Sprite3d: 'Node3d',
@@ -430,7 +469,14 @@ export const clientParent: Record<string, string | undefined> = {
   Animation2d: 'Sprite2d',
   Animation3d: 'Sprite3d',
   Camera3d: 'Node3d',
-  Scene3d: 'Object3d',
+  StoryboardObjectScene3d: 'Object3d',
+  Scene3d: 'StoryboardObjectScene3d',
+  StoryboardObjectGenerator: undefined,
+  World: 'StoryboardObjectGenerator',
+  World2d: 'World',
+  World3d: 'World',
+  Layer2d: undefined,
+  Layer3d: undefined,
 };
 
 /** The parent class name of a generated client class, if it inherits another. */
@@ -455,7 +501,8 @@ function sameOperationSignature(a: Operation, b: Operation): boolean {
     a.name === b.name &&
     a.body === b.body &&
     a.result === b.result &&
-    Boolean(a.resultArray) === Boolean(b.resultArray)
+    Boolean(a.resultArray) === Boolean(b.resultArray) &&
+    valueFactoryTag(a.tag, a) === valueFactoryTag(b.tag, b)
   );
 }
 
@@ -616,8 +663,50 @@ const valueBindingNames = new Set([
   'world',
 ]);
 
+/**
+ * Resolves `allOf` composition (Rust `#[serde(flatten)]`) into a schema with the
+ * merged `properties`/`required` of every part. The `allOf` list is kept so
+ * emitters can still detect the parent model; `x-osbtk-parent` names it.
+ */
+function flattenAllOf(schemas: Record<string, any>): void {
+  const resolved = new Map<string, any>();
+  const resolve = (name: string): any => {
+    const cached = resolved.get(name);
+    if (cached) return cached;
+    const schema = schemas[name];
+    if (!schema || !Array.isArray(schema.allOf)) return schema;
+    const properties: Record<string, any> = {};
+    const required: string[] = [];
+    let parent: string | undefined;
+    for (const part of schema.allOf) {
+      const ref = refName(part);
+      const base = ref ? resolve(ref) : part;
+      if (ref && !parent) parent = ref;
+      Object.assign(properties, base?.properties ?? {});
+      required.push(...(base?.required ?? []));
+    }
+    Object.assign(properties, schema.properties ?? {});
+    required.push(...(schema.required ?? []));
+    const merged = {
+      ...schema,
+      type: schema.type ?? 'object',
+      properties,
+      required: [...new Set(required)],
+      ...(parent ? { 'x-osbtk-parent': parent } : {}),
+    };
+    resolved.set(name, merged);
+    return merged;
+  };
+  for (const name of Object.keys(schemas)) schemas[name] = resolve(name);
+}
+
 export function readContract(): Contract {
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
+  flattenAllOf(spec.components.schemas);
+  for (const [name, schema] of Object.entries<any>(spec.components.schemas)) {
+    if (schema?.['x-osbtk-parent']) schemaParents.set(name, schema['x-osbtk-parent']);
+    if (schema?.required) schemaRequired.set(name, schema.required);
+  }
   const schemaNames = new Set(Object.keys(spec.components.schemas));
   const requestTags = new Map<string, Set<string>>();
   for (const item of Object.values<any>(spec.paths ?? {})) {
@@ -836,9 +925,12 @@ export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   if (tag === 'Generator' && op.name === 'getLayer') return { kind: 'layerClient' };
   if (tag === 'Generator' && op.name === 'getGroup') return { kind: 'groupClient' };
   if (tag === 'Generator' && op.name === 'createGroup') return { kind: 'groupClient' };
-  if (layerBound && op.name === 'createSprite') return { kind: 'sprite' };
-  if (layerBound && op.name === 'createAnimation') return { kind: 'animation' };
-  if (layerBound && op.name === 'createSample') return { kind: 'sample' };
+  if (layerBound && (op.name === 'createSprite' || op.name === 'getSprite'))
+    return { kind: 'sprite' };
+  if (layerBound && (op.name === 'createAnimation' || op.name === 'getAnimation'))
+    return { kind: 'animation' };
+  if (layerBound && (op.name === 'createSample' || op.name === 'getSample'))
+    return { kind: 'sample' };
   if (tag === 'Sample' && op.name === 'create') return { kind: 'sample' };
   if (layerBound && op.name === 'createGroup') return { kind: 'groupObject' };
   if (tag === 'Generator' && op.name === 'createAudio') return { kind: 'audioClient' };
@@ -862,6 +954,29 @@ export function jsdoc(text: string | undefined, indent = ''): string {
 }
 
 /** The osbClient option type for a request schema. */
+/**
+ * The declaration order of a request's properties the way OpenAPI generators
+ * see it: `allOf` parts first (in order, recursively), then the schema's own
+ * properties, each part alphabetical.
+ */
+export function composedPropertyOrder(source: string, contract: Contract): string[] {
+  const order: string[] = [];
+  const visit = (schema: any): void => {
+    if (!schema) return;
+    if (Array.isArray(schema.allOf)) {
+      for (const part of schema.allOf) {
+        const ref = refName(part);
+        visit(ref ? contract.schemas[ref] : part);
+      }
+    }
+    for (const name of Object.keys(schema.properties ?? {}).sort()) {
+      if (!order.includes(name)) order.push(name);
+    }
+  };
+  visit(contract.schemas[source]);
+  return order;
+}
+
 export function allRequestProperties(
   source: string,
   contract: Contract
@@ -899,12 +1014,41 @@ export function optionsDescription(option: OptionModel): string {
 
 /** The friendly positional order for the most-used options. */
 const preferredOrder: Record<string, string[]> = {
+  LayerTextCreateRequest: ['text', 'position', 'unit', 'style'],
+  TextMeasureRequest: ['text', 'style'],
+  TextRenderRequest: ['text', 'output', 'style'],
+  TextUnitsRequest: ['text', 'directory', 'unit', 'style'],
+  TextStyle: ['size', 'color', 'font'],
+  ImageGlowRequest: ['path', 'output', 'radius', 'color'],
+  ImageDropShadowRequest: ['path', 'output', 'offsetX', 'offsetY', 'blur', 'color'],
+  ImageOutlineRequest: ['path', 'output', 'width', 'color'],
+  ImageBevelRequest: ['path', 'output', 'strength', 'highlight', 'shadow'],
+  ImageGradientMapRequest: ['path', 'output', 'black', 'white'],
+  ImagePatternRequest: ['path', 'output', 'kind', 'size', 'color', 'opacity'],
+  ImageAdjustRequest: ['path', 'output', 'amount'],
+  ImageFilterRequest: ['path', 'output'],
+  ImageResizeRequest: ['path', 'output', 'width', 'height'],
+  ImageGlow: ['radius', 'color'],
+  ImageDropShadow: ['offsetX', 'offsetY', 'blur', 'color'],
+  ImageOutline: ['width', 'color'],
+  ImageBevel: ['strength', 'highlight', 'shadow'],
+  ImageGradientMap: ['black', 'white'],
+  ImagePattern: ['kind', 'size', 'color', 'opacity'],
+  ImageColor: ['r', 'g', 'b', 'a'],
+  SpriteSwitchTextureRequest: ['time', 'texturePath', 'overlap'],
+  HelperRequest: ['name', 'input'],
   LayerHandleRequest: ['name', 'osbLayer'],
   Node2dCreateRequest: ['layer', 'name'],
   Node3dCreateRequest: ['layer', 'name'],
   Scene2dCreateNodeRequest: ['layer', 'name'],
   Line2dCreateRequest: ['texturePath', 'bitmapSize', 'origin', 'name'],
   Triangle2dCreateRequest: ['texturePath', 'bitmapSize', 'origin', 'name'],
+  Sprite2dCreateRequest: ['texturePath', 'origin', 'name'],
+  Sprite3dCreateRequest: ['texturePath', 'origin', 'name'],
+  Mesh2dCreateRequest: ['texturePath', 'origin', 'name'],
+  Line3dCreateRequest: ['texturePath', 'bitmapSize', 'origin', 'name'],
+  Line3dExCreateRequest: ['texturePath', 'edgeSprite', 'capSprite', 'origin'],
+  Triangle3dCreateRequest: ['texturePath', 'bitmapSize', 'origin', 'name'],
   CreateSpriteRequest: ['path', 'origin', 'position', 'layer'],
   CreateAnimationRequest: [
     'path',
@@ -974,81 +1118,103 @@ const preferredOrder: Record<string, string[]> = {
   MathLog10Request: ['value'],
   MathLog2Request: ['value'],
   MathAtan2Request: ['y', 'x'],
-  MathVec2AddRequest: ['a', 'b'],
-  MathVec2SubtractRequest: ['a', 'b'],
-  MathVec2MultiplyRequest: ['a', 'b'],
-  MathVec2ScaleRequest: ['value', 'factor'],
-  MathVec2DotRequest: ['a', 'b'],
-  MathVec2LengthRequest: ['value'],
-  MathVec2LengthSquaredRequest: ['value'],
-  MathVec2NormalizeRequest: ['value'],
-  MathVec2DistanceRequest: ['a', 'b'],
-  MathVec2LerpRequest: ['a', 'b', 't'],
-  MathVec2PerpendicularRequest: ['value'],
-  MathVec2NegateRequest: ['value'],
-  MathVec2MinRequest: ['a', 'b'],
-  MathVec2MaxRequest: ['a', 'b'],
-  MathVec2ReflectRequest: ['vector', 'normal'],
-  MathVec3AddRequest: ['a', 'b'],
-  MathVec3SubtractRequest: ['a', 'b'],
-  MathVec3MultiplyRequest: ['a', 'b'],
-  MathVec3ScaleRequest: ['value', 'factor'],
-  MathVec3DotRequest: ['a', 'b'],
-  MathVec3CrossRequest: ['a', 'b'],
-  MathVec3LengthRequest: ['value'],
-  MathVec3NormalizeRequest: ['value'],
-  MathVec3LerpRequest: ['a', 'b', 't'],
-  MathVec3NegateRequest: ['value'],
-  MathVec3XyRequest: ['value'],
-  MathVec4AddRequest: ['a', 'b'],
-  MathVec4SubtractRequest: ['a', 'b'],
-  MathVec4ScaleRequest: ['value', 'factor'],
-  MathVec4DotRequest: ['a', 'b'],
-  MathVec4LengthRequest: ['value'],
-  MathVec4NormalizeRequest: ['value'],
-  MathMatrixIdentityRequest: [],
-  MathMatrixMultiplyRequest: ['a', 'b'],
-  MathMatrixTransposeRequest: ['value'],
-  MathMatrixDeterminantRequest: ['value'],
-  MathMatrixTranslationRequest: ['translation'],
-  MathMatrixScaleRequest: ['scale'],
-  MathMatrixRotationXRequest: ['angle'],
-  MathMatrixRotationYRequest: ['angle'],
-  MathMatrixRotationZRequest: ['angle'],
-  MathMatrixFromEulerRequest: ['x', 'y', 'z'],
-  MathMatrixFromQuaternionRequest: ['quaternion'],
-  MathMatrixTransformPointRequest: ['matrix', 'point'],
-  MathMatrixTransformVectorRequest: ['matrix', 'vector'],
-  MathMatrixLookAtRequest: ['eye', 'target', 'up'],
-  MathMatrixPerspectiveRequest: ['fovY', 'aspect', 'near', 'far'],
-  MathMatrixOrthographicRequest: ['left', 'right', 'bottom', 'top', 'near', 'far'],
-  MathQuaternionIdentityRequest: [],
-  MathQuaternionFromAxisAngleRequest: ['axis', 'angle'],
-  MathQuaternionFromEulerRequest: ['x', 'y', 'z'],
-  MathQuaternionLengthRequest: ['quaternion'],
-  MathQuaternionNormalizeRequest: ['quaternion'],
-  MathQuaternionToMatrixRequest: ['quaternion'],
-  MathQuaternionConjugateRequest: ['quaternion'],
-  MathQuaternionDotRequest: ['a', 'b'],
-  MathQuaternionMultiplyRequest: ['a', 'b'],
-  MathQuaternionRotateVectorRequest: ['quaternion', 'vector'],
-  MathQuaternionSlerpRequest: ['a', 'b', 't'],
-  MathBoxCenterRequest: ['box'],
-  MathBoxSizeRequest: ['box'],
-  MathBoxContainsRequest: ['box', 'point'],
-  MathBoxFromCenterSizeRequest: ['center', 'size'],
-  MathColorFromHslRequest: ['hsl'],
-  MathColorFromHsbRequest: ['hue', 'saturation', 'brightness', 'alpha'],
-  MathColorToHslRequest: ['color'],
-  MathColorLerpRequest: ['a', 'b', 't'],
-  MathColorMultiplyRgbRequest: ['color', 'factor'],
-  MathColorToRgba8Request: ['color'],
-  MathColorNamedRequest: ['name'],
+  Vector2AddRequest: ['a', 'b'],
+  Vector2SubtractRequest: ['a', 'b'],
+  Vector2MultiplyRequest: ['a', 'b'],
+  Vector2ScaleRequest: ['value', 'factor'],
+  Vector2DotRequest: ['a', 'b'],
+  Vector2LengthRequest: ['value'],
+  Vector2LengthSquaredRequest: ['value'],
+  Vector2NormalizeRequest: ['value'],
+  Vector2DistanceRequest: ['a', 'b'],
+  Vector2LerpRequest: ['a', 'b', 't'],
+  Vector2PerpendicularRequest: ['value'],
+  Vector2NegateRequest: ['value'],
+  Vector2MinRequest: ['a', 'b'],
+  Vector2MaxRequest: ['a', 'b'],
+  Vector2ReflectRequest: ['vector', 'normal'],
+  Vector3AddRequest: ['a', 'b'],
+  Vector3SubtractRequest: ['a', 'b'],
+  Vector3MultiplyRequest: ['a', 'b'],
+  Vector3ScaleRequest: ['value', 'factor'],
+  Vector3DotRequest: ['a', 'b'],
+  Vector3CrossRequest: ['a', 'b'],
+  Vector3LengthRequest: ['value'],
+  Vector3NormalizeRequest: ['value'],
+  Vector3LerpRequest: ['a', 'b', 't'],
+  Vector3NegateRequest: ['value'],
+  Vector3XyRequest: ['value'],
+  Vector4AddRequest: ['a', 'b'],
+  Vector4SubtractRequest: ['a', 'b'],
+  Vector4ScaleRequest: ['value', 'factor'],
+  Vector4DotRequest: ['a', 'b'],
+  Vector4LengthRequest: ['value'],
+  Vector4NormalizeRequest: ['value'],
+  Matrix4IdentityRequest: [],
+  Matrix4MultiplyRequest: ['a', 'b'],
+  Matrix4TransposeRequest: ['value'],
+  Matrix4DeterminantRequest: ['value'],
+  Matrix4TranslationRequest: ['translation'],
+  Matrix4ScaleRequest: ['scale'],
+  Matrix4RotationXRequest: ['angle'],
+  Matrix4RotationYRequest: ['angle'],
+  Matrix4RotationZRequest: ['angle'],
+  Matrix4FromEulerRequest: ['x', 'y', 'z'],
+  Matrix4FromQuaternionRequest: ['quaternion'],
+  Matrix4TransformPointRequest: ['matrix', 'point'],
+  Matrix4TransformVectorRequest: ['matrix', 'vector'],
+  Matrix4LookAtRequest: ['eye', 'target', 'up'],
+  Matrix4PerspectiveRequest: ['fovY', 'aspect', 'near', 'far'],
+  Matrix4OrthographicRequest: ['left', 'right', 'bottom', 'top', 'near', 'far'],
+  QuaternionIdentityRequest: [],
+  QuaternionFromAxisAngleRequest: ['axis', 'angle'],
+  QuaternionFromEulerRequest: ['x', 'y', 'z'],
+  QuaternionLengthRequest: ['quaternion'],
+  QuaternionNormalizeRequest: ['quaternion'],
+  QuaternionToMatrixRequest: ['quaternion'],
+  QuaternionConjugateRequest: ['quaternion'],
+  QuaternionDotRequest: ['a', 'b'],
+  QuaternionMultiplyRequest: ['a', 'b'],
+  QuaternionRotateVectorRequest: ['quaternion', 'vector'],
+  QuaternionSlerpRequest: ['a', 'b', 't'],
+  Box2CenterRequest: ['box'],
+  Box2SizeRequest: ['box'],
+  Box2ContainsRequest: ['box', 'point'],
+  Box2FromCenterSizeRequest: ['center', 'size'],
+  ColorFromHslRequest: ['hsl'],
+  ColorFromHsbRequest: ['hue', 'saturation', 'brightness', 'alpha'],
+  ColorToHslRequest: ['color'],
+  ColorLerpRequest: ['a', 'b', 't'],
+  ColorMultiplyRgbRequest: ['color', 'factor'],
+  ColorToRgba8Request: ['color'],
+  ColorNamedRequest: ['name'],
 };
 
 /** Properties in the order used by the positional convenience overload. */
+/** `allOf` parent of each request schema, filled by `readContract`. */
+const schemaParents = new Map<string, string>();
+/** Each schema's `required` list, in Rust declaration order (properties are alphabetical). */
+const schemaRequired = new Map<string, string[]>();
+
+/** The preferred positional order of a request, inherited from its `allOf` parent. */
+function preferredOrderOf(source: string): string[] {
+  let current: string | undefined = source;
+  while (current) {
+    const preferred = preferredOrder[current];
+    if (preferred) return preferred;
+    current = schemaParents.get(current);
+  }
+  return [];
+}
+
 export function orderedProperties(option: OptionModel): OptionProperty[] {
-  const preferred = preferredOrder[option.source] ?? [];
+  const preferred = preferredOrderOf(option.source);
+  // Required fields keep their declaration order; optional ones stay alphabetical.
+  const requiredOrder = schemaRequired.get(option.source) ?? [];
+  const declared = (property: OptionProperty): number => {
+    const index = requiredOrder.indexOf(property.name);
+    return index < 0 ? requiredOrder.length : index;
+  };
   const byName = new Map(option.properties.map(property => [property.name, property]));
   const ordered = preferred.flatMap(name => {
     const property = byName.get(name);
@@ -1056,6 +1222,152 @@ export function orderedProperties(option: OptionModel): OptionProperty[] {
   });
   const remaining = option.properties
     .filter(property => !preferred.includes(property.name))
-    .sort((a, b) => Number(b.required) - Number(a.required) || a.name.localeCompare(b.name));
+    .sort(
+      (a, b) =>
+        Number(b.required) - Number(a.required) ||
+        declared(a) - declared(b) ||
+        a.name.localeCompare(b.name)
+    );
   return [...ordered, ...remaining].sort((a, b) => Number(b.required) - Number(a.required));
+}
+
+/**
+ * A method overload's positional parameters. When `rest` is set the overload ends with an
+ * options parameter carrying those remaining (non-positional) fields.
+ */
+export type OverloadSet = OverloadParam[] & { rest?: OptionProperty[] };
+
+/** One positional parameter of a method overload: its name and the option fields it fills. */
+export interface OverloadParam {
+  name: string;
+  property: OptionProperty;
+  fields: string[];
+}
+
+const commandRequestPattern =
+  /^(?:Node|Object)[23]d(?:Scalar|Vector|Parameter|Toggle)CommandRequest$|^Object[23]d(?:Fade|Color)Request$|^Command(?:Scalar|Vector|Color|Parameter)?CreateRequest$/;
+
+const commandValueNameTable: Record<string, string> = {
+  move: 'position',
+  moveX: 'x',
+  moveY: 'y',
+  moveZ: 'z',
+  scale: 'scale',
+  scaleVec: 'scale',
+  scaleX: 'scaleX',
+  scaleY: 'scaleY',
+  scaleZ: 'scaleZ',
+  rotate: 'rotation',
+  rotateX: 'rotationX',
+  rotateY: 'rotationY',
+  rotateZ: 'rotationZ',
+  anchor: 'anchor',
+  anchorX: 'anchorX',
+  anchorY: 'anchorY',
+  anchorZ: 'anchorZ',
+  fade: 'fade',
+  color: 'color',
+  colorHsb: 'color',
+};
+
+/**
+ * The value parameter names of a storyboard command, following OsbSprite:
+ * `moveX(time, x)` / `moveX(startTime, endTime, startX, endX)`.
+ */
+export function commandValueNames(command: string): { single: string; start: string; end: string } {
+  const single = commandValueNameTable[command] ?? 'value';
+  const suffix = single.charAt(0).toUpperCase() + single.slice(1);
+  return { single, start: `start${suffix}`, end: `end${suffix}` };
+}
+
+/** Whether an operation is a storyboard command whose overloads follow OsbSprite. */
+export function isCommandOperation(op: Operation): boolean {
+  return commandRequestPattern.test(op.body ?? '');
+}
+
+/**
+ * The positional overloads of a method, shortest first. Storyboard commands follow
+ * OsbSprite (`time, value` / `startTime, endTime, start, end` / `easing, ...`) and always
+ * take at least a time; every other method gets one overload per prefix of its ordered
+ * options, starting at its required fields.
+ */
+export function overloadSets(op: Operation, option: OptionModel): OverloadSet[] {
+  if (isCommandOperation(op)) {
+    const byName = new Map(option.properties.map(property => [property.name, property]));
+    const param = (name: string, field: string, extra: string[] = []): OverloadParam => {
+      const property = byName.get(field);
+      if (!property) throw new Error(`${op.tag}.${op.name}: command option has no \`${field}\``);
+      return { name, property: { ...property, required: true }, fields: [field, ...extra] };
+    };
+    const time = param('time', 'startTime', ['endTime']);
+    const span = [param('startTime', 'startTime'), param('endTime', 'endTime')];
+    // `Command.createCommand` takes the command kind first.
+    const lead = byName.has('kind') ? [param('kind', 'kind')] : [];
+    const sets = ((): OverloadSet[] => {
+      if (!byName.has('start') && !byName.has('parameter')) return [[time], span];
+      const easing = param('easing', 'easing');
+      if (byName.has('parameter')) {
+        const parameter = param('parameter', 'parameter');
+        return [
+          [time, parameter],
+          [...span, parameter],
+          [easing, ...span, parameter],
+        ];
+      }
+      const command = op.name.replace(/^create(?=[A-Z])/, '');
+      const names = commandValueNames(command.charAt(0).toLowerCase() + command.slice(1));
+      const values = [param(names.start, 'start'), param(names.end, 'end')];
+      return [
+        [time, param(names.single, 'start', ['end'])],
+        [...span, ...values],
+        [easing, ...span, ...values],
+      ];
+    })();
+    return sets.map(set => [...lead, ...set]);
+  }
+  const order = orderedProperties(option);
+  const requiredCount = order.filter(property => property.required).length;
+  // Positional parameters cover the required fields plus the "important" ones (the
+  // option's preferred order); everything else goes in a trailing options parameter.
+  const preferred = new Set(preferredOrderOf(option.source));
+  let important = order.findIndex(
+    (property, index) => index >= requiredCount && !preferred.has(property.name)
+  );
+  if (important === -1) important = order.length;
+  if (important === 0 && order.length > 0) important = 1;
+  const positional = (count: number): OverloadSet =>
+    order
+      .slice(0, count)
+      .map(property => ({ name: property.name, property, fields: [property.name] }));
+  const sets: OverloadSet[] = [];
+  for (let arity = requiredCount; arity <= important; arity++) sets.push(positional(arity));
+  if (important < order.length) {
+    const withRest = positional(important);
+    withRest.rest = order.slice(important);
+    sets.push(withRest);
+  }
+  return sets;
+}
+
+/**
+ * Optional command fields a required-field constructor fills from another field, so
+ * `startTime` + a start value alone build an instant command (`endTime = startTime`,
+ * `end = start`), like OsbSprite's `MoveX(time, x)`.
+ */
+export function instantCommandFields(option: OptionModel): [target: string, source: string][] {
+  if (!commandRequestPattern.test(option.source)) return [];
+  const byName = new Map(option.properties.map(property => [property.name, property]));
+  return (
+    [
+      ['endTime', 'startTime'],
+      ['end', 'start'],
+    ] as [string, string][]
+  ).filter(
+    ([target, source]) => byName.get(target)?.required === false && byName.get(source)?.required
+  );
+}
+
+/** The name of an overload's trailing options parameter, avoiding a positional `options`. */
+export function restParamName(set: OverloadSet): string {
+  return set.some(param => param.name === 'options') ? 'moreOptions' : 'options';
 }

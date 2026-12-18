@@ -7,5 +7,4 @@ export { emitJavaClient } from './java';
 export { emitCSharpClient } from './csharp';
 export { emitRustOsbClient } from './rust';
 export { emitCppOsbClient } from './cpp';
-export { emitOsbClientDocs } from './reference';
 export * from './shared';

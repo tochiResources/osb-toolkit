@@ -19,6 +19,7 @@ import {
   optionsDescription,
   orderedProperties,
   ownOperations,
+  composedPropertyOrder,
   parentOf,
   pascal,
   syntheticClientTags,
@@ -28,6 +29,7 @@ import {
   runtimeTags,
   snake,
   tagConstants,
+  instantCommandFields,
 } from './shared';
 import type { Contract, Operation, ResultKind, TagConstant } from './shared';
 
@@ -135,9 +137,12 @@ function emitGoOptions(dir: string, contract: Contract): void {
                 });
                 return `${property.name} ${type.type}`;
               })
-              .join(', ')}) ${option.name} {\n\treturn ${option.name}{${required
-              .map(property => `${pascal(property.name)}: ${property.name}`)
-              .join(', ')}}\n}`;
+              .join(', ')}) ${option.name} {\n\treturn ${option.name}{${[
+              ...required.map(property => `${pascal(property.name)}: ${property.name}`),
+              ...instantCommandFields(option).map(
+                ([target, source]) => `${pascal(target)}: &${source}`
+              ),
+            ].join(', ')}}\n}`;
       return `${goDoc(option.description ?? `A \`${option.name}\` request.`)}type ${option.name} struct {\n${fields}\n}${constructor}`;
     })
     .join('\n\n');
@@ -209,7 +214,10 @@ function goRequest(
   const binding = isValueTag(tag) ? valueRequestBinding(tag, source, contract) : undefined;
   const bindingKeys = valueBindingKeys(source, contract);
   const properties = allRequestProperties(source, contract);
-  const required = properties.filter(property => property.required);
+  const declared = composedPropertyOrder(source, contract);
+  const required = properties
+    .filter(property => property.required)
+    .sort((a, b) => declared.indexOf(a.name) - declared.indexOf(b.name));
   const optional = properties.filter(property => !property.required);
   const bindingArg = (property: { name: string; property: any }) => {
     if (property.name === binding) {
