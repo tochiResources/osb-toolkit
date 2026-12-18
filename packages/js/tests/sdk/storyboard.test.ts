@@ -311,9 +311,9 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         await sprite.command(
           'fade',
+          OsbEasing.None,
           0,
           1000,
-          OsbEasing.None,
           { kind: 'scalar', value: 0 },
           { kind: 'scalar', value: 1 }
         );
@@ -339,26 +339,26 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         await sprite.command(
           'move',
+          OsbEasing.None,
           0,
           1000,
-          OsbEasing.None,
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 0 } }
         );
         await sprite.startLoopGroup(1000, 2);
         await sprite.command(
           'fade',
+          OsbEasing.None,
           0,
           100,
-          OsbEasing.None,
           { kind: 'scalar', value: 0 },
           { kind: 'scalar', value: 1 }
         );
         await sprite.command(
           'fade',
-          150,
-          150,
           OsbEasing.None,
+          150,
+          150,
           { kind: 'scalar', value: 1 },
           { kind: 'scalar', value: 1 }
         );
@@ -383,9 +383,9 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         await sprite.command(
           'anchor',
+          OsbEasing.None,
           0,
           1000,
-          OsbEasing.None,
           { kind: 'vector2', value: { x: 0, y: 0 } },
           { kind: 'vector2', value: { x: 100, y: 50 } }
         );

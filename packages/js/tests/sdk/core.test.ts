@@ -108,9 +108,9 @@ describe('@tochii/osb-sdk-js (core)', () => {
       const sprite = await layer.createSprite('generator/dot.png', OsbOrigin.Centre);
       await sprite.command(
         'move',
+        OsbEasing.None,
         0,
         1000,
-        OsbEasing.None,
         { kind: 'vector2', value: { x: 0, y: 0 } },
         { kind: 'vector2', value: { x: 100, y: 0 } }
       );

@@ -1,0 +1,64 @@
+import { mkdtempSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { afterAll, describe, expect, it } from 'vitest';
+
+import { Group, OsbEasing, OsbOrigin, TextUnit, createStoryboard } from '../../src/index';
+
+const mapset = mkdtempSync(join(tmpdir(), 'osbtk-text-test-'));
+afterAll(() => rmSync(mapset, { recursive: true, force: true }));
+
+describe('storyboard texts', () => {
+  it('returns a disposable group whose sprites are the units in reading order', async () => {
+    const result = await createStoryboard(async generator => {
+      await generator.configureContext(null, { mapsetPath: mapset });
+      const layer = await generator.getLayer('Foreground');
+      const text = await layer.createText('hi hi', { x: 320, y: 240 }, TextUnit.Letter, {
+        size: 16,
+      });
+      expect(text).toBeInstanceOf(Group);
+      const { sprites } = await text.sprites();
+      const first = await text.getSprite(0);
+      await first.fade(0, 1);
+      first.dispose();
+      text.dispose();
+      expect(text.isDisposed).toBe(true);
+      return { count: sprites.length, paths: sprites.map(sprite => sprite.texturePath) };
+    });
+    expect(result.count).toBe(4);
+    expect(result.paths[0]).toBe(result.paths[2]);
+    expect(result.paths[0]).toMatch(/^sb\/text\/text-/);
+  });
+
+  it('creates 2D texts as a node with one sprite child per unit', async () => {
+    const units = await createStoryboard(async generator => {
+      await generator.configureContext(null, { mapsetPath: mapset });
+      const layer = await generator.getLayer2d('Foreground');
+      const text = await layer.createText('ab', { x: 100, y: 100 }, TextUnit.Letter, { size: 16 });
+      const child = await text.getChild(1);
+      return [text.value.children.length, child.value.sprite?.texturePath];
+    });
+    expect(units[0]).toBe(2);
+    expect(units[1]).toMatch(/^sb\/text\/text-/);
+  });
+});
+
+describe('command forms', () => {
+  it('writes instant, span and eased commands with OsbEasing.None by default', async () => {
+    const commands = await createStoryboard(async generator => {
+      const layer = await generator.getLayer('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+      await sprite.fade(100, 0.5);
+      await sprite.moveX(0, 1000, 0, 100);
+      await sprite.scale(OsbEasing.OutQuad, 0, 500, 1, 2);
+      await sprite.additive(200);
+      return (await sprite.commands()).commands;
+    });
+    const byKind = new Map(commands.map(command => [command.kind, command]));
+    expect(byKind.get('fade')).toMatchObject({ startTime: 100, endTime: 100 });
+    expect(byKind.get('moveX')?.easing ?? 'None').toBe('None');
+    expect(byKind.get('scale')?.easing).toBe('OutQuad');
+    expect(commands.some(command => command.kind === 'parameter')).toBe(true);
+  });
+});
