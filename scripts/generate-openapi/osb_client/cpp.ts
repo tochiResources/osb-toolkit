@@ -2237,7 +2237,17 @@ function emitBaseClass(
     .map(op => {
       const option = optionFor(contract, op);
       const info = cppMethodInfo(tag, op, option, runtime, contract);
-      const virtual = runtime && tag === 'Generator' && op.name === 'generate' ? 'virtual ' : '';
+      // Effect scripts override `generate()`: with options, the parameterless form is
+      // a separate virtual overload.
+      const entry = runtime && tag === 'Generator' && op.name === 'generate';
+      const withOptions = !!option && option.properties.length > 0;
+      const virtual = entry && !withOptions ? 'virtual ' : '';
+      const entryDecl =
+        entry && withOptions
+          ? [
+              `    /// Builds the storyboard with the default options (the effect entry point).\n    virtual ${info.result} ${info.name}();`,
+            ]
+          : [];
       const overloads = cppPositionalOverloads(
         tag,
         op,
@@ -2250,6 +2260,7 @@ function emitBaseClass(
       return [
         `${info.doc}    ${runtime ? virtual : 'static '}${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`,
         ...overloads.decls,
+        ...entryDecl,
       ].join('\n\n');
     })
     .join('\n\n');
@@ -2617,6 +2628,17 @@ function emitBaseDefinitions(
       useTypedSources
     );
     definitions.push(...overloads.defs);
+    if (
+      runtime &&
+      tag === 'Generator' &&
+      op.name === 'generate' &&
+      option &&
+      option.properties.length > 0
+    ) {
+      definitions.push(
+        `inline ${info.result} ${tag}Base::${info.name}() {\n    return ${info.name}(${option.name}{});\n}`
+      );
+    }
   }
   const methods = definitions.join('\n\n');
   if (tag !== 'Generator') return methods;

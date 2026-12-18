@@ -147,6 +147,10 @@ const modelRules: [RegExp, Category][] = [
     /^(?:Core|Engine|Helpers|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|Math|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Vector4Result|Matrix4|Matrix4Result|Quaternion|QuaternionResult|QuaternionState|Box2|Box2Result|FilesystemContext|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest|OptionalStringResult)/,
     'core',
   ],
+  [
+    /^(?:(?:Move|MoveX|MoveY|Scale|ScaleVec|Rotate|Fade|Color|Command)Sampling$|Sampling|ResolvedSampling|CommandOffset|CommandLoop|GenerateFilter|GenerateOptions|EasingIntensity|GeneratorGenerateRequest|(?:Sprite|Sample|Layer)ConfigureRequest)/,
+    'storyboard',
+  ],
   [/^(?:Color|RgbaColor|LinearGradient|ColorStop)/, 'color'],
   [/^(?:Channel|FlattenMode)/, 'keyframe'],
   [/^(?:Keyframe)/, 'keyframe'],

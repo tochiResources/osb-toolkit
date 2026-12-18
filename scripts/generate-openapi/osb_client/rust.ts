@@ -1338,7 +1338,7 @@ export function emitRustOsbClient(): void {
           const skip = type.startsWith('Option<')
             ? '    #[serde(skip_serializing_if = "Option::is_none")]\n'
             : '';
-          return `${doc}${skip}    pub ${snake(property.name)}: ${type},`;
+          return `${doc}${skip}    pub ${rustMethodName(property.name)}: ${type},`;
         })
         .join('\n');
       const doc = option.description
@@ -1352,7 +1352,7 @@ export function emitRustOsbClient(): void {
         option.properties.filter(property => !property.required && !filled.has(property.name))
           .length > 0;
       const params = required
-        .map(property => `${snake(property.name)}: ${rustTypeName(property)}`)
+        .map(property => `${rustMethodName(property.name)}: ${rustTypeName(property)}`)
         .join(', ');
       // Numbers and the math models are `Copy`; clone everything else.
       const copyType =
@@ -1361,14 +1361,14 @@ export function emitRustOsbClient(): void {
         .map(([target, source]) => {
           const sourceProperty = option.properties.find(property => property.name === source);
           const copy = sourceProperty && copyType.test(rustTypeName(sourceProperty));
-          return `                ${snake(target)}: Some(${snake(source)}${copy ? '' : '.clone()'}),\n`;
+          return `                ${rustMethodName(target)}: Some(${rustMethodName(source)}${copy ? '' : '.clone()'}),\n`;
         })
         .join('');
       const body =
         required.length === 0
           ? '            Self::default()'
           : `            Self {\n${instant}${required
-              .map(property => `                ${snake(property.name)},\n`)
+              .map(property => `                ${rustMethodName(property.name)},\n`)
               .join('')}${hasOptional ? '                ..Self::default()\n' : ''}            }`;
       const constructor = `\n\nimpl ${option.name} {\n    /// Creates options with its required fields populated.\n    pub fn new(${params}) -> Self {\n${body}\n    }\n}`;
       const conversions: string[] = [];
@@ -1387,7 +1387,7 @@ export function emitRustOsbClient(): void {
       } else if (required.length === 1) {
         const property = required[0]!;
         const type = rustTypeName(property);
-        const field = snake(property.name);
+        const field = rustMethodName(property.name);
         const tail = hasOptional ? ', ..Self::default()' : '';
         conversions.push(
           `impl From<${type}> for ${option.name} {\n    fn from(value: ${type}) -> Self {\n        Self { ${field}: value${tail} }\n    }\n}`
@@ -1403,7 +1403,8 @@ export function emitRustOsbClient(): void {
           .join('\n');
         const fieldsInit = required
           .map(
-            (property, index) => `            ${snake(property.name)}: ${names.split(', ')[index]},`
+            (property, index) =>
+              `            ${rustMethodName(property.name)}: ${names.split(', ')[index]},`
           )
           .join('\n');
         conversions.push(

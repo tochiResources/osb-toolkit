@@ -57,6 +57,11 @@ function csharpType(
     return isEnum && (nullable || !property.required) ? `${type}?` : type;
   }
   if (types.includes('array')) {
+    // The generated models type `int64` items as `long`; lists do not widen.
+    const items = (inner.items ?? {}) as { type?: string | string[]; format?: string };
+    if (items.format === 'int64' && [items.type].flat().includes('integer')) {
+      return 'List<long>';
+    }
     const item = csharpType(
       { name: property.name, property: inner.items ?? {}, required: true },
       contract,
@@ -870,7 +875,14 @@ function emitCSharp(contract: Contract): void {
           text = `    public object ${method}(${args}) { var value = ${valueApi}.${apiMethod}(${call}); return value.Camera2d is not null ? CreateValueClient("Camera2d", value.Camera2d) : CreateValueClient("Camera3d", (object)value.Camera3d ?? value); }`;
         } else {
           const hide = tag === 'Animation' && op.name === 'info' ? 'new ' : '';
-          const virtual = tag === 'Generator' && op.name === 'generate' ? 'virtual ' : '';
+          // Effect scripts override `Generate()`: the parameterless form is the
+          // virtual one (the parameterless overload when the operation has options).
+          const virtual =
+            tag === 'Generator' &&
+            op.name === 'generate' &&
+            !(option && option.properties.length > 0)
+              ? 'virtual '
+              : '';
           const access = info.property
             ? `.${info.property === 'version' ? 'VarVersion' : pascal(info.property)}`
             : '';
@@ -932,8 +944,10 @@ function emitCSharp(contract: Contract): void {
               );
               continue;
             }
+            const overridable =
+              tag === 'Generator' && op.name === 'generate' && set.length === 0 ? 'virtual ' : '';
             overloads.push(
-              `${doc}    public ${overloadResult} ${method}(${parameters}) =>\n        this.${method}(new ${option.name} { ${initializer} });`
+              `${doc}    public ${overridable}${overloadResult} ${method}(${parameters}) =>\n        this.${method}(new ${option.name} { ${initializer} });`
             );
           }
         }

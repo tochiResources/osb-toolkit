@@ -164,6 +164,40 @@ function fixChildUnionModels(modelsDir: string): void {
 }
 
 /** Generates the TypeScript SDK and normalizes its folder/barrel names. */
+/**
+ * Keeps read-only fields when a model is serialized. typescript-fetch leaves them
+ * out of requests (`ToJSONTyped(value?: Omit<Model, 'id'>)`), but the SDK passes
+ * values the runtime returned back to it, so ids and indexes must round-trip.
+ */
+function keepReadOnlyFields(modelsDir: string): void {
+  for (const file of readdirSync(modelsDir)) {
+    if (!file.endsWith('.ts')) continue;
+    const path = join(modelsDir, file);
+    let text = readFileSync(path, 'utf8');
+    const signature =
+      /(export function (\w+)ToJSONTyped\(value\?: )Omit<(\w+), ((?:'\w+'\|?)+)>( \| null)/.exec(
+        text
+      );
+    if (!signature) continue;
+    const omitted = signature[4]!.split('|').map(name => name.replace(/'/g, ''));
+    text = text.replace(signature[0], `${signature[1]}${signature[3]}${signature[5]}`);
+    const bodyStart = text.indexOf('return {', text.indexOf(`${signature[2]}ToJSONTyped(`));
+    if (bodyStart < 0) continue;
+    const lines = omitted.flatMap(name => {
+      // Mirror the FromJSON line: `json['x']` -> `value['x']`, `XFromJSON` -> `XToJSON`.
+      const from = new RegExp(`^\\s*'${name}': (.*),\\r?$`, 'm').exec(
+        text.slice(0, text.indexOf(`${signature[2]}ToJSONTyped(`))
+      );
+      if (!from) return [];
+      const expression = from[1]!.replace(/json\[/g, 'value[').replace(/FromJSON\b/g, 'ToJSON');
+      return [`        '${name}': ${expression},`];
+    });
+    const insertAt = bodyStart + 'return {'.length;
+    text = `${text.slice(0, insertAt)}\n${lines.join('\n')}${text.slice(insertAt)}`;
+    writeFileSync(path, text, 'utf8');
+  }
+}
+
 export function generateTypeScript(): void {
   const out = mkdtempSync(join(tmpdir(), 'osbtk-ogen-ts-'));
   try {
@@ -215,6 +249,7 @@ export function generateTypeScript(): void {
         .replaceAll("'./apis'", "'./api'"),
       'utf8'
     );
+    keepReadOnlyFields(join(targets.typescript, 'models'));
     addAllOfModelInheritance(join(targets.typescript, 'models'));
     documentTypeScriptModels(join(targets.typescript, 'models'));
     fixChildUnionModels(join(targets.typescript, 'models'));
