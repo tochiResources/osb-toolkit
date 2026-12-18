@@ -2735,6 +2735,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Layer2d.createText',
+    tag: 'Layer2d',
+    client: 'client',
+    method: 'createText',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Layer2d.createTriangle',
     tag: 'Layer2d',
     client: 'client',
@@ -2809,6 +2816,13 @@ export const OPERATIONS: OperationCoverage[] = [
     tag: 'Layer3d',
     client: 'client',
     method: 'createSprite',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Layer3d.createText',
+    tag: 'Layer3d',
+    client: 'client',
+    method: 'createText',
     call: 'await client.method(options)',
   },
   {
@@ -4387,6 +4401,13 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.method(options)',
   },
   {
+    operation: 'Object2d.getChild',
+    tag: 'Object2d',
+    client: 'client',
+    method: 'getChild',
+    call: 'await client.method(options)',
+  },
+  {
     operation: 'Object2d.info',
     tag: 'Object2d',
     client: 'client',
@@ -4636,6 +4657,13 @@ export const OPERATIONS: OperationCoverage[] = [
     tag: 'Object3d',
     client: 'client',
     method: 'fade',
+    call: 'await client.method(options)',
+  },
+  {
+    operation: 'Object3d.getChild',
+    tag: 'Object3d',
+    client: 'client',
+    method: 'getChild',
     call: 'await client.method(options)',
   },
   {

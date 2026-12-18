@@ -46,20 +46,20 @@ Build the native library first (`cargo build -p osb-native --release` or
 | [`keyframe.go`](./libraries/keyframe.go)       | `go run ./libraries/keyframe.go`    | Keyframe helper client: constructors, channel transforms and generic call.                 |
 | [`timeline.go`](./libraries/timeline.go)       | `go run ./libraries/timeline.go`    | Timeline helper client: composition, slicing, transforms and generic call.                 |
 | [`color.go`](./libraries/color.go)             | `go run ./libraries/color.go`       | Color helper client: adjustments, mixing, gradients, spaces and channels.                  |
-| [`command.go`](./libraries/command.go)         | `go run ./libraries/command.go`     | Command helper client: selection, transforms, easing, quantization and generic call.       |
+| [`command.go`](./libraries/command.go)         | `go run ./libraries/command.go`     | Command factories and editing helpers: selection, transforms, easing and quantization.     |
 | [`origin.go`](./libraries/origin.go)           | `go run ./libraries/origin.go`      | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                   |
 | [`easing.go`](./libraries/easing.go)           | `go run ./libraries/easing.go`      | Easing helper client: amplification, blending, remapping, sampling and generic call.       |
 | [`helpers.go`](./libraries/helpers.go)         | `go run ./libraries/helpers.go`     | Typed motion-graphics helper namespaces and the generated Helpers client.                  |
 | [`audio.go`](./libraries/audio.go)             | `go run ./libraries/audio.go`       | Audio library: FFT magnitudes and frequency queries.                                       |
 | [`diagnostics.go`](./libraries/diagnostics.go) | `go run ./libraries/diagnostics.go` | Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.                 |
 | [`optimize.go`](./libraries/optimize.go)       | `go run ./libraries/optimize.go`    | Optimize library: storyboard/beatmap optimization, export and live-model export.           |
-| [`image.go`](./libraries/image.go)             | `go run ./libraries/image.go`       | Image and ImageGen libraries: shape rendering, processing, info and atlases.               |
+| [`image.go`](./libraries/image.go)             | `go run ./libraries/image.go`       | Image and ImageGen libraries: shapes, effects, processing, info and atlases.               |
 | [`media.go`](./libraries/media.go)             | `go run ./libraries/media.go`       | Media library: probing, frame extraction, encoding, audio extraction and video export.     |
 | [`loop.go`](./libraries/loop.go)               | `go run ./libraries/loop.go`        | Loop library: detecting periodic signals in sampled values.                                |
 | [`orientation.go`](./libraries/orientation.go) | `go run ./libraries/orientation.go` | Orientation library: resolving sprite orientation against a 3D camera context.             |
 | [`subdivision.go`](./libraries/subdivision.go) | `go run ./libraries/subdivision.go` | Subdivision library: tessellating a quad sprite against a projected grid.                  |
 | [`procedural.go`](./libraries/procedural.go)   | `go run ./libraries/procedural.go`  | Procedural library: generating projected sprite cells from a source bitmap.                |
-| [`text.go`](./libraries/text.go)               | `go run ./libraries/text.go`        | Text library: laying out glyphs into a layout and a 3D plane.                              |
+| [`text.go`](./libraries/text.go)               | `go run ./libraries/text.go`        | Text library: styles, rendering, per-unit images and storyboard texts.                     |
 | [`scene2d.go`](./libraries/scene2d.go)         | `go run ./libraries/scene2d.go`     | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.               |
 | [`scene3d.go`](./libraries/scene3d.go)         | `go run ./libraries/scene3d.go`     | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.               |
 | [`io.go`](./libraries/io.go)                   | `go run ./libraries/io.go`          | Filesystem IO operations via the Go standard library (the SDK has no generated IO client). |

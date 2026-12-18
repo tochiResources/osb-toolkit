@@ -50,24 +50,25 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ..("Hello wide world".to_string(), root.join("words").to_string_lossy().to_string()).into()
     })?;
 
-    // createText places one sprite per letter inside a group on the layer.
+    // createText returns a new group holding one sprite per letter, in reading order.
     let mut generator = Generator::new((640.0, 480.0));
     generator.configure_context(GeneratorContextOptions {
         mapset_path: Some(root_text.clone()),
         ..Default::default()
     })?;
-    let text = generator.get_layer("Foreground")?.create_text(LayerTextCreateOptions {
+    let mut layer = generator.get_layer("Foreground")?;
+    let mut text = layer.create_text(LayerTextCreateOptions {
         position: Some(Vector2::new(320.0, 240.0)),
         unit: Some(TextUnit::Letter),
         style: Some(style),
         anchor: Some(OsbOrigin::Centre),
         .."HELLO".to_string().into()
     })?;
-    let mut group = generator.get_group(text.group as usize)?;
-    for (index, letter) in text.sprites.iter().enumerate() {
+    let units = text.sprites()?.sprites;
+    for index in 0..units.len() {
         let start = index as f64 * 80.0;
-        let mut sprite = group.get_sprite(letter.sprite.sprite)?;
-        sprite.command(CommandOptions {
+        let mut letter = text.get_sprite(index as i32)?;
+        letter.command(CommandOptions {
             start: Some(CommandValue::scalar(0.0)),
             end: Some(CommandValue::scalar(1.0)),
             ..(CommandRequestKind::Fade, start, start + 300.0).into()
@@ -78,7 +79,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         "size": [metrics.width, metrics.height],
         "image": [image.width, image.height],
         "words": words.units.iter().map(|unit| unit.text.clone()).collect::<Vec<_>>(),
-        "letters": text.sprites.len(),
+        "letters": units.len(),
     });
     println!("{}", serde_json::to_string_pretty(&summary)?);
     std::fs::remove_dir_all(&root)?;

@@ -62,7 +62,7 @@ func main() {
 	units.Cleanup = shared.Ptr(true)
 	words := must(client.Text.RenderUnits(ctx, units))
 
-	// CreateText places one sprite per letter inside a new group on the layer.
+	// CreateText returns a new group holding one sprite per letter, in reading order.
 	placed := map[string]any{}
 	err = clientkit.CreateStoryboard(func(sb *osbClientRuntime.Generator) error {
 		if _, _, err := sb.ConfigureContext(ctx, options.GeneratorContextOptions{MapsetPath: shared.Ptr(root)}); err != nil {
@@ -75,13 +75,14 @@ func main() {
 		create.Style = &style
 		create.Anchor = shared.Ptr(osb.OSBORIGIN_CENTRE)
 		text := must(layer.CreateText(ctx, create))
+		defer text.Close()
 
 		// Each letter is a sprite of the text's group; animate them one after another.
-		group := must(sb.GetGroup(ctx, text.Group))
-		for index, letter := range text.Sprites {
+		units := must(text.Sprites(ctx)).Sprites
+		for index := range units {
 			start := float64(index) * 80
-			sprite := must(group.GetSprite(ctx, options.NewLayerObjectOptions(letter.Sprite.Sprite)))
-			if _, err := sprite.Command(ctx, options.CommandOptions{
+			letter := must(text.GetSprite(ctx, options.NewLayerObjectOptions(int32(index))))
+			if _, err := letter.Command(ctx, options.CommandOptions{
 				Kind: osb.COMMANDREQUESTKIND_FADE, StartTime: start, EndTime: start + 300,
 				Easing: osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD),
 				Start:  shared.Ptr(shared.ScalarCommandValue(0)),
@@ -89,8 +90,9 @@ func main() {
 			}); err != nil {
 				return err
 			}
+			letter.Close()
 		}
-		placed["letters"] = len(text.Sprites)
+		placed["letters"] = len(units)
 		placed["sprites"] = must(sb.SpriteCount(ctx))
 		return nil
 	})

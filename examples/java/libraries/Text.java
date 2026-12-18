@@ -1,6 +1,7 @@
 package libraries;
 
 import java.nio.file.Path;
+import java.util.List;
 import java.util.Map;
 
 import moe.tochi.osbtk.StoryboardOptions;
@@ -18,12 +19,11 @@ import moe.tochi.osbtk.model.ImageColor;
 import moe.tochi.osbtk.model.ImageOptions;
 import moe.tochi.osbtk.model.OsbEasing;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.TextFont;
-import moe.tochi.osbtk.model.TextGroup;
 import moe.tochi.osbtk.model.TextImage;
 import moe.tochi.osbtk.model.TextLayoutResult;
 import moe.tochi.osbtk.model.TextMetrics;
-import moe.tochi.osbtk.model.TextSprite;
 import moe.tochi.osbtk.model.TextStyle;
 import moe.tochi.osbtk.model.TextUnit;
 import moe.tochi.osbtk.model.TextUnitsResult;
@@ -65,32 +65,35 @@ public final class Text {
                             style,
                             TextUnitsOptions.builder().cleanup(true));
 
-            // createText places one sprite per letter inside a group on the layer.
+            // createText returns a new group holding one sprite per letter, in reading order.
             int[] placed = new int[2];
             osb.Storyboarding.createStoryboard(
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
                     sb -> {
                         sb.configureContext(null, GeneratorContextOptions.builder().mapsetPath(root.toString()));
-                        TextGroup text =
+                        try (Group text =
                                 sb.getLayer("Foreground")
                                         .createText(
                                                 "HELLO",
                                                 new Vector2().x(320.0).y(240.0),
                                                 TextUnit.LETTER,
                                                 style,
-                                                LayerTextCreateOptions.builder().anchor(OsbOrigin.CENTRE));
-                        Group group = sb.getGroup(text.getGroup());
-                        for (int index = 0; index < text.getSprites().size(); index++) {
-                            double start = index * 80.0;
-                            TextSprite letter = text.getSprites().get(index);
-                            Sprite sprite = group.getSprite(letter.getSprite().getSprite());
-                            sprite.fade(OsbEasing.OUT_QUAD, start, start + 300.0, 0.0, 1.0);
-                            sprite.moveY(OsbEasing.OUT_BACK, start, start + 300.0, 260.0, 240.0);
+                                                LayerTextCreateOptions.builder().anchor(OsbOrigin.CENTRE))) {
+                            text.fade(0.0, 1.0);
+                            List<SpriteInfo> units = text.sprites().getSprites();
+                            for (int index = 0; index < units.size(); index++) {
+                                double start = index * 80.0;
+                                try (Sprite letter = text.getSprite(index)) {
+                                    letter.fade(OsbEasing.OUT_QUAD, start, start + 300.0, 0.0, 1.0);
+                                    letter.moveY(OsbEasing.OUT_BACK, start, start + 300.0, 260.0, 240.0);
+                                }
+                            }
+                            // A hard cut to another texture: the sprite ends and a new one continues.
+                            try (Sprite first = text.getSprite(0)) {
+                                first.switchTexture(1000.0, units.get(1).getTexturePath());
+                            }
+                            placed[0] = units.size();
                         }
-                        // A hard cut to another texture: the sprite ends and a new one continues.
-                        group.getSprite(text.getSprites().get(0).getSprite().getSprite())
-                                .switchTexture(1000.0, text.getSprites().get(1).getUnit().getPath());
-                        placed[0] = text.getSprites().size();
                         placed[1] = sb.spriteCount();
                     });
 

@@ -21,9 +21,9 @@ async function main(): Promise<void> {
 
     await sprite.command(
       'move',
+      OsbEasing.OutQuad,
       0,
       1000,
-      OsbEasing.OutQuad,
       { kind: 'vector2', value: { x: 0, y: 0 } },
       { kind: 'vector2', value: { x: 100, y: 0 } }
     );

@@ -21,6 +21,9 @@ import {
 import { OSU } from '../shared/helpers';
 
 async function author(generator: Generator): Promise<void> {
+  // ## Layers and sprites
+  //
+  // Sprites are created on a layer; commands follow OsbSprite's argument order.
   const background = await generator.getLayer('Background');
   const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
     x: 320,
@@ -39,6 +42,8 @@ async function author(generator: Generator): Promise<void> {
   await title.scaleVec(0, { x: 0.8, y: 0.8 });
   await title.anchor(OsbEasing.OutQuad, 500, 1200, { x: 0, y: 0 }, { x: 12, y: 6 });
 
+  // ## Loops and triggers
+  //
   // A looping pulse, then a trigger-group flash.
   await title.startLoopGroup(1500, 3);
   await title.fade(OsbEasing.OutQuad, 0, 250, 1, 0.35);
@@ -50,6 +55,8 @@ async function author(generator: Generator): Promise<void> {
   await title.fade(OsbEasing.None, 150, 300, 0, 1);
   await title.endGroup();
 
+  // ## Animations and samples
+  //
   // A typed animation handle plus a typed sound sample.
   const particle = await foreground.createAnimation({
     path: 'sb/particle.png',
@@ -64,6 +71,8 @@ async function author(generator: Generator): Promise<void> {
   await particle.additive(0, 3000);
   await foreground.createSample('audio/hit.wav', 2500, 80);
 
+  // ## Groups
+  //
   // A nested group with a transform, reversed depth and custom indices.
   const group = await generator.getLayer('Group');
   const child = await group.createGroup();
@@ -89,6 +98,8 @@ async function main(): Promise<void> {
   await createStoryboard(async generator => {
     await author(generator);
 
+    // ## Export and inspect
+    //
     // Inspect the live model and helper-created handles.
     const storyboard = await generator.storyboard();
     const spriteCount = await generator.spriteCount();

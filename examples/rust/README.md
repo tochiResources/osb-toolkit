@@ -40,16 +40,16 @@ file. Shared fixtures and host helpers live in
 | [`keyframe.rs`](./libraries/keyframe.rs)       | Keyframe helper client: channel transforms, constructors and generic call.               |
 | [`timeline.rs`](./libraries/timeline.rs)       | Timeline helper client: composition, slicing, transforms and generic call.               |
 | [`color.rs`](./libraries/color.rs)             | Color helper client: adjustments, mixing, gradients, spaces and channels.                |
-| [`command.rs`](./libraries/command.rs)         | Command helper client: selection, transforms, easing, quantization and generic call.     |
+| [`command.rs`](./libraries/command.rs)         | Command factories and editing helpers: selection, transforms, easing and quantization.   |
 | [`origin.rs`](./libraries/origin.rs)           | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                 |
 | [`easing.rs`](./libraries/easing.rs)           | Easing helper client: amplification, blending, remapping, sampling and generic call.     |
 | [`helpers.rs`](./libraries/helpers.rs)         | Typed motion-graphics helper namespaces and the generated Helpers client.                |
 | [`audio.rs`](./libraries/audio.rs)             | Audio library: FFT magnitudes and frequency queries.                                     |
 | [`diagnostics.rs`](./libraries/diagnostics.rs) | Diagnostics library: `.osu` and `.osb` reports.                                          |
 | [`optimize.rs`](./libraries/optimize.rs)       | Optimize library: storyboard/beatmap optimization and live-model export.                 |
-| [`image.rs`](./libraries/image.rs)             | Image and ImageGen libraries: shape rendering, processing, info and atlases.             |
+| [`image.rs`](./libraries/image.rs)             | Image and ImageGen libraries: shapes, effects, processing, info and atlases.             |
 | [`media.rs`](./libraries/media.rs)             | Media library: probing, frame extraction, encoding, audio extraction and video export.   |
-| [`text.rs`](./libraries/text.rs)               | Text library: laying out glyphs against a bitmap glyph atlas.                            |
+| [`text.rs`](./libraries/text.rs)               | Text library: styles, rendering, per-unit images and storyboard texts.                   |
 | [`scene2d.rs`](./libraries/scene2d.rs)         | 2D scene value library: typed scene graph, transforms, resolution and baking.            |
 | [`scene3d.rs`](./libraries/scene3d.rs)         | 3D scene value library: procedural channels, look-at helpers, easing and world baking.   |
 | [`io.rs`](./libraries/io.rs)                   | Filesystem IO library: directories, text/bytes, copies, listings and host info.          |

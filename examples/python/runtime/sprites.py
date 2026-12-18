@@ -50,9 +50,9 @@ def main() -> None:
 
         sprite.command(
             "move",
+            OsbEasing.OUTQUAD,
             0,
             1000,
-            OsbEasing.OUTQUAD,
             {"x": 0, "y": 0},
             {"x": 100, "y": 0},
         )

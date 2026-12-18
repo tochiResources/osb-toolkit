@@ -52,24 +52,25 @@ def main() -> None:
             "Hello wide world", str(root / "words"), TextUnit.WORD, style, cleanup=True
         )
 
-        # create_text places one sprite per letter inside a group on the layer.
+        # create_text returns a new group holding one sprite per letter, in reading order.
         result: dict[str, int] = {}
 
         def run(sb: Generator) -> None:
             sb.configure_context(None, mapsetPath=str(root))
-            text = sb.get_layer("Foreground").create_text(
+            with sb.get_layer("Foreground").create_text(
                 "HELLO", Vector2(x=320, y=240), TextUnit.LETTER, style, anchor=OsbOrigin.CENTRE
-            )
-            group = sb.get_group(text.group)
-            for index, letter in enumerate(text.sprites):
-                start = index * 80
-                sprite = group.get_sprite(letter.sprite.sprite)
-                sprite.fade(OsbEasing.OUTQUAD, start, start + 300, 0, 1)
-                sprite.move_y(OsbEasing.OUTBACK, start, start + 300, 260, 240)
-            # A hard cut to another texture: the sprite ends and a new one continues.
-            first = group.get_sprite(text.sprites[0].sprite.sprite)
-            first.switch_texture(1000, text.sprites[1].unit.path)
-            result["letters"] = len(text.sprites)
+            ) as text:
+                text.fade(0, 1)
+                letters = text.sprites().sprites
+                for index in range(len(letters)):
+                    start = index * 80
+                    with text.get_sprite(index) as letter:
+                        letter.fade(OsbEasing.OUTQUAD, start, start + 300, 0, 1)
+                        letter.move_y(OsbEasing.OUTBACK, start, start + 300, 260, 240)
+                # A hard cut to another texture: the sprite ends and a new one continues.
+                with text.get_sprite(0) as first:
+                    first.switch_texture(1000, letters[1].texture_path)
+                result["letters"] = len(letters)
             result["sprites"] = sb.sprite_count()
 
         create_storyboard(run)

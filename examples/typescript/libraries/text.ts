@@ -66,8 +66,8 @@ async function main(): Promise<void> {
       direction: TextDirection.TopToBottom,
     });
 
-    // In a storyboard, createText renders the units and places one sprite per unit
-    // inside a new group, so the whole text and each letter can be animated.
+    // In a storyboard, createText renders the units and returns a new group holding one
+    // sprite per unit in reading order, so the whole text and each letter can be animated.
     const animated = await createStoryboard(async generator => {
       await generator.configureContext(null, { mapsetPath: root });
       const layer = await generator.getLayer('Foreground');
@@ -75,21 +75,24 @@ async function main(): Promise<void> {
         anchor: OsbOrigin.Centre,
       });
 
-      const group = await generator.getGroup(text.group);
-      await group.fade(0, 1);
-      for (const [index, letter] of text.sprites.entries()) {
-        const sprite = await group.getSprite(letter.sprite.sprite);
+      await text.fade(0, 1);
+      const { sprites: letters } = await text.sprites();
+      for (let index = 0; index < letters.length; index++) {
+        const letter = await text.getSprite(index);
         const start = index * 80;
-        await sprite.fade(OsbEasing.OutQuad, start, start + 300, 0, 1);
-        await sprite.moveY(OsbEasing.OutBack, start, start + 300, 260, 240);
+        await letter.fade(OsbEasing.OutQuad, start, start + 300, 0, 1);
+        await letter.moveY(OsbEasing.OutBack, start, start + 300, 260, 240);
+        letter.dispose();
       }
 
       // Switch the first letter's texture at 1000 ms with a hard cut: the old sprite
       // ends and a new one continues from the same state.
-      const first = await group.getSprite(text.sprites[0]!.sprite.sprite);
-      await first.switchTexture(1000, text.sprites[1]!.unit.path);
+      const first = await text.getSprite(0);
+      await first.switchTexture(1000, letters[1]!.texturePath);
+      first.dispose();
+      text.dispose();
       return {
-        letters: text.sprites.length,
+        letters: letters.length,
         sprites: await generator.spriteCount(),
       };
     });

@@ -39,20 +39,20 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 | [`Keyframe.java`](./libraries/Keyframe.java)       | Keyframe helper client: constructors, channel transforms and generic call.               |
 | [`Timeline.java`](./libraries/Timeline.java)       | Timeline helper client: composition, slicing, transforms and generic call.               |
 | [`Color.java`](./libraries/Color.java)             | Color helper client: adjustments, mixing, gradients, spaces and channels.                |
-| [`Command.java`](./libraries/Command.java)         | Command helper client: selection, transforms, easing, quantization and generic call.     |
+| [`Command.java`](./libraries/Command.java)         | Command factories and editing helpers: selection, transforms, easing and quantization.   |
 | [`Origin.java`](./libraries/Origin.java)           | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                 |
 | [`Easing.java`](./libraries/Easing.java)           | Easing helper client: amplification, blending, remapping, sampling and generic call.     |
 | [`Helpers.java`](./libraries/Helpers.java)         | Typed motion-graphics helper namespaces and the generated Helpers client.                |
 | [`Audio.java`](./libraries/Audio.java)             | Audio library: FFT magnitudes and frequency queries.                                     |
 | [`Diagnostics.java`](./libraries/Diagnostics.java) | Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.               |
 | [`Optimize.java`](./libraries/Optimize.java)       | Optimize library: storyboard/beatmap optimization, export and live-model export.         |
-| [`Image.java`](./libraries/Image.java)             | Image and ImageGen libraries: shape rendering, processing, info and atlases.             |
+| [`Image.java`](./libraries/Image.java)             | Image and ImageGen libraries: shapes, effects, processing, info and atlases.             |
 | [`Media.java`](./libraries/Media.java)             | Media library: probing, frame extraction, encoding, audio extraction and video export.   |
 | [`Loop.java`](./libraries/Loop.java)               | Loop library: detecting periodic signals in sampled values.                              |
 | [`Orientation.java`](./libraries/Orientation.java) | Orientation library: resolving sprite orientation against a 3D camera context.           |
 | [`Subdivision.java`](./libraries/Subdivision.java) | Subdivision library: tessellating a quad sprite against a projected grid.                |
 | [`Procedural.java`](./libraries/Procedural.java)   | Procedural library: generating projected sprite cells from a source bitmap.              |
-| [`Text.java`](./libraries/Text.java)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
+| [`Text.java`](./libraries/Text.java)               | Text library: styles, rendering, per-unit images and storyboard texts.                   |
 | [`Scene2d.java`](./libraries/Scene2d.java)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`Scene3d.java`](./libraries/Scene3d.java)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 

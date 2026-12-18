@@ -40,20 +40,20 @@ its own runnable file. Shared fixtures and host helpers live in
 | [`keyframe.ts`](./libraries/keyframe.ts)       | Keyframe helper client: constructors, channel transforms and generic call.               |
 | [`timeline.ts`](./libraries/timeline.ts)       | Timeline helper client: composition, slicing, transforms and generic call.               |
 | [`color.ts`](./libraries/color.ts)             | Color helper client: adjustments, mixing, gradients, spaces and channels.                |
-| [`command.ts`](./libraries/command.ts)         | Command helper client: selection, transforms, easing, quantization and generic call.     |
+| [`command.ts`](./libraries/command.ts)         | Command factories and editing helpers: selection, transforms, easing and quantization.   |
 | [`origin.ts`](./libraries/origin.ts)           | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                 |
 | [`easing.ts`](./libraries/easing.ts)           | Easing helper client: amplification, blending, remapping, sampling and generic call.     |
 | [`helpers.ts`](./libraries/helpers.ts)         | Typed motion-graphics helper namespaces and the generated Helpers client.                |
 | [`audio.ts`](./libraries/audio.ts)             | Audio library: FFT magnitudes and frequency queries.                                     |
 | [`diagnostics.ts`](./libraries/diagnostics.ts) | Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.               |
 | [`optimize.ts`](./libraries/optimize.ts)       | Optimize library: storyboard/beatmap optimization, export and live-model export.         |
-| [`image.ts`](./libraries/image.ts)             | Image and ImageGen libraries: shape rendering, processing, info and atlases.             |
+| [`image.ts`](./libraries/image.ts)             | Image and ImageGen libraries: shapes, effects, processing, info and atlases.             |
 | [`media.ts`](./libraries/media.ts)             | Media library: probing, frame extraction, encoding, audio extraction and video export.   |
 | [`loop.ts`](./libraries/loop.ts)               | Loop library: detecting periodic signals in sampled values.                              |
 | [`orientation.ts`](./libraries/orientation.ts) | Orientation library: resolving sprite orientation against a 3D camera context.           |
 | [`subdivision.ts`](./libraries/subdivision.ts) | Subdivision library: tessellating a quad sprite against a projected grid.                |
 | [`procedural.ts`](./libraries/procedural.ts)   | Procedural library: generating projected sprite cells from a source bitmap.              |
-| [`text.ts`](./libraries/text.ts)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
+| [`text.ts`](./libraries/text.ts)               | Text library: styles, rendering, per-unit images and storyboard texts.                   |
 | [`scene2d.ts`](./libraries/scene2d.ts)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`scene3d.ts`](./libraries/scene3d.ts)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`io.ts`](./libraries/io.ts)                   | Filesystem IO library: directories, text/bytes, copies, listings and host info.          |

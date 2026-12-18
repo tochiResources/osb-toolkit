@@ -43,20 +43,20 @@ discovery and host helpers live in
 | [`keyframe.cpp`](./libraries/keyframe.cpp)       | Keyframe helper client: constructors, channel transforms and generic call.               |
 | [`timeline.cpp`](./libraries/timeline.cpp)       | Timeline helper client: composition, slicing, transforms and generic call.               |
 | [`color.cpp`](./libraries/color.cpp)             | Color helper client: adjustments, mixing, gradients, spaces and channels.                |
-| [`command.cpp`](./libraries/command.cpp)         | Command helper client: selection, transforms, easing, quantization and generic call.     |
+| [`command.cpp`](./libraries/command.cpp)         | Command factories and editing helpers: selection, transforms, easing and quantization.   |
 | [`origin.cpp`](./libraries/origin.cpp)           | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                 |
 | [`easing.cpp`](./libraries/easing.cpp)           | Easing helper client: amplification, blending, remapping, sampling and generic call.     |
 | [`helpers.cpp`](./libraries/helpers.cpp)         | Typed motion-graphics helper namespaces and the generated Helpers client.                |
 | [`audio.cpp`](./libraries/audio.cpp)             | Audio library: FFT magnitudes and frequency queries.                                     |
 | [`diagnostics.cpp`](./libraries/diagnostics.cpp) | Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.               |
 | [`optimize.cpp`](./libraries/optimize.cpp)       | Optimize library: storyboard/beatmap optimization, export and live-model export.         |
-| [`image.cpp`](./libraries/image.cpp)             | Image and ImageGen libraries: shape rendering, processing, info and atlases.             |
+| [`image.cpp`](./libraries/image.cpp)             | Image and ImageGen libraries: shapes, effects, processing, info and atlases.             |
 | [`media.cpp`](./libraries/media.cpp)             | Media library: probing, frame extraction, encoding, audio extraction and video export.   |
 | [`loop.cpp`](./libraries/loop.cpp)               | Loop library: detecting periodic signals in sampled values.                              |
 | [`orientation.cpp`](./libraries/orientation.cpp) | Orientation library: resolving sprite orientation against a 3D camera context.           |
 | [`subdivision.cpp`](./libraries/subdivision.cpp) | Subdivision library: tessellating a quad sprite against a projected grid.                |
 | [`procedural.cpp`](./libraries/procedural.cpp)   | Procedural library: generating projected sprite cells from a source bitmap.              |
-| [`text.cpp`](./libraries/text.cpp)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
+| [`text.cpp`](./libraries/text.cpp)               | Text library: styles, rendering, per-unit images and storyboard texts.                   |
 | [`scene2d.cpp`](./libraries/scene2d.cpp)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`scene3d.cpp`](./libraries/scene3d.cpp)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 

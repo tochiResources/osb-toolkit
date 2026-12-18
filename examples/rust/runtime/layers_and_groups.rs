@@ -34,7 +34,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             )?;
             foreground
                 .sb()
-                .fade(&animation, 0.0, 1000.0, 0.0, 1.0, OsbEasing::None)?;
+                .fade(&animation, OsbEasing::None, 0.0, 1000.0, 0.0, 1.0)?;
             animation_info = foreground.sb().sprite_info(&animation)?;
         }
 
@@ -80,12 +80,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 group.add_index(2.0)?;
                 group.command(
                     "rotate",
+                    OsbEasing::None,
                     0.0,
                     1000.0,
-                    OsbEasing::None,
                     json!(0.0),
-                    json!(0.35),
-                )?;
+                    json!(0.35))?;
                 group_indexes = group.indexes()?;
                 let group_child = group.create_sprite("sb/group.png", OsbOrigin::Centre)?;
                 group_child_info = group.sb().sprite_info(&group_child)?;

@@ -49,12 +49,12 @@ public static class Text
                 new TextUnitsOptions { Cleanup = true }
             );
 
-            // CreateText places one sprite per letter inside a group on the layer.
+            // CreateText returns a new group holding one sprite per letter, in reading order.
             int letters = 0;
             Storyboarding.CreateStoryboard(sb =>
             {
                 sb.ConfigureContext(new GeneratorContextOptions { MapsetPath = root });
-                TextGroup text = sb.GetLayer("Foreground")
+                using var text = sb.GetLayer("Foreground")
                     .CreateText(
                         "HELLO",
                         new Vector2(320, 240),
@@ -62,17 +62,19 @@ public static class Text
                         style,
                         new LayerTextCreateOptions { Anchor = OsbOrigin.Centre }
                     );
-                var group = sb.GetGroup(text.Group);
-                for (int index = 0; index < text.Sprites.Count; index++)
+                text.Fade(0, 1);
+                var units = text.Sprites().Sprites;
+                for (int index = 0; index < units.Count; index++)
                 {
                     double start = index * 80;
-                    var sprite = group.GetSprite(text.Sprites[index].Sprite.Sprite);
-                    sprite.Fade(OsbEasing.OutQuad, start, start + 300, 0, 1);
-                    sprite.MoveY(OsbEasing.OutBack, start, start + 300, 260, 240);
+                    using var letter = text.GetSprite(index);
+                    letter.Fade(OsbEasing.OutQuad, start, start + 300, 0, 1);
+                    letter.MoveY(OsbEasing.OutBack, start, start + 300, 260, 240);
                 }
                 // A hard cut to another texture: the sprite ends and a new one continues.
-                group.GetSprite(text.Sprites[0].Sprite.Sprite).SwitchTexture(1000, text.Sprites[1].Unit.Path);
-                letters = text.Sprites.Count;
+                using (var first = text.GetSprite(0))
+                    first.SwitchTexture(1000, units[1].TexturePath);
+                letters = units.Count;
             });
 
             ExampleHelpers.Print(

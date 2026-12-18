@@ -35,7 +35,7 @@ int main() {
             "Hello wide world", temp.file("words"), "Word", style, units_options);
         examples::print_field("words", static_cast<int>(words.at("units").array().size()));
 
-        // create_text places one sprite per letter inside a new group on the layer.
+        // create_text returns a new group holding one sprite per letter, in reading order.
         osbtk::osb_client::create_storyboard(
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
@@ -46,9 +46,22 @@ int main() {
 
                 osbtk::osb_client::LayerTextCreateOptions placement;
                 placement.anchor = osbtk::sdk::OsbOrigin::Centre;
-                const osbtk::sdk::Json text = sb.get_layer("Foreground").create_text(
+                auto text = sb.get_layer("Foreground").create_text(
                     "HELLO", osbtk::sdk::Vector2{320.0, 240.0}, "Letter", style, placement);
-                examples::print_field("letters", static_cast<int>(text.at("sprites").array().size()));
+                const int letters = static_cast<int>(text.sprites().at("sprites").array().size());
+                for (int index = 0; index < letters; ++index) {
+                    // Each letter is a sprite of the group; fade them in one after another.
+                    auto letter = text.get_sprite(index);
+                    osbtk::osb_client::CommandOptions fade;
+                    fade.kind = osbtk::sdk::CommandRequestKind::Fade;
+                    fade.easing = osbtk::sdk::OsbEasing::OutQuad;
+                    fade.start_time = index * 80.0;
+                    fade.end_time = index * 80.0 + 300.0;
+                    fade.start = osbtk::sdk::CommandValue::from_scalar(0.0);
+                    fade.end = osbtk::sdk::CommandValue::from_scalar(1.0);
+                    letter.command(fade);
+                }
+                examples::print_field("letters", letters);
                 examples::print_field("sprites", sb.sprite_count());
             });
 

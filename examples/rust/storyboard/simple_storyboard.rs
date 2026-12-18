@@ -28,16 +28,15 @@ impl Generate for SimpleStoryboard {
             let backdrop =
                 background.create_sprite_at("sb/bg.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
             let sb = background.sb();
-            sb.fade(&backdrop, 0.0, 800.0, 0.0, 1.0, OsbEasing::OutQuad)?;
-            sb.scale(&backdrop, 0.0, 4000.0, 1.05, 1.0, OsbEasing::OutSine)?;
+            sb.fade(&backdrop, OsbEasing::OutQuad, 0.0, 800.0, 0.0, 1.0)?;
+            sb.scale(&backdrop, OsbEasing::OutSine, 0.0, 4000.0, 1.05, 1.0)?;
             sb.move_(
                 &backdrop,
+                OsbEasing::OutQuad,
                 0.0,
                 4000.0,
                 v2(320.0, 245.0),
-                v2(320.0, 235.0),
-                OsbEasing::OutQuad,
-            )?;
+                v2(320.0, 235.0))?;
         }
 
         {
@@ -46,26 +45,25 @@ impl Generate for SimpleStoryboard {
             let title =
                 foreground.create_sprite_at("sb/title.png", OsbOrigin::Centre, v2(320.0, 220.0))?;
             let sb = foreground.sb();
-            sb.fade(&title, 500.0, 1200.0, 0.0, 1.0, OsbEasing::OutBack)?;
-            sb.scale(&title, 0.0, 0.0, 0.8, 0.8, OsbEasing::None)?;
+            sb.fade(&title, OsbEasing::OutBack, 500.0, 1200.0, 0.0, 1.0)?;
+            sb.scale(&title, OsbEasing::None, 0.0, 0.0, 0.8, 0.8)?;
             sb.anchor(
                 &title,
+                OsbEasing::OutQuad,
                 500.0,
                 1200.0,
                 v2(0.0, 0.0),
-                v2(12.0, 6.0),
-                OsbEasing::OutQuad,
-            )?;
+                v2(12.0, 6.0))?;
 
             // A looping pulse, then a trigger-group flash.
             sb.start_loop_group(&title, 1500.0, 3.0)?;
-            sb.fade(&title, 0.0, 250.0, 1.0, 0.35, OsbEasing::OutQuad)?;
-            sb.fade(&title, 250.0, 500.0, 0.35, 1.0, OsbEasing::InQuad)?;
+            sb.fade(&title, OsbEasing::OutQuad, 0.0, 250.0, 1.0, 0.35)?;
+            sb.fade(&title, OsbEasing::InQuad, 250.0, 500.0, 0.35, 1.0)?;
             sb.end_group(&title)?;
 
             sb.start_trigger_group(&title, "Passing", 2500.0, 3200.0)?;
-            sb.fade(&title, 0.0, 150.0, 1.0, 0.0, OsbEasing::None)?;
-            sb.fade(&title, 150.0, 300.0, 0.0, 1.0, OsbEasing::None)?;
+            sb.fade(&title, OsbEasing::None, 0.0, 150.0, 1.0, 0.0)?;
+            sb.fade(&title, OsbEasing::None, 150.0, 300.0, 0.0, 1.0)?;
             sb.end_group(&title)?;
 
             // A typed animation handle plus a sound sample.
@@ -80,14 +78,13 @@ impl Generate for SimpleStoryboard {
             let sb = foreground.sb();
             sb.move_(
                 &particle,
+                OsbEasing::OutExpo,
                 0.0,
                 3000.0,
                 v2(160.0, 320.0),
-                v2(500.0, 120.0),
-                OsbEasing::OutExpo,
-            )?;
-            sb.scale(&particle, 0.0, 3000.0, 1.0, 0.0, OsbEasing::InQuad)?;
-            sb.additive(&particle, 0.0, 3000.0, 0.0, 1.0, OsbEasing::None)?;
+                v2(500.0, 120.0))?;
+            sb.scale(&particle, OsbEasing::InQuad, 0.0, 3000.0, 1.0, 0.0)?;
+            sb.additive(&particle, OsbEasing::None, 0.0, 3000.0, 0.0, 1.0)?;
             let _: SampleHandle = sb.exec(serde_json::json!({
                 "op": "Layer.createSample",
                 "layer": "Foreground",
@@ -104,12 +101,11 @@ impl Generate for SimpleStoryboard {
             let mut child = group.create_group()?;
             child.command(
                 "rotate",
+                OsbEasing::None,
                 0.0,
                 1500.0,
-                OsbEasing::None,
                 serde_json::json!(0.0),
-                serde_json::json!(0.35),
-            )?;
+                serde_json::json!(0.35))?;
             child.set_reverse_depth(true)?;
             child.add_index(3.0)?;
             child.add_index(-1.0)?;

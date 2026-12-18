@@ -41,20 +41,20 @@ file staging and host helpers live in
 | [`keyframe.py`](./libraries/keyframe.py)       | Keyframe helper client: constructors, channel transforms and generic call.               |
 | [`timeline.py`](./libraries/timeline.py)       | Timeline helper client: composition, slicing, transforms and generic call.               |
 | [`color.py`](./libraries/color.py)             | Color helper client: adjustments, mixing, gradients, spaces and channels.                |
-| [`command.py`](./libraries/command.py)         | Command helper client: selection, transforms, easing, quantization and generic call.     |
+| [`command.py`](./libraries/command.py)         | Command factories and editing helpers: selection, transforms, easing and quantization.   |
 | [`origin.py`](./libraries/origin.py)           | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                 |
 | [`easing.py`](./libraries/easing.py)           | Easing helper client: amplification, blending, remapping, sampling and generic call.     |
 | [`helpers.py`](./libraries/helpers.py)         | Typed motion-graphics helper functions and the generated Helpers client.                 |
 | [`audio.py`](./libraries/audio.py)             | Audio library: FFT magnitudes and frequency queries.                                     |
 | [`diagnostics.py`](./libraries/diagnostics.py) | Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.               |
 | [`optimize.py`](./libraries/optimize.py)       | Optimize library: storyboard/beatmap optimization, export and live-model export.         |
-| [`image.py`](./libraries/image.py)             | Image and ImageGen libraries: shape rendering, processing, info and atlases.             |
+| [`image.py`](./libraries/image.py)             | Image and ImageGen libraries: shapes, effects, processing, info and atlases.             |
 | [`media.py`](./libraries/media.py)             | Media library: probing, frame extraction, encoding, audio extraction and video export.   |
 | [`loop.py`](./libraries/loop.py)               | Loop library: detecting periodic signals in sampled values.                              |
 | [`orientation.py`](./libraries/orientation.py) | Orientation library: resolving sprite orientation against a 3D camera context.           |
 | [`subdivision.py`](./libraries/subdivision.py) | Subdivision library: tessellating a quad sprite against a projected grid.                |
 | [`procedural.py`](./libraries/procedural.py)   | Procedural library: generating projected sprite cells from a source bitmap.              |
-| [`text.py`](./libraries/text.py)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
+| [`text.py`](./libraries/text.py)               | Text library: styles, rendering, per-unit images and storyboard texts.                   |
 | [`scene2d.py`](./libraries/scene2d.py)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`scene3d.py`](./libraries/scene3d.py)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 

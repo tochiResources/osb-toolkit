@@ -48,20 +48,20 @@ point. A small build target stamps the selected entry point so incremental
 | [`Keyframe.cs`](./libraries/Keyframe.cs)       | Keyframe helper client: constructors, channel transforms and generic call.               |
 | [`Timeline.cs`](./libraries/Timeline.cs)       | Timeline helper client: composition, slicing, transforms and generic call.               |
 | [`Color.cs`](./libraries/Color.cs)             | Color helper client: adjustments, mixing, gradients, spaces and channels.                |
-| [`Command.cs`](./libraries/Command.cs)         | Command helper client: selection, transforms, easing, quantization and generic call.     |
+| [`Command.cs`](./libraries/Command.cs)         | Command factories and editing helpers: selection, transforms, easing and quantization.   |
 | [`Origin.cs`](./libraries/Origin.cs)           | Origin helper client: vectors, bounds, anchor resolution and 3D anchors.                 |
 | [`Easing.cs`](./libraries/Easing.cs)           | Easing helper client: amplification, blending, remapping, sampling and generic call.     |
 | [`Helpers.cs`](./libraries/Helpers.cs)         | Typed motion-graphics helper namespaces and the generated Helpers client.                |
 | [`Audio.cs`](./libraries/Audio.cs)             | Audio library: FFT magnitudes and frequency queries.                                     |
 | [`Diagnostics.cs`](./libraries/Diagnostics.cs) | Diagnostics library: `.osu`, `.osb`, beatmap and storyboard-model reports.               |
 | [`Optimize.cs`](./libraries/Optimize.cs)       | Optimize library: storyboard/beatmap optimization, export and live-model export.         |
-| [`Image.cs`](./libraries/Image.cs)             | Image and ImageGen libraries: shape rendering, processing, info and atlases.             |
+| [`Image.cs`](./libraries/Image.cs)             | Image and ImageGen libraries: shapes, effects, processing, info and atlases.             |
 | [`Media.cs`](./libraries/Media.cs)             | Media library: probing, frame extraction, encoding, audio extraction and video export.   |
 | [`Loop.cs`](./libraries/Loop.cs)               | Loop library: detecting periodic signals in sampled values.                              |
 | [`Orientation.cs`](./libraries/Orientation.cs) | Orientation library: resolving sprite orientation against a 3D camera context.           |
 | [`Subdivision.cs`](./libraries/Subdivision.cs) | Subdivision library: tessellating a quad sprite against a projected grid.                |
 | [`Procedural.cs`](./libraries/Procedural.cs)   | Procedural library: generating projected sprite cells from a source bitmap.              |
-| [`Text.cs`](./libraries/Text.cs)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
+| [`Text.cs`](./libraries/Text.cs)               | Text library: styles, rendering, per-unit images and storyboard texts.                   |
 | [`Scene2d.cs`](./libraries/Scene2d.cs)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`Scene3d.cs`](./libraries/Scene3d.cs)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`Io.cs`](./libraries/Io.cs)                   | Host filesystem IO with .NET `System.IO` (the C# SDK has no separate `IO` client).       |
