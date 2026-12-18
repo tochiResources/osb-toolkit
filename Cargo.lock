@@ -711,6 +711,7 @@ dependencies = [
  "osb-media",
  "osb-project",
  "osb-runtime",
+ "osb-scriptgen",
  "serde",
  "serde_json",
  "utoipa",
@@ -777,6 +778,7 @@ dependencies = [
  "osb-parser-ae",
  "osb-project",
  "osb-runtime",
+ "osb-scriptgen",
  "serde",
  "serde_json",
 ]
@@ -818,6 +820,16 @@ dependencies = [
  "thiserror",
  "utoipa",
  "zip",
+]
+
+[[package]]
+name = "osb-scriptgen"
+version = "0.15.0"
+dependencies = [
+ "osb-runtime",
+ "serde",
+ "serde_json",
+ "utoipa",
 ]
 
 [[package]]

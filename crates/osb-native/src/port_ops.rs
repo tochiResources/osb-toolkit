@@ -41,6 +41,9 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "Project.writeManifest" => project_write_manifest(value),
         "Project.setExtension" => project_set_extension(value),
         "Project.snapshot" => project_snapshot(value),
+        "Scriptgen.storybrew" => scriptgen_storybrew(value),
+        "Scriptgen.aebrew" => scriptgen_aebrew(value),
+        "Scriptgen.sdk" => scriptgen_sdk(value),
         _ => return None,
     })
 }
@@ -131,17 +134,85 @@ fn import_plan_base_name(value: &Value) -> String {
     })
 }
 
-fn import_plan_from_ae_project(value: &Value) -> String {
-    let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
-    let options = request.options.unwrap_or_default();
-    let mut project = request.project;
-    if let Some(generate) = &request.generate {
+fn bake_ae(
+    project: osb_api::after_effects::AeProject,
+    options: Option<osb_api::import_plan::AeStoryboardOptions>,
+    generate: Option<&osb_api::GenerateOptions>,
+) -> (
+    osb_runtime::after_effects::AeProject,
+    osb_api::import_plan::AeStoryboardOptions,
+) {
+    let options = options.unwrap_or_default();
+    let mut project = project;
+    if let Some(generate) = generate {
         let context =
             crate::apply::ApplyContext::new(&osb_api::CommandSampling::default(), generate);
         crate::apply::apply_ae_project(&mut project, &context, options.clip_to_layer);
     }
+    (project, options)
+}
+
+fn import_plan_from_ae_project(value: &Value) -> String {
+    let request: osb_api::import_plan::ImportPlanFromAeProjectRequest = request!(value);
+    let (project, options) = bake_ae(request.project, request.options, request.generate.as_ref());
     let storyboard = osb_runtime::import::from_ae_project(&project, &options);
     to_json(&osb_api::Storyboard::from(&storyboard))
+}
+
+/// The objects a script mirrors: the storyboard's, or the baked project's.
+fn script_objects(
+    storyboard: Option<&osb_api::Storyboard>,
+    project: Option<osb_api::after_effects::AeProject>,
+    bake: Option<osb_api::import_plan::AeStoryboardOptions>,
+    generate: Option<&osb_api::GenerateOptions>,
+) -> Result<Vec<osb_runtime::import::BakedLayer>, String> {
+    if let Some(storyboard) = storyboard {
+        return Ok(osb_scriptgen::objects_from_storyboard(
+            &storyboard.to_runtime(),
+        ));
+    }
+    let project = project.ok_or("pass a `storyboard` or a `project`")?;
+    let (project, options) = bake_ae(project, bake, generate);
+    Ok(osb_runtime::import::bake_ae_layers(&project, &options))
+}
+
+fn scriptgen_storybrew(value: &Value) -> String {
+    let request: osb_api::scriptgen::ScriptgenStorybrewRequest = request!(value);
+    match script_objects(
+        request.storyboard.as_ref(),
+        request.project,
+        request.bake,
+        request.generate.as_ref(),
+    ) {
+        Ok(objects) => to_json(&osb_api::scriptgen::GeneratedFiles {
+            files: osb_scriptgen::storybrew(&objects, &request.options.unwrap_or_default()),
+        }),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn scriptgen_aebrew(value: &Value) -> String {
+    let request: osb_api::scriptgen::ScriptgenAeBrewRequest = request!(value);
+    match script_objects(
+        request.storyboard.as_ref(),
+        request.project,
+        request.bake,
+        request.generate.as_ref(),
+    ) {
+        Ok(objects) => to_json(&osb_api::scriptgen::GeneratedFiles {
+            files: osb_scriptgen::aebrew(&objects, &request.options.unwrap_or_default()),
+        }),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn scriptgen_sdk(value: &Value) -> String {
+    let request: osb_api::scriptgen::ScriptgenSdkRequest = request!(value);
+    to_json(&osb_scriptgen::sdk_accessors(
+        &request.project,
+        request.language,
+        request.module.as_deref(),
+    ))
 }
 
 fn assets_manifest(value: &Value) -> String {

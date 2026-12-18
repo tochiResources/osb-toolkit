@@ -922,7 +922,29 @@ fn resolve_path(layer: &AeLayer, options: &AeStoryboardOptions) -> String {
     format!("{}{}", options.asset_prefix, stripped)
 }
 
-fn bake_layer(storyboard: &mut Storyboard, layer: &AeLayer, options: &AeStoryboardOptions) {
+/// A baked storyboard object.
+#[derive(Debug, Clone, PartialEq)]
+pub enum BakedObject {
+    /// A sprite or animation.
+    Sprite(Box<OsbSprite>),
+    /// A sound sample.
+    Sample(OsbSample),
+}
+
+/// One baked After Effects layer.
+#[derive(Debug, Clone, PartialEq)]
+pub struct BakedLayer {
+    /// The composition the layer belongs to.
+    pub composition: String,
+    /// The osu! layer it is written to.
+    pub osb_layer: OsbLayer,
+    /// The layer name.
+    pub name: String,
+    /// The baked object.
+    pub object: BakedObject,
+}
+
+fn bake_layer(layer: &AeLayer, options: &AeStoryboardOptions) -> (OsbLayer, BakedObject) {
     let path = resolve_path(layer, options);
     let osb_layer = layer
         .osb_layer
@@ -930,10 +952,15 @@ fn bake_layer(storyboard: &mut Storyboard, layer: &AeLayer, options: &AeStoryboa
         .unwrap_or(OsbLayer::Background);
 
     if layer.layer_type == AeLayerType::Audio {
-        storyboard
-            .layer(osb_layer)
-            .create_sample(path, layer.start_time, 100.0);
-        return;
+        return (
+            osb_layer,
+            BakedObject::Sample(OsbSample {
+                path,
+                time: layer.start_time,
+                volume: 100.0,
+                ..OsbSample::default()
+            }),
+        );
     }
 
     let position_x = channel(layer, "position", "x");
@@ -948,25 +975,22 @@ fn bake_layer(storyboard: &mut Storyboard, layer: &AeLayer, options: &AeStoryboa
         Vec2::ZERO
     };
 
-    let target = storyboard.layer(osb_layer);
-    let sprite = if layer.layer_type == AeLayerType::Sequence || layer.auto_gen {
+    let mut sprite = OsbSprite::new(path, layer.origin);
+    sprite.initial_position = position;
+    if layer.layer_type == AeLayerType::Sequence || layer.auto_gen {
         let frame_rate = layer.frame_rate.filter(|rate| *rate > 0.0).unwrap_or(30.0);
         let frame_delay = (1000.0 / frame_rate).round().max(1.0);
         let frame_count = ((layer.end_time - layer.start_time) / frame_delay)
             .round()
             .max(1.0) as i32;
-        target.create_animation(
-            path,
+        sprite.animation = Some(crate::storyboarding::AnimationMeta {
             frame_count,
             frame_delay,
-            OsbLoopType::LoopForever,
-            layer.origin,
-            position,
-        )
-    } else {
-        target.create_sprite_at(path, layer.origin, position)
-    };
+            loop_type: OsbLoopType::LoopForever,
+        });
+    }
     sprite.name = layer.name.clone();
+    let sprite = &mut sprite;
 
     if layer.additive {
         sprite.parameter(
@@ -1002,13 +1026,13 @@ fn bake_layer(storyboard: &mut Storyboard, layer: &AeLayer, options: &AeStoryboa
     if options.clip_to_layer {
         sprite.clip_to(Some(layer.start_time), Some(layer.end_time));
     }
+    (osb_layer, BakedObject::Sprite(Box::new(sprite.clone())))
 }
 
-/// Bake an After Effects project into a storyboard: every supported, visible
-/// layer of every composition (or of `options.composition`) becomes a sprite,
-/// animation or sample, in composition then layer order.
-pub fn from_ae_project(project: &AeProject, options: &AeStoryboardOptions) -> Storyboard {
-    let mut storyboard = Storyboard::new();
+/// Bake every supported, visible layer of every composition (or of
+/// `options.composition`), in composition then layer order.
+pub fn bake_ae_layers(project: &AeProject, options: &AeStoryboardOptions) -> Vec<BakedLayer> {
+    let mut out = Vec::new();
     for composition in project.compositions() {
         if options
             .composition
@@ -1021,7 +1045,32 @@ pub fn from_ae_project(project: &AeProject, options: &AeStoryboardOptions) -> St
             if !layer.layer_type.is_supported() || (!options.include_invisible && !layer.visible) {
                 continue;
             }
-            bake_layer(&mut storyboard, layer, options);
+            let (osb_layer, object) = bake_layer(layer, options);
+            out.push(BakedLayer {
+                composition: composition.name.clone(),
+                osb_layer,
+                name: layer.name.clone(),
+                object,
+            });
+        }
+    }
+    out
+}
+
+/// Bake an After Effects project into a storyboard: every supported, visible
+/// layer of every composition (or of `options.composition`) becomes a sprite,
+/// animation or sample, in composition then layer order.
+pub fn from_ae_project(project: &AeProject, options: &AeStoryboardOptions) -> Storyboard {
+    let mut storyboard = Storyboard::new();
+    for baked in bake_ae_layers(project, options) {
+        let layer = storyboard.layer(baked.osb_layer);
+        match baked.object {
+            BakedObject::Sprite(sprite) => {
+                layer.add_sprite(*sprite);
+            }
+            BakedObject::Sample(sample) => {
+                layer.create_sample(sample.path, sample.time, sample.volume);
+            }
         }
     }
     storyboard

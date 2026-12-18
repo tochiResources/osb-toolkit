@@ -34,6 +34,7 @@ pub mod runtime_paths;
 pub mod sampling;
 pub mod scene_convert;
 pub mod scene_ops;
+pub mod scriptgen;
 pub mod storyboard;
 pub mod storyboarding2d;
 pub mod storyboarding3d;

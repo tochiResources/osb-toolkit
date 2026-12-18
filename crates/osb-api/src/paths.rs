@@ -629,6 +629,42 @@ pub(crate) fn project_snapshot() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Scriptgen.storybrew",
+    tag = "Scriptgen",
+    operation_id = "Scriptgen.storybrew",
+    description = "Emit a storybrew effect: the entry `StoryboardObjectGenerator` plus an editable source class with one file per composition and a `Create<Layer>` function per layer.",
+    request_body = crate::scriptgen::ScriptgenStorybrewRequest,
+    responses((status = 200, description = "The files", body = crate::scriptgen::GeneratedFiles))
+)]
+#[allow(dead_code)]
+pub(crate) fn scriptgen_storybrew() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scriptgen.aebrew",
+    tag = "Scriptgen",
+    operation_id = "Scriptgen.aebrew",
+    description = "Emit an AeBrew effect: the entry `AeToOsbGenerator` plus the editable source class in `scriptslibrary/`.",
+    request_body = crate::scriptgen::ScriptgenAeBrewRequest,
+    responses((status = 200, description = "The files", body = crate::scriptgen::GeneratedFiles))
+)]
+#[allow(dead_code)]
+pub(crate) fn scriptgen_aebrew() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Scriptgen.sdk",
+    tag = "Scriptgen",
+    operation_id = "Scriptgen.sdk",
+    description = "Emit typed accessors (composition and layer constants) for an After Effects project in an SDK language.",
+    request_body = crate::scriptgen::ScriptgenSdkRequest,
+    responses((status = 200, description = "The file", body = crate::scriptgen::GeneratedFile))
+)]
+#[allow(dead_code)]
+pub(crate) fn scriptgen_sdk() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",

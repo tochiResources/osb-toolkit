@@ -19,6 +19,7 @@ osb-image = { version = "0.15.0", path = "../osb-image" }
 osb-media = { version = "0.15.0", path = "../osb-media" }
 osb-runtime = { version = "0.15.0", path = "../osb-runtime" }
 osb-project = { version = "0.15.0", path = "../osb-project" }
+osb-scriptgen = { version = "0.15.0", path = "../osb-scriptgen" }
 serde = { version = "1", features = ["derive"] }
 serde_json = "1"
 utoipa = { version = "6" }
