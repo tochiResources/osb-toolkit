@@ -79,6 +79,10 @@ inline Json SpriteBase::commands() {
     return sb_->exec("Sprite.commands", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
 }
 
+inline Json SpriteBase::configure(const SpriteConfigureOptions& options) {
+    return sb_->exec("Sprite.configure", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
 inline void SpriteBase::end_group() {
     sb_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
 }

@@ -46,6 +46,16 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
     GeneratorBase::add_dependency(positional_options);
 }
 
+inline void GeneratorBase::apply_generate(const GeneratorGenerateOptions& options) {
+    sb_->exec("Generator.applyGenerate", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<GenerateOptions>, T>, int>> inline void GeneratorBase::apply_generate(T&& value) {
+    GeneratorGenerateOptions positional_options;
+    positional_options.options = std::forward<T>(value);
+    GeneratorBase::apply_generate(positional_options);
+}
+
 inline Json GeneratorBase::assign_difficulty(const GeneratorAssignDifficultyOptions& options) {
     return sb_->exec("Generator.assignDifficulty", detail::merge_json("{}", request_json(options)));
 }
@@ -135,6 +145,285 @@ inline Json GeneratorBase::configure_context(std::optional<std::string> base_nam
     return GeneratorBase::configure_context(positional_options);
 }
 
+inline Json GeneratorBase::configure_sampling(const SamplingOptions& options) {
+    return sb_->exec("Generator.configureSampling", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling(T&& value) {
+    SamplingOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling(std::optional<std::string> algorithm, std::optional<double> time_step) {
+    SamplingOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling(std::optional<std::string> algorithm, std::optional<double> time_step, SamplingOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_color(const SamplingColorOptions& options) {
+    return sb_->exec("Generator.configureSamplingColor", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_color(T&& value) {
+    SamplingColorOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingColorOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingColorOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingColorOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_fade(const SamplingFadeOptions& options) {
+    return sb_->exec("Generator.configureSamplingFade", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_fade(T&& value) {
+    SamplingFadeOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingFadeOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingFadeOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingFadeOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move(const SamplingMoveOptions& options) {
+    return sb_->exec("Generator.configureSamplingMove", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_move(T&& value) {
+    SamplingMoveOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingMoveOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingMoveOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_x(const SamplingMoveXOptions& options) {
+    return sb_->exec("Generator.configureSamplingMoveX", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_move_x(T&& value) {
+    SamplingMoveXOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingMoveXOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingMoveXOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveXOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_y(const SamplingMoveYOptions& options) {
+    return sb_->exec("Generator.configureSamplingMoveY", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_move_y(T&& value) {
+    SamplingMoveYOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingMoveYOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingMoveYOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveYOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_rotate(const SamplingRotateOptions& options) {
+    return sb_->exec("Generator.configureSamplingRotate", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_rotate(T&& value) {
+    SamplingRotateOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingRotateOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingRotateOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingRotateOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale(const SamplingScaleOptions& options) {
+    return sb_->exec("Generator.configureSamplingScale", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_scale(T&& value) {
+    SamplingScaleOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingScaleOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingScaleOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale_vec(const SamplingScaleVecOptions& options) {
+    return sb_->exec("Generator.configureSamplingScaleVec", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::configure_sampling_scale_vec(T&& value) {
+    SamplingScaleVecOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::configure_sampling_scale_vec(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingScaleVecOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::configure_sampling_scale_vec(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingScaleVecOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_scale_vec(positional_options);
+}
+
+inline Json GeneratorBase::configure_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleVecOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::configure_sampling_scale_vec(positional_options);
+}
+
 inline Json GeneratorBase::context_info() {
     return sb_->exec("Generator.contextInfo", "{}");
 }
@@ -206,6 +495,48 @@ inline Camera3d GeneratorBase::create_camera3d(std::optional<int> index, Generat
     return GeneratorBase::create_camera3d(positional_options);
 }
 
+inline Json GeneratorBase::create_command_loop(const CommandLoopCreateOptions& options) {
+    return sb_->exec("Generator.createCommandLoop", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int>> inline Json GeneratorBase::create_command_loop(T&& value) {
+    CommandLoopCreateOptions positional_options;
+    positional_options.count = std::forward<T>(value);
+    return GeneratorBase::create_command_loop(positional_options);
+}
+
+inline Json GeneratorBase::create_command_loop(int count, std::optional<double> start_time) {
+    CommandLoopCreateOptions positional_options;
+    positional_options.count = count;
+    positional_options.start_time = start_time;
+    return GeneratorBase::create_command_loop(positional_options);
+}
+
+inline Json GeneratorBase::create_command_loop(int count, std::optional<double> start_time, std::optional<std::vector<std::string>> kinds) {
+    CommandLoopCreateOptions positional_options;
+    positional_options.count = count;
+    positional_options.start_time = start_time;
+    positional_options.kinds = kinds;
+    return GeneratorBase::create_command_loop(positional_options);
+}
+
+inline Json GeneratorBase::create_command_offset(const CommandOffsetCreateOptions& options) {
+    return sb_->exec("Generator.createCommandOffset", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json GeneratorBase::create_command_offset(T&& value) {
+    CommandOffsetCreateOptions positional_options;
+    positional_options.offset = std::forward<T>(value);
+    return GeneratorBase::create_command_offset(positional_options);
+}
+
+inline Json GeneratorBase::create_command_offset(double offset, std::optional<std::vector<std::string>> kinds) {
+    CommandOffsetCreateOptions positional_options;
+    positional_options.offset = offset;
+    positional_options.kinds = kinds;
+    return GeneratorBase::create_command_offset(positional_options);
+}
+
 inline ControlPoint GeneratorBase::create_control_point(const ControlPointCreateOptions& options) {
     Json response = sb_->exec("Generator.createControlPoint", detail::merge_json("{}", request_json(options)));
             return ControlPoint(response, *library_);
@@ -220,6 +551,61 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<dou
 inline ControlPoint GeneratorBase::create_control_point(std::optional<double> beat_duration, ControlPointCreateOptions positional_options) {
     positional_options.beat_duration = beat_duration;
     return GeneratorBase::create_control_point(positional_options);
+}
+
+inline Json GeneratorBase::create_easing_intensity(const EasingIntensityCreateOptions& options) {
+    return sb_->exec("Generator.createEasingIntensity", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int>> inline Json GeneratorBase::create_easing_intensity(T&& value) {
+    EasingIntensityCreateOptions positional_options;
+    positional_options.intensity = std::forward<T>(value);
+    return GeneratorBase::create_easing_intensity(positional_options);
+}
+
+inline Json GeneratorBase::create_easing_intensity(double intensity, std::optional<std::vector<std::string>> kinds) {
+    EasingIntensityCreateOptions positional_options;
+    positional_options.intensity = intensity;
+    positional_options.kinds = kinds;
+    return GeneratorBase::create_easing_intensity(positional_options);
+}
+
+inline Json GeneratorBase::create_generate_filter(const GenerateFilterCreateOptions& options) {
+    return sb_->exec("Generator.createGenerateFilter", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<std::string>>, T>, int>> inline Json GeneratorBase::create_generate_filter(T&& value) {
+    GenerateFilterCreateOptions positional_options;
+    positional_options.names = std::forward<T>(value);
+    return GeneratorBase::create_generate_filter(positional_options);
+}
+
+inline Json GeneratorBase::create_generate_filter(std::optional<std::vector<std::string>> names, GenerateFilterCreateOptions positional_options) {
+    positional_options.names = names;
+    return GeneratorBase::create_generate_filter(positional_options);
+}
+
+inline Json GeneratorBase::create_generate_options(const GenerateOptionsCreateOptions& options) {
+    return sb_->exec("Generator.createGenerateOptions", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CommandSampling>, T>, int>> inline Json GeneratorBase::create_generate_options(T&& value) {
+    GenerateOptionsCreateOptions positional_options;
+    positional_options.sampling = std::forward<T>(value);
+    return GeneratorBase::create_generate_options(positional_options);
+}
+
+inline Json GeneratorBase::create_generate_options(std::optional<CommandSampling> sampling, std::optional<double> time_step) {
+    GenerateOptionsCreateOptions positional_options;
+    positional_options.sampling = sampling;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_generate_options(positional_options);
+}
+
+inline Json GeneratorBase::create_generate_options(std::optional<CommandSampling> sampling, std::optional<double> time_step, GenerateOptionsCreateOptions positional_options) {
+    positional_options.sampling = sampling;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_generate_options(positional_options);
 }
 
 inline Group GeneratorBase::create_group(const LayerHandleOptions& options) {
@@ -297,6 +683,285 @@ inline Object3d GeneratorBase::create_object3d(sdk::OsbLayer layer, std::string 
     positional_options.layer = layer;
     positional_options.name = name;
     return GeneratorBase::create_object3d(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling(const SamplingOptions& options) {
+    return sb_->exec("Generator.createSampling", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling(T&& value) {
+    SamplingOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling(std::optional<std::string> algorithm, std::optional<double> time_step) {
+    SamplingOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling(std::optional<std::string> algorithm, std::optional<double> time_step, SamplingOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_color(const SamplingColorOptions& options) {
+    return sb_->exec("Generator.createSamplingColor", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_color(T&& value) {
+    SamplingColorOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingColorOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingColorOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingColorOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_color(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_fade(const SamplingFadeOptions& options) {
+    return sb_->exec("Generator.createSamplingFade", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_fade(T&& value) {
+    SamplingFadeOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingFadeOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingFadeOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingFadeOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_fade(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move(const SamplingMoveOptions& options) {
+    return sb_->exec("Generator.createSamplingMove", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_move(T&& value) {
+    SamplingMoveOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingMoveOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingMoveOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_move(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_x(const SamplingMoveXOptions& options) {
+    return sb_->exec("Generator.createSamplingMoveX", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_move_x(T&& value) {
+    SamplingMoveXOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingMoveXOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingMoveXOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveXOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_move_x(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_y(const SamplingMoveYOptions& options) {
+    return sb_->exec("Generator.createSamplingMoveY", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_move_y(T&& value) {
+    SamplingMoveYOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingMoveYOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingMoveYOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveYOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_move_y(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_rotate(const SamplingRotateOptions& options) {
+    return sb_->exec("Generator.createSamplingRotate", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_rotate(T&& value) {
+    SamplingRotateOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingRotateOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingRotateOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingRotateOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_rotate(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale(const SamplingScaleOptions& options) {
+    return sb_->exec("Generator.createSamplingScale", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_scale(T&& value) {
+    SamplingScaleOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingScaleOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingScaleOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_scale(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale_vec(const SamplingScaleVecOptions& options) {
+    return sb_->exec("Generator.createSamplingScaleVec", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_sampling_scale_vec(T&& value) {
+    SamplingScaleVecOptions positional_options;
+    positional_options.algorithm = std::forward<T>(value);
+    return GeneratorBase::create_sampling_scale_vec(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance) {
+    SamplingScaleVecOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    return GeneratorBase::create_sampling_scale_vec(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step) {
+    SamplingScaleVecOptions positional_options;
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_scale_vec(positional_options);
+}
+
+inline Json GeneratorBase::create_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleVecOptions positional_options) {
+    positional_options.algorithm = algorithm;
+    positional_options.tolerance = tolerance;
+    positional_options.time_step = time_step;
+    return GeneratorBase::create_sampling_scale_vec(positional_options);
 }
 
 inline Scene2d GeneratorBase::create_scene2d(const SceneCreateOptions& options) {
@@ -394,8 +1059,18 @@ inline World3d GeneratorBase::create_world3d(std::optional<std::vector<Node3dMod
     return GeneratorBase::create_world3d(positional_options);
 }
 
+inline Json GeneratorBase::generate(const GeneratorGenerateOptions& options) {
+    return sb_->exec("Generator.generate", detail::merge_json("{}", request_json(options)));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<GenerateOptions>, T>, int>> inline Json GeneratorBase::generate(T&& value) {
+    GeneratorGenerateOptions positional_options;
+    positional_options.options = std::forward<T>(value);
+    return GeneratorBase::generate(positional_options);
+}
+
 inline Json GeneratorBase::generate() {
-    return sb_->exec("Generator.generate", "{}");
+    return generate(GeneratorGenerateOptions{});
 }
 
 inline Json GeneratorBase::generate_scene(const SceneGenerateOptions& options) {
@@ -405,6 +1080,13 @@ inline Json GeneratorBase::generate_scene(const SceneGenerateOptions& options) {
 template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int>> inline Json GeneratorBase::generate_scene(T&& value) {
     SceneGenerateOptions positional_options;
     positional_options.scene = std::forward<T>(value);
+    return GeneratorBase::generate_scene(positional_options);
+}
+
+inline Json GeneratorBase::generate_scene(Scene scene, std::optional<GenerateOptions> options) {
+    SceneGenerateOptions positional_options;
+    positional_options.scene = scene;
+    positional_options.options = options;
     return GeneratorBase::generate_scene(positional_options);
 }
 
@@ -694,6 +1376,10 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
 
 inline bool GeneratorBase::rollback_transaction() {
     return sb_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
+}
+
+inline Json GeneratorBase::sampling() {
+    return sb_->exec("Generator.sampling", "{}");
 }
 
 inline Json GeneratorBase::scenes() {

@@ -242,6 +242,9 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -256,6 +259,9 @@ func (c *object2dBase) Configure(ctx context.Context, options osbClient.Object2d
 	}
 	if c.value != nil {
 		body.SetObject(runtimeBindingValue[osb.Object2d](c.value))
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Object2dConfigureRequest(*body).Execute()
 }

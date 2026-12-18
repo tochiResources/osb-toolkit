@@ -26,6 +26,10 @@ template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>
     LayerBase::change_position(positional_options);
 }
 
+inline void LayerBase::configure(const LayerConfigureOptions& options) {
+    sb_->exec("Layer.configure", detail::merge_json("{\"layer\":" + std::to_string(handle_) + "}", request_json(options)));
+}
+
 inline Animation LayerBase::create_animation(const CreateAnimationOptions& options) {
     std::string body = "{\"layerHandle\":" + std::to_string(handle_)
         + ",\"path\":" + sdk::detail::quote(options.path)

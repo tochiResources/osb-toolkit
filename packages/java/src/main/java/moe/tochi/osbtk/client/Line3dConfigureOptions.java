@@ -65,6 +65,11 @@ public final class Line3dConfigureOptions {
      */
     public final Boolean exclude;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    public final Double inPoint;
+    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -88,6 +93,10 @@ public final class Line3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     public final Integer origin;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    public final Double outPoint;
     /**
      * The local pivot.
      */
@@ -135,12 +144,14 @@ public final class Line3dConfigureOptions {
         this.end = builder.end;
         this.endThickness = builder.endThickness;
         this.exclude = builder.exclude;
+        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
         this.orientedCaps = builder.orientedCaps;
         this.origin = builder.origin;
+        this.outPoint = builder.outPoint;
         this.pivot = builder.pivot;
         this.sorter = builder.sorter;
         this.sortIndex = builder.sortIndex;
@@ -168,12 +179,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -201,12 +214,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -234,12 +249,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -267,12 +284,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -300,12 +319,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -333,12 +354,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -366,12 +389,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -399,12 +424,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -432,12 +459,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -465,12 +494,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -498,12 +529,14 @@ public final class Line3dConfigureOptions {
         this.end = null;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -531,12 +564,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -564,12 +599,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -597,12 +634,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -616,7 +655,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -630,12 +669,49 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.orientedCaps = null;
+        this.origin = null;
+        this.outPoint = null;
+        this.pivot = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.start = null;
+        this.startThickness = null;
+        this.texturePath = null;
+        this.thickness = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Line3dConfigureOptions` with positional values.
+     */
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer) {
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.end = end;
+        this.endThickness = endThickness;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -649,7 +725,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -663,12 +739,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -682,7 +760,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -696,12 +774,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -715,7 +795,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -729,12 +809,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = null;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -748,7 +830,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -762,12 +844,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = null;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -781,7 +865,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -795,12 +879,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = null;
         this.pivot = null;
         this.sorter = null;
         this.sortIndex = null;
@@ -814,7 +900,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -828,12 +914,49 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
+        this.pivot = null;
+        this.sorter = null;
+        this.sortIndex = null;
+        this.start = null;
+        this.startThickness = null;
+        this.texturePath = null;
+        this.thickness = null;
+        this.zDepth = null;
+    }
+
+    /**
+     * Creates options for `Line3dConfigureOptions` with positional values.
+     */
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot) {
+        this.bitmapSize = bitmapSize;
+        this.capOverlap = capOverlap;
+        this.capSprite = capSprite;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.edgeOverlap = edgeOverlap;
+        this.edgeSprite = edgeSprite;
+        this.enableEndCap = enableEndCap;
+        this.enableStartCap = enableStartCap;
+        this.end = end;
+        this.endThickness = endThickness;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.name = name;
+        this.orientedCaps = orientedCaps;
+        this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = null;
         this.sortIndex = null;
@@ -847,7 +970,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -861,12 +984,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = null;
@@ -880,7 +1005,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -894,12 +1019,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -913,7 +1040,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -927,12 +1054,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -946,7 +1075,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -960,12 +1089,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -979,7 +1110,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -993,12 +1124,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -1012,7 +1145,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -1026,12 +1159,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -1045,7 +1180,7 @@ public final class Line3dConfigureOptions {
     /**
      * Creates options for `Line3dConfigureOptions` with positional values.
      */
-    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness, Double zDepth) {
+    public Line3dConfigureOptions(List<Double> bitmapSize, Double capOverlap, String capSprite, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, List<Keyframe3> end, List<Keyframe1> endThickness, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Boolean orientedCaps, Integer origin, Double outPoint, Vector3 pivot, SorterType sorter, Double sortIndex, List<Keyframe3> start, List<Keyframe1> startThickness, String texturePath, List<Keyframe1> thickness, Double zDepth) {
         this.bitmapSize = bitmapSize;
         this.capOverlap = capOverlap;
         this.capSprite = capSprite;
@@ -1059,12 +1194,14 @@ public final class Line3dConfigureOptions {
         this.end = end;
         this.endThickness = endThickness;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.orientedCaps = orientedCaps;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.pivot = pivot;
         this.sorter = sorter;
         this.sortIndex = sortIndex;
@@ -1101,12 +1238,14 @@ public final class Line3dConfigureOptions {
         private List<Keyframe3> end;
         private List<Keyframe1> endThickness;
         private Boolean exclude;
+        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
         private Boolean orientedCaps;
         private Integer origin;
+        private Double outPoint;
         private Vector3 pivot;
         private SorterType sorter;
         private Double sortIndex;
@@ -1221,6 +1360,15 @@ public final class Line3dConfigureOptions {
         }
 
         /**
+         * The in point (ms): sprites start exactly there, like an After Effects
+         * layer. Children inherit it.
+         */
+        public Builder inPoint(Double value) {
+            this.inPoint = value;
+            return this;
+        }
+
+        /**
          * The osu! layer assignment.
          */
         public Builder layer(OsbLayer value) {
@@ -1265,6 +1413,14 @@ public final class Line3dConfigureOptions {
          */
         public Builder origin(Integer value) {
             this.origin = value;
+            return this;
+        }
+
+        /**
+         * The out point (ms): sprites end exactly there. Children inherit it.
+         */
+        public Builder outPoint(Double value) {
+            this.outPoint = value;
             return this;
         }
 

@@ -27,6 +27,11 @@ public final class Object3dConfigureOptions {
      */
     public final Boolean exclude;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    public final Double inPoint;
+    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -42,16 +47,22 @@ public final class Object3dConfigureOptions {
      * A label for debugging.
      */
     public final String name;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    public final Double outPoint;
 
     private Object3dConfigureOptions(Builder builder) {
         this.commandSplitThreshold = builder.commandSplitThreshold;
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
+        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
+        this.outPoint = builder.outPoint;
     }
 
     /**
@@ -62,10 +73,12 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
@@ -76,10 +89,12 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
@@ -90,10 +105,12 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
@@ -104,10 +121,12 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
@@ -118,66 +137,108 @@ public final class Object3dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
+    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.outPoint = null;
+    }
+
+    /**
+     * Creates options for `Object3dConfigureOptions` with positional values.
+     */
+    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer) {
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
+        this.outPoint = null;
     }
 
     /**
      * Creates options for `Object3dConfigureOptions` with positional values.
      */
-    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
+        this.outPoint = null;
+    }
+
+    /**
+     * Creates options for `Object3dConfigureOptions` with positional values.
+     */
+    public Object3dConfigureOptions(Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, Double outPoint) {
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.name = name;
+        this.outPoint = outPoint;
     }
 
     /**
@@ -197,10 +258,12 @@ public final class Object3dConfigureOptions {
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Boolean exclude;
+        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
+        private Double outPoint;
 
         /**
          * The command split threshold for `.osb` export.
@@ -235,6 +298,15 @@ public final class Object3dConfigureOptions {
         }
 
         /**
+         * The in point (ms): sprites start exactly there, like an After Effects
+         * layer. Children inherit it.
+         */
+        public Builder inPoint(Double value) {
+            this.inPoint = value;
+            return this;
+        }
+
+        /**
          * The osu! layer assignment.
          */
         public Builder layer(OsbLayer value) {
@@ -263,6 +335,14 @@ public final class Object3dConfigureOptions {
          */
         public Builder name(String value) {
             this.name = value;
+            return this;
+        }
+
+        /**
+         * The out point (ms): sprites end exactly there. Children inherit it.
+         */
+        public Builder outPoint(Double value) {
+            this.outPoint = value;
             return this;
         }
 

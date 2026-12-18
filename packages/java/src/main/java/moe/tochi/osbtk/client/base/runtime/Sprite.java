@@ -25,6 +25,7 @@ import moe.tochi.osbtk.model.SpriteClearCommandsRequest;
 import moe.tochi.osbtk.model.SpriteClearRequest;
 import moe.tochi.osbtk.model.SpriteCommandStats;
 import moe.tochi.osbtk.model.SpriteCommandsResult;
+import moe.tochi.osbtk.model.SpriteConfigureRequest;
 import moe.tochi.osbtk.model.SpriteExcludeRequest;
 import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteInitialStateRequest;
@@ -42,6 +43,7 @@ import moe.tochi.osbtk.client.CommandOptions;
 import moe.tochi.osbtk.client.SpriteBoundsOptions;
 import moe.tochi.osbtk.client.SpriteClearCommandsOptions;
 import moe.tochi.osbtk.client.SpriteClearOptions;
+import moe.tochi.osbtk.client.SpriteConfigureOptions;
 import moe.tochi.osbtk.client.SpriteExcludeOptions;
 import moe.tochi.osbtk.client.SpriteInitialStateOptions;
 import moe.tochi.osbtk.client.SpriteNameOptions;
@@ -371,6 +373,24 @@ public abstract class Sprite implements AutoCloseable {
     public moe.tochi.osbtk.model.SpriteCommandsResult commands() throws ApiException {
         return api.commands(new HandleRequest()
             .layer(this.layer)
+            .sprite(this.sprite));
+    }
+
+    /**
+     * Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.
+     *
+     * @param options Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
+     *
+     * @return The configured sprite information
+     */
+    public moe.tochi.osbtk.model.SpriteInfo configure(SpriteConfigureOptions options) throws ApiException {
+        return api.configure(new SpriteConfigureRequest()
+            .commandSplitThreshold(options.commandSplitThreshold)
+            .exclude(options.exclude)
+            .inPoint(options.inPoint)
+            .layer(this.layer)
+            .name(options.name)
+            .outPoint(options.outPoint)
             .sprite(this.sprite));
     }
 

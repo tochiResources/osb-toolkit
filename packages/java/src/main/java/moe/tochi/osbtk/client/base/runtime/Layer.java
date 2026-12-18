@@ -15,6 +15,7 @@ import moe.tochi.osbtk.model.GroupRequest;
 import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.LayerConfigureRequest;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerObjectRequest;
 import moe.tochi.osbtk.model.LayerTextCreateRequest;
@@ -33,6 +34,7 @@ import moe.tochi.osbtk.client.CreateSpriteOptions;
 import moe.tochi.osbtk.client.GroupAddIndexOptions;
 import moe.tochi.osbtk.client.GroupChangePositionOptions;
 import moe.tochi.osbtk.client.GroupReverseDepthOptions;
+import moe.tochi.osbtk.client.LayerConfigureOptions;
 import moe.tochi.osbtk.client.LayerObjectOptions;
 import moe.tochi.osbtk.client.LayerTextCreateOptions;
 import java.util.List;
@@ -179,6 +181,19 @@ public abstract class Layer implements AutoCloseable {
         api.changePosition(new GroupChangePositionRequest()
             .layer(this.handle)
             .osbLayer(options.osbLayer));
+    }
+
+    /**
+     * Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+     *
+     * @param options Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+     */
+    public void configure(LayerConfigureOptions options) throws ApiException {
+        api.configure(new LayerConfigureRequest()
+            .inPoint(options.inPoint)
+            .layer(this.handle)
+            .outPoint(options.outPoint)
+            .reverseDepth(options.reverseDepth));
     }
 
     /**

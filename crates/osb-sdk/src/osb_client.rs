@@ -27,6 +27,9 @@ pub struct Animation2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -42,6 +45,9 @@ pub struct Animation2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The sprite texture path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub texture_path: Option<String>,
@@ -70,6 +76,9 @@ pub struct Animation3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -85,6 +94,9 @@ pub struct Animation3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -560,6 +572,9 @@ pub struct Camera2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -575,6 +590,9 @@ pub struct Camera2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Camera2dConfigureOptions {
@@ -681,6 +699,9 @@ pub struct Camera3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -696,6 +717,9 @@ pub struct Camera3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -2581,6 +2605,48 @@ impl From<(Vec<models::StoryboardCommand>,)> for CommandFlattenCommandsOptions {
     }
 }
 
+/// `Generator.createCommandLoop`: build a command loop.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CommandLoopCreateOptions {
+    /// How many times the loop repeats.
+    pub count: i32,
+    /// The loop start time in milliseconds (default: the first wrapped command).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_time: Option<f64>,
+    /// The command kinds to wrap (default: every top-level command).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kinds: Option<Vec<models::StoryboardCommandKind>>,
+}
+
+impl CommandLoopCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(count: i32) -> Self {
+        Self {
+            count,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<i32> for CommandLoopCreateOptions {
+    fn from(value: i32) -> Self {
+        Self {
+            count: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(i32,)> for CommandLoopCreateOptions {
+    fn from(value: (i32,)) -> Self {
+        Self {
+            count: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// Map scalar command values through a scale and offset transform.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -2657,6 +2723,45 @@ impl From<(Vec<models::StoryboardCommand>,)> for CommandMergeCommandsOptions {
     fn from(value: (Vec<models::StoryboardCommand>,)) -> Self {
         Self {
             commands: value.0,
+            ..Self::default()
+        }
+    }
+}
+
+/// `Generator.createCommandOffset`: build a command time offset.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct CommandOffsetCreateOptions {
+    /// The offset in milliseconds.
+    pub offset: f64,
+    /// The command kinds to shift (default: every command).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kinds: Option<Vec<models::StoryboardCommandKind>>,
+}
+
+impl CommandOffsetCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(offset: f64) -> Self {
+        Self {
+            offset,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<f64> for CommandOffsetCreateOptions {
+    fn from(value: f64) -> Self {
+        Self {
+            offset: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(f64,)> for CommandOffsetCreateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self {
+            offset: value.0,
             ..Self::default()
         }
     }
@@ -3830,6 +3935,45 @@ impl From<(models::OsbEasing, models::OsbEasing, f64)> for EasingComposeEasingOp
     }
 }
 
+/// `Generator.createEasingIntensity`: build an easing intensity.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct EasingIntensityCreateOptions {
+    /// The easing intensity.
+    pub intensity: f64,
+    /// The command kinds to re-ease (default: every command).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kinds: Option<Vec<models::StoryboardCommandKind>>,
+}
+
+impl EasingIntensityCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new(intensity: f64) -> Self {
+        Self {
+            intensity,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<f64> for EasingIntensityCreateOptions {
+    fn from(value: f64) -> Self {
+        Self {
+            intensity: value,
+            ..Self::default()
+        }
+    }
+}
+
+impl From<(f64,)> for EasingIntensityCreateOptions {
+    fn from(value: (f64,)) -> Self {
+        Self {
+            intensity: value.0,
+            ..Self::default()
+        }
+    }
+}
+
 /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -4556,6 +4700,68 @@ impl From<(Vec<models::Vector2>, f64)> for FitOptions {
     }
 }
 
+/// `Generator.createGenerateFilter`: build an include or exclude filter.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GenerateFilterCreateOptions {
+    /// Sprite or object names.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub names: Option<Vec<String>>,
+    /// Stored object ids.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub ids: Option<Vec<i32>>,
+    /// Command kinds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub kinds: Option<Vec<models::StoryboardCommandKind>>,
+    /// Storyboard layer identifiers.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub layers: Option<Vec<String>>,
+    /// Sprite texture paths.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub texture_paths: Option<Vec<String>>,
+}
+
+impl GenerateFilterCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// `Generator.createGenerateOptions`: build generate options.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GenerateOptionsCreateOptions {
+    /// The command sampling, from `Generator.createSampling`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::CommandSampling>,
+    /// The sample step in milliseconds for baked objects.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Easing intensities, from `Generator.createEasingIntensity`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub easing_intensities: Option<Vec<models::EasingIntensity>>,
+    /// What to drop, from `Generator.createGenerateFilter`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<models::GenerateFilter>,
+    /// What to keep, from `Generator.createGenerateFilter`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub include: Option<models::GenerateFilter>,
+    /// Loop groups, from `Generator.createCommandLoop`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub loops: Option<Vec<models::CommandLoop>>,
+    /// Time offsets, from `Generator.createCommandOffset`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub offsets: Option<Vec<models::CommandOffset>>,
+}
+
+impl GenerateOptionsCreateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// A generator runtime difficulty assignment request.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -4721,6 +4927,22 @@ pub struct GeneratorContextOptions {
 }
 
 impl GeneratorContextOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// `Generator.generate`: options for the built storyboard.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorGenerateOptions {
+    /// The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::GenerateOptions>,
+}
+
+impl GeneratorGenerateOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -7149,6 +7371,28 @@ impl From<(String,)> for Layer3dTriangleCreateOptions {
     }
 }
 
+/// Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct LayerConfigureOptions {
+    /// The in point (ms); a negative value clears it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms); a negative value clears it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
+    /// Whether children are emitted in reverse order.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub reverse_depth: Option<bool>,
+}
+
+impl LayerConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Resolve or create a layer by name or index.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -7334,6 +7578,9 @@ pub struct Line2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -7349,6 +7596,9 @@ pub struct Line2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The line start channel.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub start: Option<models::Channel2d>,
@@ -7410,6 +7660,9 @@ pub struct Line3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -7428,6 +7681,9 @@ pub struct Line3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -8894,6 +9150,9 @@ pub struct Mesh2dConfigureOptions {
     /// The mesh faces.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub faces: Option<Vec<models::MeshFace>>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -8912,6 +9171,9 @@ pub struct Mesh2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The mesh point channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub points: Option<Vec<models::Channel2d>>,
@@ -8991,6 +9253,9 @@ pub struct Mesh3dConfigureOptions {
     /// The mesh faces.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub faces: Option<Vec<models::MeshFace>>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9009,6 +9274,9 @@ pub struct Mesh3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -9192,6 +9460,9 @@ pub struct Node2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9207,6 +9478,9 @@ pub struct Node2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Node2dConfigureOptions {
@@ -9595,6 +9869,9 @@ pub struct Node3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -9610,6 +9887,9 @@ pub struct Node3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -10037,6 +10317,9 @@ pub struct Object2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -10049,6 +10332,9 @@ pub struct Object2dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Object2dConfigureOptions {
@@ -10423,6 +10709,9 @@ pub struct Object3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -10435,6 +10724,9 @@ pub struct Object3dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Object3dConfigureOptions {
@@ -11597,6 +11889,28 @@ impl RuntimeObjectLookupOptions {
     }
 }
 
+/// Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleConfigureOptions {
+    /// The in point (ms); a negative value clears it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms); a negative value clears it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
+    /// Whether the sample is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+}
+
+impl SampleConfigureOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
 /// Set a sample's excluded flag.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -11634,6 +11948,360 @@ pub struct SampleWriteOsbOptions {
 }
 
 impl SampleWriteOsbOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `color` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingColorOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::ColorSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingColorOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `fade` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingFadeOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::FadeSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingFadeOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `move` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingMoveOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::MoveSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingMoveOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `moveX` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingMoveXOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::MoveXSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingMoveXOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `moveY` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingMoveYOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::MoveYSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingMoveYOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of every generated command kind.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingOptions {
+    /// The default reduction algorithm for every kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The default sample step in milliseconds for every kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// `color` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<models::ColorSampling>,
+    /// The default decimal places for every kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// The default end threshold (ms before the last keyframe kept as sampled).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// `fade` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub fade: Option<models::FadeSampling>,
+    /// `move` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub r#move: Option<models::MoveSampling>,
+    /// `moveX` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub move_x: Option<models::MoveXSampling>,
+    /// `moveY` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub move_y: Option<models::MoveYSampling>,
+    /// `rotate` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotate: Option<models::RotateSampling>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::CommandSampling>,
+    /// `scale` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<models::ScaleSampling>,
+    /// `scaleVec` sampling.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale_vec: Option<models::ScaleVecSampling>,
+    /// The default start threshold (ms from the first keyframe kept as sampled).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// The default start and end threshold (ms kept as sampled) for every kind.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `rotate` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingRotateOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::RotateSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingRotateOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `scale` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingScaleOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::ScaleSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingScaleOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Create or configure the sampling of generated `scaleVec` commands.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SamplingScaleVecOptions {
+    /// The reduction algorithm.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub algorithm: Option<models::SamplingAlgorithm>,
+    /// The largest error a reduced command may have, in this kind's units.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub tolerance: Option<f64>,
+    /// The sample step in milliseconds.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub time_step: Option<f64>,
+    /// Decimal places each value is rounded to.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub decimals: Option<i32>,
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub end_threshold: Option<f64>,
+    /// A sampling value to start from; the other fields override it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub sampling: Option<models::ScaleVecSampling>,
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub start_threshold: Option<f64>,
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub threshold: Option<f64>,
+}
+
+impl SamplingScaleVecOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -11683,6 +12351,9 @@ pub struct Scene2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -11695,6 +12366,9 @@ pub struct Scene2dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Scene2dConfigureOptions {
@@ -11774,6 +12448,9 @@ pub struct Scene3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -11786,6 +12463,9 @@ pub struct Scene3dConfigureOptions {
     /// A label for debugging.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Scene3dConfigureOptions {
@@ -11907,24 +12587,36 @@ impl SceneCreateOptions {
 pub struct SceneGenerateOptions {
     /// The 2D or 3D scene.
     pub scene: models::Scene,
+    /// The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub options: Option<models::GenerateOptions>,
 }
 
 impl SceneGenerateOptions {
     /// Creates options with its required fields populated.
     pub fn new(scene: models::Scene) -> Self {
-        Self { scene }
+        Self {
+            scene,
+            ..Self::default()
+        }
     }
 }
 
 impl From<models::Scene> for SceneGenerateOptions {
     fn from(value: models::Scene) -> Self {
-        Self { scene: value }
+        Self {
+            scene: value,
+            ..Self::default()
+        }
     }
 }
 
 impl From<(models::Scene,)> for SceneGenerateOptions {
     fn from(value: (models::Scene,)) -> Self {
-        Self { scene: value.0 }
+        Self {
+            scene: value.0,
+            ..Self::default()
+        }
     }
 }
 
@@ -11972,6 +12664,9 @@ pub struct Sprite2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -11987,6 +12682,9 @@ pub struct Sprite2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The sprite texture path.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub texture_path: Option<String>,
@@ -12015,6 +12713,9 @@ pub struct Sprite3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -12030,6 +12731,9 @@ pub struct Sprite3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -12154,6 +12858,34 @@ pub struct SpriteClearOptions {
 }
 
 impl SpriteClearOptions {
+    /// Creates options with its required fields populated.
+    pub fn new() -> Self {
+        Self::default()
+    }
+}
+
+/// Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteConfigureOptions {
+    /// The in point (ms); a negative value clears it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms); a negative value clears it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
+    /// The command split threshold for `.osb` export.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// Whether the sprite is excluded from output.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The sprite's name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+}
+
+impl SpriteConfigureOptions {
     /// Creates options with its required fields populated.
     pub fn new() -> Self {
         Self::default()
@@ -13749,6 +14481,9 @@ pub struct Triangle2dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -13764,6 +14499,9 @@ pub struct Triangle2dConfigureOptions {
     /// The sprite anchor origin.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<models::OsbOrigin>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The triangle point channels.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub points: Option<Vec<models::Channel2d>>,
@@ -13798,6 +14536,9 @@ pub struct Triangle3dConfigureOptions {
     /// Whether the object is excluded from output.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub exclude: Option<bool>,
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
     /// The osu! layer assignment.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<models::OsbLayer>,
@@ -13813,6 +14554,9 @@ pub struct Triangle3dConfigureOptions {
     /// The sprite anchor origin id (`0..8`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub origin: Option<i32>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
     /// The local pivot.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub pivot: Option<models::Vector3>,
@@ -35227,6 +35971,22 @@ impl Generator {
         Ok(())
     }
 
+    /// Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+    pub fn apply_generate(
+        &mut self,
+        options: impl Into<GeneratorGenerateOptions>,
+    ) -> Result<(), Error> {
+        let options: GeneratorGenerateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.applyGenerate"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
+        Ok(())
+    }
+
     /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
     pub fn assign_difficulty(
         &mut self,
@@ -35355,6 +36115,144 @@ impl Generator {
         self.sb.exec::<models::GeneratorContextInfo>(request)
     }
 
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    pub fn configure_sampling(
+        &mut self,
+        options: impl Into<SamplingOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSampling"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    pub fn configure_sampling_color(
+        &mut self,
+        options: impl Into<SamplingColorOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingColorOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingColor"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    pub fn configure_sampling_fade(
+        &mut self,
+        options: impl Into<SamplingFadeOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingFadeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingFade"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    pub fn configure_sampling_move(
+        &mut self,
+        options: impl Into<SamplingMoveOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingMoveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingMove"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    pub fn configure_sampling_move_x(
+        &mut self,
+        options: impl Into<SamplingMoveXOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingMoveXOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingMoveX"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    pub fn configure_sampling_move_y(
+        &mut self,
+        options: impl Into<SamplingMoveYOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingMoveYOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingMoveY"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    pub fn configure_sampling_rotate(
+        &mut self,
+        options: impl Into<SamplingRotateOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingRotateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingRotate"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    pub fn configure_sampling_scale(
+        &mut self,
+        options: impl Into<SamplingScaleOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingScaleOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.configureSamplingScale"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    pub fn configure_sampling_scale_vec(
+        &mut self,
+        options: impl Into<SamplingScaleVecOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingScaleVecOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert(
+            "op".to_string(),
+            json!("Generator.configureSamplingScaleVec"),
+        );
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
     /// Return the generator context metadata, log and tracked dependencies.
     pub fn context_info(&mut self) -> Result<models::GeneratorContextInfo, Error> {
         let mut request = serde_json::Map::new();
@@ -35437,6 +36335,36 @@ impl Generator {
         Ok(Camera3d::new(value))
     }
 
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    pub fn create_command_loop(
+        &mut self,
+        options: impl Into<CommandLoopCreateOptions>,
+    ) -> Result<models::CommandLoop, Error> {
+        let options: CommandLoopCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createCommandLoop"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandLoop>(request)
+    }
+
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    pub fn create_command_offset(
+        &mut self,
+        options: impl Into<CommandOffsetCreateOptions>,
+    ) -> Result<models::CommandOffset, Error> {
+        let options: CommandOffsetCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createCommandOffset"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandOffset>(request)
+    }
+
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
     pub fn create_control_point(
         &mut self,
@@ -35451,6 +36379,51 @@ impl Generator {
         let request = serde_json::Value::Object(request);
         let value = self.sb.exec::<models::ControlPoint>(request)?;
         Ok(ControlPoint::new(value))
+    }
+
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    pub fn create_easing_intensity(
+        &mut self,
+        options: impl Into<EasingIntensityCreateOptions>,
+    ) -> Result<models::EasingIntensity, Error> {
+        let options: EasingIntensityCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createEasingIntensity"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::EasingIntensity>(request)
+    }
+
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    pub fn create_generate_filter(
+        &mut self,
+        options: impl Into<GenerateFilterCreateOptions>,
+    ) -> Result<models::GenerateFilter, Error> {
+        let options: GenerateFilterCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createGenerateFilter"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::GenerateFilter>(request)
+    }
+
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    pub fn create_generate_options(
+        &mut self,
+        options: impl Into<GenerateOptionsCreateOptions>,
+    ) -> Result<models::GenerateOptions, Error> {
+        let options: GenerateOptionsCreateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createGenerateOptions"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::GenerateOptions>(request)
     }
 
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -35538,6 +36511,141 @@ impl Generator {
         let request = serde_json::Value::Object(request);
         let value = self.sb.exec::<models::Object3d>(request)?;
         Ok(Object3d::new(value))
+    }
+
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    pub fn create_sampling(
+        &mut self,
+        options: impl Into<SamplingOptions>,
+    ) -> Result<models::CommandSampling, Error> {
+        let options: SamplingOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSampling"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_color(
+        &mut self,
+        options: impl Into<SamplingColorOptions>,
+    ) -> Result<models::ColorSampling, Error> {
+        let options: SamplingColorOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingColor"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::ColorSampling>(request)
+    }
+
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_fade(
+        &mut self,
+        options: impl Into<SamplingFadeOptions>,
+    ) -> Result<models::FadeSampling, Error> {
+        let options: SamplingFadeOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingFade"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::FadeSampling>(request)
+    }
+
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_move(
+        &mut self,
+        options: impl Into<SamplingMoveOptions>,
+    ) -> Result<models::MoveSampling, Error> {
+        let options: SamplingMoveOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingMove"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::MoveSampling>(request)
+    }
+
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_move_x(
+        &mut self,
+        options: impl Into<SamplingMoveXOptions>,
+    ) -> Result<models::MoveXSampling, Error> {
+        let options: SamplingMoveXOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingMoveX"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::MoveXSampling>(request)
+    }
+
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_move_y(
+        &mut self,
+        options: impl Into<SamplingMoveYOptions>,
+    ) -> Result<models::MoveYSampling, Error> {
+        let options: SamplingMoveYOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingMoveY"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::MoveYSampling>(request)
+    }
+
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_rotate(
+        &mut self,
+        options: impl Into<SamplingRotateOptions>,
+    ) -> Result<models::RotateSampling, Error> {
+        let options: SamplingRotateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingRotate"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::RotateSampling>(request)
+    }
+
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_scale(
+        &mut self,
+        options: impl Into<SamplingScaleOptions>,
+    ) -> Result<models::ScaleSampling, Error> {
+        let options: SamplingScaleOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingScale"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::ScaleSampling>(request)
+    }
+
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    pub fn create_sampling_scale_vec(
+        &mut self,
+        options: impl Into<SamplingScaleVecOptions>,
+    ) -> Result<models::ScaleVecSampling, Error> {
+        let options: SamplingScaleVecOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("op".to_string(), json!("Generator.createSamplingScaleVec"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::ScaleVecSampling>(request)
     }
 
     /// Create an empty 2D scene value for building a baked storyboard.
@@ -35632,15 +36740,22 @@ impl Generator {
         Ok(World3d::new(value))
     }
 
-    /// Build and return the storyboard model authored through the generator runtime.
-    pub fn generate(&mut self) -> Result<models::Storyboard, Error> {
-        let mut request = serde_json::Map::new();
+    /// Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+    pub fn generate(
+        &mut self,
+        options: impl Into<GeneratorGenerateOptions>,
+    ) -> Result<models::Storyboard, Error> {
+        let options: GeneratorGenerateOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
         request.insert("op".to_string(), json!("Generator.generate"));
         let request = serde_json::Value::Object(request);
         self.sb.exec::<models::Storyboard>(request)
     }
 
-    /// Bake a 2D or 3D scene into a storyboard model.
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
     pub fn generate_scene(
         &mut self,
         options: impl Into<SceneGenerateOptions>,
@@ -36225,6 +37340,14 @@ impl Generator {
         Ok(result.value)
     }
 
+    /// Return the generator's configured command sampling.
+    pub fn sampling(&mut self) -> Result<models::CommandSampling, Error> {
+        let mut request = serde_json::Map::new();
+        request.insert("op".to_string(), json!("Generator.sampling"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::CommandSampling>(request)
+    }
+
     /// Return the scenes created in the runtime and their count.
     pub fn scenes(&mut self) -> Result<models::SceneListResult, Error> {
         let mut request = serde_json::Map::new();
@@ -36435,6 +37558,20 @@ impl<'a> Layer<'a> {
     ) -> Result<(), Error> {
         let options: GroupChangePositionOptions = options.into();
         let _: models::OkResult = self.sb.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
+        Ok(())
+    }
+
+    /// Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+    pub fn configure(&mut self, options: impl Into<LayerConfigureOptions>) -> Result<(), Error> {
+        let options: LayerConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("op".to_string(), json!("Layer.configure"));
+        let request = serde_json::Value::Object(request);
+        let _ = self.sb.exec::<serde_json::Value>(request)?;
         Ok(())
     }
 
@@ -37185,6 +38322,23 @@ impl<'a> Sprite<'a> {
         self.sb.exec::<models::SpriteCommandsResult>(request)
     }
 
+    /// Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.
+    pub fn configure(
+        &mut self,
+        options: impl Into<SpriteConfigureOptions>,
+    ) -> Result<models::SpriteInfo, Error> {
+        let options: SpriteConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.handle.layer));
+        request.insert("sprite".to_string(), json!(self.handle.sprite));
+        request.insert("op".to_string(), json!("Sprite.configure"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SpriteInfo>(request)
+    }
+
     /// Close the most recent loop or trigger command group on the sprite.
     pub fn end_group(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self.sb.exec(json!({ "op": "Sprite.endGroup", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
@@ -37385,6 +38539,23 @@ impl<'a> Animation<'a> {
         self.sprite.sprite()
     }
 
+    /// Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.
+    pub fn configure(
+        &mut self,
+        options: impl Into<SpriteConfigureOptions>,
+    ) -> Result<models::AnimationInfo, Error> {
+        let options: SpriteConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.sprite.handle.layer));
+        request.insert("sprite".to_string(), json!(self.sprite.handle.sprite));
+        request.insert("op".to_string(), json!("Animation.configure"));
+        let request = serde_json::Value::Object(request);
+        self.sprite.sb.exec::<models::AnimationInfo>(request)
+    }
+
     /// Return the effective end time of the animation sprite in milliseconds.
     pub fn end_time(&mut self) -> Result<f64, Error> {
         let result: models::ScalarResult = self.sprite.sb.exec(json!({ "op": "Animation.endTime", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite }))?;
@@ -37474,6 +38645,23 @@ impl<'a> Sample<'a> {
     /// The sample's index within its layer.
     pub fn sample(&self) -> i32 {
         self.sample
+    }
+
+    /// Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+    pub fn configure(
+        &mut self,
+        options: impl Into<SampleConfigureOptions>,
+    ) -> Result<models::SampleInfo, Error> {
+        let options: SampleConfigureOptions = options.into();
+        let mut request = match serde_json::to_value(options)? {
+            serde_json::Value::Object(object) => object,
+            _ => serde_json::Map::new(),
+        };
+        request.insert("layer".to_string(), json!(self.layer));
+        request.insert("sample".to_string(), json!(self.sample));
+        request.insert("op".to_string(), json!("Sample.configure"));
+        let request = serde_json::Value::Object(request);
+        self.sb.exec::<models::SampleInfo>(request)
     }
 
     /// Create a sound sample on a target layer and return its handle.

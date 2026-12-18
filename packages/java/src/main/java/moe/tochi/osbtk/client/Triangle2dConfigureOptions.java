@@ -31,6 +31,11 @@ public final class Triangle2dConfigureOptions {
      */
     public final Boolean exclude;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    public final Double inPoint;
+    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -51,6 +56,10 @@ public final class Triangle2dConfigureOptions {
      */
     public final OsbOrigin origin;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    public final Double outPoint;
+    /**
      * The triangle point channels.
      */
     public final List<Channel2d> points;
@@ -65,11 +74,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = builder.dofDisabled;
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
+        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
         this.origin = builder.origin;
+        this.outPoint = builder.outPoint;
         this.points = builder.points;
         this.texturePath = builder.texturePath;
     }
@@ -83,11 +94,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -101,11 +114,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -119,11 +134,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = null;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -137,11 +154,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -155,11 +174,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -173,11 +194,13 @@ public final class Triangle2dConfigureOptions {
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -185,17 +208,39 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.origin = null;
+        this.outPoint = null;
+        this.points = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `Triangle2dConfigureOptions` with positional values.
+     */
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer) {
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -203,17 +248,19 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -221,17 +268,19 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -239,17 +288,19 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -257,17 +308,19 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
     }
@@ -275,17 +328,39 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, List<Channel2d> points) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
+        this.points = null;
+        this.texturePath = null;
+    }
+
+    /**
+     * Creates options for `Triangle2dConfigureOptions` with positional values.
+     */
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint, List<Channel2d> points) {
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.name = name;
+        this.origin = origin;
+        this.outPoint = outPoint;
         this.points = points;
         this.texturePath = null;
     }
@@ -293,17 +368,19 @@ public final class Triangle2dConfigureOptions {
     /**
      * Creates options for `Triangle2dConfigureOptions` with positional values.
      */
-    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, List<Channel2d> points, String texturePath) {
+    public Triangle2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint, List<Channel2d> points, String texturePath) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.points = points;
         this.texturePath = texturePath;
     }
@@ -326,11 +403,13 @@ public final class Triangle2dConfigureOptions {
         private Boolean dofDisabled;
         private Integer dofLevel;
         private Boolean exclude;
+        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
         private OsbOrigin origin;
+        private Double outPoint;
         private List<Channel2d> points;
         private String texturePath;
 
@@ -375,6 +454,15 @@ public final class Triangle2dConfigureOptions {
         }
 
         /**
+         * The in point (ms): sprites start exactly there, like an After Effects
+         * layer. Children inherit it.
+         */
+        public Builder inPoint(Double value) {
+            this.inPoint = value;
+            return this;
+        }
+
+        /**
          * The osu! layer assignment.
          */
         public Builder layer(OsbLayer value) {
@@ -411,6 +499,14 @@ public final class Triangle2dConfigureOptions {
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
+            return this;
+        }
+
+        /**
+         * The out point (ms): sprites end exactly there. Children inherit it.
+         */
+        public Builder outPoint(Double value) {
+            this.outPoint = value;
             return this;
         }
 

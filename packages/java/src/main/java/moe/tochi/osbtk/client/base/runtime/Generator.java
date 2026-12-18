@@ -14,18 +14,32 @@ import moe.tochi.osbtk.model.BeatmapsResult;
 import moe.tochi.osbtk.model.BitmapInfo;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.ColorSampling;
+import moe.tochi.osbtk.model.CommandLoop;
+import moe.tochi.osbtk.model.CommandLoopCreateRequest;
+import moe.tochi.osbtk.model.CommandOffset;
+import moe.tochi.osbtk.model.CommandOffsetCreateRequest;
+import moe.tochi.osbtk.model.CommandSampling;
 import moe.tochi.osbtk.model.ControlPoint;
 import moe.tochi.osbtk.model.ControlPointCreateRequest;
 import moe.tochi.osbtk.model.ControlPointsResult;
+import moe.tochi.osbtk.model.EasingIntensity;
+import moe.tochi.osbtk.model.EasingIntensityCreateRequest;
+import moe.tochi.osbtk.model.FadeSampling;
 import moe.tochi.osbtk.model.FftFrequencyRequest;
 import moe.tochi.osbtk.model.FftResult;
 import moe.tochi.osbtk.model.FilesystemContext;
+import moe.tochi.osbtk.model.GenerateFilter;
+import moe.tochi.osbtk.model.GenerateFilterCreateRequest;
+import moe.tochi.osbtk.model.GenerateOptions;
+import moe.tochi.osbtk.model.GenerateOptionsCreateRequest;
 import moe.tochi.osbtk.model.GeneratorAssignDifficultyRequest;
 import moe.tochi.osbtk.model.GeneratorAssignMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorCamera2dCreateRequest;
 import moe.tochi.osbtk.model.GeneratorCamera3dCreateRequest;
 import moe.tochi.osbtk.model.GeneratorContextInfo;
 import moe.tochi.osbtk.model.GeneratorContextRequest;
+import moe.tochi.osbtk.model.GeneratorGenerateRequest;
 import moe.tochi.osbtk.model.GeneratorObjectRequest;
 import moe.tochi.osbtk.model.GeneratorSelectDifficultyRequest;
 import moe.tochi.osbtk.model.GeneratorSelectMapsetRequest;
@@ -43,6 +57,9 @@ import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.Mapset;
+import moe.tochi.osbtk.model.MoveSampling;
+import moe.tochi.osbtk.model.MoveXSampling;
+import moe.tochi.osbtk.model.MoveYSampling;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
@@ -53,7 +70,20 @@ import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.RandomIntRequest;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomSeedRequest;
+import moe.tochi.osbtk.model.RotateSampling;
 import moe.tochi.osbtk.model.SampleSet;
+import moe.tochi.osbtk.model.SamplingAlgorithm;
+import moe.tochi.osbtk.model.SamplingColorRequest;
+import moe.tochi.osbtk.model.SamplingFadeRequest;
+import moe.tochi.osbtk.model.SamplingMoveRequest;
+import moe.tochi.osbtk.model.SamplingMoveXRequest;
+import moe.tochi.osbtk.model.SamplingMoveYRequest;
+import moe.tochi.osbtk.model.SamplingRequest;
+import moe.tochi.osbtk.model.SamplingRotateRequest;
+import moe.tochi.osbtk.model.SamplingScaleRequest;
+import moe.tochi.osbtk.model.SamplingScaleVecRequest;
+import moe.tochi.osbtk.model.ScaleSampling;
+import moe.tochi.osbtk.model.ScaleVecSampling;
 import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
@@ -61,6 +91,7 @@ import moe.tochi.osbtk.model.SceneGenerateRequest;
 import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SeedResult;
 import moe.tochi.osbtk.model.Storyboard;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
 import moe.tochi.osbtk.model.TimelineContext;
@@ -73,13 +104,19 @@ import moe.tochi.osbtk.model.WorldCreateRequest;
 import moe.tochi.osbtk.model.WorldSpace;
 import moe.tochi.osbtk.client.BeatmapCreateOptions;
 import moe.tochi.osbtk.client.BeatmapNameOptions;
+import moe.tochi.osbtk.client.CommandLoopCreateOptions;
+import moe.tochi.osbtk.client.CommandOffsetCreateOptions;
 import moe.tochi.osbtk.client.ControlPointCreateOptions;
+import moe.tochi.osbtk.client.EasingIntensityCreateOptions;
 import moe.tochi.osbtk.client.FftFrequencyOptions;
+import moe.tochi.osbtk.client.GenerateFilterCreateOptions;
+import moe.tochi.osbtk.client.GenerateOptionsCreateOptions;
 import moe.tochi.osbtk.client.GeneratorAssignDifficultyOptions;
 import moe.tochi.osbtk.client.GeneratorAssignMapsetOptions;
 import moe.tochi.osbtk.client.GeneratorCamera2dCreateOptions;
 import moe.tochi.osbtk.client.GeneratorCamera3dCreateOptions;
 import moe.tochi.osbtk.client.GeneratorContextOptions;
+import moe.tochi.osbtk.client.GeneratorGenerateOptions;
 import moe.tochi.osbtk.client.GeneratorSelectDifficultyOptions;
 import moe.tochi.osbtk.client.GeneratorSelectMapsetOptions;
 import moe.tochi.osbtk.client.GeneratorTimelineCreateOptions;
@@ -93,6 +130,15 @@ import moe.tochi.osbtk.client.PathOptions;
 import moe.tochi.osbtk.client.RandomIntOptions;
 import moe.tochi.osbtk.client.RandomOptions;
 import moe.tochi.osbtk.client.RandomSeedOptions;
+import moe.tochi.osbtk.client.SamplingColorOptions;
+import moe.tochi.osbtk.client.SamplingFadeOptions;
+import moe.tochi.osbtk.client.SamplingMoveOptions;
+import moe.tochi.osbtk.client.SamplingMoveXOptions;
+import moe.tochi.osbtk.client.SamplingMoveYOptions;
+import moe.tochi.osbtk.client.SamplingOptions;
+import moe.tochi.osbtk.client.SamplingRotateOptions;
+import moe.tochi.osbtk.client.SamplingScaleOptions;
+import moe.tochi.osbtk.client.SamplingScaleVecOptions;
 import moe.tochi.osbtk.client.SceneCreateOptions;
 import moe.tochi.osbtk.client.SceneGenerateOptions;
 import moe.tochi.osbtk.client.TextRequestOptions;
@@ -308,6 +354,32 @@ public abstract class Generator implements AutoCloseable {
     public void addDependency(PathOptions options) throws ApiException {
         api.addDependency(new PathRequest()
             .path(options.path));
+    }
+
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     */
+    public void applyGenerate() throws ApiException {
+        applyGenerate(GeneratorGenerateOptions.builder().build());
+    }
+
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     *
+     * @param options The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+     */
+    public void applyGenerate(GenerateOptions options) throws ApiException {
+        applyGenerate(GeneratorGenerateOptions.builder().options(options).build());
+    }
+
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     *
+     * @param options `Generator.generate`: options for the built storyboard.
+     */
+    public void applyGenerate(GeneratorGenerateOptions options) throws ApiException {
+        api.applyGenerate(new GeneratorGenerateRequest()
+            .options(options.options));
     }
 
     /**
@@ -537,6 +609,701 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSampling() throws ApiException {
+        return configureSampling(SamplingOptions.builder().build());
+    }
+
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSampling(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSampling(SamplingOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSampling(SamplingAlgorithm algorithm, Double timeStep) throws ApiException {
+        return configureSampling(SamplingOptions.builder().algorithm(algorithm).timeStep(timeStep).build());
+    }
+
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSampling(SamplingAlgorithm algorithm, Double timeStep, SamplingOptions.Builder options) throws ApiException {
+        return configureSampling(options.algorithm(algorithm).timeStep(timeStep).build());
+    }
+
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param options Create or configure the sampling of every generated command kind.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSampling(SamplingOptions options) throws ApiException {
+        return api.configureSampling(new SamplingRequest()
+            .algorithm(options.algorithm)
+            .color(options.color)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .fade(options.fade)
+            .move(options.move)
+            .moveX(options.moveX)
+            .moveY(options.moveY)
+            .rotate(options.rotate)
+            .sampling(options.sampling)
+            .scale(options.scale)
+            .scaleVec(options.scaleVec)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep));
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingColor() throws ApiException {
+        return configureSamplingColor(SamplingColorOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingColor(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingColor(SamplingColorOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingColor(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingColor(SamplingColorOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingColor(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingColor(SamplingColorOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingColor(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingColorOptions.Builder options) throws ApiException {
+        return configureSamplingColor(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `color` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingColor(SamplingColorOptions options) throws ApiException {
+        return api.configureSamplingColor(new SamplingColorRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingFade() throws ApiException {
+        return configureSamplingFade(SamplingFadeOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingFade(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingFade(SamplingFadeOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingFade(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingFade(SamplingFadeOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingFade(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingFade(SamplingFadeOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingFade(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingFadeOptions.Builder options) throws ApiException {
+        return configureSamplingFade(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `fade` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingFade(SamplingFadeOptions options) throws ApiException {
+        return api.configureSamplingFade(new SamplingFadeRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMove() throws ApiException {
+        return configureSamplingMove(SamplingMoveOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMove(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingMove(SamplingMoveOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMove(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingMove(SamplingMoveOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMove(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingMove(SamplingMoveOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMove(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingMoveOptions.Builder options) throws ApiException {
+        return configureSamplingMove(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `move` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMove(SamplingMoveOptions options) throws ApiException {
+        return api.configureSamplingMove(new SamplingMoveRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveX() throws ApiException {
+        return configureSamplingMoveX(SamplingMoveXOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveX(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingMoveX(SamplingMoveXOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveX(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingMoveX(SamplingMoveXOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveX(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingMoveX(SamplingMoveXOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveX(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingMoveXOptions.Builder options) throws ApiException {
+        return configureSamplingMoveX(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `moveX` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveX(SamplingMoveXOptions options) throws ApiException {
+        return api.configureSamplingMoveX(new SamplingMoveXRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveY() throws ApiException {
+        return configureSamplingMoveY(SamplingMoveYOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveY(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingMoveY(SamplingMoveYOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveY(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingMoveY(SamplingMoveYOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveY(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingMoveY(SamplingMoveYOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveY(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingMoveYOptions.Builder options) throws ApiException {
+        return configureSamplingMoveY(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `moveY` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingMoveY(SamplingMoveYOptions options) throws ApiException {
+        return api.configureSamplingMoveY(new SamplingMoveYRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingRotate() throws ApiException {
+        return configureSamplingRotate(SamplingRotateOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingRotate(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingRotate(SamplingRotateOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingRotate(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingRotate(SamplingRotateOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingRotate(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingRotate(SamplingRotateOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingRotate(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingRotateOptions.Builder options) throws ApiException {
+        return configureSamplingRotate(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `rotate` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingRotate(SamplingRotateOptions options) throws ApiException {
+        return api.configureSamplingRotate(new SamplingRotateRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScale() throws ApiException {
+        return configureSamplingScale(SamplingScaleOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScale(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingScale(SamplingScaleOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScale(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingScale(SamplingScaleOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScale(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingScale(SamplingScaleOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScale(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingScaleOptions.Builder options) throws ApiException {
+        return configureSamplingScale(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `scale` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScale(SamplingScaleOptions options) throws ApiException {
+        return api.configureSamplingScale(new SamplingScaleRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScaleVec() throws ApiException {
+        return configureSamplingScaleVec(SamplingScaleVecOptions.builder().build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScaleVec(SamplingAlgorithm algorithm) throws ApiException {
+        return configureSamplingScaleVec(SamplingScaleVecOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScaleVec(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return configureSamplingScaleVec(SamplingScaleVecOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScaleVec(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return configureSamplingScaleVec(SamplingScaleVecOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScaleVec(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingScaleVecOptions.Builder options) throws ApiException {
+        return configureSamplingScaleVec(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `scaleVec` commands.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling configureSamplingScaleVec(SamplingScaleVecOptions options) throws ApiException {
+        return api.configureSamplingScaleVec(new SamplingScaleVecRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
      * Return the generator context metadata, log and tracked dependencies.
      *
      * @return The generator context metadata
@@ -743,6 +1510,92 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param count How many times the loop repeats.
+     *
+     * @return The command loop
+     */
+    public moe.tochi.osbtk.model.CommandLoop createCommandLoop(Integer count) throws ApiException {
+        return createCommandLoop(CommandLoopCreateOptions.builder().count(count).build());
+    }
+
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param count How many times the loop repeats.
+     * @param startTime The loop start time in milliseconds (default: the first wrapped command).
+     *
+     * @return The command loop
+     */
+    public moe.tochi.osbtk.model.CommandLoop createCommandLoop(Integer count, Double startTime) throws ApiException {
+        return createCommandLoop(CommandLoopCreateOptions.builder().count(count).startTime(startTime).build());
+    }
+
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param count How many times the loop repeats.
+     * @param startTime The loop start time in milliseconds (default: the first wrapped command).
+     * @param kinds The command kinds to wrap (default: every top-level command).
+     *
+     * @return The command loop
+     */
+    public moe.tochi.osbtk.model.CommandLoop createCommandLoop(Integer count, Double startTime, List<StoryboardCommandKind> kinds) throws ApiException {
+        return createCommandLoop(CommandLoopCreateOptions.builder().count(count).startTime(startTime).kinds(kinds).build());
+    }
+
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param options `Generator.createCommandLoop`: build a command loop.
+     *
+     * @return The command loop
+     */
+    public moe.tochi.osbtk.model.CommandLoop createCommandLoop(CommandLoopCreateOptions options) throws ApiException {
+        return api.createCommandLoop(new CommandLoopCreateRequest()
+            .count(options.count)
+            .kinds(options.kinds)
+            .startTime(options.startTime));
+    }
+
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param offset The offset in milliseconds.
+     *
+     * @return The command offset
+     */
+    public moe.tochi.osbtk.model.CommandOffset createCommandOffset(Double offset) throws ApiException {
+        return createCommandOffset(CommandOffsetCreateOptions.builder().offset(offset).build());
+    }
+
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param offset The offset in milliseconds.
+     * @param kinds The command kinds to shift (default: every command).
+     *
+     * @return The command offset
+     */
+    public moe.tochi.osbtk.model.CommandOffset createCommandOffset(Double offset, List<StoryboardCommandKind> kinds) throws ApiException {
+        return createCommandOffset(CommandOffsetCreateOptions.builder().offset(offset).kinds(kinds).build());
+    }
+
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param options `Generator.createCommandOffset`: build a command time offset.
+     *
+     * @return The command offset
+     */
+    public moe.tochi.osbtk.model.CommandOffset createCommandOffset(CommandOffsetCreateOptions options) throws ApiException {
+        return api.createCommandOffset(new CommandOffsetCreateRequest()
+            .kinds(options.kinds)
+            .offset(options.offset));
+    }
+
+    /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
      * @return Create a control-point value from typed fields and return the runtime ControlPoint client.
@@ -794,6 +1647,153 @@ public abstract class Generator implements AutoCloseable {
             .time(options.time)
             .timingChange(options.timingChange)
             .volume(options.volume)));
+    }
+
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param intensity The easing intensity.
+     *
+     * @return The easing intensity
+     */
+    public moe.tochi.osbtk.model.EasingIntensity createEasingIntensity(Double intensity) throws ApiException {
+        return createEasingIntensity(EasingIntensityCreateOptions.builder().intensity(intensity).build());
+    }
+
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param intensity The easing intensity.
+     * @param kinds The command kinds to re-ease (default: every command).
+     *
+     * @return The easing intensity
+     */
+    public moe.tochi.osbtk.model.EasingIntensity createEasingIntensity(Double intensity, List<StoryboardCommandKind> kinds) throws ApiException {
+        return createEasingIntensity(EasingIntensityCreateOptions.builder().intensity(intensity).kinds(kinds).build());
+    }
+
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param options `Generator.createEasingIntensity`: build an easing intensity.
+     *
+     * @return The easing intensity
+     */
+    public moe.tochi.osbtk.model.EasingIntensity createEasingIntensity(EasingIntensityCreateOptions options) throws ApiException {
+        return api.createEasingIntensity(new EasingIntensityCreateRequest()
+            .intensity(options.intensity)
+            .kinds(options.kinds));
+    }
+
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @return The generate filter
+     */
+    public moe.tochi.osbtk.model.GenerateFilter createGenerateFilter() throws ApiException {
+        return createGenerateFilter(GenerateFilterCreateOptions.builder().build());
+    }
+
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param names Sprite or object names.
+     *
+     * @return The generate filter
+     */
+    public moe.tochi.osbtk.model.GenerateFilter createGenerateFilter(List<String> names) throws ApiException {
+        return createGenerateFilter(GenerateFilterCreateOptions.builder().names(names).build());
+    }
+
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param names Sprite or object names.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The generate filter
+     */
+    public moe.tochi.osbtk.model.GenerateFilter createGenerateFilter(List<String> names, GenerateFilterCreateOptions.Builder options) throws ApiException {
+        return createGenerateFilter(options.names(names).build());
+    }
+
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param options `Generator.createGenerateFilter`: build an include or exclude filter.
+     *
+     * @return The generate filter
+     */
+    public moe.tochi.osbtk.model.GenerateFilter createGenerateFilter(GenerateFilterCreateOptions options) throws ApiException {
+        return api.createGenerateFilter(new GenerateFilterCreateRequest()
+            .ids(options.ids)
+            .kinds(options.kinds)
+            .layers(options.layers)
+            .names(options.names)
+            .texturePaths(options.texturePaths));
+    }
+
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @return The generate options
+     */
+    public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions() throws ApiException {
+        return createGenerateOptions(GenerateOptionsCreateOptions.builder().build());
+    }
+
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param sampling The command sampling, from `Generator.createSampling`.
+     *
+     * @return The generate options
+     */
+    public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions(CommandSampling sampling) throws ApiException {
+        return createGenerateOptions(GenerateOptionsCreateOptions.builder().sampling(sampling).build());
+    }
+
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param sampling The command sampling, from `Generator.createSampling`.
+     * @param timeStep The sample step in milliseconds for baked objects.
+     *
+     * @return The generate options
+     */
+    public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions(CommandSampling sampling, Double timeStep) throws ApiException {
+        return createGenerateOptions(GenerateOptionsCreateOptions.builder().sampling(sampling).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param sampling The command sampling, from `Generator.createSampling`.
+     * @param timeStep The sample step in milliseconds for baked objects.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The generate options
+     */
+    public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions(CommandSampling sampling, Double timeStep, GenerateOptionsCreateOptions.Builder options) throws ApiException {
+        return createGenerateOptions(options.sampling(sampling).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param options `Generator.createGenerateOptions`: build generate options.
+     *
+     * @return The generate options
+     */
+    public moe.tochi.osbtk.model.GenerateOptions createGenerateOptions(GenerateOptionsCreateOptions options) throws ApiException {
+        return api.createGenerateOptions(new GenerateOptionsCreateRequest()
+            .easingIntensities(options.easingIntensities)
+            .exclude(options.exclude)
+            .include(options.include)
+            .loops(options.loops)
+            .offsets(options.offsets)
+            .sampling(options.sampling)
+            .timeStep(options.timeStep));
     }
 
     /**
@@ -1051,6 +2051,701 @@ public abstract class Generator implements AutoCloseable {
             .layer(options.layer)
             .layerHandle(null)
             .name(options.name)));
+    }
+
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @return The command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling createSampling() throws ApiException {
+        return createSampling(SamplingOptions.builder().build());
+    }
+
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     *
+     * @return The command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling createSampling(SamplingAlgorithm algorithm) throws ApiException {
+        return createSampling(SamplingOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     *
+     * @return The command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling createSampling(SamplingAlgorithm algorithm, Double timeStep) throws ApiException {
+        return createSampling(SamplingOptions.builder().algorithm(algorithm).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling createSampling(SamplingAlgorithm algorithm, Double timeStep, SamplingOptions.Builder options) throws ApiException {
+        return createSampling(options.algorithm(algorithm).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param options Create or configure the sampling of every generated command kind.
+     *
+     * @return The command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling createSampling(SamplingOptions options) throws ApiException {
+        return api.createSampling(new SamplingRequest()
+            .algorithm(options.algorithm)
+            .color(options.color)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .fade(options.fade)
+            .move(options.move)
+            .moveX(options.moveX)
+            .moveY(options.moveY)
+            .rotate(options.rotate)
+            .sampling(options.sampling)
+            .scale(options.scale)
+            .scaleVec(options.scaleVec)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep));
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `color` sampling
+     */
+    public moe.tochi.osbtk.model.ColorSampling createSamplingColor() throws ApiException {
+        return createSamplingColor(SamplingColorOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `color` sampling
+     */
+    public moe.tochi.osbtk.model.ColorSampling createSamplingColor(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingColor(SamplingColorOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `color` sampling
+     */
+    public moe.tochi.osbtk.model.ColorSampling createSamplingColor(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingColor(SamplingColorOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `color` sampling
+     */
+    public moe.tochi.osbtk.model.ColorSampling createSamplingColor(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingColor(SamplingColorOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `color` sampling
+     */
+    public moe.tochi.osbtk.model.ColorSampling createSamplingColor(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingColorOptions.Builder options) throws ApiException {
+        return createSamplingColor(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `color` commands.
+     *
+     * @return The `color` sampling
+     */
+    public moe.tochi.osbtk.model.ColorSampling createSamplingColor(SamplingColorOptions options) throws ApiException {
+        return api.createSamplingColor(new SamplingColorRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `fade` sampling
+     */
+    public moe.tochi.osbtk.model.FadeSampling createSamplingFade() throws ApiException {
+        return createSamplingFade(SamplingFadeOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `fade` sampling
+     */
+    public moe.tochi.osbtk.model.FadeSampling createSamplingFade(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingFade(SamplingFadeOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `fade` sampling
+     */
+    public moe.tochi.osbtk.model.FadeSampling createSamplingFade(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingFade(SamplingFadeOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `fade` sampling
+     */
+    public moe.tochi.osbtk.model.FadeSampling createSamplingFade(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingFade(SamplingFadeOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `fade` sampling
+     */
+    public moe.tochi.osbtk.model.FadeSampling createSamplingFade(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingFadeOptions.Builder options) throws ApiException {
+        return createSamplingFade(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `fade` commands.
+     *
+     * @return The `fade` sampling
+     */
+    public moe.tochi.osbtk.model.FadeSampling createSamplingFade(SamplingFadeOptions options) throws ApiException {
+        return api.createSamplingFade(new SamplingFadeRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `move` sampling
+     */
+    public moe.tochi.osbtk.model.MoveSampling createSamplingMove() throws ApiException {
+        return createSamplingMove(SamplingMoveOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `move` sampling
+     */
+    public moe.tochi.osbtk.model.MoveSampling createSamplingMove(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingMove(SamplingMoveOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `move` sampling
+     */
+    public moe.tochi.osbtk.model.MoveSampling createSamplingMove(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingMove(SamplingMoveOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `move` sampling
+     */
+    public moe.tochi.osbtk.model.MoveSampling createSamplingMove(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingMove(SamplingMoveOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `move` sampling
+     */
+    public moe.tochi.osbtk.model.MoveSampling createSamplingMove(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingMoveOptions.Builder options) throws ApiException {
+        return createSamplingMove(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `move` commands.
+     *
+     * @return The `move` sampling
+     */
+    public moe.tochi.osbtk.model.MoveSampling createSamplingMove(SamplingMoveOptions options) throws ApiException {
+        return api.createSamplingMove(new SamplingMoveRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `moveX` sampling
+     */
+    public moe.tochi.osbtk.model.MoveXSampling createSamplingMoveX() throws ApiException {
+        return createSamplingMoveX(SamplingMoveXOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `moveX` sampling
+     */
+    public moe.tochi.osbtk.model.MoveXSampling createSamplingMoveX(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingMoveX(SamplingMoveXOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `moveX` sampling
+     */
+    public moe.tochi.osbtk.model.MoveXSampling createSamplingMoveX(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingMoveX(SamplingMoveXOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `moveX` sampling
+     */
+    public moe.tochi.osbtk.model.MoveXSampling createSamplingMoveX(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingMoveX(SamplingMoveXOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `moveX` sampling
+     */
+    public moe.tochi.osbtk.model.MoveXSampling createSamplingMoveX(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingMoveXOptions.Builder options) throws ApiException {
+        return createSamplingMoveX(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `moveX` commands.
+     *
+     * @return The `moveX` sampling
+     */
+    public moe.tochi.osbtk.model.MoveXSampling createSamplingMoveX(SamplingMoveXOptions options) throws ApiException {
+        return api.createSamplingMoveX(new SamplingMoveXRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `moveY` sampling
+     */
+    public moe.tochi.osbtk.model.MoveYSampling createSamplingMoveY() throws ApiException {
+        return createSamplingMoveY(SamplingMoveYOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `moveY` sampling
+     */
+    public moe.tochi.osbtk.model.MoveYSampling createSamplingMoveY(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingMoveY(SamplingMoveYOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `moveY` sampling
+     */
+    public moe.tochi.osbtk.model.MoveYSampling createSamplingMoveY(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingMoveY(SamplingMoveYOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `moveY` sampling
+     */
+    public moe.tochi.osbtk.model.MoveYSampling createSamplingMoveY(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingMoveY(SamplingMoveYOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `moveY` sampling
+     */
+    public moe.tochi.osbtk.model.MoveYSampling createSamplingMoveY(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingMoveYOptions.Builder options) throws ApiException {
+        return createSamplingMoveY(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `moveY` commands.
+     *
+     * @return The `moveY` sampling
+     */
+    public moe.tochi.osbtk.model.MoveYSampling createSamplingMoveY(SamplingMoveYOptions options) throws ApiException {
+        return api.createSamplingMoveY(new SamplingMoveYRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `rotate` sampling
+     */
+    public moe.tochi.osbtk.model.RotateSampling createSamplingRotate() throws ApiException {
+        return createSamplingRotate(SamplingRotateOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `rotate` sampling
+     */
+    public moe.tochi.osbtk.model.RotateSampling createSamplingRotate(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingRotate(SamplingRotateOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `rotate` sampling
+     */
+    public moe.tochi.osbtk.model.RotateSampling createSamplingRotate(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingRotate(SamplingRotateOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `rotate` sampling
+     */
+    public moe.tochi.osbtk.model.RotateSampling createSamplingRotate(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingRotate(SamplingRotateOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `rotate` sampling
+     */
+    public moe.tochi.osbtk.model.RotateSampling createSamplingRotate(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingRotateOptions.Builder options) throws ApiException {
+        return createSamplingRotate(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `rotate` commands.
+     *
+     * @return The `rotate` sampling
+     */
+    public moe.tochi.osbtk.model.RotateSampling createSamplingRotate(SamplingRotateOptions options) throws ApiException {
+        return api.createSamplingRotate(new SamplingRotateRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `scale` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleSampling createSamplingScale() throws ApiException {
+        return createSamplingScale(SamplingScaleOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `scale` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleSampling createSamplingScale(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingScale(SamplingScaleOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `scale` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleSampling createSamplingScale(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingScale(SamplingScaleOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `scale` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleSampling createSamplingScale(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingScale(SamplingScaleOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `scale` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleSampling createSamplingScale(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingScaleOptions.Builder options) throws ApiException {
+        return createSamplingScale(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `scale` commands.
+     *
+     * @return The `scale` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleSampling createSamplingScale(SamplingScaleOptions options) throws ApiException {
+        return api.createSamplingScale(new SamplingScaleRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @return The `scaleVec` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleVecSampling createSamplingScaleVec() throws ApiException {
+        return createSamplingScaleVec(SamplingScaleVecOptions.builder().build());
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @return The `scaleVec` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleVecSampling createSamplingScaleVec(SamplingAlgorithm algorithm) throws ApiException {
+        return createSamplingScaleVec(SamplingScaleVecOptions.builder().algorithm(algorithm).build());
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @return The `scaleVec` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleVecSampling createSamplingScaleVec(SamplingAlgorithm algorithm, Double tolerance) throws ApiException {
+        return createSamplingScaleVec(SamplingScaleVecOptions.builder().algorithm(algorithm).tolerance(tolerance).build());
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @return The `scaleVec` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleVecSampling createSamplingScaleVec(SamplingAlgorithm algorithm, Double tolerance, Double timeStep) throws ApiException {
+        return createSamplingScaleVec(SamplingScaleVecOptions.builder().algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options A builder holding the remaining options; the positional values above take precedence.
+     *
+     * @return The `scaleVec` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleVecSampling createSamplingScaleVec(SamplingAlgorithm algorithm, Double tolerance, Double timeStep, SamplingScaleVecOptions.Builder options) throws ApiException {
+        return createSamplingScaleVec(options.algorithm(algorithm).tolerance(tolerance).timeStep(timeStep).build());
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `scaleVec` commands.
+     *
+     * @return The `scaleVec` sampling
+     */
+    public moe.tochi.osbtk.model.ScaleVecSampling createSamplingScaleVec(SamplingScaleVecOptions options) throws ApiException {
+        return api.createSamplingScaleVec(new SamplingScaleVecRequest()
+            .algorithm(options.algorithm)
+            .decimals(options.decimals)
+            .endThreshold(options.endThreshold)
+            .sampling(options.sampling)
+            .startThreshold(options.startThreshold)
+            .threshold(options.threshold)
+            .timeStep(options.timeStep)
+            .tolerance(options.tolerance));
     }
 
     /**
@@ -1363,16 +3058,39 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Build and return the storyboard model authored through the generator runtime.
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
      *
      * @return The built storyboard model
      */
     public moe.tochi.osbtk.model.Storyboard generate() throws ApiException {
-        return api.generate();
+        return generate(GeneratorGenerateOptions.builder().build());
     }
 
     /**
-     * Bake a 2D or 3D scene into a storyboard model.
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     *
+     * @param options The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+     *
+     * @return The built storyboard model
+     */
+    public moe.tochi.osbtk.model.Storyboard generate(GenerateOptions options) throws ApiException {
+        return generate(GeneratorGenerateOptions.builder().options(options).build());
+    }
+
+    /**
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     *
+     * @param options `Generator.generate`: options for the built storyboard.
+     *
+     * @return The built storyboard model
+     */
+    public moe.tochi.osbtk.model.Storyboard generate(GeneratorGenerateOptions options) throws ApiException {
+        return api.generate(new GeneratorGenerateRequest()
+            .options(options.options));
+    }
+
+    /**
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
      * @param scene The 2D or 3D scene.
      *
@@ -1383,7 +3101,19 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Bake a 2D or 3D scene into a storyboard model.
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+     *
+     * @param scene The 2D or 3D scene.
+     * @param options The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+     *
+     * @return The baked storyboard model
+     */
+    public moe.tochi.osbtk.model.Storyboard generateScene(Scene scene, GenerateOptions options) throws ApiException {
+        return generateScene(SceneGenerateOptions.builder().scene(scene).options(options).build());
+    }
+
+    /**
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
      * @param options A `Generator.generateScene` request: the scene to bake.
      *
@@ -1391,6 +3121,7 @@ public abstract class Generator implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.Storyboard generateScene(SceneGenerateOptions options) throws ApiException {
         return api.generateScene(new SceneGenerateRequest()
+            .options(options.options)
             .scene(options.scene));
     }
 
@@ -2358,6 +4089,15 @@ public abstract class Generator implements AutoCloseable {
      */
     public boolean rollbackTransaction() throws ApiException {
         return api.rollbackTransaction().getValue();
+    }
+
+    /**
+     * Return the generator's configured command sampling.
+     *
+     * @return The configured command sampling
+     */
+    public moe.tochi.osbtk.model.CommandSampling sampling() throws ApiException {
+        return api.sampling();
     }
 
     /**

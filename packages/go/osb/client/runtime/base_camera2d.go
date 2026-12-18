@@ -109,6 +109,9 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2d
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -126,6 +129,9 @@ func (c *camera2dBase) Configure(ctx context.Context, options osbClient.Camera2d
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Camera2dConfigureRequest(*body).Execute()
 }

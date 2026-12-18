@@ -10,7 +10,9 @@ import moe.tochi.osbtk.model.AnimationInfo;
 import moe.tochi.osbtk.model.AnimationState;
 import moe.tochi.osbtk.model.FrameIndexResult;
 import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.SpriteConfigureRequest;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
+import moe.tochi.osbtk.client.SpriteConfigureOptions;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
 import java.util.List;
 import java.util.Map;
@@ -33,6 +35,24 @@ public abstract class Animation extends Sprite implements AutoCloseable {
     protected Animation(ApiClient configuration, AnimationAPI api, SpriteAPI sprites, int layer, int sprite) {
         super(configuration, sprites, layer, sprite);
         this.animationApi = api;
+    }
+
+    /**
+     * Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.
+     *
+     * @param options Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
+     *
+     * @return The configured animation information
+     */
+    public moe.tochi.osbtk.model.AnimationInfo configure(SpriteConfigureOptions options) throws ApiException {
+        return animationApi.configure(new SpriteConfigureRequest()
+            .commandSplitThreshold(options.commandSplitThreshold)
+            .exclude(options.exclude)
+            .inPoint(options.inPoint)
+            .layer(this.layer)
+            .name(options.name)
+            .outPoint(options.outPoint)
+            .sprite(this.sprite));
     }
 
     /**

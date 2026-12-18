@@ -6,8 +6,8 @@ import type { AnimationState } from '../../../../models/storyboard/AnimationStat
 import type { FrameIndexResult } from '../../../../models/api/media/FrameIndexResult';
 import type { SpriteAPI } from '../../../../api/storyboard/SpriteAPI';
 import { Sprite } from './Sprite';
-import type { SpriteTimeOptions } from '../../../options';
-import { isSpriteTimeOptions } from '../../../options';
+import type { SpriteConfigureOptions, SpriteTimeOptions } from '../../../options';
+import { isSpriteConfigureOptions, isSpriteTimeOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Animation` base client.
@@ -36,6 +36,15 @@ export abstract class Animation extends Sprite implements Disposable {
     /** Whether this client has been disposed. */
     get isDisposed(): boolean {
         return isClientDisposed(this);
+    }
+
+    /**
+     * Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.
+     *
+     * @returns The configured animation information
+     */
+    async configure(options: SpriteConfigureOptions): Promise<AnimationInfo> {
+        return this.animationApi.configure({ layer: this.layer, sprite: this.sprite, ...options });
     }
 
     /**

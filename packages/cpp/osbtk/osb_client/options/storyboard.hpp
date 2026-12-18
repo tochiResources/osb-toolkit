@@ -20,6 +20,8 @@ struct Animation2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -30,6 +32,8 @@ struct Animation2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The sprite texture path.
     std::optional<std::string> texture_path;
 };
@@ -44,6 +48,8 @@ struct Animation3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -54,6 +60,8 @@ struct Animation3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -116,6 +124,24 @@ struct BeatmapCreateOptions {
 struct BeatmapNameOptions {
     /// The beatmap difficulty name (`version`).
     std::string name = "";
+};
+
+/// `Generator.createCommandLoop`: build a command loop.
+struct CommandLoopCreateOptions {
+    /// How many times the loop repeats.
+    int count = 0;
+    /// The command kinds to wrap (default: every top-level command).
+    std::optional<std::vector<std::string>> kinds;
+    /// The loop start time in milliseconds (default: the first wrapped command).
+    std::optional<double> start_time;
+};
+
+/// `Generator.createCommandOffset`: build a command time offset.
+struct CommandOffsetCreateOptions {
+    /// The command kinds to shift (default: every command).
+    std::optional<std::vector<std::string>> kinds;
+    /// The offset in milliseconds.
+    double offset = 0.0;
 };
 
 /// A sprite command with typed endpoint values.
@@ -204,6 +230,46 @@ struct CreateSpriteOptions {
     std::string layer = "";
 };
 
+/// `Generator.createEasingIntensity`: build an easing intensity.
+struct EasingIntensityCreateOptions {
+    /// The easing intensity.
+    double intensity = 0.0;
+    /// The command kinds to re-ease (default: every command).
+    std::optional<std::vector<std::string>> kinds;
+};
+
+/// `Generator.createGenerateFilter`: build an include or exclude filter.
+struct GenerateFilterCreateOptions {
+    /// Stored object ids.
+    std::optional<std::vector<int>> ids;
+    /// Command kinds.
+    std::optional<std::vector<std::string>> kinds;
+    /// Storyboard layer identifiers.
+    std::optional<std::vector<std::string>> layers;
+    /// Sprite or object names.
+    std::optional<std::vector<std::string>> names;
+    /// Sprite texture paths.
+    std::optional<std::vector<std::string>> texture_paths;
+};
+
+/// `Generator.createGenerateOptions`: build generate options.
+struct GenerateOptionsCreateOptions {
+    /// Easing intensities, from `Generator.createEasingIntensity`.
+    std::optional<std::vector<EasingIntensity>> easing_intensities;
+    /// What to drop, from `Generator.createGenerateFilter`.
+    std::optional<GenerateFilter> exclude;
+    /// What to keep, from `Generator.createGenerateFilter`.
+    std::optional<GenerateFilter> include;
+    /// Loop groups, from `Generator.createCommandLoop`.
+    std::optional<std::vector<CommandLoop>> loops;
+    /// Time offsets, from `Generator.createCommandOffset`.
+    std::optional<std::vector<CommandOffset>> offsets;
+    /// The command sampling, from `Generator.createSampling`.
+    std::optional<CommandSampling> sampling;
+    /// The sample step in milliseconds for baked objects.
+    std::optional<double> time_step;
+};
+
 /// A generator runtime difficulty assignment request.
 struct GeneratorAssignDifficultyOptions {
     /// The `.osu` beatmap difficulty to assign.
@@ -266,6 +332,12 @@ struct GeneratorContextOptions {
     std::optional<std::string> storyboard_folder;
     /// The storyboard width in pixels (default `640`).
     std::optional<double> width;
+};
+
+/// `Generator.generate`: options for the built storyboard.
+struct GeneratorGenerateOptions {
+    /// The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+    std::optional<GenerateOptions> options;
 };
 
 /// A generator runtime difficulty selection request.
@@ -590,6 +662,16 @@ struct Layer3dTriangleCreateOptions {
     std::string texture_path = "";
 };
 
+/// Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+struct LayerConfigureOptions {
+    /// The in point (ms); a negative value clears it.
+    std::optional<double> in_point;
+    /// The out point (ms); a negative value clears it.
+    std::optional<double> out_point;
+    /// Whether children are emitted in reverse order.
+    std::optional<bool> reverse_depth;
+};
+
 /// Resolve or create a layer by name or index.
 struct LayerHandleOptions {
     /// The layer index to look up, optionally constrained by `osbLayer`.
@@ -636,6 +718,8 @@ struct Line2dConfigureOptions {
     std::optional<Channel2d> end;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -646,6 +730,8 @@ struct Line2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The line start channel.
     std::optional<Channel2d> start;
     /// The sprite texture path.
@@ -682,6 +768,8 @@ struct Line3dConfigureOptions {
     std::optional<std::vector<Keyframe1>> end_thickness;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -694,6 +782,8 @@ struct Line3dConfigureOptions {
     std::optional<bool> oriented_caps;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -726,6 +816,8 @@ struct Mesh2dConfigureOptions {
     std::optional<bool> exclude;
     /// The mesh faces.
     std::optional<std::vector<MeshFace>> faces;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -738,6 +830,8 @@ struct Mesh2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The mesh point channels.
     std::optional<std::vector<Channel2d>> points;
     /// The sprite texture path.
@@ -768,6 +862,8 @@ struct Mesh3dConfigureOptions {
     std::optional<bool> exclude;
     /// The mesh faces.
     std::optional<std::vector<MeshFace>> faces;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -780,6 +876,8 @@ struct Mesh3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The mesh point channels.
@@ -856,6 +954,8 @@ struct Node2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -866,6 +966,8 @@ struct Node2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
 };
 
 /// A node loop-group start request.
@@ -1014,6 +1116,8 @@ struct Node3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1024,6 +1128,8 @@ struct Node3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -1178,6 +1284,8 @@ struct Object2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1186,6 +1294,8 @@ struct Object2dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
 };
 
 /// A 2D object exclusion mutation request.
@@ -1296,6 +1406,8 @@ struct Object3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1304,6 +1416,8 @@ struct Object3dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
 };
 
 /// A 3D object exclusion mutation request.
@@ -1394,6 +1508,16 @@ struct RandomSeedOptions {
     int seed = 0;
 };
 
+/// Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
+struct SampleConfigureOptions {
+    /// Whether the sample is excluded from output.
+    std::optional<bool> exclude;
+    /// The in point (ms); a negative value clears it.
+    std::optional<double> in_point;
+    /// The out point (ms); a negative value clears it.
+    std::optional<double> out_point;
+};
+
 /// Set a sample's excluded flag.
 struct SampleExcludeOptions {
     /// Whether the sample is excluded from output.
@@ -1406,6 +1530,200 @@ struct SampleWriteOsbOptions {
     std::optional<ExportSettings> export_settings;
 };
 
+/// Create or configure the sampling of generated `color` commands.
+struct SamplingColorOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<ColorSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of generated `fade` commands.
+struct SamplingFadeOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<FadeSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of generated `move` commands.
+struct SamplingMoveOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<MoveSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of generated `moveX` commands.
+struct SamplingMoveXOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<MoveXSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of generated `moveY` commands.
+struct SamplingMoveYOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<MoveYSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of every generated command kind.
+struct SamplingOptions {
+    /// The default reduction algorithm for every kind.
+    std::optional<std::string> algorithm;
+    /// `color` sampling.
+    std::optional<ColorSampling> color;
+    /// The default decimal places for every kind.
+    std::optional<int> decimals;
+    /// The default end threshold (ms before the last keyframe kept as sampled).
+    std::optional<double> end_threshold;
+    /// `fade` sampling.
+    std::optional<FadeSampling> fade;
+    /// `move` sampling.
+    std::optional<MoveSampling> move;
+    /// `moveX` sampling.
+    std::optional<MoveXSampling> move_x;
+    /// `moveY` sampling.
+    std::optional<MoveYSampling> move_y;
+    /// `rotate` sampling.
+    std::optional<RotateSampling> rotate;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<CommandSampling> sampling;
+    /// `scale` sampling.
+    std::optional<ScaleSampling> scale;
+    /// `scaleVec` sampling.
+    std::optional<ScaleVecSampling> scale_vec;
+    /// The default start threshold (ms from the first keyframe kept as sampled).
+    std::optional<double> start_threshold;
+    /// The default start and end threshold (ms kept as sampled) for every kind.
+    std::optional<double> threshold;
+    /// The default sample step in milliseconds for every kind.
+    std::optional<double> time_step;
+};
+
+/// Create or configure the sampling of generated `rotate` commands.
+struct SamplingRotateOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<RotateSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of generated `scale` commands.
+struct SamplingScaleOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<ScaleSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Create or configure the sampling of generated `scaleVec` commands.
+struct SamplingScaleVecOptions {
+    /// The reduction algorithm.
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to.
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// A sampling value to start from; the other fields override it.
+    std::optional<ScaleVecSampling> sampling;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds.
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
 /// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 struct SceneCreateOptions {
     /// An optional scene selection index.
@@ -1416,6 +1734,8 @@ struct SceneCreateOptions {
 
 /// A `Generator.generateScene` request: the scene to bake.
 struct SceneGenerateOptions {
+    /// The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+    std::optional<GenerateOptions> options;
     /// The 2D or 3D scene.
     Scene scene = {};
 };
@@ -1430,6 +1750,8 @@ struct Sprite2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1440,6 +1762,8 @@ struct Sprite2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The sprite texture path.
     std::optional<std::string> texture_path;
 };
@@ -1454,6 +1778,8 @@ struct Sprite3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1464,6 +1790,8 @@ struct Sprite3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -1508,6 +1836,20 @@ struct SpriteClearOptions {
     std::optional<double> from_time;
     /// The range end in milliseconds (unbounded when omitted).
     std::optional<double> to_time;
+};
+
+/// Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
+struct SpriteConfigureOptions {
+    /// The command split threshold for `.osb` export.
+    std::optional<double> command_split_threshold;
+    /// Whether the sprite is excluded from output.
+    std::optional<bool> exclude;
+    /// The in point (ms); a negative value clears it.
+    std::optional<double> in_point;
+    /// The sprite's name.
+    std::optional<std::string> name;
+    /// The out point (ms); a negative value clears it.
+    std::optional<double> out_point;
 };
 
 /// Set a sprite's excluded flag.
@@ -1622,6 +1964,8 @@ struct Triangle2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1632,6 +1976,8 @@ struct Triangle2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The triangle point channels.
     std::optional<std::vector<Channel2d>> points;
     /// The sprite texture path.
@@ -1650,6 +1996,8 @@ struct Triangle3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -1660,6 +2008,8 @@ struct Triangle3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The triangle point channels.

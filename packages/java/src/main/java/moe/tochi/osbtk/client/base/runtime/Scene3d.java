@@ -154,10 +154,12 @@ public abstract class Scene3d extends StoryboardObjectScene3d implements AutoClo
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
+            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
+            .outPoint(options.outPoint)
             .scene(bindValue(moe.tochi.osbtk.model.Scene3d.class, this.value)));
     }
 

@@ -90,6 +90,21 @@ func (c *generatorBase) AddDependency(ctx context.Context, options osbClient.Pat
 	return resp, err
 }
 
+// ApplyGenerate: Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+//
+// ctx: The request context.
+// options: `Generator.generate`: options for the built storyboard.
+//
+// returns: The post-process was applied
+func (c *generatorBase) ApplyGenerate(ctx context.Context, options osbClient.GeneratorGenerateOptions) (*http.Response, error) {
+	body := osb.NewGeneratorGenerateRequest()
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	_, resp, err := c.api.ApplyGenerate(ctx).GeneratorGenerateRequest(*body).Execute()
+	return resp, err
+}
+
 // AssignDifficulty: Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
 //
 // ctx: The request context.
@@ -265,6 +280,342 @@ func (c *generatorBase) ConfigureContext(ctx context.Context, options osbClient.
 	return c.api.ConfigureContext(ctx).GeneratorContextRequest(*body).Execute()
 }
 
+// ConfigureSampling: Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of every generated command kind.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSampling(ctx context.Context, options osbClient.SamplingOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Fade != nil {
+		body.SetFade(*options.Fade)
+	}
+	if options.Move != nil {
+		body.SetMove(*options.Move)
+	}
+	if options.MoveX != nil {
+		body.SetMoveX(*options.MoveX)
+	}
+	if options.MoveY != nil {
+		body.SetMoveY(*options.MoveY)
+	}
+	if options.Rotate != nil {
+		body.SetRotate(*options.Rotate)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.Scale != nil {
+		body.SetScale(*options.Scale)
+	}
+	if options.ScaleVec != nil {
+		body.SetScaleVec(*options.ScaleVec)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	return c.api.ConfigureSampling(ctx).SamplingRequest(*body).Execute()
+}
+
+// ConfigureSamplingColor: Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `color` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingColor(ctx context.Context, options osbClient.SamplingColorOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingColorRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingColor(ctx).SamplingColorRequest(*body).Execute()
+}
+
+// ConfigureSamplingFade: Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `fade` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingFade(ctx context.Context, options osbClient.SamplingFadeOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingFadeRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingFade(ctx).SamplingFadeRequest(*body).Execute()
+}
+
+// ConfigureSamplingMove: Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `move` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingMove(ctx context.Context, options osbClient.SamplingMoveOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingMoveRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingMove(ctx).SamplingMoveRequest(*body).Execute()
+}
+
+// ConfigureSamplingMoveX: Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `moveX` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingMoveX(ctx context.Context, options osbClient.SamplingMoveXOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingMoveXRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingMoveX(ctx).SamplingMoveXRequest(*body).Execute()
+}
+
+// ConfigureSamplingMoveY: Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `moveY` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingMoveY(ctx context.Context, options osbClient.SamplingMoveYOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingMoveYRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingMoveY(ctx).SamplingMoveYRequest(*body).Execute()
+}
+
+// ConfigureSamplingRotate: Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `rotate` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingRotate(ctx context.Context, options osbClient.SamplingRotateOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingRotateRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingRotate(ctx).SamplingRotateRequest(*body).Execute()
+}
+
+// ConfigureSamplingScale: Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `scale` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingScale(ctx context.Context, options osbClient.SamplingScaleOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingScaleRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingScale(ctx).SamplingScaleRequest(*body).Execute()
+}
+
+// ConfigureSamplingScaleVec: Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `scaleVec` commands.
+//
+// returns: The configured command sampling
+func (c *generatorBase) ConfigureSamplingScaleVec(ctx context.Context, options osbClient.SamplingScaleVecOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingScaleVecRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.ConfigureSamplingScaleVec(ctx).SamplingScaleVecRequest(*body).Execute()
+}
+
 // ContextInfo: Return the generator context metadata, log and tracked dependencies.
 //
 // ctx: The request context.
@@ -430,6 +781,37 @@ func (c *generatorBase) CreateCamera3d(ctx context.Context, options osbClient.Ge
 	return newRuntimeValueClient(c.session, "Camera3d", value).(*Camera3d), resp, nil
 }
 
+// CreateCommandLoop: Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+//
+// ctx: The request context.
+// options: `Generator.createCommandLoop`: build a command loop.
+//
+// returns: The command loop
+func (c *generatorBase) CreateCommandLoop(ctx context.Context, options osbClient.CommandLoopCreateOptions) (*osb.CommandLoop, *http.Response, error) {
+	body := osb.NewCommandLoopCreateRequest(options.Count)
+	if options.Kinds != nil {
+		body.SetKinds(options.Kinds)
+	}
+	if options.StartTime != nil {
+		body.SetStartTime(*options.StartTime)
+	}
+	return c.api.CreateCommandLoop(ctx).CommandLoopCreateRequest(*body).Execute()
+}
+
+// CreateCommandOffset: Create a time offset for generated commands (every command, or the listed kinds).
+//
+// ctx: The request context.
+// options: `Generator.createCommandOffset`: build a command time offset.
+//
+// returns: The command offset
+func (c *generatorBase) CreateCommandOffset(ctx context.Context, options osbClient.CommandOffsetCreateOptions) (*osb.CommandOffset, *http.Response, error) {
+	body := osb.NewCommandOffsetCreateRequest(options.Offset)
+	if options.Kinds != nil {
+		body.SetKinds(options.Kinds)
+	}
+	return c.api.CreateCommandOffset(ctx).CommandOffsetCreateRequest(*body).Execute()
+}
+
 // CreateControlPoint: Create a control-point value from typed fields and return the runtime ControlPoint client.
 //
 // ctx: The request context.
@@ -476,6 +858,78 @@ func (c *generatorBase) CreateControlPoint(ctx context.Context, options osbClien
 		return nil, resp, err
 	}
 	return newRuntimeValueClient(c.session, "ControlPoint", value).(*ControlPoint), resp, nil
+}
+
+// CreateEasingIntensity: Create an easing intensity for generated commands (every command, or the listed kinds).
+//
+// ctx: The request context.
+// options: `Generator.createEasingIntensity`: build an easing intensity.
+//
+// returns: The easing intensity
+func (c *generatorBase) CreateEasingIntensity(ctx context.Context, options osbClient.EasingIntensityCreateOptions) (*osb.EasingIntensity, *http.Response, error) {
+	body := osb.NewEasingIntensityCreateRequest(options.Intensity)
+	if options.Kinds != nil {
+		body.SetKinds(options.Kinds)
+	}
+	return c.api.CreateEasingIntensity(ctx).EasingIntensityCreateRequest(*body).Execute()
+}
+
+// CreateGenerateFilter: Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+//
+// ctx: The request context.
+// options: `Generator.createGenerateFilter`: build an include or exclude filter.
+//
+// returns: The generate filter
+func (c *generatorBase) CreateGenerateFilter(ctx context.Context, options osbClient.GenerateFilterCreateOptions) (*osb.GenerateFilter, *http.Response, error) {
+	body := osb.NewGenerateFilterCreateRequest()
+	if options.Ids != nil {
+		body.SetIds(options.Ids)
+	}
+	if options.Kinds != nil {
+		body.SetKinds(options.Kinds)
+	}
+	if options.Layers != nil {
+		body.SetLayers(options.Layers)
+	}
+	if options.Names != nil {
+		body.SetNames(options.Names)
+	}
+	if options.TexturePaths != nil {
+		body.SetTexturePaths(options.TexturePaths)
+	}
+	return c.api.CreateGenerateFilter(ctx).GenerateFilterCreateRequest(*body).Execute()
+}
+
+// CreateGenerateOptions: Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+//
+// ctx: The request context.
+// options: `Generator.createGenerateOptions`: build generate options.
+//
+// returns: The generate options
+func (c *generatorBase) CreateGenerateOptions(ctx context.Context, options osbClient.GenerateOptionsCreateOptions) (*osb.GenerateOptions, *http.Response, error) {
+	body := osb.NewGenerateOptionsCreateRequest()
+	if options.EasingIntensities != nil {
+		body.SetEasingIntensities(options.EasingIntensities)
+	}
+	if options.Exclude != nil {
+		body.SetExclude(*options.Exclude)
+	}
+	if options.Include != nil {
+		body.SetInclude(*options.Include)
+	}
+	if options.Loops != nil {
+		body.SetLoops(options.Loops)
+	}
+	if options.Offsets != nil {
+		body.SetOffsets(options.Offsets)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	return c.api.CreateGenerateOptions(ctx).GenerateOptionsCreateRequest(*body).Execute()
 }
 
 // CreateGroup: Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -584,6 +1038,342 @@ func (c *generatorBase) CreateObject3d(ctx context.Context, options osbClient.No
 		return nil, resp, err
 	}
 	return newRuntimeValueClient(c.session, "Object3d", value).(*Object3d), resp, nil
+}
+
+// CreateSampling: Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of every generated command kind.
+//
+// returns: The command sampling
+func (c *generatorBase) CreateSampling(ctx context.Context, options osbClient.SamplingOptions) (*osb.CommandSampling, *http.Response, error) {
+	body := osb.NewSamplingRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Fade != nil {
+		body.SetFade(*options.Fade)
+	}
+	if options.Move != nil {
+		body.SetMove(*options.Move)
+	}
+	if options.MoveX != nil {
+		body.SetMoveX(*options.MoveX)
+	}
+	if options.MoveY != nil {
+		body.SetMoveY(*options.MoveY)
+	}
+	if options.Rotate != nil {
+		body.SetRotate(*options.Rotate)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.Scale != nil {
+		body.SetScale(*options.Scale)
+	}
+	if options.ScaleVec != nil {
+		body.SetScaleVec(*options.ScaleVec)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	return c.api.CreateSampling(ctx).SamplingRequest(*body).Execute()
+}
+
+// CreateSamplingColor: Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `color` commands.
+//
+// returns: The `color` sampling
+func (c *generatorBase) CreateSamplingColor(ctx context.Context, options osbClient.SamplingColorOptions) (*osb.ColorSampling, *http.Response, error) {
+	body := osb.NewSamplingColorRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingColor(ctx).SamplingColorRequest(*body).Execute()
+}
+
+// CreateSamplingFade: Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `fade` commands.
+//
+// returns: The `fade` sampling
+func (c *generatorBase) CreateSamplingFade(ctx context.Context, options osbClient.SamplingFadeOptions) (*osb.FadeSampling, *http.Response, error) {
+	body := osb.NewSamplingFadeRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingFade(ctx).SamplingFadeRequest(*body).Execute()
+}
+
+// CreateSamplingMove: Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `move` commands.
+//
+// returns: The `move` sampling
+func (c *generatorBase) CreateSamplingMove(ctx context.Context, options osbClient.SamplingMoveOptions) (*osb.MoveSampling, *http.Response, error) {
+	body := osb.NewSamplingMoveRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingMove(ctx).SamplingMoveRequest(*body).Execute()
+}
+
+// CreateSamplingMoveX: Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `moveX` commands.
+//
+// returns: The `moveX` sampling
+func (c *generatorBase) CreateSamplingMoveX(ctx context.Context, options osbClient.SamplingMoveXOptions) (*osb.MoveXSampling, *http.Response, error) {
+	body := osb.NewSamplingMoveXRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingMoveX(ctx).SamplingMoveXRequest(*body).Execute()
+}
+
+// CreateSamplingMoveY: Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `moveY` commands.
+//
+// returns: The `moveY` sampling
+func (c *generatorBase) CreateSamplingMoveY(ctx context.Context, options osbClient.SamplingMoveYOptions) (*osb.MoveYSampling, *http.Response, error) {
+	body := osb.NewSamplingMoveYRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingMoveY(ctx).SamplingMoveYRequest(*body).Execute()
+}
+
+// CreateSamplingRotate: Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `rotate` commands.
+//
+// returns: The `rotate` sampling
+func (c *generatorBase) CreateSamplingRotate(ctx context.Context, options osbClient.SamplingRotateOptions) (*osb.RotateSampling, *http.Response, error) {
+	body := osb.NewSamplingRotateRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingRotate(ctx).SamplingRotateRequest(*body).Execute()
+}
+
+// CreateSamplingScale: Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `scale` commands.
+//
+// returns: The `scale` sampling
+func (c *generatorBase) CreateSamplingScale(ctx context.Context, options osbClient.SamplingScaleOptions) (*osb.ScaleSampling, *http.Response, error) {
+	body := osb.NewSamplingScaleRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingScale(ctx).SamplingScaleRequest(*body).Execute()
+}
+
+// CreateSamplingScaleVec: Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+//
+// ctx: The request context.
+// options: Create or configure the sampling of generated `scaleVec` commands.
+//
+// returns: The `scaleVec` sampling
+func (c *generatorBase) CreateSamplingScaleVec(ctx context.Context, options osbClient.SamplingScaleVecOptions) (*osb.ScaleVecSampling, *http.Response, error) {
+	body := osb.NewSamplingScaleVecRequest()
+	if options.Algorithm != nil {
+		body.SetAlgorithm(*options.Algorithm)
+	}
+	if options.Decimals != nil {
+		body.SetDecimals(*options.Decimals)
+	}
+	if options.EndThreshold != nil {
+		body.SetEndThreshold(*options.EndThreshold)
+	}
+	if options.Sampling != nil {
+		body.SetSampling(*options.Sampling)
+	}
+	if options.StartThreshold != nil {
+		body.SetStartThreshold(*options.StartThreshold)
+	}
+	if options.Threshold != nil {
+		body.SetThreshold(*options.Threshold)
+	}
+	if options.TimeStep != nil {
+		body.SetTimeStep(*options.TimeStep)
+	}
+	if options.Tolerance != nil {
+		body.SetTolerance(*options.Tolerance)
+	}
+	return c.api.CreateSamplingScaleVec(ctx).SamplingScaleVecRequest(*body).Execute()
 }
 
 // CreateScene2d: Create an empty 2D scene value for building a baked storyboard.
@@ -825,16 +1615,21 @@ func (c *generatorBase) CreateWorld3d(ctx context.Context, options osbClient.Wor
 	return newRuntimeValueClient(c.session, "World3d", value).(*World3d), resp, nil
 }
 
-// Generate: Build and return the storyboard model authored through the generator runtime.
+// Generate: Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
 //
 // ctx: The request context.
+// options: `Generator.generate`: options for the built storyboard.
 //
 // returns: The built storyboard model
-func (c *generatorBase) Generate(ctx context.Context) (*osb.Storyboard, *http.Response, error) {
-	return c.api.Generate(ctx).Execute()
+func (c *generatorBase) Generate(ctx context.Context, options osbClient.GeneratorGenerateOptions) (*osb.Storyboard, *http.Response, error) {
+	body := osb.NewGeneratorGenerateRequest()
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
+	return c.api.Generate(ctx).GeneratorGenerateRequest(*body).Execute()
 }
 
-// GenerateScene: Bake a 2D or 3D scene into a storyboard model.
+// GenerateScene: Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
 //
 // ctx: The request context.
 // options: A `Generator.generateScene` request: the scene to bake.
@@ -842,6 +1637,9 @@ func (c *generatorBase) Generate(ctx context.Context) (*osb.Storyboard, *http.Re
 // returns: The baked storyboard model
 func (c *generatorBase) GenerateScene(ctx context.Context, options osbClient.SceneGenerateOptions) (*osb.Storyboard, *http.Response, error) {
 	body := osb.NewSceneGenerateRequest(options.Scene)
+	if options.Options != nil {
+		body.SetOptions(*options.Options)
+	}
 	return c.api.GenerateScene(ctx).SceneGenerateRequest(*body).Execute()
 }
 
@@ -1509,6 +2307,15 @@ func (c *generatorBase) RollbackTransaction(ctx context.Context) (bool, *http.Re
 		return false, resp, err
 	}
 	return value.Value, resp, nil
+}
+
+// Sampling: Return the generator's configured command sampling.
+//
+// ctx: The request context.
+//
+// returns: The configured command sampling
+func (c *generatorBase) Sampling(ctx context.Context) (*osb.CommandSampling, *http.Response, error) {
+	return c.api.Sampling(ctx).Execute()
 }
 
 // Scenes: Return the scenes created in the runtime and their count.

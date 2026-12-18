@@ -7,12 +7,14 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.ExportSettings;
+import moe.tochi.osbtk.model.SampleConfigureRequest;
 import moe.tochi.osbtk.model.SampleExcludeRequest;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SampleHandleRequest;
 import moe.tochi.osbtk.model.SampleInfo;
 import moe.tochi.osbtk.model.SampleWriteOsbRequest;
 import moe.tochi.osbtk.client.CreateSampleOptions;
+import moe.tochi.osbtk.client.SampleConfigureOptions;
 import moe.tochi.osbtk.client.SampleExcludeOptions;
 import moe.tochi.osbtk.client.SampleWriteOsbOptions;
 import java.util.List;
@@ -106,6 +108,22 @@ public abstract class Sample implements AutoCloseable {
      * @return the public sample client
      */
     protected abstract moe.tochi.osbtk.client.runtime.Sample createSampleClient(int layer, int sample);
+
+    /**
+     * Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+     *
+     * @param options Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
+     *
+     * @return The configured sample information
+     */
+    public moe.tochi.osbtk.model.SampleInfo configure(SampleConfigureOptions options) throws ApiException {
+        return api.configure(new SampleConfigureRequest()
+            .exclude(options.exclude)
+            .inPoint(options.inPoint)
+            .layer(this.layer)
+            .outPoint(options.outPoint)
+            .sample(this.sample));
+    }
 
     /**
      * Create a sound sample on a target layer and return its handle.

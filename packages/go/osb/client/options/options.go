@@ -14,6 +14,9 @@ type Animation2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -24,6 +27,8 @@ type Animation2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The sprite texture path.
 	TexturePath *string
 }
@@ -38,6 +43,9 @@ type Animation3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -48,6 +56,8 @@ type Animation3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -264,6 +274,9 @@ type Camera2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -274,6 +287,8 @@ type Camera2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 }
 
 // A 2D camera distance query for DOF/LOD sampling.
@@ -319,6 +334,9 @@ type Camera3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -329,6 +347,8 @@ type Camera3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -1129,6 +1149,21 @@ func NewCommandFlattenCommandsOptions(commands []osb.StoryboardCommand) CommandF
 	return CommandFlattenCommandsOptions{Commands: commands}
 }
 
+// `Generator.createCommandLoop`: build a command loop.
+type CommandLoopCreateOptions struct {
+	// How many times the loop repeats.
+	Count int32
+	// The command kinds to wrap (default: every top-level command).
+	Kinds []osb.StoryboardCommandKind
+	// The loop start time in milliseconds (default: the first wrapped command).
+	StartTime *float64
+}
+
+// NewCommandLoopCreateOptions creates CommandLoopCreateOptions with its required fields populated.
+func NewCommandLoopCreateOptions(count int32) CommandLoopCreateOptions {
+	return CommandLoopCreateOptions{Count: count}
+}
+
 // Map scalar command values through a scale and offset transform.
 type CommandMapCommandsOptions struct {
 	// The input commands.
@@ -1155,6 +1190,19 @@ type CommandMergeCommandsOptions struct {
 // NewCommandMergeCommandsOptions creates CommandMergeCommandsOptions with its required fields populated.
 func NewCommandMergeCommandsOptions(commands []osb.StoryboardCommand) CommandMergeCommandsOptions {
 	return CommandMergeCommandsOptions{Commands: commands}
+}
+
+// `Generator.createCommandOffset`: build a command time offset.
+type CommandOffsetCreateOptions struct {
+	// The command kinds to shift (default: every command).
+	Kinds []osb.StoryboardCommandKind
+	// The offset in milliseconds.
+	Offset float64
+}
+
+// NewCommandOffsetCreateOptions creates CommandOffsetCreateOptions with its required fields populated.
+func NewCommandOffsetCreateOptions(offset float64) CommandOffsetCreateOptions {
+	return CommandOffsetCreateOptions{Offset: offset}
 }
 
 // A request to build a parameter command (additive, flipH, flipV).
@@ -1656,6 +1704,19 @@ func NewEasingComposeEasingOptions(outer osb.OsbEasing, inner osb.OsbEasing, t f
 	return EasingComposeEasingOptions{Outer: outer, Inner: inner, T: t}
 }
 
+// `Generator.createEasingIntensity`: build an easing intensity.
+type EasingIntensityCreateOptions struct {
+	// The easing intensity.
+	Intensity float64
+	// The command kinds to re-ease (default: every command).
+	Kinds []osb.StoryboardCommandKind
+}
+
+// NewEasingIntensityCreateOptions creates EasingIntensityCreateOptions with its required fields populated.
+func NewEasingIntensityCreateOptions(intensity float64) EasingIntensityCreateOptions {
+	return EasingIntensityCreateOptions{Intensity: intensity}
+}
+
 // Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 type EasingMirrorEasingOptions struct {
 	// The easing function.
@@ -1963,6 +2024,38 @@ func NewFitOptions(points []osb.Vector2, tolerance float64) FitOptions {
 	return FitOptions{Points: points, Tolerance: tolerance}
 }
 
+// `Generator.createGenerateFilter`: build an include or exclude filter.
+type GenerateFilterCreateOptions struct {
+	// Stored object ids.
+	Ids []int64
+	// Command kinds.
+	Kinds []osb.StoryboardCommandKind
+	// Storyboard layer identifiers.
+	Layers []string
+	// Sprite or object names.
+	Names []string
+	// Sprite texture paths.
+	TexturePaths []string
+}
+
+// `Generator.createGenerateOptions`: build generate options.
+type GenerateOptionsCreateOptions struct {
+	// Easing intensities, from `Generator.createEasingIntensity`.
+	EasingIntensities []osb.EasingIntensity
+	// What to drop, from `Generator.createGenerateFilter`.
+	Exclude *osb.GenerateFilter
+	// What to keep, from `Generator.createGenerateFilter`.
+	Include *osb.GenerateFilter
+	// Loop groups, from `Generator.createCommandLoop`.
+	Loops []osb.CommandLoop
+	// Time offsets, from `Generator.createCommandOffset`.
+	Offsets []osb.CommandOffset
+	// The command sampling, from `Generator.createSampling`.
+	Sampling *osb.CommandSampling
+	// The sample step in milliseconds for baked objects.
+	TimeStep *float64
+}
+
 // A generator runtime difficulty assignment request.
 type GeneratorAssignDifficultyOptions struct {
 	// The `.osu` beatmap difficulty to assign.
@@ -2035,6 +2128,13 @@ type GeneratorContextOptions struct {
 	StoryboardFolder *string
 	// The storyboard width in pixels (default `640`).
 	Width *float64
+}
+
+// `Generator.generate`: options for the built storyboard.
+type GeneratorGenerateOptions struct {
+	// The generate options (time step, sampling, filters, easing intensities,
+	// offsets and loops), from `Generator.createGenerateOptions`.
+	Options *osb.GenerateOptions
 }
 
 // A generator runtime difficulty selection request.
@@ -3112,6 +3212,17 @@ func NewLayer3dTriangleCreateOptions(texturePath string) Layer3dTriangleCreateOp
 	return Layer3dTriangleCreateOptions{TexturePath: texturePath}
 }
 
+// Set a layer's or group's static configuration: reverse depth and in/out
+// points applied to every sprite and sample in it (intersected with their own).
+type LayerConfigureOptions struct {
+	// The in point (ms); a negative value clears it.
+	InPoint *float64
+	// The out point (ms); a negative value clears it.
+	OutPoint *float64
+	// Whether children are emitted in reverse order.
+	ReverseDepth *bool
+}
+
 // Resolve or create a layer by name or index.
 type LayerHandleOptions struct {
 	// The layer index to look up, optionally constrained by `osbLayer`.
@@ -3174,6 +3285,9 @@ type Line2dConfigureOptions struct {
 	End *osb.Channel2d
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3184,6 +3298,8 @@ type Line2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The line start channel.
 	Start *osb.Channel2d
 	// The sprite texture path.
@@ -3237,6 +3353,9 @@ type Line3dConfigureOptions struct {
 	EndThickness []osb.Keyframe1
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3249,6 +3368,8 @@ type Line3dConfigureOptions struct {
 	OrientedCaps *bool
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -3922,6 +4043,9 @@ type Mesh2dConfigureOptions struct {
 	Exclude *bool
 	// The mesh faces.
 	Faces []osb.MeshFace
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3934,6 +4058,8 @@ type Mesh2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The mesh point channels.
 	Points []osb.Channel2d
 	// The sprite texture path.
@@ -3981,6 +4107,9 @@ type Mesh3dConfigureOptions struct {
 	Exclude *bool
 	// The mesh faces.
 	Faces []osb.MeshFace
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -3993,6 +4122,8 @@ type Mesh3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The mesh point channels.
@@ -4113,6 +4244,9 @@ type Node2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4123,6 +4257,8 @@ type Node2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 }
 
 // Create an empty 2D group node with an optional name and layer.
@@ -4343,6 +4479,9 @@ type Node3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4353,6 +4492,8 @@ type Node3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -4563,6 +4704,9 @@ type Object2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4571,6 +4715,8 @@ type Object2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 }
 
 // A 2D object exclusion mutation request.
@@ -4733,6 +4879,9 @@ type Object3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -4741,6 +4890,8 @@ type Object3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 }
 
 // A 3D object exclusion mutation request.
@@ -5232,6 +5383,17 @@ type RuntimeObjectLookupOptions struct {
 	Name *string
 }
 
+// Set a sample's static configuration: export flag and in/out points (a
+// sample playing outside them is dropped from output).
+type SampleConfigureOptions struct {
+	// Whether the sample is excluded from output.
+	Exclude *bool
+	// The in point (ms); a negative value clears it.
+	InPoint *float64
+	// The out point (ms); a negative value clears it.
+	OutPoint *float64
+}
+
 // Set a sample's excluded flag.
 type SampleExcludeOptions struct {
 	// Whether the sample is excluded from output.
@@ -5247,6 +5409,216 @@ func NewSampleExcludeOptions(exclude bool) SampleExcludeOptions {
 type SampleWriteOsbOptions struct {
 	// Optional writer/export settings.
 	ExportSettings *osb.ExportSettings
+}
+
+// Create or configure the sampling of generated `color` commands.
+type SamplingColorOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.ColorSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of generated `fade` commands.
+type SamplingFadeOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.FadeSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of generated `move` commands.
+type SamplingMoveOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.MoveSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of generated `moveX` commands.
+type SamplingMoveXOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.MoveXSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of generated `moveY` commands.
+type SamplingMoveYOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.MoveYSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of every generated command kind.
+type SamplingOptions struct {
+	// The default reduction algorithm for every kind.
+	Algorithm *osb.SamplingAlgorithm
+	// `color` sampling.
+	Color *osb.ColorSampling
+	// The default decimal places for every kind.
+	Decimals *int32
+	// The default end threshold (ms before the last keyframe kept as sampled).
+	EndThreshold *float64
+	// `fade` sampling.
+	Fade *osb.FadeSampling
+	// `move` sampling.
+	Move *osb.MoveSampling
+	// `moveX` sampling.
+	MoveX *osb.MoveXSampling
+	// `moveY` sampling.
+	MoveY *osb.MoveYSampling
+	// `rotate` sampling.
+	Rotate *osb.RotateSampling
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.CommandSampling
+	// `scale` sampling.
+	Scale *osb.ScaleSampling
+	// `scaleVec` sampling.
+	ScaleVec *osb.ScaleVecSampling
+	// The default start threshold (ms from the first keyframe kept as sampled).
+	StartThreshold *float64
+	// The default start and end threshold (ms kept as sampled) for every kind.
+	Threshold *float64
+	// The default sample step in milliseconds for every kind.
+	TimeStep *float64
+}
+
+// Create or configure the sampling of generated `rotate` commands.
+type SamplingRotateOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.RotateSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of generated `scale` commands.
+type SamplingScaleOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.ScaleSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
+}
+
+// Create or configure the sampling of generated `scaleVec` commands.
+type SamplingScaleVecOptions struct {
+	// The reduction algorithm.
+	Algorithm *osb.SamplingAlgorithm
+	// Decimal places each value is rounded to.
+	Decimals *int32
+	// Milliseconds before the last keyframe kept as sampled (not reduced).
+	EndThreshold *float64
+	// A sampling value to start from; the other fields override it.
+	Sampling *osb.ScaleVecSampling
+	// Milliseconds from the first keyframe kept as sampled (not reduced).
+	StartThreshold *float64
+	// Milliseconds at the start of the command set kept as sampled (not
+	// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+	// are unset.
+	Threshold *float64
+	// The sample step in milliseconds.
+	TimeStep *float64
+	// The largest error a reduced command may have, in this kind's units.
+	Tolerance *float64
 }
 
 // A `Scene2d.addChild` request: append a child node, sprite or group to a
@@ -5297,6 +5669,9 @@ type Scene2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5305,6 +5680,8 @@ type Scene2dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 }
 
 // A `Scene2d.createNode` request: an empty group node.
@@ -5396,6 +5773,9 @@ type Scene3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5404,6 +5784,8 @@ type Scene3dConfigureOptions struct {
 	LodLevel *int32
 	// A label for debugging.
 	Name *string
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
@@ -5475,6 +5857,9 @@ type SceneCreateOptions struct {
 
 // A `Generator.generateScene` request: the scene to bake.
 type SceneGenerateOptions struct {
+	// The generate options (time step, sampling, filters, easing intensities,
+	// offsets and loops), from `Generator.createGenerateOptions`.
+	Options *osb.GenerateOptions
 	// The 2D or 3D scene.
 	Scene osb.Scene
 }
@@ -5519,6 +5904,9 @@ type Sprite2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5529,6 +5917,8 @@ type Sprite2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The sprite texture path.
 	TexturePath *string
 }
@@ -5566,6 +5956,9 @@ type Sprite3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -5576,6 +5969,8 @@ type Sprite3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The child ordering strategy.
@@ -5653,6 +6048,23 @@ type SpriteClearOptions struct {
 	FromTime *float64
 	// The range end in milliseconds (unbounded when omitted).
 	ToTime *float64
+}
+
+// Set a sprite's (or animation's) static configuration: name, export flags and
+// After Effects-style in/out points. Output clips the commands to the points:
+// commands crossing a point are split there and the state at the in point is
+// held, like a texture switch, so motion stays continuous.
+type SpriteConfigureOptions struct {
+	// The command split threshold for `.osb` export.
+	CommandSplitThreshold *float64
+	// Whether the sprite is excluded from output.
+	Exclude *bool
+	// The in point (ms); a negative value clears it.
+	InPoint *float64
+	// The sprite's name.
+	Name *string
+	// The out point (ms); a negative value clears it.
+	OutPoint *float64
 }
 
 // Set a sprite's excluded flag.
@@ -6315,6 +6727,9 @@ type Triangle2dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -6325,6 +6740,8 @@ type Triangle2dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin.
 	Origin *osb.OsbOrigin
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The triangle point channels.
 	Points []osb.Channel2d
 	// The sprite texture path.
@@ -6360,6 +6777,9 @@ type Triangle3dConfigureOptions struct {
 	DofLevel *int32
 	// Whether the object is excluded from output.
 	Exclude *bool
+	// The in point (ms): sprites start exactly there, like an After Effects
+	// layer. Children inherit it.
+	InPoint *float64
 	// The osu! layer assignment.
 	Layer *osb.OsbLayer
 	// Whether level-of-detail processing is disabled.
@@ -6370,6 +6790,8 @@ type Triangle3dConfigureOptions struct {
 	Name *string
 	// The sprite anchor origin id (`0..8`).
 	Origin *int32
+	// The out point (ms): sprites end exactly there. Children inherit it.
+	OutPoint *float64
 	// The local pivot.
 	Pivot *osb.Vector3
 	// The triangle point channels.

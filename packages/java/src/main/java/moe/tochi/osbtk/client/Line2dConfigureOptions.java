@@ -35,6 +35,11 @@ public final class Line2dConfigureOptions {
      */
     public final Boolean exclude;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    public final Double inPoint;
+    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -55,6 +60,10 @@ public final class Line2dConfigureOptions {
      */
     public final OsbOrigin origin;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    public final Double outPoint;
+    /**
      * The line start channel.
      */
     public final Channel2d start;
@@ -74,11 +83,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = builder.dofLevel;
         this.end = builder.end;
         this.exclude = builder.exclude;
+        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.name = builder.name;
         this.origin = builder.origin;
+        this.outPoint = builder.outPoint;
         this.start = builder.start;
         this.texturePath = builder.texturePath;
         this.thickness = builder.thickness;
@@ -94,11 +105,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = null;
         this.end = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -114,11 +127,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = null;
         this.end = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -134,11 +149,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = null;
         this.end = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -154,11 +171,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = null;
         this.end = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -174,11 +193,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = dofLevel;
         this.end = null;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -194,11 +215,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -214,11 +237,13 @@ public final class Line2dConfigureOptions {
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -227,18 +252,42 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.name = null;
+        this.origin = null;
+        this.outPoint = null;
+        this.start = null;
+        this.texturePath = null;
+        this.thickness = null;
+    }
+
+    /**
+     * Creates options for `Line2dConfigureOptions` with positional values.
+     */
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer) {
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.end = end;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -247,18 +296,20 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -267,18 +318,20 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -287,18 +340,20 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = null;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -307,18 +362,20 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = null;
         this.start = null;
         this.texturePath = null;
         this.thickness = null;
@@ -327,18 +384,42 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Channel2d start) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
+        this.start = null;
+        this.texturePath = null;
+        this.thickness = null;
+    }
+
+    /**
+     * Creates options for `Line2dConfigureOptions` with positional values.
+     */
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint, Channel2d start) {
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.end = end;
+        this.exclude = exclude;
+        this.inPoint = inPoint;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.name = name;
+        this.origin = origin;
+        this.outPoint = outPoint;
         this.start = start;
         this.texturePath = null;
         this.thickness = null;
@@ -347,18 +428,20 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Channel2d start, String texturePath) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint, Channel2d start, String texturePath) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.start = start;
         this.texturePath = texturePath;
         this.thickness = null;
@@ -367,18 +450,20 @@ public final class Line2dConfigureOptions {
     /**
      * Creates options for `Line2dConfigureOptions` with positional values.
      */
-    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Channel2d start, String texturePath, Channel2d thickness) {
+    public Line2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Channel2d end, Boolean exclude, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, String name, OsbOrigin origin, Double outPoint, Channel2d start, String texturePath, Channel2d thickness) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.end = end;
         this.exclude = exclude;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.start = start;
         this.texturePath = texturePath;
         this.thickness = thickness;
@@ -403,11 +488,13 @@ public final class Line2dConfigureOptions {
         private Integer dofLevel;
         private Channel2d end;
         private Boolean exclude;
+        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private String name;
         private OsbOrigin origin;
+        private Double outPoint;
         private Channel2d start;
         private String texturePath;
         private Channel2d thickness;
@@ -461,6 +548,15 @@ public final class Line2dConfigureOptions {
         }
 
         /**
+         * The in point (ms): sprites start exactly there, like an After Effects
+         * layer. Children inherit it.
+         */
+        public Builder inPoint(Double value) {
+            this.inPoint = value;
+            return this;
+        }
+
+        /**
          * The osu! layer assignment.
          */
         public Builder layer(OsbLayer value) {
@@ -497,6 +593,14 @@ public final class Line2dConfigureOptions {
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
+            return this;
+        }
+
+        /**
+         * The out point (ms): sprites end exactly there. Children inherit it.
+         */
+        public Builder outPoint(Double value) {
+            this.outPoint = value;
             return this;
         }
 

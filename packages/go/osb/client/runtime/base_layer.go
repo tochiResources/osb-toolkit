@@ -68,6 +68,27 @@ func (c *layerBase) ChangePosition(ctx context.Context, options osbClient.GroupC
 	return resp, err
 }
 
+// Configure: Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+//
+// ctx: The request context.
+// options: Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+//
+// returns: The layer configuration was updated
+func (c *layerBase) Configure(ctx context.Context, options osbClient.LayerConfigureOptions) (*http.Response, error) {
+	body := osb.NewLayerConfigureRequest(c.handle)
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
+	}
+	if options.ReverseDepth != nil {
+		body.SetReverseDepth(*options.ReverseDepth)
+	}
+	_, resp, err := c.api.Configure(ctx).LayerConfigureRequest(*body).Execute()
+	return resp, err
+}
+
 // CreateAnimation: Create an animation sprite on a layer or group and return its layer/sprite handle.
 //
 // ctx: The request context.

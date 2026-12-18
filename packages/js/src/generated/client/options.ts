@@ -13,19 +13,27 @@ import type { ChannelAxis } from '../models/keyframe/ChannelAxis';
 import type { Color4 } from '../models/color/Color4';
 import type { ColorApplyOp } from '../models/color/ColorApplyOp';
 import type { ColorName } from '../models/color/ColorName';
+import type { ColorSampling } from '../models/storyboard/ColorSampling';
 import type { ColorSpace } from '../models/color/ColorSpace';
 import type { ColorStop } from '../models/color/ColorStop';
+import type { CommandLoop } from '../models/storyboard/CommandLoop';
+import type { CommandOffset } from '../models/storyboard/CommandOffset';
 import type { CommandRequestKind } from '../models/command/CommandRequestKind';
+import type { CommandSampling } from '../models/storyboard/CommandSampling';
 import type { CommandValue } from '../models/command/CommandValue';
 import type { ControlPoint } from '../models/beatmap/ControlPoint';
 import type { CubicBezierEasing } from '../models/easing/CubicBezierEasing';
 import type { CurveSpec } from '../models/curve/CurveSpec';
 import type { Easing } from '../models/easing/Easing';
+import type { EasingIntensity } from '../models/storyboard/EasingIntensity';
 import type { EasingSegment } from '../models/easing/EasingSegment';
 import type { EasingValue } from '../models/easing/EasingValue';
 import type { ExportSettings } from '../models/io/ExportSettings';
+import type { FadeSampling } from '../models/storyboard/FadeSampling';
 import type { FilesystemContext } from '../models/core/FilesystemContext';
 import type { FlattenMode } from '../models/keyframe/FlattenMode';
+import type { GenerateFilter } from '../models/storyboard/GenerateFilter';
+import type { GenerateOptions } from '../models/storyboard/GenerateOptions';
 import type { GlyphAtlas } from '../models/text/GlyphAtlas';
 import type { HitObject } from '../models/beatmap/HitObject';
 import type { ImageColor } from '../models/image/ImageColor';
@@ -38,6 +46,9 @@ import type { LoopSample } from '../models/loops/LoopSample';
 import type { Mapset } from '../models/timeline/Mapset';
 import type { Matrix4 } from '../models/core/Matrix4';
 import type { MeshFace } from '../models/storyboard/MeshFace';
+import type { MoveSampling } from '../models/storyboard/MoveSampling';
+import type { MoveXSampling } from '../models/storyboard/MoveXSampling';
+import type { MoveYSampling } from '../models/storyboard/MoveYSampling';
 import type { Node2d } from '../models/storyboard/Node2d';
 import type { Node2dChild } from '../models/storyboard/Node2dChild';
 import type { Node3d } from '../models/storyboard/Node3d';
@@ -55,7 +66,11 @@ import type { PixelFormat } from '../models/media/PixelFormat';
 import type { ProjectionContext } from '../models/orientation/ProjectionContext';
 import type { Quaternion } from '../models/core/Quaternion';
 import type { RgbaColor } from '../models/color/RgbaColor';
+import type { RotateSampling } from '../models/storyboard/RotateSampling';
 import type { SampleSet } from '../models/beatmap/SampleSet';
+import type { SamplingAlgorithm } from '../models/storyboard/SamplingAlgorithm';
+import type { ScaleSampling } from '../models/storyboard/ScaleSampling';
+import type { ScaleVecSampling } from '../models/storyboard/ScaleVecSampling';
 import type { Scene } from '../models/scene/Scene';
 import type { Scene2d } from '../models/scene/Scene2d';
 import type { Scene3d } from '../models/scene/Scene3d';
@@ -103,6 +118,11 @@ export interface Animation2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -123,6 +143,10 @@ export interface Animation2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The sprite texture path.
      */
     texturePath?: string | null;
@@ -130,7 +154,7 @@ export interface Animation2dConfigureOptions {
 
 /** Type guard for {@link Animation2dConfigureOptions}. */
 export function isAnimation2dConfigureOptions(value: unknown): value is Animation2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'texturePath' in value);
 }
 
 /**
@@ -154,6 +178,11 @@ export interface Animation3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -173,6 +202,10 @@ export interface Animation3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -197,7 +230,7 @@ export interface Animation3dConfigureOptions {
 
 /** Type guard for {@link Animation3dConfigureOptions}. */
 export function isAnimation3dConfigureOptions(value: unknown): value is Animation3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -545,6 +578,11 @@ export interface Camera2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -564,11 +602,15 @@ export interface Camera2dConfigureOptions {
      * The sprite anchor origin.
      */
     origin?: OsbOrigin | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
 }
 
 /** Type guard for {@link Camera2dConfigureOptions}. */
 export function isCamera2dConfigureOptions(value: unknown): value is Camera2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value);
 }
 
 /**
@@ -637,6 +679,11 @@ export interface Camera3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -657,6 +704,10 @@ export interface Camera3dConfigureOptions {
      */
     origin?: number | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The local pivot.
      */
     pivot?: Vector3 | null;
@@ -676,7 +727,7 @@ export interface Camera3dConfigureOptions {
 
 /** Type guard for {@link Camera3dConfigureOptions}. */
 export function isCamera3dConfigureOptions(value: unknown): value is Camera3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -1899,6 +1950,29 @@ export function isCommandFlattenCommandsOptions(value: unknown): value is Comman
 }
 
 /**
+ * `Generator.createCommandLoop`: build a command loop.
+ */
+export interface CommandLoopCreateOptions {
+    /**
+     * How many times the loop repeats.
+     */
+    count: number;
+    /**
+     * The command kinds to wrap (default: every top-level command).
+     */
+    kinds?: StoryboardCommandKind[];
+    /**
+     * The loop start time in milliseconds (default: the first wrapped command).
+     */
+    startTime?: number | null;
+}
+
+/** Type guard for {@link CommandLoopCreateOptions}. */
+export function isCommandLoopCreateOptions(value: unknown): value is CommandLoopCreateOptions {
+    return typeof value === 'object' && value !== null && ('count' in value);
+}
+
+/**
  * Map scalar command values through a scale and offset transform.
  */
 export interface CommandMapCommandsOptions {
@@ -1938,6 +2012,25 @@ export interface CommandMergeCommandsOptions {
 /** Type guard for {@link CommandMergeCommandsOptions}. */
 export function isCommandMergeCommandsOptions(value: unknown): value is CommandMergeCommandsOptions {
     return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * `Generator.createCommandOffset`: build a command time offset.
+ */
+export interface CommandOffsetCreateOptions {
+    /**
+     * The command kinds to shift (default: every command).
+     */
+    kinds?: StoryboardCommandKind[];
+    /**
+     * The offset in milliseconds.
+     */
+    offset: number;
+}
+
+/** Type guard for {@link CommandOffsetCreateOptions}. */
+export function isCommandOffsetCreateOptions(value: unknown): value is CommandOffsetCreateOptions {
+    return typeof value === 'object' && value !== null && ('offset' in value);
 }
 
 /**
@@ -2742,6 +2835,25 @@ export function isEasingComposeEasingOptions(value: unknown): value is EasingCom
 }
 
 /**
+ * `Generator.createEasingIntensity`: build an easing intensity.
+ */
+export interface EasingIntensityCreateOptions {
+    /**
+     * The easing intensity.
+     */
+    intensity: number;
+    /**
+     * The command kinds to re-ease (default: every command).
+     */
+    kinds?: StoryboardCommandKind[];
+}
+
+/** Type guard for {@link EasingIntensityCreateOptions}. */
+export function isEasingIntensityCreateOptions(value: unknown): value is EasingIntensityCreateOptions {
+    return typeof value === 'object' && value !== null && ('intensity' in value);
+}
+
+/**
  * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
  */
 export interface EasingMirrorEasingOptions {
@@ -3226,6 +3338,76 @@ export function isFitOptions(value: unknown): value is FitOptions {
 }
 
 /**
+ * `Generator.createGenerateFilter`: build an include or exclude filter.
+ */
+export interface GenerateFilterCreateOptions {
+    /**
+     * Stored object ids.
+     */
+    ids?: number[];
+    /**
+     * Command kinds.
+     */
+    kinds?: StoryboardCommandKind[];
+    /**
+     * Storyboard layer identifiers.
+     */
+    layers?: string[];
+    /**
+     * Sprite or object names.
+     */
+    names?: string[];
+    /**
+     * Sprite texture paths.
+     */
+    texturePaths?: string[];
+}
+
+/** Type guard for {@link GenerateFilterCreateOptions}. */
+export function isGenerateFilterCreateOptions(value: unknown): value is GenerateFilterCreateOptions {
+    return typeof value === 'object' && value !== null && ('ids' in value || 'kinds' in value || 'layers' in value || 'names' in value || 'texturePaths' in value);
+}
+
+/**
+ * `Generator.createGenerateOptions`: build generate options.
+ */
+export interface GenerateOptionsCreateOptions {
+    /**
+     * Easing intensities, from `Generator.createEasingIntensity`.
+     */
+    easingIntensities?: EasingIntensity[];
+    /**
+     * What to drop, from `Generator.createGenerateFilter`.
+     */
+    exclude?: GenerateFilter | null;
+    /**
+     * What to keep, from `Generator.createGenerateFilter`.
+     */
+    include?: GenerateFilter | null;
+    /**
+     * Loop groups, from `Generator.createCommandLoop`.
+     */
+    loops?: CommandLoop[];
+    /**
+     * Time offsets, from `Generator.createCommandOffset`.
+     */
+    offsets?: CommandOffset[];
+    /**
+     * The command sampling, from `Generator.createSampling`.
+     */
+    sampling?: CommandSampling | null;
+    /**
+     * The sample step in milliseconds for baked objects.
+     */
+    timeStep?: number | null;
+}
+
+/** Type guard for {@link GenerateOptionsCreateOptions}. */
+export function isGenerateOptionsCreateOptions(value: unknown): value is GenerateOptionsCreateOptions {
+    return typeof value === 'object' && value !== null && ('easingIntensities' in value || 'exclude' in value || 'include' in value || 'loops' in value || 'offsets' in value || 'sampling' in value || 'timeStep' in value);
+}
+
+/**
  * A generator runtime difficulty assignment request.
  */
 export interface GeneratorAssignDifficultyOptions {
@@ -3366,6 +3548,22 @@ export interface GeneratorContextOptions {
 /** Type guard for {@link GeneratorContextOptions}. */
 export function isGeneratorContextOptions(value: unknown): value is GeneratorContextOptions {
     return typeof value === 'object' && value !== null && ('baseName' in value || 'filesystem' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value);
+}
+
+/**
+ * `Generator.generate`: options for the built storyboard.
+ */
+export interface GeneratorGenerateOptions {
+    /**
+     * The generate options (time step, sampling, filters, easing intensities,
+     * offsets and loops), from `Generator.createGenerateOptions`.
+     */
+    options?: GenerateOptions | null;
+}
+
+/** Type guard for {@link GeneratorGenerateOptions}. */
+export function isGeneratorGenerateOptions(value: unknown): value is GeneratorGenerateOptions {
+    return typeof value === 'object' && value !== null && ('options' in value);
 }
 
 /**
@@ -5258,6 +5456,30 @@ export function isLayer3dTriangleCreateOptions(value: unknown): value is Layer3d
 }
 
 /**
+ * Set a layer's or group's static configuration: reverse depth and in/out
+ * points applied to every sprite and sample in it (intersected with their own).
+ */
+export interface LayerConfigureOptions {
+    /**
+     * The in point (ms); a negative value clears it.
+     */
+    inPoint?: number | null;
+    /**
+     * The out point (ms); a negative value clears it.
+     */
+    outPoint?: number | null;
+    /**
+     * Whether children are emitted in reverse order.
+     */
+    reverseDepth?: boolean | null;
+}
+
+/** Type guard for {@link LayerConfigureOptions}. */
+export function isLayerConfigureOptions(value: unknown): value is LayerConfigureOptions {
+    return typeof value === 'object' && value !== null && ('inPoint' in value || 'outPoint' in value || 'reverseDepth' in value);
+}
+
+/**
  * Resolve or create a layer by name or index.
  */
 export interface LayerHandleOptions {
@@ -5365,6 +5587,11 @@ export interface Line2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -5385,6 +5612,10 @@ export interface Line2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The line start channel.
      */
     start?: Channel2d | null;
@@ -5400,7 +5631,7 @@ export interface Line2dConfigureOptions {
 
 /** Type guard for {@link Line2dConfigureOptions}. */
 export function isLine2dConfigureOptions(value: unknown): value is Line2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'end' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'start' in value || 'texturePath' in value || 'thickness' in value);
 }
 
 /**
@@ -5487,6 +5718,11 @@ export interface Line3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -5510,6 +5746,10 @@ export interface Line3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -5546,7 +5786,7 @@ export interface Line3dConfigureOptions {
 
 /** Type guard for {@link Line3dConfigureOptions}. */
 export function isLine3dConfigureOptions(value: unknown): value is Line3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'capOverlap' in value || 'capSprite' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'edgeOverlap' in value || 'edgeSprite' in value || 'enableEndCap' in value || 'enableStartCap' in value || 'end' in value || 'endThickness' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'orientedCaps' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'start' in value || 'startThickness' in value || 'texturePath' in value || 'thickness' in value || 'zDepth' in value);
 }
 
 /**
@@ -6517,6 +6757,11 @@ export interface Mesh2dConfigureOptions {
      */
     faces?: MeshFace[];
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -6541,6 +6786,10 @@ export interface Mesh2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The mesh point channels.
      */
     points?: Channel2d[];
@@ -6556,7 +6805,7 @@ export interface Mesh2dConfigureOptions {
 
 /** Type guard for {@link Mesh2dConfigureOptions}. */
 export function isMesh2dConfigureOptions(value: unknown): value is Mesh2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'points' in value || 'texturePath' in value || 'vertices' in value);
 }
 
 /**
@@ -6634,6 +6883,11 @@ export interface Mesh3dConfigureOptions {
      */
     faces?: MeshFace[];
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -6657,6 +6911,10 @@ export interface Mesh3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -6689,7 +6947,7 @@ export interface Mesh3dConfigureOptions {
 
 /** Type guard for {@link Mesh3dConfigureOptions}. */
 export function isMesh3dConfigureOptions(value: unknown): value is Mesh3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'faces' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'materials' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'vertices' in value || 'zDepth' in value);
 }
 
 /**
@@ -6880,6 +7138,11 @@ export interface Node2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -6899,11 +7162,15 @@ export interface Node2dConfigureOptions {
      * The sprite anchor origin.
      */
     origin?: OsbOrigin | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
 }
 
 /** Type guard for {@link Node2dConfigureOptions}. */
 export function isNode2dConfigureOptions(value: unknown): value is Node2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value);
 }
 
 /**
@@ -7306,6 +7573,11 @@ export interface Node3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -7326,6 +7598,10 @@ export interface Node3dConfigureOptions {
      */
     origin?: number | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The local pivot.
      */
     pivot?: Vector3 | null;
@@ -7345,7 +7621,7 @@ export interface Node3dConfigureOptions {
 
 /** Type guard for {@link Node3dConfigureOptions}. */
 export function isNode3dConfigureOptions(value: unknown): value is Node3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'zDepth' in value);
 }
 
 /**
@@ -7709,6 +7985,11 @@ export interface Object2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -7724,11 +8005,15 @@ export interface Object2dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
 }
 
 /** Type guard for {@link Object2dConfigureOptions}. */
 export function isObject2dConfigureOptions(value: unknown): value is Object2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
 }
 
 /**
@@ -7986,6 +8271,11 @@ export interface Object3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -8001,11 +8291,15 @@ export interface Object3dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
 }
 
 /** Type guard for {@link Object3dConfigureOptions}. */
 export function isObject3dConfigureOptions(value: unknown): value is Object3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
 }
 
 /**
@@ -8751,6 +9045,30 @@ export function isRuntimeObjectLookupOptions(value: unknown): value is RuntimeOb
 }
 
 /**
+ * Set a sample's static configuration: export flag and in/out points (a
+ * sample playing outside them is dropped from output).
+ */
+export interface SampleConfigureOptions {
+    /**
+     * Whether the sample is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The in point (ms); a negative value clears it.
+     */
+    inPoint?: number | null;
+    /**
+     * The out point (ms); a negative value clears it.
+     */
+    outPoint?: number | null;
+}
+
+/** Type guard for {@link SampleConfigureOptions}. */
+export function isSampleConfigureOptions(value: unknown): value is SampleConfigureOptions {
+    return typeof value === 'object' && value !== null && ('exclude' in value || 'inPoint' in value || 'outPoint' in value);
+}
+
+/**
  * Set a sample's excluded flag.
  */
 export interface SampleExcludeOptions {
@@ -8778,6 +9096,437 @@ export interface SampleWriteOsbOptions {
 /** Type guard for {@link SampleWriteOsbOptions}. */
 export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsbOptions {
     return typeof value === 'object' && value !== null && ('exportSettings' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `color` commands.
+ */
+export interface SamplingColorOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: ColorSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingColorOptions}. */
+export function isSamplingColorOptions(value: unknown): value is SamplingColorOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `fade` commands.
+ */
+export interface SamplingFadeOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: FadeSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingFadeOptions}. */
+export function isSamplingFadeOptions(value: unknown): value is SamplingFadeOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `move` commands.
+ */
+export interface SamplingMoveOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: MoveSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingMoveOptions}. */
+export function isSamplingMoveOptions(value: unknown): value is SamplingMoveOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `moveX` commands.
+ */
+export interface SamplingMoveXOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: MoveXSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingMoveXOptions}. */
+export function isSamplingMoveXOptions(value: unknown): value is SamplingMoveXOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `moveY` commands.
+ */
+export interface SamplingMoveYOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: MoveYSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingMoveYOptions}. */
+export function isSamplingMoveYOptions(value: unknown): value is SamplingMoveYOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of every generated command kind.
+ */
+export interface SamplingOptions {
+    /**
+     * The default reduction algorithm for every kind.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * `color` sampling.
+     */
+    color?: ColorSampling | null;
+    /**
+     * The default decimal places for every kind.
+     */
+    decimals?: number | null;
+    /**
+     * The default end threshold (ms before the last keyframe kept as sampled).
+     */
+    endThreshold?: number | null;
+    /**
+     * `fade` sampling.
+     */
+    fade?: FadeSampling | null;
+    /**
+     * `move` sampling.
+     */
+    move?: MoveSampling | null;
+    /**
+     * `moveX` sampling.
+     */
+    moveX?: MoveXSampling | null;
+    /**
+     * `moveY` sampling.
+     */
+    moveY?: MoveYSampling | null;
+    /**
+     * `rotate` sampling.
+     */
+    rotate?: RotateSampling | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: CommandSampling | null;
+    /**
+     * `scale` sampling.
+     */
+    scale?: ScaleSampling | null;
+    /**
+     * `scaleVec` sampling.
+     */
+    scaleVec?: ScaleVecSampling | null;
+    /**
+     * The default start threshold (ms from the first keyframe kept as sampled).
+     */
+    startThreshold?: number | null;
+    /**
+     * The default start and end threshold (ms kept as sampled) for every kind.
+     */
+    threshold?: number | null;
+    /**
+     * The default sample step in milliseconds for every kind.
+     */
+    timeStep?: number | null;
+}
+
+/** Type guard for {@link SamplingOptions}. */
+export function isSamplingOptions(value: unknown): value is SamplingOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'color' in value || 'decimals' in value || 'endThreshold' in value || 'fade' in value || 'move' in value || 'moveX' in value || 'moveY' in value || 'rotate' in value || 'sampling' in value || 'scale' in value || 'scaleVec' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `rotate` commands.
+ */
+export interface SamplingRotateOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: RotateSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingRotateOptions}. */
+export function isSamplingRotateOptions(value: unknown): value is SamplingRotateOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `scale` commands.
+ */
+export interface SamplingScaleOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: ScaleSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingScaleOptions}. */
+export function isSamplingScaleOptions(value: unknown): value is SamplingScaleOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
+}
+
+/**
+ * Create or configure the sampling of generated `scaleVec` commands.
+ */
+export interface SamplingScaleVecOptions {
+    /**
+     * The reduction algorithm.
+     */
+    algorithm?: SamplingAlgorithm | null;
+    /**
+     * Decimal places each value is rounded to.
+     */
+    decimals?: number | null;
+    /**
+     * Milliseconds before the last keyframe kept as sampled (not reduced).
+     */
+    endThreshold?: number | null;
+    /**
+     * A sampling value to start from; the other fields override it.
+     */
+    sampling?: ScaleVecSampling | null;
+    /**
+     * Milliseconds from the first keyframe kept as sampled (not reduced).
+     */
+    startThreshold?: number | null;
+    /**
+     * Milliseconds at the start of the command set kept as sampled (not
+     * reduced); sets both thresholds when `startThreshold`/`endThreshold`
+     * are unset.
+     */
+    threshold?: number | null;
+    /**
+     * The sample step in milliseconds.
+     */
+    timeStep?: number | null;
+    /**
+     * The largest error a reduced command may have, in this kind's units.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link SamplingScaleVecOptions}. */
+export function isSamplingScaleVecOptions(value: unknown): value is SamplingScaleVecOptions {
+    return typeof value === 'object' && value !== null && ('algorithm' in value || 'decimals' in value || 'endThreshold' in value || 'sampling' in value || 'startThreshold' in value || 'threshold' in value || 'timeStep' in value || 'tolerance' in value);
 }
 
 /**
@@ -8855,6 +9604,11 @@ export interface Scene2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -8870,11 +9624,15 @@ export interface Scene2dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
 }
 
 /** Type guard for {@link Scene2dConfigureOptions}. */
 export function isScene2dConfigureOptions(value: unknown): value is Scene2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
 }
 
 /**
@@ -9016,6 +9774,11 @@ export interface Scene3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -9031,11 +9794,15 @@ export interface Scene3dConfigureOptions {
      * A label for debugging.
      */
     name?: string | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
 }
 
 /** Type guard for {@link Scene3dConfigureOptions}. */
 export function isScene3dConfigureOptions(value: unknown): value is Scene3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'outPoint' in value);
 }
 
 /**
@@ -9168,6 +9935,11 @@ export function isSceneCreateOptions(value: unknown): value is SceneCreateOption
  */
 export interface SceneGenerateOptions {
     /**
+     * The generate options (time step, sampling, filters, easing intensities,
+     * offsets and loops), from `Generator.createGenerateOptions`.
+     */
+    options?: GenerateOptions | null;
+    /**
      * The 2D or 3D scene.
      */
     scene: Scene;
@@ -9245,6 +10017,11 @@ export interface Sprite2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -9265,6 +10042,10 @@ export interface Sprite2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The sprite texture path.
      */
     texturePath?: string | null;
@@ -9272,7 +10053,7 @@ export interface Sprite2dConfigureOptions {
 
 /** Type guard for {@link Sprite2dConfigureOptions}. */
 export function isSprite2dConfigureOptions(value: unknown): value is Sprite2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'texturePath' in value);
 }
 
 /**
@@ -9335,6 +10116,11 @@ export interface Sprite3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -9354,6 +10140,10 @@ export interface Sprite3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -9378,7 +10168,7 @@ export interface Sprite3dConfigureOptions {
 
 /** Type guard for {@link Sprite3dConfigureOptions}. */
 export function isSprite3dConfigureOptions(value: unknown): value is Sprite3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**
@@ -9495,6 +10285,40 @@ export interface SpriteClearOptions {
 /** Type guard for {@link SpriteClearOptions}. */
 export function isSpriteClearOptions(value: unknown): value is SpriteClearOptions {
     return typeof value === 'object' && value !== null && ('cleanCut' in value || 'fromTime' in value || 'toTime' in value);
+}
+
+/**
+ * Set a sprite's (or animation's) static configuration: name, export flags and
+ * After Effects-style in/out points. Output clips the commands to the points:
+ * commands crossing a point are split there and the state at the in point is
+ * held, like a texture switch, so motion stays continuous.
+ */
+export interface SpriteConfigureOptions {
+    /**
+     * The command split threshold for `.osb` export.
+     */
+    commandSplitThreshold?: number | null;
+    /**
+     * Whether the sprite is excluded from output.
+     */
+    exclude?: boolean | null;
+    /**
+     * The in point (ms); a negative value clears it.
+     */
+    inPoint?: number | null;
+    /**
+     * The sprite's name.
+     */
+    name?: string | null;
+    /**
+     * The out point (ms); a negative value clears it.
+     */
+    outPoint?: number | null;
+}
+
+/** Type guard for {@link SpriteConfigureOptions}. */
+export function isSpriteConfigureOptions(value: unknown): value is SpriteConfigureOptions {
+    return typeof value === 'object' && value !== null && ('commandSplitThreshold' in value || 'exclude' in value || 'inPoint' in value || 'name' in value || 'outPoint' in value);
 }
 
 /**
@@ -10550,6 +11374,11 @@ export interface Triangle2dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -10570,6 +11399,10 @@ export interface Triangle2dConfigureOptions {
      */
     origin?: OsbOrigin | null;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
+    /**
      * The triangle point channels.
      */
     points?: Channel2d[];
@@ -10581,7 +11414,7 @@ export interface Triangle2dConfigureOptions {
 
 /** Type guard for {@link Triangle2dConfigureOptions}. */
 export function isTriangle2dConfigureOptions(value: unknown): value is Triangle2dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'points' in value || 'texturePath' in value);
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'points' in value || 'texturePath' in value);
 }
 
 /**
@@ -10636,6 +11469,11 @@ export interface Triangle3dConfigureOptions {
      */
     exclude?: boolean | null;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    inPoint?: number | null;
+    /**
      * The osu! layer assignment.
      */
     layer?: OsbLayer | null;
@@ -10655,6 +11493,10 @@ export interface Triangle3dConfigureOptions {
      * The sprite anchor origin id (`0..8`).
      */
     origin?: number | null;
+    /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    outPoint?: number | null;
     /**
      * The local pivot.
      */
@@ -10683,7 +11525,7 @@ export interface Triangle3dConfigureOptions {
 
 /** Type guard for {@link Triangle3dConfigureOptions}. */
 export function isTriangle3dConfigureOptions(value: unknown): value is Triangle3dConfigureOptions {
-    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
+    return typeof value === 'object' && value !== null && ('bitmapSize' in value || 'commandSplitThreshold' in value || 'dofDisabled' in value || 'dofLevel' in value || 'exclude' in value || 'inPoint' in value || 'layer' in value || 'lodDisabled' in value || 'lodLevel' in value || 'name' in value || 'origin' in value || 'outPoint' in value || 'pivot' in value || 'points' in value || 'sorter' in value || 'sortIndex' in value || 'texturePath' in value || 'zDepth' in value);
 }
 
 /**

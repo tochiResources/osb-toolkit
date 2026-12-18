@@ -117,6 +117,16 @@ public abstract class Layer : IDisposable
     }
 
     /// <summary>
+    /// Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+    /// </summary>
+    /// <param name="options">Set a layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).</param>
+    public LayerRuntime Configure(LayerConfigureOptions options)
+    {
+        api.Configure(new Model.LayerConfigureRequest(inPoint: options.InPoint, layer: this.handle, outPoint: options.OutPoint, reverseDepth: options.ReverseDepth));
+        return (LayerRuntime)this;
+    }
+
+    /// <summary>
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="path">The texture path (relative to the mapset).</param>

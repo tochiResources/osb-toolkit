@@ -12,18 +12,32 @@ from osbtk.models.api.beatmap.beatmaps_result import BeatmapsResult
 from osbtk.models.image.bitmap_info import BitmapInfo
 from osbtk.models.scene.camera3d_kind import Camera3dKind
 from osbtk.models.color.color4 import Color4
+from osbtk.models.storyboard.color_sampling import ColorSampling
+from osbtk.models.storyboard.command_loop import CommandLoop
+from osbtk.models.api.storyboard.command_loop_create_request import CommandLoopCreateRequest
+from osbtk.models.storyboard.command_offset import CommandOffset
+from osbtk.models.api.storyboard.command_offset_create_request import CommandOffsetCreateRequest
+from osbtk.models.storyboard.command_sampling import CommandSampling
 from osbtk.models.beatmap.control_point import ControlPoint
 from osbtk.models.api.beatmap.control_point_create_request import ControlPointCreateRequest
 from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
+from osbtk.models.storyboard.easing_intensity import EasingIntensity
+from osbtk.models.api.storyboard.easing_intensity_create_request import EasingIntensityCreateRequest
+from osbtk.models.storyboard.fade_sampling import FadeSampling
 from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
 from osbtk.models.api.audio.fft_result import FftResult
 from osbtk.models.core.filesystem_context import FilesystemContext
+from osbtk.models.storyboard.generate_filter import GenerateFilter
+from osbtk.models.api.storyboard.generate_filter_create_request import GenerateFilterCreateRequest
+from osbtk.models.storyboard.generate_options import GenerateOptions
+from osbtk.models.api.storyboard.generate_options_create_request import GenerateOptionsCreateRequest
 from osbtk.models.api.storyboard.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
 from osbtk.models.api.storyboard.generator_assign_mapset_request import GeneratorAssignMapsetRequest
 from osbtk.models.api.storyboard.generator_camera2d_create_request import GeneratorCamera2dCreateRequest
 from osbtk.models.api.storyboard.generator_camera3d_create_request import GeneratorCamera3dCreateRequest
 from osbtk.models.storyboard.generator_context_info import GeneratorContextInfo
 from osbtk.models.api.storyboard.generator_context_request import GeneratorContextRequest
+from osbtk.models.api.storyboard.generator_generate_request import GeneratorGenerateRequest
 from osbtk.models.api.storyboard.generator_object_request import GeneratorObjectRequest
 from osbtk.models.api.storyboard.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
 from osbtk.models.api.storyboard.generator_select_mapset_request import GeneratorSelectMapsetRequest
@@ -40,6 +54,9 @@ from osbtk.models.keyframe.keyframe4 import Keyframe4
 from osbtk.models.api.storyboard.layer_handle_request import LayerHandleRequest
 from osbtk.models.api.beatmap.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.timeline.mapset import Mapset
+from osbtk.models.storyboard.move_sampling import MoveSampling
+from osbtk.models.storyboard.move_x_sampling import MoveXSampling
+from osbtk.models.storyboard.move_y_sampling import MoveYSampling
 from osbtk.models.api.storyboard.node2d_create_request import Node2dCreateRequest
 from osbtk.models.storyboard.node3d import Node3d
 from osbtk.models.api.storyboard.node3d_create_request import Node3dCreateRequest
@@ -50,13 +67,27 @@ from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.models.api.core.random_int_request import RandomIntRequest
 from osbtk.models.api.core.random_request import RandomRequest
 from osbtk.models.api.core.random_seed_request import RandomSeedRequest
+from osbtk.models.storyboard.rotate_sampling import RotateSampling
 from osbtk.models.beatmap.sample_set import SampleSet
+from osbtk.models.storyboard.sampling_algorithm import SamplingAlgorithm
+from osbtk.models.api.storyboard.sampling_color_request import SamplingColorRequest
+from osbtk.models.api.storyboard.sampling_fade_request import SamplingFadeRequest
+from osbtk.models.api.storyboard.sampling_move_request import SamplingMoveRequest
+from osbtk.models.api.storyboard.sampling_move_x_request import SamplingMoveXRequest
+from osbtk.models.api.storyboard.sampling_move_y_request import SamplingMoveYRequest
+from osbtk.models.api.storyboard.sampling_request import SamplingRequest
+from osbtk.models.api.storyboard.sampling_rotate_request import SamplingRotateRequest
+from osbtk.models.api.storyboard.sampling_scale_request import SamplingScaleRequest
+from osbtk.models.api.storyboard.sampling_scale_vec_request import SamplingScaleVecRequest
+from osbtk.models.storyboard.scale_sampling import ScaleSampling
+from osbtk.models.storyboard.scale_vec_sampling import ScaleVecSampling
 from osbtk.models.scene.scene import Scene
 from osbtk.models.api.scene.scene_create_request import SceneCreateRequest
 from osbtk.models.api.scene.scene_generate_request import SceneGenerateRequest
 from osbtk.models.api.scene.scene_list_result import SceneListResult
 from osbtk.models.api.core.seed_result import SeedResult
 from osbtk.models.storyboard.storyboard import Storyboard
+from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
 from osbtk.models.api.text.text_request import TextRequest
 from osbtk.models.api.timeline.time_request import TimeRequest
 from osbtk.models.timeline.timeline_context import TimelineContext
@@ -69,7 +100,7 @@ from osbtk.models.api.scene.world_create_request import WorldCreateRequest
 from osbtk.models.scene.world_space import WorldSpace
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import BeatmapCreateOptions, BeatmapNameOptions, ControlPointCreateOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions, to_kwargs
+from osbtk.client.options import BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
@@ -277,6 +308,48 @@ class Generator(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
         self._api.add_dependency(PathRequest(**to_kwargs(options)))
+
+    @overload
+    def apply_generate(self) -> None:
+        """Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+
+        Returns:
+            The post-process was applied
+        """
+        ...
+
+    @overload
+    def apply_generate(self, options: Optional[GenerateOptions]) -> None:
+        """Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+
+        Args:
+            options: The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+
+        Returns:
+            The post-process was applied
+        """
+        ...
+
+    @overload
+    def apply_generate(self, options: GeneratorGenerateOptions) -> None:
+        """Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+
+        Args:
+            options: `Generator.generate`: options for the built storyboard.
+
+        Returns:
+            The post-process was applied
+        """
+        ...
+
+    def apply_generate(self, *args: object, **kwargs: object) -> None:
+        """Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+
+        Returns:
+            The post-process was applied
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorGenerateOptions) else GeneratorGenerateOptions(*args, **kwargs)
+        self._api.apply_generate(GeneratorGenerateRequest(**to_kwargs(options)))
 
     @overload
     def assign_difficulty(self, beatmap: Beatmap) -> TimelineContextInfo:
@@ -536,6 +609,738 @@ class Generator(Disposable, ABC):
         options = args[0] if args and isinstance(args[0], GeneratorContextOptions) else GeneratorContextOptions(*args, **kwargs)
         return self._api.configure_context(GeneratorContextRequest(**to_kwargs(options)))
 
+    @overload
+    def configure_sampling(self) -> CommandSampling:
+        """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+
+        Args:
+            algorithm: The default reduction algorithm for every kind.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float]) -> CommandSampling:
+        """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+
+        Args:
+            algorithm: The default reduction algorithm for every kind.
+            timeStep: The default sample step in milliseconds for every kind.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float], *, color: Optional[ColorSampling] = None, decimals: Optional[int] = None, endThreshold: Optional[float] = None, fade: Optional[FadeSampling] = None, move: Optional[MoveSampling] = None, moveX: Optional[MoveXSampling] = None, moveY: Optional[MoveYSampling] = None, rotate: Optional[RotateSampling] = None, sampling: Optional[CommandSampling] = None, scale: Optional[ScaleSampling] = None, scaleVec: Optional[ScaleVecSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+
+        Args:
+            algorithm: The default reduction algorithm for every kind.
+            timeStep: The default sample step in milliseconds for every kind.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling(self, options: SamplingOptions) -> CommandSampling:
+        """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+
+        Args:
+            options: Create or configure the sampling of every generated command kind.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingOptions) else SamplingOptions(*args, **kwargs)
+        return self._api.configure_sampling(SamplingRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_color(self) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_color(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ColorSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_color(self, options: SamplingColorOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `color` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_color(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingColorOptions) else SamplingColorOptions(*args, **kwargs)
+        return self._api.configure_sampling_color(SamplingColorRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_fade(self) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_fade(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[FadeSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_fade(self, options: SamplingFadeOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `fade` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_fade(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingFadeOptions) else SamplingFadeOptions(*args, **kwargs)
+        return self._api.configure_sampling_fade(SamplingFadeRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_move(self) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move(self, options: SamplingMoveOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `move` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_move(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingMoveOptions) else SamplingMoveOptions(*args, **kwargs)
+        return self._api.configure_sampling_move(SamplingMoveRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_move_x(self) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveXSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_x(self, options: SamplingMoveXOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `moveX` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_move_x(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingMoveXOptions) else SamplingMoveXOptions(*args, **kwargs)
+        return self._api.configure_sampling_move_x(SamplingMoveXRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_move_y(self) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveYSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_move_y(self, options: SamplingMoveYOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `moveY` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_move_y(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingMoveYOptions) else SamplingMoveYOptions(*args, **kwargs)
+        return self._api.configure_sampling_move_y(SamplingMoveYRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_rotate(self) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[RotateSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_rotate(self, options: SamplingRotateOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `rotate` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_rotate(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingRotateOptions) else SamplingRotateOptions(*args, **kwargs)
+        return self._api.configure_sampling_rotate(SamplingRotateRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_scale(self) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale(self, options: SamplingScaleOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `scale` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_scale(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingScaleOptions) else SamplingScaleOptions(*args, **kwargs)
+        return self._api.configure_sampling_scale(SamplingScaleRequest(**to_kwargs(options)))
+
+    @overload
+    def configure_sampling_scale_vec(self) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleVecSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    @overload
+    def configure_sampling_scale_vec(self, options: SamplingScaleVecOptions) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Args:
+            options: Create or configure the sampling of generated `scaleVec` commands.
+
+        Returns:
+            The configured command sampling
+        """
+        ...
+
+    def configure_sampling_scale_vec(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingScaleVecOptions) else SamplingScaleVecOptions(*args, **kwargs)
+        return self._api.configure_sampling_scale_vec(SamplingScaleVecRequest(**to_kwargs(options)))
+
     def context_info(self) -> GeneratorContextInfo:
         """Return the generator context metadata, log and tracked dependencies.
 
@@ -757,6 +1562,112 @@ class Generator(Disposable, ABC):
         return self._create_value_client("Camera3d", self._api.create_camera3d(GeneratorCamera3dCreateRequest(**to_kwargs(options))))
 
     @overload
+    def create_command_loop(self, count: int) -> CommandLoop:
+        """Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+
+        Args:
+            count: How many times the loop repeats.
+
+        Returns:
+            The command loop
+        """
+        ...
+
+    @overload
+    def create_command_loop(self, count: int, startTime: Optional[float]) -> CommandLoop:
+        """Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+
+        Args:
+            count: How many times the loop repeats.
+            startTime: The loop start time in milliseconds (default: the first wrapped command).
+
+        Returns:
+            The command loop
+        """
+        ...
+
+    @overload
+    def create_command_loop(self, count: int, startTime: Optional[float], kinds: Optional[List[StoryboardCommandKind]]) -> CommandLoop:
+        """Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+
+        Args:
+            count: How many times the loop repeats.
+            startTime: The loop start time in milliseconds (default: the first wrapped command).
+            kinds: The command kinds to wrap (default: every top-level command).
+
+        Returns:
+            The command loop
+        """
+        ...
+
+    @overload
+    def create_command_loop(self, options: CommandLoopCreateOptions) -> CommandLoop:
+        """Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+
+        Args:
+            options: `Generator.createCommandLoop`: build a command loop.
+
+        Returns:
+            The command loop
+        """
+        ...
+
+    def create_command_loop(self, *args: object, **kwargs: object) -> CommandLoop:
+        """Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+
+        Returns:
+            The command loop
+        """
+        options = args[0] if args and isinstance(args[0], CommandLoopCreateOptions) else CommandLoopCreateOptions(*args, **kwargs)
+        return self._api.create_command_loop(CommandLoopCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_command_offset(self, offset: float) -> CommandOffset:
+        """Create a time offset for generated commands (every command, or the listed kinds).
+
+        Args:
+            offset: The offset in milliseconds.
+
+        Returns:
+            The command offset
+        """
+        ...
+
+    @overload
+    def create_command_offset(self, offset: float, kinds: Optional[List[StoryboardCommandKind]]) -> CommandOffset:
+        """Create a time offset for generated commands (every command, or the listed kinds).
+
+        Args:
+            offset: The offset in milliseconds.
+            kinds: The command kinds to shift (default: every command).
+
+        Returns:
+            The command offset
+        """
+        ...
+
+    @overload
+    def create_command_offset(self, options: CommandOffsetCreateOptions) -> CommandOffset:
+        """Create a time offset for generated commands (every command, or the listed kinds).
+
+        Args:
+            options: `Generator.createCommandOffset`: build a command time offset.
+
+        Returns:
+            The command offset
+        """
+        ...
+
+    def create_command_offset(self, *args: object, **kwargs: object) -> CommandOffset:
+        """Create a time offset for generated commands (every command, or the listed kinds).
+
+        Returns:
+            The command offset
+        """
+        options = args[0] if args and isinstance(args[0], CommandOffsetCreateOptions) else CommandOffsetCreateOptions(*args, **kwargs)
+        return self._api.create_command_offset(CommandOffsetCreateRequest(**to_kwargs(options)))
+
+    @overload
     def create_control_point(self) -> ControlPoint:
         """Create a control-point value from typed fields and return the runtime ControlPoint client.
 
@@ -809,6 +1720,174 @@ class Generator(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], ControlPointCreateOptions) else ControlPointCreateOptions(*args, **kwargs)
         return self._create_value_client("ControlPoint", self._api.create_control_point(ControlPointCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def create_easing_intensity(self, intensity: float) -> EasingIntensity:
+        """Create an easing intensity for generated commands (every command, or the listed kinds).
+
+        Args:
+            intensity: The easing intensity.
+
+        Returns:
+            The easing intensity
+        """
+        ...
+
+    @overload
+    def create_easing_intensity(self, intensity: float, kinds: Optional[List[StoryboardCommandKind]]) -> EasingIntensity:
+        """Create an easing intensity for generated commands (every command, or the listed kinds).
+
+        Args:
+            intensity: The easing intensity.
+            kinds: The command kinds to re-ease (default: every command).
+
+        Returns:
+            The easing intensity
+        """
+        ...
+
+    @overload
+    def create_easing_intensity(self, options: EasingIntensityCreateOptions) -> EasingIntensity:
+        """Create an easing intensity for generated commands (every command, or the listed kinds).
+
+        Args:
+            options: `Generator.createEasingIntensity`: build an easing intensity.
+
+        Returns:
+            The easing intensity
+        """
+        ...
+
+    def create_easing_intensity(self, *args: object, **kwargs: object) -> EasingIntensity:
+        """Create an easing intensity for generated commands (every command, or the listed kinds).
+
+        Returns:
+            The easing intensity
+        """
+        options = args[0] if args and isinstance(args[0], EasingIntensityCreateOptions) else EasingIntensityCreateOptions(*args, **kwargs)
+        return self._api.create_easing_intensity(EasingIntensityCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_generate_filter(self) -> GenerateFilter:
+        """Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+
+        Returns:
+            The generate filter
+        """
+        ...
+
+    @overload
+    def create_generate_filter(self, names: Optional[List[str]]) -> GenerateFilter:
+        """Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+
+        Args:
+            names: Sprite or object names.
+
+        Returns:
+            The generate filter
+        """
+        ...
+
+    @overload
+    def create_generate_filter(self, names: Optional[List[str]], *, ids: Optional[List[int]] = None, kinds: Optional[List[StoryboardCommandKind]] = None, layers: Optional[List[str]] = None, texturePaths: Optional[List[str]] = None) -> GenerateFilter:
+        """Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+
+        Args:
+            names: Sprite or object names.
+
+        Returns:
+            The generate filter
+        """
+        ...
+
+    @overload
+    def create_generate_filter(self, options: GenerateFilterCreateOptions) -> GenerateFilter:
+        """Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+
+        Args:
+            options: `Generator.createGenerateFilter`: build an include or exclude filter.
+
+        Returns:
+            The generate filter
+        """
+        ...
+
+    def create_generate_filter(self, *args: object, **kwargs: object) -> GenerateFilter:
+        """Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+
+        Returns:
+            The generate filter
+        """
+        options = args[0] if args and isinstance(args[0], GenerateFilterCreateOptions) else GenerateFilterCreateOptions(*args, **kwargs)
+        return self._api.create_generate_filter(GenerateFilterCreateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_generate_options(self) -> GenerateOptions:
+        """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+
+        Returns:
+            The generate options
+        """
+        ...
+
+    @overload
+    def create_generate_options(self, sampling: Optional[CommandSampling]) -> GenerateOptions:
+        """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+
+        Args:
+            sampling: The command sampling, from `Generator.createSampling`.
+
+        Returns:
+            The generate options
+        """
+        ...
+
+    @overload
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float]) -> GenerateOptions:
+        """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+
+        Args:
+            sampling: The command sampling, from `Generator.createSampling`.
+            timeStep: The sample step in milliseconds for baked objects.
+
+        Returns:
+            The generate options
+        """
+        ...
+
+    @overload
+    def create_generate_options(self, sampling: Optional[CommandSampling], timeStep: Optional[float], *, easingIntensities: Optional[List[EasingIntensity]] = None, exclude: Optional[GenerateFilter] = None, include: Optional[GenerateFilter] = None, loops: Optional[List[CommandLoop]] = None, offsets: Optional[List[CommandOffset]] = None) -> GenerateOptions:
+        """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+
+        Args:
+            sampling: The command sampling, from `Generator.createSampling`.
+            timeStep: The sample step in milliseconds for baked objects.
+
+        Returns:
+            The generate options
+        """
+        ...
+
+    @overload
+    def create_generate_options(self, options: GenerateOptionsCreateOptions) -> GenerateOptions:
+        """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+
+        Args:
+            options: `Generator.createGenerateOptions`: build generate options.
+
+        Returns:
+            The generate options
+        """
+        ...
+
+    def create_generate_options(self, *args: object, **kwargs: object) -> GenerateOptions:
+        """Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+
+        Returns:
+            The generate options
+        """
+        options = args[0] if args and isinstance(args[0], GenerateOptionsCreateOptions) else GenerateOptionsCreateOptions(*args, **kwargs)
+        return self._api.create_generate_options(GenerateOptionsCreateRequest(**to_kwargs(options)))
 
     @overload
     def create_group(self, name: str) -> Group:
@@ -1121,6 +2200,738 @@ class Generator(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], Node3dCreateOptions) else Node3dCreateOptions(*args, **kwargs)
         return self._create_value_client("Object3d", self._api.create_object3d(Node3dCreateRequest(**to_kwargs(options))))
+
+    @overload
+    def create_sampling(self) -> CommandSampling:
+        """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+
+        Returns:
+            The command sampling
+        """
+        ...
+
+    @overload
+    def create_sampling(self, algorithm: Optional[SamplingAlgorithm]) -> CommandSampling:
+        """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+
+        Args:
+            algorithm: The default reduction algorithm for every kind.
+
+        Returns:
+            The command sampling
+        """
+        ...
+
+    @overload
+    def create_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float]) -> CommandSampling:
+        """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+
+        Args:
+            algorithm: The default reduction algorithm for every kind.
+            timeStep: The default sample step in milliseconds for every kind.
+
+        Returns:
+            The command sampling
+        """
+        ...
+
+    @overload
+    def create_sampling(self, algorithm: Optional[SamplingAlgorithm], timeStep: Optional[float], *, color: Optional[ColorSampling] = None, decimals: Optional[int] = None, endThreshold: Optional[float] = None, fade: Optional[FadeSampling] = None, move: Optional[MoveSampling] = None, moveX: Optional[MoveXSampling] = None, moveY: Optional[MoveYSampling] = None, rotate: Optional[RotateSampling] = None, sampling: Optional[CommandSampling] = None, scale: Optional[ScaleSampling] = None, scaleVec: Optional[ScaleVecSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> CommandSampling:
+        """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+
+        Args:
+            algorithm: The default reduction algorithm for every kind.
+            timeStep: The default sample step in milliseconds for every kind.
+
+        Returns:
+            The command sampling
+        """
+        ...
+
+    @overload
+    def create_sampling(self, options: SamplingOptions) -> CommandSampling:
+        """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+
+        Args:
+            options: Create or configure the sampling of every generated command kind.
+
+        Returns:
+            The command sampling
+        """
+        ...
+
+    def create_sampling(self, *args: object, **kwargs: object) -> CommandSampling:
+        """Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+
+        Returns:
+            The command sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingOptions) else SamplingOptions(*args, **kwargs)
+        return self._api.create_sampling(SamplingRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_color(self) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `color` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_color(self, algorithm: Optional[SamplingAlgorithm]) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `color` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `color` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `color` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_color(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ColorSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `color` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_color(self, options: SamplingColorOptions) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `color` commands.
+
+        Returns:
+            The `color` sampling
+        """
+        ...
+
+    def create_sampling_color(self, *args: object, **kwargs: object) -> ColorSampling:
+        """Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `color` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingColorOptions) else SamplingColorOptions(*args, **kwargs)
+        return self._api.create_sampling_color(SamplingColorRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_fade(self) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `fade` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_fade(self, algorithm: Optional[SamplingAlgorithm]) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `fade` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `fade` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `fade` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_fade(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[FadeSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `fade` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_fade(self, options: SamplingFadeOptions) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `fade` commands.
+
+        Returns:
+            The `fade` sampling
+        """
+        ...
+
+    def create_sampling_fade(self, *args: object, **kwargs: object) -> FadeSampling:
+        """Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `fade` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingFadeOptions) else SamplingFadeOptions(*args, **kwargs)
+        return self._api.create_sampling_fade(SamplingFadeRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_move(self) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `move` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move(self, algorithm: Optional[SamplingAlgorithm]) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `move` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `move` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `move` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `move` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move(self, options: SamplingMoveOptions) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `move` commands.
+
+        Returns:
+            The `move` sampling
+        """
+        ...
+
+    def create_sampling_move(self, *args: object, **kwargs: object) -> MoveSampling:
+        """Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `move` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingMoveOptions) else SamplingMoveOptions(*args, **kwargs)
+        return self._api.create_sampling_move(SamplingMoveRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_move_x(self) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `moveX` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm]) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `moveX` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `moveX` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `moveX` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_x(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveXSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `moveX` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_x(self, options: SamplingMoveXOptions) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `moveX` commands.
+
+        Returns:
+            The `moveX` sampling
+        """
+        ...
+
+    def create_sampling_move_x(self, *args: object, **kwargs: object) -> MoveXSampling:
+        """Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `moveX` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingMoveXOptions) else SamplingMoveXOptions(*args, **kwargs)
+        return self._api.create_sampling_move_x(SamplingMoveXRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_move_y(self) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `moveY` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm]) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `moveY` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `moveY` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `moveY` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_y(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[MoveYSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `moveY` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_move_y(self, options: SamplingMoveYOptions) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `moveY` commands.
+
+        Returns:
+            The `moveY` sampling
+        """
+        ...
+
+    def create_sampling_move_y(self, *args: object, **kwargs: object) -> MoveYSampling:
+        """Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `moveY` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingMoveYOptions) else SamplingMoveYOptions(*args, **kwargs)
+        return self._api.create_sampling_move_y(SamplingMoveYRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_rotate(self) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `rotate` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm]) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `rotate` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `rotate` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `rotate` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_rotate(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[RotateSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `rotate` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_rotate(self, options: SamplingRotateOptions) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `rotate` commands.
+
+        Returns:
+            The `rotate` sampling
+        """
+        ...
+
+    def create_sampling_rotate(self, *args: object, **kwargs: object) -> RotateSampling:
+        """Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `rotate` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingRotateOptions) else SamplingRotateOptions(*args, **kwargs)
+        return self._api.create_sampling_rotate(SamplingRotateRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_scale(self) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `scale` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale(self, algorithm: Optional[SamplingAlgorithm]) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `scale` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `scale` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `scale` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `scale` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale(self, options: SamplingScaleOptions) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `scale` commands.
+
+        Returns:
+            The `scale` sampling
+        """
+        ...
+
+    def create_sampling_scale(self, *args: object, **kwargs: object) -> ScaleSampling:
+        """Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `scale` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingScaleOptions) else SamplingScaleOptions(*args, **kwargs)
+        return self._api.create_sampling_scale(SamplingScaleRequest(**to_kwargs(options)))
+
+    @overload
+    def create_sampling_scale_vec(self) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm]) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float]) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float]) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale_vec(self, algorithm: Optional[SamplingAlgorithm], tolerance: Optional[float], timeStep: Optional[float], *, decimals: Optional[int] = None, endThreshold: Optional[float] = None, sampling: Optional[ScaleVecSampling] = None, startThreshold: Optional[float] = None, threshold: Optional[float] = None) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            algorithm: The reduction algorithm.
+            tolerance: The largest error a reduced command may have, in this kind's units.
+            timeStep: The sample step in milliseconds.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        ...
+
+    @overload
+    def create_sampling_scale_vec(self, options: SamplingScaleVecOptions) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Args:
+            options: Create or configure the sampling of generated `scaleVec` commands.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        ...
+
+    def create_sampling_scale_vec(self, *args: object, **kwargs: object) -> ScaleVecSampling:
+        """Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+
+        Returns:
+            The `scaleVec` sampling
+        """
+        options = args[0] if args and isinstance(args[0], SamplingScaleVecOptions) else SamplingScaleVecOptions(*args, **kwargs)
+        return self._api.create_sampling_scale_vec(SamplingScaleVecRequest(**to_kwargs(options)))
 
     @overload
     def create_scene2d(self) -> Scene2d:
@@ -1446,17 +3257,51 @@ class Generator(Disposable, ABC):
         options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
         return self._create_value_client("World3d", self._api.create_world3d(WorldCreateRequest(**to_kwargs(options))))
 
+    @overload
     def generate(self) -> Storyboard:
-        """Build and return the storyboard model authored through the generator runtime.
+        """Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
 
         Returns:
             The built storyboard model
         """
-        return self._api.generate()
+        ...
+
+    @overload
+    def generate(self, options: Optional[GenerateOptions]) -> Storyboard:
+        """Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+
+        Args:
+            options: The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+
+        Returns:
+            The built storyboard model
+        """
+        ...
+
+    @overload
+    def generate(self, options: GeneratorGenerateOptions) -> Storyboard:
+        """Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+
+        Args:
+            options: `Generator.generate`: options for the built storyboard.
+
+        Returns:
+            The built storyboard model
+        """
+        ...
+
+    def generate(self, *args: object, **kwargs: object) -> Storyboard:
+        """Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+
+        Returns:
+            The built storyboard model
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorGenerateOptions) else GeneratorGenerateOptions(*args, **kwargs)
+        return self._api.generate(GeneratorGenerateRequest(**to_kwargs(options)))
 
     @overload
     def generate_scene(self, scene: Scene) -> Storyboard:
-        """Bake a 2D or 3D scene into a storyboard model.
+        """Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
 
         Args:
             scene: The 2D or 3D scene.
@@ -1467,8 +3312,21 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
+    def generate_scene(self, scene: Scene, options: Optional[GenerateOptions]) -> Storyboard:
+        """Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+
+        Args:
+            scene: The 2D or 3D scene.
+            options: The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+
+        Returns:
+            The baked storyboard model
+        """
+        ...
+
+    @overload
     def generate_scene(self, options: SceneGenerateOptions) -> Storyboard:
-        """Bake a 2D or 3D scene into a storyboard model.
+        """Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
 
         Args:
             options: A `Generator.generateScene` request: the scene to bake.
@@ -1479,7 +3337,7 @@ class Generator(Disposable, ABC):
         ...
 
     def generate_scene(self, *args: object, **kwargs: object) -> Storyboard:
-        """Bake a 2D or 3D scene into a storyboard model.
+        """Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
 
         Returns:
             The baked storyboard model
@@ -2815,6 +4673,14 @@ class Generator(Disposable, ABC):
             Whether a transaction was rolled back
         """
         return self._api.rollback_transaction().value
+
+    def sampling(self) -> CommandSampling:
+        """Return the generator's configured command sampling.
+
+        Returns:
+            The configured command sampling
+        """
+        return self._api.sampling()
 
     def scenes(self) -> SceneListResult:
         """Return the scenes created in the runtime and their count.

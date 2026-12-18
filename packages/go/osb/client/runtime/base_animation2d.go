@@ -88,6 +88,9 @@ func (c *animation2dBase) Configure(ctx context.Context, options osbClient.Anima
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -105,6 +108,9 @@ func (c *animation2dBase) Configure(ctx context.Context, options osbClient.Anima
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
 	}
 	if options.TexturePath != nil {
 		body.SetTexturePath(*options.TexturePath)

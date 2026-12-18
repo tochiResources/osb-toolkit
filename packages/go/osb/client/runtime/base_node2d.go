@@ -272,6 +272,9 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -289,6 +292,9 @@ func (c *node2dBase) Configure(ctx context.Context, options osbClient.Node2dConf
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
 	}
 	return c.api.Configure(ctx).Node2dConfigureRequest(*body).Execute()
 }

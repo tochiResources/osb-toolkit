@@ -20,6 +20,8 @@ struct Camera2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -30,6 +32,8 @@ struct Camera2dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin.
     std::optional<sdk::OsbOrigin> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
 };
 
 /// A 2D camera distance query for DOF/LOD sampling.
@@ -60,6 +64,8 @@ struct Camera3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -70,6 +76,8 @@ struct Camera3dConfigureOptions {
     std::optional<std::string> name;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
     /// The local pivot.
     std::optional<sdk::Vector3> pivot;
     /// The child ordering strategy.
@@ -156,6 +164,8 @@ struct Scene2dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -164,6 +174,8 @@ struct Scene2dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
 };
 
 /// A 2D scene sampling request.
@@ -188,6 +200,8 @@ struct Scene3dConfigureOptions {
     std::optional<int> dof_level;
     /// Whether the object is excluded from output.
     std::optional<bool> exclude;
+    /// The in point (ms): sprites start exactly there, like an After Effects layer. Children inherit it.
+    std::optional<double> in_point;
     /// The osu! layer assignment.
     std::optional<sdk::OsbLayer> layer;
     /// Whether level-of-detail processing is disabled.
@@ -196,6 +210,8 @@ struct Scene3dConfigureOptions {
     std::optional<int> lod_level;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    std::optional<double> out_point;
 };
 
 /// A 3D scene sampling request.

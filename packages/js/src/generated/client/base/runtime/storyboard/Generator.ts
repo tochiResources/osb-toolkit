@@ -8,10 +8,18 @@ import type { BeatmapsResult } from '../../../../models/api/beatmap/BeatmapsResu
 import type { BitmapInfo } from '../../../../models/image/BitmapInfo';
 import type { Camera3dKind } from '../../../../models/scene/Camera3dKind';
 import type { Color4 } from '../../../../models/color/Color4';
+import type { ColorSampling } from '../../../../models/storyboard/ColorSampling';
+import type { CommandLoop } from '../../../../models/storyboard/CommandLoop';
+import type { CommandOffset } from '../../../../models/storyboard/CommandOffset';
+import type { CommandSampling } from '../../../../models/storyboard/CommandSampling';
 import type { ControlPoint as ControlPointModel } from '../../../../models/beatmap/ControlPoint';
 import type { ControlPointsResult } from '../../../../models/api/beatmap/ControlPointsResult';
+import type { EasingIntensity } from '../../../../models/storyboard/EasingIntensity';
+import type { FadeSampling } from '../../../../models/storyboard/FadeSampling';
 import type { FftResult } from '../../../../models/api/audio/FftResult';
 import type { FilesystemContext } from '../../../../models/core/FilesystemContext';
+import type { GenerateFilter } from '../../../../models/storyboard/GenerateFilter';
+import type { GenerateOptions } from '../../../../models/storyboard/GenerateOptions';
 import type { GeneratorContextInfo } from '../../../../models/storyboard/GeneratorContextInfo';
 import type { HitObject } from '../../../../models/beatmap/HitObject';
 import type { HitObjectsResult } from '../../../../models/api/beatmap/HitObjectsResult';
@@ -21,15 +29,23 @@ import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../../../../models/keyframe/Keyframe4';
 import type { LoadBeatmapResult } from '../../../../models/api/beatmap/LoadBeatmapResult';
 import type { Mapset } from '../../../../models/timeline/Mapset';
+import type { MoveSampling } from '../../../../models/storyboard/MoveSampling';
+import type { MoveXSampling } from '../../../../models/storyboard/MoveXSampling';
+import type { MoveYSampling } from '../../../../models/storyboard/MoveYSampling';
 import type { Node3d as Node3dModel } from '../../../../models/storyboard/Node3d';
 import type { OptionalWorldResult } from '../../../../models/api/scene/OptionalWorldResult';
 import type { OsbEasing } from '../../../../models/easing/OsbEasing';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
+import type { RotateSampling } from '../../../../models/storyboard/RotateSampling';
 import type { SampleSet } from '../../../../models/beatmap/SampleSet';
+import type { SamplingAlgorithm } from '../../../../models/storyboard/SamplingAlgorithm';
+import type { ScaleSampling } from '../../../../models/storyboard/ScaleSampling';
+import type { ScaleVecSampling } from '../../../../models/storyboard/ScaleVecSampling';
 import type { Scene } from '../../../../models/scene/Scene';
 import type { SceneListResult } from '../../../../models/api/scene/SceneListResult';
 import type { SeedResult } from '../../../../models/api/core/SeedResult';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
+import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { TimelineContextInfo } from '../../../../models/timeline/TimelineContextInfo';
 import type { TimingPointsResult } from '../../../../models/api/beatmap/TimingPointsResult';
@@ -68,9 +84,9 @@ import type { Triangle3d } from '../../../runtime/storyboard/Triangle3d';
 import type { World } from '../../../runtime/scene/World';
 import type { World2d } from '../../../runtime/scene/World2d';
 import type { World3d } from '../../../runtime/scene/World3d';
-import type { BeatmapCreateOptions, BeatmapNameOptions, ControlPointCreateOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../../options';
+import type { BeatmapCreateOptions, BeatmapNameOptions, CommandLoopCreateOptions, CommandOffsetCreateOptions, ControlPointCreateOptions, EasingIntensityCreateOptions, FftFrequencyOptions, GenerateFilterCreateOptions, GenerateOptionsCreateOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCamera2dCreateOptions, GeneratorCamera3dCreateOptions, GeneratorContextOptions, GeneratorGenerateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Node2dCreateOptions, Node3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SamplingColorOptions, SamplingFadeOptions, SamplingMoveOptions, SamplingMoveXOptions, SamplingMoveYOptions, SamplingOptions, SamplingRotateOptions, SamplingScaleOptions, SamplingScaleVecOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, WorldCreateOptions } from '../../../options';
 import type { IOContext } from '@tochii/osb-sdk-wasm/types';
-import { isBeatmapCreateOptions, isBeatmapNameOptions, isControlPointCreateOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLayerHandleOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../../options';
+import { isBeatmapCreateOptions, isBeatmapNameOptions, isCommandLoopCreateOptions, isCommandOffsetCreateOptions, isControlPointCreateOptions, isEasingIntensityCreateOptions, isFftFrequencyOptions, isGenerateFilterCreateOptions, isGenerateOptionsCreateOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCamera2dCreateOptions, isGeneratorCamera3dCreateOptions, isGeneratorContextOptions, isGeneratorGenerateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLayerHandleOptions, isNode2dCreateOptions, isNode3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSamplingColorOptions, isSamplingFadeOptions, isSamplingMoveOptions, isSamplingMoveXOptions, isSamplingMoveYOptions, isSamplingOptions, isSamplingRotateOptions, isSamplingScaleOptions, isSamplingScaleVecOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isWorldCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Generator` base client.
@@ -250,6 +266,49 @@ export abstract class Generator implements Disposable {
                   throw new TypeError(`addDependency: unsupported arguments`);
               })();
         await this.api.addDependency(options);
+    }
+
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     *
+     * @returns The post-process was applied
+     */
+    async applyGenerate(): Promise<void>;
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     *
+     * @param options The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+     *
+     * @returns The post-process was applied
+     */
+    async applyGenerate(options: GenerateOptions | null): Promise<void>;
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     *
+     * @param options `Generator.generate`: options for the built storyboard.
+     *
+     * @returns The post-process was applied
+     */
+    async applyGenerate(options: GeneratorGenerateOptions): Promise<void>;
+    /**
+     * Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+     *
+     * @param options `Generator.generate`: options for the built storyboard.
+     *
+     * @returns The post-process was applied
+     */
+    async applyGenerate(...args: unknown[]): Promise<void> {
+        const options: GeneratorGenerateOptions =
+            args.length === 1 && isGeneratorGenerateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorGenerateOptions)
+            : args.length === 1
+            ? ({ options: args[0] } as GeneratorGenerateOptions)
+            : (() => {
+                  throw new TypeError(`applyGenerate: unsupported arguments`);
+              })();
+        await this.api.applyGenerate(options);
     }
 
     /**
@@ -523,6 +582,704 @@ export abstract class Generator implements Disposable {
     }
 
     /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSampling(): Promise<CommandSampling>;
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSampling(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null, options?: Omit<SamplingOptions, 'algorithm' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param options Create or configure the sampling of every generated command kind.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSampling(options: SamplingOptions): Promise<CommandSampling>;
+    /**
+     * Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+     *
+     * @param options Create or configure the sampling of every generated command kind.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSampling(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingOptions =
+            args.length === 1 && isSamplingOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], timeStep: args[1] } as SamplingOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), algorithm: args[0], timeStep: args[1] } as SamplingOptions)
+            : (() => {
+                  throw new TypeError(`configureSampling: unsupported arguments`);
+              })();
+        return this.api.configureSampling(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingColorOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `color` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(options: SamplingColorOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `color` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingColor(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingColorOptions =
+            args.length === 1 && isSamplingColorOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingColorOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingColorOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingColorOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingColorOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingColorOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingColor: unsupported arguments`);
+              })();
+        return this.api.configureSamplingColor(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingFadeOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `fade` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(options: SamplingFadeOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `fade` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingFade(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingFadeOptions =
+            args.length === 1 && isSamplingFadeOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingFadeOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingFadeOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingFadeOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingFadeOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingFadeOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingFade: unsupported arguments`);
+              })();
+        return this.api.configureSamplingFade(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `move` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(options: SamplingMoveOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `move` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMove(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingMoveOptions =
+            args.length === 1 && isSamplingMoveOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingMoveOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingMoveOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingMoveOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingMove: unsupported arguments`);
+              })();
+        return this.api.configureSamplingMove(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveXOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `moveX` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(options: SamplingMoveXOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `moveX` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveX(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingMoveXOptions =
+            args.length === 1 && isSamplingMoveXOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingMoveXOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingMoveXOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingMoveXOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveXOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveXOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingMoveX: unsupported arguments`);
+              })();
+        return this.api.configureSamplingMoveX(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveYOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `moveY` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(options: SamplingMoveYOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `moveY` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingMoveY(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingMoveYOptions =
+            args.length === 1 && isSamplingMoveYOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingMoveYOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingMoveYOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingMoveYOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveYOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveYOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingMoveY: unsupported arguments`);
+              })();
+        return this.api.configureSamplingMoveY(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingRotateOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `rotate` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(options: SamplingRotateOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `rotate` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingRotate(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingRotateOptions =
+            args.length === 1 && isSamplingRotateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingRotateOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingRotateOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingRotateOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingRotateOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingRotateOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingRotate: unsupported arguments`);
+              })();
+        return this.api.configureSamplingRotate(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `scale` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(options: SamplingScaleOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `scale` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScale(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingScaleOptions =
+            args.length === 1 && isSamplingScaleOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingScaleOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingScaleOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingScaleOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingScale: unsupported arguments`);
+              })();
+        return this.api.configureSamplingScale(options);
+    }
+
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleVecOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `scaleVec` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(options: SamplingScaleVecOptions): Promise<CommandSampling>;
+    /**
+     * Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+     *
+     * @param options Create or configure the sampling of generated `scaleVec` commands.
+     *
+     * @returns The configured command sampling
+     */
+    async configureSamplingScaleVec(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingScaleVecOptions =
+            args.length === 1 && isSamplingScaleVecOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingScaleVecOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingScaleVecOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingScaleVecOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleVecOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleVecOptions)
+            : (() => {
+                  throw new TypeError(`configureSamplingScaleVec: unsupported arguments`);
+              })();
+        return this.api.configureSamplingScaleVec(options);
+    }
+
+    /**
      * Return the generator context metadata, log and tracked dependencies.
      *
      * @returns The generator context metadata
@@ -751,6 +1508,110 @@ export abstract class Generator implements Disposable {
     }
 
     /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param count How many times the loop repeats.
+     *
+     * @returns The command loop
+     */
+    async createCommandLoop(count: number): Promise<CommandLoop>;
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param count How many times the loop repeats.
+     * @param startTime The loop start time in milliseconds (default: the first wrapped command).
+     *
+     * @returns The command loop
+     */
+    async createCommandLoop(count: number, startTime: number | null): Promise<CommandLoop>;
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param count How many times the loop repeats.
+     * @param startTime The loop start time in milliseconds (default: the first wrapped command).
+     * @param kinds The command kinds to wrap (default: every top-level command).
+     *
+     * @returns The command loop
+     */
+    async createCommandLoop(count: number, startTime: number | null, kinds: StoryboardCommandKind[]): Promise<CommandLoop>;
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param options `Generator.createCommandLoop`: build a command loop.
+     *
+     * @returns The command loop
+     */
+    async createCommandLoop(options: CommandLoopCreateOptions): Promise<CommandLoop>;
+    /**
+     * Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+     *
+     * @param options `Generator.createCommandLoop`: build a command loop.
+     *
+     * @returns The command loop
+     */
+    async createCommandLoop(...args: unknown[]): Promise<CommandLoop> {
+        const options: CommandLoopCreateOptions =
+            args.length === 1 && isCommandLoopCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ count: args[0] } as CommandLoopCreateOptions)
+            : args.length === 2
+            ? ({ count: args[0], startTime: args[1] } as CommandLoopCreateOptions)
+            : args.length === 3
+            ? ({ count: args[0], startTime: args[1], kinds: args[2] } as CommandLoopCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCommandLoop: unsupported arguments`);
+              })();
+        return this.api.createCommandLoop(options);
+    }
+
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param offset The offset in milliseconds.
+     *
+     * @returns The command offset
+     */
+    async createCommandOffset(offset: number): Promise<CommandOffset>;
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param offset The offset in milliseconds.
+     * @param kinds The command kinds to shift (default: every command).
+     *
+     * @returns The command offset
+     */
+    async createCommandOffset(offset: number, kinds: StoryboardCommandKind[]): Promise<CommandOffset>;
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param options `Generator.createCommandOffset`: build a command time offset.
+     *
+     * @returns The command offset
+     */
+    async createCommandOffset(options: CommandOffsetCreateOptions): Promise<CommandOffset>;
+    /**
+     * Create a time offset for generated commands (every command, or the listed kinds).
+     *
+     * @param options `Generator.createCommandOffset`: build a command time offset.
+     *
+     * @returns The command offset
+     */
+    async createCommandOffset(...args: unknown[]): Promise<CommandOffset> {
+        const options: CommandOffsetCreateOptions =
+            args.length === 1 && isCommandOffsetCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ offset: args[0] } as CommandOffsetCreateOptions)
+            : args.length === 2
+            ? ({ offset: args[0], kinds: args[1] } as CommandOffsetCreateOptions)
+            : (() => {
+                  throw new TypeError(`createCommandOffset: unsupported arguments`);
+              })();
+        return this.api.createCommandOffset(options);
+    }
+
+    /**
      * Create a control-point value from typed fields and return the runtime ControlPoint client.
      *
      * @returns Create a control-point value from typed fields and return the runtime ControlPoint client.
@@ -803,6 +1664,172 @@ export abstract class Generator implements Disposable {
               })();
         const value = await this.api.createControlPoint(options);
         return this.createValueClient('ControlPoint', value) as ControlPoint;
+    }
+
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param intensity The easing intensity.
+     *
+     * @returns The easing intensity
+     */
+    async createEasingIntensity(intensity: number): Promise<EasingIntensity>;
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param intensity The easing intensity.
+     * @param kinds The command kinds to re-ease (default: every command).
+     *
+     * @returns The easing intensity
+     */
+    async createEasingIntensity(intensity: number, kinds: StoryboardCommandKind[]): Promise<EasingIntensity>;
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param options `Generator.createEasingIntensity`: build an easing intensity.
+     *
+     * @returns The easing intensity
+     */
+    async createEasingIntensity(options: EasingIntensityCreateOptions): Promise<EasingIntensity>;
+    /**
+     * Create an easing intensity for generated commands (every command, or the listed kinds).
+     *
+     * @param options `Generator.createEasingIntensity`: build an easing intensity.
+     *
+     * @returns The easing intensity
+     */
+    async createEasingIntensity(...args: unknown[]): Promise<EasingIntensity> {
+        const options: EasingIntensityCreateOptions =
+            args.length === 1 && isEasingIntensityCreateOptions(args[0])
+            ? args[0]
+            : args.length === 1
+            ? ({ intensity: args[0] } as EasingIntensityCreateOptions)
+            : args.length === 2
+            ? ({ intensity: args[0], kinds: args[1] } as EasingIntensityCreateOptions)
+            : (() => {
+                  throw new TypeError(`createEasingIntensity: unsupported arguments`);
+              })();
+        return this.api.createEasingIntensity(options);
+    }
+
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @returns The generate filter
+     */
+    async createGenerateFilter(): Promise<GenerateFilter>;
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param names Sprite or object names.
+     *
+     * @returns The generate filter
+     */
+    async createGenerateFilter(names: string[]): Promise<GenerateFilter>;
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param names Sprite or object names.
+     * @param options The remaining options (`ids`, `kinds`, `layers`, `texturePaths`).
+     *
+     * @returns The generate filter
+     */
+    async createGenerateFilter(names: string[], options?: Omit<GenerateFilterCreateOptions, 'names'>): Promise<GenerateFilter>;
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param options `Generator.createGenerateFilter`: build an include or exclude filter.
+     *
+     * @returns The generate filter
+     */
+    async createGenerateFilter(options: GenerateFilterCreateOptions): Promise<GenerateFilter>;
+    /**
+     * Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+     *
+     * @param options `Generator.createGenerateFilter`: build an include or exclude filter.
+     *
+     * @returns The generate filter
+     */
+    async createGenerateFilter(...args: unknown[]): Promise<GenerateFilter> {
+        const options: GenerateFilterCreateOptions =
+            args.length === 1 && isGenerateFilterCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GenerateFilterCreateOptions)
+            : args.length === 1
+            ? ({ names: args[0] } as GenerateFilterCreateOptions)
+            : args.length === 2
+            ? ({ ...(args[1] as object | undefined), names: args[0] } as GenerateFilterCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGenerateFilter: unsupported arguments`);
+              })();
+        return this.api.createGenerateFilter(options);
+    }
+
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @returns The generate options
+     */
+    async createGenerateOptions(): Promise<GenerateOptions>;
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param sampling The command sampling, from `Generator.createSampling`.
+     *
+     * @returns The generate options
+     */
+    async createGenerateOptions(sampling: CommandSampling | null): Promise<GenerateOptions>;
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param sampling The command sampling, from `Generator.createSampling`.
+     * @param timeStep The sample step in milliseconds for baked objects.
+     *
+     * @returns The generate options
+     */
+    async createGenerateOptions(sampling: CommandSampling | null, timeStep: number | null): Promise<GenerateOptions>;
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param sampling The command sampling, from `Generator.createSampling`.
+     * @param timeStep The sample step in milliseconds for baked objects.
+     * @param options The remaining options (`easingIntensities`, `exclude`, `include`, `loops`, `offsets`).
+     *
+     * @returns The generate options
+     */
+    async createGenerateOptions(sampling: CommandSampling | null, timeStep: number | null, options?: Omit<GenerateOptionsCreateOptions, 'sampling' | 'timeStep'>): Promise<GenerateOptions>;
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param options `Generator.createGenerateOptions`: build generate options.
+     *
+     * @returns The generate options
+     */
+    async createGenerateOptions(options: GenerateOptionsCreateOptions): Promise<GenerateOptions>;
+    /**
+     * Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+     *
+     * @param options `Generator.createGenerateOptions`: build generate options.
+     *
+     * @returns The generate options
+     */
+    async createGenerateOptions(...args: unknown[]): Promise<GenerateOptions> {
+        const options: GenerateOptionsCreateOptions =
+            args.length === 1 && isGenerateOptionsCreateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GenerateOptionsCreateOptions)
+            : args.length === 1
+            ? ({ sampling: args[0] } as GenerateOptionsCreateOptions)
+            : args.length === 2
+            ? ({ sampling: args[0], timeStep: args[1] } as GenerateOptionsCreateOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), sampling: args[0], timeStep: args[1] } as GenerateOptionsCreateOptions)
+            : (() => {
+                  throw new TypeError(`createGenerateOptions: unsupported arguments`);
+              })();
+        return this.api.createGenerateOptions(options);
     }
 
     /**
@@ -1135,6 +2162,704 @@ export abstract class Generator implements Disposable {
     }
 
     /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @returns The command sampling
+     */
+    async createSampling(): Promise<CommandSampling>;
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     *
+     * @returns The command sampling
+     */
+    async createSampling(algorithm: SamplingAlgorithm | null): Promise<CommandSampling>;
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     *
+     * @returns The command sampling
+     */
+    async createSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null): Promise<CommandSampling>;
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param algorithm The default reduction algorithm for every kind.
+     * @param timeStep The default sample step in milliseconds for every kind.
+     * @param options The remaining options (`color`, `decimals`, `endThreshold`, `fade`, `move`, `moveX`, `moveY`, `rotate`, `sampling`, `scale`, `scaleVec`, `startThreshold`, `threshold`).
+     *
+     * @returns The command sampling
+     */
+    async createSampling(algorithm: SamplingAlgorithm | null, timeStep: number | null, options?: Omit<SamplingOptions, 'algorithm' | 'timeStep'>): Promise<CommandSampling>;
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param options Create or configure the sampling of every generated command kind.
+     *
+     * @returns The command sampling
+     */
+    async createSampling(options: SamplingOptions): Promise<CommandSampling>;
+    /**
+     * Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+     *
+     * @param options Create or configure the sampling of every generated command kind.
+     *
+     * @returns The command sampling
+     */
+    async createSampling(...args: unknown[]): Promise<CommandSampling> {
+        const options: SamplingOptions =
+            args.length === 1 && isSamplingOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], timeStep: args[1] } as SamplingOptions)
+            : args.length === 3
+            ? ({ ...(args[2] as object | undefined), algorithm: args[0], timeStep: args[1] } as SamplingOptions)
+            : (() => {
+                  throw new TypeError(`createSampling: unsupported arguments`);
+              })();
+        return this.api.createSampling(options);
+    }
+
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(): Promise<ColorSampling>;
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(algorithm: SamplingAlgorithm | null): Promise<ColorSampling>;
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<ColorSampling>;
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<ColorSampling>;
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingColorOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<ColorSampling>;
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `color` commands.
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(options: SamplingColorOptions): Promise<ColorSampling>;
+    /**
+     * Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `color` commands.
+     *
+     * @returns The `color` sampling
+     */
+    async createSamplingColor(...args: unknown[]): Promise<ColorSampling> {
+        const options: SamplingColorOptions =
+            args.length === 1 && isSamplingColorOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingColorOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingColorOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingColorOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingColorOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingColorOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingColor: unsupported arguments`);
+              })();
+        return this.api.createSamplingColor(options);
+    }
+
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(): Promise<FadeSampling>;
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(algorithm: SamplingAlgorithm | null): Promise<FadeSampling>;
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<FadeSampling>;
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<FadeSampling>;
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingFadeOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<FadeSampling>;
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `fade` commands.
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(options: SamplingFadeOptions): Promise<FadeSampling>;
+    /**
+     * Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `fade` commands.
+     *
+     * @returns The `fade` sampling
+     */
+    async createSamplingFade(...args: unknown[]): Promise<FadeSampling> {
+        const options: SamplingFadeOptions =
+            args.length === 1 && isSamplingFadeOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingFadeOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingFadeOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingFadeOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingFadeOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingFadeOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingFade: unsupported arguments`);
+              })();
+        return this.api.createSamplingFade(options);
+    }
+
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(): Promise<MoveSampling>;
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(algorithm: SamplingAlgorithm | null): Promise<MoveSampling>;
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<MoveSampling>;
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<MoveSampling>;
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<MoveSampling>;
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `move` commands.
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(options: SamplingMoveOptions): Promise<MoveSampling>;
+    /**
+     * Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `move` commands.
+     *
+     * @returns The `move` sampling
+     */
+    async createSamplingMove(...args: unknown[]): Promise<MoveSampling> {
+        const options: SamplingMoveOptions =
+            args.length === 1 && isSamplingMoveOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingMoveOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingMoveOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingMoveOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingMove: unsupported arguments`);
+              })();
+        return this.api.createSamplingMove(options);
+    }
+
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(): Promise<MoveXSampling>;
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(algorithm: SamplingAlgorithm | null): Promise<MoveXSampling>;
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<MoveXSampling>;
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<MoveXSampling>;
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveXOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<MoveXSampling>;
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `moveX` commands.
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(options: SamplingMoveXOptions): Promise<MoveXSampling>;
+    /**
+     * Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `moveX` commands.
+     *
+     * @returns The `moveX` sampling
+     */
+    async createSamplingMoveX(...args: unknown[]): Promise<MoveXSampling> {
+        const options: SamplingMoveXOptions =
+            args.length === 1 && isSamplingMoveXOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingMoveXOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingMoveXOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingMoveXOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveXOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveXOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingMoveX: unsupported arguments`);
+              })();
+        return this.api.createSamplingMoveX(options);
+    }
+
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(): Promise<MoveYSampling>;
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(algorithm: SamplingAlgorithm | null): Promise<MoveYSampling>;
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<MoveYSampling>;
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<MoveYSampling>;
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingMoveYOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<MoveYSampling>;
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `moveY` commands.
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(options: SamplingMoveYOptions): Promise<MoveYSampling>;
+    /**
+     * Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `moveY` commands.
+     *
+     * @returns The `moveY` sampling
+     */
+    async createSamplingMoveY(...args: unknown[]): Promise<MoveYSampling> {
+        const options: SamplingMoveYOptions =
+            args.length === 1 && isSamplingMoveYOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingMoveYOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingMoveYOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingMoveYOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveYOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingMoveYOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingMoveY: unsupported arguments`);
+              })();
+        return this.api.createSamplingMoveY(options);
+    }
+
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(): Promise<RotateSampling>;
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(algorithm: SamplingAlgorithm | null): Promise<RotateSampling>;
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<RotateSampling>;
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<RotateSampling>;
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingRotateOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<RotateSampling>;
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `rotate` commands.
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(options: SamplingRotateOptions): Promise<RotateSampling>;
+    /**
+     * Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `rotate` commands.
+     *
+     * @returns The `rotate` sampling
+     */
+    async createSamplingRotate(...args: unknown[]): Promise<RotateSampling> {
+        const options: SamplingRotateOptions =
+            args.length === 1 && isSamplingRotateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingRotateOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingRotateOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingRotateOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingRotateOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingRotateOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingRotate: unsupported arguments`);
+              })();
+        return this.api.createSamplingRotate(options);
+    }
+
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(): Promise<ScaleSampling>;
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(algorithm: SamplingAlgorithm | null): Promise<ScaleSampling>;
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<ScaleSampling>;
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<ScaleSampling>;
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<ScaleSampling>;
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `scale` commands.
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(options: SamplingScaleOptions): Promise<ScaleSampling>;
+    /**
+     * Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `scale` commands.
+     *
+     * @returns The `scale` sampling
+     */
+    async createSamplingScale(...args: unknown[]): Promise<ScaleSampling> {
+        const options: SamplingScaleOptions =
+            args.length === 1 && isSamplingScaleOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingScaleOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingScaleOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingScaleOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingScale: unsupported arguments`);
+              })();
+        return this.api.createSamplingScale(options);
+    }
+
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(): Promise<ScaleVecSampling>;
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null): Promise<ScaleVecSampling>;
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null): Promise<ScaleVecSampling>;
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null): Promise<ScaleVecSampling>;
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param algorithm The reduction algorithm.
+     * @param tolerance The largest error a reduced command may have, in this kind's units.
+     * @param timeStep The sample step in milliseconds.
+     * @param options The remaining options (`decimals`, `endThreshold`, `sampling`, `startThreshold`, `threshold`).
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(algorithm: SamplingAlgorithm | null, tolerance: number | null, timeStep: number | null, options?: Omit<SamplingScaleVecOptions, 'algorithm' | 'tolerance' | 'timeStep'>): Promise<ScaleVecSampling>;
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `scaleVec` commands.
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(options: SamplingScaleVecOptions): Promise<ScaleVecSampling>;
+    /**
+     * Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+     *
+     * @param options Create or configure the sampling of generated `scaleVec` commands.
+     *
+     * @returns The `scaleVec` sampling
+     */
+    async createSamplingScaleVec(...args: unknown[]): Promise<ScaleVecSampling> {
+        const options: SamplingScaleVecOptions =
+            args.length === 1 && isSamplingScaleVecOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as SamplingScaleVecOptions)
+            : args.length === 1
+            ? ({ algorithm: args[0] } as SamplingScaleVecOptions)
+            : args.length === 2
+            ? ({ algorithm: args[0], tolerance: args[1] } as SamplingScaleVecOptions)
+            : args.length === 3
+            ? ({ algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleVecOptions)
+            : args.length === 4
+            ? ({ ...(args[3] as object | undefined), algorithm: args[0], tolerance: args[1], timeStep: args[2] } as SamplingScaleVecOptions)
+            : (() => {
+                  throw new TypeError(`createSamplingScaleVec: unsupported arguments`);
+              })();
+        return this.api.createSamplingScaleVec(options);
+    }
+
+    /**
      * Create an empty 2D scene value for building a baked storyboard.
      *
      * @returns A new empty 2D scene value
@@ -1464,16 +3189,50 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Build and return the storyboard model authored through the generator runtime.
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
      *
      * @returns The built storyboard model
      */
-    async generate(): Promise<Storyboard> {
-        return this.api.generate();
+    async generate(): Promise<Storyboard>;
+    /**
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     *
+     * @param options The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+     *
+     * @returns The built storyboard model
+     */
+    async generate(options: GenerateOptions | null): Promise<Storyboard>;
+    /**
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     *
+     * @param options `Generator.generate`: options for the built storyboard.
+     *
+     * @returns The built storyboard model
+     */
+    async generate(options: GeneratorGenerateOptions): Promise<Storyboard>;
+    /**
+     * Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+     *
+     * @param options `Generator.generate`: options for the built storyboard.
+     *
+     * @returns The built storyboard model
+     */
+    async generate(...args: unknown[]): Promise<Storyboard> {
+        const options: GeneratorGenerateOptions =
+            args.length === 1 && isGeneratorGenerateOptions(args[0])
+            ? args[0]
+            : args.length === 0
+            ? ({  } as GeneratorGenerateOptions)
+            : args.length === 1
+            ? ({ options: args[0] } as GeneratorGenerateOptions)
+            : (() => {
+                  throw new TypeError(`generate: unsupported arguments`);
+              })();
+        return this.api.generate(options);
     }
 
     /**
-     * Bake a 2D or 3D scene into a storyboard model.
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
      * @param scene The 2D or 3D scene.
      *
@@ -1481,7 +3240,16 @@ export abstract class Generator implements Disposable {
      */
     async generateScene(scene: Scene): Promise<Storyboard>;
     /**
-     * Bake a 2D or 3D scene into a storyboard model.
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+     *
+     * @param scene The 2D or 3D scene.
+     * @param options The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.
+     *
+     * @returns The baked storyboard model
+     */
+    async generateScene(scene: Scene, options: GenerateOptions | null): Promise<Storyboard>;
+    /**
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
      * @param options A `Generator.generateScene` request: the scene to bake.
      *
@@ -1489,7 +3257,7 @@ export abstract class Generator implements Disposable {
      */
     async generateScene(options: SceneGenerateOptions): Promise<Storyboard>;
     /**
-     * Bake a 2D or 3D scene into a storyboard model.
+     * Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
      *
      * @param options A `Generator.generateScene` request: the scene to bake.
      *
@@ -1501,6 +3269,8 @@ export abstract class Generator implements Disposable {
             ? args[0]
             : args.length === 1
             ? ({ scene: args[0] } as SceneGenerateOptions)
+            : args.length === 2
+            ? ({ scene: args[0], options: args[1] } as SceneGenerateOptions)
             : (() => {
                   throw new TypeError(`generateScene: unsupported arguments`);
               })();
@@ -2756,6 +4526,15 @@ const handle = await this.api.getLayer(options);
      */
     async rollbackTransaction(): Promise<boolean> {
         return (await this.api.rollbackTransaction()).value;
+    }
+
+    /**
+     * Return the generator's configured command sampling.
+     *
+     * @returns The configured command sampling
+     */
+    async sampling(): Promise<CommandSampling> {
+        return this.api.sampling();
     }
 
     /**

@@ -12,6 +12,7 @@ from osbtk.models.api.storyboard.group_indexes_result import GroupIndexesResult
 from osbtk.models.api.storyboard.group_request import GroupRequest
 from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
 from osbtk.models.api.storyboard.handle_request import HandleRequest
+from osbtk.models.api.storyboard.layer_configure_request import LayerConfigureRequest
 from osbtk.models.api.storyboard.layer_object_request import LayerObjectRequest
 from osbtk.models.api.text.layer_text_create_request import LayerTextCreateRequest
 from osbtk.models.core.osb_layer import OsbLayer
@@ -24,7 +25,7 @@ from osbtk.models.text.text_unit import TextUnit
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerObjectOptions, LayerTextCreateOptions, to_kwargs
+from osbtk.client.options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerConfigureOptions, LayerObjectOptions, LayerTextCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
@@ -162,6 +163,14 @@ class Layer(Disposable, ABC):
         """
         options = args[0] if args and isinstance(args[0], GroupChangePositionOptions) else GroupChangePositionOptions(*args, **kwargs)
         self._api.change_position(GroupChangePositionRequest(layer=self._handle, **to_kwargs(options)))
+
+    def configure(self, options: LayerConfigureOptions) -> None:
+        """Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+
+        Returns:
+            The layer configuration was updated
+        """
+        self._api.configure(LayerConfigureRequest(layer=self._handle, **to_kwargs(options)))
 
     @overload
     def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> Animation:

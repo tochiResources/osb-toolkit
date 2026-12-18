@@ -311,7 +311,7 @@ public abstract class Node2d : Object2d
     /// </summary>
     /// <param name="options">Set a 2D node's static configuration (the shared object configuration plus its origin).</param>
     /// <returns>Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
-    public Model.Node2dInfo Configure(Node2dConfigureOptions options) => (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Node2dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object2d>(this.RawValue), origin: options.Origin));
+    public Model.Node2dInfo Configure(Node2dConfigureOptions options) => (new Node2dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Node2dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, inPoint: options.InPoint, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, varObject: BindModel<Model.Object2d>(this.RawValue), origin: options.Origin, outPoint: options.OutPoint));
 
     /// <summary>
     /// Close the most recent loop or trigger command group on the 2d node.

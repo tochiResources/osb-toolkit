@@ -3107,6 +3107,73 @@
         ],
         "type": "object"
       },
+      "ColorSampling": {
+        "description": "Sampling for generated `color` commands; tolerance per color channel in\n`0..=1` (default `0.002`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "ColorSaturateRequest": {
         "description": "Raise a color's HSL saturation by the given amount.",
         "properties": {
@@ -3811,6 +3878,64 @@
         ],
         "type": "object"
       },
+      "CommandLoop": {
+        "description": "Wraps generated commands in a loop group, like `startLoopGroup`.",
+        "properties": {
+          "count": {
+            "description": "How many times the loop repeats.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "kinds": {
+            "description": "The command kinds to wrap; empty wraps every top-level command.",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          },
+          "startTime": {
+            "description": "The loop start time in milliseconds (default: each sprite's first wrapped\ncommand); wrapped command times become relative to it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
+      "CommandLoopCreateRequest": {
+        "description": "`Generator.createCommandLoop`: build a command loop.",
+        "properties": {
+          "count": {
+            "description": "How many times the loop repeats.",
+            "format": "int32",
+            "type": "integer"
+          },
+          "kinds": {
+            "description": "The command kinds to wrap (default: every top-level command).",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          },
+          "startTime": {
+            "description": "The loop start time in milliseconds (default: the first wrapped command).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "count"
+        ],
+        "type": "object"
+      },
       "CommandMapCommandsRequest": {
         "description": "Map scalar command values through a scale and offset transform.",
         "properties": {
@@ -3864,6 +3989,48 @@
         },
         "required": [
           "commands"
+        ],
+        "type": "object"
+      },
+      "CommandOffset": {
+        "description": "Shifts generated commands in time.",
+        "properties": {
+          "kinds": {
+            "description": "The command kinds to shift; empty shifts every command, loop and trigger.",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          },
+          "offset": {
+            "description": "The offset in milliseconds added to the command times.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "offset"
+        ],
+        "type": "object"
+      },
+      "CommandOffsetCreateRequest": {
+        "description": "`Generator.createCommandOffset`: build a command time offset.",
+        "properties": {
+          "kinds": {
+            "description": "The command kinds to shift (default: every command).",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          },
+          "offset": {
+            "description": "The offset in milliseconds.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "required": [
+          "offset"
         ],
         "type": "object"
       },
@@ -4138,6 +4305,161 @@
           "start",
           "end"
         ],
+        "type": "object"
+      },
+      "CommandSampling": {
+        "description": "The sampling of every generated command kind. Unset kinds use the defaults\nhere (`algorithm`, `timeStep`, `decimals`) and then each kind's own default.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The default reduction algorithm for every kind (default `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The default reduction algorithm for every kind (default `DouglasPeucker`)."
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSampling",
+                "description": "`color` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`color` sampling."
+          },
+          "decimals": {
+            "description": "The default decimal places for every kind (default `3`).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "The default end threshold (ms before the last keyframe kept as sampled).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fade": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FadeSampling",
+                "description": "`fade` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`fade` sampling."
+          },
+          "move": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveSampling",
+                "description": "`move` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`move` sampling."
+          },
+          "moveX": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveXSampling",
+                "description": "`moveX` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`moveX` sampling."
+          },
+          "moveY": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveYSampling",
+                "description": "`moveY` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`moveY` sampling."
+          },
+          "rotate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RotateSampling",
+                "description": "`rotate` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`rotate` sampling."
+          },
+          "scale": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScaleSampling",
+                "description": "`scale` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`scale` sampling."
+          },
+          "scaleVec": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScaleVecSampling",
+                "description": "`scaleVec` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`scaleVec` sampling."
+          },
+          "startThreshold": {
+            "description": "The default start threshold (ms from the first keyframe kept as sampled).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "The default start and end threshold (ms kept as sampled) for every kind.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The default sample step in milliseconds for every kind (default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "CommandScalarCreateRequest": {
@@ -5411,6 +5733,48 @@
         ],
         "type": "object"
       },
+      "EasingIntensity": {
+        "description": "Sets the easing intensity of generated commands.",
+        "properties": {
+          "intensity": {
+            "description": "The easing intensity (`1` is the plain easing).",
+            "format": "double",
+            "type": "number"
+          },
+          "kinds": {
+            "description": "The command kinds to re-ease; empty re-eases every command.",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "intensity"
+        ],
+        "type": "object"
+      },
+      "EasingIntensityCreateRequest": {
+        "description": "`Generator.createEasingIntensity`: build an easing intensity.",
+        "properties": {
+          "intensity": {
+            "description": "The easing intensity.",
+            "format": "double",
+            "type": "number"
+          },
+          "kinds": {
+            "description": "The command kinds to re-ease (default: every command).",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "intensity"
+        ],
+        "type": "object"
+      },
       "EasingMirrorEasingRequest": {
         "description": "Mirror an easing about t = 0.5 while keeping the endpoints fixed.",
         "properties": {
@@ -6046,6 +6410,73 @@
         ],
         "type": "object"
       },
+      "FadeSampling": {
+        "description": "Sampling for generated `fade` commands; tolerance in opacity (default\n`0.001`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "FftFrequencyRequest": {
         "description": "Query the FFT frequency for an audio path or custom override.",
         "properties": {
@@ -6265,6 +6696,234 @@
           "outputDir",
           "pattern"
         ],
+        "type": "object"
+      },
+      "GenerateFilter": {
+        "description": "Selects generated layers, sprites, objects and command kinds.\n\nAs `include`, a sprite is kept when it matches every non-empty list and only\nthe listed command kinds are kept. As `exclude`, a sprite is dropped when it\nmatches any non-empty list and the listed command kinds are dropped.",
+        "properties": {
+          "ids": {
+            "description": "Stored object ids (`Node2d.id`/`Node3d.id`; an object matches its sprites\nand children).",
+            "items": {
+              "format": "int64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "kinds": {
+            "description": "Command kinds.",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          },
+          "layers": {
+            "description": "Storyboard layer identifiers (`Foreground`, or a named layer).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "names": {
+            "description": "Sprite or object names (a sprite's `setName`, an object's `name`; an\nobject matches its sprites and children).",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "texturePaths": {
+            "description": "Sprite texture paths.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "GenerateFilterCreateRequest": {
+        "description": "`Generator.createGenerateFilter`: build an include or exclude filter.",
+        "properties": {
+          "ids": {
+            "description": "Stored object ids.",
+            "items": {
+              "format": "int64",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "kinds": {
+            "description": "Command kinds.",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommandKind"
+            },
+            "type": "array"
+          },
+          "layers": {
+            "description": "Storyboard layer identifiers.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "names": {
+            "description": "Sprite or object names.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          },
+          "texturePaths": {
+            "description": "Sprite texture paths.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "GenerateOptions": {
+        "description": "Options for `Generator.generate` and `Generator.generateScene`.",
+        "properties": {
+          "easingIntensities": {
+            "description": "Easing intensities applied to the generated commands.",
+            "items": {
+              "$ref": "#/components/schemas/EasingIntensity"
+            },
+            "type": "array"
+          },
+          "exclude": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateFilter",
+                "description": "What to drop (nothing when absent)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What to drop (nothing when absent)."
+          },
+          "include": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateFilter",
+                "description": "What to keep (everything when absent)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What to keep (everything when absent)."
+          },
+          "loops": {
+            "description": "Loop groups wrapping the generated commands.",
+            "items": {
+              "$ref": "#/components/schemas/CommandLoop"
+            },
+            "type": "array"
+          },
+          "offsets": {
+            "description": "Time offsets applied to the generated commands.",
+            "items": {
+              "$ref": "#/components/schemas/CommandOffset"
+            },
+            "type": "array"
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandSampling",
+                "description": "The command sampling, layered over the generator's configured sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The command sampling, layered over the generator's configured sampling."
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds for baked objects (default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "GenerateOptionsCreateRequest": {
+        "description": "`Generator.createGenerateOptions`: build generate options.",
+        "properties": {
+          "easingIntensities": {
+            "description": "Easing intensities, from `Generator.createEasingIntensity`.",
+            "items": {
+              "$ref": "#/components/schemas/EasingIntensity"
+            },
+            "type": "array"
+          },
+          "exclude": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateFilter",
+                "description": "What to drop, from `Generator.createGenerateFilter`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What to drop, from `Generator.createGenerateFilter`."
+          },
+          "include": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateFilter",
+                "description": "What to keep, from `Generator.createGenerateFilter`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "What to keep, from `Generator.createGenerateFilter`."
+          },
+          "loops": {
+            "description": "Loop groups, from `Generator.createCommandLoop`.",
+            "items": {
+              "$ref": "#/components/schemas/CommandLoop"
+            },
+            "type": "array"
+          },
+          "offsets": {
+            "description": "Time offsets, from `Generator.createCommandOffset`.",
+            "items": {
+              "$ref": "#/components/schemas/CommandOffset"
+            },
+            "type": "array"
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandSampling",
+                "description": "The command sampling, from `Generator.createSampling`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The command sampling, from `Generator.createSampling`."
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds for baked objects.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "GeneratedSpriteOutput": {
@@ -6597,6 +7256,24 @@
               "number",
               "null"
             ]
+          }
+        },
+        "type": "object"
+      },
+      "GeneratorGenerateRequest": {
+        "description": "`Generator.generate`: options for the built storyboard.",
+        "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateOptions",
+                "description": "The generate options (time step, sampling, filters, easing intensities,\noffsets and loops), from `Generator.createGenerateOptions`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The generate options (time step, sampling, filters, easing intensities,\noffsets and loops), from `Generator.createGenerateOptions`."
           }
         },
         "type": "object"
@@ -10130,6 +10807,43 @@
         ],
         "description": "Create a 3D triangle on a layer."
       },
+      "LayerConfigureRequest": {
+        "description": "Set a layer's or group's static configuration: reverse depth and in/out\npoints applied to every sprite and sample in it (intersected with their own).",
+        "properties": {
+          "inPoint": {
+            "description": "The in point (ms); a negative value clears it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer": {
+            "description": "The layer or group handle.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outPoint": {
+            "description": "The out point (ms); a negative value clears it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "reverseDepth": {
+            "description": "Whether children are emitted in reverse order.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "layer"
+        ],
+        "type": "object"
+      },
       "LayerHandle": {
         "description": "A stable handle to a layer in a runtime's storyboard.",
         "properties": {
@@ -12693,6 +13407,207 @@
         ],
         "type": "object"
       },
+      "MoveSampling": {
+        "description": "Sampling for generated `move` commands; tolerance in storyboard pixels\n(default `0.1`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "MoveXSampling": {
+        "description": "Sampling for generated `moveX` commands; tolerance in storyboard pixels\n(default `0.1`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "MoveYSampling": {
+        "description": "Sampling for generated `moveY` commands; tolerance in storyboard pixels\n(default `0.1`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "Node2d": {
         "description": "A node in a plain 2D scene tree.",
         "properties": {
@@ -12707,8 +13622,17 @@
             "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
             "format": "int64",
             "minimum": 0,
+            "readOnly": true,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "inPoint": {
+            "description": "The in point (ms): the object's sprites start exactly there, like an After\nEffects layer (commands are clipped and the state there is held).\nChildren inherit it.",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           },
@@ -12780,6 +13704,14 @@
             "description": "A label for debugging.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "outPoint": {
+            "description": "The out point (ms): the object's sprites end exactly there.",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           },
@@ -13714,8 +14646,17 @@
             "description": "The id a live runtime gives an object it stores (layer objects, created\nvalues and their children). Operations on a value with an id update and\nread the stored object, so the value never needs refreshing.",
             "format": "int64",
             "minimum": 0,
+            "readOnly": true,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "inPoint": {
+            "description": "The in point (ms): the object's sprites start exactly there, like an After\nEffects layer (commands are clipped and the state there is held).\nChildren inherit it.",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           },
@@ -13836,6 +14777,14 @@
             "minimum": 0,
             "type": [
               "integer",
+              "null"
+            ]
+          },
+          "outPoint": {
+            "description": "The out point (ms): the object's sprites end exactly there.",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           },
@@ -15141,6 +16090,14 @@
               "null"
             ]
           },
+          "inPoint": {
+            "description": "The in point (ms): sprites start exactly there, like an After Effects\nlayer. Children inherit it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "layer": {
             "oneOf": [
               {
@@ -15172,6 +16129,14 @@
             "description": "A label for debugging.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "outPoint": {
+            "description": "The out point (ms): sprites end exactly there. Children inherit it.",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           }
@@ -15733,6 +16698,14 @@
               "null"
             ]
           },
+          "inPoint": {
+            "description": "The in point (ms): sprites start exactly there, like an After Effects\nlayer. Children inherit it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "layer": {
             "oneOf": [
               {
@@ -15764,6 +16737,14 @@
             "description": "A label for debugging.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "outPoint": {
+            "description": "The out point (ms): sprites end exactly there. Children inherit it.",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           }
@@ -17612,6 +18593,73 @@
         ],
         "type": "object"
       },
+      "RotateSampling": {
+        "description": "Sampling for generated `rotate` commands; tolerance in radians (default\n`0.001`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "RuntimeObjectLookupRequest": {
         "description": "A generic object lookup request against a scene or the generator runtime.",
         "properties": {
@@ -17655,6 +18703,49 @@
             "description": "The target 3D scene, when looking inside a scene value."
           }
         },
+        "type": "object"
+      },
+      "SampleConfigureRequest": {
+        "description": "Set a sample's static configuration: export flag and in/out points (a\nsample playing outside them is dropped from output).",
+        "properties": {
+          "exclude": {
+            "description": "Whether the sample is excluded from output.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "inPoint": {
+            "description": "The in point (ms); a negative value clears it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer": {
+            "description": "The layer handle.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "outPoint": {
+            "description": "The out point (ms); a negative value clears it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sample": {
+            "description": "The sample handle.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "layer",
+          "sample"
+        ],
         "type": "object"
       },
       "SampleExcludeRequest": {
@@ -17730,10 +18821,20 @@
           },
           {
             "properties": {
+              "inPoint": {
+                "description": "The effective in point (ms): the configured one, or the sample's time\nwhen none is set.",
+                "format": "double",
+                "type": "number"
+              },
               "layer": {
                 "description": "The layer index the sample lives on.",
                 "minimum": 0,
                 "type": "integer"
+              },
+              "outPoint": {
+                "description": "The effective out point (ms): the configured one, or the sample's time\nwhen none is set.",
+                "format": "double",
+                "type": "number"
               },
               "sample": {
                 "description": "The sample index within its layer.",
@@ -17743,7 +18844,9 @@
             },
             "required": [
               "layer",
-              "sample"
+              "sample",
+              "inPoint",
+              "outPoint"
             ],
             "type": "object"
           }
@@ -17808,6 +18911,815 @@
         ],
         "type": "object"
       },
+      "SamplingAlgorithm": {
+        "description": "How sampled keyframes are reduced to commands.",
+        "enum": [
+          "Raw",
+          "DouglasPeucker",
+          "Visvalingam",
+          "EasingFit"
+        ],
+        "type": "string"
+      },
+      "SamplingColorRequest": {
+        "description": "Create or configure the sampling of generated `color` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingFadeRequest": {
+        "description": "Create or configure the sampling of generated `fade` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FadeSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingMoveRequest": {
+        "description": "Create or configure the sampling of generated `move` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingMoveXRequest": {
+        "description": "Create or configure the sampling of generated `moveX` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveXSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingMoveYRequest": {
+        "description": "Create or configure the sampling of generated `moveY` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveYSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingRequest": {
+        "description": "Create or configure the sampling of every generated command kind.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The default reduction algorithm for every kind."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The default reduction algorithm for every kind."
+          },
+          "color": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ColorSampling",
+                "description": "`color` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`color` sampling."
+          },
+          "decimals": {
+            "description": "The default decimal places for every kind.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "The default end threshold (ms before the last keyframe kept as sampled).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fade": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/FadeSampling",
+                "description": "`fade` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`fade` sampling."
+          },
+          "move": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveSampling",
+                "description": "`move` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`move` sampling."
+          },
+          "moveX": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveXSampling",
+                "description": "`moveX` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`moveX` sampling."
+          },
+          "moveY": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/MoveYSampling",
+                "description": "`moveY` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`moveY` sampling."
+          },
+          "rotate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RotateSampling",
+                "description": "`rotate` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`rotate` sampling."
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CommandSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "scale": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScaleSampling",
+                "description": "`scale` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`scale` sampling."
+          },
+          "scaleVec": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScaleVecSampling",
+                "description": "`scaleVec` sampling."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "`scaleVec` sampling."
+          },
+          "startThreshold": {
+            "description": "The default start threshold (ms from the first keyframe kept as sampled).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "The default start and end threshold (ms kept as sampled) for every kind.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The default sample step in milliseconds for every kind.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingRotateRequest": {
+        "description": "Create or configure the sampling of generated `rotate` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/RotateSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingScaleRequest": {
+        "description": "Create or configure the sampling of generated `scale` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScaleSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "SamplingScaleVecRequest": {
+        "description": "Create or configure the sampling of generated `scaleVec` commands.",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to.",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sampling": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/ScaleVecSampling",
+                "description": "A sampling value to start from; the other fields override it."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A sampling value to start from; the other fields override it."
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "ScalarResult": {
         "description": "A single scalar value.",
         "properties": {
@@ -17820,6 +19732,140 @@
         "required": [
           "value"
         ],
+        "type": "object"
+      },
+      "ScaleSampling": {
+        "description": "Sampling for generated uniform `scale` commands; tolerance in scale units\n(default `0.001`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
+      "ScaleVecSampling": {
+        "description": "Sampling for generated per-axis `scaleVec` commands; tolerance in scale\nunits (default `0.001`).",
+        "properties": {
+          "algorithm": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SamplingAlgorithm",
+                "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The reduction algorithm (inherits the sampling default, `DouglasPeucker`)."
+          },
+          "decimals": {
+            "description": "Decimal places each value is rounded to (inherits the sampling default).",
+            "format": "int32",
+            "minimum": 0,
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "endThreshold": {
+            "description": "Milliseconds before the last keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "startThreshold": {
+            "description": "Milliseconds from the first keyframe kept as sampled (not reduced).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "threshold": {
+            "description": "Milliseconds at the start of the command set kept as sampled (not\nreduced); sets both thresholds when `startThreshold`/`endThreshold`\nare unset.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timeStep": {
+            "description": "The sample step in milliseconds (inherits the sampling or generate\ntime step, default `16`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "tolerance": {
+            "description": "The largest error a reduced command may have, in this kind's units.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
         "type": "object"
       },
       "Scene": {
@@ -18562,6 +20608,18 @@
       "SceneGenerateRequest": {
         "description": "A `Generator.generateScene` request: the scene to bake.",
         "properties": {
+          "options": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/GenerateOptions",
+                "description": "The generate options (time step, sampling, filters, easing intensities,\noffsets and loops), from `Generator.createGenerateOptions`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The generate options (time step, sampling, filters, easing intensities,\noffsets and loops), from `Generator.createGenerateOptions`."
+          },
           "scene": {
             "$ref": "#/components/schemas/Scene",
             "description": "The 2D or 3D scene."
@@ -19619,6 +21677,64 @@
         ],
         "type": "object"
       },
+      "SpriteConfigureRequest": {
+        "description": "Set a sprite's (or animation's) static configuration: name, export flags and\nAfter Effects-style in/out points. Output clips the commands to the points:\ncommands crossing a point are split there and the state at the in point is\nheld, like a texture switch, so motion stays continuous.",
+        "properties": {
+          "commandSplitThreshold": {
+            "description": "The command split threshold for `.osb` export.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "exclude": {
+            "description": "Whether the sprite is excluded from output.",
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "inPoint": {
+            "description": "The in point (ms); a negative value clears it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "layer": {
+            "description": "The layer handle.",
+            "minimum": 0,
+            "type": "integer"
+          },
+          "name": {
+            "description": "The sprite's name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "outPoint": {
+            "description": "The out point (ms); a negative value clears it.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "sprite": {
+            "description": "The sprite handle.",
+            "minimum": 0,
+            "type": "integer"
+          }
+        },
+        "required": [
+          "layer",
+          "sprite"
+        ],
+        "type": "object"
+      },
       "SpriteCountResult": {
         "description": "The storyboard sprite count.",
         "properties": {
@@ -19745,6 +21861,11 @@
             "description": "Whether the sprite starts vertically flipped.",
             "type": "boolean"
           },
+          "inPoint": {
+            "description": "The effective in point (ms): the configured one, or the start of the\nsprite's command set when none is set.",
+            "format": "double",
+            "type": "number"
+          },
           "index": {
             "default": 0,
             "description": "The sprite's zero-based index within its layer.",
@@ -19774,6 +21895,11 @@
           "origin": {
             "$ref": "#/components/schemas/OsbOrigin",
             "description": "The sprite anchor origin."
+          },
+          "outPoint": {
+            "description": "The effective out point (ms): the configured one, or the end of the\nsprite's command set when none is set.",
+            "format": "double",
+            "type": "number"
           },
           "position": {
             "$ref": "#/components/schemas/Vector2",
@@ -19825,6 +21951,8 @@
           "flipV",
           "exclude",
           "commandSplitThreshold",
+          "inPoint",
+          "outPoint",
           "startTime",
           "endTime",
           "loopCount",
@@ -24355,13 +26483,13 @@
     "contact": {
       "name": "T0chi"
     },
-    "description": "The osbTK contract as exposed by the Python SDK (`osbtk-sdk` 0.13.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
+    "description": "The osbTK contract as exposed by the Python SDK (`osbtk-sdk` 0.14.0). Operations and schemas carry `x-osbtk-sdk*` extensions with the SDK's own class, method, overload and member names.",
     "license": {
       "identifier": "MIT",
       "name": "MIT"
     },
     "title": "osbTK Python SDK",
-    "version": "0.13.0"
+    "version": "0.14.0"
   },
   "openapi": "3.1.0",
   "paths": {
@@ -47872,6 +50000,45 @@
         }
       }
     },
+    "/runtime/Animation.configure": {
+      "post": {
+        "description": "Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.",
+        "operationId": "Animation.configure",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteConfigureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AnimationInfo"
+                }
+              }
+            },
+            "description": "The configured animation information"
+          }
+        },
+        "tags": [
+          "Animation"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.",
+        "x-osbtk-sdk-method": {
+          "class": "Animation",
+          "method": "configure",
+          "static": false,
+          "runtime": true
+        }
+      }
+    },
     "/runtime/Animation.endTime": {
       "post": {
         "description": "Return the effective end time of the animation sprite in milliseconds.",
@@ -50519,6 +52686,61 @@
         }
       }
     },
+    "/runtime/Generator.applyGenerate": {
+      "post": {
+        "description": "Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.",
+        "operationId": "Generator.applyGenerate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The post-process was applied"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "apply_generate",
+          "static": false,
+          "runtime": true,
+          "options": "GeneratorGenerateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/runtime/Generator.assignDifficulty": {
       "post": {
         "description": "Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.",
@@ -51018,6 +53240,1120 @@
         }
       }
     },
+    "/runtime/Generator.configureSampling": {
+      "post": {
+        "description": "Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.",
+        "operationId": "Generator.configureSampling",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "color",
+                  "decimals",
+                  "endThreshold",
+                  "fade",
+                  "move",
+                  "moveX",
+                  "moveY",
+                  "rotate",
+                  "sampling",
+                  "scale",
+                  "scaleVec",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingColor": {
+      "post": {
+        "description": "Set the generator's sampling of generated `color` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingColor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `color` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_color",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingColorOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingFade": {
+      "post": {
+        "description": "Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingFade",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingFadeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_fade",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingFadeOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingMove": {
+      "post": {
+        "description": "Set the generator's sampling of generated `move` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingMove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingMoveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `move` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_move",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingMoveOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingMoveX": {
+      "post": {
+        "description": "Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingMoveX",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingMoveXRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_move_x",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingMoveXOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingMoveY": {
+      "post": {
+        "description": "Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingMoveY",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingMoveYRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_move_y",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingMoveYOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingRotate": {
+      "post": {
+        "description": "Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingRotate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingRotateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_rotate",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingRotateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingScale": {
+      "post": {
+        "description": "Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingScale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_scale",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingScaleOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.configureSamplingScaleVec": {
+      "post": {
+        "description": "Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.",
+        "operationId": "Generator.configureSamplingScaleVec",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingScaleVecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "configure_sampling_scale_vec",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingScaleVecOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
     "/runtime/Generator.contextInfo": {
       "post": {
         "description": "Return the generator context metadata, log and tracked dependencies.",
@@ -51393,6 +54729,164 @@
         }
       }
     },
+    "/runtime/Generator.createCommandLoop": {
+      "post": {
+        "description": "Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.",
+        "operationId": "Generator.createCommandLoop",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandLoopCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandLoop"
+                }
+              }
+            },
+            "description": "The command loop"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_command_loop",
+          "static": false,
+          "runtime": true,
+          "options": "CommandLoopCreateOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "count",
+                  "fields": [
+                    "count"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "count",
+                  "fields": [
+                    "count"
+                  ]
+                },
+                {
+                  "name": "startTime",
+                  "fields": [
+                    "startTime"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "count",
+                  "fields": [
+                    "count"
+                  ]
+                },
+                {
+                  "name": "startTime",
+                  "fields": [
+                    "startTime"
+                  ]
+                },
+                {
+                  "name": "kinds",
+                  "fields": [
+                    "kinds"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createCommandOffset": {
+      "post": {
+        "description": "Create a time offset for generated commands (every command, or the listed kinds).",
+        "operationId": "Generator.createCommandOffset",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CommandOffsetCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandOffset"
+                }
+              }
+            },
+            "description": "The command offset"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create a time offset for generated commands (every command, or the listed kinds).",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_command_offset",
+          "static": false,
+          "runtime": true,
+          "options": "CommandOffsetCreateOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "offset",
+                  "fields": [
+                    "offset"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "offset",
+                  "fields": [
+                    "offset"
+                  ]
+                },
+                {
+                  "name": "kinds",
+                  "fields": [
+                    "kinds"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
     "/runtime/Generator.createControlPoint": {
       "post": {
         "description": "Create a control-point value from typed fields and return the runtime ControlPoint client.",
@@ -51467,6 +54961,247 @@
                   "time",
                   "timingChange",
                   "volume"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createEasingIntensity": {
+      "post": {
+        "description": "Create an easing intensity for generated commands (every command, or the listed kinds).",
+        "operationId": "Generator.createEasingIntensity",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EasingIntensityCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EasingIntensity"
+                }
+              }
+            },
+            "description": "The easing intensity"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an easing intensity for generated commands (every command, or the listed kinds).",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_easing_intensity",
+          "static": false,
+          "runtime": true,
+          "options": "EasingIntensityCreateOptions",
+          "overloads": [
+            {
+              "parameters": [
+                {
+                  "name": "intensity",
+                  "fields": [
+                    "intensity"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "intensity",
+                  "fields": [
+                    "intensity"
+                  ]
+                },
+                {
+                  "name": "kinds",
+                  "fields": [
+                    "kinds"
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createGenerateFilter": {
+      "post": {
+        "description": "Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.",
+        "operationId": "Generator.createGenerateFilter",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateFilterCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateFilter"
+                }
+              }
+            },
+            "description": "The generate filter"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_generate_filter",
+          "static": false,
+          "runtime": true,
+          "options": "GenerateFilterCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "names",
+                  "fields": [
+                    "names"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "names",
+                  "fields": [
+                    "names"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "ids",
+                  "kinds",
+                  "layers",
+                  "texturePaths"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createGenerateOptions": {
+      "post": {
+        "description": "Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.",
+        "operationId": "Generator.createGenerateOptions",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GenerateOptionsCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GenerateOptions"
+                }
+              }
+            },
+            "description": "The generate options"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_generate_options",
+          "static": false,
+          "runtime": true,
+          "options": "GenerateOptionsCreateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "sampling",
+                  "fields": [
+                    "sampling"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "sampling",
+                  "fields": [
+                    "sampling"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "sampling",
+                  "fields": [
+                    "sampling"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "easingIntensities",
+                  "exclude",
+                  "include",
+                  "loops",
+                  "offsets"
                 ]
               }
             }
@@ -51847,6 +55582,1120 @@
                   ]
                 }
               ]
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSampling": {
+      "post": {
+        "description": "Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.",
+        "operationId": "Generator.createSampling",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "color",
+                  "decimals",
+                  "endThreshold",
+                  "fade",
+                  "move",
+                  "moveX",
+                  "moveY",
+                  "rotate",
+                  "sampling",
+                  "scale",
+                  "scaleVec",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingColor": {
+      "post": {
+        "description": "Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingColor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingColorRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ColorSampling"
+                }
+              }
+            },
+            "description": "The `color` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_color",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingColorOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingFade": {
+      "post": {
+        "description": "Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingFade",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingFadeRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FadeSampling"
+                }
+              }
+            },
+            "description": "The `fade` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_fade",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingFadeOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingMove": {
+      "post": {
+        "description": "Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingMove",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingMoveRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoveSampling"
+                }
+              }
+            },
+            "description": "The `move` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_move",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingMoveOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingMoveX": {
+      "post": {
+        "description": "Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingMoveX",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingMoveXRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoveXSampling"
+                }
+              }
+            },
+            "description": "The `moveX` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_move_x",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingMoveXOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingMoveY": {
+      "post": {
+        "description": "Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingMoveY",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingMoveYRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MoveYSampling"
+                }
+              }
+            },
+            "description": "The `moveY` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_move_y",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingMoveYOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingRotate": {
+      "post": {
+        "description": "Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingRotate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingRotateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RotateSampling"
+                }
+              }
+            },
+            "description": "The `rotate` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_rotate",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingRotateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingScale": {
+      "post": {
+        "description": "Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingScale",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingScaleRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScaleSampling"
+                }
+              }
+            },
+            "description": "The `scale` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_scale",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingScaleOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
+            }
+          ]
+        }
+      }
+    },
+    "/runtime/Generator.createSamplingScaleVec": {
+      "post": {
+        "description": "Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "operationId": "Generator.createSamplingScaleVec",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SamplingScaleVecRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScaleVecSampling"
+                }
+              }
+            },
+            "description": "The `scaleVec` sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "create_sampling_scale_vec",
+          "static": false,
+          "runtime": true,
+          "options": "SamplingScaleVecOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "algorithm",
+                  "fields": [
+                    "algorithm"
+                  ]
+                },
+                {
+                  "name": "tolerance",
+                  "fields": [
+                    "tolerance"
+                  ]
+                },
+                {
+                  "name": "timeStep",
+                  "fields": [
+                    "timeStep"
+                  ]
+                }
+              ],
+              "options": {
+                "name": "options",
+                "type": "keyword-only arguments",
+                "fields": [
+                  "decimals",
+                  "endThreshold",
+                  "sampling",
+                  "startThreshold",
+                  "threshold"
+                ]
+              }
             }
           ]
         }
@@ -52325,8 +57174,18 @@
     },
     "/runtime/Generator.generate": {
       "post": {
-        "description": "Build and return the storyboard model authored through the generator runtime.",
+        "description": "Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.",
         "operationId": "Generator.generate",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorGenerateRequest"
+              }
+            }
+          },
+          "required": true
+        },
         "responses": {
           "200": {
             "content": {
@@ -52343,18 +57202,34 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Build and return the storyboard model authored through the generator runtime.",
+        "summary": "Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.",
         "x-osbtk-sdk-method": {
           "class": "Generator",
           "method": "generate",
           "static": false,
-          "runtime": true
+          "runtime": true,
+          "options": "GeneratorGenerateOptions",
+          "overloads": [
+            {
+              "parameters": []
+            },
+            {
+              "parameters": [
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
+                  ]
+                }
+              ]
+            }
+          ]
         }
       }
     },
     "/runtime/Generator.generateScene": {
       "post": {
-        "description": "Bake a 2D or 3D scene into a storyboard model.",
+        "description": "Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.",
         "operationId": "Generator.generateScene",
         "requestBody": {
           "content": {
@@ -52382,7 +57257,7 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Bake a 2D or 3D scene into a storyboard model.",
+        "summary": "Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.",
         "x-osbtk-sdk-method": {
           "class": "Generator",
           "method": "generate_scene",
@@ -52396,6 +57271,22 @@
                   "name": "scene",
                   "fields": [
                     "scene"
+                  ]
+                }
+              ]
+            },
+            {
+              "parameters": [
+                {
+                  "name": "scene",
+                  "fields": [
+                    "scene"
+                  ]
+                },
+                {
+                  "name": "options",
+                  "fields": [
+                    "options"
                   ]
                 }
               ]
@@ -54277,6 +59168,35 @@
         "x-osbtk-sdk-method": {
           "class": "Generator",
           "method": "rollback_transaction",
+          "static": false,
+          "runtime": true
+        }
+      }
+    },
+    "/runtime/Generator.sampling": {
+      "post": {
+        "description": "Return the generator's configured command sampling.",
+        "operationId": "Generator.sampling",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CommandSampling"
+                }
+              }
+            },
+            "description": "The configured command sampling"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Return the generator's configured command sampling.",
+        "x-osbtk-sdk-method": {
+          "class": "Generator",
+          "method": "sampling",
           "static": false,
           "runtime": true
         }
@@ -56885,6 +61805,45 @@
               ]
             }
           ]
+        }
+      }
+    },
+    "/runtime/Layer.configure": {
+      "post": {
+        "description": "Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).",
+        "operationId": "Layer.configure",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LayerConfigureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The layer configuration was updated"
+          }
+        },
+        "tags": [
+          "Layer"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).",
+        "x-osbtk-sdk-method": {
+          "class": "Layer",
+          "method": "configure",
+          "static": false,
+          "runtime": true
         }
       }
     },
@@ -75460,6 +80419,45 @@
         }
       }
     },
+    "/runtime/Sample.configure": {
+      "post": {
+        "description": "Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.",
+        "operationId": "Sample.configure",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SampleConfigureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SampleInfo"
+                }
+              }
+            },
+            "description": "The configured sample information"
+          }
+        },
+        "tags": [
+          "Sample"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.",
+        "x-osbtk-sdk-method": {
+          "class": "Sample",
+          "method": "configure",
+          "static": false,
+          "runtime": true
+        }
+      }
+    },
     "/runtime/Sample.create": {
       "post": {
         "description": "Create a sound sample on a target layer and return its handle.",
@@ -78426,6 +83424,45 @@
         "x-osbtk-sdk-method": {
           "class": "Sprite",
           "method": "commands",
+          "static": false,
+          "runtime": true
+        }
+      }
+    },
+    "/runtime/Sprite.configure": {
+      "post": {
+        "description": "Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.",
+        "operationId": "Sprite.configure",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SpriteConfigureRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SpriteInfo"
+                }
+              }
+            },
+            "description": "The configured sprite information"
+          }
+        },
+        "tags": [
+          "Sprite"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.",
+        "x-osbtk-sdk-method": {
+          "class": "Sprite",
+          "method": "configure",
           "static": false,
           "runtime": true
         }
@@ -83753,9 +88790,9 @@
     "id": "python",
     "language": "Python",
     "package": "osbtk-sdk",
-    "version": "0.13.0",
+    "version": "0.14.0",
     "manifest": "packages/python/pyproject.toml",
-    "contractVersion": "0.13.0",
+    "contractVersion": "0.14.0",
     "source": "packages/openapi/osbtk.openapi.json",
     "methodCasing": "snake",
     "parameterCasing": "camel",

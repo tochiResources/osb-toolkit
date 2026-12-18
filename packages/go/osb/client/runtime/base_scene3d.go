@@ -97,6 +97,9 @@ func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Scene3dCo
 	if options.Exclude != nil {
 		body.SetExclude(*options.Exclude)
 	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
@@ -108,6 +111,9 @@ func (c *scene3dBase) Configure(ctx context.Context, options osbClient.Scene3dCo
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
 	}
 	if c.value != nil {
 		body.SetScene(runtimeBindingValue[osb.Scene3d](c.value))

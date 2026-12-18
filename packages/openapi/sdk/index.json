@@ -5,49 +5,49 @@
       "id": "typescript",
       "language": "TypeScript",
       "package": "@tochii/osb-sdk-js",
-      "version": "0.13.0",
+      "version": "0.13.1",
       "file": "osbtk.typescript.openapi.json"
     },
     {
       "id": "csharp",
       "language": "C#",
       "package": "tochiRes.osbTK",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "file": "osbtk.csharp.openapi.json"
     },
     {
       "id": "java",
       "language": "Java",
       "package": "moe.tochi:osbtk-sdk",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "file": "osbtk.java.openapi.json"
     },
     {
       "id": "python",
       "language": "Python",
       "package": "osbtk-sdk",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "file": "osbtk.python.openapi.json"
     },
     {
       "id": "go",
       "language": "Go",
       "package": "github.com/tochiResources/osb-toolkit/packages/go",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "file": "osbtk.go.openapi.json"
     },
     {
       "id": "rust",
       "language": "Rust",
       "package": "osb-sdk",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "file": "osbtk.rust.openapi.json"
     },
     {
       "id": "cpp",
       "language": "C++",
       "package": "osbtk",
-      "version": "0.13.0",
+      "version": "0.14.0",
       "file": "osbtk.cpp.openapi.json"
     }
   ]

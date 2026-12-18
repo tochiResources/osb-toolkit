@@ -228,6 +228,263 @@ inline std::string json(const Storyboard& value) {
     return body;
 }
 
+inline std::string json(const EasingIntensity& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("intensity", sdk::detail::number(value.intensity));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const GenerateFilter& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.ids) add("ids", json(*value.ids));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    if (value.layers) add("layers", json(*value.layers));
+    if (value.names) add("names", json(*value.names));
+    if (value.texture_paths) add("texturePaths", json(*value.texture_paths));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const CommandLoop& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("count", std::to_string(value.count));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const CommandOffset& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.kinds) add("kinds", json(*value.kinds));
+    add("offset", sdk::detail::number(value.offset));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ColorSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const FadeSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MoveSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MoveXSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MoveYSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const RotateSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ScaleSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ScaleVecSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const CommandSampling& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.color) add("color", json(*value.color));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.fade) add("fade", json(*value.fade));
+    if (value.move) add("move", json(*value.move));
+    if (value.move_x) add("moveX", json(*value.move_x));
+    if (value.move_y) add("moveY", json(*value.move_y));
+    if (value.rotate) add("rotate", json(*value.rotate));
+    if (value.scale) add("scale", json(*value.scale));
+    if (value.scale_vec) add("scaleVec", json(*value.scale_vec));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const GenerateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing_intensities) add("easingIntensities", json(*value.easing_intensities));
+    if (value.exclude) add("exclude", json(*value.exclude));
+    if (value.include) add("include", json(*value.include));
+    if (value.loops) add("loops", json(*value.loops));
+    if (value.offsets) add("offsets", json(*value.offsets));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const MeshFace& value) {
     std::string body = "{";
     bool first = true;
@@ -380,7 +637,7 @@ inline std::string json(const Node2dModel& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.children) add("children", json(*value.children));
-    if (value.id) add("id", std::to_string(*value.id));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
@@ -388,6 +645,7 @@ inline std::string json(const Node2dModel& value) {
     if (value.line) add("line", json(*value.line));
     if (value.mesh) add("mesh", json(*value.mesh));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.sprite) add("sprite", json(*value.sprite));
     if (value.timeline) add("timeline", json(*value.timeline));
     if (value.transform) add("transform", json(*value.transform));
@@ -445,7 +703,7 @@ inline std::string json(const Node3dModel& value) {
     if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
     if (value.frames) add("frames", json(*value.frames));
     if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
-    if (value.id) add("id", std::to_string(*value.id));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
@@ -460,6 +718,7 @@ inline std::string json(const Node3dModel& value) {
     if (value.orientation) add("orientation", json(*value.orientation));
     if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.points) add("points", json(*value.points));
     if (value.position) add("position", json(*value.position));
@@ -527,7 +786,7 @@ inline std::string json(const Object2dModel& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.children) add("children", json(*value.children));
-    if (value.id) add("id", std::to_string(*value.id));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
@@ -535,6 +794,7 @@ inline std::string json(const Object2dModel& value) {
     if (value.line) add("line", json(*value.line));
     if (value.mesh) add("mesh", json(*value.mesh));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.sprite) add("sprite", json(*value.sprite));
     if (value.timeline) add("timeline", json(*value.timeline));
     if (value.transform) add("transform", json(*value.transform));
@@ -569,7 +829,7 @@ inline std::string json(const Object3dModel& value) {
     if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
     if (value.frames) add("frames", json(*value.frames));
     if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
-    if (value.id) add("id", std::to_string(*value.id));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
@@ -584,6 +844,7 @@ inline std::string json(const Object3dModel& value) {
     if (value.orientation) add("orientation", json(*value.orientation));
     if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.points) add("points", json(*value.points));
     if (value.position) add("position", json(*value.position));

@@ -17,6 +17,32 @@ func newAnimationBase(api *osb.AnimationService, session *osb.ClientSession, own
 	return &animationBase{spriteBase: newSpriteBase(session.API.SpriteAPI, session, owns, layer, sprite), api: api}
 }
 
+// Configure: Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.
+//
+// ctx: The request context.
+// options: Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
+//
+// returns: The configured animation information
+func (c *animationBase) Configure(ctx context.Context, options osbClient.SpriteConfigureOptions) (*osb.AnimationInfo, *http.Response, error) {
+	body := osb.NewSpriteConfigureRequest(c.layer, c.sprite)
+	if options.CommandSplitThreshold != nil {
+		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
+	}
+	if options.Exclude != nil {
+		body.SetExclude(*options.Exclude)
+	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
+	}
+	return c.api.Configure(ctx).SpriteConfigureRequest(*body).Execute()
+}
+
 // EndTime: Return the effective end time of the animation sprite in milliseconds.
 //
 // ctx: The request context.

@@ -64,7 +64,7 @@ public abstract class Scene3d : StoryboardObjectScene3d
     /// </summary>
     /// <param name="options">Set a 3D scene's static configuration and return its information.</param>
     /// <returns>Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.</returns>
-    public Model.Scene3dInfo Configure(Scene3dConfigureOptions options) => (new Scene3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Scene3dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, scene: BindModel<Model.Scene3d>(this.RawValue)));
+    public Model.Scene3dInfo Configure(Scene3dConfigureOptions options) => (new Scene3dAPI(ClientSessions.Transport(ClientConfiguration), ClientSessions.Transport(ClientConfiguration), ClientConfiguration)).Configure(new Model.Scene3dConfigureRequest(commandSplitThreshold: options.CommandSplitThreshold, dofDisabled: options.DofDisabled, dofLevel: options.DofLevel, exclude: options.Exclude, inPoint: options.InPoint, layer: options.Layer, lodDisabled: options.LodDisabled, lodLevel: options.LodLevel, name: options.Name, outPoint: options.OutPoint, scene: BindModel<Model.Scene3d>(this.RawValue)));
 
     /// <summary>
     /// Create a 2D camera value for the 3d scene.

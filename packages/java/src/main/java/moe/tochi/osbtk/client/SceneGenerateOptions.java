@@ -1,5 +1,6 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.GenerateOptions;
 import moe.tochi.osbtk.model.Scene;
 import java.util.List;
 import java.util.Map;
@@ -9,11 +10,17 @@ import java.util.Map;
  */
 public final class SceneGenerateOptions {
     /**
+     * The generate options (time step, sampling, filters, easing intensities,
+     * offsets and loops), from `Generator.createGenerateOptions`.
+     */
+    public final GenerateOptions options;
+    /**
      * The 2D or 3D scene.
      */
     public final Scene scene;
 
     private SceneGenerateOptions(Builder builder) {
+        this.options = builder.options;
         this.scene = builder.scene;
     }
 
@@ -22,6 +29,16 @@ public final class SceneGenerateOptions {
      */
     public SceneGenerateOptions(Scene scene) {
         java.util.Objects.requireNonNull(scene, "scene");
+        this.options = null;
+        this.scene = scene;
+    }
+
+    /**
+     * Creates options for `SceneGenerateOptions` with positional values.
+     */
+    public SceneGenerateOptions(Scene scene, GenerateOptions options) {
+        java.util.Objects.requireNonNull(scene, "scene");
+        this.options = options;
         this.scene = scene;
     }
 
@@ -38,7 +55,17 @@ public final class SceneGenerateOptions {
      * Builder for {@link SceneGenerateOptions}.
      */
     public static final class Builder {
+        private GenerateOptions options;
         private Scene scene;
+
+        /**
+         * The generate options (time step, sampling, filters, easing intensities,
+         * offsets and loops), from `Generator.createGenerateOptions`.
+         */
+        public Builder options(GenerateOptions value) {
+            this.options = value;
+            return this;
+        }
 
         /**
          * The 2D or 3D scene.

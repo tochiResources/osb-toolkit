@@ -103,6 +103,7 @@ public abstract class Mesh2d extends Sprite2d implements AutoCloseable {
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
             .faces(options.faces)
+            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
@@ -110,6 +111,7 @@ public abstract class Mesh2d extends Sprite2d implements AutoCloseable {
             .name(options.name)
             ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
             .origin(options.origin)
+            .outPoint(options.outPoint)
             .points(options.points)
             .texturePath(options.texturePath)
             .vertices(options.vertices));

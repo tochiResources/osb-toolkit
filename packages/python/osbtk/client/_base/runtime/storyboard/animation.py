@@ -9,10 +9,11 @@ from osbtk.models.storyboard.animation_info import AnimationInfo
 from osbtk.models.storyboard.animation_state import AnimationState
 from osbtk.models.api.media.frame_index_result import FrameIndexResult
 from osbtk.models.api.storyboard.handle_request import HandleRequest
+from osbtk.models.api.storyboard.sprite_configure_request import SpriteConfigureRequest
 from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import SpriteTimeOptions, to_kwargs
+from osbtk.client.options import SpriteConfigureOptions, SpriteTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -55,6 +56,14 @@ class Animation(Sprite):
     @abstractmethod
     def _client_kind(self) -> str:
         """The concrete superset client kind."""
+
+    def configure(self, options: SpriteConfigureOptions) -> AnimationInfo:
+        """Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.
+
+        Returns:
+            The configured animation information
+        """
+        return self._animation_api.configure(SpriteConfigureRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def end_time(self) -> float:
         """Return the effective end time of the animation sprite in milliseconds.

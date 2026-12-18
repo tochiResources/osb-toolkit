@@ -19,11 +19,13 @@ inline std::string request_json(const Animation2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
     body += "}";
     return body;
@@ -41,11 +43,13 @@ inline std::string request_json(const Animation3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
     if (value.sort_index) add("sortIndex", sdk::detail::number(*value.sort_index));
@@ -101,6 +105,35 @@ inline std::string request_json(const BeatmapNameOptions& value) {
     return body;
 }
 
+inline std::string request_json(const CommandLoopCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("count", std::to_string(value.count));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CommandOffsetCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.kinds) add("kinds", json(*value.kinds));
+    add("offset", sdk::detail::number(value.offset));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const CommandOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -139,6 +172,56 @@ inline std::string request_json(const ControlPointCreateOptions& value) {
     if (value.time) add("time", sdk::detail::number(*value.time));
     if (value.timing_change) add("timingChange", (*value.timing_change ? "true" : "false"));
     if (value.volume) add("volume", sdk::detail::number(*value.volume));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EasingIntensityCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("intensity", sdk::detail::number(value.intensity));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GenerateFilterCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.ids) add("ids", json(*value.ids));
+    if (value.kinds) add("kinds", json(*value.kinds));
+    if (value.layers) add("layers", json(*value.layers));
+    if (value.names) add("names", json(*value.names));
+    if (value.texture_paths) add("texturePaths", json(*value.texture_paths));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GenerateOptionsCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing_intensities) add("easingIntensities", json(*value.easing_intensities));
+    if (value.exclude) add("exclude", json(*value.exclude));
+    if (value.include) add("include", json(*value.include));
+    if (value.loops) add("loops", json(*value.loops));
+    if (value.offsets) add("offsets", json(*value.offsets));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
     body += "}";
     return body;
 }
@@ -221,6 +304,19 @@ inline std::string request_json(const GeneratorContextOptions& value) {
     if (value.random_seed) add("randomSeed", std::to_string(*value.random_seed));
     if (value.storyboard_folder) add("storyboardFolder", sdk::detail::quote(*value.storyboard_folder));
     if (value.width) add("width", sdk::detail::number(*value.width));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorGenerateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.options) add("options", json(*value.options));
     body += "}";
     return body;
 }
@@ -617,6 +713,21 @@ inline std::string request_json(const Layer3dTriangleCreateOptions& value) {
     return body;
 }
 
+inline std::string request_json(const LayerConfigureOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
+    if (value.reverse_depth) add("reverseDepth", (*value.reverse_depth ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const LayerHandleOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -677,11 +788,13 @@ inline std::string request_json(const Line2dConfigureOptions& value) {
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.end) add("end", json(*value.end));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.start) add("start", json(*value.start));
     if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
     if (value.thickness) add("thickness", json(*value.thickness));
@@ -710,12 +823,14 @@ inline std::string request_json(const Line3dConfigureOptions& value) {
     if (value.end) add("end", json(*value.end));
     if (value.end_thickness) add("endThickness", json(*value.end_thickness));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
     if (value.sort_index) add("sortIndex", sdk::detail::number(*value.sort_index));
@@ -742,12 +857,14 @@ inline std::string request_json(const Mesh2dConfigureOptions& value) {
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.faces) add("faces", json(*value.faces));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.materials) add("materials", *value.materials);
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.points) add("points", json(*value.points));
     if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
     if (value.vertices) add("vertices", json(*value.vertices));
@@ -783,12 +900,14 @@ inline std::string request_json(const Mesh3dConfigureOptions& value) {
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
     if (value.faces) add("faces", json(*value.faces));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.materials) add("materials", *value.materials);
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.points) add("points", json(*value.points));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
@@ -877,11 +996,13 @@ inline std::string request_json(const Node2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }
@@ -1076,11 +1197,13 @@ inline std::string request_json(const Node3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
     if (value.sort_index) add("sortIndex", sdk::detail::number(*value.sort_index));
@@ -1288,10 +1411,12 @@ inline std::string request_json(const Object2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }
@@ -1477,10 +1602,12 @@ inline std::string request_json(const Object3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }
@@ -1635,6 +1762,21 @@ inline std::string request_json(const RandomSeedOptions& value) {
     return body;
 }
 
+inline std::string request_json(const SampleConfigureOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const SampleExcludeOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1661,6 +1803,193 @@ inline std::string request_json(const SampleWriteOsbOptions& value) {
     return body;
 }
 
+inline std::string request_json(const SamplingColorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingFadeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingMoveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingMoveXOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingMoveYOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.color) add("color", json(*value.color));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.fade) add("fade", json(*value.fade));
+    if (value.move) add("move", json(*value.move));
+    if (value.move_x) add("moveX", json(*value.move_x));
+    if (value.move_y) add("moveY", json(*value.move_y));
+    if (value.rotate) add("rotate", json(*value.rotate));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.scale) add("scale", json(*value.scale));
+    if (value.scale_vec) add("scaleVec", json(*value.scale_vec));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingRotateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingScaleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SamplingScaleVecOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.algorithm) add("algorithm", sdk::detail::quote(*value.algorithm));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.end_threshold) add("endThreshold", sdk::detail::number(*value.end_threshold));
+    if (value.sampling) add("sampling", json(*value.sampling));
+    if (value.start_threshold) add("startThreshold", sdk::detail::number(*value.start_threshold));
+    if (value.threshold) add("threshold", sdk::detail::number(*value.threshold));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const SceneCreateOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1683,6 +2012,7 @@ inline std::string request_json(const SceneGenerateOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.options) add("options", json(*value.options));
     add("scene", json(value.scene));
     body += "}";
     return body;
@@ -1700,11 +2030,13 @@ inline std::string request_json(const Sprite2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
     body += "}";
     return body;
@@ -1722,11 +2054,13 @@ inline std::string request_json(const Sprite3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
     if (value.sort_index) add("sortIndex", sdk::detail::number(*value.sort_index));
@@ -1779,6 +2113,23 @@ inline std::string request_json(const SpriteClearOptions& value) {
     if (value.clean_cut) add("cleanCut", (*value.clean_cut ? "true" : "false"));
     if (value.from_time) add("fromTime", sdk::detail::number(*value.from_time));
     if (value.to_time) add("toTime", sdk::detail::number(*value.to_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteConfigureOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.command_split_threshold) add("commandSplitThreshold", sdk::detail::number(*value.command_split_threshold));
+    if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     body += "}";
     return body;
 }
@@ -1890,11 +2241,13 @@ inline std::string request_json(const Triangle2dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.points) add("points", json(*value.points));
     if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
     body += "}";
@@ -1914,11 +2267,13 @@ inline std::string request_json(const Triangle3dConfigureOptions& value) {
     if (value.dof_disabled) add("dofDisabled", (*value.dof_disabled ? "true" : "false"));
     if (value.dof_level) add("dofLevel", std::to_string(*value.dof_level));
     if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.in_point) add("inPoint", sdk::detail::number(*value.in_point));
     if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
     if (value.lod_disabled) add("lodDisabled", (*value.lod_disabled ? "true" : "false"));
     if (value.lod_level) add("lodLevel", std::to_string(*value.lod_level));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.out_point) add("outPoint", sdk::detail::number(*value.out_point));
     if (value.pivot) add("pivot", json(*value.pivot));
     if (value.points) add("points", json(*value.points));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));

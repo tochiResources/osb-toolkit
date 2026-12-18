@@ -178,6 +178,28 @@ public abstract class Generator : IDisposable
     }
 
     /// <summary>
+    /// Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+    /// </summary>
+    public void ApplyGenerate() =>
+        this.ApplyGenerate(new GeneratorGenerateOptions {  });
+
+    /// <summary>
+    /// Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+    /// </summary>
+    /// <param name="options">The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.</param>
+    public void ApplyGenerate(Model.GenerateOptions options) =>
+        this.ApplyGenerate(new GeneratorGenerateOptions { Options = options });
+
+    /// <summary>
+    /// Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+    /// </summary>
+    /// <param name="options">`Generator.generate`: options for the built storyboard.</param>
+    public void ApplyGenerate(GeneratorGenerateOptions options)
+    {
+        api.ApplyGenerate(new Model.GeneratorGenerateRequest(options: options.Options));
+    }
+
+    /// <summary>
     /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
     /// </summary>
     /// <param name="beatmap">The `.osu` beatmap difficulty to assign.</param>
@@ -334,6 +356,507 @@ public abstract class Generator : IDisposable
     public Model.GeneratorContextInfo ConfigureContext(GeneratorContextOptions options) => api.ConfigureContext(new Model.GeneratorContextRequest(baseName: options.BaseName, filesystem: options.Filesystem, height: options.Height, mapsetPath: options.MapsetPath, multithreaded: options.Multithreaded, name: options.Name, projectPath: options.ProjectPath, randomSeed: options.RandomSeed, storyboardFolder: options.StoryboardFolder, width: options.Width));
 
     /// <summary>
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSampling() =>
+        this.ConfigureSampling(new SamplingOptions {  });
+
+    /// <summary>
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    /// </summary>
+    /// <param name="algorithm">The default reduction algorithm for every kind.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSampling(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSampling(new SamplingOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    /// </summary>
+    /// <param name="algorithm">The default reduction algorithm for every kind.</param>
+    /// <param name="timeStep">The default sample step in milliseconds for every kind.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSampling(Model.SamplingAlgorithm? algorithm, double? timeStep) =>
+        this.ConfigureSampling(new SamplingOptions { Algorithm = algorithm, TimeStep = timeStep });
+
+    /// <summary>
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    /// </summary>
+    /// <param name="algorithm">The default reduction algorithm for every kind.</param>
+    /// <param name="timeStep">The default sample step in milliseconds for every kind.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSampling(Model.SamplingAlgorithm? algorithm, double? timeStep, SamplingOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.TimeStep = timeStep;
+        return this.ConfigureSampling(options);
+    }
+
+    /// <summary>
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of every generated command kind.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSampling(SamplingOptions options) => api.ConfigureSampling(new Model.SamplingRequest(algorithm: options.Algorithm, color: options.Color, decimals: options.Decimals, endThreshold: options.EndThreshold, fade: options.Fade, move: options.Move, moveX: options.MoveX, moveY: options.MoveY, rotate: options.Rotate, sampling: options.Sampling, scale: options.Scale, scaleVec: options.ScaleVec, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingColor() =>
+        this.ConfigureSamplingColor(new SamplingColorOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingColor(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingColor(new SamplingColorOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingColor(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingColor(new SamplingColorOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingColor(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingColor(new SamplingColorOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingColor(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingColorOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingColor(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `color` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingColor(SamplingColorOptions options) => api.ConfigureSamplingColor(new Model.SamplingColorRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingFade() =>
+        this.ConfigureSamplingFade(new SamplingFadeOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingFade(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingFade(new SamplingFadeOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingFade(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingFade(new SamplingFadeOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingFade(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingFade(new SamplingFadeOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingFade(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingFadeOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingFade(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `fade` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingFade(SamplingFadeOptions options) => api.ConfigureSamplingFade(new Model.SamplingFadeRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMove() =>
+        this.ConfigureSamplingMove(new SamplingMoveOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMove(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingMove(new SamplingMoveOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMove(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingMove(new SamplingMoveOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMove(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingMove(new SamplingMoveOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMove(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingMoveOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingMove(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `move` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMove(SamplingMoveOptions options) => api.ConfigureSamplingMove(new Model.SamplingMoveRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveX() =>
+        this.ConfigureSamplingMoveX(new SamplingMoveXOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveX(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingMoveX(new SamplingMoveXOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveX(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingMoveX(new SamplingMoveXOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveX(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingMoveX(new SamplingMoveXOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveX(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingMoveXOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingMoveX(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `moveX` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveX(SamplingMoveXOptions options) => api.ConfigureSamplingMoveX(new Model.SamplingMoveXRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveY() =>
+        this.ConfigureSamplingMoveY(new SamplingMoveYOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveY(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingMoveY(new SamplingMoveYOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveY(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingMoveY(new SamplingMoveYOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveY(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingMoveY(new SamplingMoveYOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveY(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingMoveYOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingMoveY(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `moveY` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingMoveY(SamplingMoveYOptions options) => api.ConfigureSamplingMoveY(new Model.SamplingMoveYRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingRotate() =>
+        this.ConfigureSamplingRotate(new SamplingRotateOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingRotate(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingRotate(new SamplingRotateOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingRotate(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingRotate(new SamplingRotateOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingRotate(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingRotate(new SamplingRotateOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingRotate(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingRotateOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingRotate(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `rotate` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingRotate(SamplingRotateOptions options) => api.ConfigureSamplingRotate(new Model.SamplingRotateRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScale() =>
+        this.ConfigureSamplingScale(new SamplingScaleOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScale(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingScale(new SamplingScaleOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScale(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingScale(new SamplingScaleOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScale(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingScale(new SamplingScaleOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScale(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingScaleOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingScale(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `scale` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScale(SamplingScaleOptions options) => api.ConfigureSamplingScale(new Model.SamplingScaleRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScaleVec() =>
+        this.ConfigureSamplingScaleVec(new SamplingScaleVecOptions {  });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScaleVec(Model.SamplingAlgorithm? algorithm) =>
+        this.ConfigureSamplingScaleVec(new SamplingScaleVecOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScaleVec(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.ConfigureSamplingScaleVec(new SamplingScaleVecOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScaleVec(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.ConfigureSamplingScaleVec(new SamplingScaleVecOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScaleVec(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingScaleVecOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.ConfigureSamplingScaleVec(options);
+    }
+
+    /// <summary>
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `scaleVec` commands.</param>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling ConfigureSamplingScaleVec(SamplingScaleVecOptions options) => api.ConfigureSamplingScaleVec(new Model.SamplingScaleVecRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
     /// Return the generator context metadata, log and tracked dependencies.
     /// </summary>
     /// <returns>The generator context metadata</returns>
@@ -473,6 +996,64 @@ public abstract class Generator : IDisposable
     public Camera3dRuntime CreateCamera3d(GeneratorCamera3dCreateOptions options) => (Camera3dRuntime)CreateValueClient("Camera3d", api.CreateCamera3d(new Model.GeneratorCamera3dCreateRequest(index: options.Index, kind: options.Kind, name: options.Name)));
 
     /// <summary>
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    /// </summary>
+    /// <param name="count">How many times the loop repeats.</param>
+    /// <returns>The command loop</returns>
+    public Model.CommandLoop CreateCommandLoop(int count) =>
+        this.CreateCommandLoop(new CommandLoopCreateOptions { Count = count });
+
+    /// <summary>
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    /// </summary>
+    /// <param name="count">How many times the loop repeats.</param>
+    /// <param name="startTime">The loop start time in milliseconds (default: the first wrapped command).</param>
+    /// <returns>The command loop</returns>
+    public Model.CommandLoop CreateCommandLoop(int count, double? startTime) =>
+        this.CreateCommandLoop(new CommandLoopCreateOptions { Count = count, StartTime = startTime });
+
+    /// <summary>
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    /// </summary>
+    /// <param name="count">How many times the loop repeats.</param>
+    /// <param name="startTime">The loop start time in milliseconds (default: the first wrapped command).</param>
+    /// <param name="kinds">The command kinds to wrap (default: every top-level command).</param>
+    /// <returns>The command loop</returns>
+    public Model.CommandLoop CreateCommandLoop(int count, double? startTime, List<Model.StoryboardCommandKind> kinds) =>
+        this.CreateCommandLoop(new CommandLoopCreateOptions { Count = count, StartTime = startTime, Kinds = kinds });
+
+    /// <summary>
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    /// </summary>
+    /// <param name="options">`Generator.createCommandLoop`: build a command loop.</param>
+    /// <returns>The command loop</returns>
+    public Model.CommandLoop CreateCommandLoop(CommandLoopCreateOptions options) => api.CreateCommandLoop(new Model.CommandLoopCreateRequest(count: options.Count, kinds: options.Kinds, startTime: options.StartTime));
+
+    /// <summary>
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    /// </summary>
+    /// <param name="offset">The offset in milliseconds.</param>
+    /// <returns>The command offset</returns>
+    public Model.CommandOffset CreateCommandOffset(double offset) =>
+        this.CreateCommandOffset(new CommandOffsetCreateOptions { Offset = offset });
+
+    /// <summary>
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    /// </summary>
+    /// <param name="offset">The offset in milliseconds.</param>
+    /// <param name="kinds">The command kinds to shift (default: every command).</param>
+    /// <returns>The command offset</returns>
+    public Model.CommandOffset CreateCommandOffset(double offset, List<Model.StoryboardCommandKind> kinds) =>
+        this.CreateCommandOffset(new CommandOffsetCreateOptions { Offset = offset, Kinds = kinds });
+
+    /// <summary>
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    /// </summary>
+    /// <param name="options">`Generator.createCommandOffset`: build a command time offset.</param>
+    /// <returns>The command offset</returns>
+    public Model.CommandOffset CreateCommandOffset(CommandOffsetCreateOptions options) => api.CreateCommandOffset(new Model.CommandOffsetCreateRequest(kinds: options.Kinds, offset: options.Offset));
+
+    /// <summary>
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
     /// </summary>
     /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
@@ -505,6 +1086,109 @@ public abstract class Generator : IDisposable
     /// <param name="options">A `ControlPoint` create request.</param>
     /// <returns>Create a control-point value from typed fields and return the runtime ControlPoint client.</returns>
     public ControlPointRuntime CreateControlPoint(ControlPointCreateOptions options) => (ControlPointRuntime)CreateValueClient("ControlPoint", api.CreateControlPoint(new Model.ControlPointCreateRequest(beatDuration: options.BeatDuration, beatPerMeasure: options.BeatPerMeasure, customSampleSet: options.CustomSampleSet, effectFlags: options.EffectFlags, isKiai: options.IsKiai, omitFirstBarLine: options.OmitFirstBarLine, sampleSet: options.SampleSet, speedMultiplier: options.SpeedMultiplier, time: options.Time, timingChange: options.TimingChange, volume: options.Volume)));
+
+    /// <summary>
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    /// </summary>
+    /// <param name="intensity">The easing intensity.</param>
+    /// <returns>The easing intensity</returns>
+    public Model.EasingIntensity CreateEasingIntensity(double intensity) =>
+        this.CreateEasingIntensity(new EasingIntensityCreateOptions { Intensity = intensity });
+
+    /// <summary>
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    /// </summary>
+    /// <param name="intensity">The easing intensity.</param>
+    /// <param name="kinds">The command kinds to re-ease (default: every command).</param>
+    /// <returns>The easing intensity</returns>
+    public Model.EasingIntensity CreateEasingIntensity(double intensity, List<Model.StoryboardCommandKind> kinds) =>
+        this.CreateEasingIntensity(new EasingIntensityCreateOptions { Intensity = intensity, Kinds = kinds });
+
+    /// <summary>
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    /// </summary>
+    /// <param name="options">`Generator.createEasingIntensity`: build an easing intensity.</param>
+    /// <returns>The easing intensity</returns>
+    public Model.EasingIntensity CreateEasingIntensity(EasingIntensityCreateOptions options) => api.CreateEasingIntensity(new Model.EasingIntensityCreateRequest(intensity: options.Intensity, kinds: options.Kinds));
+
+    /// <summary>
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    /// </summary>
+    /// <returns>The generate filter</returns>
+    public Model.GenerateFilter CreateGenerateFilter() =>
+        this.CreateGenerateFilter(new GenerateFilterCreateOptions {  });
+
+    /// <summary>
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    /// </summary>
+    /// <param name="names">Sprite or object names.</param>
+    /// <returns>The generate filter</returns>
+    public Model.GenerateFilter CreateGenerateFilter(List<string> names) =>
+        this.CreateGenerateFilter(new GenerateFilterCreateOptions { Names = names });
+
+    /// <summary>
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    /// </summary>
+    /// <param name="names">Sprite or object names.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The generate filter</returns>
+    public Model.GenerateFilter CreateGenerateFilter(List<string> names, GenerateFilterCreateOptions options)
+    {
+        options.Names = names;
+        return this.CreateGenerateFilter(options);
+    }
+
+    /// <summary>
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    /// </summary>
+    /// <param name="options">`Generator.createGenerateFilter`: build an include or exclude filter.</param>
+    /// <returns>The generate filter</returns>
+    public Model.GenerateFilter CreateGenerateFilter(GenerateFilterCreateOptions options) => api.CreateGenerateFilter(new Model.GenerateFilterCreateRequest(ids: options.Ids, kinds: options.Kinds, layers: options.Layers, names: options.Names, texturePaths: options.TexturePaths));
+
+    /// <summary>
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    /// </summary>
+    /// <returns>The generate options</returns>
+    public Model.GenerateOptions CreateGenerateOptions() =>
+        this.CreateGenerateOptions(new GenerateOptionsCreateOptions {  });
+
+    /// <summary>
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    /// </summary>
+    /// <param name="sampling">The command sampling, from `Generator.createSampling`.</param>
+    /// <returns>The generate options</returns>
+    public Model.GenerateOptions CreateGenerateOptions(Model.CommandSampling sampling) =>
+        this.CreateGenerateOptions(new GenerateOptionsCreateOptions { Sampling = sampling });
+
+    /// <summary>
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    /// </summary>
+    /// <param name="sampling">The command sampling, from `Generator.createSampling`.</param>
+    /// <param name="timeStep">The sample step in milliseconds for baked objects.</param>
+    /// <returns>The generate options</returns>
+    public Model.GenerateOptions CreateGenerateOptions(Model.CommandSampling sampling, double? timeStep) =>
+        this.CreateGenerateOptions(new GenerateOptionsCreateOptions { Sampling = sampling, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    /// </summary>
+    /// <param name="sampling">The command sampling, from `Generator.createSampling`.</param>
+    /// <param name="timeStep">The sample step in milliseconds for baked objects.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The generate options</returns>
+    public Model.GenerateOptions CreateGenerateOptions(Model.CommandSampling sampling, double? timeStep, GenerateOptionsCreateOptions options)
+    {
+        options.Sampling = sampling;
+        options.TimeStep = timeStep;
+        return this.CreateGenerateOptions(options);
+    }
+
+    /// <summary>
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    /// </summary>
+    /// <param name="options">`Generator.createGenerateOptions`: build generate options.</param>
+    /// <returns>The generate options</returns>
+    public Model.GenerateOptions CreateGenerateOptions(GenerateOptionsCreateOptions options) => api.CreateGenerateOptions(new Model.GenerateOptionsCreateRequest(easingIntensities: options.EasingIntensities, exclude: options.Exclude, include: options.Include, loops: options.Loops, offsets: options.Offsets, sampling: options.Sampling, timeStep: options.TimeStep));
 
     /// <summary>
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -686,6 +1370,507 @@ public abstract class Generator : IDisposable
     /// <param name="options">A `Node3d.create` request: an empty group node.</param>
     /// <returns>Create an empty 3D object value.</returns>
     public Object3dRuntime CreateObject3d(Node3dCreateOptions options) => (Object3dRuntime)CreateValueClient("Object3d", api.CreateObject3d(new Model.Node3dCreateRequest(layer: options.Layer, layerHandle: null, name: options.Name)));
+
+    /// <summary>
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    /// </summary>
+    /// <returns>The command sampling</returns>
+    public Model.CommandSampling CreateSampling() =>
+        this.CreateSampling(new SamplingOptions {  });
+
+    /// <summary>
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    /// </summary>
+    /// <param name="algorithm">The default reduction algorithm for every kind.</param>
+    /// <returns>The command sampling</returns>
+    public Model.CommandSampling CreateSampling(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSampling(new SamplingOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    /// </summary>
+    /// <param name="algorithm">The default reduction algorithm for every kind.</param>
+    /// <param name="timeStep">The default sample step in milliseconds for every kind.</param>
+    /// <returns>The command sampling</returns>
+    public Model.CommandSampling CreateSampling(Model.SamplingAlgorithm? algorithm, double? timeStep) =>
+        this.CreateSampling(new SamplingOptions { Algorithm = algorithm, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    /// </summary>
+    /// <param name="algorithm">The default reduction algorithm for every kind.</param>
+    /// <param name="timeStep">The default sample step in milliseconds for every kind.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The command sampling</returns>
+    public Model.CommandSampling CreateSampling(Model.SamplingAlgorithm? algorithm, double? timeStep, SamplingOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.TimeStep = timeStep;
+        return this.CreateSampling(options);
+    }
+
+    /// <summary>
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of every generated command kind.</param>
+    /// <returns>The command sampling</returns>
+    public Model.CommandSampling CreateSampling(SamplingOptions options) => api.CreateSampling(new Model.SamplingRequest(algorithm: options.Algorithm, color: options.Color, decimals: options.Decimals, endThreshold: options.EndThreshold, fade: options.Fade, move: options.Move, moveX: options.MoveX, moveY: options.MoveY, rotate: options.Rotate, sampling: options.Sampling, scale: options.Scale, scaleVec: options.ScaleVec, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep));
+
+    /// <summary>
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `color` sampling</returns>
+    public Model.ColorSampling CreateSamplingColor() =>
+        this.CreateSamplingColor(new SamplingColorOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `color` sampling</returns>
+    public Model.ColorSampling CreateSamplingColor(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingColor(new SamplingColorOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `color` sampling</returns>
+    public Model.ColorSampling CreateSamplingColor(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingColor(new SamplingColorOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `color` sampling</returns>
+    public Model.ColorSampling CreateSamplingColor(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingColor(new SamplingColorOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `color` sampling</returns>
+    public Model.ColorSampling CreateSamplingColor(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingColorOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingColor(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `color` commands.</param>
+    /// <returns>The `color` sampling</returns>
+    public Model.ColorSampling CreateSamplingColor(SamplingColorOptions options) => api.CreateSamplingColor(new Model.SamplingColorRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `fade` sampling</returns>
+    public Model.FadeSampling CreateSamplingFade() =>
+        this.CreateSamplingFade(new SamplingFadeOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `fade` sampling</returns>
+    public Model.FadeSampling CreateSamplingFade(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingFade(new SamplingFadeOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `fade` sampling</returns>
+    public Model.FadeSampling CreateSamplingFade(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingFade(new SamplingFadeOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `fade` sampling</returns>
+    public Model.FadeSampling CreateSamplingFade(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingFade(new SamplingFadeOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `fade` sampling</returns>
+    public Model.FadeSampling CreateSamplingFade(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingFadeOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingFade(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `fade` commands.</param>
+    /// <returns>The `fade` sampling</returns>
+    public Model.FadeSampling CreateSamplingFade(SamplingFadeOptions options) => api.CreateSamplingFade(new Model.SamplingFadeRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `move` sampling</returns>
+    public Model.MoveSampling CreateSamplingMove() =>
+        this.CreateSamplingMove(new SamplingMoveOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `move` sampling</returns>
+    public Model.MoveSampling CreateSamplingMove(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingMove(new SamplingMoveOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `move` sampling</returns>
+    public Model.MoveSampling CreateSamplingMove(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingMove(new SamplingMoveOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `move` sampling</returns>
+    public Model.MoveSampling CreateSamplingMove(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingMove(new SamplingMoveOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `move` sampling</returns>
+    public Model.MoveSampling CreateSamplingMove(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingMoveOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingMove(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `move` commands.</param>
+    /// <returns>The `move` sampling</returns>
+    public Model.MoveSampling CreateSamplingMove(SamplingMoveOptions options) => api.CreateSamplingMove(new Model.SamplingMoveRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `moveX` sampling</returns>
+    public Model.MoveXSampling CreateSamplingMoveX() =>
+        this.CreateSamplingMoveX(new SamplingMoveXOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `moveX` sampling</returns>
+    public Model.MoveXSampling CreateSamplingMoveX(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingMoveX(new SamplingMoveXOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `moveX` sampling</returns>
+    public Model.MoveXSampling CreateSamplingMoveX(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingMoveX(new SamplingMoveXOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `moveX` sampling</returns>
+    public Model.MoveXSampling CreateSamplingMoveX(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingMoveX(new SamplingMoveXOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `moveX` sampling</returns>
+    public Model.MoveXSampling CreateSamplingMoveX(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingMoveXOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingMoveX(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `moveX` commands.</param>
+    /// <returns>The `moveX` sampling</returns>
+    public Model.MoveXSampling CreateSamplingMoveX(SamplingMoveXOptions options) => api.CreateSamplingMoveX(new Model.SamplingMoveXRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `moveY` sampling</returns>
+    public Model.MoveYSampling CreateSamplingMoveY() =>
+        this.CreateSamplingMoveY(new SamplingMoveYOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `moveY` sampling</returns>
+    public Model.MoveYSampling CreateSamplingMoveY(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingMoveY(new SamplingMoveYOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `moveY` sampling</returns>
+    public Model.MoveYSampling CreateSamplingMoveY(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingMoveY(new SamplingMoveYOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `moveY` sampling</returns>
+    public Model.MoveYSampling CreateSamplingMoveY(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingMoveY(new SamplingMoveYOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `moveY` sampling</returns>
+    public Model.MoveYSampling CreateSamplingMoveY(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingMoveYOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingMoveY(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `moveY` commands.</param>
+    /// <returns>The `moveY` sampling</returns>
+    public Model.MoveYSampling CreateSamplingMoveY(SamplingMoveYOptions options) => api.CreateSamplingMoveY(new Model.SamplingMoveYRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `rotate` sampling</returns>
+    public Model.RotateSampling CreateSamplingRotate() =>
+        this.CreateSamplingRotate(new SamplingRotateOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `rotate` sampling</returns>
+    public Model.RotateSampling CreateSamplingRotate(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingRotate(new SamplingRotateOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `rotate` sampling</returns>
+    public Model.RotateSampling CreateSamplingRotate(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingRotate(new SamplingRotateOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `rotate` sampling</returns>
+    public Model.RotateSampling CreateSamplingRotate(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingRotate(new SamplingRotateOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `rotate` sampling</returns>
+    public Model.RotateSampling CreateSamplingRotate(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingRotateOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingRotate(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `rotate` commands.</param>
+    /// <returns>The `rotate` sampling</returns>
+    public Model.RotateSampling CreateSamplingRotate(SamplingRotateOptions options) => api.CreateSamplingRotate(new Model.SamplingRotateRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `scale` sampling</returns>
+    public Model.ScaleSampling CreateSamplingScale() =>
+        this.CreateSamplingScale(new SamplingScaleOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `scale` sampling</returns>
+    public Model.ScaleSampling CreateSamplingScale(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingScale(new SamplingScaleOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `scale` sampling</returns>
+    public Model.ScaleSampling CreateSamplingScale(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingScale(new SamplingScaleOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `scale` sampling</returns>
+    public Model.ScaleSampling CreateSamplingScale(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingScale(new SamplingScaleOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `scale` sampling</returns>
+    public Model.ScaleSampling CreateSamplingScale(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingScaleOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingScale(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `scale` commands.</param>
+    /// <returns>The `scale` sampling</returns>
+    public Model.ScaleSampling CreateSamplingScale(SamplingScaleOptions options) => api.CreateSamplingScale(new Model.SamplingScaleRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
+
+    /// <summary>
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <returns>The `scaleVec` sampling</returns>
+    public Model.ScaleVecSampling CreateSamplingScaleVec() =>
+        this.CreateSamplingScaleVec(new SamplingScaleVecOptions {  });
+
+    /// <summary>
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <returns>The `scaleVec` sampling</returns>
+    public Model.ScaleVecSampling CreateSamplingScaleVec(Model.SamplingAlgorithm? algorithm) =>
+        this.CreateSamplingScaleVec(new SamplingScaleVecOptions { Algorithm = algorithm });
+
+    /// <summary>
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <returns>The `scaleVec` sampling</returns>
+    public Model.ScaleVecSampling CreateSamplingScaleVec(Model.SamplingAlgorithm? algorithm, double? tolerance) =>
+        this.CreateSamplingScaleVec(new SamplingScaleVecOptions { Algorithm = algorithm, Tolerance = tolerance });
+
+    /// <summary>
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <returns>The `scaleVec` sampling</returns>
+    public Model.ScaleVecSampling CreateSamplingScaleVec(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep) =>
+        this.CreateSamplingScaleVec(new SamplingScaleVecOptions { Algorithm = algorithm, Tolerance = tolerance, TimeStep = timeStep });
+
+    /// <summary>
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="algorithm">The reduction algorithm.</param>
+    /// <param name="tolerance">The largest error a reduced command may have, in this kind's units.</param>
+    /// <param name="timeStep">The sample step in milliseconds.</param>
+    /// <param name="options">The remaining options; the positional values above take precedence.</param>
+    /// <returns>The `scaleVec` sampling</returns>
+    public Model.ScaleVecSampling CreateSamplingScaleVec(Model.SamplingAlgorithm? algorithm, double? tolerance, double? timeStep, SamplingScaleVecOptions options)
+    {
+        options.Algorithm = algorithm;
+        options.Tolerance = tolerance;
+        options.TimeStep = timeStep;
+        return this.CreateSamplingScaleVec(options);
+    }
+
+    /// <summary>
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    /// </summary>
+    /// <param name="options">Create or configure the sampling of generated `scaleVec` commands.</param>
+    /// <returns>The `scaleVec` sampling</returns>
+    public Model.ScaleVecSampling CreateSamplingScaleVec(SamplingScaleVecOptions options) => api.CreateSamplingScaleVec(new Model.SamplingScaleVecRequest(algorithm: options.Algorithm, decimals: options.Decimals, endThreshold: options.EndThreshold, sampling: options.Sampling, startThreshold: options.StartThreshold, threshold: options.Threshold, timeStep: options.TimeStep, tolerance: options.Tolerance));
 
     /// <summary>
     /// Create an empty 2D scene value for building a baked storyboard.
@@ -892,13 +2077,29 @@ public abstract class Generator : IDisposable
     public World3dRuntime CreateWorld3d(WorldCreateOptions options) => (World3dRuntime)CreateValueClient("World3d", api.CreateWorld3d(new Model.WorldCreateRequest(children: options.Children, color: options.Color, name: options.Name, opacity: options.Opacity, orientation: options.Orientation, pivot: options.Pivot, position: options.Position, rotation: options.Rotation, rotationX: options.RotationX, rotationY: options.RotationY, rotationZ: options.RotationZ, scale: options.Scale, space: options.Space, timeline: options.Timeline, zDepth: options.ZDepth)));
 
     /// <summary>
-    /// Build and return the storyboard model authored through the generator runtime.
+    /// Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -&gt; sprite -&gt; start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
     /// </summary>
     /// <returns>The built storyboard model</returns>
-    public virtual Model.Storyboard Generate() => api.Generate();
+    public virtual Model.Storyboard Generate() =>
+        this.Generate(new GeneratorGenerateOptions {  });
 
     /// <summary>
-    /// Bake a 2D or 3D scene into a storyboard model.
+    /// Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -&gt; sprite -&gt; start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+    /// </summary>
+    /// <param name="options">The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.</param>
+    /// <returns>The built storyboard model</returns>
+    public Model.Storyboard Generate(Model.GenerateOptions options) =>
+        this.Generate(new GeneratorGenerateOptions { Options = options });
+
+    /// <summary>
+    /// Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -&gt; sprite -&gt; start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+    /// </summary>
+    /// <param name="options">`Generator.generate`: options for the built storyboard.</param>
+    /// <returns>The built storyboard model</returns>
+    public Model.Storyboard Generate(GeneratorGenerateOptions options) => api.Generate(new Model.GeneratorGenerateRequest(options: options.Options));
+
+    /// <summary>
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
     /// </summary>
     /// <param name="scene">The 2D or 3D scene.</param>
     /// <returns>The baked storyboard model</returns>
@@ -906,11 +2107,20 @@ public abstract class Generator : IDisposable
         this.GenerateScene(new SceneGenerateOptions { Scene = scene });
 
     /// <summary>
-    /// Bake a 2D or 3D scene into a storyboard model.
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+    /// </summary>
+    /// <param name="scene">The 2D or 3D scene.</param>
+    /// <param name="options">The generate options (time step, sampling, filters, easing intensities, offsets and loops), from `Generator.createGenerateOptions`.</param>
+    /// <returns>The baked storyboard model</returns>
+    public Model.Storyboard GenerateScene(Model.Scene scene, Model.GenerateOptions options) =>
+        this.GenerateScene(new SceneGenerateOptions { Scene = scene, Options = options });
+
+    /// <summary>
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
     /// </summary>
     /// <param name="options">A `Generator.generateScene` request: the scene to bake.</param>
     /// <returns>The baked storyboard model</returns>
-    public Model.Storyboard GenerateScene(SceneGenerateOptions options) => api.GenerateScene(new Model.SceneGenerateRequest(scene: options.Scene));
+    public Model.Storyboard GenerateScene(SceneGenerateOptions options) => api.GenerateScene(new Model.SceneGenerateRequest(options: options.Options, scene: options.Scene));
 
     /// <summary>
     /// Return a loaded beatmap by difficulty name, or null when it is missing.
@@ -1569,6 +2779,12 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <returns>Whether a transaction was rolled back</returns>
     public bool RollbackTransaction() => api.RollbackTransaction().Value;
+
+    /// <summary>
+    /// Return the generator's configured command sampling.
+    /// </summary>
+    /// <returns>The configured command sampling</returns>
+    public Model.CommandSampling Sampling() => api.Sampling();
 
     /// <summary>
     /// Return the scenes created in the runtime and their count.

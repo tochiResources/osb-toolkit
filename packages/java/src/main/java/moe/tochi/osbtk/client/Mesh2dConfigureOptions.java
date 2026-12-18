@@ -37,6 +37,11 @@ public final class Mesh2dConfigureOptions {
      */
     public final List<MeshFace> faces;
     /**
+     * The in point (ms): sprites start exactly there, like an After Effects
+     * layer. Children inherit it.
+     */
+    public final Double inPoint;
+    /**
      * The osu! layer assignment.
      */
     public final OsbLayer layer;
@@ -61,6 +66,10 @@ public final class Mesh2dConfigureOptions {
      */
     public final OsbOrigin origin;
     /**
+     * The out point (ms): sprites end exactly there. Children inherit it.
+     */
+    public final Double outPoint;
+    /**
      * The mesh point channels.
      */
     public final List<Channel2d> points;
@@ -80,12 +89,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = builder.dofLevel;
         this.exclude = builder.exclude;
         this.faces = builder.faces;
+        this.inPoint = builder.inPoint;
         this.layer = builder.layer;
         this.lodDisabled = builder.lodDisabled;
         this.lodLevel = builder.lodLevel;
         this.materials = builder.materials;
         this.name = builder.name;
         this.origin = builder.origin;
+        this.outPoint = builder.outPoint;
         this.points = builder.points;
         this.texturePath = builder.texturePath;
         this.vertices = builder.vertices;
@@ -101,12 +112,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = null;
         this.exclude = null;
         this.faces = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -122,12 +135,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = null;
         this.exclude = null;
         this.faces = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -143,12 +158,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = null;
         this.exclude = null;
         this.faces = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -164,12 +181,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = null;
         this.exclude = null;
         this.faces = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -185,12 +204,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = dofLevel;
         this.exclude = null;
         this.faces = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -206,12 +227,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = null;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -227,12 +250,14 @@ public final class Mesh2dConfigureOptions {
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = null;
         this.layer = null;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -241,19 +266,44 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
+        this.layer = null;
+        this.lodDisabled = null;
+        this.lodLevel = null;
+        this.materials = null;
+        this.name = null;
+        this.origin = null;
+        this.outPoint = null;
+        this.points = null;
+        this.texturePath = null;
+        this.vertices = null;
+    }
+
+    /**
+     * Creates options for `Mesh2dConfigureOptions` with positional values.
+     */
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer) {
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.exclude = exclude;
+        this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = null;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -262,19 +312,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = null;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -283,19 +335,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = null;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -304,19 +358,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = materials;
         this.name = null;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -325,19 +381,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = materials;
         this.name = name;
         this.origin = null;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -346,19 +404,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = materials;
         this.name = name;
         this.origin = origin;
+        this.outPoint = null;
         this.points = null;
         this.texturePath = null;
         this.vertices = null;
@@ -367,19 +427,44 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, List<Channel2d> points) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, Double outPoint) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = materials;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
+        this.points = null;
+        this.texturePath = null;
+        this.vertices = null;
+    }
+
+    /**
+     * Creates options for `Mesh2dConfigureOptions` with positional values.
+     */
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, Double outPoint, List<Channel2d> points) {
+        this.bitmapSize = bitmapSize;
+        this.commandSplitThreshold = commandSplitThreshold;
+        this.dofDisabled = dofDisabled;
+        this.dofLevel = dofLevel;
+        this.exclude = exclude;
+        this.faces = faces;
+        this.inPoint = inPoint;
+        this.layer = layer;
+        this.lodDisabled = lodDisabled;
+        this.lodLevel = lodLevel;
+        this.materials = materials;
+        this.name = name;
+        this.origin = origin;
+        this.outPoint = outPoint;
         this.points = points;
         this.texturePath = null;
         this.vertices = null;
@@ -388,19 +473,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, List<Channel2d> points, String texturePath) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, Double outPoint, List<Channel2d> points, String texturePath) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = materials;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.points = points;
         this.texturePath = texturePath;
         this.vertices = null;
@@ -409,19 +496,21 @@ public final class Mesh2dConfigureOptions {
     /**
      * Creates options for `Mesh2dConfigureOptions` with positional values.
      */
-    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, List<Channel2d> points, String texturePath, List<Vector2> vertices) {
+    public Mesh2dConfigureOptions(List<Double> bitmapSize, Double commandSplitThreshold, Boolean dofDisabled, Integer dofLevel, Boolean exclude, List<MeshFace> faces, Double inPoint, OsbLayer layer, Boolean lodDisabled, Integer lodLevel, Map<String, String> materials, String name, OsbOrigin origin, Double outPoint, List<Channel2d> points, String texturePath, List<Vector2> vertices) {
         this.bitmapSize = bitmapSize;
         this.commandSplitThreshold = commandSplitThreshold;
         this.dofDisabled = dofDisabled;
         this.dofLevel = dofLevel;
         this.exclude = exclude;
         this.faces = faces;
+        this.inPoint = inPoint;
         this.layer = layer;
         this.lodDisabled = lodDisabled;
         this.lodLevel = lodLevel;
         this.materials = materials;
         this.name = name;
         this.origin = origin;
+        this.outPoint = outPoint;
         this.points = points;
         this.texturePath = texturePath;
         this.vertices = vertices;
@@ -446,12 +535,14 @@ public final class Mesh2dConfigureOptions {
         private Integer dofLevel;
         private Boolean exclude;
         private List<MeshFace> faces;
+        private Double inPoint;
         private OsbLayer layer;
         private Boolean lodDisabled;
         private Integer lodLevel;
         private Map<String, String> materials;
         private String name;
         private OsbOrigin origin;
+        private Double outPoint;
         private List<Channel2d> points;
         private String texturePath;
         private List<Vector2> vertices;
@@ -505,6 +596,15 @@ public final class Mesh2dConfigureOptions {
         }
 
         /**
+         * The in point (ms): sprites start exactly there, like an After Effects
+         * layer. Children inherit it.
+         */
+        public Builder inPoint(Double value) {
+            this.inPoint = value;
+            return this;
+        }
+
+        /**
          * The osu! layer assignment.
          */
         public Builder layer(OsbLayer value) {
@@ -549,6 +649,14 @@ public final class Mesh2dConfigureOptions {
          */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
+            return this;
+        }
+
+        /**
+         * The out point (ms): sprites end exactly there. Children inherit it.
+         */
+        public Builder outPoint(Double value) {
+            this.outPoint = value;
             return this;
         }
 

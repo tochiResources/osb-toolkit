@@ -5,13 +5,14 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.sample_api import SampleAPI
 from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
 from osbtk.models.io.export_settings import ExportSettings
+from osbtk.models.api.storyboard.sample_configure_request import SampleConfigureRequest
 from osbtk.models.api.storyboard.sample_exclude_request import SampleExcludeRequest
 from osbtk.models.api.storyboard.sample_handle_request import SampleHandleRequest
 from osbtk.models.storyboard.sample_info import SampleInfo
 from osbtk.models.api.storyboard.sample_write_osb_request import SampleWriteOsbRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions, to_kwargs
+from osbtk.client.options import CreateSampleOptions, SampleConfigureOptions, SampleExcludeOptions, SampleWriteOsbOptions, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 from typing import TYPE_CHECKING
@@ -74,6 +75,14 @@ class Sample(Disposable, ABC):
     @abstractmethod
     def _create_sample_client(self, layer: int, sample: int) -> SampleRuntime:
         """Creates the public sample client for a layer/sample handle pair."""
+
+    def configure(self, options: SampleConfigureOptions) -> SampleInfo:
+        """Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+
+        Returns:
+            The configured sample information
+        """
+        return self._api.configure(SampleConfigureRequest(layer=self._layer, sample=self._sample, **to_kwargs(options)))
 
     @overload
     def create(self, path: str, time: float) -> SampleRuntime:

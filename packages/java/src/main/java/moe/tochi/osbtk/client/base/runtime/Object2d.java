@@ -525,11 +525,13 @@ public abstract class Object2d implements AutoCloseable {
             .dofDisabled(options.dofDisabled)
             .dofLevel(options.dofLevel)
             .exclude(options.exclude)
+            .inPoint(options.inPoint)
             .layer(options.layer)
             .lodDisabled(options.lodDisabled)
             .lodLevel(options.lodLevel)
             .name(options.name)
-            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value)));
+            ._object(bindValue(moe.tochi.osbtk.model.Object2d.class, this.value))
+            .outPoint(options.outPoint));
     }
 
     /**

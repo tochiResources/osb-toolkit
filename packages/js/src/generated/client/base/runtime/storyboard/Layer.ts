@@ -14,8 +14,8 @@ import type { Animation } from '../../../runtime/storyboard/Animation';
 import type { Group } from '../../../runtime/storyboard/Group';
 import type { Sample } from '../../../runtime/storyboard/Sample';
 import type { Sprite } from '../../../runtime/storyboard/Sprite';
-import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
-import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
+import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions, LayerConfigureOptions, LayerObjectOptions, LayerTextCreateOptions } from '../../../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions, isLayerConfigureOptions, isLayerObjectOptions, isLayerTextCreateOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Layer` base client.
@@ -118,6 +118,15 @@ export abstract class Layer implements Disposable {
                   throw new TypeError(`changePosition: unsupported arguments`);
               })();
         await this.api.changePosition({ layer: this.handle, ...options });
+    }
+
+    /**
+     * Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+     *
+     * @returns The layer configuration was updated
+     */
+    async configure(options: LayerConfigureOptions): Promise<void> {
+        await this.api.configure({ layer: this.handle, ...options });
     }
 
     /**

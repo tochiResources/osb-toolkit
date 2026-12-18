@@ -656,12 +656,246 @@ struct ExportSettings {
     std::optional<bool> use_float_for_time;
 };
 
+/// Sets the easing intensity of generated commands.
+struct EasingIntensity {
+    /// The easing intensity (`1` is the plain easing).
+    double intensity = 0.0;
+    /// The command kinds to re-ease; empty re-eases every command.
+    std::optional<std::vector<std::string>> kinds;
+};
+
+/// Selects generated layers, sprites, objects and command kinds. As `include`, a sprite is kept when it matches every non-empty list and only the listed command kinds are kept. As `exclude`, a sprite is dropped when it matches any non-empty list and the listed command kinds are dropped.
+struct GenerateFilter {
+    /// Stored object ids (`Node2d.id`/`Node3d.id`; an object matches its sprites and children).
+    std::optional<std::vector<int>> ids;
+    /// Command kinds.
+    std::optional<std::vector<std::string>> kinds;
+    /// Storyboard layer identifiers (`Foreground`, or a named layer).
+    std::optional<std::vector<std::string>> layers;
+    /// Sprite or object names (a sprite's `setName`, an object's `name`; an object matches its sprites and children).
+    std::optional<std::vector<std::string>> names;
+    /// Sprite texture paths.
+    std::optional<std::vector<std::string>> texture_paths;
+};
+
+/// Wraps generated commands in a loop group, like `startLoopGroup`.
+struct CommandLoop {
+    /// How many times the loop repeats.
+    int count = 0;
+    /// The command kinds to wrap; empty wraps every top-level command.
+    std::optional<std::vector<std::string>> kinds;
+    /// The loop start time in milliseconds (default: each sprite's first wrapped command); wrapped command times become relative to it.
+    std::optional<double> start_time;
+};
+
+/// Shifts generated commands in time.
+struct CommandOffset {
+    /// The command kinds to shift; empty shifts every command, loop and trigger.
+    std::optional<std::vector<std::string>> kinds;
+    /// The offset in milliseconds added to the command times.
+    double offset = 0.0;
+};
+
+/// Sampling for generated `color` commands; tolerance per color channel in `0..=1` (default `0.002`).
+struct ColorSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `fade` commands; tolerance in opacity (default `0.001`).
+struct FadeSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `move` commands; tolerance in storyboard pixels (default `0.1`).
+struct MoveSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `moveX` commands; tolerance in storyboard pixels (default `0.1`).
+struct MoveXSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `moveY` commands; tolerance in storyboard pixels (default `0.1`).
+struct MoveYSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated `rotate` commands; tolerance in radians (default `0.001`).
+struct RotateSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated uniform `scale` commands; tolerance in scale units (default `0.001`).
+struct ScaleSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// Sampling for generated per-axis `scaleVec` commands; tolerance in scale units (default `0.001`).
+struct ScaleVecSampling {
+    /// The reduction algorithm (inherits the sampling default, `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// Decimal places each value is rounded to (inherits the sampling default).
+    std::optional<int> decimals;
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    std::optional<double> end_threshold;
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    std::optional<double> start_threshold;
+    /// Milliseconds at the start of the command set kept as sampled (not reduced); sets both thresholds when `startThreshold`/`endThreshold` are unset.
+    std::optional<double> threshold;
+    /// The sample step in milliseconds (inherits the sampling or generate time step, default `16`).
+    std::optional<double> time_step;
+    /// The largest error a reduced command may have, in this kind's units.
+    std::optional<double> tolerance;
+};
+
+/// The sampling of every generated command kind. Unset kinds use the defaults here (`algorithm`, `timeStep`, `decimals`) and then each kind's own default.
+struct CommandSampling {
+    /// The default reduction algorithm for every kind (default `DouglasPeucker`).
+    std::optional<std::string> algorithm;
+    /// `color` sampling.
+    std::optional<ColorSampling> color;
+    /// The default decimal places for every kind (default `3`).
+    std::optional<int> decimals;
+    /// The default end threshold (ms before the last keyframe kept as sampled).
+    std::optional<double> end_threshold;
+    /// `fade` sampling.
+    std::optional<FadeSampling> fade;
+    /// `move` sampling.
+    std::optional<MoveSampling> move;
+    /// `moveX` sampling.
+    std::optional<MoveXSampling> move_x;
+    /// `moveY` sampling.
+    std::optional<MoveYSampling> move_y;
+    /// `rotate` sampling.
+    std::optional<RotateSampling> rotate;
+    /// `scale` sampling.
+    std::optional<ScaleSampling> scale;
+    /// `scaleVec` sampling.
+    std::optional<ScaleVecSampling> scale_vec;
+    /// The default start threshold (ms from the first keyframe kept as sampled).
+    std::optional<double> start_threshold;
+    /// The default start and end threshold (ms kept as sampled) for every kind.
+    std::optional<double> threshold;
+    /// The default sample step in milliseconds for every kind (default `16`).
+    std::optional<double> time_step;
+};
+
 /// A mapset assigned to a timeline: a named group of `.osu` difficulties.
 struct Mapset {
     /// The `.osu` difficulties in this mapset.
     std::optional<std::vector<BeatmapModel>> beatmaps;
     /// The mapset name used for assignment and selection.
     std::string name = "";
+};
+
+/// Options for `Generator.generate` and `Generator.generateScene`.
+struct GenerateOptions {
+    /// Easing intensities applied to the generated commands.
+    std::optional<std::vector<EasingIntensity>> easing_intensities;
+    /// What to drop (nothing when absent).
+    std::optional<GenerateFilter> exclude;
+    /// What to keep (everything when absent).
+    std::optional<GenerateFilter> include;
+    /// Loop groups wrapping the generated commands.
+    std::optional<std::vector<CommandLoop>> loops;
+    /// Time offsets applied to the generated commands.
+    std::optional<std::vector<CommandOffset>> offsets;
+    /// The command sampling, layered over the generator's configured sampling.
+    std::optional<CommandSampling> sampling;
+    /// The sample step in milliseconds for baked objects (default `16`).
+    std::optional<double> time_step;
 };
 
 /// An 8-bit RGBA colour.
@@ -1154,6 +1388,8 @@ struct Node2dModel {
     std::optional<std::vector<Node2dModel>> children;
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     std::optional<int> id;
+    /// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
+    std::optional<double> in_point;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
     /// Whether children inherit this node's tint.
@@ -1170,6 +1406,8 @@ struct Node2dModel {
     std::optional<Mesh2dModel> mesh;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// The out point (ms): the object's sprites end exactly there.
+    std::optional<double> out_point;
     /// A sprite leaf; absent for a group node.
     std::optional<Sprite2dModel> sprite;
     /// The node's per-field transform timeline.
@@ -1278,6 +1516,8 @@ struct Node3dModel {
     std::optional<bool> has3d;
     /// The id a live runtime gives an object it stores (layer objects, created values and their children). Operations on a value with an id update and read the stored object, so the value never needs refreshing.
     std::optional<int> id;
+    /// The in point (ms): the object's sprites start exactly there, like an After Effects layer (commands are clipped and the state there is held). Children inherit it.
+    std::optional<double> in_point;
     /// The node's zero-based index among its parent's children (`0` for a root node).
     int index = 0;
     /// Whether the node inherits its parent's tint.
@@ -1308,6 +1548,8 @@ struct Node3dModel {
     std::optional<bool> oriented_caps;
     /// The sprite anchor origin id (`0..8`).
     std::optional<int> origin;
+    /// The out point (ms): the object's sprites end exactly there.
+    std::optional<double> out_point;
     /// The local pivot rotation/scale act about.
     std::optional<std::vector<Keyframe3>> pivot;
     /// The triangle points `[p0, p1, p2]`.

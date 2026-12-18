@@ -31,6 +31,12 @@ public sealed class Animation2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -54,6 +60,11 @@ public sealed class Animation2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The sprite texture path.
@@ -106,24 +117,38 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
+    /// </summary>
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -131,12 +156,13 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -145,12 +171,13 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -160,12 +187,13 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -176,17 +204,37 @@ public sealed class Animation2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation2dConfigureOptions with positional values.
     /// </summary>
-    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, string TexturePath)
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation2dConfigureOptions with positional values.
+    /// </summary>
+    public Animation2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, string TexturePath)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.TexturePath = TexturePath;
     }
 }
@@ -217,6 +265,12 @@ public sealed class Animation3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -240,6 +294,11 @@ public sealed class Animation3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -312,24 +371,38 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
+    /// </summary>
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -337,12 +410,13 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -351,12 +425,13 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -366,12 +441,13 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -382,34 +458,56 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Animation3dConfigureOptions with positional values.
+    /// </summary>
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
     }
@@ -417,17 +515,19 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -436,17 +536,19 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -456,17 +558,19 @@ public sealed class Animation3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Animation3dConfigureOptions with positional values.
     /// </summary>
-    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Animation3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -1414,6 +1518,12 @@ public sealed class Camera2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -1437,6 +1547,11 @@ public sealed class Camera2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions.
@@ -1484,24 +1599,38 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
+    /// </summary>
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -1509,12 +1638,13 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -1523,12 +1653,13 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -1538,17 +1669,36 @@ public sealed class Camera2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera2dConfigureOptions with positional values.
     /// </summary>
-    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera2dConfigureOptions with positional values.
+    /// </summary>
+    public Camera2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
     }
 }
 
@@ -1650,6 +1800,12 @@ public sealed class Camera3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -1673,6 +1829,11 @@ public sealed class Camera3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -1740,24 +1901,38 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
+    /// </summary>
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -1765,12 +1940,13 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -1779,12 +1955,13 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -1794,12 +1971,13 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -1810,34 +1988,56 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Camera3dConfigureOptions with positional values.
+    /// </summary>
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
     }
@@ -1845,17 +2045,19 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -1864,17 +2066,19 @@ public sealed class Camera3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Camera3dConfigureOptions with positional values.
     /// </summary>
-    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
+    public Camera3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -4446,6 +4650,59 @@ public sealed class CommandFlattenCommandsOptions
 }
 
 /// <summary>
+/// `Generator.createCommandLoop`: build a command loop.
+/// </summary>
+public sealed class CommandLoopCreateOptions
+{
+    /// <summary>
+    /// How many times the loop repeats.
+    /// </summary>
+    public int Count { get; set; }
+
+    /// <summary>
+    /// The command kinds to wrap (default: every top-level command).
+    /// </summary>
+    public List<StoryboardCommandKind> Kinds { get; set; }
+
+    /// <summary>
+    /// The loop start time in milliseconds (default: the first wrapped command).
+    /// </summary>
+    public double? StartTime { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandLoopCreateOptions.
+    /// </summary>
+    public CommandLoopCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandLoopCreateOptions with positional values.
+    /// </summary>
+    public CommandLoopCreateOptions(int Count)
+    {
+        this.Count = Count;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandLoopCreateOptions with positional values.
+    /// </summary>
+    public CommandLoopCreateOptions(int Count, double? StartTime)
+    {
+        this.Count = Count;
+        this.StartTime = StartTime;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandLoopCreateOptions with positional values.
+    /// </summary>
+    public CommandLoopCreateOptions(int Count, double? StartTime, List<StoryboardCommandKind> Kinds)
+    {
+        this.Count = Count;
+        this.StartTime = StartTime;
+        this.Kinds = Kinds;
+    }
+}
+
+/// <summary>
 /// Map scalar command values through a scale and offset transform.
 /// </summary>
 public sealed class CommandMapCommandsOptions
@@ -4533,6 +4790,44 @@ public sealed class CommandMergeCommandsOptions
     {
         this.Commands = Commands;
         this.Tolerance = Tolerance;
+    }
+}
+
+/// <summary>
+/// `Generator.createCommandOffset`: build a command time offset.
+/// </summary>
+public sealed class CommandOffsetCreateOptions
+{
+    /// <summary>
+    /// The command kinds to shift (default: every command).
+    /// </summary>
+    public List<StoryboardCommandKind> Kinds { get; set; }
+
+    /// <summary>
+    /// The offset in milliseconds.
+    /// </summary>
+    public double Offset { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOffsetCreateOptions.
+    /// </summary>
+    public CommandOffsetCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOffsetCreateOptions with positional values.
+    /// </summary>
+    public CommandOffsetCreateOptions(double Offset)
+    {
+        this.Offset = Offset;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of CommandOffsetCreateOptions with positional values.
+    /// </summary>
+    public CommandOffsetCreateOptions(double Offset, List<StoryboardCommandKind> Kinds)
+    {
+        this.Offset = Offset;
+        this.Kinds = Kinds;
     }
 }
 
@@ -6250,6 +6545,44 @@ public sealed class EasingComposeEasingOptions
 }
 
 /// <summary>
+/// `Generator.createEasingIntensity`: build an easing intensity.
+/// </summary>
+public sealed class EasingIntensityCreateOptions
+{
+    /// <summary>
+    /// The easing intensity.
+    /// </summary>
+    public double Intensity { get; set; }
+
+    /// <summary>
+    /// The command kinds to re-ease (default: every command).
+    /// </summary>
+    public List<StoryboardCommandKind> Kinds { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of EasingIntensityCreateOptions.
+    /// </summary>
+    public EasingIntensityCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of EasingIntensityCreateOptions with positional values.
+    /// </summary>
+    public EasingIntensityCreateOptions(double Intensity)
+    {
+        this.Intensity = Intensity;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of EasingIntensityCreateOptions with positional values.
+    /// </summary>
+    public EasingIntensityCreateOptions(double Intensity, List<StoryboardCommandKind> Kinds)
+    {
+        this.Intensity = Intensity;
+        this.Kinds = Kinds;
+    }
+}
+
+/// <summary>
 /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 /// </summary>
 public sealed class EasingMirrorEasingOptions
@@ -7301,6 +7634,215 @@ public sealed class FitOptions
 }
 
 /// <summary>
+/// `Generator.createGenerateFilter`: build an include or exclude filter.
+/// </summary>
+public sealed class GenerateFilterCreateOptions
+{
+    /// <summary>
+    /// Stored object ids.
+    /// </summary>
+    public List<long> Ids { get; set; }
+
+    /// <summary>
+    /// Command kinds.
+    /// </summary>
+    public List<StoryboardCommandKind> Kinds { get; set; }
+
+    /// <summary>
+    /// Storyboard layer identifiers.
+    /// </summary>
+    public List<string> Layers { get; set; }
+
+    /// <summary>
+    /// Sprite or object names.
+    /// </summary>
+    public List<string> Names { get; set; }
+
+    /// <summary>
+    /// Sprite texture paths.
+    /// </summary>
+    public List<string> TexturePaths { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateFilterCreateOptions.
+    /// </summary>
+    public GenerateFilterCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateFilterCreateOptions with positional values.
+    /// </summary>
+    public GenerateFilterCreateOptions(List<string> Names)
+    {
+        this.Names = Names;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateFilterCreateOptions with positional values.
+    /// </summary>
+    public GenerateFilterCreateOptions(List<string> Names, List<long> Ids)
+    {
+        this.Names = Names;
+        this.Ids = Ids;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateFilterCreateOptions with positional values.
+    /// </summary>
+    public GenerateFilterCreateOptions(List<string> Names, List<long> Ids, List<StoryboardCommandKind> Kinds)
+    {
+        this.Names = Names;
+        this.Ids = Ids;
+        this.Kinds = Kinds;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateFilterCreateOptions with positional values.
+    /// </summary>
+    public GenerateFilterCreateOptions(List<string> Names, List<long> Ids, List<StoryboardCommandKind> Kinds, List<string> Layers)
+    {
+        this.Names = Names;
+        this.Ids = Ids;
+        this.Kinds = Kinds;
+        this.Layers = Layers;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateFilterCreateOptions with positional values.
+    /// </summary>
+    public GenerateFilterCreateOptions(List<string> Names, List<long> Ids, List<StoryboardCommandKind> Kinds, List<string> Layers, List<string> TexturePaths)
+    {
+        this.Names = Names;
+        this.Ids = Ids;
+        this.Kinds = Kinds;
+        this.Layers = Layers;
+        this.TexturePaths = TexturePaths;
+    }
+}
+
+/// <summary>
+/// `Generator.createGenerateOptions`: build generate options.
+/// </summary>
+public sealed class GenerateOptionsCreateOptions
+{
+    /// <summary>
+    /// Easing intensities, from `Generator.createEasingIntensity`.
+    /// </summary>
+    public List<EasingIntensity> EasingIntensities { get; set; }
+
+    /// <summary>
+    /// What to drop, from `Generator.createGenerateFilter`.
+    /// </summary>
+    public GenerateFilter Exclude { get; set; }
+
+    /// <summary>
+    /// What to keep, from `Generator.createGenerateFilter`.
+    /// </summary>
+    public GenerateFilter Include { get; set; }
+
+    /// <summary>
+    /// Loop groups, from `Generator.createCommandLoop`.
+    /// </summary>
+    public List<CommandLoop> Loops { get; set; }
+
+    /// <summary>
+    /// Time offsets, from `Generator.createCommandOffset`.
+    /// </summary>
+    public List<CommandOffset> Offsets { get; set; }
+
+    /// <summary>
+    /// The command sampling, from `Generator.createSampling`.
+    /// </summary>
+    public CommandSampling Sampling { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds for baked objects.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions.
+    /// </summary>
+    public GenerateOptionsCreateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling)
+    {
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingIntensities = EasingIntensities;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.Include = Include;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.Include = Include;
+        this.Loops = Loops;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of GenerateOptionsCreateOptions with positional values.
+    /// </summary>
+    public GenerateOptionsCreateOptions(CommandSampling Sampling, double? TimeStep, List<EasingIntensity> EasingIntensities, GenerateFilter Exclude, GenerateFilter Include, List<CommandLoop> Loops, List<CommandOffset> Offsets)
+    {
+        this.Sampling = Sampling;
+        this.TimeStep = TimeStep;
+        this.EasingIntensities = EasingIntensities;
+        this.Exclude = Exclude;
+        this.Include = Include;
+        this.Loops = Loops;
+        this.Offsets = Offsets;
+    }
+}
+
+/// <summary>
 /// A generator runtime difficulty assignment request.
 /// </summary>
 public sealed class GeneratorAssignDifficultyOptions
@@ -7696,6 +8238,31 @@ public class GeneratorContextOptions
         this.RandomSeed = RandomSeed;
         this.StoryboardFolder = StoryboardFolder;
         this.Width = Width;
+    }
+}
+
+/// <summary>
+/// `Generator.generate`: options for the built storyboard.
+/// </summary>
+public sealed class GeneratorGenerateOptions
+{
+    /// <summary>
+    /// The generate options (time step, sampling, filters, easing intensities,
+    /// offsets and loops), from `Generator.createGenerateOptions`.
+    /// </summary>
+    public GenerateOptions Options { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorGenerateOptions.
+    /// </summary>
+    public GeneratorGenerateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of GeneratorGenerateOptions with positional values.
+    /// </summary>
+    public GeneratorGenerateOptions(GenerateOptions Options)
+    {
+        this.Options = Options;
     }
 }
 
@@ -12267,6 +12834,60 @@ public sealed class Layer3dTriangleCreateOptions
 }
 
 /// <summary>
+/// Set a layer's or group's static configuration: reverse depth and in/out
+/// points applied to every sprite and sample in it (intersected with their own).
+/// </summary>
+public sealed class LayerConfigureOptions
+{
+    /// <summary>
+    /// The in point (ms); a negative value clears it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
+    /// The out point (ms); a negative value clears it.
+    /// </summary>
+    public double? OutPoint { get; set; }
+
+    /// <summary>
+    /// Whether children are emitted in reverse order.
+    /// </summary>
+    public bool? ReverseDepth { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of LayerConfigureOptions.
+    /// </summary>
+    public LayerConfigureOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of LayerConfigureOptions with positional values.
+    /// </summary>
+    public LayerConfigureOptions(double? InPoint)
+    {
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerConfigureOptions with positional values.
+    /// </summary>
+    public LayerConfigureOptions(double? InPoint, double? OutPoint)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of LayerConfigureOptions with positional values.
+    /// </summary>
+    public LayerConfigureOptions(double? InPoint, double? OutPoint, bool? ReverseDepth)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+        this.ReverseDepth = ReverseDepth;
+    }
+}
+
+/// <summary>
 /// Resolve or create a layer by name or index.
 /// </summary>
 public sealed class LayerHandleOptions
@@ -12489,6 +13110,12 @@ public sealed class Line2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -12512,6 +13139,11 @@ public sealed class Line2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The line start channel.
@@ -12599,7 +13231,7 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12607,13 +13239,28 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dConfigureOptions with positional values.
+    /// </summary>
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.End = End;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12621,6 +13268,7 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -12628,7 +13276,7 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12636,6 +13284,7 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -12644,7 +13293,7 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12652,6 +13301,7 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -12661,7 +13311,7 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12669,6 +13319,7 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -12679,7 +13330,7 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12687,18 +13338,40 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line2dConfigureOptions with positional values.
+    /// </summary>
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, Channel2d Start)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.End = End;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Start = Start;
     }
 
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, Channel2d Start, string TexturePath)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12706,11 +13379,13 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Start = Start;
         this.TexturePath = TexturePath;
     }
@@ -12718,7 +13393,7 @@ public sealed class Line2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line2dConfigureOptions with positional values.
     /// </summary>
-    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, Channel2d Start, string TexturePath, Channel2d Thickness)
+    public Line2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, Channel2d End, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, Channel2d Start, string TexturePath, Channel2d Thickness)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -12726,11 +13401,13 @@ public sealed class Line2dConfigureOptions
         this.DofLevel = DofLevel;
         this.End = End;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Start = Start;
         this.TexturePath = TexturePath;
         this.Thickness = Thickness;
@@ -12877,6 +13554,12 @@ public sealed class Line3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -12905,6 +13588,11 @@ public sealed class Line3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -13136,7 +13824,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13151,13 +13839,35 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dConfigureOptions with positional values.
+    /// </summary>
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.End = End;
+        this.EndThickness = EndThickness;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13172,6 +13882,7 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -13179,7 +13890,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13194,6 +13905,7 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -13202,7 +13914,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13217,6 +13929,7 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -13226,7 +13939,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13241,6 +13954,7 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -13251,7 +13965,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13266,6 +13980,7 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -13277,7 +13992,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13292,19 +14007,49 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Line3dConfigureOptions with positional values.
+    /// </summary>
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CapOverlap = CapOverlap;
+        this.CapSprite = CapSprite;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.EdgeOverlap = EdgeOverlap;
+        this.EdgeSprite = EdgeSprite;
+        this.EnableEndCap = EnableEndCap;
+        this.EnableStartCap = EnableStartCap;
+        this.End = End;
+        this.EndThickness = EndThickness;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.OrientedCaps = OrientedCaps;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13319,12 +14064,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
     }
@@ -13332,7 +14079,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13347,12 +14094,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -13361,7 +14110,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13376,12 +14125,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -13391,7 +14142,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13406,12 +14157,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -13422,7 +14175,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13437,12 +14190,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -13454,7 +14209,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13469,12 +14224,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -13487,7 +14244,7 @@ public sealed class Line3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Line3dConfigureOptions with positional values.
     /// </summary>
-    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness, double? ZDepth)
+    public Line3dConfigureOptions(List<double> BitmapSize, double? CapOverlap, string CapSprite, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, List<Keyframe3> End, List<Keyframe1> EndThickness, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, bool? OrientedCaps, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, List<Keyframe3> Start, List<Keyframe1> StartThickness, string TexturePath, List<Keyframe1> Thickness, double? ZDepth)
     {
         this.BitmapSize = BitmapSize;
         this.CapOverlap = CapOverlap;
@@ -13502,12 +14259,14 @@ public sealed class Line3dConfigureOptions
         this.End = End;
         this.EndThickness = EndThickness;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.OrientedCaps = OrientedCaps;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -15207,6 +15966,12 @@ public sealed class Mesh2dConfigureOptions
     public List<MeshFace> Faces { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -15235,6 +16000,11 @@ public sealed class Mesh2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The mesh point channels.
@@ -15322,7 +16092,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15330,13 +16100,28 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15344,6 +16129,7 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -15351,7 +16137,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15359,6 +16145,7 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15367,7 +16154,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15375,6 +16162,7 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15384,7 +16172,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15392,6 +16180,7 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15402,7 +16191,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15410,6 +16199,7 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15421,7 +16211,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, double? OutPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15429,19 +16219,42 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, double? OutPoint, List<Channel2d> Points)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.Faces = Faces;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Materials = Materials;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Points = Points;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, double? OutPoint, List<Channel2d> Points, string TexturePath)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15449,12 +16262,14 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Points = Points;
         this.TexturePath = TexturePath;
     }
@@ -15462,7 +16277,7 @@ public sealed class Mesh2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh2dConfigureOptions with positional values.
     /// </summary>
-    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath, List<Vector2> Vertices)
+    public Mesh2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, OsbOrigin? Origin, double? OutPoint, List<Channel2d> Points, string TexturePath, List<Vector2> Vertices)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15470,12 +16285,14 @@ public sealed class Mesh2dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Points = Points;
         this.TexturePath = TexturePath;
         this.Vertices = Vertices;
@@ -15625,6 +16442,12 @@ public sealed class Mesh3dConfigureOptions
     public List<MeshFace> Faces { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -15653,6 +16476,11 @@ public sealed class Mesh3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -15760,7 +16588,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15768,13 +16596,28 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15782,6 +16625,7 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -15789,7 +16633,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15797,6 +16641,7 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15805,7 +16650,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15813,6 +16658,7 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15822,7 +16668,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15830,6 +16676,7 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15840,7 +16687,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15848,6 +16695,7 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -15859,7 +16707,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15867,19 +16715,42 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
+    /// </summary>
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.Faces = Faces;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Materials = Materials;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15887,12 +16758,14 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
     }
@@ -15900,7 +16773,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15908,12 +16781,14 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -15922,7 +16797,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15930,12 +16805,14 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -15945,7 +16822,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15953,12 +16830,14 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -15969,7 +16848,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -15977,12 +16856,14 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -15994,7 +16875,7 @@ public sealed class Mesh3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Mesh3dConfigureOptions with positional values.
     /// </summary>
-    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices, double? ZDepth)
+    public Mesh3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, List<MeshFace> Faces, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, Dictionary<string, string> Materials, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, List<Vector3> Vertices, double? ZDepth)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
@@ -16002,12 +16883,14 @@ public sealed class Mesh3dConfigureOptions
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
         this.Faces = Faces;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Materials = Materials;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -16421,6 +17304,12 @@ public sealed class Node2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -16444,6 +17333,11 @@ public sealed class Node2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions.
@@ -16491,24 +17385,38 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dConfigureOptions with positional values.
+    /// </summary>
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -16516,12 +17424,13 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -16530,12 +17439,13 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -16545,17 +17455,36 @@ public sealed class Node2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node2dConfigureOptions with positional values.
     /// </summary>
-    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node2dConfigureOptions with positional values.
+    /// </summary>
+    public Node2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
     }
 }
 
@@ -17495,6 +18424,12 @@ public sealed class Node3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -17518,6 +18453,11 @@ public sealed class Node3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -17585,24 +18525,38 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dConfigureOptions with positional values.
+    /// </summary>
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -17610,12 +18564,13 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -17624,12 +18579,13 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -17639,12 +18595,13 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -17655,34 +18612,56 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Node3dConfigureOptions with positional values.
+    /// </summary>
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
     }
@@ -17690,17 +18669,19 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -17709,17 +18690,19 @@ public sealed class Node3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Node3dConfigureOptions with positional values.
     /// </summary>
-    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
+    public Node3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, double? ZDepth)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -18571,6 +19554,12 @@ public sealed class Object2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -18589,6 +19578,11 @@ public sealed class Object2dConfigureOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions.
@@ -18636,24 +19630,38 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dConfigureOptions with positional values.
+    /// </summary>
+    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -18661,12 +19669,13 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -18675,16 +19684,34 @@ public sealed class Object2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object2dConfigureOptions with positional values.
     /// </summary>
-    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object2dConfigureOptions with positional values.
+    /// </summary>
+    public Object2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? OutPoint)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.OutPoint = OutPoint;
     }
 }
 
@@ -19209,6 +20236,12 @@ public sealed class Object3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -19227,6 +20260,11 @@ public sealed class Object3dConfigureOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions.
@@ -19274,24 +20312,38 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dConfigureOptions with positional values.
+    /// </summary>
+    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -19299,12 +20351,13 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -19313,16 +20366,34 @@ public sealed class Object3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Object3dConfigureOptions with positional values.
     /// </summary>
-    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Object3dConfigureOptions with positional values.
+    /// </summary>
+    public Object3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? OutPoint)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.OutPoint = OutPoint;
     }
 }
 
@@ -20628,6 +21699,60 @@ public sealed class RuntimeObjectLookupOptions
 }
 
 /// <summary>
+/// Set a sample's static configuration: export flag and in/out points (a
+/// sample playing outside them is dropped from output).
+/// </summary>
+public sealed class SampleConfigureOptions
+{
+    /// <summary>
+    /// Whether the sample is excluded from output.
+    /// </summary>
+    public bool? Exclude { get; set; }
+
+    /// <summary>
+    /// The in point (ms); a negative value clears it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
+    /// The out point (ms); a negative value clears it.
+    /// </summary>
+    public double? OutPoint { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SampleConfigureOptions.
+    /// </summary>
+    public SampleConfigureOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SampleConfigureOptions with positional values.
+    /// </summary>
+    public SampleConfigureOptions(double? InPoint)
+    {
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SampleConfigureOptions with positional values.
+    /// </summary>
+    public SampleConfigureOptions(double? InPoint, double? OutPoint)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SampleConfigureOptions with positional values.
+    /// </summary>
+    public SampleConfigureOptions(double? InPoint, double? OutPoint, bool? Exclude)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+        this.Exclude = Exclude;
+    }
+}
+
+/// <summary>
 /// Set a sample's excluded flag.
 /// </summary>
 public sealed class SampleExcludeOptions
@@ -20672,6 +21797,1477 @@ public sealed class SampleWriteOsbOptions
     public SampleWriteOsbOptions(ExportSettings ExportSettings)
     {
         this.ExportSettings = ExportSettings;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `color` commands.
+/// </summary>
+public sealed class SamplingColorOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public ColorSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions.
+    /// </summary>
+    public SamplingColorOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingColorOptions with positional values.
+    /// </summary>
+    public SamplingColorOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ColorSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `fade` commands.
+/// </summary>
+public sealed class SamplingFadeOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public FadeSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions.
+    /// </summary>
+    public SamplingFadeOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingFadeOptions with positional values.
+    /// </summary>
+    public SamplingFadeOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, FadeSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `move` commands.
+/// </summary>
+public sealed class SamplingMoveOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public MoveSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions.
+    /// </summary>
+    public SamplingMoveOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveOptions with positional values.
+    /// </summary>
+    public SamplingMoveOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `moveX` commands.
+/// </summary>
+public sealed class SamplingMoveXOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public MoveXSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions.
+    /// </summary>
+    public SamplingMoveXOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveXOptions with positional values.
+    /// </summary>
+    public SamplingMoveXOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveXSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `moveY` commands.
+/// </summary>
+public sealed class SamplingMoveYOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public MoveYSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions.
+    /// </summary>
+    public SamplingMoveYOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingMoveYOptions with positional values.
+    /// </summary>
+    public SamplingMoveYOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, MoveYSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of every generated command kind.
+/// </summary>
+public sealed class SamplingOptions
+{
+    /// <summary>
+    /// The default reduction algorithm for every kind.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// `color` sampling.
+    /// </summary>
+    public ColorSampling Color { get; set; }
+
+    /// <summary>
+    /// The default decimal places for every kind.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// The default end threshold (ms before the last keyframe kept as sampled).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// `fade` sampling.
+    /// </summary>
+    public FadeSampling Fade { get; set; }
+
+    /// <summary>
+    /// `move` sampling.
+    /// </summary>
+    public MoveSampling Move { get; set; }
+
+    /// <summary>
+    /// `moveX` sampling.
+    /// </summary>
+    public MoveXSampling MoveX { get; set; }
+
+    /// <summary>
+    /// `moveY` sampling.
+    /// </summary>
+    public MoveYSampling MoveY { get; set; }
+
+    /// <summary>
+    /// `rotate` sampling.
+    /// </summary>
+    public RotateSampling Rotate { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public CommandSampling Sampling { get; set; }
+
+    /// <summary>
+    /// `scale` sampling.
+    /// </summary>
+    public ScaleSampling Scale { get; set; }
+
+    /// <summary>
+    /// `scaleVec` sampling.
+    /// </summary>
+    public ScaleVecSampling ScaleVec { get; set; }
+
+    /// <summary>
+    /// The default start threshold (ms from the first keyframe kept as sampled).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// The default start and end threshold (ms kept as sampled) for every kind.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The default sample step in milliseconds for every kind.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions.
+    /// </summary>
+    public SamplingOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+        this.Rotate = Rotate;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+        this.Rotate = Rotate;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+        this.Rotate = Rotate;
+        this.Sampling = Sampling;
+        this.Scale = Scale;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+        this.Rotate = Rotate;
+        this.Sampling = Sampling;
+        this.Scale = Scale;
+        this.ScaleVec = ScaleVec;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+        this.Rotate = Rotate;
+        this.Sampling = Sampling;
+        this.Scale = Scale;
+        this.ScaleVec = ScaleVec;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingOptions with positional values.
+    /// </summary>
+    public SamplingOptions(SamplingAlgorithm? Algorithm, double? TimeStep, ColorSampling Color, int? Decimals, double? EndThreshold, FadeSampling Fade, MoveSampling Move, MoveXSampling MoveX, MoveYSampling MoveY, RotateSampling Rotate, CommandSampling Sampling, ScaleSampling Scale, ScaleVecSampling ScaleVec, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.TimeStep = TimeStep;
+        this.Color = Color;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Fade = Fade;
+        this.Move = Move;
+        this.MoveX = MoveX;
+        this.MoveY = MoveY;
+        this.Rotate = Rotate;
+        this.Sampling = Sampling;
+        this.Scale = Scale;
+        this.ScaleVec = ScaleVec;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `rotate` commands.
+/// </summary>
+public sealed class SamplingRotateOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public RotateSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions.
+    /// </summary>
+    public SamplingRotateOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingRotateOptions with positional values.
+    /// </summary>
+    public SamplingRotateOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, RotateSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `scale` commands.
+/// </summary>
+public sealed class SamplingScaleOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public ScaleSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions.
+    /// </summary>
+    public SamplingScaleOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleOptions with positional values.
+    /// </summary>
+    public SamplingScaleOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
+    }
+}
+
+/// <summary>
+/// Create or configure the sampling of generated `scaleVec` commands.
+/// </summary>
+public sealed class SamplingScaleVecOptions
+{
+    /// <summary>
+    /// The reduction algorithm.
+    /// </summary>
+    public SamplingAlgorithm? Algorithm { get; set; }
+
+    /// <summary>
+    /// Decimal places each value is rounded to.
+    /// </summary>
+    public int? Decimals { get; set; }
+
+    /// <summary>
+    /// Milliseconds before the last keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? EndThreshold { get; set; }
+
+    /// <summary>
+    /// A sampling value to start from; the other fields override it.
+    /// </summary>
+    public ScaleVecSampling Sampling { get; set; }
+
+    /// <summary>
+    /// Milliseconds from the first keyframe kept as sampled (not reduced).
+    /// </summary>
+    public double? StartThreshold { get; set; }
+
+    /// <summary>
+    /// Milliseconds at the start of the command set kept as sampled (not
+    /// reduced); sets both thresholds when `startThreshold`/`endThreshold`
+    /// are unset.
+    /// </summary>
+    public double? Threshold { get; set; }
+
+    /// <summary>
+    /// The sample step in milliseconds.
+    /// </summary>
+    public double? TimeStep { get; set; }
+
+    /// <summary>
+    /// The largest error a reduced command may have, in this kind's units.
+    /// </summary>
+    public double? Tolerance { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions.
+    /// </summary>
+    public SamplingScaleVecOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm)
+    {
+        this.Algorithm = Algorithm;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling, double? StartThreshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SamplingScaleVecOptions with positional values.
+    /// </summary>
+    public SamplingScaleVecOptions(SamplingAlgorithm? Algorithm, double? Tolerance, double? TimeStep, int? Decimals, double? EndThreshold, ScaleVecSampling Sampling, double? StartThreshold, double? Threshold)
+    {
+        this.Algorithm = Algorithm;
+        this.Tolerance = Tolerance;
+        this.TimeStep = TimeStep;
+        this.Decimals = Decimals;
+        this.EndThreshold = EndThreshold;
+        this.Sampling = Sampling;
+        this.StartThreshold = StartThreshold;
+        this.Threshold = Threshold;
     }
 }
 
@@ -20786,6 +23382,12 @@ public sealed class Scene2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -20804,6 +23406,11 @@ public sealed class Scene2dConfigureOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions.
@@ -20851,24 +23458,38 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dConfigureOptions with positional values.
+    /// </summary>
+    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -20876,12 +23497,13 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -20890,16 +23512,34 @@ public sealed class Scene2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene2dConfigureOptions with positional values.
     /// </summary>
-    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene2dConfigureOptions with positional values.
+    /// </summary>
+    public Scene2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? OutPoint)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.OutPoint = OutPoint;
     }
 }
 
@@ -21124,6 +23764,12 @@ public sealed class Scene3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -21142,6 +23788,11 @@ public sealed class Scene3dConfigureOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions.
@@ -21189,24 +23840,38 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dConfigureOptions with positional values.
+    /// </summary>
+    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -21214,12 +23879,13 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -21228,16 +23894,34 @@ public sealed class Scene3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Scene3dConfigureOptions with positional values.
     /// </summary>
-    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Scene3dConfigureOptions with positional values.
+    /// </summary>
+    public Scene3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, double? OutPoint)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.OutPoint = OutPoint;
     }
 }
 
@@ -21486,6 +24170,12 @@ public sealed class SceneCreateOptions
 public sealed class SceneGenerateOptions
 {
     /// <summary>
+    /// The generate options (time step, sampling, filters, easing intensities,
+    /// offsets and loops), from `Generator.createGenerateOptions`.
+    /// </summary>
+    public GenerateOptions Options { get; set; }
+
+    /// <summary>
     /// The 2D or 3D scene.
     /// </summary>
     public Scene Scene { get; set; }
@@ -21501,6 +24191,15 @@ public sealed class SceneGenerateOptions
     public SceneGenerateOptions(Scene Scene)
     {
         this.Scene = Scene;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SceneGenerateOptions with positional values.
+    /// </summary>
+    public SceneGenerateOptions(Scene Scene, GenerateOptions Options)
+    {
+        this.Scene = Scene;
+        this.Options = Options;
     }
 }
 
@@ -21629,6 +24328,12 @@ public sealed class Sprite2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -21652,6 +24357,11 @@ public sealed class Sprite2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The sprite texture path.
@@ -21704,24 +24414,38 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -21729,12 +24453,13 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -21743,12 +24468,13 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -21758,12 +24484,13 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -21774,17 +24501,37 @@ public sealed class Sprite2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
     /// </summary>
-    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, string TexturePath)
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite2dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite2dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, string TexturePath)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.TexturePath = TexturePath;
     }
 }
@@ -21938,6 +24685,12 @@ public sealed class Sprite3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -21961,6 +24714,11 @@ public sealed class Sprite3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -22033,24 +24791,38 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -22058,12 +24830,13 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -22072,12 +24845,13 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -22087,12 +24861,13 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -22103,34 +24878,56 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
+    /// </summary>
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
     }
@@ -22138,17 +24935,19 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -22157,17 +24956,19 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -22177,17 +24978,19 @@ public sealed class Sprite3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Sprite3dConfigureOptions with positional values.
     /// </summary>
-    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Sprite3dConfigureOptions(double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Sorter = Sorter;
         this.SortIndex = SortIndex;
@@ -22499,6 +25302,95 @@ public sealed class SpriteClearOptions
         this.CleanCut = CleanCut;
         this.FromTime = FromTime;
         this.ToTime = ToTime;
+    }
+}
+
+/// <summary>
+/// Set a sprite's (or animation's) static configuration: name, export flags and
+/// After Effects-style in/out points. Output clips the commands to the points:
+/// commands crossing a point are split there and the state at the in point is
+/// held, like a texture switch, so motion stays continuous.
+/// </summary>
+public sealed class SpriteConfigureOptions
+{
+    /// <summary>
+    /// The command split threshold for `.osb` export.
+    /// </summary>
+    public double? CommandSplitThreshold { get; set; }
+
+    /// <summary>
+    /// Whether the sprite is excluded from output.
+    /// </summary>
+    public bool? Exclude { get; set; }
+
+    /// <summary>
+    /// The in point (ms); a negative value clears it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
+    /// The sprite's name.
+    /// </summary>
+    public string Name { get; set; }
+
+    /// <summary>
+    /// The out point (ms); a negative value clears it.
+    /// </summary>
+    public double? OutPoint { get; set; }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteConfigureOptions.
+    /// </summary>
+    public SpriteConfigureOptions() { }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteConfigureOptions with positional values.
+    /// </summary>
+    public SpriteConfigureOptions(double? InPoint)
+    {
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteConfigureOptions with positional values.
+    /// </summary>
+    public SpriteConfigureOptions(double? InPoint, double? OutPoint)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteConfigureOptions with positional values.
+    /// </summary>
+    public SpriteConfigureOptions(double? InPoint, double? OutPoint, double? CommandSplitThreshold)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteConfigureOptions with positional values.
+    /// </summary>
+    public SpriteConfigureOptions(double? InPoint, double? OutPoint, double? CommandSplitThreshold, bool? Exclude)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of SpriteConfigureOptions with positional values.
+    /// </summary>
+    public SpriteConfigureOptions(double? InPoint, double? OutPoint, double? CommandSplitThreshold, bool? Exclude, string Name)
+    {
+        this.InPoint = InPoint;
+        this.OutPoint = OutPoint;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.Exclude = Exclude;
+        this.Name = Name;
     }
 }
 
@@ -24792,6 +27684,12 @@ public sealed class Triangle2dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -24815,6 +27713,11 @@ public sealed class Triangle2dConfigureOptions
     /// The sprite anchor origin.
     /// </summary>
     public OsbOrigin? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The triangle point channels.
@@ -24884,26 +27787,41 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -24911,13 +27829,14 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -24926,13 +27845,14 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -24942,13 +27862,14 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -24959,36 +27880,59 @@ public sealed class Triangle2dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, List<Channel2d> Points)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, List<Channel2d> Points)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Points = Points;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle2dConfigureOptions with positional values.
     /// </summary>
-    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, List<Channel2d> Points, string TexturePath)
+    public Triangle2dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, OsbOrigin? Origin, double? OutPoint, List<Channel2d> Points, string TexturePath)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Points = Points;
         this.TexturePath = TexturePath;
     }
@@ -25094,6 +28038,12 @@ public sealed class Triangle3dConfigureOptions
     public bool? Exclude { get; set; }
 
     /// <summary>
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    /// </summary>
+    public double? InPoint { get; set; }
+
+    /// <summary>
     /// The osu! layer assignment.
     /// </summary>
     public OsbLayer? Layer { get; set; }
@@ -25117,6 +28067,11 @@ public sealed class Triangle3dConfigureOptions
     /// The sprite anchor origin id (`0..8`).
     /// </summary>
     public int? Origin { get; set; }
+
+    /// <summary>
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    /// </summary>
+    public double? OutPoint { get; set; }
 
     /// <summary>
     /// The local pivot.
@@ -25206,26 +28161,41 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
     }
@@ -25233,13 +28203,14 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -25248,13 +28219,14 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -25264,13 +28236,14 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
@@ -25281,36 +28254,59 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
+    /// </summary>
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot)
+    {
+        this.BitmapSize = BitmapSize;
+        this.CommandSplitThreshold = CommandSplitThreshold;
+        this.DofDisabled = DofDisabled;
+        this.DofLevel = DofLevel;
+        this.Exclude = Exclude;
+        this.InPoint = InPoint;
+        this.Layer = Layer;
+        this.LodDisabled = LodDisabled;
+        this.LodLevel = LodLevel;
+        this.Name = Name;
+        this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
     }
 
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
     }
@@ -25318,18 +28314,20 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -25338,18 +28336,20 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -25359,18 +28359,20 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;
@@ -25381,18 +28383,20 @@ public sealed class Triangle3dConfigureOptions
     /// <summary>
     /// Initializes a new instance of Triangle3dConfigureOptions with positional values.
     /// </summary>
-    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
+    public Triangle3dConfigureOptions(List<double> BitmapSize, double? CommandSplitThreshold, bool? DofDisabled, int? DofLevel, bool? Exclude, double? InPoint, OsbLayer? Layer, bool? LodDisabled, int? LodLevel, string Name, int? Origin, double? OutPoint, Vector3 Pivot, List<List<Keyframe3>> Points, SorterType? Sorter, double? SortIndex, string TexturePath, double? ZDepth)
     {
         this.BitmapSize = BitmapSize;
         this.CommandSplitThreshold = CommandSplitThreshold;
         this.DofDisabled = DofDisabled;
         this.DofLevel = DofLevel;
         this.Exclude = Exclude;
+        this.InPoint = InPoint;
         this.Layer = Layer;
         this.LodDisabled = LodDisabled;
         this.LodLevel = LodLevel;
         this.Name = Name;
         this.Origin = Origin;
+        this.OutPoint = OutPoint;
         this.Pivot = Pivot;
         this.Points = Points;
         this.Sorter = Sorter;

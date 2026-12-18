@@ -6,6 +6,10 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json AnimationBase::configure(const SpriteConfigureOptions& options) {
+    return sb_->exec("Animation.configure", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+}
+
 inline double AnimationBase::end_time() {
     return sb_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
 }

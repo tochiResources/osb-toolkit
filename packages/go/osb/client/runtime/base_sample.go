@@ -50,6 +50,26 @@ func (c *sampleBase) Sample() int32 {
 	return c.sample
 }
 
+// Configure: Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+//
+// ctx: The request context.
+// options: Set a sample's static configuration: export flag and in/out points (a sample playing outside them is dropped from output).
+//
+// returns: The configured sample information
+func (c *sampleBase) Configure(ctx context.Context, options osbClient.SampleConfigureOptions) (*osb.SampleInfo, *http.Response, error) {
+	body := osb.NewSampleConfigureRequest(c.layer, c.sample)
+	if options.Exclude != nil {
+		body.SetExclude(*options.Exclude)
+	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
+	}
+	return c.api.Configure(ctx).SampleConfigureRequest(*body).Execute()
+}
+
 // Create: Create a sound sample on a target layer and return its handle.
 //
 // ctx: The request context.

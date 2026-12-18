@@ -22,6 +22,7 @@ from osbtk.models.api.storyboard.sprite_clear_commands_request import SpriteClea
 from osbtk.models.api.storyboard.sprite_clear_request import SpriteClearRequest
 from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
 from osbtk.models.api.storyboard.sprite_commands_result import SpriteCommandsResult
+from osbtk.models.api.storyboard.sprite_configure_request import SpriteConfigureRequest
 from osbtk.models.api.storyboard.sprite_exclude_request import SpriteExcludeRequest
 from osbtk.models.storyboard.sprite_info import SpriteInfo
 from osbtk.models.api.storyboard.sprite_initial_state_request import SpriteInitialStateRequest
@@ -37,7 +38,7 @@ from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
-from osbtk.client.options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteSwitchTextureOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
+from osbtk.client.options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteConfigureOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteSwitchTextureOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, normalize_command_easing, normalize_command_kind, normalize_command_value, to_kwargs
 from typing import Any, Dict, List, Optional, Union
 from typing import overload
 
@@ -309,6 +310,14 @@ class Sprite(Disposable, ABC):
             The sprite's commands, loops and triggers
         """
         return self._api.commands(HandleRequest(layer=self._layer, sprite=self._sprite))
+
+    def configure(self, options: SpriteConfigureOptions) -> SpriteInfo:
+        """Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.
+
+        Returns:
+            The configured sprite information
+        """
+        return self._api.configure(SpriteConfigureRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def end_group(self) -> None:
         """Close the most recent loop or trigger command group on the sprite.

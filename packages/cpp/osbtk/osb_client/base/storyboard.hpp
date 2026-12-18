@@ -2125,6 +2125,9 @@ public:
     /// Return the sprite's top-level commands, loop groups and trigger groups.
     Json commands();
 
+    /// Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.
+    Json configure(const SpriteConfigureOptions& options);
+
     /// Close the most recent loop or trigger command group on the sprite.
     void end_group();
 
@@ -2231,6 +2234,9 @@ public:
     int sprite() const { return sprite_; }
 
 
+    /// Set the animation's static configuration (name, export flags and After Effects-style in/out points) and return its information.
+    Json configure(const SpriteConfigureOptions& options);
+
     /// Return the effective end time of the animation sprite in milliseconds.
     double end_time();
 
@@ -2284,6 +2290,9 @@ public:
 
     /// Creates the public sample client for a layer/sample handle pair.
     virtual Sample create_sample_client(int layer, int sample) = 0;
+
+    /// Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+    Json configure(const SampleConfigureOptions& options);
 
     /// Create a sound sample on a target layer and return its handle.
     Sample create(const CreateSampleOptions& options);
@@ -2576,6 +2585,9 @@ public:
     /// Move the layer or group to a different standard osu! layer.
     template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> void change_position(T&& value);
 
+    /// Set the layer's or group's static configuration: reverse depth and in/out points applied to every sprite and sample in it (intersected with their own).
+    void configure(const LayerConfigureOptions& options);
+
     /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     Animation create_animation(const CreateAnimationOptions& options);
 
@@ -2731,6 +2743,12 @@ public:
     /// Register a project-relative path as a generator dependency for host watching.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> void add_dependency(T&& value);
 
+    /// Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+    void apply_generate(const GeneratorGenerateOptions& options);
+
+    /// Apply the generate post-process to the layer objects themselves instead of to a generated storyboard: keyframed objects (texts, groups, lines, triangles, meshes, 3D objects) get per-kind sampling, in/out clipping, kind filters, baked easing intensities, offsets and unrolled loops on their stored keyframes; plain sprites, animations and samples get them on their storyboard commands. Objects the include/exclude filters drop are removed from their layer. Read the result with `commands`, the object values or `Generator.generate`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<GenerateOptions>, T>, int> = 0> void apply_generate(T&& value);
+
     /// Assign an .osu difficulty to a runtime timeline mapset and optionally activate it.
     Json assign_difficulty(const GeneratorAssignDifficultyOptions& options);
 
@@ -2788,6 +2806,138 @@ public:
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     Json configure_context(std::optional<std::string> base_name, GeneratorContextOptions positional_options);
 
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    Json configure_sampling(const SamplingOptions& options);
+
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling(T&& value);
+
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    Json configure_sampling(std::optional<std::string> algorithm, std::optional<double> time_step);
+
+    /// Layer a command sampling over the generator's: the sampling baked objects (texts, groups, lines, triangles, meshes and 3D objects) use for their keyframes. Returns the configured sampling.
+    Json configure_sampling(std::optional<std::string> algorithm, std::optional<double> time_step, SamplingOptions positional_options);
+
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    Json configure_sampling_color(const SamplingColorOptions& options);
+
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_color(T&& value);
+
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    Json configure_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    Json configure_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `color` commands. Returns the configured command sampling.
+    Json configure_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingColorOptions positional_options);
+
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    Json configure_sampling_fade(const SamplingFadeOptions& options);
+
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_fade(T&& value);
+
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    Json configure_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    Json configure_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `fade` commands. Returns the configured command sampling.
+    Json configure_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingFadeOptions positional_options);
+
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    Json configure_sampling_move(const SamplingMoveOptions& options);
+
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_move(T&& value);
+
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    Json configure_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    Json configure_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `move` commands. Returns the configured command sampling.
+    Json configure_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveOptions positional_options);
+
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    Json configure_sampling_move_x(const SamplingMoveXOptions& options);
+
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_move_x(T&& value);
+
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    Json configure_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    Json configure_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `moveX` commands. Returns the configured command sampling.
+    Json configure_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveXOptions positional_options);
+
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    Json configure_sampling_move_y(const SamplingMoveYOptions& options);
+
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_move_y(T&& value);
+
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    Json configure_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    Json configure_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `moveY` commands. Returns the configured command sampling.
+    Json configure_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveYOptions positional_options);
+
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    Json configure_sampling_rotate(const SamplingRotateOptions& options);
+
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_rotate(T&& value);
+
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    Json configure_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    Json configure_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `rotate` commands. Returns the configured command sampling.
+    Json configure_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingRotateOptions positional_options);
+
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    Json configure_sampling_scale(const SamplingScaleOptions& options);
+
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_scale(T&& value);
+
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    Json configure_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    Json configure_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `scale` commands. Returns the configured command sampling.
+    Json configure_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleOptions positional_options);
+
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    Json configure_sampling_scale_vec(const SamplingScaleVecOptions& options);
+
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json configure_sampling_scale_vec(T&& value);
+
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    Json configure_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    Json configure_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Set the generator's sampling of generated `scaleVec` commands. Returns the configured command sampling.
+    Json configure_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleVecOptions positional_options);
+
     /// Return the generator context metadata, log and tracked dependencies.
     Json context_info();
 
@@ -2830,6 +2980,27 @@ public:
     /// Create an empty 3D camera value for use in a world.
     Camera3d create_camera3d(std::optional<int> index, GeneratorCamera3dCreateOptions positional_options);
 
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    Json create_command_loop(const CommandLoopCreateOptions& options);
+
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<int, T>, int> = 0> Json create_command_loop(T&& value);
+
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    Json create_command_loop(int count, std::optional<double> start_time);
+
+    /// Create a loop that wraps generated commands (every top-level command, or the listed kinds) in a loop group, like `startLoopGroup`.
+    Json create_command_loop(int count, std::optional<double> start_time, std::optional<std::vector<std::string>> kinds);
+
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    Json create_command_offset(const CommandOffsetCreateOptions& options);
+
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json create_command_offset(T&& value);
+
+    /// Create a time offset for generated commands (every command, or the listed kinds).
+    Json create_command_offset(double offset, std::optional<std::vector<std::string>> kinds);
+
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
     ControlPoint create_control_point(const ControlPointCreateOptions& options);
 
@@ -2838,6 +3009,36 @@ public:
 
     /// Create a control-point value from typed fields and return the runtime ControlPoint client.
     ControlPoint create_control_point(std::optional<double> beat_duration, ControlPointCreateOptions positional_options);
+
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    Json create_easing_intensity(const EasingIntensityCreateOptions& options);
+
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    template <typename T, std::enable_if_t<std::is_constructible_v<double, T>, int> = 0> Json create_easing_intensity(T&& value);
+
+    /// Create an easing intensity for generated commands (every command, or the listed kinds).
+    Json create_easing_intensity(double intensity, std::optional<std::vector<std::string>> kinds);
+
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    Json create_generate_filter(const GenerateFilterCreateOptions& options);
+
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<std::string>>, T>, int> = 0> Json create_generate_filter(T&& value);
+
+    /// Create an include or exclude filter for `Generator.generate`: layers, sprites and objects by name, id or texture path, and command kinds.
+    Json create_generate_filter(std::optional<std::vector<std::string>> names, GenerateFilterCreateOptions positional_options);
+
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    Json create_generate_options(const GenerateOptionsCreateOptions& options);
+
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<CommandSampling>, T>, int> = 0> Json create_generate_options(T&& value);
+
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    Json create_generate_options(std::optional<CommandSampling> sampling, std::optional<double> time_step);
+
+    /// Create options for `Generator.generate`: time step, sampling, offsets, loops, include/exclude filters and easing intensities.
+    Json create_generate_options(std::optional<CommandSampling> sampling, std::optional<double> time_step, GenerateOptionsCreateOptions positional_options);
 
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
     Group create_group(const LayerHandleOptions& options);
@@ -2877,6 +3078,138 @@ public:
 
     /// Create an empty 3D object value.
     Object3d create_object3d(sdk::OsbLayer layer, std::string name);
+
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    Json create_sampling(const SamplingOptions& options);
+
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling(T&& value);
+
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    Json create_sampling(std::optional<std::string> algorithm, std::optional<double> time_step);
+
+    /// Create a command sampling for every generated command kind (defaults, per-kind models and start/end thresholds) to pass to `Generator.generate` or `Generator.configureSampling`.
+    Json create_sampling(std::optional<std::string> algorithm, std::optional<double> time_step, SamplingOptions positional_options);
+
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_color(const SamplingColorOptions& options);
+
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_color(T&& value);
+
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `color` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_color(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingColorOptions positional_options);
+
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_fade(const SamplingFadeOptions& options);
+
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_fade(T&& value);
+
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `fade` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_fade(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingFadeOptions positional_options);
+
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move(const SamplingMoveOptions& options);
+
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_move(T&& value);
+
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `move` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveOptions positional_options);
+
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_x(const SamplingMoveXOptions& options);
+
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_move_x(T&& value);
+
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `moveX` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_x(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveXOptions positional_options);
+
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_y(const SamplingMoveYOptions& options);
+
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_move_y(T&& value);
+
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `moveY` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_move_y(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingMoveYOptions positional_options);
+
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_rotate(const SamplingRotateOptions& options);
+
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_rotate(T&& value);
+
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `rotate` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_rotate(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingRotateOptions positional_options);
+
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale(const SamplingScaleOptions& options);
+
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_scale(T&& value);
+
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `scale` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleOptions positional_options);
+
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale_vec(const SamplingScaleVecOptions& options);
+
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_sampling_scale_vec(T&& value);
+
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance);
+
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step);
+
+    /// Create the sampling of generated `scaleVec` commands: time step, reduction algorithm, tolerance, decimals and start/end thresholds.
+    Json create_sampling_scale_vec(std::optional<std::string> algorithm, std::optional<double> tolerance, std::optional<double> time_step, SamplingScaleVecOptions positional_options);
 
     /// Create an empty 2D scene value for building a baked storyboard.
     Scene2d create_scene2d(const SceneCreateOptions& options);
@@ -2932,14 +3265,23 @@ public:
     /// Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.
     World3d create_world3d(std::optional<std::vector<Node3dModel>> children, WorldCreateOptions positional_options);
 
-    /// Build and return the storyboard model authored through the generator runtime.
+    /// Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+    Json generate(const GeneratorGenerateOptions& options);
+
+    /// Build and return the storyboard model authored through the generator runtime. Baked objects are sampled with the generator's sampling layered with `sampling`/`options.sampling`, written in layer -> sprite -> start-time order, clipped to their in/out points, and then filtered, re-eased, offset and looped by the options.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<GenerateOptions>, T>, int> = 0> Json generate(T&& value);
+
+    /// Builds the storyboard with the default options (the effect entry point).
     virtual Json generate();
 
-    /// Bake a 2D or 3D scene into a storyboard model.
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
     Json generate_scene(const SceneGenerateOptions& options);
 
-    /// Bake a 2D or 3D scene into a storyboard model.
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
     template <typename T, std::enable_if_t<std::is_constructible_v<Scene, T>, int> = 0> Json generate_scene(T&& value);
+
+    /// Bake a 2D or 3D scene into a storyboard model, with optional time step, command sampling and generate options.
+    Json generate_scene(Scene scene, std::optional<GenerateOptions> options);
 
     /// Return a loaded beatmap by difficulty name, or null when it is missing.
     Beatmap get_beatmap(const BeatmapNameOptions& options);
@@ -3102,6 +3444,9 @@ public:
 
     /// Restore the storyboard to the most recent transaction snapshot.
     bool rollback_transaction();
+
+    /// Return the generator's configured command sampling.
+    Json sampling();
 
     /// Return the scenes created in the runtime and their count.
     Json scenes();

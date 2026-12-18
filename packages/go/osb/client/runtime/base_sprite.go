@@ -142,6 +142,32 @@ func (c *spriteBase) Commands(ctx context.Context) (*osb.SpriteCommandsResult, *
 	return c.api.Commands(ctx).HandleRequest(*body).Execute()
 }
 
+// Configure: Set the sprite's static configuration (name, export flags and After Effects-style in/out points) and return its information. Output clips the commands to the in/out points like a texture switch: commands crossing a point are split there and the state at the in point is held.
+//
+// ctx: The request context.
+// options: Set a sprite's (or animation's) static configuration: name, export flags and After Effects-style in/out points. Output clips the commands to the points: commands crossing a point are split there and the state at the in point is held, like a texture switch, so motion stays continuous.
+//
+// returns: The configured sprite information
+func (c *spriteBase) Configure(ctx context.Context, options osbClient.SpriteConfigureOptions) (*osb.SpriteInfo, *http.Response, error) {
+	body := osb.NewSpriteConfigureRequest(c.layer, c.sprite)
+	if options.CommandSplitThreshold != nil {
+		body.SetCommandSplitThreshold(*options.CommandSplitThreshold)
+	}
+	if options.Exclude != nil {
+		body.SetExclude(*options.Exclude)
+	}
+	if options.InPoint != nil {
+		body.SetInPoint(*options.InPoint)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	if options.OutPoint != nil {
+		body.SetOutPoint(*options.OutPoint)
+	}
+	return c.api.Configure(ctx).SpriteConfigureRequest(*body).Execute()
+}
+
 // EndGroup: Close the most recent loop or trigger command group on the sprite.
 //
 // ctx: The request context.

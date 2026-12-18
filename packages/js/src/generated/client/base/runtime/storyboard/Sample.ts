@@ -6,8 +6,8 @@ import type { ExportSettings } from '../../../../models/io/ExportSettings';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { SampleInfo } from '../../../../models/storyboard/SampleInfo';
 import type { Sample as SampleRuntime } from '../../../runtime/storyboard/Sample';
-import type { CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../../../options';
-import { isCreateSampleOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../../../options';
+import type { CreateSampleOptions, SampleConfigureOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../../../options';
+import { isCreateSampleOptions, isSampleConfigureOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../../../options';
 
 /**
  * The abstract osbClient `Sample` base client.
@@ -33,6 +33,15 @@ export abstract class Sample implements Disposable {
 
     /** Creates the public sample client for a layer/sample handle pair. */
     protected abstract createSampleClient(layer: number, sample: number): SampleRuntime;
+
+    /**
+     * Set the sample's static configuration (export flag and in/out points; a sample playing outside them is dropped from output) and return its information.
+     *
+     * @returns The configured sample information
+     */
+    async configure(options: SampleConfigureOptions): Promise<SampleInfo> {
+        return this.api.configure({ layer: this.layer, sample: this.sample, ...options });
+    }
 
     /**
      * Create a sound sample on a target layer and return its handle.

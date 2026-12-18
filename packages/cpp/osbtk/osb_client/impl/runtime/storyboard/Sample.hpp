@@ -6,6 +6,10 @@
 
 namespace osbtk::osb_client::detail {
 
+inline Json SampleBase::configure(const SampleConfigureOptions& options) {
+    return sb_->exec("Sample.configure", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
+}
+
 inline Sample SampleBase::create(const CreateSampleOptions& options) {
     sdk::Json handle = sb_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
     return create_sample_client(static_cast<int>(handle.at("layer").number()),
