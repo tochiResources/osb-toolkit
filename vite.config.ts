@@ -164,6 +164,12 @@ export default defineConfig({
                     },
                     dependabot: {
                         ecosystems: ['github-actions', 'npm', 'cargo'],
+                        groups: {
+                            'version-updates': {
+                                'applies-to': 'version-updates',
+                                patterns: ['*'],
+                            },
+                        },
                         security: {
                             vulnerabilities: { severity: 'all' },
                             pr: { strategy: 'grouped' },
