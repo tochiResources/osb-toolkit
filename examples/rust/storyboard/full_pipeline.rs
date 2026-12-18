@@ -17,7 +17,7 @@ use osb_sdk::osb_client::{
     Diagnostics, Node2dCreateOptions, Optimize, OptimizeStoryboardOptions, Parsing, Scene2d,
     TimelineContext, TimelineContextAddSceneOptions, TimelineContextAssignMapsetOptions,
     TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions,
-    TimelineContextTimeOptions, World, WorldAddTimelineOptions, WorldCreateOptions,
+    TimelineContextTimeOptions, World2d, WorldAddTimelineOptions, WorldCreateOptions,
     WorldGenerateOptions,
 };
 use serde_json::json;
@@ -103,7 +103,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         },
     })?;
 
-    let world = World::default().create(WorldCreateOptions {
+    let world = World2d::default().create(WorldCreateOptions {
         name: Some("pipeline-world".to_string()),
         ..Default::default()
     })?;

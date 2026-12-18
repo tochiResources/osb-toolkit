@@ -1,4 +1,4 @@
-// 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
+// 2D sprites and scene leaves created from a scene's layer.
 //
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/sprites2d.ts
@@ -8,46 +8,27 @@ import { Object2d, OsbLayer, OsbOrigin, Scene2d } from '@tochii/osb-sdk-js';
 async function main(): Promise<void> {
   const scene = new Scene2d();
   try {
-    const sprite2d = await scene.createSprite({
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
+    // Leaves come from a layer; the positional overloads cover the common fields.
+    const layer = await scene.getLayer2d('main', OsbLayer.Foreground);
+    const sprite2d = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+    const triangle2d = await layer.createTriangle('sb/tri.png', [100, 100], OsbOrigin.TopLeft);
+    const line2d = await layer.createLine('sb/line.png', [100, 100], OsbOrigin.CentreLeft);
+    const mesh2d = await layer.createMesh('sb/mesh.png', OsbOrigin.TopLeft);
+    const node2d = await scene.createNode({
+      layer: OsbLayer.Foreground,
+      name: 'root',
     });
-    const triangle2d = await scene.createTriangle({
-      texturePath: 'sb/tri.png',
-      origin: OsbOrigin.TopLeft,
-      bitmapSize: [100, 100],
-    });
-    const line2d = await scene.createLine({
-      texturePath: 'sb/line.png',
-      origin: OsbOrigin.CentreLeft,
-      bitmapSize: [100, 100],
-    });
-    const mesh2d = await scene.createMesh({
-      texturePath: 'sb/mesh.png',
-      origin: OsbOrigin.TopLeft,
-      bitmapSize: [100, 100],
-    });
-    const node2d = await scene.createNode({ layer: OsbLayer.Foreground, name: 'root' });
 
-    const spriteModel = sprite2d.value as never as { sprite?: unknown };
-    const triangleModel = triangle2d.value as never as { triangle?: unknown };
-    const lineModel = line2d.value as never as { line?: unknown };
-    const meshModel = mesh2d.value as never as { mesh?: unknown };
     const root = new Object2d(node2d.value as never);
-    const object2dWithChild = await root.addChild(spriteModel as never);
-    const node2dRange = await object2dWithChild.timeRange();
-    const object2dState = await object2dWithChild.stateAt(0);
+    const withChild = await root.addChild(sprite2d.value as never);
+    const range = await withChild.timeRange();
+    const state = await withChild.stateAt(0);
     root.dispose();
 
     console.log({
-      created: {
-        sprite: spriteModel.sprite !== undefined,
-        triangle: triangleModel.triangle !== undefined,
-        line: lineModel.line !== undefined,
-        mesh: meshModel.mesh !== undefined,
-      },
-      node2dRange,
-      object2dState,
+      created: [sprite2d, triangle2d, line2d, mesh2d].map(leaf => leaf.value !== undefined),
+      range,
+      state,
     });
   } finally {
     scene.dispose();

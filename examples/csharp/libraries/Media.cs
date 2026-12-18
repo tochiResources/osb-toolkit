@@ -82,9 +82,9 @@ public static class Media
                 }
             );
             object storyboard = ExampleHelpers.Attempt(
-                "Media.exportStoryboard",
+                "Media.exportStoryboardVideo",
                 () =>
-                    tochiRes.osbTK.Client.Libraries.Media.ExportStoryboard(
+                    tochiRes.osbTK.Client.Libraries.Media.ExportStoryboardVideo(
                         new StoryboardVideoOptions
                         {
                             Text = ExampleHelpers.Osb,

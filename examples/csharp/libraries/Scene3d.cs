@@ -22,12 +22,10 @@ public static class Scene3d
         using Generator generator = new();
         using Scene3dRuntime sceneClient = new();
         var node = sceneClient.CreateNode(OsbLayer.Foreground, "root3d");
-        var sprite = sceneClient.CreateSprite(
-            new Sprite3dCreateOptions { TexturePath = "sb/dot3d.png", Origin = 4 }
-        );
-        var line = sceneClient.CreateLine("sb/line3d.png");
-        var triangle = sceneClient.CreateTriangle("sb/tri3d.png");
-        var mesh = sceneClient.CreateMesh("mesh3d");
+        var sprite = sceneClient.GetLayer3d("main").CreateSprite("sb/dot3d.png", 4);
+        var line = sceneClient.GetLayer3d("main").CreateLine("sb/line3d.png");
+        var triangle = sceneClient.GetLayer3d("main").CreateTriangle("sb/tri3d.png");
+        var mesh = sceneClient.GetLayer3d("main").CreateMesh("mesh3d");
 
         using var root = new tochiRes.osbTK.Client.Runtime.Object3d(
             new Object3dModel(

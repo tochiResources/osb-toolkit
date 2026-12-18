@@ -28,7 +28,7 @@ public static class Curve
         Vector2 tangent = tochiRes.osbTK.Client.Core.Curve.Tangent(line, 0.5);
         Vector2 normal = tochiRes.osbTK.Client.Core.Curve.Normal(line, 0.5);
         double curvature = tochiRes.osbTK.Client.Core.Curve.Curvature(line, 0.5);
-        PointListResult sample = tochiRes.osbTK.Client.Core.Curve.Sample(9, line);
+        PointListResult sample = tochiRes.osbTK.Client.Core.Curve.Sample(line, 9);
         PointListResult flatten = tochiRes.osbTK.Client.Core.Curve.Flatten(line);
         double distance = tochiRes.osbTK.Client.Core.Curve.DistanceTo(line, new Vector2(50, 20));
         PointListResult offset = tochiRes.osbTK.Client.Core.Curve.Offset(line, 4);

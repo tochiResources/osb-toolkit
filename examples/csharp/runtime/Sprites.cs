@@ -73,7 +73,7 @@ public static class Sprites
                 SpriteCommandStats spriteStats = sprite.CommandStats();
                 TimeRangeResult spriteTimeRange = sprite.TimeRange();
                 bool active = sprite.IsActive(500);
-                bool inBounds = sprite.InScreenBounds(new Vector2(100, 100), 500);
+                bool inBounds = sprite.InScreenBounds(500, new Vector2(100, 100));
                 SpriteInfo initialState = sprite.SetInitialState(
                     new SpriteInitialStateOptions
                     {

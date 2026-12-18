@@ -34,42 +34,34 @@ public final class Parsing {
             Files.createDirectories(oszDir);
 
             Beatmap beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(Examples.OSU);
-            Object parsedFile =
-                    Examples.attempt(
-                            "Parsing.parseOsuFile",
-                            () -> {
-                                Beatmap parsed = moe.tochi.osbtk.client.core.Parsing.parseOsuFile(osuPath.toString());
-                                return parsed.getTitle();
-                            });
             ParseOsbResult parsedOsb = moe.tochi.osbtk.client.core.Parsing.parseOsb(Examples.OSB);
             PointListResult simplified =
-                    moe.tochi.osbtk.client.core.Parsing.simplify(
+                    moe.tochi.osbtk.client.core.Curve.simplify(
                             List.of(
                                     new Vector2().x(0.0).y(0.0),
                                     new Vector2().x(1.0).y(0.05),
                                     new Vector2().x(2.0).y(0.0)),
                             0.1);
-            ExportOsuResult exportedOsu = moe.tochi.osbtk.client.core.Parsing.exportOsu(beatmap);
+            ExportOsuResult exportedOsu = moe.tochi.osbtk.client.libraries.IO.exportOsu(beatmap);
             Object exportArchive =
                     archiveSummary(
                             Examples.attempt(
-                                    "Parsing.exportOsz",
+                                    "IO.exportOsz",
                                     () ->
-                                            moe.tochi.osbtk.client.core.Parsing.exportOsz(
-                                                    List.of(osuPath.toString()),
-                                                    oszPath.toString())));
+                                            moe.tochi.osbtk.client.libraries.IO.exportOsz(
+                                                    oszPath.toString(),
+                                                    List.of(osuPath.toString()))));
             Object importArchive =
                     archiveSummary(
                             Examples.attempt(
-                                    "Parsing.importOsz",
+                                    "IO.importOsz",
                                     () ->
-                                            moe.tochi.osbtk.client.core.Parsing.importOsz(
-                                                    oszDir.toString(), oszPath.toString())));
+                                            moe.tochi.osbtk.client.libraries.IO.importOsz(
+                                                    oszPath.toString(), oszDir.toString())));
 
             System.out.println(
                     Examples.map(
                             "audio", beatmap.getAudioFilename(),
-                            "parsedFile", parsedFile,
                             "parsedOsb", parsedOsb.getSpriteCount(),
                             "simplified", simplified.getPoints().size(),
                             "exportedOsu", exportedOsu.getText().length(),

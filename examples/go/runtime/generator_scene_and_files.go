@@ -11,11 +11,11 @@ import (
 	"context"
 	"path/filepath"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -56,9 +56,12 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		imported, _, err := sb.ImportOsb(ctx, options.TextRequestOptions{
-			Text: "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n",
-		})
+		// ImportOsb reads a .osb file from disk.
+		osbPath := filepath.Join(root, "import.osb")
+		if err := shared.WriteText(osbPath, "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"); err != nil {
+			panic(err)
+		}
+		imported, _, err := sb.ImportOsb(ctx, options.PathOptions{Path: osbPath})
 		if err != nil {
 			panic(err)
 		}

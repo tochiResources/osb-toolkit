@@ -17,38 +17,22 @@ int main() {
         const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(text_options);
         examples::print_field("audio", beatmap.audio_filename);
 
-        const auto parsed_file = examples::attempt("Parsing.parseOsuFile", [&] {
-            osbtk::osb_client::PathOptions path_options;
-            path_options.path = osu_path;
-            return osbtk::osb_client::Parsing::parse_osu_file(path_options);
-        });
-        if (parsed_file.ok) {
-            examples::print_field("parsedFile", parsed_file.value.title);
-        } else {
-            examples::print_field("parsedFile", parsed_file.error);
-        }
-
         text_options.text = examples::OSB;
         const osbtk::sdk::Json parsed_osb = osbtk::osb_client::Parsing::parse_osb(text_options);
         examples::print_field("parsedOsb", parsed_osb.at("spriteCount").number());
 
-        osbtk::osb_client::SimplifyOptions simplify;
-        simplify.points = {{0.0, 0.0}, {1.0, 0.05}, {2.0, 0.0}};
-        simplify.tolerance = 0.1;
-        examples::print_field("simplified",
-                              static_cast<int>(osbtk::osb_client::Parsing::simplify(simplify).points.size()));
+        // Curve simplification lives on Curve; .osu export and .osz archives on IO.
+        const osbtk::sdk::PointList simplified =
+            osbtk::osb_client::Curve::simplify({{0.0, 0.0}, {1.0, 0.05}, {2.0, 0.0}}, 0.1);
+        examples::print_field("simplified", static_cast<int>(simplified.points.size()));
 
-        osbtk::osb_client::ExportOsuOptions export_osu;
-        export_osu.beatmap = osbtk::osb_client::BeatmapModel(beatmap);
-        const osbtk::sdk::Json exported_osu = osbtk::osb_client::Parsing::export_osu(export_osu);
+        const osbtk::sdk::Json exported_osu =
+            osbtk::osb_client::IO::export_osu(osbtk::osb_client::BeatmapModel(beatmap));
         examples::print_field("exportedOsu",
                               static_cast<int>(exported_osu.at("text").string().size()));
 
-        const auto export_archive = examples::attempt("Parsing.exportOsz", [&] {
-            osbtk::osb_client::OszExportOptions options;
-            options.output = osz_path;
-            options.files = {osu_path};
-            return osbtk::osb_client::Parsing::export_osz(options);
+        const auto export_archive = examples::attempt("IO.exportOsz", [&] {
+            return osbtk::osb_client::IO::export_osz(osz_path, {osu_path});
         });
         if (export_archive.ok) {
             examples::print_field("exportArchive", export_archive.value);
@@ -56,11 +40,8 @@ int main() {
             examples::print_field("exportArchive", export_archive.error);
         }
 
-        const auto import_archive = examples::attempt("Parsing.importOsz", [&] {
-            osbtk::osb_client::OszImportOptions options;
-            options.path = osz_path;
-            options.output_dir = osz_dir;
-            return osbtk::osb_client::Parsing::import_osz(options);
+        const auto import_archive = examples::attempt("IO.importOsz", [&] {
+            return osbtk::osb_client::IO::import_osz(osz_path, osz_dir);
         });
         if (import_archive.ok) {
             examples::print_field("importArchive", import_archive.value);

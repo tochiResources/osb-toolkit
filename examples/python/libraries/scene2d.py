@@ -15,14 +15,11 @@ import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 from shared.helpers import as_model
 
 from osbtk import Generator
-from osbtk.client import Object2d, Scene2d as Scene2dClient
-from osbtk.client.options import (
-    Line2dCreateOptions,
-    Mesh2dCreateOptions,
-    Node2dCreateOptions,
-    Sprite2dCreateOptions,
-    Triangle2dCreateOptions,
+from osbtk.client import (
+    Object2d,
+    Scene2d as Scene2dClient,
 )
+from osbtk.client.options import Node2dCreateOptions
 from osbtk.models import (
     Node2d,
     Object2d as Object2dModel,
@@ -38,30 +35,10 @@ def main() -> None:
         root = scene_client.create_node(
             Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root")
         )
-        sprite = scene_client.create_sprite(
-            Sprite2dCreateOptions(texturePath="sb/dot.png", origin=OsbOrigin.CENTRE)
-        )
-        line = scene_client.create_line(
-            Line2dCreateOptions(
-                texturePath="sb/line.png",
-                origin=OsbOrigin.CENTRELEFT,
-                bitmapSize=[100, 100],
-            )
-        )
-        triangle = scene_client.create_triangle(
-            Triangle2dCreateOptions(
-                texturePath="sb/tri.png",
-                origin=OsbOrigin.TOPLEFT,
-                bitmapSize=[100, 100],
-            )
-        )
-        mesh = scene_client.create_mesh(
-            Mesh2dCreateOptions(
-                texturePath="sb/mesh.png",
-                origin=OsbOrigin.TOPLEFT,
-                bitmapSize=[100, 100],
-            )
-        )
+        sprite = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
+        line = scene_client.get_layer2d("main").create_line("sb/line.png", [100, 100], OsbOrigin.CENTRELEFT)
+        triangle = scene_client.get_layer2d("main").create_triangle("sb/tri.png", [100, 100], OsbOrigin.TOPLEFT)
+        mesh = scene_client.get_layer2d("main").create_mesh("sb/mesh.png", OsbOrigin.TOPLEFT, bitmapSize=[100, 100])
 
         sprite_model = as_model(Node2d, sprite.value)
         line_model = as_model(Node2d, line.value)

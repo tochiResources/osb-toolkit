@@ -1,4 +1,4 @@
-// Command helper client: selection, transforms, easing, quantization and generic call.
+// Command factories and the command editing helpers.
 
 using Newtonsoft.Json.Linq;
 
@@ -8,144 +8,84 @@ using tochiRes.osbTK.Model;
 
 using OsbExamples.Shared;
 
+using CommandLib = tochiRes.osbTK.Client.Core.Command;
+
 namespace OsbExamples.Libraries;
 
 public static class Command
 {
     public static void Main()
     {
-        List<StoryboardCommand> commands = ExampleHelpers.FadeCommands();
+        // Factories follow the OsbSprite argument order: easing, startTime, endTime, start, end.
+        // Shorter forms drop the easing, or give one time and value for an instant command.
+        List<StoryboardCommand> commands =
+        [
+            CommandLib.CreateFade(0, 100, 0, 1),
+            CommandLib.CreateFade(OsbEasing.OutQuad, 200, 300, 1, 0),
+            CommandLib.CreateMove(0, new Vector2(320, 240)),
+            CommandLib.CreateMoveX(OsbEasing.InOutSine, 0, 500, 100, 540),
+            CommandLib.CreateColor(0, new Color4(1, 0.5, 0.2, 1)),
+            CommandLib.CreateParameter(0, 300, ParameterType.Additive),
+            CommandLib.CreateRotate(0, 0.5),
+        ];
+        List<StoryboardCommand> fades = CommandLib.SelectCommands(
+            commands,
+            new CommandSelectCommandsOptions { Kind = StoryboardCommandKind.Fade }
+        );
 
+        // Editing helpers take the command list first, then their main values.
+        StoryboardCommandKind fade = StoryboardCommandKind.Fade;
         var results = new
         {
-            align = tochiRes.osbTK.Client.Core.Command.AlignCommands(
-                new CommandAlignCommandsOptions
-                {
-                    Commands = commands,
-                    Beat = 500,
-                    Offset = 0,
-                    Subdivision = 4,
-                    ValueStep = 0,
-                }
-            ),
-            applyBezier = tochiRes.osbTK.Client.Core.Command.ApplyBezier(
-                new CommandApplyBezierOptions
-                {
-                    Commands = commands,
-                    Kind = StoryboardCommandKind.Fade,
-                    X1 = 0.42,
-                    Y1 = 0,
-                    X2 = 0.58,
-                    Y2 = 1,
-                    Samples = 4,
-                }
-            ),
-            applyEasing = tochiRes.osbTK.Client.Core.Command.ApplyEasing(
-                new CommandApplyEasingOptions
-                {
-                    Commands = commands,
-                    Kind = StoryboardCommandKind.Fade,
-                    Easing = OsbEasing.OutQuad,
-                    Samples = 4,
-                }
-            ),
-            call = tochiRes.osbTK.Client.Core.Command.Call(
+            created = commands.Count,
+            fades = fades.Count,
+            align = CommandLib.AlignCommands(
+                commands,
+                new CommandAlignCommandsOptions { Beat = 500, Subdivision = 4 }
+            ).Count,
+            applyBezier = CommandLib.ApplyBezier(
+                fades, fade, 0.42, 0, 0.58, 1,
+                new CommandApplyBezierOptions { Samples = 4 }
+            ).Count,
+            applyEasing = CommandLib.ApplyEasing(
+                fades, fade, OsbEasing.OutQuad,
+                new CommandApplyEasingOptions { Samples = 4 }
+            ).Count,
+            call = CommandLib.Call(
                 "command.shiftCommands",
-                new JObject
-                {
-                    ["commands"] = JArray.FromObject(commands),
-                    ["delta"] = 50,
-                }
-            ),
-            duplicate = tochiRes.osbTK.Client.Core.Command.DuplicateCommands(
-                new CommandDuplicateCommandsOptions
-                {
-                    Commands = commands,
-                    Offset = 1000,
-                    Count = 2,
-                }
-            ),
-            filter = tochiRes.osbTK.Client.Core.Command.FilterCommands(
-                new CommandFilterCommandsOptions
-                {
-                    Commands = commands,
-                    Kind = StoryboardCommandKind.Fade,
-                    Start = 0,
-                    End = 150,
-                }
-            ),
-            flatten = tochiRes.osbTK.Client.Core.Command.FlattenCommands(
-                new CommandFlattenCommandsOptions { Commands = commands, Mode = FlattenMode.Mean }
-            ),
-            map = tochiRes.osbTK.Client.Core.Command.MapCommands(
-                new CommandMapCommandsOptions
-                {
-                    Commands = commands,
-                    ValueScale = 2,
-                    ValueOffset = 0,
-                }
-            ),
-            merge = tochiRes.osbTK.Client.Core.Command.MergeCommands(
-                new CommandMergeCommandsOptions { Commands = commands, Tolerance = 0 }
-            ),
-            quantize = tochiRes.osbTK.Client.Core.Command.QuantizeCommands(
-                new CommandQuantizeCommandsOptions
-                {
-                    Commands = commands,
-                    TimeStep = 50,
-                    ValueStep = 0.1,
-                }
-            ),
-            randomize = tochiRes.osbTK.Client.Core.Command.RandomizeCommands(
-                new CommandRandomizeCommandsOptions
-                {
-                    Commands = commands,
-                    Seed = 1,
-                    Min = 0,
-                    Max = 1,
-                }
-            ),
-            remove = tochiRes.osbTK.Client.Core.Command.RemoveCommands(
-                new CommandRemoveCommandsOptions
-                {
-                    Commands = commands,
-                    Kind = StoryboardCommandKind.Fade,
-                    Start = 0,
-                    End = 100,
-                }
-            ),
-            reverse = tochiRes.osbTK.Client.Core.Command.ReverseCommands(
-                new CommandReverseCommandsOptions
-                {
-                    Commands = commands,
-                    Start = 0,
-                    End = 300,
-                }
-            ),
-            scale = tochiRes.osbTK.Client.Core.Command.ScaleCommands(
-                new CommandScaleCommandsOptions
-                {
-                    Commands = commands,
-                    Factor = 2,
-                    Anchor = 0,
-                }
-            ),
-            select = tochiRes.osbTK.Client.Core.Command.SelectCommands(
-                new CommandSelectCommandsOptions { Commands = commands, Start = 150 }
-            ),
-            setEasing = tochiRes.osbTK.Client.Core.Command.SetEasing(
-                new CommandSetEasingOptions
-                {
-                    Commands = commands,
-                    Easing = OsbEasing.OutQuad,
-                }
-            ),
-            shift = tochiRes.osbTK.Client.Core.Command.ShiftCommands(
-                new CommandShiftCommandsOptions { Commands = commands, Delta = 100 }
-            ),
-            split = tochiRes.osbTK.Client.Core.Command.SplitCommands(
-                new CommandSplitCommandsOptions { Commands = commands, At = 150 }
-            ),
+                new JObject { ["commands"] = JArray.FromObject(fades), ["delta"] = 50 }
+            ).Count,
+            duplicate = CommandLib.DuplicateCommands(
+                fades,
+                new CommandDuplicateCommandsOptions { Offset = 1000, Count = 2 }
+            ).Count,
+            filter = CommandLib.FilterCommands(
+                commands,
+                new CommandFilterCommandsOptions { Kind = fade, Start = 0, End = 150 }
+            ).Count,
+            flatten = CommandLib.FlattenCommands(
+                fades,
+                new CommandFlattenCommandsOptions { Mode = FlattenMode.Mean }
+            ).Count,
+            map = CommandLib.MapCommands(fades, new CommandMapCommandsOptions { ValueScale = 2 }).Count,
+            merge = CommandLib.MergeCommands(fades).Count,
+            quantize = CommandLib.QuantizeCommands(
+                fades,
+                new CommandQuantizeCommandsOptions { TimeStep = 50, ValueStep = 0.1 }
+            ).Count,
+            randomize = CommandLib.RandomizeCommands(
+                fades,
+                new CommandRandomizeCommandsOptions { Seed = 1, Min = 0, Max = 1 }
+            ).Count,
+            remove = CommandLib.RemoveCommands(
+                commands,
+                new CommandRemoveCommandsOptions { Kind = fade, Start = 0, End = 100 }
+            ).Count,
+            reverse = CommandLib.ReverseCommands(fades, 0, 300).Count,
+            scale = CommandLib.ScaleCommands(fades, 2).Count,
+            setEasing = CommandLib.SetEasing(fades, OsbEasing.OutQuad).Count,
+            shift = CommandLib.ShiftCommands(commands, 100).Count,
+            split = CommandLib.SplitCommands(fades, 150).Count,
         };
 
         ExampleHelpers.Print(results);

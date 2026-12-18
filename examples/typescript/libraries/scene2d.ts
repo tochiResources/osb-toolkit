@@ -13,23 +13,12 @@ async function main(): Promise<void> {
       layer: OsbLayer.Foreground,
       name: 'root',
     });
-    const sprite = await sceneClient.createSprite({
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
-    });
-    const line = await sceneClient.createLine({
-      texturePath: 'sb/line.png',
-      origin: OsbOrigin.CentreLeft,
-      bitmapSize: [100, 100],
-    });
-    const triangle = await sceneClient.createTriangle({
-      texturePath: 'sb/tri.png',
-      origin: OsbOrigin.TopLeft,
-      bitmapSize: [100, 100],
-    });
-    const mesh = await sceneClient.createMesh({
-      texturePath: 'sb/mesh.png',
-      origin: OsbOrigin.TopLeft,
+    // Leaves come from one of the scene's layers.
+    const layer = await sceneClient.getLayer2d('main', OsbLayer.Foreground);
+    const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+    const line = await layer.createLine('sb/line.png', [100, 100], OsbOrigin.CentreLeft);
+    const triangle = await layer.createTriangle('sb/tri.png', [100, 100], OsbOrigin.TopLeft);
+    const mesh = await layer.createMesh('sb/mesh.png', OsbOrigin.TopLeft, null, {
       bitmapSize: [100, 100],
     });
 
@@ -44,7 +33,9 @@ async function main(): Promise<void> {
     const bound = new Scene2d(scene as never);
     const range = await bound.timeRange();
     bound.dispose();
-    const baked = await generator.generateScene({ scene2d: scene } as never);
+    const baked = await generator.generateScene({
+      scene2d: scene,
+    } as never);
 
     console.log({
       created: {

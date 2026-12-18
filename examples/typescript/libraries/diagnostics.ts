@@ -8,10 +8,10 @@ import { Parsing, client } from '@tochii/osb-sdk-js';
 import { OSB, OSU } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const beatmap = await Parsing.parseOsu({ text: OSU });
+  const beatmap = await Parsing.parseOsu(OSU);
   const results = {
-    osu: await client.diagnostics.diagnoseOsu({ text: OSU }),
-    osb: await client.diagnostics.diagnoseOsb({ text: OSB }),
+    osu: await client.diagnostics.diagnoseOsu(OSU),
+    osb: await client.diagnostics.diagnoseOsb(OSB),
     beatmap: await client.diagnostics.diagnoseBeatmap({ beatmap }),
     storyboard: await client.diagnostics.diagnoseStoryboard({
       storyboard: { layers: [] },

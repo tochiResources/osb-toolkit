@@ -1,13 +1,13 @@
-// 3D sprites and scene leaves: group node, sprite node and baking.
+// 3D sprites and scene leaves created from a scene layer, then baked.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example sprites3d
 
 use osb_sdk::models::{BakeOptions, Node3d, Node3dKind, OsbLayer, OsbOrigin, Scene3d};
 use osb_sdk::osb_client::{
-    Client, Generator, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions,
-    Scene3d as Scene3dClient, SceneGenerateOptions, Sprite3dCreateOptions,
-    Triangle3dCreateOptions,
+    Client, Generator, Layer3dLineCreateOptions, Layer3dMeshCreateOptions,
+    Layer3dSpriteCreateOptions, Layer3dTriangleCreateOptions, Node3dCreateOptions,
+    Scene3d as Scene3dClient, SceneGenerateOptions,
 };
 use serde_json::json;
 
@@ -20,28 +20,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
-    let sprite = scene.create_sprite(Sprite3dCreateOptions {
-        texture_path: "sb/dot.png".to_string(),
-        additive: Some(false),
-        frame_delay: None,
-        frames: None,
-        loop_type: None,
-        name: None,
+    // Leaves come from a layer of the scene.
+    let layer = scene.get_layer3d("main")?;
+    let sprite = layer.create_sprite(Layer3dSpriteCreateOptions {
         origin: Some(4),
+        ..Layer3dSpriteCreateOptions::new("sb/dot.png".to_string())
     })?;
-    let line = scene.create_line(Line3dCreateOptions {
-        texture_path: "sb/line.png".to_string(),
+    let line = layer.create_line(Layer3dLineCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
-        name: None,
         origin: Some(4),
+        ..Layer3dLineCreateOptions::new("sb/line.png".to_string())
     })?;
-    let triangle = scene.create_triangle(Triangle3dCreateOptions {
-        texture_path: "sb/tri.png".to_string(),
+    let triangle = layer.create_triangle(Layer3dTriangleCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
-        name: None,
         origin: Some(4),
+        ..Layer3dTriangleCreateOptions::new("sb/tri.png".to_string())
     })?;
-    let mesh = scene.create_mesh(Mesh3dCreateOptions {
+    let mesh = layer.create_mesh(Layer3dMeshCreateOptions {
         name: Some("mesh".to_string()),
     })?;
 

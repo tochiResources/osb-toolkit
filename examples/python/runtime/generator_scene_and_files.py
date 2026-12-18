@@ -19,7 +19,6 @@ from osbtk.client.options import (
     GeneratorContextOptions,
     LayerHandleOptions,
     PathOptions,
-    TextRequestOptions,
 )
 from osbtk.models import OsbLayer
 
@@ -46,11 +45,9 @@ def main() -> None:
             LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
         ).handle
         got_layer = generator.get_layer(created_layer).handle
-        imported = generator.import_osb(
-            TextRequestOptions(
-                text='[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
-            )
-        )
+        osb_path = root / "import.osb"
+        write_text(osb_path, '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n')
+        imported = generator.import_osb(str(osb_path))
         storyboard = generator.storyboard()
         sprite_count = generator.sprite_count()
         audio_duration = generator.audio_duration()

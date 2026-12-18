@@ -35,8 +35,8 @@ public static class Cameras
         Camera3dState camera3dState = camera3dValue.StateAt(0);
         Vector4 screen = camera3dValue.ToScreenSpace(
             camera3dState,
-            new Vector3(0, 0, 0),
-            camera3dState.ViewProjection
+            camera3dState.ViewProjection,
+            new Vector3(0, 0, 0)
         );
         double linearZ = camera3dValue.LinearizeZ(camera3dState, 0.5);
         double cameraOpacity = camera3dValue.OpacityAt(0);

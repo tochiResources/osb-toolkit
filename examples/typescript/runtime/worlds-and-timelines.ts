@@ -25,10 +25,9 @@ async function main(): Promise<void> {
 
     const sceneClient = new Scene2d();
     const root = await sceneClient.createNode();
-    const sprite = await sceneClient.createSprite({
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
-    });
+    const sprite = await (
+      await sceneClient.getLayer2d()
+    ).createSprite('sb/dot.png', OsbOrigin.Centre);
     const rootObject = new Object2d(root.value as never);
     const withChild = await rootObject.addChild(sprite.value as never);
     rootObject.dispose();
@@ -47,7 +46,9 @@ async function main(): Promise<void> {
         ],
       },
     } as never);
-    let worldWithCameras = await world.addScene({ scene: { scene2d: scene } } as never);
+    let worldWithCameras = await world.addScene({
+      scene: { scene2d: scene },
+    } as never);
     worldWithCameras = await worldWithCameras.addCamera({
       camera: { camera2d: low.value },
     });
@@ -65,9 +66,17 @@ async function main(): Promise<void> {
       timeline,
       mapset: { name: 'mapset', beatmaps: [easy, hard] },
     });
-    timeline = await client.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
-    const context = await client.timelineContext.contextInfo({ timeline, time: 0 });
-    const worldWithTimeline = await worldWithCameras.addTimeline({ timeline });
+    timeline = await client.timelineContext.selectDifficulty({
+      timeline,
+      difficulty: 'Hard',
+    });
+    const context = await client.timelineContext.contextInfo({
+      timeline,
+      time: 0,
+    });
+    const worldWithTimeline = await worldWithCameras.addTimeline({
+      timeline,
+    });
 
     low.dispose();
     high.dispose();

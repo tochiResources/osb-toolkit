@@ -17,18 +17,12 @@ from shared.helpers import as_model
 from osbtk import Generator
 from osbtk.client.options import (
     GeneratorCamera3dCreateOptions,
-    Line2dCreateOptions,
-    Mesh2dCreateOptions,
     Node3dCreateOptions,
     SceneCreateOptions,
     SceneGenerateOptions,
-    Sprite2dCreateOptions,
-    Triangle2dCreateOptions,
-    WorldCreateOptions,
 )
 from osbtk.models import (
     Camera3d,
-    DimensionKind,
     Node2d,
     Node3d,
     OsbOrigin,
@@ -41,22 +35,14 @@ from osbtk.models import (
 
 def main() -> None:
     with Generator() as generator:
-        sprite = generator.create_sprite2d(
-            Sprite2dCreateOptions(texturePath="sb/dot.png", origin=OsbOrigin.CENTRE)
-        )
-        line = generator.create_line2d(
-            Line2dCreateOptions(texturePath="sb/line.png")
-        )
-        triangle = generator.create_triangle2d(
-            Triangle2dCreateOptions(texturePath="sb/tri.png")
-        )
-        mesh = generator.create_mesh2d(Mesh2dCreateOptions(name="mesh"))
+        sprite = generator.get_layer2d("Foreground").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
+        line = generator.get_layer2d("Foreground").create_line("sb/line.png")
+        triangle = generator.get_layer2d("Foreground").create_triangle("sb/tri.png")
+        mesh = generator.get_layer2d("Foreground").create_mesh(name="mesh")
         node = generator.create_node3d(Node3dCreateOptions(name="root"))
         camera = generator.create_camera3d(GeneratorCamera3dCreateOptions())
         scene2d = generator.create_scene2d(SceneCreateOptions())
-        world = generator.create_world(
-            WorldCreateOptions(kind=DimensionKind.ENUM_3D)
-        )
+        world = generator.create_world3d()
 
         sprite_model = as_model(Node2d, sprite.value)
         line_model = as_model(Node2d, line.value)

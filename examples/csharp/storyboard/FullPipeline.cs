@@ -62,14 +62,7 @@ public static class FullPipeline
             var root = sceneClient.CreateNode(
                 new Node2dCreateOptions { Name = "root", Layer = OsbLayer.Foreground }
             );
-            var backdropClient = sceneClient.CreateSprite(
-                new Sprite2dCreateOptions
-                {
-                    TexturePath = "sb/bg.png",
-                    Name = "backdrop",
-                    Origin = OsbOrigin.Centre,
-                }
-            );
+            var backdropClient = sceneClient.GetLayer2d("main").CreateSprite("sb/bg.png", OsbOrigin.Centre, "backdrop");
             Node2dModel backdrop = ExampleHelpers.AsModel<Node2dModel>(backdropClient.Value);
             backdrop.Transform = new Transform2d(
                 position: new Channel2d(
@@ -86,14 +79,7 @@ public static class FullPipeline
                 ),
                 opacity: new Channel2d([new ChannelKeyframe(0, [1])])
             );
-            var titleClient = sceneClient.CreateSprite(
-                new Sprite2dCreateOptions
-                {
-                    TexturePath = "sb/title.png",
-                    Name = "title",
-                    Origin = OsbOrigin.Centre,
-                }
-            );
+            var titleClient = sceneClient.GetLayer2d("main").CreateSprite("sb/title.png", OsbOrigin.Centre, "title");
             Node2dModel title = ExampleHelpers.AsModel<Node2dModel>(titleClient.Value);
             title.Transform = new Transform2d(
                 position: new Channel2d([new ChannelKeyframe(0, [427, 220])]),

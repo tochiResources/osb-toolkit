@@ -31,7 +31,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

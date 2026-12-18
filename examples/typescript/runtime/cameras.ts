@@ -26,11 +26,17 @@ async function main(): Promise<void> {
       point: { x: 0, y: 0, z: 0 },
       transform: camera3dState.viewProjection!,
     });
-    const linearZ = await camera3dValue.linearizeZ({ camera: camera3dState, z: 0.5 });
+    const linearZ = await camera3dValue.linearizeZ({
+      camera: camera3dState,
+      z: 0.5,
+    });
     const cameraOpacity = await camera3dValue.opacityAt(0);
 
     console.log({
-      camera2d: { created: camera2dValue.value !== undefined, state: camera2dState },
+      camera2d: {
+        created: camera2dValue.value !== undefined,
+        state: camera2dState,
+      },
       camera3d: {
         created: camera3dValue.value !== undefined,
         screen,

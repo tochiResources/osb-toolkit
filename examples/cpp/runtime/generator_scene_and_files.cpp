@@ -29,10 +29,11 @@ int main() {
                 const int created_layer = generator.get_layer(lyrics_options).handle();
                 const int got_layer = generator.get_layer(created_layer).handle();
 
-                osbtk::osb_client::TextRequestOptions import_text;
-                import_text.text =
-                    "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n";
-                const int imported = generator.import_osb(import_text);
+                // import_osb reads a .osb file from disk.
+                const std::string osb_path = temp.file("import.osb");
+                examples::write_text(osb_path,
+                    "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n");
+                const int imported = generator.import_osb(osb_path);
                 const osbtk::sdk::Json storyboard = generator.storyboard();
                 const int sprite_count = generator.sprite_count();
                 const double audio_duration = generator.audio_duration();

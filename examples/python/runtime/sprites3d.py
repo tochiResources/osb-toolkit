@@ -12,47 +12,44 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import as_model, attempt
+from shared.helpers import (
+    as_model,
+    attempt,
+)
 
-from osbtk import Generator, client
+from osbtk import (
+    Generator,
+    client,
+)
 from osbtk.client import Object3d
 from osbtk.client.options import (
-    Line3dCreateOptions,
-    Line3dExCreateOptions,
-    Mesh3dCreateOptions,
     Mesh3dRotationFlipOptions,
     Node3dCreateOptions,
     Object3dStateOptions,
     ParseBytesOptions,
     ParseObjOptions,
-    Sprite3dCreateOptions,
-    Triangle3dCreateOptions,
 )
-from osbtk.models import Node3d, Object3d as Object3dModel, OsbLayer
+from osbtk.models import (
+    Node3d,
+    Object3d as Object3dModel,
+    OsbLayer,
+)
 
 
 def main() -> None:
     with Generator() as generator:
-        sprite3d = generator.create_sprite3d(
-            Sprite3dCreateOptions(texturePath="sb/3d.png", origin=4)
+        sprite3d = generator.get_layer3d("Foreground").create_sprite("sb/3d.png", 4)
+        triangle3d = generator.get_layer3d("Foreground").create_triangle("sb/tri3d.png")
+        line3d = generator.get_layer3d("Foreground").create_line("sb/body3d.png")
+        line3d_ex = generator.get_layer3d("Foreground").create_line_ex(
+            "sb/body3d.png",
+            "sb/edge.png",
+            "sb/cap.png",
+            startThickness=1,
+            endThickness=3,
+            orientedCaps=True,
         )
-        triangle3d = generator.create_triangle3d(
-            Triangle3dCreateOptions(texturePath="sb/tri3d.png")
-        )
-        line3d = generator.create_line3d(
-            Line3dCreateOptions(texturePath="sb/body3d.png")
-        )
-        line3d_ex = generator.create_line3d_ex(
-            Line3dExCreateOptions(
-                texturePath="sb/body3d.png",
-                edgeSprite="sb/edge.png",
-                capSprite="sb/cap.png",
-                startThickness=1,
-                endThickness=3,
-                orientedCaps=True,
-            )
-        )
-        mesh3d = generator.create_mesh3d(Mesh3dCreateOptions(name="mesh"))
+        mesh3d = generator.get_layer3d("Foreground").create_mesh("mesh")
         node3d = generator.create_node3d(
             Node3dCreateOptions(name="root3d", layer=OsbLayer.FOREGROUND)
         )

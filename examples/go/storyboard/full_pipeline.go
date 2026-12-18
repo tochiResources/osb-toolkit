@@ -15,11 +15,11 @@ import (
 	"path/filepath"
 	"strings"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -92,7 +92,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	backdropClient, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	if err != nil {
+		panic(err)
+	}
+	backdropClient, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/bg.png",
 		Name:        shared.Ptr("backdrop"),
 		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
@@ -116,7 +120,7 @@ func main() {
 	}
 	backdrop.SetTransform(backdropTransform)
 
-	titleClient, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	titleClient, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/title.png",
 		Name:        shared.Ptr("title"),
 		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),

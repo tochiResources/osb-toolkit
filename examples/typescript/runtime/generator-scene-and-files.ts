@@ -13,7 +13,7 @@ async function main(): Promise<void> {
   const root = await createTempRoot('runtime-generator');
   await client.io.writeString({ path: join(root, 'map.osu'), content: OSU });
   const projectFile = join(root, 'project.txt');
-  await client.io.writeString({ path: projectFile, content: 'project metadata' });
+  await client.io.writeString(projectFile, 'project metadata');
 
   try {
     await createStoryboard({ width: 640, height: 480 }, async generator => {
@@ -68,7 +68,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

@@ -54,7 +54,10 @@ async function main(): Promise<void> {
     scene2dCall: await client.helpers.scene2d.resolve({
       root: { name: 'root', children: [] },
     }),
-    scene3dCall: await client.helpers.scene3d.orbit({ radius: 10, count: 5 }),
+    scene3dCall: await client.helpers.scene3d.orbit({
+      radius: 10,
+      count: 5,
+    }),
   };
 
   const helpers = Helpers;
@@ -65,8 +68,14 @@ async function main(): Promise<void> {
       from: 0,
       to: 100,
     }),
-    commands: await helpers.commands('command.shiftCommands', { commands, delta: 50 }),
-    keyframes: await helpers.keyframes('keyframe.scaleKeyframes', { channel, factor: 2 }),
+    commands: await helpers.commands('command.shiftCommands', {
+      commands,
+      delta: 50,
+    }),
+    keyframes: await helpers.keyframes('keyframe.scaleKeyframes', {
+      channel,
+      factor: 2,
+    }),
   };
 
   console.log({ helperResults, helperService });

@@ -10,22 +10,22 @@ int main() {
             [&](osbtk::osb_client::Generator& sb) {
                 auto& generator = sb;
 
-                osbtk::osb_client::Sprite2dCreateOptions sprite_options;
+                osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
                 sprite_options.texture_path = "sb/dot.png";
                 sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
-                const osbtk::osb_client::Sprite2d sprite = generator.create_sprite2d(sprite_options);
+                const osbtk::osb_client::Sprite2d sprite = generator.get_layer2d("Foreground").create_sprite(sprite_options);
 
-                osbtk::osb_client::Line2dCreateOptions line_options;
+                osbtk::osb_client::Layer2dLineCreateOptions line_options;
                 line_options.texture_path = "sb/line.png";
-                const osbtk::osb_client::Line2d line = generator.create_line2d(line_options);
+                const osbtk::osb_client::Line2d line = generator.get_layer2d("Foreground").create_line(line_options);
 
-                osbtk::osb_client::Triangle2dCreateOptions triangle_options;
+                osbtk::osb_client::Layer2dTriangleCreateOptions triangle_options;
                 triangle_options.texture_path = "sb/tri.png";
-                const osbtk::osb_client::Triangle2d triangle = generator.create_triangle2d(triangle_options);
+                const osbtk::osb_client::Triangle2d triangle = generator.get_layer2d("Foreground").create_triangle(triangle_options);
 
-                osbtk::osb_client::Mesh2dCreateOptions mesh_options;
+                osbtk::osb_client::Layer2dMeshCreateOptions mesh_options;
                 mesh_options.name = "mesh";
-                const osbtk::osb_client::Mesh2d mesh = generator.create_mesh2d(mesh_options);
+                const osbtk::osb_client::Mesh2d mesh = generator.get_layer2d("Foreground").create_mesh(mesh_options);
 
                 osbtk::osb_client::Node3dCreateOptions node_options;
                 node_options.name = "root";
@@ -36,9 +36,7 @@ int main() {
 
                 osbtk::osb_client::SceneCreateOptions scene_options;
                 const osbtk::osb_client::Scene2d scene2d = generator.create_scene2d(scene_options);
-                osbtk::osb_client::WorldCreateOptions world_options;
-                world_options.kind = "3d";
-                const osbtk::osb_client::World world = generator.create_world(world_options);
+                const osbtk::osb_client::World3d world = generator.create_world3d(osbtk::osb_client::WorldCreateOptions{});
 
                 osbtk::osb_client::SceneGenerateOptions generated_options;
                 osbtk::osb_client::Scene2dModel scene_input;

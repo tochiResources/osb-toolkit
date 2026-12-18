@@ -64,14 +64,16 @@ export async function attempt<T>(
   try {
     return await run();
   } catch (error) {
-    return { unavailable: `${label}: ${error instanceof Error ? error.message : String(error)}` };
+    return {
+      unavailable: `${label}: ${error instanceof Error ? error.message : String(error)}`,
+    };
   }
 }
 
 /** Creates a temporary directory for an example and returns its path. */
 export async function createTempRoot(name: string): Promise<string> {
   const root = join(tmpdir(), `osbtk-ts-${name}-${Date.now()}`);
-  await client.io.createDirAll({ path: root });
+  await client.io.createDirAll(root);
   return root;
 }
 

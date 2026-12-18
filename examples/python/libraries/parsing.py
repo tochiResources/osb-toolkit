@@ -1,4 +1,6 @@
-"""Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives.
+"""Parsing library: `.osu` and `.osb` parsing.
+
+`.osu` export and `.osz` archives live on IO; curve simplification on Curve.
 
 Run from the repository root:
     python examples/python/libraries/parsing.py
@@ -21,14 +23,6 @@ from shared.helpers import (
 )
 
 from osbtk import client
-from osbtk.client.options import (
-    ExportOsuOptions,
-    OszExportOptions,
-    OszImportOptions,
-    PathOptions,
-    SimplifyOptions,
-    TextRequestOptions,
-)
 from osbtk.models import Vector2
 
 
@@ -41,34 +35,18 @@ def main() -> None:
     osz_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        beatmap = client.parsing.parse_osu(TextRequestOptions(text=OSU))
-        parsed_file = attempt(
-            "Parsing.parseOsuFile",
-            lambda: client.parsing.parse_osu_file(PathOptions(path=str(osu_path))),
+        beatmap = client.parsing.parse_osu(OSU)
+        parsed_osb = client.parsing.parse_osb(OSB)
+        simplified = client.curve.simplify(
+            [Vector2(x=0, y=0), Vector2(x=1, y=0.05), Vector2(x=2, y=0)], 0.1
         )
-        parsed_osb = client.parsing.parse_osb(TextRequestOptions(text=OSB))
-        simplified = client.parsing.simplify(
-            SimplifyOptions(
-                points=[
-                    Vector2(x=0, y=0),
-                    Vector2(x=1, y=0.05),
-                    Vector2(x=2, y=0),
-                ],
-                tolerance=0.1,
-            )
-        )
-        exported_osu = client.parsing.export_osu(ExportOsuOptions(beatmap=beatmap))
+        exported_osu = client.io.export_osu(beatmap)
+        # Archives pack and unpack mapset files.
         export_archive = attempt(
-            "Parsing.exportOsz",
-            lambda: client.parsing.export_osz(
-                OszExportOptions(output=str(osz_path), files=[str(osu_path)])
-            ),
+            "IO.exportOsz", lambda: client.io.export_osz(str(osz_path), [str(osu_path)])
         )
         import_archive = attempt(
-            "Parsing.importOsz",
-            lambda: client.parsing.import_osz(
-                OszImportOptions(path=str(osz_path), outputDir=str(osz_dir))
-            ),
+            "IO.importOsz", lambda: client.io.import_osz(str(osz_path), str(osz_dir))
         )
 
         def archive_summary(result: object) -> object:
@@ -83,11 +61,6 @@ def main() -> None:
         print(
             {
                 "audio": beatmap.audio_filename,
-                "parsedFile": (
-                    parsed_file["unavailable"]
-                    if isinstance(parsed_file, dict)
-                    else parsed_file.title
-                ),
                 "parsedOsb": parsed_osb.sprite_count,
                 "simplified": len(simplified.points),
                 "exportedOsu": len(exported_osu.text),

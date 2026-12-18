@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -23,19 +23,22 @@ func main() {
 		panic(err)
 	}
 
-	fade := func(startTime, endTime, start, end float64) osb.StoryboardCommand {
-		return osb.StoryboardCommand{
-			Kind:      osb.STORYBOARDCOMMANDKIND_FADE,
-			StartTime: startTime,
-			EndTime:   endTime,
-			Easing:    *osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start:     shared.ScalarCommandValue(start),
-			End:       shared.ScalarCommandValue(end),
+	// Factories take the required start time and value; EndTime, End and Easing
+	// are optional fields (unset end values make an instant command).
+	create := func(command *osb.StoryboardCommand, _ any, err error) osb.StoryboardCommand {
+		if err != nil {
+			panic(err)
 		}
+		return *command
 	}
+	fadeIn := options.NewCommandScalarCreateOptions(0, 0)
+	fadeIn.EndTime, fadeIn.End = shared.Ptr(100.0), shared.Ptr(1.0)
+	fadeOut := options.NewCommandScalarCreateOptions(200, 1)
+	fadeOut.EndTime, fadeOut.End = shared.Ptr(300.0), shared.Ptr(0.0)
+	fadeOut.Easing = osb.OsbEasingValue(osb.OSBEASING_OUT_QUAD)
 	commands := []osb.StoryboardCommand{
-		fade(0, 100, 0, 1),
-		fade(200, 300, 1, 0),
+		create(client.Command.CreateFade(ctx, fadeIn)),
+		create(client.Command.CreateFade(ctx, fadeOut)),
 	}
 	kind := osb.STORYBOARDCOMMANDKIND_FADE
 	easing := osb.OSBEASING_OUT_QUAD

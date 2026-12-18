@@ -10,11 +10,11 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -31,20 +31,24 @@ func main() {
 	defer sb.Close()
 
 	origin := int32(4)
-	sprite3d, _, err := sb.CreateSprite3d(ctx, options.Sprite3dCreateOptions{
+	layer3d, _, err := sb.GetLayer3d(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+	if err != nil {
+		panic(err)
+	}
+	sprite3d, _, err := layer3d.CreateSprite(ctx, options.Layer3dSpriteCreateOptions{
 		TexturePath: "sb/3d.png",
 		Origin:      &origin,
 	})
 	if err != nil {
 		panic(err)
 	}
-	triangle3d, _, err := sb.CreateTriangle3d(ctx, options.Triangle3dCreateOptions{
+	triangle3d, _, err := layer3d.CreateTriangle(ctx, options.Layer3dTriangleCreateOptions{
 		TexturePath: "sb/tri3d.png",
 	})
 	if err != nil {
 		panic(err)
 	}
-	line3dNode, _, err := sb.CreateLine3d(ctx, options.Line3dCreateOptions{
+	line3dNode, _, err := layer3d.CreateLine(ctx, options.Layer3dLineCreateOptions{
 		TexturePath: "sb/body3d.png",
 	})
 	if err != nil {
@@ -55,7 +59,7 @@ func main() {
 	startThickness := 1.0
 	endThickness := 3.0
 	orientedCaps := true
-	line3dEx, _, err := sb.CreateLine3dEx(ctx, options.Line3dExCreateOptions{
+	line3dEx, _, err := layer3d.CreateLineEx(ctx, options.Layer3dLineExCreateOptions{
 		TexturePath:    "sb/body3d.png",
 		EdgeSprite:     &edge,
 		CapSprite:      &capSprite,
@@ -67,7 +71,7 @@ func main() {
 		panic(err)
 	}
 	meshName := "mesh"
-	mesh3d, _, err := sb.CreateMesh3d(ctx, options.Mesh3dCreateOptions{
+	mesh3d, _, err := layer3d.CreateMesh(ctx, options.Layer3dMeshCreateOptions{
 		Name: &meshName,
 	})
 	if err != nil {

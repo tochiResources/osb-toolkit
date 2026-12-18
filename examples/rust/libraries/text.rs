@@ -1,32 +1,86 @@
-// Text library: laying glyphs out against a bitmap glyph atlas.
+// Text: styled text rendered to PNGs, split into letters, words or lines,
+// and placed as storyboard sprites that can be animated one unit at a time.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example text
 
-use osb_sdk::helpers::scene3d;
+#[path = "../shared/helpers.rs"]
+mod helpers;
+
+use helpers::create_temp_root;
+use osb_sdk::models::{
+    Color4, CommandRequestKind, CommandValue, ImageColor, ImageOptions, OsbOrigin, TextFont,
+    TextUnit, Vector2,
+};
+use osb_sdk::osb_client::{
+    CommandOptions, Generator, GeneratorContextOptions, Image, LayerTextCreateOptions, Text,
+    TextRenderOptions, TextStyleCreateOptions, TextUnitsOptions,
+};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let atlas = json!({
-        "lineHeight": 16.0,
-        "glyphs": {
-            "A": { "sprite": "sb/a.png", "advance": 12.0, "width": 10.0, "height": 12.0 },
-            "B": { "sprite": "sb/b.png", "advance": 11.0, "width": 10.0, "height": 12.0 }
-        }
-    });
-    let layout = scene3d::text("AB", atlas, json!({}))?;
-    let glyphs = layout
-        .get("glyphs")
-        .and_then(|value| value.as_array())
-        .map(|glyphs| glyphs.len())
-        .unwrap_or(0);
+    let root = create_temp_root("libraries-text")?;
+    let root_text = root.to_string_lossy().to_string();
+    let black = ImageColor { r: 0, g: 0, b: 0, a: 255 };
+
+    // An empty font uses the built-in bitmap font; set `family` for a system font
+    // or `path` for a font file. Effects apply to every rendered image.
+    let style = Text::create_style(TextStyleCreateOptions {
+        size: Some(32.0),
+        color: Some(Color4 { r: 1.0, g: 1.0, b: 1.0, a: 1.0 }),
+        font: Some(TextFont::default()),
+        letter_spacing: Some(2.0),
+        effects: Some(ImageOptions {
+            outline: Some(Some(Box::new(Image::create_outline((2, black.clone()))?))),
+            ..Default::default()
+        }),
+        ..Default::default()
+    })?;
+
+    let metrics = Text::measure(("Hello osbTK".to_string(),))?;
+    let image = Text::render(TextRenderOptions {
+        style: Some(style.clone()),
+        ..("Hello osbTK".to_string(), root.join("title.png").to_string_lossy().to_string()).into()
+    })?;
+    // One PNG per word, named by content so reruns reuse them.
+    let words = Text::render_units(TextUnitsOptions {
+        unit: Some(TextUnit::Word),
+        style: Some(style.clone()),
+        cleanup: Some(true),
+        ..("Hello wide world".to_string(), root.join("words").to_string_lossy().to_string()).into()
+    })?;
+
+    // createText places one sprite per letter inside a group on the layer.
+    let mut generator = Generator::new((640.0, 480.0));
+    generator.configure_context(GeneratorContextOptions {
+        mapset_path: Some(root_text.clone()),
+        ..Default::default()
+    })?;
+    let text = generator.get_layer("Foreground")?.create_text(LayerTextCreateOptions {
+        position: Some(Vector2::new(320.0, 240.0)),
+        unit: Some(TextUnit::Letter),
+        style: Some(style),
+        anchor: Some(OsbOrigin::Centre),
+        .."HELLO".to_string().into()
+    })?;
+    let mut group = generator.get_group(text.group as usize)?;
+    for (index, letter) in text.sprites.iter().enumerate() {
+        let start = index as f64 * 80.0;
+        let mut sprite = group.get_sprite(letter.sprite.sprite)?;
+        sprite.command(CommandOptions {
+            start: Some(CommandValue::scalar(0.0)),
+            end: Some(CommandValue::scalar(1.0)),
+            ..(CommandRequestKind::Fade, start, start + 300.0).into()
+        })?;
+    }
+
     let summary = json!({
-        "layout": glyphs,
-        "firstGlyph": layout
-            .get("glyphs")
-            .and_then(|value| value.as_array())
-            .and_then(|glyphs| glyphs.first()),
+        "size": [metrics.width, metrics.height],
+        "image": [image.width, image.height],
+        "words": words.units.iter().map(|unit| unit.text.clone()).collect::<Vec<_>>(),
+        "letters": text.sprites.len(),
     });
     println!("{}", serde_json::to_string_pretty(&summary)?);
+    std::fs::remove_dir_all(&root)?;
     Ok(())
 }

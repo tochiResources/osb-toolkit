@@ -19,9 +19,6 @@ from osbtk.client.options import (
     EasingValueOptions,
     OriginGetOriginVectorOptions,
     OriginInScreenBoundsOptions,
-    MathClampOptions,
-    MathColorLerpOptions,
-    MathVec2AddOptions,
 )
 from osbtk.models import Color4, CubicBezierEasing, OsbEasing, OsbOrigin, Vector2
 
@@ -43,23 +40,13 @@ def main() -> None:
             origin=origin_vector,
         )
     )
+    # Scalar helpers live on math; vectors and colors have their own classes.
     math = {
-        "clamp": client.math.clamp(MathClampOptions(value=5, min=0, max=1)),
-        "vec2Add": client.math.vec2_add(
-            MathVec2AddOptions(
-                a=Vector2(1, 2),
-                b=Vector2(3, 4),
-            )
-        ),
+        "clamp": client.math.clamp(5, 0, 1),
+        "vec2Add": client.vector2.add(Vector2(1, 2), Vector2(3, 4)),
         "vec2Dot": Vector2(1, 2).dot(Vector2(3, 4)),
         "vec2Length": Vector2(3, 4).length,
-        "colorLerp": client.math.color_lerp(
-            MathColorLerpOptions(
-                a=Color4.Red,
-                b=Color4.Blue,
-                t=0.5,
-            )
-        ),
+        "colorLerp": client.color.lerp(Color4.Red, Color4.Blue, 0.5),
         "colorMix": Color4.Red.lerp(Color4.Blue, 0.5),
         "pi": client.math.PI,
     }

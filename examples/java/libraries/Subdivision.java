@@ -26,10 +26,10 @@ public final class Subdivision {
                         () ->
                                 moe.tochi.osbtk.client.libraries.Subdivision
                                         .sprite(
-                                                List.of(0.5, 0.5),
-                                                new Vector2().x(100.0).y(100.0),
                                                 Examples.cameraContext(),
-                                                projection)
+                                                List.of(0.5, 0.5),
+                                                projection,
+                                                new Vector2().x(100.0).y(100.0))
                                         .getCells()
                                         .size());
 

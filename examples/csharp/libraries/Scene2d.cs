@@ -23,37 +23,10 @@ public static class Scene2d
         using Generator generator = new();
         using Scene2dRuntime sceneClient = new();
         var root = sceneClient.CreateNode(OsbLayer.Foreground, "root");
-        Sprite2dRuntime sprite = sceneClient.CreateSprite(
-            new Sprite2dCreateOptions
-            {
-                TexturePath = "sb/dot.png",
-                Origin = OsbOrigin.Centre,
-            }
-        );
-        var line = sceneClient.CreateLine(
-            new Line2dCreateOptions
-            {
-                TexturePath = "sb/line.png",
-                Origin = OsbOrigin.CentreLeft,
-                BitmapSize = [100, 100],
-            }
-        );
-        var triangle = sceneClient.CreateTriangle(
-            new Triangle2dCreateOptions
-            {
-                TexturePath = "sb/tri.png",
-                Origin = OsbOrigin.TopLeft,
-                BitmapSize = [100, 100],
-            }
-        );
-        var mesh = sceneClient.CreateMesh(
-            new Mesh2dCreateOptions
-            {
-                TexturePath = "sb/mesh.png",
-                Origin = OsbOrigin.TopLeft,
-                BitmapSize = [100, 100],
-            }
-        );
+        Sprite2dRuntime sprite = sceneClient.GetLayer2d("main").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+        var line = sceneClient.GetLayer2d("main").CreateLine("sb/line.png", [100, 100], OsbOrigin.CentreLeft);
+        var triangle = sceneClient.GetLayer2d("main").CreateTriangle("sb/tri.png", [100, 100], OsbOrigin.TopLeft);
+        var mesh = sceneClient.GetLayer2d("main").CreateMesh("sb/mesh.png", OsbOrigin.TopLeft, null, new Layer2dMeshCreateOptions { BitmapSize = [100, 100] });
 
         using var rootObject = new tochiRes.osbTK.Client.Runtime.Object2d(
             ExampleHelpers.AsModel<Object2dModel>(root.Value)

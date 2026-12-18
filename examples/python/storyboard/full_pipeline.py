@@ -13,24 +13,35 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, as_model, create_temp_root, remove_tree, write_text
+from shared.helpers import (
+    OSU,
+    as_model,
+    create_temp_root,
+    remove_tree,
+    write_text,
+)
 
-from osbtk import Generator, client
-from osbtk.client import Object2d, Scene2d as Scene2dClient
+from osbtk import (
+    Generator,
+    client,
+)
+from osbtk.client import (
+    Object2d,
+    Scene2d as Scene2dClient,
+)
 from osbtk.client.options import (
+    WorldCreateOptions,
     ExportSettings,
     Node2dCreateOptions,
     Object2dAddChildrenOptions,
     OptimizeOptions,
     OptimizeStoryboardOptions,
-    Sprite2dCreateOptions,
     TimelineContextAddSceneOptions,
     TimelineContextAssignMapsetOptions,
     TimelineContextCreateOptions,
     TimelineContextSelectDifficultyOptions,
     TimelineContextTimeOptions,
     WorldAddTimelineOptions,
-    WorldCreateOptions,
     WorldGenerateOptions,
 )
 from osbtk.models import (
@@ -80,11 +91,7 @@ def main() -> None:
         root = scene_client.create_node(
             Node2dCreateOptions(name="root", layer=OsbLayer.FOREGROUND)
         )
-        backdrop = scene_client.create_sprite(
-            Sprite2dCreateOptions(
-                texturePath="sb/bg.png", name="backdrop", origin=OsbOrigin.CENTRE
-            )
-        )
+        backdrop = scene_client.get_layer2d("main").create_sprite("sb/bg.png", OsbOrigin.CENTRE, "backdrop")
         backdrop_model = as_model(Node2d, backdrop.value)
         backdrop_model.transform = Transform2d(
             position=Channel2d(
@@ -101,11 +108,7 @@ def main() -> None:
             ),
             opacity=Channel2d(keys=[ChannelKeyframe(time=0, value=[1])]),
         )
-        title = scene_client.create_sprite(
-            Sprite2dCreateOptions(
-                texturePath="sb/title.png", name="title", origin=OsbOrigin.CENTRE
-            )
-        )
+        title = scene_client.get_layer2d("main").create_sprite("sb/title.png", OsbOrigin.CENTRE, "title")
         title_model = as_model(Node2d, title.value)
         title_model.transform = Transform2d(
             position=Channel2d(keys=[ChannelKeyframe(time=0, value=[427, 220])]),

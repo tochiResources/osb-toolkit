@@ -22,7 +22,12 @@ async function main(): Promise<void> {
     await generator.beginTransaction();
     const generatorCommitted = await generator.commitTransaction();
 
-    console.log({ rolledBack, committed, generatorRolledBack, generatorCommitted });
+    console.log({
+      rolledBack,
+      committed,
+      generatorRolledBack,
+      generatorCommitted,
+    });
   });
 }
 

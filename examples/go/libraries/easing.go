@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -29,11 +29,11 @@ func main() {
 	segments := []osb.EasingSegment{
 		{
 			Start: 0, End: 0.5, From: 0, To: 0.5,
-			Easing: *osb.NewNullableEasing(&inQuad),
+			Easing: *osb.NewNullableOsbEasing(&inQuad),
 		},
 		{
 			Start: 0.5, End: 1, From: 0.5, To: 1,
-			Easing: *osb.NewNullableEasing(&outQuad),
+			Easing: *osb.NewNullableOsbEasing(&outQuad),
 		},
 	}
 

@@ -1,32 +1,29 @@
-// Command helper client: selection, transforms, easing, quantization and
-// generic call.
+// Command factories and the command editing helpers.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example command
 
-use osb_sdk::models::{OsbEasing, StoryboardCommand, StoryboardCommandKind};
+use osb_sdk::models::{OsbEasing, StoryboardCommandKind};
+use osb_sdk::osb_client::{Command, CommandScalarCreateOptions};
 use osb_sdk::storyboarding::commands;
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let commands_input: Vec<StoryboardCommand> = serde_json::from_value(json!([
-        {
-            "kind": "fade",
-            "startTime": 0.0,
-            "endTime": 100.0,
-            "easing": "None",
-            "start": { "kind": "scalar", "value": 0.0 },
-            "end": { "kind": "scalar", "value": 1.0 }
-        },
-        {
-            "kind": "fade",
-            "startTime": 200.0,
-            "endTime": 300.0,
-            "easing": "None",
-            "start": { "kind": "scalar", "value": 1.0 },
-            "end": { "kind": "scalar", "value": 0.0 }
-        }
-    ]))?;
+    // A `(time, value)` tuple makes an instant command; struct update sets the rest.
+    let commands_input = vec![
+        Command::create_fade(CommandScalarCreateOptions {
+            end_time: Some(100.0),
+            end: Some(1.0),
+            ..(0.0, 0.0).into()
+        })?,
+        Command::create_fade(CommandScalarCreateOptions {
+            easing: Some(OsbEasing::OutQuad.into()),
+            end_time: Some(300.0),
+            end: Some(0.0),
+            ..(200.0, 1.0).into()
+        })?,
+    ];
+    let instant_move_x = Command::create_move_x((0.0, 320.0))?;
 
     let align = commands::align_commands(commands_input.clone(), 500.0, 0.0, 4, 0.0)?;
     let apply_bezier = commands::apply_bezier(
@@ -80,6 +77,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     )?;
 
     let summary = json!({
+        "instantMoveX": instant_move_x,
         "align": align.len(),
         "applyBezier": apply_bezier.len(),
         "applyEasing": apply_easing.len(),

@@ -105,20 +105,15 @@ public final class Media {
             }
             Object storyboard =
                     Examples.attempt(
-                            "Media.exportStoryboard",
+                            "Media.exportStoryboardVideo",
                             () ->
-                                    moe.tochi.osbtk.client.libraries.Media.exportStoryboard(
-                                                    StoryboardVideoOptions.builder()
-                                                            .text(Examples.OSB)
-                                                            .resourceDir(root.toString())
-                                                            .output(
-                                                                    root.resolve("storyboard.mp4")
-                                                                            .toString())
-                                                            .width(320)
-                                                            .height(180)
-                                                            .end(0.1)
-                                                            .fps(2.0)
-                                                            .build())
+                                    moe.tochi.osbtk.client.libraries.Media.exportStoryboardVideo(
+                                                    Examples.OSB,
+                                                    root.toString(),
+                                                    root.resolve("storyboard.mp4").toString(),
+                                                    320,
+                                                    180,
+                                                    StoryboardVideoOptions.builder().end(0.1).fps(2.0))
                                             .getDuration());
 
             System.out.println(

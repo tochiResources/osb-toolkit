@@ -14,44 +14,28 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 from shared.helpers import as_model
 
-from osbtk.client import Object2d, Scene2d as Scene2dClient
+from osbtk.client import (
+    Object2d,
+    Scene2d as Scene2dClient,
+)
 from osbtk.client.options import (
-    Line2dCreateOptions,
-    Mesh2dCreateOptions,
     Node2dCreateOptions,
     Object2dStateOptions,
-    Sprite2dCreateOptions,
-    Triangle2dCreateOptions,
 )
-from osbtk.models import Node2d, Object2d as Object2dModel, OsbLayer, OsbOrigin
+from osbtk.models import (
+    Node2d,
+    Object2d as Object2dModel,
+    OsbLayer,
+    OsbOrigin,
+)
 
 
 def main() -> None:
     with Scene2dClient() as scene_client:
-        sprite2d = scene_client.create_sprite(
-            Sprite2dCreateOptions(texturePath="sb/dot.png", origin=OsbOrigin.CENTRE)
-        )
-        triangle2d = scene_client.create_triangle(
-            Triangle2dCreateOptions(
-                texturePath="sb/tri.png",
-                origin=OsbOrigin.TOPLEFT,
-                bitmapSize=[100, 100],
-            )
-        )
-        line2d = scene_client.create_line(
-            Line2dCreateOptions(
-                texturePath="sb/line.png",
-                origin=OsbOrigin.CENTRELEFT,
-                bitmapSize=[100, 100],
-            )
-        )
-        mesh2d = scene_client.create_mesh(
-            Mesh2dCreateOptions(
-                texturePath="sb/mesh.png",
-                origin=OsbOrigin.TOPLEFT,
-                bitmapSize=[100, 100],
-            )
-        )
+        sprite2d = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE)
+        triangle2d = scene_client.get_layer2d("main").create_triangle("sb/tri.png", [100, 100], OsbOrigin.TOPLEFT)
+        line2d = scene_client.get_layer2d("main").create_line("sb/line.png", [100, 100], OsbOrigin.CENTRELEFT)
+        mesh2d = scene_client.get_layer2d("main").create_mesh("sb/mesh.png", OsbOrigin.TOPLEFT, bitmapSize=[100, 100])
         node2d = scene_client.create_node(
             Node2dCreateOptions(layer=OsbLayer.FOREGROUND, name="root")
         )

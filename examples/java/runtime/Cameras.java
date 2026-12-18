@@ -63,8 +63,8 @@ public final class Cameras {
             Vector4 screen =
                     camera3dValue.toScreenSpace(
                             camera3dState,
-                            new Vector3().x(0.0).y(0.0).z(0.0),
-                            camera3dState.getViewProjection());
+                            camera3dState.getViewProjection(),
+                            new Vector3().x(0.0).y(0.0).z(0.0));
             double linearZ = camera3dValue.linearizeZ(camera3dState, 0.5);
             double cameraOpacity = camera3dValue.opacityAt(0.0);
 

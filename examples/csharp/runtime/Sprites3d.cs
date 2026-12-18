@@ -28,23 +28,24 @@ public static class Sprites3d
     public static void Main()
     {
         using Generator generator = new();
-        var sprite3d = generator.CreateSprite3d(
-            new Sprite3dCreateOptions { TexturePath = "sb/3d.png", Origin = 4 }
-        );
-        var triangle3d = generator.CreateTriangle3d("sb/tri3d.png");
-        var line3dNode = generator.CreateLine3d("sb/body3d.png");
-        var line3dEx = generator.CreateLine3dEx(
-            new Line3dExCreateOptions
-            {
-                TexturePath = "sb/body3d.png",
-                EdgeSprite = "sb/edge.png",
-                CapSprite = "sb/cap.png",
-                StartThickness = 1,
-                EndThickness = 3,
-                OrientedCaps = true,
-            }
-        );
-        var mesh3d = generator.CreateMesh3d(new Mesh3dCreateOptions { Name = "mesh" });
+        var sprite3d = generator.GetLayer3d("Foreground").CreateSprite("sb/3d.png", 4);
+        var triangle3d = generator.GetLayer3d("Foreground").CreateTriangle("sb/tri3d.png");
+        var line3dNode = generator.GetLayer3d("Foreground").CreateLine("sb/body3d.png");
+        var line3dEx = generator
+            .GetLayer3d("Foreground")
+            .CreateLineEx(
+                "sb/body3d.png",
+                "sb/edge.png",
+                "sb/cap.png",
+                null,
+                new Layer3dLineExCreateOptions
+                {
+                    StartThickness = 1,
+                    EndThickness = 3,
+                    OrientedCaps = true,
+                }
+            );
+        var mesh3d = generator.GetLayer3d("Foreground").CreateMesh("mesh");
 
         var node3d = generator.CreateNode3d(
             new Node3dCreateOptions { Name = "root3d", Layer = OsbLayer.Foreground }
@@ -60,7 +61,7 @@ public static class Sprites3d
         var object3dWithChild = root.AddChild(spriteModel);
         TimeRangeResult node3dRange = object3dWithChild.TimeRange();
         Object3dState object3dState = object3dWithChild.StateAt(0);
-        Object3dState flipped = mesh3d.RotationFlip(object3dState, true);
+        Object3dState flipped = mesh3d.RotationFlip(object3dState, new Mesh3dRotationFlipOptions { Flip = true });
         Node3dModel parsedObj = tochiRes.osbTK.Client.Core.Parsing.ParseObj(
             "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
         );

@@ -29,9 +29,9 @@ async function main(): Promise<void> {
         ],
       });
 
-      const info = await client.media.info({ path: shapeOutput });
+      const info = await client.media.info(shapeOutput);
       const framesDir = join(root, 'frames');
-      await client.io.createDirAll({ path: framesDir });
+      await client.io.createDirAll(framesDir);
       const frames = await client.media.extractFrames({
         input: shapeOutput,
         outputDir: framesDir,
@@ -43,16 +43,18 @@ async function main(): Promise<void> {
         fps: 2,
       });
       const audioPath = join(root, 'extracted.wav');
-      await client.media.extractAudio({ input: clipPath, output: audioPath });
-      const storyboard = await client.media.exportStoryboard({
-        text: OSB,
-        resourceDir: root,
-        output: join(root, 'storyboard.mp4'),
-        width: 320,
-        height: 180,
-        end: 0.1,
-        fps: 2,
+      await client.media.extractAudio({
+        input: clipPath,
+        output: audioPath,
       });
+      const storyboard = await client.media.exportStoryboardVideo(
+        OSB,
+        root,
+        join(root, 'storyboard.mp4'),
+        320,
+        180,
+        { end: 0.1, fps: 2 }
+      );
       return {
         info: info.format,
         frames: frames.count,
@@ -64,7 +66,7 @@ async function main(): Promise<void> {
 
     console.log(results);
   } finally {
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

@@ -57,14 +57,7 @@ public static class TimelineContext
         using (Scene2dRuntime sceneClient = new())
         {
             var root = sceneClient.CreateNode(new Node2dCreateOptions());
-            var sprite = sceneClient.CreateSprite(
-                new Sprite2dCreateOptions
-                {
-                    TexturePath = "sb/dot.png",
-                    Name = "dot",
-                    Origin = OsbOrigin.Centre,
-                }
-            );
+            var sprite = sceneClient.GetLayer2d("main").CreateSprite("sb/dot.png", OsbOrigin.Centre, "dot");
             using var rootObject = new Object2dRuntime(
                 ExampleHelpers.AsModel<Object2dModel>(root.Value)
             );

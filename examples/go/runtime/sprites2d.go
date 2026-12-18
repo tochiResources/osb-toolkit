@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -29,7 +29,11 @@ func main() {
 	defer scene2d.Close()
 
 	centre := osb.OSBORIGIN_CENTRE
-	sprite2d, _, err := scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
+	layer2d, _, err := scene2d.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	if err != nil {
+		panic(err)
+	}
+	sprite2d, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/dot.png",
 		Origin:      &centre,
 	})
@@ -37,7 +41,7 @@ func main() {
 		panic(err)
 	}
 	topLeft := osb.OSBORIGIN_TOP_LEFT
-	triangle2d, _, err := scene2d.CreateTriangle(ctx, options.Triangle2dCreateOptions{
+	triangle2d, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{
 		TexturePath: "sb/tri.png",
 		Origin:      &topLeft,
 		BitmapSize:  []float64{100, 100},
@@ -46,7 +50,7 @@ func main() {
 		panic(err)
 	}
 	left := osb.OSBORIGIN_CENTRE_LEFT
-	line2d, _, err := scene2d.CreateLine(ctx, options.Line2dCreateOptions{
+	line2d, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{
 		TexturePath: "sb/line.png",
 		Origin:      &left,
 		BitmapSize:  []float64{100, 100},
@@ -55,7 +59,7 @@ func main() {
 		panic(err)
 	}
 	meshPath := "sb/mesh.png"
-	mesh2d, _, err := scene2d.CreateMesh(ctx, options.Mesh2dCreateOptions{
+	mesh2d, _, err := layer2d.CreateMesh(ctx, options.Layer2dMeshCreateOptions{
 		TexturePath: &meshPath,
 		Origin:      &topLeft,
 		BitmapSize:  []float64{100, 100},

@@ -99,7 +99,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 output: audio_text.clone(),
             })
             .map_err(|error| error.to_string())?;
-        let storyboard = osb_sdk::osb_client::Media::export_storyboard(StoryboardVideoOptions {
+        let storyboard = osb_sdk::osb_client::Media::export_storyboard_video(StoryboardVideoOptions {
                 text: OSB.to_string(),
                 resource_dir: root_text.clone(),
                 output: storyboard_text.clone(),

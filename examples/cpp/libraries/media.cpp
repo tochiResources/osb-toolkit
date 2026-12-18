@@ -58,14 +58,10 @@ int main() {
             }
 
             osbtk::osb_client::StoryboardVideoOptions video;
-            video.text = examples::OSB;
-            video.resource_dir = temp.path.string();
-            video.output = temp.file("storyboard.mp4");
-            video.width = 320;
-            video.height = 180;
             video.end = 0.1;
             video.fps = 2.0;
-            const osbtk::sdk::Json storyboard = osbtk::osb_client::Media::export_storyboard(video);
+            const osbtk::sdk::Json storyboard = osbtk::osb_client::Media::export_storyboard_video(
+                examples::OSB, temp.path.string(), temp.file("storyboard.mp4"), 320, 180, video);
 
             std::string summary = "{\"info\":" +
                 osbtk::sdk::detail::quote(info.at("format").string()) +

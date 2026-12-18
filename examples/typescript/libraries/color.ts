@@ -29,14 +29,20 @@ async function main(): Promise<void> {
     applyChannel: await attempt('Color.applyChannel', () =>
       CoreColor.applyChannel({ channel, op: 'lighten', amount: 0.2 })
     ),
-    call: await CoreColor.call({ name: 'color.grayscale', input: { color: RGB } }),
-    complement: await CoreColor.complement({ color: RGB }),
+    call: await CoreColor.call({
+      name: 'color.grayscale',
+      input: { color: RGB },
+    }),
+    complement: await CoreColor.complement(RGB),
     darken: await CoreColor.darken({ color: RGB, amount: 0.2 }),
     desaturate: await CoreColor.desaturate({ color: RGB, amount: 0.2 }),
     fade: await CoreColor.fade({ color: RGB, alpha: 0.2 }),
     fadeIn: await CoreColor.fadeIn({ color: RGB, amount: 0.2 }),
     fadeOut: await CoreColor.fadeOut({ color: RGB, amount: 0.2 }),
-    fromSpace: await CoreColor.fromSpace({ value: { x: 1, y: 0, z: 0, w: 1 }, space: 'rgb' }),
+    fromSpace: await CoreColor.fromSpace({
+      value: { x: 1, y: 0, z: 0, w: 1 },
+      space: 'rgb',
+    }),
     gradient: await CoreColor.gradient({ stops, t: 0.5, space: 'rgb' }),
     gradientChannel: await CoreColor.gradientChannel({
       stops,
@@ -44,10 +50,14 @@ async function main(): Promise<void> {
       start: 0,
       end: 100,
     }),
-    grayscale: await CoreColor.grayscale({ color: RGB }),
-    invert: await CoreColor.invert({ color: RGB }),
+    grayscale: await CoreColor.grayscale(RGB),
+    invert: await CoreColor.invert(RGB),
     lighten: await CoreColor.lighten({ color: RGB, amount: 0.2 }),
-    mix: await CoreColor.mix({ color: RGB, other: { r: 0, g: 0, b: 1, a: 1 }, weight: 0.5 }),
+    mix: await CoreColor.mix({
+      color: RGB,
+      other: { r: 0, g: 0, b: 1, a: 1 },
+      weight: 0.5,
+    }),
     offset: await CoreColor.offset({
       color: RGB,
       space: 'rgb',
@@ -83,11 +93,18 @@ async function main(): Promise<void> {
       space: 'rgb',
       factor: { x: 1.1, y: 1, z: 1, w: 1 },
     }),
-    setComponent: await CoreColor.setComponent({ color: RGB, component: 0, value: 0.5 }),
+    setComponent: await CoreColor.setComponent({
+      color: RGB,
+      component: 0,
+      value: 0.5,
+    }),
     shade: await CoreColor.shade({ color: RGB, weight: 0.5 }),
     tint: await CoreColor.tint({ color: RGB, weight: 0.5 }),
     toSpace: await CoreColor.toSpace({ color: RGB, space: 'hsl' }),
-    transparentize: await CoreColor.transparentize({ color: RGB, amount: 0.2 }),
+    transparentize: await CoreColor.transparentize({
+      color: RGB,
+      amount: 0.2,
+    }),
     withAlpha: await CoreColor.withAlpha({ color: RGB, alpha: 0.5 }),
   };
 

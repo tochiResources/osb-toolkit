@@ -43,12 +43,12 @@ int main() {
             "{\"timeline\":" + examples::json_text(timeline) + ",\"time\":1000}");
 
         osbtk::osb_client::Scene2d scene_factory;
-        osbtk::osb_client::Sprite2dCreateOptions sprite_options;
+        osbtk::osb_client::Layer2dSpriteCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot.png";
         sprite_options.name = "dot";
         sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
         const osbtk::osb_client::Sprite2d sprite =
-            scene_factory.create_sprite(sprite_options);
+            scene_factory.get_layer2d("main").create_sprite(sprite_options);
         osbtk::osb_client::Scene2dModel scene_model;
         scene_model.name = "timeline-scene";
         osbtk::osb_client::Node2dModel sprite_node;
@@ -67,7 +67,7 @@ int main() {
         (void)sprite;
 
         osbtk::sdk::Json world = examples::raw_call(
-            lib, "World.create", "{\"name\":\"timeline-world\"}");
+            lib, "World2d.create", "{\"name\":\"timeline-world\"}");
         world = examples::raw_call(
             lib, "World.addTimeline",
             "{\"world\":" + examples::json_text(world) +

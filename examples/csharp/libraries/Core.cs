@@ -21,7 +21,7 @@ public static class Core
                 Easing = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
             }
         );
-        Vector2 originVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(100, OsbOrigin.Centre, 100);
+        Vector2 originVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(OsbOrigin.Centre, 100, 100);
         bool inBounds = tochiRes.osbTK.Client.Core.Origin.InScreenBounds(
             new Vector2(50, 50),
             new Vector2(427, 240),

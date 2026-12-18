@@ -15,15 +15,18 @@ async function main(): Promise<void> {
       { x: 100, y: 0 },
     ],
   };
-  const bounds = await Curve.boundingBox({ curve: line });
-  const length = await Curve.length({ curve: line });
+  const bounds = await Curve.boundingBox(line);
+  const length = await Curve.length(line);
   const point = await Curve.point({ curve: line, t: 0.5 });
   const tangent = await Curve.tangent({ curve: line, t: 0.5 });
   const normal = await Curve.normal({ curve: line, t: 0.5 });
   const curvature = await Curve.curvature({ curve: line, t: 0.5 });
   const sample = await Curve.sample({ curve: line, count: 9 });
-  const flatten = await Curve.flatten({ curve: line });
-  const distance = await Curve.distanceTo({ curve: line, point: { x: 50, y: 20 } });
+  const flatten = await Curve.flatten(line);
+  const distance = await Curve.distanceTo({
+    curve: line,
+    point: { x: 50, y: 20 },
+  });
   const offset = await Curve.offset({ curve: line, distance: 4 });
   const arc = await Curve.arc({
     center: { x: 0, y: 0 },

@@ -5,7 +5,6 @@ import java.nio.file.Path;
 import java.util.List;
 
 import moe.tochi.osbtk.client.Node2dCreateOptions;
-import moe.tochi.osbtk.client.Sprite2dCreateOptions;
 import moe.tochi.osbtk.client.TimelineContextAddSceneOptions;
 import moe.tochi.osbtk.client.TimelineContextAssignMapsetOptions;
 import moe.tochi.osbtk.client.TimelineContextCreateOptions;
@@ -72,12 +71,7 @@ public final class FullPipeline {
                                     .layer(OsbLayer.FOREGROUND)
                                     .build());
             moe.tochi.osbtk.client.runtime.Sprite2d backdropClient =
-                    sceneClient.createSprite(
-                            Sprite2dCreateOptions.builder()
-                                    .texturePath("sb/bg.png")
-                                    .name("backdrop")
-                                    .origin(OsbOrigin.CENTRE)
-                                    .build());
+                    sceneClient.getLayer2d("main").createSprite("sb/bg.png", OsbOrigin.CENTRE, "backdrop");
             Node2d backdrop = Examples.asModel(backdropClient.value(), Node2d.class);
             backdrop.transform(
                     new Transform2d()
@@ -89,12 +83,7 @@ public final class FullPipeline {
                                     new ChannelKeyframe(1000.0, List.of(1.0, 1.0)))))
                             .opacity(new Channel2d(List.of(new ChannelKeyframe(0.0, List.of(1.0))))));
             moe.tochi.osbtk.client.runtime.Sprite2d titleClient =
-                    sceneClient.createSprite(
-                            Sprite2dCreateOptions.builder()
-                                    .texturePath("sb/title.png")
-                                    .name("title")
-                                    .origin(OsbOrigin.CENTRE)
-                                    .build());
+                    sceneClient.getLayer2d("main").createSprite("sb/title.png", OsbOrigin.CENTRE, "title");
             Node2d title = Examples.asModel(titleClient.value(), Node2d.class);
             title.transform(
                     new Transform2d()

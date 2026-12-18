@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -35,20 +35,24 @@ func main() {
 		panic(err)
 	}
 	origin := int32(4)
-	sprite, _, err := sceneClient.CreateSprite(ctx, options.Sprite3dCreateOptions{TexturePath: "sb/dot3d.png", Origin: &origin})
+	layer3d, _, err := sceneClient.GetLayer3d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := sceneClient.CreateLine(ctx, options.Line3dCreateOptions{TexturePath: "sb/line3d.png"})
+	sprite, _, err := layer3d.CreateSprite(ctx, options.Layer3dSpriteCreateOptions{TexturePath: "sb/dot3d.png", Origin: &origin})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := sceneClient.CreateTriangle(ctx, options.Triangle3dCreateOptions{TexturePath: "sb/tri3d.png"})
+	line, _, err := layer3d.CreateLine(ctx, options.Layer3dLineCreateOptions{TexturePath: "sb/line3d.png"})
+	if err != nil {
+		panic(err)
+	}
+	triangle, _, err := layer3d.CreateTriangle(ctx, options.Layer3dTriangleCreateOptions{TexturePath: "sb/tri3d.png"})
 	if err != nil {
 		panic(err)
 	}
 	meshName := "mesh3d"
-	mesh, _, err := sceneClient.CreateMesh(ctx, options.Mesh3dCreateOptions{Name: &meshName})
+	mesh, _, err := layer3d.CreateMesh(ctx, options.Layer3dMeshCreateOptions{Name: &meshName})
 	if err != nil {
 		panic(err)
 	}

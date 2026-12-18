@@ -109,7 +109,9 @@ inline osbtk::osb_client::Camera3dState parse_camera3d_state(const Json& json) {
     state.near_fade = json.at("nearFade").number();
     state.resolution_scale = json.at("resolutionScale").number();
     const Json& matrix = json.at("viewProjection").at("m");
+    // Matrix4{} starts as the identity, so replace its elements instead of appending.
     state.view_projection = osbtk::osb_client::Matrix4{};
+    state.view_projection->m.clear();
     for (const Json& element : matrix.array()) {
         state.view_projection->m.push_back(element.number());
     }
@@ -124,10 +126,12 @@ inline osbtk::osb_client::Object3dState parse_object3d_state(const Json& json) {
     state.rotation_before = parse_vec3(json.at("rotationBefore"));
     state.rotation_xyz = parse_vec3(json.at("rotationXyz"));
     state.time = json.at("time").number();
-    state.world_transform = osbtk::osb_client::Matrix4{};
+    std::vector<double> matrix;
     for (const Json& element : json.at("worldTransform").at("m").array()) {
-        state.world_transform->m.push_back(element.number());
+        matrix.push_back(element.number());
     }
+    state.world_transform = osbtk::osb_client::Matrix4{};
+    state.world_transform->m = matrix;
     state.z_depth = json.at("zDepth").number();
     return state;
 }

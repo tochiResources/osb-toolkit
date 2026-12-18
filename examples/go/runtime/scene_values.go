@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -26,23 +26,27 @@ func main() {
 	defer sb.Close()
 
 	centre := osb.OSBORIGIN_CENTRE
-	sprite, _, err := sb.CreateSprite2d(ctx, options.Sprite2dCreateOptions{
+	layer2d, _, err := sb.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
+	if err != nil {
+		panic(err)
+	}
+	sprite, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{
 		TexturePath: "sb/dot.png",
 		Origin:      &centre,
 	})
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := sb.CreateLine2d(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png"})
+	line, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{TexturePath: "sb/line.png"})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := sb.CreateTriangle2d(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png"})
+	triangle, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{TexturePath: "sb/tri.png"})
 	if err != nil {
 		panic(err)
 	}
 	meshName := "mesh"
-	mesh, _, err := sb.CreateMesh2d(ctx, options.Mesh2dCreateOptions{Name: &meshName})
+	mesh, _, err := layer2d.CreateMesh(ctx, options.Layer2dMeshCreateOptions{Name: &meshName})
 	if err != nil {
 		panic(err)
 	}
@@ -61,10 +65,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	kind := osb.DIMENSIONKIND__3D
-	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{
-		Kind: &kind,
-	})
+	world, _, err := sb.CreateWorld3d(ctx, options.WorldCreateOptions{})
 	if err != nil {
 		panic(err)
 	}

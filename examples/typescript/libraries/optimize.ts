@@ -18,21 +18,21 @@ async function main(): Promise<void> {
     deduplicateSprites: false,
     sortSprites: false,
   };
-  const optimizedOsb = await client.optimize.optimizeOsb({ text: OSB, options: optimizeOptions });
-  const optimizedOsu = await client.optimize.optimizeOsu({ text: OSU });
-  const exportedOsb = await client.optimize.exportOsb({
-    text: OSB,
+  const optimizedOsb = await client.optimize.optimizeOsb(OSB, optimizeOptions);
+  const optimizedOsu = await client.optimize.optimizeOsu(OSU);
+  // Plain export (no optimization) lives on IO.
+  const exportedOsb = await client.io.exportOsb(OSB, {
     exportSettings: { numberPrecision: 3 },
   });
-  const exportedStoryboard = await client.optimize.exportStoryboard({
-    storyboard: { layers: [] },
-    exportSettings: { useFloatForMove: true },
-  });
-  const optimizedStoryboard = await client.optimize.optimizeStoryboard({
-    storyboard: { layers: [] },
-    options: optimizeOptions,
-    exportSettings: { numberPrecision: 3 },
-  });
+  const exportedStoryboard = await client.io.exportStoryboard(
+    { layers: [] },
+    { exportSettings: { useFloatForMove: true } }
+  );
+  const optimizedStoryboard = await client.optimize.optimizeStoryboard(
+    { layers: [] },
+    optimizeOptions,
+    { exportSettings: { numberPrecision: 3 } }
+  );
 
   console.log({
     osb: optimizedOsb.osb.length,

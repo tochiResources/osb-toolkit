@@ -1,16 +1,14 @@
 package runtime;
 
+import moe.tochi.osbtk.client.Layer2dMeshCreateOptions;
 import java.util.List;
 
 import moe.tochi.osbtk.client.GeneratorCamera3dCreateOptions;
-import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
 import moe.tochi.osbtk.client.SceneCreateOptions;
-import moe.tochi.osbtk.client.Sprite2dCreateOptions;
 import moe.tochi.osbtk.client.WorldCreateOptions;
 import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.model.Camera3d;
-import moe.tochi.osbtk.model.DimensionKind;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -31,18 +29,13 @@ public final class SceneValues {
                                 .configuration(Examples.statelessClient())
                                 .build())) {
             moe.tochi.osbtk.client.runtime.Sprite2d sprite =
-                    generator.createSprite2d(
-                            Sprite2dCreateOptions.builder()
-                                    .texturePath("sb/dot.png")
-                                    .origin(OsbOrigin.CENTRE)
-                                    .build());
+                    generator.getLayer2d("Foreground").createSprite("sb/dot.png", OsbOrigin.CENTRE);
             moe.tochi.osbtk.client.runtime.Line2d line =
-                    generator.createLine2d("sb/line.png");
+                    generator.getLayer2d("Foreground").createLine("sb/line.png");
             moe.tochi.osbtk.client.runtime.Triangle2d triangle =
-                    generator.createTriangle2d("sb/tri.png");
+                    generator.getLayer2d("Foreground").createTriangle("sb/tri.png");
             moe.tochi.osbtk.client.runtime.Mesh2d mesh =
-                    generator.createMesh2d(
-                            Mesh2dCreateOptions.builder().name("mesh").build());
+                    generator.getLayer2d("Foreground").createMesh(Layer2dMeshCreateOptions.builder().name("mesh").build());
             moe.tochi.osbtk.client.runtime.Node3d node =
                     generator.createNode3d(
                             Node3dCreateOptions.builder().name("root").build());
@@ -51,11 +44,7 @@ public final class SceneValues {
                             GeneratorCamera3dCreateOptions.builder().build());
             moe.tochi.osbtk.client.runtime.Scene2d scene2d =
                     generator.createScene2d(SceneCreateOptions.builder().build());
-            moe.tochi.osbtk.client.runtime.World world =
-                    generator.createWorld(
-                            WorldCreateOptions.builder()
-                                    .kind(DimensionKind._3D)
-                                    .build());
+            moe.tochi.osbtk.client.runtime.World3d world = generator.createWorld3d();
             Node2d spriteModel = Examples.asModel(sprite.value(), Node2d.class);
             Node2d lineModel = Examples.asModel(line.value(), Node2d.class);
             Node2d triangleModel = Examples.asModel(triangle.value(), Node2d.class);

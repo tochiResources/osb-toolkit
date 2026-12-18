@@ -3,7 +3,6 @@ package runtime;
 import java.util.List;
 
 import moe.tochi.osbtk.client.Node2dCreateOptions;
-import moe.tochi.osbtk.client.Sprite2dCreateOptions;
 import moe.tochi.osbtk.client.TimelineContextAddSceneOptions;
 import moe.tochi.osbtk.client.TimelineContextAssignMapsetOptions;
 import moe.tochi.osbtk.client.TimelineContextCreateOptions;
@@ -62,12 +61,7 @@ public final class TimelineContext {
             moe.tochi.osbtk.client.runtime.Node2d root =
                     sceneClient.createNode(Node2dCreateOptions.builder().build());
             moe.tochi.osbtk.client.runtime.Sprite2d sprite =
-                    sceneClient.createSprite(
-                            Sprite2dCreateOptions.builder()
-                                    .texturePath("sb/dot.png")
-                                    .name("dot")
-                                    .origin(OsbOrigin.CENTRE)
-                                    .build());
+                    sceneClient.getLayer2d("main").createSprite("sb/dot.png", OsbOrigin.CENTRE, "dot");
             try (moe.tochi.osbtk.client.runtime.Object2d rootObject =
                     new moe.tochi.osbtk.client.runtime.Object2d(root.value())) {
                 moe.tochi.osbtk.client.runtime.Object2d withChild =

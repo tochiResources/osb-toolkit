@@ -15,14 +15,11 @@ import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 from shared.helpers import as_model
 
 from osbtk import Generator
-from osbtk.client import Object3d, Scene3d as Scene3dClient
-from osbtk.client.options import (
-    Line3dCreateOptions,
-    Mesh3dCreateOptions,
-    Node3dCreateOptions,
-    Sprite3dCreateOptions,
-    Triangle3dCreateOptions,
+from osbtk.client import (
+    Object3d,
+    Scene3d as Scene3dClient,
 )
+from osbtk.client.options import Node3dCreateOptions
 from osbtk.models import (
     BakeOptions,
     Node3d,
@@ -38,16 +35,10 @@ def main() -> None:
         node = scene_client.create_node(
             Node3dCreateOptions(layer=OsbLayer.FOREGROUND, name="root3d")
         )
-        sprite = scene_client.create_sprite(
-            Sprite3dCreateOptions(texturePath="sb/dot3d.png", origin=4)
-        )
-        line = scene_client.create_line(
-            Line3dCreateOptions(texturePath="sb/line3d.png")
-        )
-        triangle = scene_client.create_triangle(
-            Triangle3dCreateOptions(texturePath="sb/tri3d.png")
-        )
-        mesh = scene_client.create_mesh(Mesh3dCreateOptions(name="mesh3d"))
+        sprite = scene_client.get_layer3d("main").create_sprite("sb/dot3d.png", 4)
+        line = scene_client.get_layer3d("main").create_line("sb/line3d.png")
+        triangle = scene_client.get_layer3d("main").create_triangle("sb/tri3d.png")
+        mesh = scene_client.get_layer3d("main").create_mesh("mesh3d")
 
         node_model = as_model(Node3d, node.value)
         with Object3d(Object3dModel(index=0, children=[node_model])) as root_object:

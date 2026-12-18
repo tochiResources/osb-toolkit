@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -47,14 +47,14 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	vec2Add, _, err := client.Math.Vec2Add(ctx, options.MathVec2AddOptions{
+	vec2Add, _, err := client.Vector2.Add(ctx, options.Vector2AddOptions{
 		A: osb.Vector2One,
 		B: osb.Vector2{X: 3, Y: 4},
 	})
 	if err != nil {
 		panic(err)
 	}
-	colorLerp, _, err := client.Math.ColorLerp(ctx, options.MathColorLerpOptions{
+	colorLerp, _, err := client.Color.Lerp(ctx, options.ColorLerpOptions{
 		A: osb.Color4Red,
 		B: osb.Color4Blue,
 		T: 0.5,

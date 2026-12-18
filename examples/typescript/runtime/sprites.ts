@@ -27,14 +27,9 @@ async function main(): Promise<void> {
       { kind: 'vector2', value: { x: 0, y: 0 } },
       { kind: 'vector2', value: { x: 100, y: 0 } }
     );
-    await sprite.command({
-      kind: 'fade',
-      startTime: 0,
-      endTime: 1000,
-      easing: CubicBezierEasing(0.42, 0, 0.58, 1),
-      start: { kind: 'scalar', value: 0 },
-      end: { kind: 'scalar', value: 1 },
-    });
+    // Typed helpers follow OsbSprite: (easing, startTime, endTime, start, end),
+    // (startTime, endTime, start, end) or (time, value) for an instant command.
+    await sprite.fade(CubicBezierEasing(0.42, 0, 0.58, 1), 0, 1000, 0, 1);
     await sprite.move(OsbEasing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 200, y: 0 });
     await sprite.moveX(0, 10);
     await sprite.moveY(0, 20);
@@ -62,7 +57,10 @@ async function main(): Promise<void> {
     const spriteStats = await sprite.commandStats();
     const spriteTimeRange = await sprite.timeRange();
     const active = await sprite.isActive(500);
-    const inBounds = await sprite.inScreenBounds({ size: { x: 100, y: 100 }, time: 500 });
+    const inBounds = await sprite.inScreenBounds({
+      size: { x: 100, y: 100 },
+      time: 500,
+    });
     const initialState = await sprite.setInitialState({
       name: 'Dot',
       position: { x: 320, y: 240 },
@@ -70,8 +68,15 @@ async function main(): Promise<void> {
     });
     await sprite.setName('DotRenamed');
     await sprite.setExclude(false);
-    const osbText = await sprite.writeOsb({ exportSettings: { numberPrecision: 3 } });
-    await sprite.clearCommands({ kind: 'fade', cleanCut: true, fromTime: 0, toTime: 500 });
+    const osbText = await sprite.writeOsb({
+      exportSettings: { numberPrecision: 3 },
+    });
+    await sprite.clearCommands({
+      kind: 'fade',
+      cleanCut: true,
+      fromTime: 0,
+      toTime: 500,
+    });
     await sprite.clearAllCommands();
 
     const anchor = await sprite.anchorAt(0);

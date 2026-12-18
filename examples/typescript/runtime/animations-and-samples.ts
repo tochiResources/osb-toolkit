@@ -33,7 +33,9 @@ async function main(): Promise<void> {
     const sample = await foreground.createSample('audio/hit.wav', 500, 80);
     const sampleInfo = await sample.info();
     await sample.setExclude(false);
-    const sampleLine = await sample.writeOsb({ exportSettings: { numberPrecision: 2 } });
+    const sampleLine = await sample.writeOsb({
+      exportSettings: { numberPrecision: 2 },
+    });
     const sample2 = await sample.create('audio/hit.wav', 750, 70, 'Foreground');
     const guards = [
       Animation.instanceOf(animation),

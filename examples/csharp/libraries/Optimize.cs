@@ -30,7 +30,7 @@ public static class Optimize
         OptimizeOsuResult optimizedOsu = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeOsu(
             new OptimizeOsuOptions { Text = ExampleHelpers.Osu }
         );
-        string exportedOsb = tochiRes.osbTK.Client.Libraries.Optimize.ExportOsb(
+        string exportedOsb = tochiRes.osbTK.Client.Libraries.IO.ExportOsb(
             new ExportOsbOptions
             {
                 Text = ExampleHelpers.Osb,
@@ -38,7 +38,7 @@ public static class Optimize
             }
         );
         StoryboardModel emptyStoryboard = new(layers: new List<StoryboardLayer>());
-        string exportedStoryboard = tochiRes.osbTK.Client.Libraries.Optimize.ExportStoryboard(
+        string exportedStoryboard = tochiRes.osbTK.Client.Libraries.IO.ExportStoryboard(
             new ExportStoryboardOptions
             {
                 Storyboard = emptyStoryboard,

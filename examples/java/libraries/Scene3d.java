@@ -2,7 +2,6 @@ package libraries;
 
 import java.util.List;
 
-import moe.tochi.osbtk.client.Sprite3dCreateOptions;
 import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -22,17 +21,13 @@ public final class Scene3d {
             moe.tochi.osbtk.client.runtime.Node3d node =
                     sceneClient.createNode(OsbLayer.FOREGROUND, "root3d");
             moe.tochi.osbtk.client.runtime.Sprite3d sprite =
-                    sceneClient.createSprite(
-                            Sprite3dCreateOptions.builder()
-                                    .texturePath("sb/dot3d.png")
-                                    .origin(4)
-                                    .build());
+                    sceneClient.getLayer3d("main").createSprite("sb/dot3d.png", 4);
             moe.tochi.osbtk.client.runtime.Line3d line =
-                    sceneClient.createLine("sb/line3d.png");
+                    sceneClient.getLayer3d("main").createLine("sb/line3d.png");
             moe.tochi.osbtk.client.runtime.Triangle3d triangle =
-                    sceneClient.createTriangle("sb/tri3d.png");
+                    sceneClient.getLayer3d("main").createTriangle("sb/tri3d.png");
             moe.tochi.osbtk.client.runtime.Mesh3d mesh =
-                    sceneClient.createMesh("mesh3d");
+                    sceneClient.getLayer3d("main").createMesh("mesh3d");
 
             try (moe.tochi.osbtk.client.runtime.Object3d root =
                     new moe.tochi.osbtk.client.runtime.Object3d(

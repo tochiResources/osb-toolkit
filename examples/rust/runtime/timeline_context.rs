@@ -10,10 +10,10 @@ mod helpers;
 use helpers::OSU;
 use osb_sdk::models::{BakeOptions, Mapset, Node2d, OsbOrigin, Scene, Scene2d as Scene2dModel};
 use osb_sdk::osb_client::{
-    Parsing, Scene2d, Sprite2dCreateOptions, TextRequestOptions, TimelineContext,
+    Parsing, Scene2d, Layer2dSpriteCreateOptions, TextRequestOptions, TimelineContext,
     TimelineContextAddSceneOptions, TimelineContextAssignMapsetOptions,
     TimelineContextCreateOptions, TimelineContextOptions,
-    TimelineContextSelectDifficultyOptions, TimelineContextTimeOptions, World,
+    TimelineContextSelectDifficultyOptions, TimelineContextTimeOptions, World2d,
     WorldAddTimelineOptions, WorldCreateOptions, WorldGenerateOptions, WorldTimeOptions,
 };
 use serde_json::json;
@@ -56,11 +56,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     })?;
 
     let scene_client = Scene2d::default();
-    let sprite = scene_client.create_sprite(Sprite2dCreateOptions {
-        texture_path: "sb/dot.png".to_string(),
+    let sprite = scene_client.get_layer2d("main")?.create_sprite(Layer2dSpriteCreateOptions {
         origin: Some(OsbOrigin::Centre),
         name: Some("dot".to_string()),
-        ..Default::default()
+        ..Layer2dSpriteCreateOptions::new("sb/dot.png".to_string())
     })?;
     let sprite_node = Node2d {
         sprite: sprite.value().sprite.clone(),
@@ -81,7 +80,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         },
     })?;
 
-    let world = World::default().create(WorldCreateOptions {
+    let world = World2d::default().create(WorldCreateOptions {
         name: Some("timeline-world".to_string()),
         ..Default::default()
     })?;

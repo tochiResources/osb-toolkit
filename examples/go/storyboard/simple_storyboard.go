@@ -15,11 +15,11 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -175,12 +175,12 @@ func main() {
 			panic(err)
 		}
 		if _, err := child.Command(ctx, options.GroupCommandOptions{
-			Kind:       osb.COMMANDREQUESTKIND_ROTATE,
-			StartTime:  0,
-			EndTime:    1500,
-			Easing:     osb.OsbEasingValue(osb.OSBEASING_NONE),
-			Start: shared.Ptr(shared.ScalarCommandValue(0)),
-			End:   shared.Ptr(shared.ScalarCommandValue(0.35)),
+			Kind:      osb.COMMANDREQUESTKIND_ROTATE,
+			StartTime: 0,
+			EndTime:   1500,
+			Easing:    osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Start:     shared.Ptr(shared.ScalarCommandValue(0)),
+			End:       shared.Ptr(shared.ScalarCommandValue(0.35)),
 		}); err != nil {
 			panic(err)
 		}
@@ -202,7 +202,7 @@ func main() {
 			panic(err)
 		}
 		command(accent, options.CommandOptions{
-			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1500, Easing: osb.OsbEasingValue(osb.OSBEASING_NONE),
+			Kind: osb.COMMANDREQUESTKIND_MOVE, StartTime: 0, EndTime: 1500,
 			Start:  shared.Ptr(shared.VectorCommandValue(320, 360)),
 			End:    shared.Ptr(shared.VectorCommandValue(320, 300)),
 			Easing: osb.CubicBezierEasingValue(0.42, 0, 0.58, 1),

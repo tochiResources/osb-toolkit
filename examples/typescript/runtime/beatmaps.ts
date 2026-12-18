@@ -12,10 +12,10 @@ import { OSU, attempt, createTempRoot } from '../shared/helpers';
 async function main(): Promise<void> {
   const root = await createTempRoot('runtime-beatmaps');
   const osuPath = join(root, 'map.osu');
-  await client.io.writeString({ path: osuPath, content: OSU });
+  await client.io.writeString(osuPath, OSU);
   try {
     await createStoryboard({ width: 640, height: 480 }, async generator => {
-      const loaded = await generator.loadBeatmap({ text: OSU });
+      const loaded = await generator.loadBeatmap(OSU);
       const loadedFile = await attempt('Generator.loadBeatmapFile', () =>
         generator.loadBeatmapFile(osuPath)
       );
@@ -91,7 +91,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

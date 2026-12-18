@@ -5,12 +5,12 @@
 //   cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
 
 use osb_sdk::models::{
-    BakeOptions, DimensionKind, Node2d, Node2dChild, Node3d, Node3dKind, OsbLayer, OsbOrigin,
+    BakeOptions, Node2d, Node2dChild, Node3d, Node3dKind, OsbLayer, OsbOrigin,
     Scene, Scene2d as Scene2dModel, Scene3d as Scene3dModel,
 };
 use osb_sdk::osb_client::{
     Client, Generator, Node3dCreateOptions, Object2d, Object2dAddChildOptions, Scene2d,
-    SceneCreateOptions, SceneGenerateOptions, Scene3d, Sprite2dCreateOptions, World,
+    SceneCreateOptions, SceneGenerateOptions, Scene3d, Layer2dSpriteCreateOptions, World3d,
     WorldCreateOptions,
 };
 use serde_json::json;
@@ -24,14 +24,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
-    let sprite = scene2d.create_sprite(Sprite2dCreateOptions {
-        texture_path: "sb/dot.png".to_string(),
-        additive: None,
-        frame_delay: None,
-        frames: None,
-        loop_type: None,
-        name: None,
+    let sprite = scene2d.get_layer2d("main")?.create_sprite(Layer2dSpriteCreateOptions {
         origin: Some(OsbOrigin::Centre),
+        ..Layer2dSpriteCreateOptions::new("sb/dot.png".to_string())
     })?;
     let root_object = Object2d::new(serde_json::from_value(serde_json::to_value(root.value())?)?);
     let sprite_node = Node2d {
@@ -74,10 +69,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         scene2d: None,
         scene3d: Some(Some(Box::new(world_scene))),
     }))?;
-    let world = World::default().create(WorldCreateOptions {
-        kind: Some(DimensionKind::Variant3d),
-        ..Default::default()
-    })?;
+    let world = World3d::default().create(WorldCreateOptions::default())?;
     let _ = generator.create_scene2d(SceneCreateOptions::default())?;
 
     let summary = json!({

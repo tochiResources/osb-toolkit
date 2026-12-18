@@ -1,4 +1,5 @@
-// Parsing library: inline/file parsing, simplification, `.osu` export and `.osz` archives.
+// Parsing library: `.osu` and `.osb` parsing.
+// `.osu` export and `.osz` archives live on IO; curve simplification on Curve.
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
@@ -22,12 +23,8 @@ public static class Parsing
         try
         {
             Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(ExampleHelpers.Osu);
-            object parsedFile = ExampleHelpers.Attempt(
-                "Parsing.parseOsuFile",
-                () => tochiRes.osbTK.Client.Core.Parsing.ParseOsuFile(osuPath)
-            );
             ParseOsbResult parsedOsb = tochiRes.osbTK.Client.Core.Parsing.ParseOsb(ExampleHelpers.Osb);
-            PointListResult simplified = tochiRes.osbTK.Client.Core.Parsing.Simplify(
+            PointListResult simplified = tochiRes.osbTK.Client.Core.Curve.Simplify(
                 [
                     new Vector2(0, 0),
                     new Vector2(1, 0.05),
@@ -35,21 +32,20 @@ public static class Parsing
                 ],
                 0.1
             );
-            ExportOsuResult exportedOsu = tochiRes.osbTK.Client.Core.Parsing.ExportOsu(beatmap);
+            ExportOsuResult exportedOsu = tochiRes.osbTK.Client.Libraries.IO.ExportOsu(beatmap);
             object exportArchive = ExampleHelpers.Attempt(
-                "Parsing.exportOsz",
-                () => tochiRes.osbTK.Client.Core.Parsing.ExportOsz(new OszExportOptions { Files = [osuPath], Output = oszPath })
+                "IO.exportOsz",
+                () => tochiRes.osbTK.Client.Libraries.IO.ExportOsz(oszPath, [osuPath])
             );
             object importArchive = ExampleHelpers.Attempt(
-                "Parsing.importOsz",
-                () => tochiRes.osbTK.Client.Core.Parsing.ImportOsz(new OszImportOptions { Path = oszPath, OutputDir = oszDir })
+                "IO.importOsz",
+                () => tochiRes.osbTK.Client.Libraries.IO.ImportOsz(oszPath, oszDir)
             );
 
             ExampleHelpers.Print(
                 new
                 {
                     audio = beatmap.AudioFilename,
-                    parsedFile,
                     parsedOsb = parsedOsb.SpriteCount,
                     simplified = simplified.Points.Count,
                     exportedOsu = exportedOsu.Text.Length,

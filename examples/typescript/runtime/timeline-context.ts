@@ -11,8 +11,8 @@ import { OSU } from '../shared/helpers';
 async function main(): Promise<void> {
   const easyText = OSU.replace('Version:Normal', 'Version:Easy');
   const hardText = OSU.replace('Version:Normal', 'Version:Hard').replace('0,500,4', '0,400,4');
-  const easy = await Parsing.parseOsu({ text: easyText });
-  const hard = await Parsing.parseOsu({ text: hardText });
+  const easy = await Parsing.parseOsu(easyText);
+  const hard = await Parsing.parseOsu(hardText);
 
   let timeline = await client.timelineContext.create({
     name: 'runtime-timeline',
@@ -28,16 +28,17 @@ async function main(): Promise<void> {
     timeline,
     difficulty: 'Hard',
   });
-  const active = await client.timelineContext.activeBeatmap({ timeline: selected });
-  const info = await client.timelineContext.contextInfo({ timeline: selected, time: 1000 });
+  const active = await client.timelineContext.activeBeatmap(selected);
+  const info = await client.timelineContext.contextInfo({
+    timeline: selected,
+    time: 1000,
+  });
 
   const sceneClient = new Scene2d();
   const root = await sceneClient.createNode();
-  const sprite = await sceneClient.createSprite({
-    texturePath: 'sb/dot.png',
-    name: 'dot',
-    origin: OsbOrigin.Centre,
-  });
+  const sprite = await (
+    await sceneClient.getLayer2d()
+  ).createSprite('sb/dot.png', OsbOrigin.Centre, 'dot');
   const rootObject = new Object2d(root.value as never);
   const withChild = await rootObject.addChild(sprite.value as never);
   rootObject.dispose();
@@ -54,9 +55,11 @@ async function main(): Promise<void> {
   const generator = new Generator();
   try {
     let world = await generator.createWorld({ name: 'timeline-world' });
-    world = await world.addTimeline({ timeline: timelineWithScene });
+    world = await world.addTimeline(timelineWithScene);
     const activeTimeline = await world.activeTimeline({ time: 1000 });
-    const baked = await world.generate({ options: { startTime: 0, endTime: 0 } });
+    const baked = await world.generate({
+      options: { startTime: 0, endTime: 0 },
+    });
 
     console.log({
       timeline: timelineWithScene.name,
@@ -64,7 +67,10 @@ async function main(): Promise<void> {
       difficulty: info.activeDifficulty,
       activeBeatmap: active.beatmap?.version,
       bpm: info.bpm,
-      activeTimeline: { found: activeTimeline.found, name: activeTimeline.name },
+      activeTimeline: {
+        found: activeTimeline.found,
+        name: activeTimeline.name,
+      },
       sprites: baked.layers.reduce((count, layer) => count + layer.sprites.length, 0),
     });
   } finally {

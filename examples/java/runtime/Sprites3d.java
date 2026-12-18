@@ -1,14 +1,12 @@
 package runtime;
 
+import moe.tochi.osbtk.client.Mesh3dRotationFlipOptions;
+import moe.tochi.osbtk.client.Layer3dLineExCreateOptions;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 
-import moe.tochi.osbtk.client.Line3dCreateOptions;
-import moe.tochi.osbtk.client.Line3dExCreateOptions;
-import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
-import moe.tochi.osbtk.client.Sprite3dCreateOptions;
 import moe.tochi.osbtk.client.runtime.Generator;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Object3dState;
@@ -39,32 +37,26 @@ public final class Sprites3d {
     public static void main(String[] args) throws Exception {
         try (Generator generator = new Generator()) {
             moe.tochi.osbtk.client.runtime.Sprite3d sprite3d =
-                    generator.createSprite3d(
-                            Sprite3dCreateOptions.builder()
-                                    .texturePath("sb/3d.png")
-                                    .origin(4)
-                                    .build());
+                    generator.getLayer3d("Foreground").createSprite("sb/3d.png", 4);
             moe.tochi.osbtk.client.runtime.Triangle3d triangle3d =
-                    generator.createTriangle3d("sb/tri3d.png");
+                    generator.getLayer3d("Foreground").createTriangle("sb/tri3d.png");
 
             moe.tochi.osbtk.client.runtime.Line3d line3dNode =
-                    generator.createLine3d(
-                            Line3dCreateOptions.builder()
-                                    .texturePath("sb/body3d.png")
-                                    .build());
+                    generator.getLayer3d("Foreground").createLine("sb/body3d.png");
             moe.tochi.osbtk.client.runtime.Line3d line3dEx =
-                    generator.createLine3dEx(
-                            Line3dExCreateOptions.builder()
-                                    .texturePath("sb/body3d.png")
-                                    .edgeSprite("sb/edge.png")
-                                    .capSprite("sb/cap.png")
-                                    .startThickness(1.0)
-                                    .endThickness(3.0)
-                                    .orientedCaps(true)
-                                    .build());
+                    generator
+                            .getLayer3d("Foreground")
+                            .createLineEx(
+                                    "sb/body3d.png",
+                                    "sb/edge.png",
+                                    "sb/cap.png",
+                                    null,
+                                    Layer3dLineExCreateOptions.builder()
+                                            .startThickness(1.0)
+                                            .endThickness(3.0)
+                                            .orientedCaps(true));
             moe.tochi.osbtk.client.runtime.Mesh3d mesh3d =
-                    generator.createMesh3d(
-                            Mesh3dCreateOptions.builder().name("mesh").build());
+                    generator.getLayer3d("Foreground").createMesh("mesh");
 
             moe.tochi.osbtk.client.runtime.Node3d node3d =
                     generator.createNode3d(
@@ -83,7 +75,7 @@ public final class Sprites3d {
                         root.addChild(spriteModel);
                 TimeRangeResult node3dRange = object3dWithChild.timeRange();
                 Object3dState object3dState = object3dWithChild.stateAt(0.0);
-                Object3dState flipped = mesh3d.rotationFlip(object3dState, true);
+                Object3dState flipped = mesh3d.rotationFlip(object3dState, Mesh3dRotationFlipOptions.builder().flip(true));
                 Node3d parsedObj =
                         moe.tochi.osbtk.client.core.Parsing.parseObj(
                                 "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");

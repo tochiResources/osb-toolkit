@@ -1,7 +1,5 @@
-// A minimal, runnable storyboard authored entirely through the osbClient
-// TypeScript runtime client. No texture/audio files are required to author the
-// model; the storyboard is read back, exported to `.osb` text, diagnosed, and
-// round-tripped through the parser.
+// A small storyboard authored through the runtime client, then exported to
+// `.osb`, diagnosed and parsed back. No texture or audio files are needed.
 //
 // Run from the repository root:
 //   yarn tsx examples/typescript/storyboard/simple-storyboard.ts
@@ -78,14 +76,13 @@ async function author(generator: Generator): Promise<void> {
     x: 320,
     y: 360,
   });
-  await accent.command({
-    kind: 'move',
-    startTime: 0,
-    endTime: 1500,
-    easing: CubicBezierEasing(0.42, 0, 0.58, 1),
-    start: { kind: 'vector2', value: { x: 320, y: 360 } },
-    end: { kind: 'vector2', value: { x: 320, y: 300 } },
-  });
+  await accent.move(
+    CubicBezierEasing(0.42, 0, 0.58, 1),
+    0,
+    1500,
+    { x: 320, y: 360 },
+    { x: 320, y: 300 }
+  );
 }
 
 async function main(): Promise<void> {
@@ -98,22 +95,23 @@ async function main(): Promise<void> {
     const report = await client.diagnostics.diagnoseStoryboard(storyboard);
 
     // Lossless `.osb` export from the live model.
-    const exported = await client.optimize.optimizeStoryboard({
+    const exported = await client.optimize.optimizeStoryboard(
       storyboard,
-      options: {},
-      exportSettings: { useFloatForTime: false, numberPrecision: 3 },
-    });
-    const parsed = await Parsing.parseOsb({ text: exported.osb });
+      {},
+      {
+        exportSettings: { useFloatForTime: false, numberPrecision: 3 },
+      }
+    );
+    const parsed = await Parsing.parseOsb(exported.osb);
 
-    // Round-trip `.osu` text through the parser/exporter, and load it into the
-    // live generator context.
-    const beatmap = await Parsing.parseOsu({ text: OSU });
-    const loaded = await generator.loadBeatmap({ text: OSU });
+    // Parse `.osu` text, and load it into the live generator context.
+    const beatmap = await Parsing.parseOsu(OSU);
+    const loaded = await generator.loadBeatmap(OSU);
     const beatmapCount = await generator.beatmapCount();
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');
-    await client.io.writeString({ path: outputPath, content: exported.osb });
+    await client.io.writeString(outputPath, exported.osb);
 
     console.log({
       outputPath,
@@ -127,7 +125,7 @@ async function main(): Promise<void> {
         warnings: report.warningCount,
       },
       stats: exported.stats,
-      bytes: await client.io.fileSize({ path: outputPath }),
+      bytes: await client.io.fileSize(outputPath),
     });
   });
 }

@@ -13,20 +13,20 @@ int main() {
                 auto& generator = sb;
                 osbtk::osb_client::Scene3d scene;
 
-                osbtk::osb_client::Sprite3dCreateOptions sprite_options;
+                osbtk::osb_client::Layer3dSpriteCreateOptions sprite_options;
                 sprite_options.texture_path = "sb/3d.png";
                 sprite_options.origin = 4;
-                const osbtk::osb_client::Sprite3d sprite3d = scene.create_sprite(sprite_options);
+                const osbtk::osb_client::Sprite3d sprite3d = scene.get_layer3d("main").create_sprite(sprite_options);
 
-                osbtk::osb_client::Triangle3dCreateOptions triangle_options;
+                osbtk::osb_client::Layer3dTriangleCreateOptions triangle_options;
                 triangle_options.texture_path = "sb/tri3d.png";
-                const osbtk::osb_client::Triangle3d triangle3d = scene.create_triangle(triangle_options);
+                const osbtk::osb_client::Triangle3d triangle3d = scene.get_layer3d("main").create_triangle(triangle_options);
 
-                osbtk::osb_client::Line3dCreateOptions line_options;
+                osbtk::osb_client::Layer3dLineCreateOptions line_options;
                 line_options.texture_path = "sb/body3d.png";
-                const osbtk::osb_client::Line3d line3d_node = scene.create_line(line_options);
+                const osbtk::osb_client::Line3d line3d_node = scene.get_layer3d("main").create_line(line_options);
 
-                osbtk::osb_client::Line3dExCreateOptions line_ex_options;
+                osbtk::osb_client::Layer3dLineExCreateOptions line_ex_options;
                 line_ex_options.texture_path = "sb/body3d.png";
                 line_ex_options.edge_sprite = "sb/edge.png";
                 line_ex_options.cap_sprite = "sb/cap.png";
@@ -34,11 +34,11 @@ int main() {
                 line_ex_options.end_thickness = 3.0;
                 line_ex_options.oriented_caps = true;
                 const osbtk::osb_client::Line3d line3d_ex =
-                    generator.create_line3d_ex(line_ex_options);
+                    generator.get_layer3d("Foreground").create_line_ex(line_ex_options);
 
-                osbtk::osb_client::Mesh3dCreateOptions mesh_options;
+                osbtk::osb_client::Layer3dMeshCreateOptions mesh_options;
                 mesh_options.name = "mesh";
-                const osbtk::osb_client::Mesh3d mesh3d = scene.create_mesh(mesh_options);
+                const osbtk::osb_client::Mesh3d mesh3d = scene.get_layer3d("main").create_mesh(mesh_options);
 
                 osbtk::osb_client::Node3dCreateOptions node_options;
                 node_options.layer = osbtk::sdk::OsbLayer::Foreground;

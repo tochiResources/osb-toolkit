@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -45,12 +45,12 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	exportedOsb, _, err := client.Optimize.ExportOsb(ctx, options.ExportOsbOptions{Text: shared.OSB, ExportSettings: &precisionSettings})
+	exportedOsb, _, err := client.IO.ExportOsb(ctx, options.ExportOsbOptions{Text: shared.OSB, ExportSettings: &precisionSettings})
 	if err != nil {
 		panic(err)
 	}
 	emptyStoryboard := osb.Storyboard{Layers: []osb.StoryboardLayer{}}
-	exportedStoryboard, _, err := client.Optimize.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: emptyStoryboard, ExportSettings: &floatSettings})
+	exportedStoryboard, _, err := client.IO.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: emptyStoryboard, ExportSettings: &floatSettings})
 	if err != nil {
 		panic(err)
 	}

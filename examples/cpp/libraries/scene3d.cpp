@@ -12,22 +12,22 @@ int main() {
         node_options.name = "root3d";
         const osbtk::osb_client::Node3d node = scene.create_node(node_options);
 
-        osbtk::osb_client::Sprite3dCreateOptions sprite_options;
+        osbtk::osb_client::Layer3dSpriteCreateOptions sprite_options;
         sprite_options.texture_path = "sb/dot3d.png";
         sprite_options.origin = 4;
-        const osbtk::osb_client::Sprite3d sprite = scene.create_sprite(sprite_options);
+        const osbtk::osb_client::Sprite3d sprite = scene.get_layer3d("main").create_sprite(sprite_options);
 
-        osbtk::osb_client::Line3dCreateOptions line_options;
+        osbtk::osb_client::Layer3dLineCreateOptions line_options;
         line_options.texture_path = "sb/line3d.png";
-        const osbtk::osb_client::Line3d line = scene.create_line(line_options);
+        const osbtk::osb_client::Line3d line = scene.get_layer3d("main").create_line(line_options);
 
-        osbtk::osb_client::Triangle3dCreateOptions triangle_options;
+        osbtk::osb_client::Layer3dTriangleCreateOptions triangle_options;
         triangle_options.texture_path = "sb/tri3d.png";
-        const osbtk::osb_client::Triangle3d triangle = scene.create_triangle(triangle_options);
+        const osbtk::osb_client::Triangle3d triangle = scene.get_layer3d("main").create_triangle(triangle_options);
 
-        osbtk::osb_client::Mesh3dCreateOptions mesh_options;
+        osbtk::osb_client::Layer3dMeshCreateOptions mesh_options;
         mesh_options.name = "mesh3d";
-        const osbtk::osb_client::Mesh3d mesh = scene.create_mesh(mesh_options);
+        const osbtk::osb_client::Mesh3d mesh = scene.get_layer3d("main").create_mesh(mesh_options);
 
         osbtk::osb_client::Node3dModel sprite_node;
         sprite_node.kind = "sprite";

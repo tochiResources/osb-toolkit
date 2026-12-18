@@ -21,33 +21,10 @@ public static class Sprites2d
     public static void Main()
     {
         using Scene2dRuntime scene = new();
-        var sprite2d = scene.CreateSprite(
-            new Sprite2dCreateOptions { TexturePath = "sb/dot.png", Origin = OsbOrigin.Centre }
-        );
-        var triangle2d = scene.CreateTriangle(
-            new Triangle2dCreateOptions
-            {
-                TexturePath = "sb/tri.png",
-                Origin = OsbOrigin.TopLeft,
-                BitmapSize = [100, 100],
-            }
-        );
-        var line2d = scene.CreateLine(
-            new Line2dCreateOptions
-            {
-                TexturePath = "sb/line.png",
-                Origin = OsbOrigin.CentreLeft,
-                BitmapSize = [100, 100],
-            }
-        );
-        var mesh2d = scene.CreateMesh(
-            new Mesh2dCreateOptions
-            {
-                TexturePath = "sb/mesh.png",
-                Origin = OsbOrigin.TopLeft,
-                BitmapSize = [100, 100],
-            }
-        );
+        var sprite2d = scene.GetLayer2d("main").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+        var triangle2d = scene.GetLayer2d("main").CreateTriangle("sb/tri.png", [100, 100], OsbOrigin.TopLeft);
+        var line2d = scene.GetLayer2d("main").CreateLine("sb/line.png", [100, 100], OsbOrigin.CentreLeft);
+        var mesh2d = scene.GetLayer2d("main").CreateMesh("sb/mesh.png", OsbOrigin.TopLeft, null, new Layer2dMeshCreateOptions { BitmapSize = [100, 100] });
 
         var node2d = scene.CreateNode(
             new Node2dCreateOptions { Layer = OsbLayer.Foreground, Name = "root" }

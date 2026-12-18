@@ -12,10 +12,10 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -40,15 +40,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	parsedFile := shared.Attempt("Parsing.parseOsuFile", func() (*osb.Beatmap, error) {
-		value, _, err := client.Parsing.ParseOsuFile(ctx, options.PathOptions{Path: osuPath})
-		return value, err
-	})
 	parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: shared.OSB})
 	if err != nil {
 		panic(err)
 	}
-	simplified, _, err := client.Parsing.Simplify(ctx, options.SimplifyOptions{Points: []osb.Vector2{
+	simplified, _, err := client.Curve.Simplify(ctx, options.SimplifyOptions{Points: []osb.Vector2{
 		{X: 0, Y: 0},
 		{X: 1, Y: 0.05},
 		{X: 2, Y: 0},
@@ -56,22 +52,22 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	exportedOsu, _, err := client.Parsing.ExportOsu(ctx, options.ExportOsuOptions{Beatmap: *beatmap})
+	exportedOsu, _, err := client.IO.ExportOsu(ctx, options.ExportOsuOptions{Beatmap: *beatmap})
 	if err != nil {
 		panic(err)
 	}
-	exportArchive := shared.Attempt("Parsing.exportOsz", func() (*osb.OszManifest, error) {
-		value, _, err := client.Parsing.ExportOsz(ctx, options.OszExportOptions{Output: oszPath, Files: []string{osuPath}})
+	// Curve simplification lives on Curve; .osu export and .osz archives on IO.
+	exportArchive := shared.Attempt("IO.exportOsz", func() (*osb.OszManifest, error) {
+		value, _, err := client.IO.ExportOsz(ctx, options.OszExportOptions{Output: oszPath, Files: []string{osuPath}})
 		return value, err
 	})
-	importArchive := shared.Attempt("Parsing.importOsz", func() (*osb.OszManifest, error) {
-		value, _, err := client.Parsing.ImportOsz(ctx, options.OszImportOptions{Path: oszPath, OutputDir: oszDir})
+	importArchive := shared.Attempt("IO.importOsz", func() (*osb.OszManifest, error) {
+		value, _, err := client.IO.ImportOsz(ctx, options.OszImportOptions{Path: oszPath, OutputDir: oszDir})
 		return value, err
 	})
 
 	shared.Print(map[string]any{
 		"audio":         beatmap.AudioFilename,
-		"parsedFile":    parsedFile,
 		"parsedOsb":     parsedOsb.SpriteCount,
 		"simplified":    len(simplified.Points),
 		"exportedOsu":   len(exportedOsu.Text),

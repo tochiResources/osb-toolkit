@@ -1,4 +1,4 @@
-"""Command helper client: selection, transforms, easing, quantization and generic call.
+"""Command factories and the command editing helpers.
 
 Run from the repository root:
     python examples/python/libraries/command.py
@@ -6,161 +6,71 @@ Run from the repository root:
 
 from __future__ import annotations
 
-import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import STATELESS
+import shared.helpers  # noqa: F401  (puts the local SDK on the import path)
 
-from osbtk.api import CommandAPI
-from osbtk.client import Command
-from osbtk.client.options import CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions
+from osbtk import client
 from osbtk.models import (
+    Color4,
     CommandValue,
-    EasingValue,
-    OsbEasing,
     FlattenMode,
-    StoryboardCommand,
+    OsbEasing,
+    ParameterType,
     StoryboardCommandKind,
+    Vector2,
 )
 
 
-def scalar(value: float | int) -> CommandValue:
-    return CommandValue.from_json(
-        json.dumps({"kind": "scalar", "value": value})
-    )
-
-
-def fade_command(
-    start_time: float,
-    end_time: float,
-    start: float,
-    end: float,
-) -> StoryboardCommand:
-    return StoryboardCommand(
-        kind=StoryboardCommandKind.FADE,
-        startTime=start_time,
-        endTime=end_time,
-        easing=EasingValue(OsbEasing.NONE),
-        start=scalar(start),
-        end=scalar(end),
-    )
-
-
 def main() -> None:
-    command_client = Command
+    command = client.command
+    # Factories follow the OsbSprite argument order: easing, startTime, endTime, start, end.
+    # Shorter forms drop the easing, or give one time and value for an instant command.
     commands = [
-        fade_command(0, 100, 0, 1),
-        fade_command(200, 300, 1, 0),
+        command.create_fade(0, 100, 0, 1),
+        command.create_fade(OsbEasing.OUTQUAD, 200, 300, 1, 0),
+        command.create_move(0, Vector2(x=320, y=240)),
+        command.create_move_x(OsbEasing.INOUTSINE, 0, 500, 100, 540),
+        command.create_color(0, Color4(r=1, g=0.5, b=0.2, a=1)),
+        command.create_parameter(0, 300, ParameterType.ADDITIVE),
+        command.create_command(
+            StoryboardCommandKind.ROTATE, 0, CommandValue.from_dict({"kind": "scalar", "value": 0.5})
+        ),
     ]
+    fades = command.select_commands(commands, kind=StoryboardCommandKind.FADE)
+
+    # Editing helpers take the command list first, then their main values.
+    fade = StoryboardCommandKind.FADE
     results = {
-        "align": command_client.align_commands(
-            CommandAlignCommandsOptions(
-                commands=commands,
-                beat=500,
-                offset=0,
-                subdivision=4,
-                valueStep=0,
-            )
-        ),
-        "applyBezier": command_client.apply_bezier(
-            CommandApplyBezierOptions(
-                commands=commands,
-                kind=StoryboardCommandKind.FADE,
-                x1=0.42,
-                y1=0,
-                x2=0.58,
-                y2=1,
-                samples=4,
-            )
-        ),
-        "applyEasing": command_client.apply_easing(
-            CommandApplyEasingOptions(
-                commands=commands,
-                kind=StoryboardCommandKind.FADE,
-                easing=OsbEasing.OUTQUAD,
-                samples=4,
-            )
-        ),
-        "call": command_client.call(
-            HelperOptions(
-                name="command.shiftCommands",
-                input={
-                    "commands": [command.to_dict() for command in commands],
-                    "delta": 50,
-                },
-            )
-        ),
-        "duplicate": command_client.duplicate_commands(
-            CommandDuplicateCommandsOptions(commands=commands, offset=1000, count=2)
-        ),
-        "filter": command_client.filter_commands(
-            CommandFilterCommandsOptions(
-                commands=commands,
-                kind=StoryboardCommandKind.FADE,
-                start=0,
-                end=150,
-            )
-        ),
-        "flatten": command_client.flatten_commands(
-            CommandFlattenCommandsOptions(commands=commands, mode=FlattenMode.MEAN)
-        ),
-        "map": command_client.map_commands(
-            CommandMapCommandsOptions(
-                commands=commands,
-                valueScale=2,
-                valueOffset=0,
-            )
-        ),
-        "merge": command_client.merge_commands(
-            CommandMergeCommandsOptions(commands=commands, tolerance=0)
-        ),
-        "quantize": command_client.quantize_commands(
-            CommandQuantizeCommandsOptions(
-                commands=commands,
-                timeStep=50,
-                valueStep=0.1,
-            )
-        ),
-        "randomize": command_client.randomize_commands(
-            CommandRandomizeCommandsOptions(
-                commands=commands,
-                seed=1,
-                min=0,
-                max=1,
-            )
-        ),
-        "remove": command_client.remove_commands(
-            CommandRemoveCommandsOptions(
-                commands=commands,
-                kind=StoryboardCommandKind.FADE,
-                start=0,
-                end=100,
-            )
-        ),
-        "reverse": command_client.reverse_commands(
-            CommandReverseCommandsOptions(commands=commands, start=0, end=300)
-        ),
-        "scale": command_client.scale_commands(
-            CommandScaleCommandsOptions(commands=commands, factor=2, anchor=0)
-        ),
-        "select": command_client.select_commands(
-            CommandSelectCommandsOptions(commands=commands, start=150)
-        ),
-        "setEasing": command_client.set_easing(
-            CommandSetEasingOptions(commands=commands, easing=OsbEasing.OUTQUAD)
-        ),
-        "shift": command_client.shift_commands(
-            CommandShiftCommandsOptions(commands=commands, delta=100)
-        ),
-        "split": command_client.split_commands(
-            CommandSplitCommandsOptions(commands=commands, at=150)
-        ),
+        "align": command.align_commands(commands, beat=500, subdivision=4),
+        "applyBezier": command.apply_bezier(fades, fade, 0.42, 0, 0.58, 1, samples=4),
+        "applyEasing": command.apply_easing(fades, fade, OsbEasing.OUTQUAD, samples=4),
+        "call": command.call("command.shiftCommands", {"commands": [c.to_dict() for c in commands], "delta": 50}),
+        "duplicate": command.duplicate_commands(fades, offset=1000, count=2),
+        "filter": command.filter_commands(commands, kind=fade, start=0, end=150),
+        "flatten": command.flatten_commands(fades, mode=FlattenMode.MEAN),
+        "map": command.map_commands(fades, valueScale=2),
+        "merge": command.merge_commands(fades),
+        "quantize": command.quantize_commands(fades, timeStep=50, valueStep=0.1),
+        "randomize": command.randomize_commands(fades, seed=1, min=0, max=1),
+        "remove": command.remove_commands(commands, kind=fade, start=0, end=100),
+        "reverse": command.reverse_commands(fades, 0, 300),
+        "scale": command.scale_commands(fades, 2),
+        "setEasing": command.set_easing(fades, OsbEasing.OUTQUAD),
+        "shift": command.shift_commands(commands, 100),
+        "split": command.split_commands(fades, 150),
     }
 
-    print(results)
+    print(
+        {
+            "created": len(commands),
+            "fades": len(fades),
+            **{name: len(value) if isinstance(value, list) else value for name, value in results.items()},
+        }
+    )
 
 
 if __name__ == "__main__":

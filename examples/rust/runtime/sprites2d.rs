@@ -1,4 +1,4 @@
-// 2D sprites and scene leaves: sprite, triangle, line, mesh and group node.
+// 2D sprites and scene leaves created from a scene layer.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example sprites2d
@@ -7,8 +7,9 @@ use osb_sdk::models::{
     Line2d, Mesh2d, Node2d, OsbLayer, OsbOrigin, Scene2d as Scene2dModel, Triangle2d,
 };
 use osb_sdk::osb_client::{
-    Client, Generator, Line2dCreateOptions, Mesh2dCreateOptions, Node2dCreateOptions,
-    Scene2d, SceneGenerateOptions, Sprite2dCreateOptions, Triangle2dCreateOptions,
+    Client, Generator, Layer2dLineCreateOptions, Layer2dMeshCreateOptions,
+    Layer2dSpriteCreateOptions, Layer2dTriangleCreateOptions, Node2dCreateOptions, Scene2d,
+    SceneGenerateOptions,
 };
 use serde_json::json;
 
@@ -16,32 +17,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
     let scene = Scene2d::default();
 
-    let sprite = scene.create_sprite(Sprite2dCreateOptions {
-        texture_path: "sb/dot.png".to_string(),
-        additive: None,
-        frame_delay: None,
-        frames: None,
-        loop_type: None,
-        name: None,
+    // Leaves come from a layer. `new` fills the required fields; `..` keeps the defaults.
+    let layer = scene.get_layer2d("main")?;
+    let sprite = layer.create_sprite(Layer2dSpriteCreateOptions {
         origin: Some(OsbOrigin::Centre),
+        ..Layer2dSpriteCreateOptions::new("sb/dot.png".to_string())
     })?;
-    let line = scene.create_line(Line2dCreateOptions {
-        texture_path: "sb/line.png".to_string(),
+    let line = layer.create_line(Layer2dLineCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(OsbOrigin::CentreLeft),
-        name: None,
+        ..Layer2dLineCreateOptions::new("sb/line.png".to_string())
     })?;
-    let triangle = scene.create_triangle(Triangle2dCreateOptions {
-        texture_path: "sb/tri.png".to_string(),
+    let triangle = layer.create_triangle(Layer2dTriangleCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(OsbOrigin::TopLeft),
-        name: None,
+        ..Layer2dTriangleCreateOptions::new("sb/tri.png".to_string())
     })?;
-    let mesh = scene.create_mesh(Mesh2dCreateOptions {
+    let mesh = layer.create_mesh(Layer2dMeshCreateOptions {
+        texture_path: Some("sb/mesh.png".to_string()),
         bitmap_size: Some(vec![100.0, 100.0]),
         name: Some("mesh".to_string()),
         origin: Some(OsbOrigin::TopLeft),
-        texture_path: Some("sb/mesh.png".to_string()),
     })?;
     let root = scene.create_node(Node2dCreateOptions {
         layer: Some(OsbLayer::Foreground),

@@ -15,7 +15,10 @@ import {
 
 async function main(): Promise<void> {
   const version = client.version();
-  const eased = await client.easing.applyEasing({ easing: OsbEasing.InQuad, t: 0.5 });
+  const eased = await client.easing.applyEasing({
+    easing: OsbEasing.InQuad,
+    t: 0.5,
+  });
   const customEased = await client.easing.easingValue({
     t: 0.5,
     easing: CubicBezierEasing(0.42, 0, 0.58, 1),
@@ -32,16 +35,13 @@ async function main(): Promise<void> {
     origin: originVector,
   });
   const math = {
-    clamp: await CoreMath.clamp({ value: 5, min: 0, max: 1 }),
-    lerp: await CoreMath.lerp({ a: 0, b: 10, t: 0.25 }),
-    vec2Add: await CoreMath.vec2Add({ a: Vector2(1, 2), b: Vector2(3, 4) }),
+    // Scalar helpers live on Math; vectors, matrices and colors have their own classes.
+    clamp: await CoreMath.clamp(5, 0, 1),
+    lerp: await CoreMath.lerp(0, 10, 0.25),
+    vec2Add: await client.vector2.add(Vector2(1, 2), Vector2(3, 4)),
     vec2Dot: Vector2(1, 2).dot(Vector2(3, 4)),
-    matrixIdentity: await CoreMath.matrixIdentity(),
-    colorLerp: await CoreMath.colorLerp({
-      a: Color4.Red,
-      b: Color4.Blue,
-      t: 0.5,
-    }),
+    matrixIdentity: await client.matrix4.identity(),
+    colorLerp: await client.color.lerp(Color4.Red, Color4.Blue, 0.5),
     colorMix: Color4.Red.lerp(Color4.Blue, 0.5),
     pi: CoreMath.PI,
   };

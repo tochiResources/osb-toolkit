@@ -3,6 +3,7 @@ package libraries;
 import java.util.List;
 
 import moe.tochi.osbtk.client.BooleanOptions;
+import moe.tochi.osbtk.client.StrokeOptions;
 import moe.tochi.osbtk.model.BooleanOperation;
 import moe.tochi.osbtk.model.ContourListResult;
 import moe.tochi.osbtk.model.CurveKind;
@@ -41,7 +42,7 @@ public final class Curve {
         Vector2 tangent = moe.tochi.osbtk.client.core.Curve.tangent(line, 0.5);
         Vector2 normal = moe.tochi.osbtk.client.core.Curve.normal(line, 0.5);
         double curvature = moe.tochi.osbtk.client.core.Curve.curvature(line, 0.5);
-        PointListResult sample = moe.tochi.osbtk.client.core.Curve.sample(9, line);
+        PointListResult sample = moe.tochi.osbtk.client.core.Curve.sample(line, 9);
         PointListResult flatten = moe.tochi.osbtk.client.core.Curve.flatten(line);
         double distance = moe.tochi.osbtk.client.core.Curve.distanceTo(line, new Vector2().x(50.0).y(20.0));
         PointListResult offset = moe.tochi.osbtk.client.core.Curve.offset(line, 4.0);
@@ -63,7 +64,7 @@ public final class Curve {
                                 new Vector2().x(10.0).y(0.0),
                                 new Vector2().x(10.0).y(10.0)),
                         2.0,
-                        false);
+                        StrokeOptions.builder().closed(false));
         ContourListResult booleanResult =
                 moe.tochi.osbtk.client.core.Curve.booleanOp(
                         BooleanOptions.builder()

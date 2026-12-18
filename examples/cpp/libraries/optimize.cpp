@@ -25,19 +25,19 @@ int main() {
         examples::print_field("osu",
                               static_cast<int>(optimized_osu.at("text").string().size()));
 
+        // Plain export (no optimization) lives on IO.
         osbtk::osb_client::ExportOsbOptions export_osb;
-        export_osb.text = examples::OSB;
         osbtk::osb_client::ExportSettings export_settings;
         export_settings.number_precision = 3;
         export_osb.export_settings = export_settings;
-        const std::string exported_osb = osbtk::osb_client::Optimize::export_osb(export_osb);
+        const std::string exported_osb = osbtk::osb_client::IO::export_osb(examples::OSB, export_osb);
         examples::print_field("exportedOsb", static_cast<int>(exported_osb.size()));
 
         osbtk::osb_client::ExportStoryboardOptions export_storyboard;
         osbtk::osb_client::ExportSettings move_settings;
         move_settings.use_float_for_move = true;
         export_storyboard.export_settings = move_settings;
-        const std::string exported_storyboard = osbtk::osb_client::Optimize::export_storyboard(export_storyboard);
+        const std::string exported_storyboard = osbtk::osb_client::IO::export_storyboard(export_storyboard);
         examples::print_field("exportedStoryboard",
                               static_cast<int>(exported_storyboard.size()));
 

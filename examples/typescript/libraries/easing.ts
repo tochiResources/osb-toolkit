@@ -7,7 +7,11 @@ import { CoreEasing, OsbEasing } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const results = {
-    amplify: await CoreEasing.amplifyEasing({ easing: OsbEasing.InQuad, t: 0.5, amount: 2 }),
+    amplify: await CoreEasing.amplifyEasing({
+      easing: OsbEasing.InQuad,
+      t: 0.5,
+      amount: 2,
+    }),
     amplifyBezier: await CoreEasing.amplifyBezier({
       x1: 0.42,
       y1: 0,
@@ -38,18 +42,46 @@ async function main(): Promise<void> {
       inner: OsbEasing.InQuad,
       t: 0.5,
     }),
-    mirror: await CoreEasing.mirrorEasing({ easing: OsbEasing.InQuad, t: 0.25 }),
-    pingPong: await CoreEasing.pingPongEasing({ easing: OsbEasing.InQuad, t: 0.75 }),
+    mirror: await CoreEasing.mirrorEasing({
+      easing: OsbEasing.InQuad,
+      t: 0.25,
+    }),
+    pingPong: await CoreEasing.pingPongEasing({
+      easing: OsbEasing.InQuad,
+      t: 0.75,
+    }),
     remap: await CoreEasing.remapEasing({
       segments: [
-        { start: 0, end: 0.5, from: 0, to: 0.5, easing: OsbEasing.InQuad },
-        { start: 0.5, end: 1, from: 0.5, to: 1, easing: OsbEasing.OutQuad },
+        {
+          start: 0,
+          end: 0.5,
+          from: 0,
+          to: 0.5,
+          easing: OsbEasing.InQuad,
+        },
+        {
+          start: 0.5,
+          end: 1,
+          from: 0.5,
+          to: 1,
+          easing: OsbEasing.OutQuad,
+        },
       ],
       t: 0.5,
     }),
-    repeat: await CoreEasing.repeatEasing({ easing: OsbEasing.InQuad, t: 1.25, count: 2 }),
-    reverse: await CoreEasing.reverseEasing({ easing: OsbEasing.InQuad, t: 0.25 }),
-    sample: await CoreEasing.sampleEasing({ easing: OsbEasing.InQuad, count: 5 }),
+    repeat: await CoreEasing.repeatEasing({
+      easing: OsbEasing.InQuad,
+      t: 1.25,
+      count: 2,
+    }),
+    reverse: await CoreEasing.reverseEasing({
+      easing: OsbEasing.InQuad,
+      t: 0.25,
+    }),
+    sample: await CoreEasing.sampleEasing({
+      easing: OsbEasing.InQuad,
+      count: 5,
+    }),
     sampleBezier: await CoreEasing.sampleBezier({
       x1: 0.42,
       y1: 0,

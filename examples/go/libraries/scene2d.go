@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/packages/go/osb/client/runtime"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -35,22 +35,26 @@ func main() {
 		panic(err)
 	}
 	centre := osb.OSBORIGIN_CENTRE
-	sprite, _, err := sceneClient.CreateSprite(ctx, options.Sprite2dCreateOptions{TexturePath: "sb/dot.png", Origin: &centre})
+	layer2d, _, err := sceneClient.GetLayer2d(ctx, options.LayerHandleOptions{Name: shared.Ptr("main")})
+	if err != nil {
+		panic(err)
+	}
+	sprite, _, err := layer2d.CreateSprite(ctx, options.Layer2dSpriteCreateOptions{TexturePath: "sb/dot.png", Origin: &centre})
 	if err != nil {
 		panic(err)
 	}
 	left := osb.OSBORIGIN_CENTRE_LEFT
-	line, _, err := sceneClient.CreateLine(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: &left, BitmapSize: []float64{100, 100}})
+	line, _, err := layer2d.CreateLine(ctx, options.Layer2dLineCreateOptions{TexturePath: "sb/line.png", Origin: &left, BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
 	topLeft := osb.OSBORIGIN_TOP_LEFT
-	triangle, _, err := sceneClient.CreateTriangle(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png", Origin: &topLeft, BitmapSize: []float64{100, 100}})
+	triangle, _, err := layer2d.CreateTriangle(ctx, options.Layer2dTriangleCreateOptions{TexturePath: "sb/tri.png", Origin: &topLeft, BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
 	meshPath := "sb/mesh.png"
-	mesh, _, err := sceneClient.CreateMesh(ctx, options.Mesh2dCreateOptions{TexturePath: &meshPath, Origin: &topLeft, BitmapSize: []float64{100, 100}})
+	mesh, _, err := layer2d.CreateMesh(ctx, options.Layer2dMeshCreateOptions{TexturePath: &meshPath, Origin: &topLeft, BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}

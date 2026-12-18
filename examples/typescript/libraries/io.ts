@@ -12,9 +12,9 @@ import { createTempRoot } from '../shared/helpers';
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-io');
   const ioDir = join(root, 'io');
-  await client.io.createDirAll({ path: ioDir });
+  await client.io.createDirAll(ioDir);
   const ioPath = join(ioDir, 'a.txt');
-  await client.io.writeString({ path: ioPath, content: 'hello' });
+  await client.io.writeString(ioPath, 'hello');
   const copied = join(ioDir, 'b.txt');
   await client.io.copy({ from: ioPath, to: copied });
   const renamed = join(ioDir, 'c.txt');
@@ -24,20 +24,20 @@ async function main(): Promise<void> {
     const summary = {
       environment: await client.io.environment(),
       globalHost: await client.io.installGlobalHost(),
-      exists: await client.io.exists({ path: renamed }),
-      isFile: await client.io.isFile({ path: renamed }),
-      isDir: await client.io.isDir({ path: ioDir }),
-      size: await client.io.fileSize({ path: renamed }),
-      text: await client.io.readString({ path: renamed }),
-      bytes: (await client.io.read({ path: renamed })).content.length,
-      entries: (await client.io.list({ path: ioDir })).entries,
+      exists: await client.io.exists(renamed),
+      isFile: await client.io.isFile(renamed),
+      isDir: await client.io.isDir(ioDir),
+      size: await client.io.fileSize(renamed),
+      text: await client.io.readString(renamed),
+      bytes: (await client.io.read(renamed)).content.length,
+      entries: (await client.io.list(ioDir)).entries,
     };
 
     console.log(summary);
   } finally {
     await client.io.removeFile({ path: join(ioDir, 'c.txt') });
     await client.io.removeFile({ path: join(ioDir, 'a.txt') });
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

@@ -20,7 +20,9 @@ import {
 import { OSU, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const easy = await Parsing.parseOsu({ text: OSU.replace('Version:Normal', 'Version:Easy') });
+  const easy = await Parsing.parseOsu({
+    text: OSU.replace('Version:Normal', 'Version:Easy'),
+  });
   const hard = await Parsing.parseOsu({
     text: OSU.replace('Version:Normal', 'Version:Hard').replace('0,500,4', '0,400,4'),
   });
@@ -35,20 +37,26 @@ async function main(): Promise<void> {
     mapset: { name: 'pipeline-mapset', beatmaps: [easy, hard] },
     select: true,
   });
-  timeline = await client.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
-  const activeBeatmap = await client.timelineContext.activeBeatmap({ timeline });
-  const info = await client.timelineContext.contextInfo({ timeline, time: 500 });
+  timeline = await client.timelineContext.selectDifficulty({
+    timeline,
+    difficulty: 'Hard',
+  });
+  const activeBeatmap = await client.timelineContext.activeBeatmap({
+    timeline,
+  });
+  const info = await client.timelineContext.contextInfo({
+    timeline,
+    time: 500,
+  });
 
   const sceneClient = new Scene2d();
   const root = await sceneClient.createNode({
     name: 'root',
     layer: OsbLayer.Foreground,
   });
-  const backdrop = await sceneClient.createSprite({
-    texturePath: 'sb/bg.png',
-    name: 'backdrop',
-    origin: OsbOrigin.Centre,
-  });
+  const backdrop = await (
+    await sceneClient.getLayer2d()
+  ).createSprite('sb/bg.png', OsbOrigin.Centre, 'backdrop');
   const backdropModel = backdrop.value as never as { transform?: unknown };
   backdropModel.transform = {
     position: {
@@ -65,11 +73,9 @@ async function main(): Promise<void> {
     },
     opacity: { keys: [{ time: 0, value: [1] }] },
   };
-  const title = await sceneClient.createSprite({
-    texturePath: 'sb/title.png',
-    name: 'title',
-    origin: OsbOrigin.Centre,
-  });
+  const title = await (
+    await sceneClient.getLayer2d()
+  ).createSprite('sb/title.png', OsbOrigin.Centre, 'title');
   const titleModel = title.value as never as { transform?: unknown };
   titleModel.transform = {
     position: { keys: [{ time: 0, value: [427, 220] }] },
@@ -93,21 +99,25 @@ async function main(): Promise<void> {
   const generator = new Generator();
   try {
     let world = await generator.createWorld({ name: 'pipeline-world' });
-    world = await world.addTimeline({ timeline: timelineWithScene });
-    const storyboard = await world.generate({ options: { startTime: 0, endTime: 1000 } });
-    const report = await client.diagnostics.diagnoseStoryboard({ storyboard });
+    world = await world.addTimeline(timelineWithScene);
+    const storyboard = await world.generate({
+      options: { startTime: 0, endTime: 1000 },
+    });
+    const report = await client.diagnostics.diagnoseStoryboard({
+      storyboard,
+    });
     const exported = await client.optimize.optimizeStoryboard({
       storyboard,
       options: {},
       exportSettings: { useFloatForTime: false, numberPrecision: 3 },
     });
-    const parsed = await Parsing.parseOsb({ text: exported.osb });
+    const parsed = await Parsing.parseOsb(exported.osb);
 
     const rootDir = await createTempRoot('full-pipeline');
     const outputPath = join(rootDir, 'full-pipeline.osb');
-    await client.io.writeString({ path: outputPath, content: exported.osb });
-    const bytes = await client.io.fileSize({ path: outputPath });
-    await client.io.removeDirAll({ path: rootDir });
+    await client.io.writeString(outputPath, exported.osb);
+    const bytes = await client.io.fileSize(outputPath);
+    await client.io.removeDirAll(rootDir);
 
     console.log({
       difficulty: info.activeDifficulty,
@@ -116,7 +126,10 @@ async function main(): Promise<void> {
       layers: storyboard.layers.length,
       sprites: storyboard.layers.reduce((count, layer) => count + layer.sprites.length, 0),
       parsedSprites: parsed.spriteCount,
-      diagnostics: { errors: report.errorCount, warnings: report.warningCount },
+      diagnostics: {
+        errors: report.errorCount,
+        warnings: report.warningCount,
+      },
       commandsBefore: exported.stats.commandsBefore,
       commandsAfter: exported.stats.commandsAfter,
       bytes,

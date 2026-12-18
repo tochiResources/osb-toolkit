@@ -43,7 +43,10 @@ async function main(): Promise<void> {
     slice: await CoreTimeline.slice({ timeline, start: 0, end: 100 }),
     stagger: await CoreTimeline.stagger({ timeline, step: 100 }),
     timeRange: await CoreTimeline.timeRange({ timeline }),
-    call: await CoreTimeline.call({ name: 'timeline.durationOf', input: { timeline } }),
+    call: await CoreTimeline.call({
+      name: 'timeline.durationOf',
+      input: { timeline },
+    }),
   };
 
   console.log(results);

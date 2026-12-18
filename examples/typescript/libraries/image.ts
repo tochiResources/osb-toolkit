@@ -1,59 +1,91 @@
-// Image and ImageGen libraries: shape rendering, processing, info and atlases.
+// Image and ImageGen libraries: shapes, effects, processing, info and atlases.
 //
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/image.ts
 
 import { join } from 'node:path';
 
-import { ShapeKind, client } from '@tochii/osb-sdk-js';
+import { ImagePatternKind, ShapeKind, client } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot } from '../shared/helpers';
 
+const BLACK = { r: 0, g: 0, b: 0, a: 255 };
+const WHITE = { r: 255, g: 255, b: 255, a: 255 };
+
 async function main(): Promise<void> {
   const root = await createTempRoot('libraries-image');
-  const shapeOutput = join(root, 'shape.png');
-  const processedPath = join(root, 'processed.png');
+  const shape = join(root, 'shape.png');
+  const out = (name: string): string => join(root, `${name}.png`);
 
   try {
     const results = await attempt('Image/ImageGen', async () => {
-      const rendered = await client.imageGen.renderShapes({
-        width: 32,
-        height: 32,
-        output: shapeOutput,
-        shapes: [
+      const rendered = await client.imageGen.renderShapes(
+        64,
+        64,
+        [
           {
             kind: ShapeKind.Rect,
-            center: { x: 16, y: 16 },
-            size: { x: 16, y: 16 },
+            center: { x: 32, y: 32 },
+            size: { x: 32, y: 32 },
             fill: { r: 255, g: 80, b: 40, a: 255 },
           },
         ],
-        background: { r: 0, g: 0, b: 0, a: 0 },
-        supersample: 2,
+        shape,
+        { r: 0, g: 0, b: 0, a: 0 },
+        { supersample: 2 }
+      );
+
+      // Each effect has its own operation: source, output, then the effect's values.
+      const glow = await client.image.glow(shape, out('glow'), 6, {
+        r: 255,
+        g: 200,
+        b: 80,
+        a: 255,
       });
-      const processed = await client.image.process({
-        path: shapeOutput,
-        output: processedPath,
-        options: { grayscale: true },
-      });
-      const info = await client.image.info({ path: processedPath });
-      const atlas = await client.imageGen.packAtlas({
-        maxWidth: 64,
-        output: join(root, 'atlas.png'),
-        paths: [shapeOutput, processedPath],
-        padding: 1,
-      });
+      const shadow = await client.image.dropShadow(shape, out('shadow'), 3, 3, 4, BLACK);
+      const outlined = await client.image.outline(shape, out('outline'), 2, WHITE);
+      const beveled = await client.image.bevel(shape, out('bevel'), 160, WHITE, BLACK);
+      const mapped = await client.image.gradientMap(shape, out('mapped'), BLACK, WHITE);
+      const patterned = await client.image.pattern(
+        shape,
+        out('pattern'),
+        ImagePatternKind.Stripes,
+        4,
+        WHITE,
+        0.3
+      );
+      const blurred = await client.image.blur(shape, out('blur'), 2);
+      const resized = await client.image.resize(shape, out('small'), 16, null);
+
+      // Effect values can also be built once and combined in a single process call.
+      const options = {
+        outline: await client.image.createOutline(1, BLACK),
+        dropShadow: await client.image.createDropShadow(2, 2, 3, BLACK),
+        grayscale: true,
+      };
+      const processed = await client.image.process(shape, out('processed'), options);
+      const info = await client.image.info(out('processed'));
+
+      const atlas = await client.imageGen.packAtlas(
+        [shape, out('glow'), out('shadow')],
+        out('atlas'),
+        256
+      );
       return {
         rendered: rendered.width,
+        effects: [glow, shadow, outlined, beveled, mapped, patterned, blurred].map(
+          image => image.width
+        ),
+        resized: [resized.width, resized.height],
         processed: processed.format,
         info: info.width,
-        atlas,
+        atlasFrames: atlas.frames.length,
       };
     });
 
     console.log(results);
   } finally {
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

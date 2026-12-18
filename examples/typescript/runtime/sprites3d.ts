@@ -1,4 +1,4 @@
-// 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
+// 3D sprites and scene leaves created from a generator layer, plus model parsing.
 //
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/sprites3d.ts
@@ -10,23 +10,17 @@ import { attempt } from '../shared/helpers';
 async function main(): Promise<void> {
   const generator = new Generator();
   try {
-    const sprite3d = await generator.createSprite3d({
-      texturePath: 'sb/3d.png',
-      origin: 4,
-    });
-    const triangle3d = await generator.createTriangle3d({
-      texturePath: 'sb/tri3d.png',
-    });
-    const line3dNode = await generator.createLine3d({ texturePath: 'sb/body3d.png' });
-    const line3dEx = await generator.createLine3dEx({
-      texturePath: 'sb/body3d.png',
-      edgeSprite: 'sb/edge.png',
-      capSprite: 'sb/cap.png',
+    // 3D leaves come from a layer; the trailing object carries the less common fields.
+    const layer = await generator.getLayer3d('Foreground');
+    const sprite3d = await layer.createSprite('sb/3d.png', 4);
+    const triangle3d = await layer.createTriangle('sb/tri3d.png');
+    const line3dNode = await layer.createLine('sb/body3d.png');
+    const line3dEx = await layer.createLineEx('sb/body3d.png', 'sb/edge.png', 'sb/cap.png', null, {
       startThickness: 1,
       endThickness: 3,
       orientedCaps: true,
     });
-    const mesh3d = await generator.createMesh3d({ name: 'mesh' });
+    const mesh3d = await layer.createMesh('mesh');
     const node3d = await generator.createNode3d({
       name: 'root3d',
       layer: OsbLayer.Foreground,
@@ -43,7 +37,9 @@ async function main(): Promise<void> {
     const node3dRange = await object3dWithChild.timeRange();
     const object3dState = await object3dWithChild.stateAt(0);
     root.dispose();
-    const flipped = await mesh3d.rotationFlip({ state: object3dState, flip: true });
+    const flipped = await mesh3d.rotationFlip(object3dState, {
+      flip: true,
+    });
     const parsedObj = await Parsing.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
     const parsedStl = await attempt('Parsing.parseStl', () => Parsing.parseStl([0]));
     const gltfJson = JSON.stringify({

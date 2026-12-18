@@ -1,6 +1,6 @@
 //go:build ignore
 
-// Image and ImageGen libraries: shape rendering, processing, info and atlases.
+// Image and ImageGen libraries: shapes, effects, processing, info and atlases.
 //
 // Run from examples/go:
 //   go run ./libraries/image.go
@@ -11,10 +11,10 @@ import (
 	"context"
 	"path/filepath"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -39,7 +39,30 @@ func main() {
 		if err != nil {
 			return nil, err
 		}
+		// Each effect has its own operation: source, output, then the effect's values.
+		black := osb.ImageColor{A: 255}
+		white := osb.ImageColor{R: 255, G: 255, B: 255, A: 255}
+		out := func(name string) string { return filepath.Join(root, name+".png") }
+		glow, _, err := client.Image.Glow(ctx, options.NewImageGlowOptions(shapeOutput, out("glow"), 6, osb.ImageColor{R: 255, G: 200, B: 80, A: 255}))
+		if err != nil {
+			return nil, err
+		}
+		shadow, _, err := client.Image.DropShadow(ctx, options.NewImageDropShadowOptions(shapeOutput, out("shadow"), 3, 3, 4, black))
+		if err != nil {
+			return nil, err
+		}
+		bevel, _, err := client.Image.Bevel(ctx, options.NewImageBevelOptions(shapeOutput, out("bevel"), 160, white, black))
+		if err != nil {
+			return nil, err
+		}
+
+		// Effect values can also be built once and combined in a single Process call.
+		outline, _, err := client.Image.CreateOutline(ctx, options.NewImageOutlineCreateOptions(1, black))
+		if err != nil {
+			return nil, err
+		}
 		var imageOptions osb.ImageOptions
+		imageOptions.SetOutline(*outline)
 		imageOptions.SetGrayscale(true)
 		processed, _, err := client.Image.Process(ctx, options.ImageProcessOptions{Path: shapeOutput, Output: processedPath, Options: imageOptions})
 		if err != nil {
@@ -55,6 +78,7 @@ func main() {
 		}
 		return map[string]any{
 			"rendered":  rendered.Width,
+			"effects":   []int32{glow.Width, shadow.Width, bevel.Width},
 			"processed": processed.Format,
 			"info":      info.Width,
 			"atlas":     atlas,

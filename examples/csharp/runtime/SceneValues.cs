@@ -22,16 +22,14 @@ public static class SceneValues
     public static void Main()
     {
         using Generator generator = new();
-        var sprite = generator.CreateSprite2d(
-            new Sprite2dCreateOptions { TexturePath = "sb/dot.png", Origin = OsbOrigin.Centre }
-        );
-        var line = generator.CreateLine2d("sb/line.png");
-        var triangle = generator.CreateTriangle2d("sb/tri.png");
-        var mesh = generator.CreateMesh2d(new Mesh2dCreateOptions { Name = "mesh" });
+        var sprite = generator.GetLayer2d("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+        var line = generator.GetLayer2d("Foreground").CreateLine("sb/line.png");
+        var triangle = generator.GetLayer2d("Foreground").CreateTriangle("sb/tri.png");
+        var mesh = generator.GetLayer2d("Foreground").CreateMesh(new Layer2dMeshCreateOptions { Name = "mesh" });
         var node = generator.CreateNode3d(new Node3dCreateOptions { Name = "root" });
         var camera = generator.CreateCamera3d(new GeneratorCamera3dCreateOptions());
         var scene2d = generator.CreateScene2d(new SceneCreateOptions());
-        var world = generator.CreateWorld(new WorldCreateOptions { Kind = DimensionKind._3d });
+        var world = generator.CreateWorld3d();
         Node2dModel spriteModel = ExampleHelpers.AsModel<Node2dModel>(sprite.Value);
         Node2dModel lineModel = ExampleHelpers.AsModel<Node2dModel>(line.Value);
         Node2dModel triangleModel = ExampleHelpers.AsModel<Node2dModel>(triangle.Value);

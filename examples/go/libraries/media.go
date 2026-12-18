@@ -12,10 +12,10 @@ import (
 	"os"
 	"path/filepath"
 
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
 	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
-	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
@@ -61,7 +61,7 @@ func main() {
 			_, err := client.Media.ExtractAudio(ctx, options.ExtractAudioOptions{Input: clipPath, Output: audioPath})
 			return "ok", err
 		})
-		storyboard, _, err := client.Media.ExportStoryboard(ctx, options.StoryboardVideoOptions{Text: shared.OSB, ResourceDir: root, Output: filepath.Join(root, "storyboard.mp4"), Width: 320, Height: 180, End: shared.Ptr(0.1), Fps: shared.Ptr(2.0)})
+		storyboard, _, err := client.Media.ExportStoryboardVideo(ctx, options.StoryboardVideoOptions{Text: shared.OSB, ResourceDir: root, Output: filepath.Join(root, "storyboard.mp4"), Width: 320, Height: 180, End: shared.Ptr(0.1), Fps: shared.Ptr(2.0)})
 		if err != nil {
 			return nil, err
 		}

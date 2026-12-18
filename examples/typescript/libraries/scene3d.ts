@@ -13,13 +13,11 @@ async function main(): Promise<void> {
       layer: OsbLayer.Foreground,
       name: 'root3d',
     });
-    const sprite = await sceneClient.createSprite({
-      texturePath: 'sb/dot3d.png',
-      origin: 4,
-    });
-    const line = await sceneClient.createLine({ texturePath: 'sb/line3d.png' });
-    const triangle = await sceneClient.createTriangle({ texturePath: 'sb/tri3d.png' });
-    const mesh = await sceneClient.createMesh({ name: 'mesh3d' });
+    const layer = await sceneClient.getLayer3d('main');
+    const sprite = await layer.createSprite('sb/dot3d.png', 4);
+    const line = await layer.createLine('sb/line3d.png');
+    const triangle = await layer.createTriangle('sb/tri3d.png');
+    const mesh = await layer.createMesh('mesh3d');
 
     const rootObject = new Object3d({ children: [node.value] } as never);
     let withChildren = await rootObject.addChild(sprite.value as never);
@@ -35,7 +33,9 @@ async function main(): Promise<void> {
     const bound = new Scene3d(scene as never);
     const range = await bound.timeRange();
     bound.dispose();
-    const baked = await generator.generateScene({ scene3d: scene } as never);
+    const baked = await generator.generateScene({
+      scene3d: scene,
+    } as never);
 
     console.log({
       sprites: baked.layers.reduce((count, layer) => count + layer.sprites.length, 0),

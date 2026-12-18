@@ -19,7 +19,7 @@ public final class Orientation {
                                 .mode(SpriteOrientationLegacy.ModeEnum.LEGACY)
                                 .axis(LegacyAxis.UNIT_X));
         ResolvedSpriteOutput resolved =
-                moe.tochi.osbtk.client.libraries.Orientation.resolve(Examples.cameraContext(), orientation);
+                moe.tochi.osbtk.client.libraries.Orientation.resolve(orientation, Examples.cameraContext());
 
         System.out.println(
                 Examples.map(

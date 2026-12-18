@@ -1,5 +1,5 @@
-// Parsing library: inline/file parsing, simplification, `.osu` export and `.osz`
-// archives.
+// Parsing library: `.osu` and `.osb` parsing.
+// `.osu` export and `.osz` archives live on IO; curve simplification on Curve.
 //
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example parsing
@@ -36,7 +36,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let parsed_osb = osb_sdk::osb_client::Parsing::parse_osb(TextRequestOptions {
         text: OSB.to_string(),
     })?;
-    let simplified = osb_sdk::osb_client::Parsing::simplify(SimplifyOptions {
+    let simplified = osb_sdk::osb_client::Curve::simplify(SimplifyOptions {
         points: vec![
             helpers::v2(0.0, 0.0),
             helpers::v2(1.0, 0.05),
@@ -44,13 +44,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ],
         tolerance: 0.1,
     })?;
-    let exported_osu = osb_sdk::osb_client::Parsing::export_osu(ExportOsuOptions { beatmap })?;
+    let exported_osu = osb_sdk::osb_client::IO::export_osu(ExportOsuOptions { beatmap })?;
 
     let osz_path_text = osz_path.to_string_lossy().to_string();
     let osz_dir_text = osz_dir.to_string_lossy().to_string();
     let osu_path_text = osu_path.to_string_lossy().to_string();
     let export_archive = attempt("Parsing.exportOsz", || {
-        osb_sdk::osb_client::Parsing::export_osz(OszExportOptions {
+        osb_sdk::osb_client::IO::export_osz(OszExportOptions {
                 output: osz_path_text.clone(),
                 files: vec![osu_path_text],
             })
@@ -58,7 +58,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .map_err(|error| error.to_string())
     });
     let import_archive = attempt("Parsing.importOsz", || {
-        osb_sdk::osb_client::Parsing::import_osz(OszImportOptions {
+        osb_sdk::osb_client::IO::import_osz(OszImportOptions {
                 path: osz_path_text,
                 output_dir: osz_dir_text,
             })

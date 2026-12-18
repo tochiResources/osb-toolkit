@@ -43,9 +43,10 @@ int main() {
             lib, "TimelineContext.contextInfo",
             "{\"timeline\":" + examples::json_text(timeline) + ",\"time\":500}");
 
-        const osbtk::sdk::Json scene = examples::raw_call(
-            lib, "Scene2d.addChildren",
-            R"({"scene":{"root":{"name":"root","layer":"Foreground"}},"children":[)"
+        // Build the scene root with its children, then wrap it as a 2D scene.
+        const osbtk::sdk::Json root = examples::raw_call(
+            lib, "Object2d.addChildren",
+            R"({"object":{"name":"root","layer":"Foreground"},"children":[)"
             R"({"name":"backdrop","sprite":{"texturePath":"sb/bg.png","origin":"Centre"},)"
             R"("transform":{"position":{"keys":[{"time":0,"value":[427,240]},{"time":1000,"value":[427,230]}]},)"
             R"("scale":{"keys":[{"time":0,"value":[1.05,1.05]},{"time":1000,"value":[1,1]}]},)"
@@ -56,10 +57,10 @@ int main() {
         timeline = examples::raw_call(
             lib, "TimelineContext.addScene",
             "{\"timeline\":" + examples::json_text(timeline) +
-                ",\"scene\":{\"scene2d\":" + examples::json_text(scene) + "}}");
+                ",\"scene\":{\"scene2d\":{\"root\":" + examples::json_text(root) + "}}}");
 
         osbtk::sdk::Json world = examples::raw_call(
-            lib, "World.create", "{\"name\":\"pipeline-world\"}");
+            lib, "World2d.create", "{\"name\":\"pipeline-world\"}");
         world = examples::raw_call(
             lib, "World.addTimeline",
             "{\"world\":" + examples::json_text(world) +

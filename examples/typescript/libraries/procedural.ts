@@ -42,7 +42,7 @@ async function main(): Promise<void> {
       procedural: 'unavailable' in procedural ? procedural.unavailable : procedural.cells.length,
     });
   } finally {
-    await client.io.removeDirAll({ path: root });
+    await client.io.removeDirAll(root);
   }
 }
 

@@ -3,6 +3,9 @@ package libraries;
 import java.util.List;
 
 import moe.tochi.osbtk.api.OptimizeAPI;
+import moe.tochi.osbtk.client.ExportOsbOptions;
+import moe.tochi.osbtk.client.ExportStoryboardOptions;
+import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.OptimizeOsuResult;
 import moe.tochi.osbtk.model.OptimizeOptions;
@@ -25,22 +28,24 @@ public final class Optimize {
                         .flattenTriggers(false)
                         .deduplicateSprites(false)
                         .sortSprites(false);
-        OptimizeResult optimizedOsb = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(optimizeOptions, Examples.OSB);
+        OptimizeResult optimizedOsb = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(Examples.OSB, optimizeOptions);
         OptimizeOsuResult optimizedOsu = moe.tochi.osbtk.client.libraries.Optimize.optimizeOsu(Examples.OSU);
         String exportedOsb =
-                moe.tochi.osbtk.client.libraries.Optimize.exportOsb(
+                moe.tochi.osbtk.client.libraries.IO.exportOsb(
                         Examples.OSB,
-                        new ExportSettings().numberPrecision(3));
+                        ExportOsbOptions.builder().exportSettings(new ExportSettings().numberPrecision(3)));
         Storyboard emptyStoryboard = new Storyboard().layers(List.of());
         String exportedStoryboard =
-                moe.tochi.osbtk.client.libraries.Optimize.exportStoryboard(
+                moe.tochi.osbtk.client.libraries.IO.exportStoryboard(
                         emptyStoryboard,
-                        new ExportSettings().useFloatForMove(true));
+                        ExportStoryboardOptions.builder()
+                                .exportSettings(new ExportSettings().useFloatForMove(true)));
         OptimizeResult optimizedStoryboard =
                 moe.tochi.osbtk.client.libraries.Optimize.optimizeStoryboard(
-                        optimizeOptions,
                         emptyStoryboard,
-                        new ExportSettings().numberPrecision(3));
+                        optimizeOptions,
+                        OptimizeStoryboardOptions.builder()
+                                .exportSettings(new ExportSettings().numberPrecision(3)));
 
         System.out.println(
                 Examples.map(

@@ -26,7 +26,7 @@ public final class Core {
                                 .easing(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                 .build());
         Vector2 originVector =
-                moe.tochi.osbtk.client.core.Origin.getOriginVector(100.0, OsbOrigin.CENTRE, 100.0);
+                moe.tochi.osbtk.client.core.Origin.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
         boolean inBounds =
                 moe.tochi.osbtk.client.core.Origin.inScreenBounds(
                         new Vector2(50.0, 50.0),

@@ -1,12 +1,9 @@
 package runtime;
 
+import moe.tochi.osbtk.client.Layer2dMeshCreateOptions;
 import java.util.List;
 
-import moe.tochi.osbtk.client.Line2dCreateOptions;
-import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Node2dCreateOptions;
-import moe.tochi.osbtk.client.Sprite2dCreateOptions;
-import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.OsbLayer;
@@ -22,32 +19,13 @@ public final class Sprites2d {
         try (moe.tochi.osbtk.client.runtime.Scene2d scene =
                 new moe.tochi.osbtk.client.runtime.Scene2d()) {
             moe.tochi.osbtk.client.runtime.Sprite2d sprite2d =
-                    scene.createSprite(
-                            Sprite2dCreateOptions.builder()
-                                    .texturePath("sb/dot.png")
-                                    .origin(OsbOrigin.CENTRE)
-                                    .build());
+                    scene.getLayer2d("main").createSprite("sb/dot.png", OsbOrigin.CENTRE);
             moe.tochi.osbtk.client.runtime.Triangle2d triangle2d =
-                    scene.createTriangle(
-                            Triangle2dCreateOptions.builder()
-                                    .texturePath("sb/tri.png")
-                                    .origin(OsbOrigin.TOP_LEFT)
-                                    .bitmapSize(List.of(100.0, 100.0))
-                                    .build());
+                    scene.getLayer2d("main").createTriangle("sb/tri.png", List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
             moe.tochi.osbtk.client.runtime.Line2d line2d =
-                    scene.createLine(
-                            Line2dCreateOptions.builder()
-                                    .texturePath("sb/line.png")
-                                    .origin(OsbOrigin.CENTRE_LEFT)
-                                    .bitmapSize(List.of(100.0, 100.0))
-                                    .build());
+                    scene.getLayer2d("main").createLine("sb/line.png", List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
             moe.tochi.osbtk.client.runtime.Mesh2d mesh2d =
-                    scene.createMesh(
-                            Mesh2dCreateOptions.builder()
-                                    .texturePath("sb/mesh.png")
-                                    .origin(OsbOrigin.TOP_LEFT)
-                                    .bitmapSize(List.of(100.0, 100.0))
-                                    .build());
+                    scene.getLayer2d("main").createMesh("sb/mesh.png", OsbOrigin.TOP_LEFT, null, Layer2dMeshCreateOptions.builder().bitmapSize(List.of(100.0, 100.0)));
 
             moe.tochi.osbtk.client.runtime.Node2d node2d =
                     scene.createNode(

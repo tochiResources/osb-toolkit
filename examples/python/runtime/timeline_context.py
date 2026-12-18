@@ -12,20 +12,28 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import OSU, as_model
+from shared.helpers import (
+    OSU,
+    as_model,
+)
 
-from osbtk import Generator, client
-from osbtk.client import Object2d, Scene2d as Scene2dClient
+from osbtk import (
+    Generator,
+    client,
+)
+from osbtk.client import (
+    Object2d,
+    Scene2d as Scene2dClient,
+)
 from osbtk.client.options import (
+    WorldCreateOptions,
     Node2dCreateOptions,
-    Sprite2dCreateOptions,
     TimelineContextAddSceneOptions,
     TimelineContextAssignMapsetOptions,
     TimelineContextCreateOptions,
     TimelineContextSelectDifficultyOptions,
     TimelineContextTimeOptions,
     WorldAddTimelineOptions,
-    WorldCreateOptions,
     WorldGenerateOptions,
     WorldTimeOptions,
 )
@@ -70,11 +78,7 @@ def main() -> None:
 
     with Scene2dClient() as scene_client:
         root = scene_client.create_node(Node2dCreateOptions(name="root"))
-        sprite = scene_client.create_sprite(
-            Sprite2dCreateOptions(
-                texturePath="sb/dot.png", name="dot", origin=OsbOrigin.CENTRE
-            )
-        )
+        sprite = scene_client.get_layer2d("main").create_sprite("sb/dot.png", OsbOrigin.CENTRE, "dot")
         sprite_model = as_model(Node2d, sprite.value)
         with Object2d(as_model(Object2dModel, root.value)) as root_object:
             with_child = root_object.add_child(sprite_model)
