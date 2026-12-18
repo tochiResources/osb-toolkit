@@ -213,6 +213,11 @@ pub struct Node2d {
     #[serde(default)]
     #[schema(read_only, required = true, default = 0)]
     pub index: usize,
+    /// The id a live runtime gives an object it stores (layer objects, created
+    /// values and their children). Operations on a value with an id update and
+    /// read the stored object, so the value never needs refreshing.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub id: Option<u64>,
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
