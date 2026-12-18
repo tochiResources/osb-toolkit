@@ -315,11 +315,11 @@ impl Runtime {
     pub fn move_(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: Vector2,
         end: Vector2,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "move",
@@ -335,11 +335,11 @@ impl Runtime {
     pub fn scale(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: f64,
         end: f64,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "scale",
@@ -355,11 +355,11 @@ impl Runtime {
     pub fn rotate(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: f64,
         end: f64,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "rotate",
@@ -375,11 +375,11 @@ impl Runtime {
     pub fn move_x(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: f64,
         end: f64,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "moveX",
@@ -395,11 +395,11 @@ impl Runtime {
     pub fn move_y(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: f64,
         end: f64,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "moveY",
@@ -415,11 +415,11 @@ impl Runtime {
     pub fn scale_vec(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: Vector2,
         end: Vector2,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "scaleVec",
@@ -435,11 +435,11 @@ impl Runtime {
     pub fn fade(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: f64,
         end: f64,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "fade",
@@ -455,11 +455,11 @@ impl Runtime {
     pub fn color(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: Color4,
         end: Color4,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "color",
@@ -475,11 +475,11 @@ impl Runtime {
     pub fn color_hsb(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: Color4,
         end: Color4,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "colorHsb",
@@ -553,11 +553,11 @@ impl Runtime {
     pub fn additive(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: f64,
         end: f64,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "additive",
@@ -573,11 +573,11 @@ impl Runtime {
     pub fn anchor(
         &mut self,
         handle: &Handle,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
         start: Vector2,
         end: Vector2,
-        easing: OsbEasing,
     ) -> Result<OkResult, Error> {
         self.command(
             "anchor",
@@ -591,7 +591,7 @@ impl Runtime {
 
     /// Sets a constant origin offset (a zero-length `Anchor`).
     pub fn set_anchor(&mut self, handle: &Handle, point: Vector2) -> Result<OkResult, Error> {
-        self.anchor(handle, 0.0, 0.0, point, point, OsbEasing::None)
+        self.anchor(handle, OsbEasing::None, 0.0, 0.0, point, point)
     }
 
     /// Samples the sprite's origin offset at a time (`AnchorAt`).
@@ -1001,9 +1001,9 @@ impl<'a> Group<'a> {
     pub fn command(
         &mut self,
         kind: &str,
+        easing: OsbEasing,
         start_time: f64,
         end_time: f64,
-        easing: OsbEasing,
         start: Value,
         end: Value,
     ) -> Result<(), Error> {

@@ -362,7 +362,7 @@ mod tests {
             let handle = generator.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
             generator
                 .sb()
-                .fade(&handle, 0.0, 100.0, 0.0, 1.0, OsbEasing::None)?;
+                .fade(&handle, OsbEasing::None, 0.0, 100.0, 0.0, 1.0)?;
             Ok(())
         }
     }
@@ -397,11 +397,11 @@ mod tests {
             .sb()
             .anchor(
                 &handle,
+                OsbEasing::None,
                 0.0,
                 100.0,
                 Vector2::new(0.0, 0.0),
                 Vector2::new(10.0, 20.0),
-                OsbEasing::None,
             )
             .unwrap();
         let mid = generator.anchor_at(&handle, 50.0).unwrap();

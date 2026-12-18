@@ -44,11 +44,11 @@ fn drives_the_storyboard_through_the_bridge() {
         .unwrap();
     sb.move_(
         &handle,
+        OsbEasing::None,
         0.0,
         1000.0,
         Vector2::new(0.0, 0.0),
         Vector2::new(100.0, 0.0),
-        OsbEasing::None,
     )
     .unwrap();
     sb.flip_h(&handle, 0.0, 1000.0).unwrap();
@@ -66,11 +66,11 @@ fn create_storyboard_scopes_the_runtime() {
         let handle = sb.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
         sb.move_(
             &handle,
+            OsbEasing::None,
             0.0,
             1000.0,
             Vector2::new(0.0, 0.0),
             Vector2::new(100.0, 0.0),
-            OsbEasing::None,
         )?;
         sb.storyboard()
     })
@@ -277,9 +277,9 @@ fn group_transforms_reach_descendant_sprites() {
         group
             .command(
                 "rotate",
+                OsbEasing::None,
                 0.0,
                 1000.0,
-                OsbEasing::None,
                 serde_json::json!(0.0),
                 serde_json::json!(std::f64::consts::FRAC_PI_2),
             )
