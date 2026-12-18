@@ -28,6 +28,9 @@ pub(crate) fn dispatch(op: &str, value: &Value) -> Option<String> {
         "ImportPlan.estimate" => import_plan_estimate(value),
         "ImportPlan.baseName" => import_plan_base_name(value),
         "ImportPlan.fromAeProject" => import_plan_from_ae_project(value),
+        "Assets.manifest" => assets_manifest(value),
+        "Assets.copyPlan" => assets_copy_plan(value),
+        "Assets.copy" => assets_copy(value),
         _ => return None,
     })
 }
@@ -129,4 +132,35 @@ fn import_plan_from_ae_project(value: &Value) -> String {
     }
     let storyboard = osb_runtime::import::from_ae_project(&project, &options);
     to_json(&osb_api::Storyboard::from(&storyboard))
+}
+
+fn assets_manifest(value: &Value) -> String {
+    let request: osb_api::assets::AssetManifestRequest = request!(value);
+    to_json(&osb_api::assets::AssetManifest {
+        entries: osb_runtime::assets::manifest::manifest(
+            &request.assets,
+            request.sb_prefix.as_deref(),
+        ),
+    })
+}
+
+fn assets_copy_plan(value: &Value) -> String {
+    let request: osb_api::assets::AssetCopyPlanRequest = request!(value);
+    to_json(&osb_api::assets::AssetCopyPlan {
+        entries: osb_runtime::assets::manifest::copy_plan(
+            &request.entries,
+            &request.project_root,
+            &request.mapset_root,
+        ),
+    })
+}
+
+fn assets_copy(value: &Value) -> String {
+    let request: osb_api::assets::AssetCopyPlan = request!(value);
+    match osb_runtime::assets::manifest::copy(&request.entries) {
+        Ok(copied) => to_json(&osb_api::IntResult {
+            value: copied as i64,
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
 }

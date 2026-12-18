@@ -227,3 +227,30 @@ fn applies_generate_options_to_after_effects_keyframes() {
     );
     assert!(sprites[0].2.contains(&"move".to_string()), "{storyboard}");
 }
+
+#[test]
+fn plans_the_golden_asset_copy() {
+    let manifest = call(json!({
+        "op": "Assets.manifest",
+        "assets": [
+            { "path": "assets/bg.png", "kind": "image" },
+            { "path": "assets\\seq\\seq_.png", "kind": "sequence" },
+            { "path": "assets/hit.wav", "kind": "audio" }
+        ]
+    }));
+    let targets: Vec<&str> = manifest["entries"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|entry| entry["target"].as_str().unwrap())
+        .collect();
+    assert_eq!(targets, ["sb/bg.png", "sb/hit.wav", "sb/seq/seq_.png"]);
+    let plan = call(json!({
+        "op": "Assets.copyPlan",
+        "entries": manifest["entries"],
+        "projectRoot": "/p",
+        "mapsetRoot": "/m/"
+    }));
+    assert_eq!(plan["entries"][0]["source"], "/p/assets/bg.png");
+    assert_eq!(plan["entries"][0]["target"], "/m/sb/bg.png");
+}

@@ -473,6 +473,42 @@ pub(crate) fn import_plan_from_ae_project() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Assets.manifest",
+    tag = "Assets",
+    operation_id = "Assets.manifest",
+    description = "Map project assets to their paths in the mapset's storyboard folder (a leading `assets/` is dropped), one entry per target, sorted by target.",
+    request_body = crate::assets::AssetManifestRequest,
+    responses((status = 200, description = "The manifest", body = crate::assets::AssetManifest))
+)]
+#[allow(dead_code)]
+pub(crate) fn assets_manifest() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Assets.copyPlan",
+    tag = "Assets",
+    operation_id = "Assets.copyPlan",
+    description = "Resolve a manifest into absolute copies from the project root to the mapset root.",
+    request_body = crate::assets::AssetCopyPlanRequest,
+    responses((status = 200, description = "The copies", body = crate::assets::AssetCopyPlan))
+)]
+#[allow(dead_code)]
+pub(crate) fn assets_copy_plan() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Assets.copy",
+    tag = "Assets",
+    operation_id = "Assets.copy",
+    description = "Run a copy plan, creating target folders. Returns the number of files copied.",
+    request_body = crate::assets::AssetCopyPlan,
+    responses((status = 200, description = "The number of files copied", body = IntResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn assets_copy() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/IO.exportOsu",
     tag = "IO",
     operation_id = "IO.exportOsu",
