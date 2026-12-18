@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "osbtk-sdk"
-version = "0.14.0"
+version = "0.15.0"
 description = "Typed Python SDK over the osbTK native engine (section 5.13, M21): OpenAPI-generated models and clients driven through the native bridge."
 readme = "README.md"
 requires-python = ">=3.10"

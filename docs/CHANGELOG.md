@@ -1,8 +1,24 @@
 # Changelog
 
-## 0.14.0 (December 2026)
+## 0.14.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Documentation</summary>
+
+- Update diagrams ([#1587d4b](https://github.com/tochiResources/osb-toolkit/commit/1587d4b) by [T0chi](https://github.com/T0chi))
+
+#### Docs
+- Document command sampling and generate options and refresh the operation manifests ([#26b46b2](https://github.com/tochiResources/osb-toolkit/commit/26b46b2) by [T0chi](https://github.com/T0chi))
+- Regenerate the `mermaid` architecture diagrams ([#cdb98e2](https://github.com/tochiResources/osb-toolkit/commit/cdb98e2) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.14.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -21,9 +37,6 @@
 - Replace the VitePress API reference with the per-SDK OpenAPI documents ([#bf79db5](https://github.com/tochiResources/osb-toolkit/commit/bf79db5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.13.0 (December 2026)
 

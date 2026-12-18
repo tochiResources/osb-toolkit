@@ -1,8 +1,51 @@
 # Changelog
 
-## 0.14.0 (December 2026)
+## 0.15.0 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>New features</summary>
+
+#### Native
+- Apply generate options, `Generator.applyGenerate` and layer object slot ordering ([#6190808](https://github.com/tochiResources/osb-toolkit/commit/6190808) by [T0chi](https://github.com/T0chi))
+
+#### Api
+- Add sampling models, generate options, `configure` points and `Generator.applyGenerate` ([#2509000](https://github.com/tochiResources/osb-toolkit/commit/2509000) by [T0chi](https://github.com/T0chi))
+
+#### Runtime
+- Add per-kind command sampling, start/end thresholds and in/out points ([#7ecde78](https://github.com/tochiResources/osb-toolkit/commit/7ecde78) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Bug fixes</summary>
+
+#### Codegen
+- Keep read-only fields in TS requests and fix Rust, C# and C++ generate emitters ([#34ae1dc](https://github.com/tochiResources/osb-toolkit/commit/34ae1dc) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Tests</summary>
+
+#### Sdk
+- Cover sampling factories, generate options, `applyGenerate` and split move commands ([#27198dc](https://github.com/tochiResources/osb-toolkit/commit/27198dc) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Other changes</summary>
+
+#### Sdk
+- Regenerate SDK clients for command sampling, generate options and `applyGenerate` ([#0d5c8a0](https://github.com/tochiResources/osb-toolkit/commit/0d5c8a0) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.14.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -61,8 +104,6 @@
 - Regenerate `osbtk.openapi.json` and add per-SDK documents ([#53b09a9](https://github.com/tochiResources/osb-toolkit/commit/53b09a9) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
 
 
 ## 0.13.0 (December 2026)

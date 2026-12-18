@@ -1,8 +1,29 @@
 # Changelog
 
-## 0.13.1 (December 2026)
+## 0.13.2 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Tests</summary>
+
+#### Sdk
+- Cover sampling factories, generate options, `applyGenerate` and split move commands ([#27198dc](https://github.com/tochiResources/osb-toolkit/commit/27198dc) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Other changes</summary>
+
+#### Sdk
+- Regenerate SDK clients for command sampling, generate options and `applyGenerate` ([#0d5c8a0](https://github.com/tochiResources/osb-toolkit/commit/0d5c8a0) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.13.1 (December 2026)
 
 <details>
 <summary>Tests</summary>
@@ -22,9 +43,6 @@
 - Regenerate SDK clients and update tests for the new contract ([#c3ac6e5](https://github.com/tochiResources/osb-toolkit/commit/c3ac6e5) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.13.0 (December 2026)
 
