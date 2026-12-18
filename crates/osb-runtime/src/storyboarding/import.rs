@@ -13,6 +13,17 @@ use super::runtime::Storyboard;
 use super::sprite::OsbSprite;
 use super::types::{OsbLoopType, OsbOrigin, ParameterType};
 
+/// Reads a `.osb` storyboard file and parses it into a new storyboard.
+///
+/// This is the shared file importer behind `IO.importOsb` and
+/// `Generator.importOsb`.
+pub fn import_osb_file(path: impl AsRef<std::path::Path>) -> crate::RuntimeResult<Storyboard> {
+    let text = osb_core::io::read_string(path)?;
+    let mut storyboard = Storyboard::new();
+    import_osb(&mut storyboard, &text);
+    Ok(storyboard)
+}
+
 /// Replays `.osb` storyboard `text` into `storyboard`.
 pub fn import_osb(storyboard: &mut Storyboard, text: &str) {
     let mut variables: Vec<(String, String)> = Vec::new();

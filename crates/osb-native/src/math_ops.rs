@@ -113,206 +113,194 @@ pub fn math_op(op_name: &str, value: &Value) -> String {
         "Math.atan2" => op::<osb_api::MathAtan2Request>(value, "scalar.atan2", |request| {
             vec![arg(&request.y), arg(&request.x)]
         }),
-        "Math.vec2Add" => op::<osb_api::MathVec2AddRequest>(value, "vec2.add", |request| {
+        "Vector2.add" => op::<osb_api::Vector2AddRequest>(value, "vec2.add", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec2Subtract" => {
-            op::<osb_api::MathVec2SubtractRequest>(value, "vec2.subtract", |request| {
+        "Vector2.subtract" => {
+            op::<osb_api::Vector2SubtractRequest>(value, "vec2.subtract", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.vec2Multiply" => {
-            op::<osb_api::MathVec2MultiplyRequest>(value, "vec2.multiply", |request| {
+        "Vector2.multiply" => {
+            op::<osb_api::Vector2MultiplyRequest>(value, "vec2.multiply", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.vec2Scale" => op::<osb_api::MathVec2ScaleRequest>(value, "vec2.scale", |request| {
+        "Vector2.scale" => op::<osb_api::Vector2ScaleRequest>(value, "vec2.scale", |request| {
             vec![arg(&request.value), arg(&request.factor)]
         }),
-        "Math.vec2Dot" => op::<osb_api::MathVec2DotRequest>(value, "vec2.dot", |request| {
+        "Vector2.dot" => op::<osb_api::Vector2DotRequest>(value, "vec2.dot", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec2Length" => {
-            op::<osb_api::MathVec2LengthRequest>(value, "vec2.length", |request| {
+        "Vector2.length" => op::<osb_api::Vector2LengthRequest>(value, "vec2.length", |request| {
+            vec![arg(&request.value)]
+        }),
+        "Vector2.lengthSquared" => {
+            op::<osb_api::Vector2LengthSquaredRequest>(value, "vec2.lengthSquared", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.vec2LengthSquared" => {
-            op::<osb_api::MathVec2LengthSquaredRequest>(value, "vec2.lengthSquared", |request| {
+        "Vector2.normalize" => {
+            op::<osb_api::Vector2NormalizeRequest>(value, "vec2.normalize", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.vec2Normalize" => {
-            op::<osb_api::MathVec2NormalizeRequest>(value, "vec2.normalize", |request| {
-                vec![arg(&request.value)]
-            })
-        }
-        "Math.vec2Distance" => {
-            op::<osb_api::MathVec2DistanceRequest>(value, "vec2.distance", |request| {
+        "Vector2.distance" => {
+            op::<osb_api::Vector2DistanceRequest>(value, "vec2.distance", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.vec2Lerp" => op::<osb_api::MathVec2LerpRequest>(value, "vec2.lerp", |request| {
+        "Vector2.lerp" => op::<osb_api::Vector2LerpRequest>(value, "vec2.lerp", |request| {
             vec![arg(&request.a), arg(&request.b), arg(&request.t)]
         }),
-        "Math.vec2Perpendicular" => {
-            op::<osb_api::MathVec2PerpendicularRequest>(value, "vec2.perpendicular", |request| {
+        "Vector2.perpendicular" => {
+            op::<osb_api::Vector2PerpendicularRequest>(value, "vec2.perpendicular", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.vec2Negate" => {
-            op::<osb_api::MathVec2NegateRequest>(value, "vec2.negate", |request| {
-                vec![arg(&request.value)]
-            })
-        }
-        "Math.vec2Min" => op::<osb_api::MathVec2MinRequest>(value, "vec2.min", |request| {
+        "Vector2.negate" => op::<osb_api::Vector2NegateRequest>(value, "vec2.negate", |request| {
+            vec![arg(&request.value)]
+        }),
+        "Vector2.min" => op::<osb_api::Vector2MinRequest>(value, "vec2.min", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec2Max" => op::<osb_api::MathVec2MaxRequest>(value, "vec2.max", |request| {
+        "Vector2.max" => op::<osb_api::Vector2MaxRequest>(value, "vec2.max", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec2Reflect" => {
-            op::<osb_api::MathVec2ReflectRequest>(value, "vec2.reflect", |request| {
+        "Vector2.reflect" => {
+            op::<osb_api::Vector2ReflectRequest>(value, "vec2.reflect", |request| {
                 vec![arg(&request.vector), arg(&request.normal)]
             })
         }
-        "Math.vec3Add" => op::<osb_api::MathVec3AddRequest>(value, "vec3.add", |request| {
+        "Vector3.add" => op::<osb_api::Vector3AddRequest>(value, "vec3.add", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec3Subtract" => {
-            op::<osb_api::MathVec3SubtractRequest>(value, "vec3.subtract", |request| {
+        "Vector3.subtract" => {
+            op::<osb_api::Vector3SubtractRequest>(value, "vec3.subtract", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.vec3Multiply" => {
-            op::<osb_api::MathVec3MultiplyRequest>(value, "vec3.multiply", |request| {
+        "Vector3.multiply" => {
+            op::<osb_api::Vector3MultiplyRequest>(value, "vec3.multiply", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.vec3Scale" => op::<osb_api::MathVec3ScaleRequest>(value, "vec3.scale", |request| {
+        "Vector3.scale" => op::<osb_api::Vector3ScaleRequest>(value, "vec3.scale", |request| {
             vec![arg(&request.value), arg(&request.factor)]
         }),
-        "Math.vec3Dot" => op::<osb_api::MathVec3DotRequest>(value, "vec3.dot", |request| {
+        "Vector3.dot" => op::<osb_api::Vector3DotRequest>(value, "vec3.dot", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec3Cross" => op::<osb_api::MathVec3CrossRequest>(value, "vec3.cross", |request| {
+        "Vector3.cross" => op::<osb_api::Vector3CrossRequest>(value, "vec3.cross", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec3Length" => {
-            op::<osb_api::MathVec3LengthRequest>(value, "vec3.length", |request| {
+        "Vector3.length" => op::<osb_api::Vector3LengthRequest>(value, "vec3.length", |request| {
+            vec![arg(&request.value)]
+        }),
+        "Vector3.normalize" => {
+            op::<osb_api::Vector3NormalizeRequest>(value, "vec3.normalize", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.vec3Normalize" => {
-            op::<osb_api::MathVec3NormalizeRequest>(value, "vec3.normalize", |request| {
-                vec![arg(&request.value)]
-            })
-        }
-        "Math.vec3Lerp" => op::<osb_api::MathVec3LerpRequest>(value, "vec3.lerp", |request| {
+        "Vector3.lerp" => op::<osb_api::Vector3LerpRequest>(value, "vec3.lerp", |request| {
             vec![arg(&request.a), arg(&request.b), arg(&request.t)]
         }),
-        "Math.vec3Negate" => {
-            op::<osb_api::MathVec3NegateRequest>(value, "vec3.negate", |request| {
-                vec![arg(&request.value)]
-            })
+        "Vector3.negate" => op::<osb_api::Vector3NegateRequest>(value, "vec3.negate", |request| {
+            vec![arg(&request.value)]
+        }),
+        "Vector3.xy" => {
+            op::<osb_api::Vector3XyRequest>(value, "vec3.xy", |request| vec![arg(&request.value)])
         }
-        "Math.vec3Xy" => {
-            op::<osb_api::MathVec3XyRequest>(value, "vec3.xy", |request| vec![arg(&request.value)])
-        }
-        "Math.vec4Add" => op::<osb_api::MathVec4AddRequest>(value, "vec4.add", |request| {
+        "Vector4.add" => op::<osb_api::Vector4AddRequest>(value, "vec4.add", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec4Subtract" => {
-            op::<osb_api::MathVec4SubtractRequest>(value, "vec4.subtract", |request| {
+        "Vector4.subtract" => {
+            op::<osb_api::Vector4SubtractRequest>(value, "vec4.subtract", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.vec4Scale" => op::<osb_api::MathVec4ScaleRequest>(value, "vec4.scale", |request| {
+        "Vector4.scale" => op::<osb_api::Vector4ScaleRequest>(value, "vec4.scale", |request| {
             vec![arg(&request.value), arg(&request.factor)]
         }),
-        "Math.vec4Dot" => op::<osb_api::MathVec4DotRequest>(value, "vec4.dot", |request| {
+        "Vector4.dot" => op::<osb_api::Vector4DotRequest>(value, "vec4.dot", |request| {
             vec![arg(&request.a), arg(&request.b)]
         }),
-        "Math.vec4Length" => {
-            op::<osb_api::MathVec4LengthRequest>(value, "vec4.length", |request| {
+        "Vector4.length" => op::<osb_api::Vector4LengthRequest>(value, "vec4.length", |request| {
+            vec![arg(&request.value)]
+        }),
+        "Vector4.normalize" => {
+            op::<osb_api::Vector4NormalizeRequest>(value, "vec4.normalize", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.vec4Normalize" => {
-            op::<osb_api::MathVec4NormalizeRequest>(value, "vec4.normalize", |request| {
-                vec![arg(&request.value)]
-            })
+        "Matrix4.identity" => {
+            op::<osb_api::Matrix4IdentityRequest>(value, "matrix.identity", |_request| vec![])
         }
-        "Math.matrixIdentity" => {
-            op::<osb_api::MathMatrixIdentityRequest>(value, "matrix.identity", |_request| vec![])
-        }
-        "Math.matrixMultiply" => {
-            op::<osb_api::MathMatrixMultiplyRequest>(value, "matrix.multiply", |request| {
+        "Matrix4.multiply" => {
+            op::<osb_api::Matrix4MultiplyRequest>(value, "matrix.multiply", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.matrixTranspose" => {
-            op::<osb_api::MathMatrixTransposeRequest>(value, "matrix.transpose", |request| {
+        "Matrix4.transpose" => {
+            op::<osb_api::Matrix4TransposeRequest>(value, "matrix.transpose", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.matrixDeterminant" => {
-            op::<osb_api::MathMatrixDeterminantRequest>(value, "matrix.determinant", |request| {
+        "Matrix4.determinant" => {
+            op::<osb_api::Matrix4DeterminantRequest>(value, "matrix.determinant", |request| {
                 vec![arg(&request.value)]
             })
         }
-        "Math.matrixTranslation" => {
-            op::<osb_api::MathMatrixTranslationRequest>(value, "matrix.translation", |request| {
+        "Matrix4.translation" => {
+            op::<osb_api::Matrix4TranslationRequest>(value, "matrix.translation", |request| {
                 vec![arg(&request.translation)]
             })
         }
-        "Math.matrixScale" => {
-            op::<osb_api::MathMatrixScaleRequest>(value, "matrix.scale", |request| {
-                vec![arg(&request.scale)]
-            })
-        }
-        "Math.matrixRotationX" => {
-            op::<osb_api::MathMatrixRotationXRequest>(value, "matrix.rotationX", |request| {
+        "Matrix4.scale" => op::<osb_api::Matrix4ScaleRequest>(value, "matrix.scale", |request| {
+            vec![arg(&request.scale)]
+        }),
+        "Matrix4.rotationX" => {
+            op::<osb_api::Matrix4RotationXRequest>(value, "matrix.rotationX", |request| {
                 vec![arg(&request.angle)]
             })
         }
-        "Math.matrixRotationY" => {
-            op::<osb_api::MathMatrixRotationYRequest>(value, "matrix.rotationY", |request| {
+        "Matrix4.rotationY" => {
+            op::<osb_api::Matrix4RotationYRequest>(value, "matrix.rotationY", |request| {
                 vec![arg(&request.angle)]
             })
         }
-        "Math.matrixRotationZ" => {
-            op::<osb_api::MathMatrixRotationZRequest>(value, "matrix.rotationZ", |request| {
+        "Matrix4.rotationZ" => {
+            op::<osb_api::Matrix4RotationZRequest>(value, "matrix.rotationZ", |request| {
                 vec![arg(&request.angle)]
             })
         }
-        "Math.matrixFromEuler" => {
-            op::<osb_api::MathMatrixFromEulerRequest>(value, "matrix.fromEuler", |request| {
+        "Matrix4.fromEuler" => {
+            op::<osb_api::Matrix4FromEulerRequest>(value, "matrix.fromEuler", |request| {
                 vec![arg(&request.x), arg(&request.y), arg(&request.z)]
             })
         }
-        "Math.matrixFromQuaternion" => op::<osb_api::MathMatrixFromQuaternionRequest>(
-            value,
-            "matrix.fromQuaternion",
-            |request| vec![arg(&request.quaternion)],
-        ),
-        "Math.matrixTransformPoint" => op::<osb_api::MathMatrixTransformPointRequest>(
-            value,
-            "matrix.transformPoint",
-            |request| vec![arg(&request.matrix), arg(&request.point)],
-        ),
-        "Math.matrixTransformVector" => op::<osb_api::MathMatrixTransformVectorRequest>(
+        "Matrix4.fromQuaternion" => {
+            op::<osb_api::Matrix4FromQuaternionRequest>(value, "matrix.fromQuaternion", |request| {
+                vec![arg(&request.quaternion)]
+            })
+        }
+        "Matrix4.transformPoint" => {
+            op::<osb_api::Matrix4TransformPointRequest>(value, "matrix.transformPoint", |request| {
+                vec![arg(&request.matrix), arg(&request.point)]
+            })
+        }
+        "Matrix4.transformVector" => op::<osb_api::Matrix4TransformVectorRequest>(
             value,
             "matrix.transformVector",
             |request| vec![arg(&request.matrix), arg(&request.vector)],
         ),
-        "Math.matrixLookAt" => {
-            op::<osb_api::MathMatrixLookAtRequest>(value, "matrix.lookAt", |request| {
+        "Matrix4.lookAt" => {
+            op::<osb_api::Matrix4LookAtRequest>(value, "matrix.lookAt", |request| {
                 vec![arg(&request.eye), arg(&request.target), arg(&request.up)]
             })
         }
-        "Math.matrixPerspective" => {
-            op::<osb_api::MathMatrixPerspectiveRequest>(value, "matrix.perspective", |request| {
+        "Matrix4.perspective" => {
+            op::<osb_api::Matrix4PerspectiveRequest>(value, "matrix.perspective", |request| {
                 vec![
                     arg(&request.fov_y),
                     arg(&request.aspect),
@@ -321,8 +309,8 @@ pub fn math_op(op_name: &str, value: &Value) -> String {
                 ]
             })
         }
-        "Math.matrixOrthographic" => {
-            op::<osb_api::MathMatrixOrthographicRequest>(value, "matrix.orthographic", |request| {
+        "Matrix4.orthographic" => {
+            op::<osb_api::Matrix4OrthographicRequest>(value, "matrix.orthographic", |request| {
                 vec![
                     arg(&request.left),
                     arg(&request.right),
@@ -333,115 +321,103 @@ pub fn math_op(op_name: &str, value: &Value) -> String {
                 ]
             })
         }
-        "Math.quaternionIdentity" => op::<osb_api::MathQuaternionIdentityRequest>(
+        "Quaternion.identity" => op::<osb_api::QuaternionIdentityRequest>(
             value,
             "quaternion.identity",
             |_request| vec![],
         ),
-        "Math.quaternionFromAxisAngle" => op::<osb_api::MathQuaternionFromAxisAngleRequest>(
+        "Quaternion.fromAxisAngle" => op::<osb_api::QuaternionFromAxisAngleRequest>(
             value,
             "quaternion.fromAxisAngle",
             |request| vec![arg(&request.axis), arg(&request.angle)],
         ),
-        "Math.quaternionFromEuler" => op::<osb_api::MathQuaternionFromEulerRequest>(
-            value,
-            "quaternion.fromEuler",
-            |request| vec![arg(&request.x), arg(&request.y), arg(&request.z)],
-        ),
-        "Math.quaternionLength" => {
-            op::<osb_api::MathQuaternionLengthRequest>(value, "quaternion.length", |request| {
+        "Quaternion.fromEuler" => {
+            op::<osb_api::QuaternionFromEulerRequest>(value, "quaternion.fromEuler", |request| {
+                vec![arg(&request.x), arg(&request.y), arg(&request.z)]
+            })
+        }
+        "Quaternion.length" => {
+            op::<osb_api::QuaternionLengthRequest>(value, "quaternion.length", |request| {
                 vec![arg(&request.quaternion)]
             })
         }
-        "Math.quaternionNormalize" => op::<osb_api::MathQuaternionNormalizeRequest>(
-            value,
-            "quaternion.normalize",
-            |request| vec![arg(&request.quaternion)],
-        ),
-        "Math.quaternionToMatrix" => {
-            op::<osb_api::MathQuaternionToMatrixRequest>(value, "quaternion.toMatrix", |request| {
+        "Quaternion.normalize" => {
+            op::<osb_api::QuaternionNormalizeRequest>(value, "quaternion.normalize", |request| {
                 vec![arg(&request.quaternion)]
             })
         }
-        "Math.quaternionConjugate" => op::<osb_api::MathQuaternionConjugateRequest>(
-            value,
-            "quaternion.conjugate",
-            |request| vec![arg(&request.quaternion)],
-        ),
-        "Math.quaternionDot" => {
-            op::<osb_api::MathQuaternionDotRequest>(value, "quaternion.dot", |request| {
+        "Quaternion.toMatrix" => {
+            op::<osb_api::QuaternionToMatrixRequest>(value, "quaternion.toMatrix", |request| {
+                vec![arg(&request.quaternion)]
+            })
+        }
+        "Quaternion.conjugate" => {
+            op::<osb_api::QuaternionConjugateRequest>(value, "quaternion.conjugate", |request| {
+                vec![arg(&request.quaternion)]
+            })
+        }
+        "Quaternion.dot" => {
+            op::<osb_api::QuaternionDotRequest>(value, "quaternion.dot", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.quaternionMultiply" => {
-            op::<osb_api::MathQuaternionMultiplyRequest>(value, "quaternion.multiply", |request| {
+        "Quaternion.multiply" => {
+            op::<osb_api::QuaternionMultiplyRequest>(value, "quaternion.multiply", |request| {
                 vec![arg(&request.a), arg(&request.b)]
             })
         }
-        "Math.quaternionRotateVector" => op::<osb_api::MathQuaternionRotateVectorRequest>(
+        "Quaternion.rotateVector" => op::<osb_api::QuaternionRotateVectorRequest>(
             value,
             "quaternion.rotateVector",
             |request| vec![arg(&request.quaternion), arg(&request.vector)],
         ),
-        "Math.quaternionSlerp" => {
-            op::<osb_api::MathQuaternionSlerpRequest>(value, "quaternion.slerp", |request| {
+        "Quaternion.slerp" => {
+            op::<osb_api::QuaternionSlerpRequest>(value, "quaternion.slerp", |request| {
                 vec![arg(&request.a), arg(&request.b), arg(&request.t)]
             })
         }
-        "Math.boxCenter" => op::<osb_api::MathBoxCenterRequest>(value, "box.center", |request| {
+        "Box2.center" => op::<osb_api::Box2CenterRequest>(value, "box.center", |request| {
             vec![arg(&request.value)]
         }),
-        "Math.boxSize" => op::<osb_api::MathBoxSizeRequest>(value, "box.size", |request| {
-            vec![arg(&request.value)]
-        }),
-        "Math.boxContains" => {
-            op::<osb_api::MathBoxContainsRequest>(value, "box.contains", |request| {
-                vec![arg(&request.value), arg(&request.point)]
-            })
+        "Box2.size" => {
+            op::<osb_api::Box2SizeRequest>(value, "box.size", |request| vec![arg(&request.value)])
         }
-        "Math.boxFromCenterSize" => {
-            op::<osb_api::MathBoxFromCenterSizeRequest>(value, "box.fromCenterSize", |request| {
+        "Box2.contains" => op::<osb_api::Box2ContainsRequest>(value, "box.contains", |request| {
+            vec![arg(&request.value), arg(&request.point)]
+        }),
+        "Box2.fromCenterSize" => {
+            op::<osb_api::Box2FromCenterSizeRequest>(value, "box.fromCenterSize", |request| {
                 vec![arg(&request.center), arg(&request.size)]
             })
         }
-        "Math.colorFromHsl" => {
-            op::<osb_api::MathColorFromHslRequest>(value, "color.fromHsl", |request| {
-                vec![arg(&request.hsl)]
-            })
-        }
-        "Math.colorFromHsb" => {
-            op::<osb_api::MathColorFromHsbRequest>(value, "color.fromHsb", |request| {
-                vec![
-                    arg(&request.hue),
-                    arg(&request.saturation),
-                    arg(&request.brightness),
-                    arg(&request.alpha),
-                ]
-            })
-        }
-        "Math.colorToHsl" => {
-            op::<osb_api::MathColorToHslRequest>(value, "color.toHsl", |request| {
-                vec![arg(&request.color)]
-            })
-        }
-        "Math.colorLerp" => op::<osb_api::MathColorLerpRequest>(value, "color.lerp", |request| {
+        "Color.fromHsl" => op::<osb_api::ColorFromHslRequest>(value, "color.fromHsl", |request| {
+            vec![arg(&request.hsl)]
+        }),
+        "Color.fromHsb" => op::<osb_api::ColorFromHsbRequest>(value, "color.fromHsb", |request| {
+            vec![
+                arg(&request.hue),
+                arg(&request.saturation),
+                arg(&request.brightness),
+                arg(&request.alpha),
+            ]
+        }),
+        "Color.toHsl" => op::<osb_api::ColorToHslRequest>(value, "color.toHsl", |request| {
+            vec![arg(&request.color)]
+        }),
+        "Color.lerp" => op::<osb_api::ColorLerpRequest>(value, "color.lerp", |request| {
             vec![arg(&request.a), arg(&request.b), arg(&request.t)]
         }),
-        "Math.colorMultiplyRgb" => {
-            op::<osb_api::MathColorMultiplyRgbRequest>(value, "color.multiplyRgb", |request| {
+        "Color.multiplyRgb" => {
+            op::<osb_api::ColorMultiplyRgbRequest>(value, "color.multiplyRgb", |request| {
                 vec![arg(&request.color), arg(&request.factor)]
             })
         }
-        "Math.colorToRgba8" => {
-            op::<osb_api::MathColorToRgba8Request>(value, "color.toRgba8", |request| {
-                vec![arg(&request.color)]
-            })
-        }
-        "Math.colorNamed" => {
-            op::<osb_api::MathColorNamedRequest>(value, "color.named", |request| {
-                vec![arg(&request.name)]
-            })
-        }
+        "Color.toRgba8" => op::<osb_api::ColorToRgba8Request>(value, "color.toRgba8", |request| {
+            vec![arg(&request.color)]
+        }),
+        "Color.named" => op::<osb_api::ColorNamedRequest>(value, "color.named", |request| {
+            vec![arg(&request.name)]
+        }),
         other => error_json(&format!("unknown math operation: {other}")),
     }
 }
@@ -903,7 +879,7 @@ mod tests {
         assert_eq!(run("Math.sin", json!({ "value": 0.0 }))["value"], 0.0);
         assert_eq!(
             run(
-                "Math.vec3Cross",
+                "Vector3.cross",
                 json!({
                     "a": { "x": 1.0, "y": 0.0, "z": 0.0 },
                     "b": { "x": 0.0, "y": 1.0, "z": 0.0 }
@@ -911,19 +887,19 @@ mod tests {
             )["value"]["z"],
             1.0
         );
-        let identity = run("Math.matrixIdentity", json!({}));
+        let identity = run("Matrix4.identity", json!({}));
         assert_eq!(identity["value"]["m"].as_array().unwrap().len(), 16);
         let quaternion = run(
-            "Math.quaternionFromEuler",
+            "Quaternion.fromEuler",
             json!({ "x": 0.0, "y": 0.0, "z": 0.0 }),
         );
         assert_eq!(quaternion["value"]["w"], 1.0);
         assert_eq!(
-            run("Math.colorNamed", json!({ "name": "Red" }))["value"]["r"],
+            run("Color.named", json!({ "name": "Red" }))["value"]["r"],
             1.0
         );
         let rgba = run(
-            "Math.colorToRgba8",
+            "Color.toRgba8",
             json!({ "color": { "r": 1.0, "g": 0.0, "b": 0.0, "a": 1.0 } }),
         );
         assert_eq!(rgba["value"], json!({ "r": 255, "g": 0, "b": 0, "a": 255 }));

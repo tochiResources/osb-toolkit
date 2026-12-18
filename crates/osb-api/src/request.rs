@@ -524,6 +524,15 @@ pub struct GroupRequest {
     pub layer: usize,
 }
 
+/// Look up a sprite, animation or sample on a layer or group by index.
+#[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
+pub struct LayerObjectRequest {
+    /// The layer or group handle.
+    pub layer: usize,
+    /// The index among the layer's sprites, animations or samples.
+    pub index: usize,
+}
+
 /// Set a group's reverse-depth flag.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 pub struct GroupReverseDepthRequest {
@@ -794,4 +803,21 @@ pub struct InScreenBoundsRequest {
     pub rotation: f64,
     /// The anchor offset (from `GetOriginVector`).
     pub origin: Vector2,
+}
+
+/// A request to switch a sprite to another texture at a time with a hard cut.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteSwitchTextureRequest {
+    /// The layer index the sprite lives on.
+    pub layer: usize,
+    /// The sprite index within its layer.
+    pub sprite: usize,
+    /// The switch time in milliseconds.
+    pub time: f64,
+    /// The new texture path (relative to the mapset).
+    pub texture_path: String,
+    /// How long the old sprite keeps drawing after `time`, in milliseconds.
+    #[serde(default)]
+    pub overlap: f64,
 }

@@ -161,14 +161,9 @@ pub struct SampleInfo {
     pub layer: usize,
     /// The sample index within its layer.
     pub sample: usize,
-    /// The sample path (relative to the mapset).
-    pub path: String,
-    /// The sample time in milliseconds.
-    pub time: f64,
-    /// The sample volume (`0..=100`).
-    pub volume: f64,
-    /// Whether the sample is excluded from output.
-    pub exclude: bool,
+    /// The sample's storyboard data.
+    #[serde(flatten)]
+    pub base: crate::storyboard::StoryboardSample,
 }
 
 /// A list of sprites on a layer.

@@ -6,6 +6,8 @@
 //! anti-aliasing. Also packs sprite frames into an atlas. Colours blend src-over
 //! with 8-bit alpha.
 
+pub mod text;
+
 use image::imageops::FilterType;
 use image::{DynamicImage, Rgba, RgbaImage};
 use osb_api::{

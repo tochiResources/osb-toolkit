@@ -48,7 +48,7 @@ use crate::helper::{
     TimelineScaleRequest, TimelineShiftRequest, TimelineSliceRequest, TimelineStaggerRequest,
     TimelineTimeRangeRequest, Vector2Result, Vector3ListResult, Vector3Result,
 };
-use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
+use crate::image::*;
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::io::{
     IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
@@ -59,35 +59,33 @@ use crate::mapset::{
 };
 use crate::math::{Box2, Vector2, Vector4};
 use crate::math_ops::{
-    Box2Result, MathAbsRequest, MathAcosRequest, MathAsinRequest, MathAtan2Request,
-    MathAtanRequest, MathBoxCenterRequest, MathBoxContainsRequest, MathBoxFromCenterSizeRequest,
-    MathBoxSizeRequest, MathCeilRequest, MathClamp01Request, MathClampRequest,
-    MathColorFromHsbRequest, MathColorFromHslRequest, MathColorLerpRequest,
-    MathColorMultiplyRgbRequest, MathColorNamedRequest, MathColorToHslRequest,
-    MathColorToRgba8Request, MathCosRequest, MathDegreesRequest, MathExpRequest, MathFloorRequest,
+    Box2CenterRequest, Box2ContainsRequest, Box2FromCenterSizeRequest, Box2Result, Box2SizeRequest,
+    ColorFromHsbRequest, ColorFromHslRequest, ColorLerpRequest, ColorMultiplyRgbRequest,
+    ColorNamedRequest, ColorToHslRequest, ColorToRgba8Request, MathAbsRequest, MathAcosRequest,
+    MathAsinRequest, MathAtan2Request, MathAtanRequest, MathCeilRequest, MathClamp01Request,
+    MathClampRequest, MathCosRequest, MathDegreesRequest, MathExpRequest, MathFloorRequest,
     MathHypotRequest, MathLerpRequest, MathLog10Request, MathLog2Request, MathLogRequest,
-    MathMapRangeRequest, MathMatrixDeterminantRequest, MathMatrixFromEulerRequest,
-    MathMatrixFromQuaternionRequest, MathMatrixIdentityRequest, MathMatrixLookAtRequest,
-    MathMatrixMultiplyRequest, MathMatrixOrthographicRequest, MathMatrixPerspectiveRequest,
-    MathMatrixRotationXRequest, MathMatrixRotationYRequest, MathMatrixRotationZRequest,
-    MathMatrixScaleRequest, MathMatrixTransformPointRequest, MathMatrixTransformVectorRequest,
-    MathMatrixTranslationRequest, MathMatrixTransposeRequest, MathMaxRequest, MathMinRequest,
-    MathPowRequest, MathQuaternionConjugateRequest, MathQuaternionDotRequest,
-    MathQuaternionFromAxisAngleRequest, MathQuaternionFromEulerRequest,
-    MathQuaternionIdentityRequest, MathQuaternionLengthRequest, MathQuaternionMultiplyRequest,
-    MathQuaternionNormalizeRequest, MathQuaternionRotateVectorRequest, MathQuaternionSlerpRequest,
-    MathQuaternionToMatrixRequest, MathRadiansRequest, MathRoundRequest, MathRoundToRequest,
-    MathSignRequest, MathSinRequest, MathSmoothstepRequest, MathSqrtRequest, MathTanRequest,
-    MathTruncRequest, MathVec2AddRequest, MathVec2DistanceRequest, MathVec2DotRequest,
-    MathVec2LengthRequest, MathVec2LengthSquaredRequest, MathVec2LerpRequest, MathVec2MaxRequest,
-    MathVec2MinRequest, MathVec2MultiplyRequest, MathVec2NegateRequest, MathVec2NormalizeRequest,
-    MathVec2PerpendicularRequest, MathVec2ReflectRequest, MathVec2ScaleRequest,
-    MathVec2SubtractRequest, MathVec3AddRequest, MathVec3CrossRequest, MathVec3DotRequest,
-    MathVec3LengthRequest, MathVec3LerpRequest, MathVec3MultiplyRequest, MathVec3NegateRequest,
-    MathVec3NormalizeRequest, MathVec3ScaleRequest, MathVec3SubtractRequest, MathVec3XyRequest,
-    MathVec4AddRequest, MathVec4DotRequest, MathVec4LengthRequest, MathVec4NormalizeRequest,
-    MathVec4ScaleRequest, MathVec4SubtractRequest, Matrix4Result, QuaternionResult,
-    RgbaColorResult, Vector4Result,
+    MathMapRangeRequest, MathMaxRequest, MathMinRequest, MathPowRequest, MathRadiansRequest,
+    MathRoundRequest, MathRoundToRequest, MathSignRequest, MathSinRequest, MathSmoothstepRequest,
+    MathSqrtRequest, MathTanRequest, MathTruncRequest, Matrix4DeterminantRequest,
+    Matrix4FromEulerRequest, Matrix4FromQuaternionRequest, Matrix4IdentityRequest,
+    Matrix4LookAtRequest, Matrix4MultiplyRequest, Matrix4OrthographicRequest,
+    Matrix4PerspectiveRequest, Matrix4Result, Matrix4RotationXRequest, Matrix4RotationYRequest,
+    Matrix4RotationZRequest, Matrix4ScaleRequest, Matrix4TransformPointRequest,
+    Matrix4TransformVectorRequest, Matrix4TranslationRequest, Matrix4TransposeRequest,
+    QuaternionConjugateRequest, QuaternionDotRequest, QuaternionFromAxisAngleRequest,
+    QuaternionFromEulerRequest, QuaternionIdentityRequest, QuaternionLengthRequest,
+    QuaternionMultiplyRequest, QuaternionNormalizeRequest, QuaternionResult,
+    QuaternionRotateVectorRequest, QuaternionSlerpRequest, QuaternionToMatrixRequest,
+    RgbaColorResult, Vector2AddRequest, Vector2DistanceRequest, Vector2DotRequest,
+    Vector2LengthRequest, Vector2LengthSquaredRequest, Vector2LerpRequest, Vector2MaxRequest,
+    Vector2MinRequest, Vector2MultiplyRequest, Vector2NegateRequest, Vector2NormalizeRequest,
+    Vector2PerpendicularRequest, Vector2ReflectRequest, Vector2ScaleRequest,
+    Vector2SubtractRequest, Vector3AddRequest, Vector3CrossRequest, Vector3DotRequest,
+    Vector3LengthRequest, Vector3LerpRequest, Vector3MultiplyRequest, Vector3NegateRequest,
+    Vector3NormalizeRequest, Vector3ScaleRequest, Vector3SubtractRequest, Vector3XyRequest,
+    Vector4AddRequest, Vector4DotRequest, Vector4LengthRequest, Vector4NormalizeRequest,
+    Vector4Result, Vector4ScaleRequest, Vector4SubtractRequest,
 };
 use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
@@ -108,18 +106,19 @@ use crate::optimize::{
     OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
 };
 use crate::request::{
+    SpriteSwitchTextureRequest,
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
     GeneratorContextRequest, GeneratorObjectRequest, GetFftRequest, GroupAddIndexRequest,
     GroupBoundsRequest, GroupChangePositionRequest, GroupClearCommandsRequest, GroupClearRequest,
     GroupCommandRequest, GroupInitialStateRequest, GroupRequest, GroupReverseDepthRequest,
-    GroupTimeRequest, HandleRequest, LayerHandleRequest, RandomIntRequest, RandomRequest,
-    RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest,
-    SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest,
-    SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest,
-    SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest,
-    TimeRequest,
+    GroupTimeRequest, HandleRequest, LayerHandleRequest, LayerObjectRequest, RandomIntRequest,
+    RandomRequest, RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest,
+    SampleWriteOsbRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
+    SpriteClearRequest, SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest,
+    SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest,
+    TextRequest, TimeRequest,
 };
 use crate::response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, GroupDiscardResult,
@@ -142,7 +141,9 @@ use crate::scene_ops::{
     Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
     TimeRangeResult,
 };
-use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
+use crate::command_factory::*;
+use crate::text::*;
+use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard, StoryboardCommand};
 use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
 use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
 use crate::world::{
@@ -339,15 +340,27 @@ pub(crate) fn parse_osu() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Parsing.parseOsuFile",
-    tag = "Parsing",
-    operation_id = "Parsing.parseOsuFile",
-    description = "Parse a .osu beatmap file into the typed beatmap model.",
+    path = "/bridge/IO.importOsu",
+    tag = "IO",
+    operation_id = "IO.importOsu",
+    description = "Read a .osu beatmap file and parse it into the typed beatmap model.",
     request_body = PathRequest,
     responses((status = 200, description = "The parsed beatmap", body = Beatmap))
 )]
 #[allow(dead_code)]
-pub(crate) fn parse_osu_file() {}
+pub(crate) fn io_import_osu() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.importOsb",
+    tag = "IO",
+    operation_id = "IO.importOsb",
+    description = "Read a .osb storyboard file and parse it into the typed storyboard model.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The parsed storyboard", body = Storyboard))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_import_osb() {}
 
 #[utoipa::path(
     post,
@@ -363,9 +376,9 @@ pub(crate) fn parse_osb() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Parsing.exportOsu",
-    tag = "Parsing",
-    operation_id = "Parsing.exportOsu",
+    path = "/bridge/IO.exportOsu",
+    tag = "IO",
+    operation_id = "IO.exportOsu",
     description = "Serialize a beatmap model back to .osu text.",
     request_body = ExportOsuRequest,
     responses((status = 200, description = "The serialized .osu text", body = ExportOsuResult))
@@ -375,9 +388,9 @@ pub(crate) fn export_osu() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Parsing.importOsz",
-    tag = "Parsing",
-    operation_id = "Parsing.importOsz",
+    path = "/bridge/IO.importOsz",
+    tag = "IO",
+    operation_id = "IO.importOsz",
     description = "Extract an .osz archive into a directory and return its manifest.",
     request_body = OszImportRequest,
     responses((status = 200, description = "The extracted archive manifest", body = OszManifest))
@@ -387,9 +400,9 @@ pub(crate) fn import_osz() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Parsing.exportOsz",
-    tag = "Parsing",
-    operation_id = "Parsing.exportOsz",
+    path = "/bridge/IO.exportOsz",
+    tag = "IO",
+    operation_id = "IO.exportOsz",
     description = "Pack the listed files into an .osz archive and return its manifest.",
     request_body = OszExportRequest,
     responses((status = 200, description = "The written archive manifest", body = OszManifest))
@@ -414,8 +427,8 @@ pub(crate) fn fft() {}
     path = "/runtime/Generator.importOsb",
     tag = "Generator",
     operation_id = "Generator.importOsb",
-    description = "Import .osb storyboard text into the active storyboard and return its sprite count.",
-    request_body = TextRequest,
+    description = "Import a .osb storyboard file (read through `IO.importOsb`) into the active storyboard and return its sprite count.",
+    request_body = PathRequest,
     responses((status = 200, description = "The sprite count after import", body = ImportOsbResult))
 )]
 #[allow(dead_code)]
@@ -707,6 +720,78 @@ pub(crate) fn sprite_set_exclude() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn create_sample() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.getSprite",
+    tag = "Layer",
+    operation_id = "Layer.getSprite",
+    description = "Look up a sprite (animations excluded) on the layer by index.",
+    request_body = LayerObjectRequest,
+    responses((status = 200, description = "The sprite handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_get_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.getAnimation",
+    tag = "Layer",
+    operation_id = "Layer.getAnimation",
+    description = "Look up a animation on the layer by index.",
+    request_body = LayerObjectRequest,
+    responses((status = 200, description = "The animation handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_get_animation() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.getSample",
+    tag = "Layer",
+    operation_id = "Layer.getSample",
+    description = "Look up a sample on the layer by index.",
+    request_body = LayerObjectRequest,
+    responses((status = 200, description = "The sample handle", body = SampleHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_get_sample() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.getSprite",
+    tag = "Group",
+    operation_id = "Group.getSprite",
+    description = "Look up a sprite (animations excluded) on the group by index.",
+    request_body = LayerObjectRequest,
+    responses((status = 200, description = "The sprite handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_get_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.getAnimation",
+    tag = "Group",
+    operation_id = "Group.getAnimation",
+    description = "Look up a animation on the group by index.",
+    request_body = LayerObjectRequest,
+    responses((status = 200, description = "The animation handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_get_animation() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.getSample",
+    tag = "Group",
+    operation_id = "Group.getSample",
+    description = "Look up a sample on the group by index.",
+    request_body = LayerObjectRequest,
+    responses((status = 200, description = "The sample handle", body = SampleHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_get_sample() {}
 
 #[utoipa::path(
     post,
@@ -1531,9 +1616,9 @@ pub(crate) fn curve_sample() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Parsing.simplify",
-    tag = "Parsing",
-    operation_id = "Parsing.simplify",
+    path = "/bridge/Curve.simplify",
+    tag = "Curve",
+    operation_id = "Curve.simplify",
     description = "Simplify a polyline with Douglas-Peucker tolerance.",
     request_body = SimplifyRequest,
     responses((status = 200, description = "The simplified polyline", body = PointListResult))
@@ -1711,9 +1796,9 @@ pub(crate) fn optimize_storyboard() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Optimize.exportOsb",
-    tag = "Optimize",
-    operation_id = "Optimize.exportOsb",
+    path = "/bridge/IO.exportOsb",
+    tag = "IO",
+    operation_id = "IO.exportOsb",
     description = "Re-export .osb storyboard text using the requested writer settings.",
     request_body = ExportOsbRequest,
     responses((status = 200, description = "The exported `.osb` text", body = StringResult))
@@ -1723,9 +1808,9 @@ pub(crate) fn export_osb() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Optimize.exportStoryboard",
-    tag = "Optimize",
-    operation_id = "Optimize.exportStoryboard",
+    path = "/bridge/IO.exportStoryboard",
+    tag = "IO",
+    operation_id = "IO.exportStoryboard",
     description = "Export a storyboard model to .osb text using the requested writer settings.",
     request_body = ExportStoryboardRequest,
     responses((status = 200, description = "The exported `.osb` text", body = StringResult))
@@ -1768,6 +1853,342 @@ pub(crate) fn image_info() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn image_process() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.glow",
+    tag = "Image",
+    operation_id = "Image.glow",
+    description = "Draw a glow behind an image and write the result.",
+    request_body = ImageGlowRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_glow() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.dropShadow",
+    tag = "Image",
+    operation_id = "Image.dropShadow",
+    description = "Draw a drop shadow behind an image and write the result.",
+    request_body = ImageDropShadowRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_drop_shadow() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.outline",
+    tag = "Image",
+    operation_id = "Image.outline",
+    description = "Draw an outline behind an image and write the result.",
+    request_body = ImageOutlineRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_outline() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.bevel",
+    tag = "Image",
+    operation_id = "Image.bevel",
+    description = "Bevel an image's alpha edges and write the result.",
+    request_body = ImageBevelRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_bevel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.gradientMap",
+    tag = "Image",
+    operation_id = "Image.gradientMap",
+    description = "Remap an image's luminance between two colors and write the result.",
+    request_body = ImageGradientMapRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_gradient_map() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.pattern",
+    tag = "Image",
+    operation_id = "Image.pattern",
+    description = "Overlay a repeating pattern on an image and write the result.",
+    request_body = ImagePatternRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_pattern() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.blur",
+    tag = "Image",
+    operation_id = "Image.blur",
+    description = "Gaussian-blur an image by a sigma and write the result.",
+    request_body = ImageAdjustRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_blur() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.sharpen",
+    tag = "Image",
+    operation_id = "Image.sharpen",
+    description = "Unsharp-mask an image by a sigma and write the result.",
+    request_body = ImageAdjustRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_sharpen() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.brightness",
+    tag = "Image",
+    operation_id = "Image.brightness",
+    description = "Change an image's brightness (`-1..=1`) and write the result.",
+    request_body = ImageAdjustRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_brightness() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.contrast",
+    tag = "Image",
+    operation_id = "Image.contrast",
+    description = "Change an image's contrast (`-1..=1`) and write the result.",
+    request_body = ImageAdjustRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_contrast() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.pixelate",
+    tag = "Image",
+    operation_id = "Image.pixelate",
+    description = "Pixelate an image with a block size and write the result.",
+    request_body = ImageAdjustRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_pixelate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.grayscale",
+    tag = "Image",
+    operation_id = "Image.grayscale",
+    description = "Convert an image to grayscale and write the result.",
+    request_body = ImageFilterRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_grayscale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.invert",
+    tag = "Image",
+    operation_id = "Image.invert",
+    description = "Invert an image's colors and write the result.",
+    request_body = ImageFilterRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_invert() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.resize",
+    tag = "Image",
+    operation_id = "Image.resize",
+    description = "Resize an image and write the result.",
+    request_body = ImageResizeRequest,
+    responses((status = 200, description = "The written image's metadata", body = ImageInfo))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_resize() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createGlow",
+    tag = "Image",
+    operation_id = "Image.createGlow",
+    description = "Create a reusable glow effect.",
+    request_body = ImageGlowCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImageGlow))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_glow() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createDropShadow",
+    tag = "Image",
+    operation_id = "Image.createDropShadow",
+    description = "Create a reusable drop-shadow effect.",
+    request_body = ImageDropShadowCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImageDropShadow))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_drop_shadow() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createOutline",
+    tag = "Image",
+    operation_id = "Image.createOutline",
+    description = "Create a reusable outline effect.",
+    request_body = ImageOutlineCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImageOutline))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_outline() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createBevel",
+    tag = "Image",
+    operation_id = "Image.createBevel",
+    description = "Create a reusable bevel effect.",
+    request_body = ImageBevelCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImageBevel))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_bevel() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createGradientMap",
+    tag = "Image",
+    operation_id = "Image.createGradientMap",
+    description = "Create a reusable gradient-map effect.",
+    request_body = ImageGradientMapCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImageGradientMap))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_gradient_map() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createPattern",
+    tag = "Image",
+    operation_id = "Image.createPattern",
+    description = "Create a reusable pattern effect.",
+    request_body = ImagePatternCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImagePattern))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_pattern() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Image.createColor",
+    tag = "Image",
+    operation_id = "Image.createColor",
+    description = "Create an 8-bit RGBA image color.",
+    request_body = ImageColorCreateRequest,
+    responses((status = 200, description = "The effect value, reusable in image and text options", body = ImageColor))
+)]
+#[allow(dead_code)]
+pub(crate) fn image_create_color() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Text.measure",
+    tag = "Text",
+    operation_id = "Text.measure",
+    description = "Lay out a text and return its measured data (size, lines, baseline and every character's position and indices) without rendering.",
+    request_body = TextMeasureRequest,
+    responses((status = 200, description = "The measured layout", body = TextMetrics))
+)]
+#[allow(dead_code)]
+pub(crate) fn text_measure() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Text.createStyle",
+    tag = "Text",
+    operation_id = "Text.createStyle",
+    description = "Create a reusable text style (font, size, color, spacing, direction, alignment, wrapping, padding and image effects) with defaults filled in.",
+    request_body = TextStyleCreateRequest,
+    responses((status = 200, description = "The text style", body = TextStyle))
+)]
+#[allow(dead_code)]
+pub(crate) fn text_create_style() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Text.render",
+    tag = "Text",
+    operation_id = "Text.render",
+    description = "Render a whole text into one image with a font, style and image effects.",
+    request_body = TextRenderRequest,
+    responses((status = 200, description = "The rendered image and its layout", body = TextImage))
+)]
+#[allow(dead_code)]
+pub(crate) fn text_render() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Text.renderUnits",
+    tag = "Text",
+    operation_id = "Text.renderUnits",
+    description = "Render each letter, word, sentence, line or paragraph of a text into its own image, reusing cached images with the same content hash.",
+    request_body = TextUnitsRequest,
+    responses((status = 200, description = "The rendered units and the layout", body = TextUnitsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn text_render_units() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Layer.createText",
+    tag = "Layer",
+    operation_id = "Layer.createText",
+    description = "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+    request_body = LayerTextCreateRequest,
+    responses((status = 200, description = "The text group, its unit sprites and the layout", body = TextGroup))
+)]
+#[allow(dead_code)]
+pub(crate) fn layer_create_text() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.createText",
+    tag = "Group",
+    operation_id = "Group.createText",
+    description = "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+    request_body = LayerTextCreateRequest,
+    responses((status = 200, description = "The text group, its unit sprites and the layout", body = TextGroup))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_create_text() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Sprite.switchTexture",
+    tag = "Sprite",
+    operation_id = "Sprite.switchTexture",
+    description = "Switch the sprite to another texture at a time with a hard cut: a new sprite continues from that time with the same transform while this one keeps only its earlier commands (plus an optional overlap).",
+    request_body = SpriteSwitchTextureRequest,
+    responses((status = 200, description = "The handle of the sprite showing the new texture", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn sprite_switch_texture() {}
 
 #[utoipa::path(
     post,
@@ -1843,9 +2264,9 @@ pub(crate) fn extract_audio() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Media.exportStoryboard",
+    path = "/bridge/Media.exportStoryboardVideo",
     tag = "Media",
-    operation_id = "Media.exportStoryboard",
+    operation_id = "Media.exportStoryboardVideo",
     description = "Render storyboard text or a model into a video file and return its media metadata.",
     request_body = StoryboardVideoRequest,
     responses((status = 200, description = "The exported video's metadata", body = MediaInfo))
@@ -2052,7 +2473,7 @@ pub(crate) fn generator_create_scene3d() {}
     path = "/runtime/Generator.createWorld",
     tag = "Generator",
     operation_id = "Generator.createWorld",
-    description = "Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.",
+    description = "Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and no initial scene. Use `createWorld2d` or `createWorld3d` for a world with an initial 2D or 3D scene.",
     request_body = WorldCreateRequest,
     responses((status = 200, description = "The created world value", body = World))
 )]
@@ -2688,843 +3109,843 @@ pub(crate) fn math_atan2() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Add",
-    tag = "Math",
-    operation_id = "Math.vec2Add",
+    path = "/bridge/Vector2.add",
+    tag = "Vector2",
+    operation_id = "Vector2.add",
     description = "Add two 2D vectors.",
-    request_body = MathVec2AddRequest,
+    request_body = Vector2AddRequest,
     responses((status = 200, description = "Add two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_add() {}
+pub(crate) fn vector2_add() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Subtract",
-    tag = "Math",
-    operation_id = "Math.vec2Subtract",
+    path = "/bridge/Vector2.subtract",
+    tag = "Vector2",
+    operation_id = "Vector2.subtract",
     description = "Subtract two 2D vectors.",
-    request_body = MathVec2SubtractRequest,
+    request_body = Vector2SubtractRequest,
     responses((status = 200, description = "Subtract two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_subtract() {}
+pub(crate) fn vector2_subtract() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Multiply",
-    tag = "Math",
-    operation_id = "Math.vec2Multiply",
+    path = "/bridge/Vector2.multiply",
+    tag = "Vector2",
+    operation_id = "Vector2.multiply",
     description = "Multiply two 2D vectors component-wise.",
-    request_body = MathVec2MultiplyRequest,
+    request_body = Vector2MultiplyRequest,
     responses((status = 200, description = "Multiply two 2D vectors component-wise.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_multiply() {}
+pub(crate) fn vector2_multiply() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Scale",
-    tag = "Math",
-    operation_id = "Math.vec2Scale",
+    path = "/bridge/Vector2.scale",
+    tag = "Vector2",
+    operation_id = "Vector2.scale",
     description = "Scale a 2D vector by a scalar.",
-    request_body = MathVec2ScaleRequest,
+    request_body = Vector2ScaleRequest,
     responses((status = 200, description = "Scale a 2D vector by a scalar.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_scale() {}
+pub(crate) fn vector2_scale() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Dot",
-    tag = "Math",
-    operation_id = "Math.vec2Dot",
+    path = "/bridge/Vector2.dot",
+    tag = "Vector2",
+    operation_id = "Vector2.dot",
     description = "Compute the dot product of two 2D vectors.",
-    request_body = MathVec2DotRequest,
+    request_body = Vector2DotRequest,
     responses((status = 200, description = "Compute the dot product of two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_dot() {}
+pub(crate) fn vector2_dot() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Length",
-    tag = "Math",
-    operation_id = "Math.vec2Length",
+    path = "/bridge/Vector2.length",
+    tag = "Vector2",
+    operation_id = "Vector2.length",
     description = "Return the length of a 2D vector.",
-    request_body = MathVec2LengthRequest,
+    request_body = Vector2LengthRequest,
     responses((status = 200, description = "Return the length of a 2D vector.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_length() {}
+pub(crate) fn vector2_length() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2LengthSquared",
-    tag = "Math",
-    operation_id = "Math.vec2LengthSquared",
+    path = "/bridge/Vector2.lengthSquared",
+    tag = "Vector2",
+    operation_id = "Vector2.lengthSquared",
     description = "Return the squared length of a 2D vector.",
-    request_body = MathVec2LengthSquaredRequest,
+    request_body = Vector2LengthSquaredRequest,
     responses((status = 200, description = "Return the squared length of a 2D vector.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_length_squared() {}
+pub(crate) fn vector2_length_squared() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Normalize",
-    tag = "Math",
-    operation_id = "Math.vec2Normalize",
+    path = "/bridge/Vector2.normalize",
+    tag = "Vector2",
+    operation_id = "Vector2.normalize",
     description = "Normalize a 2D vector to unit length.",
-    request_body = MathVec2NormalizeRequest,
+    request_body = Vector2NormalizeRequest,
     responses((status = 200, description = "Normalize a 2D vector to unit length.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_normalize() {}
+pub(crate) fn vector2_normalize() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Distance",
-    tag = "Math",
-    operation_id = "Math.vec2Distance",
+    path = "/bridge/Vector2.distance",
+    tag = "Vector2",
+    operation_id = "Vector2.distance",
     description = "Return the distance between two 2D vectors.",
-    request_body = MathVec2DistanceRequest,
+    request_body = Vector2DistanceRequest,
     responses((status = 200, description = "Return the distance between two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_distance() {}
+pub(crate) fn vector2_distance() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Lerp",
-    tag = "Math",
-    operation_id = "Math.vec2Lerp",
+    path = "/bridge/Vector2.lerp",
+    tag = "Vector2",
+    operation_id = "Vector2.lerp",
     description = "Linearly interpolate between two 2D vectors.",
-    request_body = MathVec2LerpRequest,
+    request_body = Vector2LerpRequest,
     responses((status = 200, description = "Linearly interpolate between two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_lerp() {}
+pub(crate) fn vector2_lerp() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Perpendicular",
-    tag = "Math",
-    operation_id = "Math.vec2Perpendicular",
+    path = "/bridge/Vector2.perpendicular",
+    tag = "Vector2",
+    operation_id = "Vector2.perpendicular",
     description = "Return a 2D vector rotated 90 degrees counter-clockwise.",
-    request_body = MathVec2PerpendicularRequest,
+    request_body = Vector2PerpendicularRequest,
     responses((status = 200, description = "Return a 2D vector rotated 90 degrees counter-clockwise.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_perpendicular() {}
+pub(crate) fn vector2_perpendicular() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Negate",
-    tag = "Math",
-    operation_id = "Math.vec2Negate",
+    path = "/bridge/Vector2.negate",
+    tag = "Vector2",
+    operation_id = "Vector2.negate",
     description = "Negate a 2D vector.",
-    request_body = MathVec2NegateRequest,
+    request_body = Vector2NegateRequest,
     responses((status = 200, description = "Negate a 2D vector.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_negate() {}
+pub(crate) fn vector2_negate() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Min",
-    tag = "Math",
-    operation_id = "Math.vec2Min",
+    path = "/bridge/Vector2.min",
+    tag = "Vector2",
+    operation_id = "Vector2.min",
     description = "Return the component-wise minimum of two 2D vectors.",
-    request_body = MathVec2MinRequest,
+    request_body = Vector2MinRequest,
     responses((status = 200, description = "Return the component-wise minimum of two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_min() {}
+pub(crate) fn vector2_min() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Max",
-    tag = "Math",
-    operation_id = "Math.vec2Max",
+    path = "/bridge/Vector2.max",
+    tag = "Vector2",
+    operation_id = "Vector2.max",
     description = "Return the component-wise maximum of two 2D vectors.",
-    request_body = MathVec2MaxRequest,
+    request_body = Vector2MaxRequest,
     responses((status = 200, description = "Return the component-wise maximum of two 2D vectors.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_max() {}
+pub(crate) fn vector2_max() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec2Reflect",
-    tag = "Math",
-    operation_id = "Math.vec2Reflect",
+    path = "/bridge/Vector2.reflect",
+    tag = "Vector2",
+    operation_id = "Vector2.reflect",
     description = "Reflect a 2D vector about a normal.",
-    request_body = MathVec2ReflectRequest,
+    request_body = Vector2ReflectRequest,
     responses((status = 200, description = "Reflect a 2D vector about a normal.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec2_reflect() {}
+pub(crate) fn vector2_reflect() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Add",
-    tag = "Math",
-    operation_id = "Math.vec3Add",
+    path = "/bridge/Vector3.add",
+    tag = "Vector3",
+    operation_id = "Vector3.add",
     description = "Add two 3D vectors.",
-    request_body = MathVec3AddRequest,
+    request_body = Vector3AddRequest,
     responses((status = 200, description = "Add two 3D vectors.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_add() {}
+pub(crate) fn vector3_add() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Subtract",
-    tag = "Math",
-    operation_id = "Math.vec3Subtract",
+    path = "/bridge/Vector3.subtract",
+    tag = "Vector3",
+    operation_id = "Vector3.subtract",
     description = "Subtract two 3D vectors.",
-    request_body = MathVec3SubtractRequest,
+    request_body = Vector3SubtractRequest,
     responses((status = 200, description = "Subtract two 3D vectors.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_subtract() {}
+pub(crate) fn vector3_subtract() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Multiply",
-    tag = "Math",
-    operation_id = "Math.vec3Multiply",
+    path = "/bridge/Vector3.multiply",
+    tag = "Vector3",
+    operation_id = "Vector3.multiply",
     description = "Multiply two 3D vectors component-wise.",
-    request_body = MathVec3MultiplyRequest,
+    request_body = Vector3MultiplyRequest,
     responses((status = 200, description = "Multiply two 3D vectors component-wise.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_multiply() {}
+pub(crate) fn vector3_multiply() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Scale",
-    tag = "Math",
-    operation_id = "Math.vec3Scale",
+    path = "/bridge/Vector3.scale",
+    tag = "Vector3",
+    operation_id = "Vector3.scale",
     description = "Scale a 3D vector by a scalar.",
-    request_body = MathVec3ScaleRequest,
+    request_body = Vector3ScaleRequest,
     responses((status = 200, description = "Scale a 3D vector by a scalar.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_scale() {}
+pub(crate) fn vector3_scale() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Dot",
-    tag = "Math",
-    operation_id = "Math.vec3Dot",
+    path = "/bridge/Vector3.dot",
+    tag = "Vector3",
+    operation_id = "Vector3.dot",
     description = "Compute the dot product of two 3D vectors.",
-    request_body = MathVec3DotRequest,
+    request_body = Vector3DotRequest,
     responses((status = 200, description = "Compute the dot product of two 3D vectors.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_dot() {}
+pub(crate) fn vector3_dot() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Cross",
-    tag = "Math",
-    operation_id = "Math.vec3Cross",
+    path = "/bridge/Vector3.cross",
+    tag = "Vector3",
+    operation_id = "Vector3.cross",
     description = "Compute the cross product of two 3D vectors.",
-    request_body = MathVec3CrossRequest,
+    request_body = Vector3CrossRequest,
     responses((status = 200, description = "Compute the cross product of two 3D vectors.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_cross() {}
+pub(crate) fn vector3_cross() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Length",
-    tag = "Math",
-    operation_id = "Math.vec3Length",
+    path = "/bridge/Vector3.length",
+    tag = "Vector3",
+    operation_id = "Vector3.length",
     description = "Return the length of a 3D vector.",
-    request_body = MathVec3LengthRequest,
+    request_body = Vector3LengthRequest,
     responses((status = 200, description = "Return the length of a 3D vector.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_length() {}
+pub(crate) fn vector3_length() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Normalize",
-    tag = "Math",
-    operation_id = "Math.vec3Normalize",
+    path = "/bridge/Vector3.normalize",
+    tag = "Vector3",
+    operation_id = "Vector3.normalize",
     description = "Normalize a 3D vector to unit length.",
-    request_body = MathVec3NormalizeRequest,
+    request_body = Vector3NormalizeRequest,
     responses((status = 200, description = "Normalize a 3D vector to unit length.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_normalize() {}
+pub(crate) fn vector3_normalize() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Lerp",
-    tag = "Math",
-    operation_id = "Math.vec3Lerp",
+    path = "/bridge/Vector3.lerp",
+    tag = "Vector3",
+    operation_id = "Vector3.lerp",
     description = "Linearly interpolate between two 3D vectors.",
-    request_body = MathVec3LerpRequest,
+    request_body = Vector3LerpRequest,
     responses((status = 200, description = "Linearly interpolate between two 3D vectors.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_lerp() {}
+pub(crate) fn vector3_lerp() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Negate",
-    tag = "Math",
-    operation_id = "Math.vec3Negate",
+    path = "/bridge/Vector3.negate",
+    tag = "Vector3",
+    operation_id = "Vector3.negate",
     description = "Negate a 3D vector.",
-    request_body = MathVec3NegateRequest,
+    request_body = Vector3NegateRequest,
     responses((status = 200, description = "Negate a 3D vector.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_negate() {}
+pub(crate) fn vector3_negate() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec3Xy",
-    tag = "Math",
-    operation_id = "Math.vec3Xy",
+    path = "/bridge/Vector3.xy",
+    tag = "Vector3",
+    operation_id = "Vector3.xy",
     description = "Return the XY components of a 3D vector.",
-    request_body = MathVec3XyRequest,
+    request_body = Vector3XyRequest,
     responses((status = 200, description = "Return the XY components of a 3D vector.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec3_xy() {}
+pub(crate) fn vector3_xy() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec4Add",
-    tag = "Math",
-    operation_id = "Math.vec4Add",
+    path = "/bridge/Vector4.add",
+    tag = "Vector4",
+    operation_id = "Vector4.add",
     description = "Add two 4D vectors.",
-    request_body = MathVec4AddRequest,
+    request_body = Vector4AddRequest,
     responses((status = 200, description = "Add two 4D vectors.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec4_add() {}
+pub(crate) fn vector4_add() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec4Subtract",
-    tag = "Math",
-    operation_id = "Math.vec4Subtract",
+    path = "/bridge/Vector4.subtract",
+    tag = "Vector4",
+    operation_id = "Vector4.subtract",
     description = "Subtract two 4D vectors.",
-    request_body = MathVec4SubtractRequest,
+    request_body = Vector4SubtractRequest,
     responses((status = 200, description = "Subtract two 4D vectors.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec4_subtract() {}
+pub(crate) fn vector4_subtract() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec4Scale",
-    tag = "Math",
-    operation_id = "Math.vec4Scale",
+    path = "/bridge/Vector4.scale",
+    tag = "Vector4",
+    operation_id = "Vector4.scale",
     description = "Scale a 4D vector by a scalar.",
-    request_body = MathVec4ScaleRequest,
+    request_body = Vector4ScaleRequest,
     responses((status = 200, description = "Scale a 4D vector by a scalar.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec4_scale() {}
+pub(crate) fn vector4_scale() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec4Dot",
-    tag = "Math",
-    operation_id = "Math.vec4Dot",
+    path = "/bridge/Vector4.dot",
+    tag = "Vector4",
+    operation_id = "Vector4.dot",
     description = "Compute the dot product of two 4D vectors.",
-    request_body = MathVec4DotRequest,
+    request_body = Vector4DotRequest,
     responses((status = 200, description = "Compute the dot product of two 4D vectors.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec4_dot() {}
+pub(crate) fn vector4_dot() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec4Length",
-    tag = "Math",
-    operation_id = "Math.vec4Length",
+    path = "/bridge/Vector4.length",
+    tag = "Vector4",
+    operation_id = "Vector4.length",
     description = "Return the length of a 4D vector.",
-    request_body = MathVec4LengthRequest,
+    request_body = Vector4LengthRequest,
     responses((status = 200, description = "Return the length of a 4D vector.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec4_length() {}
+pub(crate) fn vector4_length() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.vec4Normalize",
-    tag = "Math",
-    operation_id = "Math.vec4Normalize",
+    path = "/bridge/Vector4.normalize",
+    tag = "Vector4",
+    operation_id = "Vector4.normalize",
     description = "Normalize a 4D vector to unit length.",
-    request_body = MathVec4NormalizeRequest,
+    request_body = Vector4NormalizeRequest,
     responses((status = 200, description = "Normalize a 4D vector to unit length.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_vec4_normalize() {}
+pub(crate) fn vector4_normalize() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixIdentity",
-    tag = "Math",
-    operation_id = "Math.matrixIdentity",
+    path = "/bridge/Matrix4.identity",
+    tag = "Matrix4",
+    operation_id = "Matrix4.identity",
     description = "Return the 4x4 identity matrix.",
-    request_body = MathMatrixIdentityRequest,
+    request_body = Matrix4IdentityRequest,
     responses((status = 200, description = "Return the 4x4 identity matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_identity() {}
+pub(crate) fn matrix4_identity() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixMultiply",
-    tag = "Math",
-    operation_id = "Math.matrixMultiply",
+    path = "/bridge/Matrix4.multiply",
+    tag = "Matrix4",
+    operation_id = "Matrix4.multiply",
     description = "Multiply two 4x4 matrices.",
-    request_body = MathMatrixMultiplyRequest,
+    request_body = Matrix4MultiplyRequest,
     responses((status = 200, description = "Multiply two 4x4 matrices.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_multiply() {}
+pub(crate) fn matrix4_multiply() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixTranspose",
-    tag = "Math",
-    operation_id = "Math.matrixTranspose",
+    path = "/bridge/Matrix4.transpose",
+    tag = "Matrix4",
+    operation_id = "Matrix4.transpose",
     description = "Transpose a 4x4 matrix.",
-    request_body = MathMatrixTransposeRequest,
+    request_body = Matrix4TransposeRequest,
     responses((status = 200, description = "Transpose a 4x4 matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_transpose() {}
+pub(crate) fn matrix4_transpose() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixDeterminant",
-    tag = "Math",
-    operation_id = "Math.matrixDeterminant",
+    path = "/bridge/Matrix4.determinant",
+    tag = "Matrix4",
+    operation_id = "Matrix4.determinant",
     description = "Compute the determinant of a 4x4 matrix.",
-    request_body = MathMatrixDeterminantRequest,
+    request_body = Matrix4DeterminantRequest,
     responses((status = 200, description = "Compute the determinant of a 4x4 matrix.", body = ScalarResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_determinant() {}
+pub(crate) fn matrix4_determinant() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixTranslation",
-    tag = "Math",
-    operation_id = "Math.matrixTranslation",
+    path = "/bridge/Matrix4.translation",
+    tag = "Matrix4",
+    operation_id = "Matrix4.translation",
     description = "Build a translation matrix.",
-    request_body = MathMatrixTranslationRequest,
+    request_body = Matrix4TranslationRequest,
     responses((status = 200, description = "Build a translation matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_translation() {}
+pub(crate) fn matrix4_translation() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixScale",
-    tag = "Math",
-    operation_id = "Math.matrixScale",
+    path = "/bridge/Matrix4.scale",
+    tag = "Matrix4",
+    operation_id = "Matrix4.scale",
     description = "Build a scale matrix.",
-    request_body = MathMatrixScaleRequest,
+    request_body = Matrix4ScaleRequest,
     responses((status = 200, description = "Build a scale matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_scale() {}
+pub(crate) fn matrix4_scale() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixRotationX",
-    tag = "Math",
-    operation_id = "Math.matrixRotationX",
+    path = "/bridge/Matrix4.rotationX",
+    tag = "Matrix4",
+    operation_id = "Matrix4.rotationX",
     description = "Build a rotation matrix around the X axis (radians).",
-    request_body = MathMatrixRotationXRequest,
+    request_body = Matrix4RotationXRequest,
     responses((status = 200, description = "Build a rotation matrix around the X axis (radians).", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_rotation_x() {}
+pub(crate) fn matrix4_rotation_x() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixRotationY",
-    tag = "Math",
-    operation_id = "Math.matrixRotationY",
+    path = "/bridge/Matrix4.rotationY",
+    tag = "Matrix4",
+    operation_id = "Matrix4.rotationY",
     description = "Build a rotation matrix around the Y axis (radians).",
-    request_body = MathMatrixRotationYRequest,
+    request_body = Matrix4RotationYRequest,
     responses((status = 200, description = "Build a rotation matrix around the Y axis (radians).", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_rotation_y() {}
+pub(crate) fn matrix4_rotation_y() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixRotationZ",
-    tag = "Math",
-    operation_id = "Math.matrixRotationZ",
+    path = "/bridge/Matrix4.rotationZ",
+    tag = "Matrix4",
+    operation_id = "Matrix4.rotationZ",
     description = "Build a rotation matrix around the Z axis (radians).",
-    request_body = MathMatrixRotationZRequest,
+    request_body = Matrix4RotationZRequest,
     responses((status = 200, description = "Build a rotation matrix around the Z axis (radians).", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_rotation_z() {}
+pub(crate) fn matrix4_rotation_z() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixFromEuler",
-    tag = "Math",
-    operation_id = "Math.matrixFromEuler",
+    path = "/bridge/Matrix4.fromEuler",
+    tag = "Matrix4",
+    operation_id = "Matrix4.fromEuler",
     description = "Build a rotation matrix from intrinsic XYZ Euler angles (radians).",
-    request_body = MathMatrixFromEulerRequest,
+    request_body = Matrix4FromEulerRequest,
     responses((status = 200, description = "Build a rotation matrix from intrinsic XYZ Euler angles (radians).", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_from_euler() {}
+pub(crate) fn matrix4_from_euler() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixFromQuaternion",
-    tag = "Math",
-    operation_id = "Math.matrixFromQuaternion",
+    path = "/bridge/Matrix4.fromQuaternion",
+    tag = "Matrix4",
+    operation_id = "Matrix4.fromQuaternion",
     description = "Convert a quaternion to a rotation matrix.",
-    request_body = MathMatrixFromQuaternionRequest,
+    request_body = Matrix4FromQuaternionRequest,
     responses((status = 200, description = "Convert a quaternion to a rotation matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_from_quaternion() {}
+pub(crate) fn matrix4_from_quaternion() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixTransformPoint",
-    tag = "Math",
-    operation_id = "Math.matrixTransformPoint",
+    path = "/bridge/Matrix4.transformPoint",
+    tag = "Matrix4",
+    operation_id = "Matrix4.transformPoint",
     description = "Project a 3D point through a 4x4 matrix.",
-    request_body = MathMatrixTransformPointRequest,
+    request_body = Matrix4TransformPointRequest,
     responses((status = 200, description = "Project a 3D point through a 4x4 matrix.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_transform_point() {}
+pub(crate) fn matrix4_transform_point() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixTransformVector",
-    tag = "Math",
-    operation_id = "Math.matrixTransformVector",
+    path = "/bridge/Matrix4.transformVector",
+    tag = "Matrix4",
+    operation_id = "Matrix4.transformVector",
     description = "Transform a 4D vector by a 4x4 matrix.",
-    request_body = MathMatrixTransformVectorRequest,
+    request_body = Matrix4TransformVectorRequest,
     responses((status = 200, description = "Transform a 4D vector by a 4x4 matrix.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_transform_vector() {}
+pub(crate) fn matrix4_transform_vector() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixLookAt",
-    tag = "Math",
-    operation_id = "Math.matrixLookAt",
+    path = "/bridge/Matrix4.lookAt",
+    tag = "Matrix4",
+    operation_id = "Matrix4.lookAt",
     description = "Build a right-handed look-at view matrix.",
-    request_body = MathMatrixLookAtRequest,
+    request_body = Matrix4LookAtRequest,
     responses((status = 200, description = "Build a right-handed look-at view matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_look_at() {}
+pub(crate) fn matrix4_look_at() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixPerspective",
-    tag = "Math",
-    operation_id = "Math.matrixPerspective",
+    path = "/bridge/Matrix4.perspective",
+    tag = "Matrix4",
+    operation_id = "Matrix4.perspective",
     description = "Build a right-handed perspective projection matrix.",
-    request_body = MathMatrixPerspectiveRequest,
+    request_body = Matrix4PerspectiveRequest,
     responses((status = 200, description = "Build a right-handed perspective projection matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_perspective() {}
+pub(crate) fn matrix4_perspective() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.matrixOrthographic",
-    tag = "Math",
-    operation_id = "Math.matrixOrthographic",
+    path = "/bridge/Matrix4.orthographic",
+    tag = "Matrix4",
+    operation_id = "Matrix4.orthographic",
     description = "Build a right-handed orthographic projection matrix.",
-    request_body = MathMatrixOrthographicRequest,
+    request_body = Matrix4OrthographicRequest,
     responses((status = 200, description = "Build a right-handed orthographic projection matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_matrix_orthographic() {}
+pub(crate) fn matrix4_orthographic() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionIdentity",
-    tag = "Math",
-    operation_id = "Math.quaternionIdentity",
+    path = "/bridge/Quaternion.identity",
+    tag = "Quaternion",
+    operation_id = "Quaternion.identity",
     description = "Return the identity quaternion.",
-    request_body = MathQuaternionIdentityRequest,
+    request_body = QuaternionIdentityRequest,
     responses((status = 200, description = "Return the identity quaternion.", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_identity() {}
+pub(crate) fn quaternion_identity() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionFromAxisAngle",
-    tag = "Math",
-    operation_id = "Math.quaternionFromAxisAngle",
+    path = "/bridge/Quaternion.fromAxisAngle",
+    tag = "Quaternion",
+    operation_id = "Quaternion.fromAxisAngle",
     description = "Build a quaternion from an axis and an angle (radians).",
-    request_body = MathQuaternionFromAxisAngleRequest,
+    request_body = QuaternionFromAxisAngleRequest,
     responses((status = 200, description = "Build a quaternion from an axis and an angle (radians).", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_from_axis_angle() {}
+pub(crate) fn quaternion_from_axis_angle() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionFromEuler",
-    tag = "Math",
-    operation_id = "Math.quaternionFromEuler",
+    path = "/bridge/Quaternion.fromEuler",
+    tag = "Quaternion",
+    operation_id = "Quaternion.fromEuler",
     description = "Build a quaternion from intrinsic XYZ Euler angles (radians).",
-    request_body = MathQuaternionFromEulerRequest,
+    request_body = QuaternionFromEulerRequest,
     responses((status = 200, description = "Build a quaternion from intrinsic XYZ Euler angles (radians).", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_from_euler() {}
+pub(crate) fn quaternion_from_euler() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionLength",
-    tag = "Math",
-    operation_id = "Math.quaternionLength",
+    path = "/bridge/Quaternion.length",
+    tag = "Quaternion",
+    operation_id = "Quaternion.length",
     description = "Return the length of a quaternion.",
-    request_body = MathQuaternionLengthRequest,
+    request_body = QuaternionLengthRequest,
     responses((status = 200, description = "Return the length of a quaternion.", body = ScalarResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_length() {}
+pub(crate) fn quaternion_length() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionNormalize",
-    tag = "Math",
-    operation_id = "Math.quaternionNormalize",
+    path = "/bridge/Quaternion.normalize",
+    tag = "Quaternion",
+    operation_id = "Quaternion.normalize",
     description = "Normalize a quaternion to unit length.",
-    request_body = MathQuaternionNormalizeRequest,
+    request_body = QuaternionNormalizeRequest,
     responses((status = 200, description = "Normalize a quaternion to unit length.", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_normalize() {}
+pub(crate) fn quaternion_normalize() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionToMatrix",
-    tag = "Math",
-    operation_id = "Math.quaternionToMatrix",
+    path = "/bridge/Quaternion.toMatrix",
+    tag = "Quaternion",
+    operation_id = "Quaternion.toMatrix",
     description = "Convert a quaternion to a rotation matrix.",
-    request_body = MathQuaternionToMatrixRequest,
+    request_body = QuaternionToMatrixRequest,
     responses((status = 200, description = "Convert a quaternion to a rotation matrix.", body = Matrix4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_to_matrix() {}
+pub(crate) fn quaternion_to_matrix() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionConjugate",
-    tag = "Math",
-    operation_id = "Math.quaternionConjugate",
+    path = "/bridge/Quaternion.conjugate",
+    tag = "Quaternion",
+    operation_id = "Quaternion.conjugate",
     description = "Return the conjugate of a quaternion.",
-    request_body = MathQuaternionConjugateRequest,
+    request_body = QuaternionConjugateRequest,
     responses((status = 200, description = "Return the conjugate of a quaternion.", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_conjugate() {}
+pub(crate) fn quaternion_conjugate() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionDot",
-    tag = "Math",
-    operation_id = "Math.quaternionDot",
+    path = "/bridge/Quaternion.dot",
+    tag = "Quaternion",
+    operation_id = "Quaternion.dot",
     description = "Compute the dot product of two quaternions.",
-    request_body = MathQuaternionDotRequest,
+    request_body = QuaternionDotRequest,
     responses((status = 200, description = "Compute the dot product of two quaternions.", body = ScalarResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_dot() {}
+pub(crate) fn quaternion_dot() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionMultiply",
-    tag = "Math",
-    operation_id = "Math.quaternionMultiply",
+    path = "/bridge/Quaternion.multiply",
+    tag = "Quaternion",
+    operation_id = "Quaternion.multiply",
     description = "Multiply two quaternions.",
-    request_body = MathQuaternionMultiplyRequest,
+    request_body = QuaternionMultiplyRequest,
     responses((status = 200, description = "Multiply two quaternions.", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_multiply() {}
+pub(crate) fn quaternion_multiply() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionRotateVector",
-    tag = "Math",
-    operation_id = "Math.quaternionRotateVector",
+    path = "/bridge/Quaternion.rotateVector",
+    tag = "Quaternion",
+    operation_id = "Quaternion.rotateVector",
     description = "Rotate a 3D vector by a quaternion.",
-    request_body = MathQuaternionRotateVectorRequest,
+    request_body = QuaternionRotateVectorRequest,
     responses((status = 200, description = "Rotate a 3D vector by a quaternion.", body = Vector3Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_rotate_vector() {}
+pub(crate) fn quaternion_rotate_vector() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.quaternionSlerp",
-    tag = "Math",
-    operation_id = "Math.quaternionSlerp",
+    path = "/bridge/Quaternion.slerp",
+    tag = "Quaternion",
+    operation_id = "Quaternion.slerp",
     description = "Spherically interpolate between two quaternions.",
-    request_body = MathQuaternionSlerpRequest,
+    request_body = QuaternionSlerpRequest,
     responses((status = 200, description = "Spherically interpolate between two quaternions.", body = QuaternionResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_quaternion_slerp() {}
+pub(crate) fn quaternion_slerp() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.boxCenter",
-    tag = "Math",
-    operation_id = "Math.boxCenter",
+    path = "/bridge/Box2.center",
+    tag = "Box2",
+    operation_id = "Box2.center",
     description = "Return the center point of a 2D bounding box.",
-    request_body = MathBoxCenterRequest,
+    request_body = Box2CenterRequest,
     responses((status = 200, description = "Return the center point of a 2D bounding box.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_box_center() {}
+pub(crate) fn box2_center() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.boxSize",
-    tag = "Math",
-    operation_id = "Math.boxSize",
+    path = "/bridge/Box2.size",
+    tag = "Box2",
+    operation_id = "Box2.size",
     description = "Return the width and height of a 2D bounding box as a vector.",
-    request_body = MathBoxSizeRequest,
+    request_body = Box2SizeRequest,
     responses((status = 200, description = "Return the width and height of a 2D bounding box as a vector.", body = Vector2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_box_size() {}
+pub(crate) fn box2_size() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.boxContains",
-    tag = "Math",
-    operation_id = "Math.boxContains",
+    path = "/bridge/Box2.contains",
+    tag = "Box2",
+    operation_id = "Box2.contains",
     description = "Return whether a point lies inside or on a 2D bounding box.",
-    request_body = MathBoxContainsRequest,
+    request_body = Box2ContainsRequest,
     responses((status = 200, description = "Return whether a point lies inside or on a 2D bounding box.", body = BoolResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_box_contains() {}
+pub(crate) fn box2_contains() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.boxFromCenterSize",
-    tag = "Math",
-    operation_id = "Math.boxFromCenterSize",
+    path = "/bridge/Box2.fromCenterSize",
+    tag = "Box2",
+    operation_id = "Box2.fromCenterSize",
     description = "Build a 2D bounding box from its center and size.",
-    request_body = MathBoxFromCenterSizeRequest,
+    request_body = Box2FromCenterSizeRequest,
     responses((status = 200, description = "Build a 2D bounding box from its center and size.", body = Box2Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_box_from_center_size() {}
+pub(crate) fn box2_from_center_size() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorFromHsl",
-    tag = "Math",
-    operation_id = "Math.colorFromHsl",
+    path = "/bridge/Color.fromHsl",
+    tag = "Color",
+    operation_id = "Color.fromHsl",
     description = "Build a color from an HSL vector `[h, s, l, a]`.",
-    request_body = MathColorFromHslRequest,
+    request_body = ColorFromHslRequest,
     responses((status = 200, description = "Build a color from an HSL vector `[h, s, l, a]`.", body = ColorResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_from_hsl() {}
+pub(crate) fn color_from_hsl() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorFromHsb",
-    tag = "Math",
-    operation_id = "Math.colorFromHsb",
+    path = "/bridge/Color.fromHsb",
+    tag = "Color",
+    operation_id = "Color.fromHsb",
     description = "Build a color from hue/saturation/brightness/alpha components.",
-    request_body = MathColorFromHsbRequest,
+    request_body = ColorFromHsbRequest,
     responses((status = 200, description = "Build a color from hue/saturation/brightness/alpha components.", body = ColorResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_from_hsb() {}
+pub(crate) fn color_from_hsb() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorToHsl",
-    tag = "Math",
-    operation_id = "Math.colorToHsl",
+    path = "/bridge/Color.toHsl",
+    tag = "Color",
+    operation_id = "Color.toHsl",
     description = "Convert a color to its HSL vector `[h, s, l, a]`.",
-    request_body = MathColorToHslRequest,
+    request_body = ColorToHslRequest,
     responses((status = 200, description = "Convert a color to its HSL vector `[h, s, l, a]`.", body = Vector4Result))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_to_hsl() {}
+pub(crate) fn color_to_hsl() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorLerp",
-    tag = "Math",
-    operation_id = "Math.colorLerp",
+    path = "/bridge/Color.lerp",
+    tag = "Color",
+    operation_id = "Color.lerp",
     description = "Linearly interpolate between two colors.",
-    request_body = MathColorLerpRequest,
+    request_body = ColorLerpRequest,
     responses((status = 200, description = "Linearly interpolate between two colors.", body = ColorResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_lerp() {}
+pub(crate) fn color_lerp() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorMultiplyRgb",
-    tag = "Math",
-    operation_id = "Math.colorMultiplyRgb",
+    path = "/bridge/Color.multiplyRgb",
+    tag = "Color",
+    operation_id = "Color.multiplyRgb",
     description = "Multiply a color RGB channels by a factor, preserving alpha.",
-    request_body = MathColorMultiplyRgbRequest,
+    request_body = ColorMultiplyRgbRequest,
     responses((status = 200, description = "Multiply a color RGB channels by a factor, preserving alpha.", body = ColorResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_multiply_rgb() {}
+pub(crate) fn color_multiply_rgb() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorToRgba8",
-    tag = "Math",
-    operation_id = "Math.colorToRgba8",
+    path = "/bridge/Color.toRgba8",
+    tag = "Color",
+    operation_id = "Color.toRgba8",
     description = "Convert a color to 8-bit RGBA channels.",
-    request_body = MathColorToRgba8Request,
+    request_body = ColorToRgba8Request,
     responses((status = 200, description = "Convert a color to 8-bit RGBA channels.", body = RgbaColorResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_to_rgba8() {}
+pub(crate) fn color_to_rgba8() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Math.colorNamed",
-    tag = "Math",
-    operation_id = "Math.colorNamed",
+    path = "/bridge/Color.named",
+    tag = "Color",
+    operation_id = "Color.named",
     description = "Return a named color from the OpenTK palette.",
-    request_body = MathColorNamedRequest,
+    request_body = ColorNamedRequest,
     responses((status = 200, description = "Return a named color from the OpenTK palette.", body = ColorResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn math_color_named() {}
+pub(crate) fn color_named() {}
 
 #[utoipa::path(
     post,
@@ -4814,6 +5235,150 @@ pub(crate) fn command_shift_commands() {}
 
 #[utoipa::path(
     post,
+    path = "/bridge/Command.createCommand",
+    tag = "Command",
+    operation_id = "Command.createCommand",
+    description = "Build a storyboard command of any kind from typed start and end values.",
+    request_body = CommandCreateRequest,
+    responses((status = 200, description = "The new command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_command() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createMove",
+    tag = "Command",
+    operation_id = "Command.createMove",
+    description = "Build a `move` command from start and end positions.",
+    request_body = CommandVectorCreateRequest,
+    responses((status = 200, description = "The new `move` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_move() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createMoveX",
+    tag = "Command",
+    operation_id = "Command.createMoveX",
+    description = "Build a `moveX` command from start and end X positions.",
+    request_body = CommandScalarCreateRequest,
+    responses((status = 200, description = "The new `moveX` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_move_x() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createMoveY",
+    tag = "Command",
+    operation_id = "Command.createMoveY",
+    description = "Build a `moveY` command from start and end Y positions.",
+    request_body = CommandScalarCreateRequest,
+    responses((status = 200, description = "The new `moveY` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_move_y() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createScale",
+    tag = "Command",
+    operation_id = "Command.createScale",
+    description = "Build a uniform `scale` command from start and end scales.",
+    request_body = CommandScalarCreateRequest,
+    responses((status = 200, description = "The new `scale` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_scale() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createScaleVec",
+    tag = "Command",
+    operation_id = "Command.createScaleVec",
+    description = "Build a `scaleVec` command from start and end per-axis scales.",
+    request_body = CommandVectorCreateRequest,
+    responses((status = 200, description = "The new `scaleVec` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_scale_vec() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createRotate",
+    tag = "Command",
+    operation_id = "Command.createRotate",
+    description = "Build a `rotate` command from start and end rotations in radians.",
+    request_body = CommandScalarCreateRequest,
+    responses((status = 200, description = "The new `rotate` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_rotate() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createFade",
+    tag = "Command",
+    operation_id = "Command.createFade",
+    description = "Build a `fade` command from start and end opacities.",
+    request_body = CommandScalarCreateRequest,
+    responses((status = 200, description = "The new `fade` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_fade() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createColor",
+    tag = "Command",
+    operation_id = "Command.createColor",
+    description = "Build a `color` command from start and end RGB colors.",
+    request_body = CommandColorCreateRequest,
+    responses((status = 200, description = "The new `color` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_color() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createColorHsb",
+    tag = "Command",
+    operation_id = "Command.createColorHsb",
+    description = "Build a `colorHsb` command from start and end HSB colors.",
+    request_body = CommandColorCreateRequest,
+    responses((status = 200, description = "The new `colorHsb` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_color_hsb() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createAnchor",
+    tag = "Command",
+    operation_id = "Command.createAnchor",
+    description = "Build an `anchor` command from start and end anchor offsets.",
+    request_body = CommandVectorCreateRequest,
+    responses((status = 200, description = "The new `anchor` command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_anchor() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Command.createParameter",
+    tag = "Command",
+    operation_id = "Command.createParameter",
+    description = "Build a `parameter` command (additive, flipH or flipV) over a time range.",
+    request_body = CommandParameterCreateRequest,
+    responses((status = 200, description = "The new parameter command", body = StoryboardCommand))
+)]
+#[allow(dead_code)]
+pub(crate) fn command_create_parameter() {}
+
+#[utoipa::path(
+    post,
     path = "/bridge/Command.scaleCommands",
     tag = "Command",
     operation_id = "Command.scaleCommands",
@@ -5233,18 +5798,6 @@ pub(crate) fn camera3d_to_screen_space() {}
 pub(crate) fn camera3d_linearize_z() {}
 
 // -- world / scene ownership / camera selection / timeline context ----------
-
-#[utoipa::path(
-    post,
-    path = "/bridge/World.create",
-    tag = "World",
-    operation_id = "World.create",
-    description = "Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.",
-    request_body = WorldCreateRequest,
-    responses((status = 200, description = "The new world value", body = World))
-)]
-#[allow(dead_code)]
-pub(crate) fn world_create() {}
 
 #[utoipa::path(
     post,

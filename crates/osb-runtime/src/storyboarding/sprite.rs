@@ -923,6 +923,30 @@ impl OsbSprite {
         }
     }
 
+    /// Switches the sprite to another texture at `time` with a hard cut.
+    ///
+    /// This sprite keeps its commands up to `time + overlap` and the returned
+    /// copy, using `texture_path`, keeps them from `time` on: commands spanning
+    /// the cut are split there and inactive ones are removed, so the two never
+    /// draw at once (beyond `overlap`) while visually sharing one transform. The
+    /// copy starts from this sprite's state at `time`.
+    pub fn switch_texture(&mut self, time: f64, overlap: f64, texture_path: impl Into<String>) -> OsbSprite {
+        let mut next = self.clone();
+        next.texture_path = texture_path.into();
+        next.initial_position = self.position_at(time);
+        next.initial_scale = self.scale_at(time);
+        next.initial_rotation = self.rotation_at(time);
+        next.initial_opacity = self.opacity_at(time);
+        next.initial_color = self.color_at(time);
+        next.anchor_point = self.anchor_at(time);
+        next.additive = self.additive_at(time);
+        next.flip_h = self.flip_h_at(time);
+        next.flip_v = self.flip_v_at(time);
+        next.clear_commands(None, None, Some(time), true);
+        self.clear_commands(None, Some(time + overlap.max(0.0)), None, true);
+        next
+    }
+
     /// Clears commands matching the optional kind filter and time range.
     ///
     /// With `clean_cut`, overlapping commands are split and trimmed at the cut
@@ -1342,6 +1366,22 @@ fn select_candidate(candidates: &[SampleCandidate]) -> Option<SampleCandidate> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn switch_texture_hard_cuts_commands() {
+        let mut sprite = OsbSprite::new("sb/a.png", OsbOrigin::Centre);
+        sprite.fade(0.0, 1000.0, 0.0, 1.0, OsbEasing::None);
+        sprite.move_x(1500.0, 2000.0, 0.0, 100.0, OsbEasing::None);
+        let next = sprite.switch_texture(500.0, 0.0, "sb/b.png");
+        let ends = |sprite: &OsbSprite| {
+            sprite.commands().values().flatten().map(|command| (command.start_time, command.end_time)).collect::<Vec<_>>()
+        };
+        assert!(ends(&sprite).iter().all(|&(_, end)| end <= 500.0), "{:?}", ends(&sprite));
+        assert!(ends(&next).iter().all(|&(start, _)| start >= 500.0), "{:?}", ends(&next));
+        assert_eq!(next.texture_path, "sb/b.png");
+        assert!((next.opacity_at(500.0) - 0.5).abs() < 1e-9);
+        assert!((sprite.opacity_at(500.0) - 0.5).abs() < 1e-9);
+    }
 
     #[test]
     fn samples_move_and_fade() {

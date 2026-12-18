@@ -141,24 +141,9 @@ pub struct StoryboardSprite {
     pub texture_path: String,
     /// The sprite anchor origin.
     pub origin: OsbOrigin,
-    /// The initial origin offset in texture pixels.
-    pub anchor: Vector2,
-    /// The initial position.
-    pub position: Vector2,
-    /// The initial scale.
-    pub scale: Vector2,
-    /// The initial rotation in radians.
-    pub rotation: f64,
-    /// The initial opacity.
-    pub opacity: f64,
-    /// The initial color.
-    pub color: Color4,
-    /// Whether the sprite starts additive.
-    pub additive: bool,
-    /// Whether the sprite starts horizontally flipped.
-    pub flip_h: bool,
-    /// Whether the sprite starts vertically flipped.
-    pub flip_v: bool,
+    /// The sprite's initial state.
+    #[serde(flatten)]
+    pub initial: crate::model::SpriteState,
     /// Whether the sprite is excluded from output (`DiscardSprite`).
     pub exclude: bool,
     /// The command split threshold for `.osb` export (`0` disables splitting).
@@ -405,15 +390,17 @@ impl From<&RuntimeSprite> for StoryboardSprite {
             name: sprite.name.clone(),
             texture_path: sprite.texture_path.clone(),
             origin: sprite.origin,
-            anchor: sprite.anchor_point,
-            position: sprite.initial_position,
-            scale: sprite.initial_scale,
-            rotation: sprite.initial_rotation,
-            opacity: sprite.initial_opacity,
-            color: sprite.initial_color,
-            additive: sprite.additive,
-            flip_h: sprite.flip_h,
-            flip_v: sprite.flip_v,
+            initial: crate::model::SpriteState {
+                anchor: sprite.anchor_point,
+                position: sprite.initial_position,
+                scale: sprite.initial_scale,
+                rotation: sprite.initial_rotation,
+                opacity: sprite.initial_opacity,
+                color: sprite.initial_color,
+                additive: sprite.additive,
+                flip_h: sprite.flip_h,
+                flip_v: sprite.flip_v,
+            },
             exclude: sprite.exclude,
             command_split_threshold: sprite.command_split_threshold,
             animation: sprite.animation.map(AnimationMeta::from),
@@ -544,15 +531,18 @@ impl StoryboardSprite {
         let origin = self.origin;
         let mut sprite = RuntimeSprite::new(self.texture_path.clone(), origin);
         sprite.name = self.name.clone();
-        sprite.anchor_point = osb_runtime::math::Vec2::new(self.anchor.x, self.anchor.y);
-        sprite.initial_position = osb_runtime::math::Vec2::new(self.position.x, self.position.y);
-        sprite.initial_scale = osb_runtime::math::Vec2::new(self.scale.x, self.scale.y);
-        sprite.initial_rotation = self.rotation;
-        sprite.initial_opacity = self.opacity;
-        sprite.initial_color = self.color;
-        sprite.additive = self.additive;
-        sprite.flip_h = self.flip_h;
-        sprite.flip_v = self.flip_v;
+        sprite.anchor_point =
+            osb_runtime::math::Vec2::new(self.initial.anchor.x, self.initial.anchor.y);
+        sprite.initial_position =
+            osb_runtime::math::Vec2::new(self.initial.position.x, self.initial.position.y);
+        sprite.initial_scale =
+            osb_runtime::math::Vec2::new(self.initial.scale.x, self.initial.scale.y);
+        sprite.initial_rotation = self.initial.rotation;
+        sprite.initial_opacity = self.initial.opacity;
+        sprite.initial_color = self.initial.color;
+        sprite.additive = self.initial.additive;
+        sprite.flip_h = self.initial.flip_h;
+        sprite.flip_v = self.initial.flip_v;
         sprite.exclude = self.exclude;
         sprite.command_split_threshold = self.command_split_threshold;
         sprite.animation =

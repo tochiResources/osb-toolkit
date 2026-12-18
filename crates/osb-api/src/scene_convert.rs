@@ -88,15 +88,17 @@ impl From<SpriteInput> for StoryboardSprite {
             name: input.name,
             texture_path: input.texture_path,
             origin: input.origin,
-            anchor: input.anchor,
-            position: input.position,
-            scale: input.scale,
-            rotation: input.rotation,
-            opacity: input.opacity,
-            color: input.color,
-            additive: input.additive,
-            flip_h: input.flip_h,
-            flip_v: input.flip_v,
+            initial: crate::model::SpriteState {
+                anchor: input.anchor,
+                position: input.position,
+                scale: input.scale,
+                rotation: input.rotation,
+                opacity: input.opacity,
+                color: input.color,
+                additive: input.additive,
+                flip_h: input.flip_h,
+                flip_v: input.flip_v,
+            },
             exclude: input.exclude,
             command_split_threshold: input.command_split_threshold,
             animation: input.animation,
@@ -438,8 +440,8 @@ fn merge_axes(x: Vec<ChannelKeyframe>, y: Vec<ChannelKeyframe>) -> Vec<ChannelKe
 
 fn convert_transforms(sprite: &StoryboardSprite) -> ConvertedTransforms {
     let commands = flattened_commands(sprite);
-    let sign_x = if sprite.flip_h { -1.0 } else { 1.0 };
-    let sign_y = if sprite.flip_v { -1.0 } else { 1.0 };
+    let sign_x = if sprite.initial.flip_h { -1.0 } else { 1.0 };
+    let sign_y = if sprite.initial.flip_v { -1.0 } else { 1.0 };
 
     let has_move = commands
         .iter()
@@ -484,33 +486,40 @@ fn convert_transforms(sprite: &StoryboardSprite) -> ConvertedTransforms {
         }
     }
     if !has_move && (!position_x.is_empty() || !position_y.is_empty()) {
-        position_x.ensure_initial(vec![sprite.position.x], &[0.0], false);
-        position_y.ensure_initial(vec![sprite.position.y], &[0.0], false);
+        position_x.ensure_initial(vec![sprite.initial.position.x], &[0.0], false);
+        position_y.ensure_initial(vec![sprite.initial.position.y], &[0.0], false);
         position.keys = merge_axes(position_x.keys, position_y.keys);
     }
     position.ensure_initial(
-        vec![sprite.position.x, sprite.position.y],
+        vec![sprite.initial.position.x, sprite.initial.position.y],
         &[0.0, 0.0],
         false,
     );
     scale.ensure_initial(
-        vec![sprite.scale.x * sign_x, sprite.scale.y * sign_y],
+        vec![
+            sprite.initial.scale.x * sign_x,
+            sprite.initial.scale.y * sign_y,
+        ],
         &[1.0, 1.0],
         false,
     );
-    rotation.ensure_initial(vec![sprite.rotation], &[0.0], false);
-    opacity.ensure_initial(vec![sprite.opacity], &[1.0], false);
+    rotation.ensure_initial(vec![sprite.initial.rotation], &[0.0], false);
+    opacity.ensure_initial(vec![sprite.initial.opacity], &[1.0], false);
     color.ensure_initial(
         vec![
-            sprite.color.r,
-            sprite.color.g,
-            sprite.color.b,
-            sprite.color.a,
+            sprite.initial.color.r,
+            sprite.initial.color.g,
+            sprite.initial.color.b,
+            sprite.initial.color.a,
         ],
         &[1.0, 1.0, 1.0, 1.0],
         false,
     );
-    anchor.ensure_initial(vec![sprite.anchor.x, sprite.anchor.y], &[0.0, 0.0], false);
+    anchor.ensure_initial(
+        vec![sprite.initial.anchor.x, sprite.initial.anchor.y],
+        &[0.0, 0.0],
+        false,
+    );
 
     ConvertedTransforms {
         position: position.finish(),
@@ -591,7 +600,7 @@ pub fn sprite_to_node2d(sprite: &StoryboardSprite) -> Node2d {
         sprite: Some(Sprite2d {
             texture_path: sprite.texture_path.clone(),
             origin: sprite.origin,
-            additive: Some(sprite.additive),
+            additive: Some(sprite.initial.additive),
             commands: transforms.extra_commands.clone(),
             frames: sprite.animation.map(|animation| animation.frames),
             frame_delay: sprite.animation.map(|animation| animation.frame_delay),
@@ -613,7 +622,7 @@ pub fn sprite_to_node3d(sprite: &StoryboardSprite) -> Node3d {
         kind: Some(Node3dKind::Sprite),
         sprite: sprite.texture_path.clone(),
         origin: Some(origin.osb_id()),
-        additive: Some(sprite.additive),
+        additive: Some(sprite.initial.additive),
         position: transforms
             .position
             .as_ref()
@@ -878,15 +887,17 @@ mod tests {
                     name: "first".to_string(),
                     texture_path: "sb/first.png".to_string(),
                     origin: OsbOrigin::Centre,
-                    anchor: Vector2::ZERO,
-                    position: Vector2::ZERO,
-                    scale: Vector2::ONE,
-                    rotation: 0.0,
-                    opacity: 1.0,
-                    color: Color4::WHITE,
-                    additive: false,
-                    flip_h: false,
-                    flip_v: false,
+                    initial: crate::model::SpriteState {
+                        anchor: Vector2::ZERO,
+                        position: Vector2::ZERO,
+                        scale: Vector2::ONE,
+                        rotation: 0.0,
+                        opacity: 1.0,
+                        color: Color4::WHITE,
+                        additive: false,
+                        flip_h: false,
+                        flip_v: false,
+                    },
                     exclude: false,
                     command_split_threshold: 0.0,
                     animation: None,
@@ -899,15 +910,17 @@ mod tests {
                     name: "second".to_string(),
                     texture_path: "sb/second.png".to_string(),
                     origin: OsbOrigin::Centre,
-                    anchor: Vector2::ZERO,
-                    position: Vector2::ZERO,
-                    scale: Vector2::ONE,
-                    rotation: 0.0,
-                    opacity: 1.0,
-                    color: Color4::WHITE,
-                    additive: false,
-                    flip_h: false,
-                    flip_v: false,
+                    initial: crate::model::SpriteState {
+                        anchor: Vector2::ZERO,
+                        position: Vector2::ZERO,
+                        scale: Vector2::ONE,
+                        rotation: 0.0,
+                        opacity: 1.0,
+                        color: Color4::WHITE,
+                        additive: false,
+                        flip_h: false,
+                        flip_v: false,
+                    },
                     exclude: false,
                     command_split_threshold: 0.0,
                     animation: None,

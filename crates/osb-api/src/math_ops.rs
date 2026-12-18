@@ -319,7 +319,7 @@ pub struct MathAtan2Request {
 /// Add two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2AddRequest {
+pub struct Vector2AddRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -329,7 +329,7 @@ pub struct MathVec2AddRequest {
 /// Subtract two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2SubtractRequest {
+pub struct Vector2SubtractRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -339,7 +339,7 @@ pub struct MathVec2SubtractRequest {
 /// Multiply two 2D vectors component-wise.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2MultiplyRequest {
+pub struct Vector2MultiplyRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -349,7 +349,7 @@ pub struct MathVec2MultiplyRequest {
 /// Scale a 2D vector by a scalar.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2ScaleRequest {
+pub struct Vector2ScaleRequest {
     /// The vector to scale.
     pub value: Vector2,
     /// The scale factor.
@@ -359,7 +359,7 @@ pub struct MathVec2ScaleRequest {
 /// Compute the dot product of two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2DotRequest {
+pub struct Vector2DotRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -369,7 +369,7 @@ pub struct MathVec2DotRequest {
 /// Return the length of a 2D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2LengthRequest {
+pub struct Vector2LengthRequest {
     /// The input vector.
     pub value: Vector2,
 }
@@ -377,7 +377,7 @@ pub struct MathVec2LengthRequest {
 /// Return the squared length of a 2D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2LengthSquaredRequest {
+pub struct Vector2LengthSquaredRequest {
     /// The input vector.
     pub value: Vector2,
 }
@@ -385,7 +385,7 @@ pub struct MathVec2LengthSquaredRequest {
 /// Normalize a 2D vector to unit length.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2NormalizeRequest {
+pub struct Vector2NormalizeRequest {
     /// The vector to normalize.
     pub value: Vector2,
 }
@@ -393,7 +393,7 @@ pub struct MathVec2NormalizeRequest {
 /// Return the distance between two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2DistanceRequest {
+pub struct Vector2DistanceRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -403,7 +403,7 @@ pub struct MathVec2DistanceRequest {
 /// Linearly interpolate between two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2LerpRequest {
+pub struct Vector2LerpRequest {
     /// The vector at `t = 0`.
     pub a: Vector2,
     /// The vector at `t = 1`.
@@ -415,7 +415,7 @@ pub struct MathVec2LerpRequest {
 /// Return a 2D vector rotated 90 degrees counter-clockwise.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2PerpendicularRequest {
+pub struct Vector2PerpendicularRequest {
     /// The input vector.
     pub value: Vector2,
 }
@@ -423,7 +423,7 @@ pub struct MathVec2PerpendicularRequest {
 /// Negate a 2D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2NegateRequest {
+pub struct Vector2NegateRequest {
     /// The vector to negate.
     pub value: Vector2,
 }
@@ -431,7 +431,7 @@ pub struct MathVec2NegateRequest {
 /// Return the component-wise minimum of two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2MinRequest {
+pub struct Vector2MinRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -441,7 +441,7 @@ pub struct MathVec2MinRequest {
 /// Return the component-wise maximum of two 2D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2MaxRequest {
+pub struct Vector2MaxRequest {
     /// The first 2D vector.
     pub a: Vector2,
     /// The second 2D vector.
@@ -451,7 +451,7 @@ pub struct MathVec2MaxRequest {
 /// Reflect a 2D vector about a normal.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec2ReflectRequest {
+pub struct Vector2ReflectRequest {
     /// The vector to reflect.
     pub vector: Vector2,
     /// The reflection normal.
@@ -461,7 +461,7 @@ pub struct MathVec2ReflectRequest {
 /// Add two 3D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3AddRequest {
+pub struct Vector3AddRequest {
     /// The first 3D vector.
     pub a: Vector3,
     /// The second 3D vector.
@@ -471,7 +471,7 @@ pub struct MathVec3AddRequest {
 /// Subtract two 3D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3SubtractRequest {
+pub struct Vector3SubtractRequest {
     /// The first 3D vector.
     pub a: Vector3,
     /// The second 3D vector.
@@ -481,7 +481,7 @@ pub struct MathVec3SubtractRequest {
 /// Multiply two 3D vectors component-wise.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3MultiplyRequest {
+pub struct Vector3MultiplyRequest {
     /// The first 3D vector.
     pub a: Vector3,
     /// The second 3D vector.
@@ -491,7 +491,7 @@ pub struct MathVec3MultiplyRequest {
 /// Scale a 3D vector by a scalar.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3ScaleRequest {
+pub struct Vector3ScaleRequest {
     /// The vector to scale.
     pub value: Vector3,
     /// The scale factor.
@@ -501,7 +501,7 @@ pub struct MathVec3ScaleRequest {
 /// Compute the dot product of two 3D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3DotRequest {
+pub struct Vector3DotRequest {
     /// The first 3D vector.
     pub a: Vector3,
     /// The second 3D vector.
@@ -511,7 +511,7 @@ pub struct MathVec3DotRequest {
 /// Compute the cross product of two 3D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3CrossRequest {
+pub struct Vector3CrossRequest {
     /// The first 3D vector.
     pub a: Vector3,
     /// The second 3D vector.
@@ -521,7 +521,7 @@ pub struct MathVec3CrossRequest {
 /// Return the length of a 3D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3LengthRequest {
+pub struct Vector3LengthRequest {
     /// The input vector.
     pub value: Vector3,
 }
@@ -529,7 +529,7 @@ pub struct MathVec3LengthRequest {
 /// Normalize a 3D vector to unit length.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3NormalizeRequest {
+pub struct Vector3NormalizeRequest {
     /// The vector to normalize.
     pub value: Vector3,
 }
@@ -537,7 +537,7 @@ pub struct MathVec3NormalizeRequest {
 /// Linearly interpolate between two 3D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3LerpRequest {
+pub struct Vector3LerpRequest {
     /// The vector at `t = 0`.
     pub a: Vector3,
     /// The vector at `t = 1`.
@@ -549,7 +549,7 @@ pub struct MathVec3LerpRequest {
 /// Negate a 3D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3NegateRequest {
+pub struct Vector3NegateRequest {
     /// The vector to negate.
     pub value: Vector3,
 }
@@ -557,7 +557,7 @@ pub struct MathVec3NegateRequest {
 /// Return the XY components of a 3D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec3XyRequest {
+pub struct Vector3XyRequest {
     /// The input vector.
     pub value: Vector3,
 }
@@ -565,7 +565,7 @@ pub struct MathVec3XyRequest {
 /// Add two 4D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec4AddRequest {
+pub struct Vector4AddRequest {
     /// The first 4D vector.
     pub a: Vector4,
     /// The second 4D vector.
@@ -575,7 +575,7 @@ pub struct MathVec4AddRequest {
 /// Subtract two 4D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec4SubtractRequest {
+pub struct Vector4SubtractRequest {
     /// The first 4D vector.
     pub a: Vector4,
     /// The second 4D vector.
@@ -585,7 +585,7 @@ pub struct MathVec4SubtractRequest {
 /// Scale a 4D vector by a scalar.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec4ScaleRequest {
+pub struct Vector4ScaleRequest {
     /// The vector to scale.
     pub value: Vector4,
     /// The scale factor.
@@ -595,7 +595,7 @@ pub struct MathVec4ScaleRequest {
 /// Compute the dot product of two 4D vectors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec4DotRequest {
+pub struct Vector4DotRequest {
     /// The first 4D vector.
     pub a: Vector4,
     /// The second 4D vector.
@@ -605,7 +605,7 @@ pub struct MathVec4DotRequest {
 /// Return the length of a 4D vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec4LengthRequest {
+pub struct Vector4LengthRequest {
     /// The input vector.
     pub value: Vector4,
 }
@@ -613,7 +613,7 @@ pub struct MathVec4LengthRequest {
 /// Normalize a 4D vector to unit length.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathVec4NormalizeRequest {
+pub struct Vector4NormalizeRequest {
     /// The vector to normalize.
     pub value: Vector4,
 }
@@ -621,12 +621,12 @@ pub struct MathVec4NormalizeRequest {
 /// Return the 4x4 identity matrix.
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixIdentityRequest {}
+pub struct Matrix4IdentityRequest {}
 
 /// Multiply two 4x4 matrices.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixMultiplyRequest {
+pub struct Matrix4MultiplyRequest {
     /// The left matrix.
     pub a: Matrix4,
     /// The right matrix.
@@ -636,7 +636,7 @@ pub struct MathMatrixMultiplyRequest {
 /// Transpose a 4x4 matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixTransposeRequest {
+pub struct Matrix4TransposeRequest {
     /// The matrix to transpose.
     pub value: Matrix4,
 }
@@ -644,7 +644,7 @@ pub struct MathMatrixTransposeRequest {
 /// Compute the determinant of a 4x4 matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixDeterminantRequest {
+pub struct Matrix4DeterminantRequest {
     /// The input matrix.
     pub value: Matrix4,
 }
@@ -652,7 +652,7 @@ pub struct MathMatrixDeterminantRequest {
 /// Build a translation matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixTranslationRequest {
+pub struct Matrix4TranslationRequest {
     /// The translation vector.
     pub translation: Vector3,
 }
@@ -660,7 +660,7 @@ pub struct MathMatrixTranslationRequest {
 /// Build a scale matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixScaleRequest {
+pub struct Matrix4ScaleRequest {
     /// The per-axis scale.
     pub scale: Vector3,
 }
@@ -668,7 +668,7 @@ pub struct MathMatrixScaleRequest {
 /// Build a rotation matrix around the X axis (radians).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixRotationXRequest {
+pub struct Matrix4RotationXRequest {
     /// The rotation angle in radians.
     pub angle: f64,
 }
@@ -676,7 +676,7 @@ pub struct MathMatrixRotationXRequest {
 /// Build a rotation matrix around the Y axis (radians).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixRotationYRequest {
+pub struct Matrix4RotationYRequest {
     /// The rotation angle in radians.
     pub angle: f64,
 }
@@ -684,7 +684,7 @@ pub struct MathMatrixRotationYRequest {
 /// Build a rotation matrix around the Z axis (radians).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixRotationZRequest {
+pub struct Matrix4RotationZRequest {
     /// The rotation angle in radians.
     pub angle: f64,
 }
@@ -692,7 +692,7 @@ pub struct MathMatrixRotationZRequest {
 /// Build a rotation matrix from intrinsic XYZ Euler angles (radians).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixFromEulerRequest {
+pub struct Matrix4FromEulerRequest {
     /// The X rotation in radians.
     pub x: f64,
     /// The Y rotation in radians.
@@ -704,7 +704,7 @@ pub struct MathMatrixFromEulerRequest {
 /// Convert a quaternion to a rotation matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixFromQuaternionRequest {
+pub struct Matrix4FromQuaternionRequest {
     /// The quaternion to convert.
     pub quaternion: Quaternion,
 }
@@ -712,7 +712,7 @@ pub struct MathMatrixFromQuaternionRequest {
 /// Project a 3D point through a 4x4 matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixTransformPointRequest {
+pub struct Matrix4TransformPointRequest {
     /// The transform matrix.
     pub matrix: Matrix4,
     /// The point to transform.
@@ -722,7 +722,7 @@ pub struct MathMatrixTransformPointRequest {
 /// Transform a 4D vector by a 4x4 matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixTransformVectorRequest {
+pub struct Matrix4TransformVectorRequest {
     /// The transform matrix.
     pub matrix: Matrix4,
     /// The vector to transform.
@@ -732,7 +732,7 @@ pub struct MathMatrixTransformVectorRequest {
 /// Build a right-handed look-at view matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixLookAtRequest {
+pub struct Matrix4LookAtRequest {
     /// The eye position.
     pub eye: Vector3,
     /// The look-at target.
@@ -744,7 +744,7 @@ pub struct MathMatrixLookAtRequest {
 /// Build a right-handed perspective projection matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixPerspectiveRequest {
+pub struct Matrix4PerspectiveRequest {
     /// The vertical field of view in radians.
     pub fov_y: f64,
     /// The aspect ratio (width / height).
@@ -758,7 +758,7 @@ pub struct MathMatrixPerspectiveRequest {
 /// Build a right-handed orthographic projection matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathMatrixOrthographicRequest {
+pub struct Matrix4OrthographicRequest {
     /// The left clip plane.
     pub left: f64,
     /// The right clip plane.
@@ -776,12 +776,12 @@ pub struct MathMatrixOrthographicRequest {
 /// Return the identity quaternion.
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionIdentityRequest {}
+pub struct QuaternionIdentityRequest {}
 
 /// Build a quaternion from an axis and an angle (radians).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionFromAxisAngleRequest {
+pub struct QuaternionFromAxisAngleRequest {
     /// The rotation axis.
     pub axis: Vector3,
     /// The rotation angle in radians.
@@ -791,7 +791,7 @@ pub struct MathQuaternionFromAxisAngleRequest {
 /// Build a quaternion from intrinsic XYZ Euler angles (radians).
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionFromEulerRequest {
+pub struct QuaternionFromEulerRequest {
     /// The X rotation in radians.
     pub x: f64,
     /// The Y rotation in radians.
@@ -803,7 +803,7 @@ pub struct MathQuaternionFromEulerRequest {
 /// Return the length of a quaternion.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionLengthRequest {
+pub struct QuaternionLengthRequest {
     /// The input quaternion.
     pub quaternion: Quaternion,
 }
@@ -811,7 +811,7 @@ pub struct MathQuaternionLengthRequest {
 /// Normalize a quaternion to unit length.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionNormalizeRequest {
+pub struct QuaternionNormalizeRequest {
     /// The quaternion to normalize.
     pub quaternion: Quaternion,
 }
@@ -819,7 +819,7 @@ pub struct MathQuaternionNormalizeRequest {
 /// Convert a quaternion to a rotation matrix.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionToMatrixRequest {
+pub struct QuaternionToMatrixRequest {
     /// The quaternion to convert.
     pub quaternion: Quaternion,
 }
@@ -827,7 +827,7 @@ pub struct MathQuaternionToMatrixRequest {
 /// Return the conjugate of a quaternion.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionConjugateRequest {
+pub struct QuaternionConjugateRequest {
     /// The input quaternion.
     pub quaternion: Quaternion,
 }
@@ -835,7 +835,7 @@ pub struct MathQuaternionConjugateRequest {
 /// Compute the dot product of two quaternions.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionDotRequest {
+pub struct QuaternionDotRequest {
     /// The first quaternion.
     pub a: Quaternion,
     /// The second quaternion.
@@ -845,7 +845,7 @@ pub struct MathQuaternionDotRequest {
 /// Multiply two quaternions.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionMultiplyRequest {
+pub struct QuaternionMultiplyRequest {
     /// The left quaternion.
     pub a: Quaternion,
     /// The right quaternion.
@@ -855,7 +855,7 @@ pub struct MathQuaternionMultiplyRequest {
 /// Rotate a 3D vector by a quaternion.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionRotateVectorRequest {
+pub struct QuaternionRotateVectorRequest {
     /// The rotation quaternion.
     pub quaternion: Quaternion,
     /// The vector to rotate.
@@ -865,7 +865,7 @@ pub struct MathQuaternionRotateVectorRequest {
 /// Spherically interpolate between two quaternions.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathQuaternionSlerpRequest {
+pub struct QuaternionSlerpRequest {
     /// The quaternion at `t = 0`.
     pub a: Quaternion,
     /// The quaternion at `t = 1`.
@@ -877,7 +877,7 @@ pub struct MathQuaternionSlerpRequest {
 /// Return the center point of a 2D bounding box.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathBoxCenterRequest {
+pub struct Box2CenterRequest {
     /// The input box.
     pub value: Box2,
 }
@@ -885,7 +885,7 @@ pub struct MathBoxCenterRequest {
 /// Return the width and height of a 2D bounding box as a vector.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathBoxSizeRequest {
+pub struct Box2SizeRequest {
     /// The input box.
     pub value: Box2,
 }
@@ -893,7 +893,7 @@ pub struct MathBoxSizeRequest {
 /// Return whether a point lies inside or on a 2D bounding box.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathBoxContainsRequest {
+pub struct Box2ContainsRequest {
     /// The input box.
     pub value: Box2,
     /// The point to test.
@@ -903,7 +903,7 @@ pub struct MathBoxContainsRequest {
 /// Build a 2D bounding box from its center and size.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathBoxFromCenterSizeRequest {
+pub struct Box2FromCenterSizeRequest {
     /// The box center.
     pub center: Vector2,
     /// The box width and height.
@@ -913,7 +913,7 @@ pub struct MathBoxFromCenterSizeRequest {
 /// Build a color from an HSL vector `[h, s, l, a]`.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorFromHslRequest {
+pub struct ColorFromHslRequest {
     /// The hue/saturation/lightness/alpha vector.
     pub hsl: Vector4,
 }
@@ -921,7 +921,7 @@ pub struct MathColorFromHslRequest {
 /// Build a color from hue/saturation/brightness/alpha components.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorFromHsbRequest {
+pub struct ColorFromHsbRequest {
     /// The hue in turns.
     pub hue: f64,
     /// The saturation.
@@ -935,7 +935,7 @@ pub struct MathColorFromHsbRequest {
 /// Convert a color to its HSL vector `[h, s, l, a]`.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorToHslRequest {
+pub struct ColorToHslRequest {
     /// The input color.
     pub color: Color4,
 }
@@ -943,7 +943,7 @@ pub struct MathColorToHslRequest {
 /// Linearly interpolate between two colors.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorLerpRequest {
+pub struct ColorLerpRequest {
     /// The color at `t = 0`.
     pub a: Color4,
     /// The color at `t = 1`.
@@ -955,7 +955,7 @@ pub struct MathColorLerpRequest {
 /// Multiply a color RGB channels by a factor, preserving alpha.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorMultiplyRgbRequest {
+pub struct ColorMultiplyRgbRequest {
     /// The input color.
     pub color: Color4,
     /// The RGB multiplier.
@@ -965,7 +965,7 @@ pub struct MathColorMultiplyRgbRequest {
 /// Convert a color to 8-bit RGBA channels.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorToRgba8Request {
+pub struct ColorToRgba8Request {
     /// The input color.
     pub color: Color4,
 }
@@ -973,7 +973,7 @@ pub struct MathColorToRgba8Request {
 /// Return a named color from the OpenTK palette.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct MathColorNamedRequest {
+pub struct ColorNamedRequest {
     /// The palette color name.
     pub name: ColorName,
 }

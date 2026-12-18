@@ -30,6 +30,35 @@ use crate::{error_json, to_json};
 /// Runs a JSON request (`{"op": "...", ...}`) and returns a JSON response.
 const MATH_OPERATION_PREFIX: &str = "Math.";
 
+/// The core math classes whose typed operations share the `math_ops` dispatcher.
+const MATH_CLASS_PREFIXES: [&str; 7] = [
+    MATH_OPERATION_PREFIX,
+    "Vector2.",
+    "Vector3.",
+    "Vector4.",
+    "Matrix4.",
+    "Quaternion.",
+    "Box2.",
+];
+
+/// Whether an operation is one of the typed math operations (including the
+/// `Color` conversions that moved out of the old `Math` class).
+fn is_math_op(op: &str) -> bool {
+    MATH_CLASS_PREFIXES
+        .iter()
+        .any(|prefix| op.starts_with(prefix))
+        || matches!(
+            op,
+            "Color.fromHsb"
+                | "Color.fromHsl"
+                | "Color.lerp"
+                | "Color.multiplyRgb"
+                | "Color.named"
+                | "Color.toHsl"
+                | "Color.toRgba8"
+        )
+}
+
 pub fn exec(request: &str) -> String {
     let value: Value = match serde_json::from_str(request) {
         Ok(value) => value,
@@ -86,18 +115,38 @@ pub fn exec(request: &str) -> String {
             value: osb_runtime::common::OsuPlayfield::HITOBJECT_STACKING_OFFSET,
         }),
         "Scene2d.createNode" => crate::scene2d::create_node(&value),
-        "Scene2d.createSprite" => crate::scene_ops::scene2d_create_sprite(&value),
-        "Scene2d.createLine" => crate::scene_ops::scene2d_create_line(&value),
-        "Scene2d.createTriangle" => crate::scene_ops::scene2d_create_triangle(&value),
-        "Scene2d.createMesh" => crate::scene_ops::scene2d_create_mesh(&value),
         "Scene2d.addTimeline" => crate::world_ops::scene2d_add_timeline(&value),
         "Scene3d.createNode" => crate::scene_ops::node3d_create(&value),
-        "Scene3d.createSprite" => crate::scene_ops::scene3d_create_sprite(&value),
-        "Scene3d.createLine" => crate::scene_ops::scene3d_create_line(&value),
-        "Scene3d.createTriangle" => crate::scene_ops::scene3d_create_triangle(&value),
-        "Scene3d.createMesh" => crate::scene_ops::scene3d_create_mesh(&value),
         "Scene3d.addTimeline" => crate::world_ops::scene3d_add_timeline(&value),
-        "World.create" => crate::world_ops::world_create(&value),
+        "StoryboardObjectGenerator.getLayer2d"
+        | "StoryboardObjectGenerator.getLayer3d"
+        | "StoryboardObjectScene2d.getLayer2d"
+        | "StoryboardObjectScene2d.getLayer3d"
+        | "StoryboardObjectScene3d.getLayer2d"
+        | "StoryboardObjectScene3d.getLayer3d" => crate::scene_ops::stateless_axis_layer(&value),
+        op @ ("Layer2d.createSprite"
+        | "Layer2d.createAnimation"
+        | "Layer2d.createLine"
+        | "Layer2d.createTriangle"
+        | "Layer2d.createMesh"
+        | "Layer3d.createSprite"
+        | "Layer3d.createAnimation"
+        | "Layer3d.createLine"
+        | "Layer3d.createLineEx"
+        | "Layer3d.createTriangle"
+        | "Layer3d.createMesh") => crate::scene_ops::layer_object_value(
+            op,
+            &value,
+            crate::scene_ops::bound_osb_layer(&value),
+        ),
+        "World2d.create" => crate::world_ops::world_create_with(
+            &value,
+            Some(osb_api::scene_ops::DimensionKind::TwoD),
+        ),
+        "World3d.create" => crate::world_ops::world_create_with(
+            &value,
+            Some(osb_api::scene_ops::DimensionKind::ThreeD),
+        ),
         "World.addScene" => crate::world_ops::world_add_scene(&value),
         "World.addCamera" => crate::world_ops::world_add_camera(&value),
         "World.addTimeline" => crate::world_ops::world_add_timeline(&value),
@@ -158,11 +207,12 @@ pub fn exec(request: &str) -> String {
         "Generator.createCamera2d" => crate::scene_ops::generator_create_camera2d(&value),
         "Generator.createCamera3d" => crate::scene_ops::generator_create_camera3d(&value),
         "Parsing.parseOsu" => parse_osu_op(&value),
-        "Parsing.parseOsuFile" => parse_osu_file_op(&value),
+        "IO.importOsu" => io_import_osu_op(&value),
+        "IO.importOsb" => io_import_osb_op(&value),
         "Parsing.parseOsb" => parse_osb_op(&value),
-        "Parsing.exportOsu" => export_osu_op(&value),
-        "Parsing.importOsz" => import_osz_op(&value),
-        "Parsing.exportOsz" => export_osz_op(&value),
+        "IO.exportOsu" => export_osu_op(&value),
+        "IO.importOsz" => import_osz_op(&value),
+        "IO.exportOsz" => export_osz_op(&value),
         "Audio.fft" => fft_op(&value),
         "IO.environment" => io_environment_op(),
         "IO.installGlobalHost" => io_install_global_host_op(),
@@ -182,14 +232,14 @@ pub fn exec(request: &str) -> String {
         "IO.removeDirAll" => io_remove_dir_all_op(&value),
         "Easing.applyEasing" => crate::json::apply_easing(&value),
         "Easing.easingValue" => easing_value(&value),
-        op if op.starts_with(MATH_OPERATION_PREFIX) => crate::math_ops::math_op(op, &value),
+        op if is_math_op(op) => crate::math_ops::math_op(op, &value),
         "Curve.length" => curve_length_op(&value),
         "Curve.flatten" => curve_flatten_op(&value),
         "Curve.boundingBox" => curve_bounding_box_op(&value),
         "Curve.point" => curve_point_op(&value),
         "Curve.tangent" => curve_tangent_op(&value),
         "Curve.sample" => curve_sample_op(&value),
-        "Parsing.simplify" => simplify_op(&value),
+        "Curve.simplify" => simplify_op(&value),
         "Curve.normal" => curve_normal_op(&value),
         "Curve.curvature" => curve_curvature_op(&value),
         "Curve.distanceTo" => curve_distance_to_op(&value),
@@ -219,18 +269,43 @@ pub fn exec(request: &str) -> String {
         "ControlPoint.isInherited" => control_point_is_inherited(&value),
         "Optimize.optimizeOsb" => optimize_osb_op(&value),
         "Optimize.optimizeStoryboard" => optimize_storyboard_op(&value),
-        "Optimize.exportOsb" => export_osb_op(&value),
-        "Optimize.exportStoryboard" => export_storyboard_model_op(&value),
+        "IO.exportOsb" => export_osb_op(&value),
+        "IO.exportStoryboard" => export_storyboard_model_op(&value),
         "Optimize.optimizeOsu" => optimize_osu_op(&value),
         "Image.info" => image_info_op(&value),
         "Image.process" => image_process_op(&value),
+        "Image.glow" => image_effect_op::<osb_api::image::ImageGlowRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { glow: Some(r.glow), ..Default::default() })),
+        "Image.dropShadow" => image_effect_op::<osb_api::image::ImageDropShadowRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { drop_shadow: Some(r.drop_shadow), ..Default::default() })),
+        "Image.outline" => image_effect_op::<osb_api::image::ImageOutlineRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { outline: Some(r.outline), ..Default::default() })),
+        "Image.bevel" => image_effect_op::<osb_api::image::ImageBevelRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { bevel: Some(r.bevel), ..Default::default() })),
+        "Image.gradientMap" => image_effect_op::<osb_api::image::ImageGradientMapRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { gradient_map: Some(r.gradient_map), ..Default::default() })),
+        "Image.pattern" => image_effect_op::<osb_api::image::ImagePatternRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { pattern: Some(r.pattern), ..Default::default() })),
+        "Image.blur" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { blur: Some(r.amount), ..Default::default() })),
+        "Image.sharpen" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { sharpen: Some(r.amount), ..Default::default() })),
+        "Image.brightness" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { brightness: Some(r.amount), ..Default::default() })),
+        "Image.contrast" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { contrast: Some(r.amount), ..Default::default() })),
+        "Image.pixelate" => image_effect_op::<osb_api::image::ImageAdjustRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { pixelate: Some(r.amount.max(1.0).round() as u32), ..Default::default() })),
+        "Image.grayscale" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { grayscale: Some(true), ..Default::default() })),
+        "Image.invert" => image_effect_op::<osb_api::image::ImageFilterRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { invert: Some(true), ..Default::default() })),
+        "Image.resize" => image_effect_op::<osb_api::image::ImageResizeRequest>(&value, |r| (r.path, r.output, osb_image::ImageOptions { resize_width: r.width, resize_height: r.height, ..Default::default() })),
+        "Image.createGlow" => echo_value::<osb_api::image::ImageGlow>(&value),
+        "Image.createDropShadow" => echo_value::<osb_api::image::ImageDropShadow>(&value),
+        "Image.createOutline" => echo_value::<osb_api::image::ImageOutline>(&value),
+        "Image.createBevel" => echo_value::<osb_api::image::ImageBevel>(&value),
+        "Image.createGradientMap" => echo_value::<osb_api::image::ImageGradientMap>(&value),
+        "Image.createPattern" => echo_value::<osb_api::image::ImagePattern>(&value),
+        "Image.createColor" => echo_value::<osb_api::image::ImageColor>(&value),
+        "Text.measure" => text_measure_op(&value),
+        "Text.createStyle" => echo_value::<osb_api::TextStyle>(&value),
+        "Text.render" => text_render_op(&value),
+        "Text.renderUnits" => text_render_units_op(&value),
         "ImageGen.renderShapes" => render_shapes_op(&value),
         "ImageGen.packAtlas" => pack_atlas_op(&value),
         "Media.info" => media_info_op(&value),
         "Media.extractFrames" => extract_frames_op(&value),
         "Media.encodeVideo" => encode_video_op(&value),
         "Media.extractAudio" => extract_audio_op(&value),
-        "Media.exportStoryboard" => export_storyboard_op(&value),
+        "Media.exportStoryboardVideo" => export_storyboard_op(&value),
         "Helpers.keyframes" => crate::helpers::storyboarding3d_helper(&value),
         "Helpers.commands" => crate::helpers::storyboard_helper(&value),
         "Helpers.call" => crate::helpers::helper(&value),
@@ -238,6 +313,18 @@ pub fn exec(request: &str) -> String {
         "Timeline.call" => crate::helpers::namespace_helper(&value, "timeline"),
         "Color.call" => crate::helpers::namespace_helper(&value, "color"),
         "Command.call" => crate::helpers::namespace_helper(&value, "command"),
+        "Command.createCommand" => command_factory::<osb_api::CommandCreateRequest>(&value, |request| request.build()),
+        "Command.createParameter" => command_factory::<osb_api::CommandParameterCreateRequest>(&value, |request| request.build()),
+        "Command.createMove" => command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Move)),
+        "Command.createMoveX" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::MoveX)),
+        "Command.createMoveY" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::MoveY)),
+        "Command.createScale" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Scale)),
+        "Command.createScaleVec" => command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::ScaleVec)),
+        "Command.createRotate" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Rotate)),
+        "Command.createFade" => command_factory::<osb_api::CommandScalarCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Fade)),
+        "Command.createColor" => command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Color)),
+        "Command.createColorHsb" => command_factory::<osb_api::CommandColorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::ColorHsb)),
+        "Command.createAnchor" => command_factory::<osb_api::CommandVectorCreateRequest>(&value, |request| request.build(osb_api::StoryboardCommandKind::Anchor)),
         "Origin.call" => crate::helpers::namespace_helper(&value, "origin"),
         "Easing.call" => crate::helpers::namespace_helper(&value, "easing"),
         op if crate::helpers::is_typed_helper_op(op) => crate::helpers::typed_helper_op(op, &value),
@@ -258,13 +345,24 @@ fn parse_osu_op(value: &Value) -> String {
     }
 }
 
-fn parse_osu_file_op(value: &Value) -> String {
+fn io_import_osu_op(value: &Value) -> String {
     let request: PathRequest = match parse_request(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
     match osb_runtime::mapset::parse_osu_file(&request.path) {
         Ok(beatmap) => to_json(&Beatmap::from(&beatmap)),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_import_osb_op(value: &Value) -> String {
+    let request: PathRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_runtime::storyboarding::import_osb_file(&request.path) {
+        Ok(storyboard) => to_json(&osb_api::Storyboard::from(&storyboard)),
         Err(error) => error_json(&error.to_string()),
     }
 }
@@ -1384,7 +1482,7 @@ mod tests {
     #[test]
     fn simplifies_a_polyline() {
         let request = serde_json::json!({
-            "op": "Parsing.simplify",
+            "op": "Curve.simplify",
             "points": [
                 { "x": 0.0, "y": 0.0 }, { "x": 1.0, "y": 0.05 },
                 { "x": 2.0, "y": 0.0 }, { "x": 3.0, "y": 0.0 }
@@ -1453,13 +1551,10 @@ mod tests {
 
     #[test]
     fn builds_scene_objects_and_generates_a_scene() {
-        let request = serde_json::json!({
-            "op": "Scene3d.createSprite",
-            "texturePath": "sb/dot.png",
-            "origin": 4
-        })
-        .to_string();
-        let sprite: Value = serde_json::from_str(&exec(&request)).unwrap();
+        let sprite: Value = serde_json::from_str(&crate::scene_ops::scene3d_create_sprite(
+            &serde_json::json!({ "texturePath": "sb/dot.png", "origin": 4 }),
+        ))
+        .unwrap();
         assert_eq!(sprite["kind"], "sprite", "{sprite}");
         let sprite = sprite.clone();
 
@@ -1661,7 +1756,7 @@ mod tests {
         )
         .unwrap();
         let response = exec(
-            &serde_json::json!({ "op": "Parsing.parseOsuFile", "path": path.to_string_lossy() })
+            &serde_json::json!({ "op": "IO.importOsu", "path": path.to_string_lossy() })
                 .to_string(),
         );
         let _ = std::fs::remove_file(&path);
@@ -1895,18 +1990,14 @@ mod tests {
 
     #[test]
     fn supports_g8_3d_rotation_sorting_lineex_and_camera_helpers() {
-        let line = exec(
-            &serde_json::json!({
-                "op": "Generator.createLine3dEx",
-                "texturePath": "sb/body.png",
-                "edgeSprite": "sb/edge.png",
-                "capSprite": "sb/cap.png",
-                "startThickness": 1.0,
-                "endThickness": 3.0,
-                "orientedCaps": true
-            })
-            .to_string(),
-        );
+        let line = crate::scene_ops::line3d_ex_create(&serde_json::json!({
+            "texturePath": "sb/body.png",
+            "edgeSprite": "sb/edge.png",
+            "capSprite": "sb/cap.png",
+            "startThickness": 1.0,
+            "endThickness": 3.0,
+            "orientedCaps": true
+        }));
         let line: Value = serde_json::from_str(&line).unwrap();
         assert_eq!(line["kind"], "lineEx");
         assert_eq!(line["index"], 0);
@@ -2006,7 +2097,7 @@ mod tests {
     fn exports_osb_with_writer_settings_and_direct_model_ops() {
         let text = "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n";
         let request = serde_json::json!({
-            "op": "Optimize.exportOsb",
+            "op": "IO.exportOsb",
             "text": text,
             "exportSettings": {
                 "useFloatForMove": false,
@@ -2113,5 +2204,73 @@ mod tests {
         .unwrap();
         assert_eq!(memory_read["value"], "in-memory");
         assert!(!std::path::Path::new(&memory_path).exists());
+    }
+}
+
+/// Parse a `Command.create*` request and build its command.
+fn command_factory<T: serde::de::DeserializeOwned>(
+    value: &Value,
+    build: impl FnOnce(T) -> osb_api::StoryboardCommand,
+) -> String {
+    match serde_json::from_value::<T>(value.clone()) {
+        Ok(request) => serde_json::to_string(&build(request)).unwrap_or_default(),
+        Err(error) => serde_json::json!({ "error": format!("invalid command request: {error}") }).to_string(),
+    }
+}
+
+/// Parse an `Image.<effect>` request, apply the one effect and write the result.
+fn image_effect_op<T: serde::de::DeserializeOwned>(
+    value: &Value,
+    options: impl FnOnce(T) -> (String, String, osb_image::ImageOptions),
+) -> String {
+    let request: T = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let (path, output, options) = options(request);
+    match osb_image::process(&path, &output, &options) {
+        Ok(info) => to_json(&info),
+        Err(error) => error_json(&error),
+    }
+}
+
+/// Validate a value-factory request and return it with its defaults filled in.
+fn echo_value<T: serde::de::DeserializeOwned + serde::Serialize>(value: &Value) -> String {
+    match parse_request::<T>(value) {
+        Ok(request) => to_json(&request),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn text_measure_op(value: &Value) -> String {
+    let request: osb_api::TextMeasureRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::text::load_font(&request.style.font) {
+        Ok(font) => to_json(&osb_image_gen::text::measure(&font, &request.text, &request.style)),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn text_render_op(value: &Value) -> String {
+    let request: osb_api::TextRenderRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::text::render(&request.text, &request.style, &request.output) {
+        Ok(image) => to_json(&image),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn text_render_units_op(value: &Value) -> String {
+    let request: osb_api::TextUnitsRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_image_gen::text::render_units(&request) {
+        Ok(result) => to_json(&result),
+        Err(error) => error_json(&error),
     }
 }

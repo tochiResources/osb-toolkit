@@ -13,6 +13,9 @@ pub mod helper;
 pub mod image;
 pub mod image_gen;
 pub mod io;
+pub mod command_factory;
+pub mod layers;
+pub mod text;
 pub mod mapset;
 pub mod math;
 pub mod math_ops;
@@ -60,6 +63,9 @@ pub use io::{
     IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
     IoWriteTextRequest, IoWriteTextResult,
 };
+pub use command_factory::*;
+pub use layers::*;
+pub use text::*;
 pub use mapset::{
     Beatmap, BeatmapBreak, ControlPoint, ExportOsuRequest, ExportOsuResult, HitObject,
     OszExportRequest, OszImportRequest, SampleSet, SliderData,
@@ -97,11 +103,12 @@ pub use request::{
     GroupAddIndexRequest, GroupBoundsRequest, GroupChangePositionRequest,
     GroupClearCommandsRequest, GroupClearRequest, GroupCommandRequest, GroupInitialStateRequest,
     GroupRequest, GroupReverseDepthRequest, GroupTimeRequest, HandleRequest, InScreenBoundsRequest,
-    LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest, SampleExcludeRequest,
-    SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest,
-    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
-    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
-    StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
+    LayerHandleRequest, LayerObjectRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
+    SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest,
+    SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest,
+    SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest,
+    SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest,
+    TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,

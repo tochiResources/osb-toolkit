@@ -95,7 +95,7 @@ runtime_op!(
     "Object2d",
     "Object2d.configure",
     "/runtime/Object2d.configure",
-    "Configure the 2D object's state, flags and children and return its information.",
+    "Set the 2D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Object2dConfigureRequest,
     Object2dInfo
 );
@@ -408,7 +408,7 @@ runtime_op!(
     "Object3d",
     "Object3d.configure",
     "/runtime/Object3d.configure",
-    "Configure the 2D (3D) object's state, flags and children and return its information.",
+    "Set the 3D object's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Object3dConfigureRequest,
     Object3dInfo
 );
@@ -725,7 +725,7 @@ runtime_op!(
     "Node2d",
     "Node2d.configure",
     "/runtime/Node2d.configure",
-    "Configure the 2d node's state and flags and return its information.",
+    "Set the 2d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Node2dConfigureRequest,
     Node2dInfo
 );
@@ -914,7 +914,7 @@ runtime_op!(
     "Node3d",
     "Node3d.configure",
     "/runtime/Node3d.configure",
-    "Configure the 3d node's state and flags and return its information.",
+    "Set the 3d node's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Node3dConfigureRequest,
     Node3dInfo
 );
@@ -1131,7 +1131,7 @@ runtime_op!(
     "Sprite2d",
     "Sprite2d.configure",
     "/runtime/Sprite2d.configure",
-    "Configure the 2d sprite's state and flags and return its information.",
+    "Set the 2d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Sprite2dConfigureRequest,
     Sprite2dInfo
 );
@@ -1303,7 +1303,7 @@ runtime_op!(
     "Sprite3d",
     "Sprite3d.configure",
     "/runtime/Sprite3d.configure",
-    "Configure the 3d sprite's state and flags and return its information.",
+    "Set the 3d sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Sprite3dConfigureRequest,
     Sprite3dInfo
 );
@@ -1483,7 +1483,7 @@ runtime_op!(
     "Line2d",
     "Line2d.configure",
     "/runtime/Line2d.configure",
-    "Configure the 2d line's state and geometry and return its information.",
+    "Set the 2d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Line2dConfigureRequest,
     Line2dInfo
 );
@@ -1627,7 +1627,7 @@ runtime_op!(
     "Line3d",
     "Line3d.configure",
     "/runtime/Line3d.configure",
-    "Configure the 3d line's state and geometry and return its information.",
+    "Set the 3d line's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Line3dConfigureRequest,
     Line3dInfo
 );
@@ -1771,7 +1771,7 @@ runtime_op!(
     "Triangle2d",
     "Triangle2d.configure",
     "/runtime/Triangle2d.configure",
-    "Configure the 2d triangle's state and geometry and return its information.",
+    "Set the 2d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Triangle2dConfigureRequest,
     Triangle2dInfo
 );
@@ -1897,7 +1897,7 @@ runtime_op!(
     "Triangle3d",
     "Triangle3d.configure",
     "/runtime/Triangle3d.configure",
-    "Configure the 3d triangle's state and geometry and return its information.",
+    "Set the 3d triangle's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Triangle3dConfigureRequest,
     Triangle3dInfo
 );
@@ -2023,7 +2023,7 @@ runtime_op!(
     "Mesh2d",
     "Mesh2d.configure",
     "/runtime/Mesh2d.configure",
-    "Configure the 2d mesh's state and geometry and return its information.",
+    "Set the 2d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Mesh2dConfigureRequest,
     Mesh2dInfo
 );
@@ -2185,7 +2185,7 @@ runtime_op!(
     "Mesh3d",
     "Mesh3d.configure",
     "/runtime/Mesh3d.configure",
-    "Configure the 3d mesh's state and geometry and return its information.",
+    "Set the 3d mesh's static configuration (name, layer, export flags, texture and geometry) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Mesh3dConfigureRequest,
     Mesh3dInfo
 );
@@ -2338,7 +2338,7 @@ runtime_op!(
     "Camera2d",
     "Camera2d.configure",
     "/runtime/Camera2d.configure",
-    "Configure the 2d camera's state and return its information.",
+    "Set the 2d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Camera2dConfigureRequest,
     Camera2dInfo
 );
@@ -2428,7 +2428,7 @@ runtime_op!(
     "Camera3d",
     "Camera3d.configure",
     "/runtime/Camera3d.configure",
-    "Configure the 3d camera's state and return its information.",
+    "Set the 3d camera's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Camera3dConfigureRequest,
     Camera3dInfo
 );
@@ -2527,7 +2527,7 @@ runtime_op!(
     "Scene2d",
     "Scene2d.configure",
     "/runtime/Scene2d.configure",
-    "Configure the 2d scene's state and return its information.",
+    "Set the 2d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Scene2dConfigureRequest,
     Scene2dInfo
 );
@@ -2586,83 +2586,11 @@ runtime_op!(
     Node2d
 );
 runtime_op!(
-    scene2d_create_sprite,
-    "Scene2d",
-    "Scene2d.createSprite",
-    "/runtime/Scene2d.createSprite",
-    "Create a sprite object in the 2d scene.",
-    Sprite2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    scene2d_create_line,
-    "Scene2d",
-    "Scene2d.createLine",
-    "/runtime/Scene2d.createLine",
-    "Create a line object in the 2d scene.",
-    Line2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    scene2d_create_triangle,
-    "Scene2d",
-    "Scene2d.createTriangle",
-    "/runtime/Scene2d.createTriangle",
-    "Create a triangle object in the 2d scene.",
-    Triangle2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    scene2d_create_mesh,
-    "Scene2d",
-    "Scene2d.createMesh",
-    "/runtime/Scene2d.createMesh",
-    "Create a mesh object in the 2d scene.",
-    Mesh2dCreateRequest,
-    Object2d
-);
-runtime_op!(
     scene2d_get_node,
     "Scene2d",
     "Scene2d.getNode",
     "/runtime/Scene2d.getNode",
     "Find a node in the 2d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node2d
-);
-runtime_op!(
-    scene2d_get_sprite,
-    "Scene2d",
-    "Scene2d.getSprite",
-    "/runtime/Scene2d.getSprite",
-    "Find a sprite node in the 2d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node2d
-);
-runtime_op!(
-    scene2d_get_line,
-    "Scene2d",
-    "Scene2d.getLine",
-    "/runtime/Scene2d.getLine",
-    "Find a line node in the 2d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node2d
-);
-runtime_op!(
-    scene2d_get_triangle,
-    "Scene2d",
-    "Scene2d.getTriangle",
-    "/runtime/Scene2d.getTriangle",
-    "Find a triangle node in the 2d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node2d
-);
-runtime_op!(
-    scene2d_get_mesh,
-    "Scene2d",
-    "Scene2d.getMesh",
-    "/runtime/Scene2d.getMesh",
-    "Find a mesh node in the 2d scene by index or name.",
     RuntimeObjectLookupRequest,
     Node2d
 );
@@ -2779,7 +2707,7 @@ runtime_op!(
     "Scene3d",
     "Scene3d.configure",
     "/runtime/Scene3d.configure",
-    "Configure the 3d scene's state and return its information.",
+    "Set the 3d scene's static configuration (name, layer, export flags) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Scene3dConfigureRequest,
     Scene3dInfo
 );
@@ -2838,83 +2766,11 @@ runtime_op!(
     Node3d
 );
 runtime_op!(
-    scene3d_create_sprite,
-    "Scene3d",
-    "Scene3d.createSprite",
-    "/runtime/Scene3d.createSprite",
-    "Create a sprite object in the 3d scene.",
-    Sprite3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    scene3d_create_line,
-    "Scene3d",
-    "Scene3d.createLine",
-    "/runtime/Scene3d.createLine",
-    "Create a line object in the 3d scene.",
-    Line3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    scene3d_create_triangle,
-    "Scene3d",
-    "Scene3d.createTriangle",
-    "/runtime/Scene3d.createTriangle",
-    "Create a triangle object in the 3d scene.",
-    Triangle3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    scene3d_create_mesh,
-    "Scene3d",
-    "Scene3d.createMesh",
-    "/runtime/Scene3d.createMesh",
-    "Create a mesh object in the 3d scene.",
-    Mesh3dCreateRequest,
-    Object3d
-);
-runtime_op!(
     scene3d_get_node,
     "Scene3d",
     "Scene3d.getNode",
     "/runtime/Scene3d.getNode",
     "Find a node in the 3d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node3d
-);
-runtime_op!(
-    scene3d_get_sprite,
-    "Scene3d",
-    "Scene3d.getSprite",
-    "/runtime/Scene3d.getSprite",
-    "Find a sprite node in the 3d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node3d
-);
-runtime_op!(
-    scene3d_get_line,
-    "Scene3d",
-    "Scene3d.getLine",
-    "/runtime/Scene3d.getLine",
-    "Find a line node in the 3d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node3d
-);
-runtime_op!(
-    scene3d_get_triangle,
-    "Scene3d",
-    "Scene3d.getTriangle",
-    "/runtime/Scene3d.getTriangle",
-    "Find a triangle node in the 3d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node3d
-);
-runtime_op!(
-    scene3d_get_mesh,
-    "Scene3d",
-    "Scene3d.getMesh",
-    "/runtime/Scene3d.getMesh",
-    "Find a mesh node in the 3d scene by index or name.",
     RuntimeObjectLookupRequest,
     Node3d
 );
@@ -3045,87 +2901,6 @@ runtime_op!(
     Object3d
 );
 runtime_op!(
-    generator_create_sprite2d,
-    "Generator",
-    "Generator.createSprite2d",
-    "/runtime/Generator.createSprite2d",
-    "Create a 2D sprite object value.",
-    Sprite2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    generator_create_sprite3d,
-    "Generator",
-    "Generator.createSprite3d",
-    "/runtime/Generator.createSprite3d",
-    "Create a 3D sprite object value.",
-    Sprite3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    generator_create_line2d,
-    "Generator",
-    "Generator.createLine2d",
-    "/runtime/Generator.createLine2d",
-    "Create a 2D line object value.",
-    Line2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    generator_create_line3d,
-    "Generator",
-    "Generator.createLine3d",
-    "/runtime/Generator.createLine3d",
-    "Create a 3D line object value.",
-    Line3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    generator_create_line3d_ex,
-    "Generator",
-    "Generator.createLine3dEx",
-    "/runtime/Generator.createLine3dEx",
-    "Create an extended 3D line object value.",
-    Line3dExCreateRequest,
-    Object3d
-);
-runtime_op!(
-    generator_create_triangle2d,
-    "Generator",
-    "Generator.createTriangle2d",
-    "/runtime/Generator.createTriangle2d",
-    "Create a 2D triangle object value.",
-    Triangle2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    generator_create_triangle3d,
-    "Generator",
-    "Generator.createTriangle3d",
-    "/runtime/Generator.createTriangle3d",
-    "Create a 3D triangle object value.",
-    Triangle3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    generator_create_mesh2d,
-    "Generator",
-    "Generator.createMesh2d",
-    "/runtime/Generator.createMesh2d",
-    "Create a 2D mesh object value.",
-    Mesh2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    generator_create_mesh3d,
-    "Generator",
-    "Generator.createMesh3d",
-    "/runtime/Generator.createMesh3d",
-    "Create a 3D mesh object value.",
-    Mesh3dCreateRequest,
-    Object3d
-);
-runtime_op!(
     generator_get_object2d,
     "Generator",
     "Generator.getObject2d",
@@ -3135,83 +2910,11 @@ runtime_op!(
     Object2d
 );
 runtime_op!(
-    generator_get_sprite2d,
-    "Generator",
-    "Generator.getSprite2d",
-    "/runtime/Generator.getSprite2d",
-    "Find a sprite object in the generator's 2d scene by index or name.",
-    GeneratorObjectRequest,
-    Object2d
-);
-runtime_op!(
-    generator_get_line2d,
-    "Generator",
-    "Generator.getLine2d",
-    "/runtime/Generator.getLine2d",
-    "Find a line object in the generator's 2d scene by index or name.",
-    GeneratorObjectRequest,
-    Object2d
-);
-runtime_op!(
-    generator_get_triangle2d,
-    "Generator",
-    "Generator.getTriangle2d",
-    "/runtime/Generator.getTriangle2d",
-    "Find a triangle object in the generator's 2d scene by index or name.",
-    GeneratorObjectRequest,
-    Object2d
-);
-runtime_op!(
-    generator_get_mesh2d,
-    "Generator",
-    "Generator.getMesh2d",
-    "/runtime/Generator.getMesh2d",
-    "Find a mesh object in the generator's 2d scene by index or name.",
-    GeneratorObjectRequest,
-    Object2d
-);
-runtime_op!(
     generator_get_object3d,
     "Generator",
     "Generator.getObject3d",
     "/runtime/Generator.getObject3d",
     "Find a object object in the generator's 3d scene by index or name.",
-    GeneratorObjectRequest,
-    Object3d
-);
-runtime_op!(
-    generator_get_sprite3d,
-    "Generator",
-    "Generator.getSprite3d",
-    "/runtime/Generator.getSprite3d",
-    "Find a sprite object in the generator's 3d scene by index or name.",
-    GeneratorObjectRequest,
-    Object3d
-);
-runtime_op!(
-    generator_get_line3d,
-    "Generator",
-    "Generator.getLine3d",
-    "/runtime/Generator.getLine3d",
-    "Find a line object in the generator's 3d scene by index or name.",
-    GeneratorObjectRequest,
-    Object3d
-);
-runtime_op!(
-    generator_get_triangle3d,
-    "Generator",
-    "Generator.getTriangle3d",
-    "/runtime/Generator.getTriangle3d",
-    "Find a triangle object in the generator's 3d scene by index or name.",
-    GeneratorObjectRequest,
-    Object3d
-);
-runtime_op!(
-    generator_get_mesh3d,
-    "Generator",
-    "Generator.getMesh3d",
-    "/runtime/Generator.getMesh3d",
-    "Find a mesh object in the generator's 3d scene by index or name.",
     GeneratorObjectRequest,
     Object3d
 );
@@ -3266,7 +2969,7 @@ runtime_op!(
     "Animation2d",
     "Animation2d.configure",
     "/runtime/Animation2d.configure",
-    "Configure the 2d animation sprite's state and return its information.",
+    "Set the 2d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Animation2dConfigureRequest,
     Animation2dInfo
 );
@@ -3347,7 +3050,7 @@ runtime_op!(
     "Animation3d",
     "Animation3d.configure",
     "/runtime/Animation3d.configure",
-    "Configure the 3d animation sprite's state and return its information.",
+    "Set the 3d animation sprite's static configuration (name, layer, export flags, texture) and return its information. Animated state (position, scale, rotation, opacity, color, flips, additive) is not configurable here: use the command operations.",
     Animation3dConfigureRequest,
     Animation3dInfo
 );
@@ -3476,78 +3179,6 @@ runtime_op!(
     "Select the 3d camera LOD level for a distance.",
     Camera3dDistanceRequest,
     crate::world::LodSampleResult
-);
-runtime_op!(
-    generator_create_animation2d,
-    "Generator",
-    "Generator.createAnimation2d",
-    "/runtime/Generator.createAnimation2d",
-    "Create a 2D animation object value.",
-    Sprite2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    generator_create_animation3d,
-    "Generator",
-    "Generator.createAnimation3d",
-    "/runtime/Generator.createAnimation3d",
-    "Create a 3D animation object value.",
-    Sprite3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    generator_get_animation2d,
-    "Generator",
-    "Generator.getAnimation2d",
-    "/runtime/Generator.getAnimation2d",
-    "Find an animation object in the generator's 2d scene by index or name.",
-    GeneratorObjectRequest,
-    Object2d
-);
-runtime_op!(
-    generator_get_animation3d,
-    "Generator",
-    "Generator.getAnimation3d",
-    "/runtime/Generator.getAnimation3d",
-    "Find an animation object in the generator's 3d scene by index or name.",
-    GeneratorObjectRequest,
-    Object3d
-);
-runtime_op!(
-    scene2d_create_animation,
-    "Scene2d",
-    "Scene2d.createAnimation",
-    "/runtime/Scene2d.createAnimation",
-    "Create an animation object in the 2d scene.",
-    Sprite2dCreateRequest,
-    Object2d
-);
-runtime_op!(
-    scene2d_get_animation,
-    "Scene2d",
-    "Scene2d.getAnimation",
-    "/runtime/Scene2d.getAnimation",
-    "Find an animation node in the 2d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node2d
-);
-runtime_op!(
-    scene3d_create_animation,
-    "Scene3d",
-    "Scene3d.createAnimation",
-    "/runtime/Scene3d.createAnimation",
-    "Create an animation object in the 3d scene.",
-    Sprite3dCreateRequest,
-    Object3d
-);
-runtime_op!(
-    scene3d_get_animation,
-    "Scene3d",
-    "Scene3d.getAnimation",
-    "/runtime/Scene3d.getAnimation",
-    "Find an animation node in the 3d scene by index or name.",
-    RuntimeObjectLookupRequest,
-    Node3d
 );
 runtime_op!(
     node2d_move,
@@ -3680,8 +3311,8 @@ runtime_op!(
     "Node2d",
     "Node2d.additive",
     "/runtime/Node2d.additive",
-    "Append an additive-blend parameter command to the 2d node.",
-    Node2dParameterCommandRequest,
+    "Toggle additive blending on to the 2d node.",
+    Node2dToggleCommandRequest,
     OkResult
 );
 runtime_op!(
@@ -3689,8 +3320,8 @@ runtime_op!(
     "Node2d",
     "Node2d.flipH",
     "/runtime/Node2d.flipH",
-    "Append a horizontal-flip parameter command to the 2d node.",
-    Node2dParameterCommandRequest,
+    "Toggle horizontal flipping on to the 2d node.",
+    Node2dToggleCommandRequest,
     OkResult
 );
 runtime_op!(
@@ -3698,8 +3329,8 @@ runtime_op!(
     "Node2d",
     "Node2d.flipV",
     "/runtime/Node2d.flipV",
-    "Append a vertical-flip parameter command to the 2d node.",
-    Node2dParameterCommandRequest,
+    "Toggle vertical flipping on to the 2d node.",
+    Node2dToggleCommandRequest,
     OkResult
 );
 runtime_op!(
@@ -3869,8 +3500,8 @@ runtime_op!(
     "Node3d",
     "Node3d.additive",
     "/runtime/Node3d.additive",
-    "Append an additive-blend parameter command to the 3d node.",
-    Node3dParameterCommandRequest,
+    "Toggle additive blending on to the 3d node.",
+    Node3dToggleCommandRequest,
     OkResult
 );
 runtime_op!(
@@ -3878,8 +3509,8 @@ runtime_op!(
     "Node3d",
     "Node3d.flipH",
     "/runtime/Node3d.flipH",
-    "Append a horizontal-flip parameter command to the 3d node.",
-    Node3dParameterCommandRequest,
+    "Toggle horizontal flipping on to the 3d node.",
+    Node3dToggleCommandRequest,
     OkResult
 );
 runtime_op!(
@@ -3887,7 +3518,309 @@ runtime_op!(
     "Node3d",
     "Node3d.flipV",
     "/runtime/Node3d.flipV",
-    "Append a vertical-flip parameter command to the 3d node.",
-    Node3dParameterCommandRequest,
+    "Toggle vertical flipping on to the 3d node.",
+    Node3dToggleCommandRequest,
     OkResult
+);
+
+// -- axis-specific layers and storyboard object generators ------------------
+
+use crate::layers::*;
+
+runtime_op!(
+    layer2d_create_sprite,
+    "Layer2d",
+    "Layer2d.createSprite",
+    "/runtime/Layer2d.createSprite",
+    "Create a 2D sprite on the layer; the layer is assigned from this layer.",
+    Layer2dSpriteCreateRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_create_animation,
+    "Layer2d",
+    "Layer2d.createAnimation",
+    "/runtime/Layer2d.createAnimation",
+    "Create a 2D animation on the layer; the layer is assigned from this layer.",
+    Layer2dSpriteCreateRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_create_line,
+    "Layer2d",
+    "Layer2d.createLine",
+    "/runtime/Layer2d.createLine",
+    "Create a 2D line on the layer; the layer is assigned from this layer.",
+    Layer2dLineCreateRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_create_triangle,
+    "Layer2d",
+    "Layer2d.createTriangle",
+    "/runtime/Layer2d.createTriangle",
+    "Create a 2D triangle on the layer; the layer is assigned from this layer.",
+    Layer2dTriangleCreateRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_create_mesh,
+    "Layer2d",
+    "Layer2d.createMesh",
+    "/runtime/Layer2d.createMesh",
+    "Create a 2D mesh on the layer; the layer is assigned from this layer.",
+    Layer2dMeshCreateRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_get_sprite,
+    "Layer2d",
+    "Layer2d.getSprite",
+    "/runtime/Layer2d.getSprite",
+    "Look up a 2D sprite created on the layer by index or name.",
+    Layer2dObjectRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_get_animation,
+    "Layer2d",
+    "Layer2d.getAnimation",
+    "/runtime/Layer2d.getAnimation",
+    "Look up a 2D animation created on the layer by index or name.",
+    Layer2dObjectRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_get_line,
+    "Layer2d",
+    "Layer2d.getLine",
+    "/runtime/Layer2d.getLine",
+    "Look up a 2D line created on the layer by index or name.",
+    Layer2dObjectRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_get_triangle,
+    "Layer2d",
+    "Layer2d.getTriangle",
+    "/runtime/Layer2d.getTriangle",
+    "Look up a 2D triangle created on the layer by index or name.",
+    Layer2dObjectRequest,
+    Object2d
+);
+runtime_op!(
+    layer2d_get_mesh,
+    "Layer2d",
+    "Layer2d.getMesh",
+    "/runtime/Layer2d.getMesh",
+    "Look up a 2D mesh created on the layer by index or name.",
+    Layer2dObjectRequest,
+    Object2d
+);
+runtime_op!(
+    layer3d_create_sprite,
+    "Layer3d",
+    "Layer3d.createSprite",
+    "/runtime/Layer3d.createSprite",
+    "Create a 3D sprite on the layer; the layer is assigned from this layer.",
+    Layer3dSpriteCreateRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_create_animation,
+    "Layer3d",
+    "Layer3d.createAnimation",
+    "/runtime/Layer3d.createAnimation",
+    "Create a 3D animation on the layer; the layer is assigned from this layer.",
+    Layer3dSpriteCreateRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_create_line,
+    "Layer3d",
+    "Layer3d.createLine",
+    "/runtime/Layer3d.createLine",
+    "Create a 3D line on the layer; the layer is assigned from this layer.",
+    Layer3dLineCreateRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_create_line_ex,
+    "Layer3d",
+    "Layer3d.createLineEx",
+    "/runtime/Layer3d.createLineEx",
+    "Create an extended 3D line with edge and cap sprites on the layer; the layer is assigned from this layer.",
+    Layer3dLineExCreateRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_create_triangle,
+    "Layer3d",
+    "Layer3d.createTriangle",
+    "/runtime/Layer3d.createTriangle",
+    "Create a 3D triangle on the layer; the layer is assigned from this layer.",
+    Layer3dTriangleCreateRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_create_mesh,
+    "Layer3d",
+    "Layer3d.createMesh",
+    "/runtime/Layer3d.createMesh",
+    "Create a 3D mesh on the layer; the layer is assigned from this layer.",
+    Layer3dMeshCreateRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_get_sprite,
+    "Layer3d",
+    "Layer3d.getSprite",
+    "/runtime/Layer3d.getSprite",
+    "Look up a 3D sprite created on the layer by index or name.",
+    Layer3dObjectRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_get_animation,
+    "Layer3d",
+    "Layer3d.getAnimation",
+    "/runtime/Layer3d.getAnimation",
+    "Look up a 3D animation created on the layer by index or name.",
+    Layer3dObjectRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_get_line,
+    "Layer3d",
+    "Layer3d.getLine",
+    "/runtime/Layer3d.getLine",
+    "Look up a 3D line created on the layer by index or name.",
+    Layer3dObjectRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_get_triangle,
+    "Layer3d",
+    "Layer3d.getTriangle",
+    "/runtime/Layer3d.getTriangle",
+    "Look up a 3D triangle created on the layer by index or name.",
+    Layer3dObjectRequest,
+    Object3d
+);
+runtime_op!(
+    layer3d_get_mesh,
+    "Layer3d",
+    "Layer3d.getMesh",
+    "/runtime/Layer3d.getMesh",
+    "Look up a 3D mesh created on the layer by index or name.",
+    Layer3dObjectRequest,
+    Object3d
+);
+runtime_op!(
+    storyboard_object_generator_get_layer2d,
+    "StoryboardObjectGenerator",
+    "StoryboardObjectGenerator.getLayer2d",
+    "/runtime/StoryboardObjectGenerator.getLayer2d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 2D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer2d
+);
+runtime_op!(
+    storyboard_object_generator_get_layer3d,
+    "StoryboardObjectGenerator",
+    "StoryboardObjectGenerator.getLayer3d",
+    "/runtime/StoryboardObjectGenerator.getLayer3d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 3D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer3d
+);
+runtime_op!(
+    storyboard_object_scene2d_get_layer2d,
+    "StoryboardObjectScene2d",
+    "StoryboardObjectScene2d.getLayer2d",
+    "/runtime/StoryboardObjectScene2d.getLayer2d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 2D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer2d
+);
+runtime_op!(
+    storyboard_object_scene2d_get_layer3d,
+    "StoryboardObjectScene2d",
+    "StoryboardObjectScene2d.getLayer3d",
+    "/runtime/StoryboardObjectScene2d.getLayer3d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 3D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer3d
+);
+runtime_op!(
+    storyboard_object_scene3d_get_layer2d,
+    "StoryboardObjectScene3d",
+    "StoryboardObjectScene3d.getLayer2d",
+    "/runtime/StoryboardObjectScene3d.getLayer2d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 2D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer2d
+);
+runtime_op!(
+    storyboard_object_scene3d_get_layer3d,
+    "StoryboardObjectScene3d",
+    "StoryboardObjectScene3d.getLayer3d",
+    "/runtime/StoryboardObjectScene3d.getLayer3d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 3D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer3d
+);
+runtime_op!(
+    generator_get_layer2d,
+    "Generator",
+    "Generator.getLayer2d",
+    "/runtime/Generator.getLayer2d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 2D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer2d
+);
+runtime_op!(
+    generator_get_layer3d,
+    "Generator",
+    "Generator.getLayer3d",
+    "/runtime/Generator.getLayer3d",
+    "Resolve or create a storyboard layer by name or index and bind it to the 3D object model.",
+    crate::request::LayerHandleRequest,
+    crate::layers::Layer3d
+);
+runtime_op!(
+    world2d_create,
+    "World2d",
+    "World2d.create",
+    "/runtime/World2d.create",
+    "Create a world value with an initial empty 2D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.",
+    crate::world::WorldCreateRequest,
+    crate::world::World
+);
+runtime_op!(
+    generator_create_world2d,
+    "Generator",
+    "Generator.createWorld2d",
+    "/runtime/Generator.createWorld2d",
+    "Create the runtime's single world (fails when a world already exists) with an initial empty 2D scene.",
+    crate::world::WorldCreateRequest,
+    crate::world::World
+);
+runtime_op!(
+    world3d_create,
+    "World3d",
+    "World3d.create",
+    "/runtime/World3d.create",
+    "Create a world value with an initial empty 3D scene, its default 20x scene-space configuration (configurable 10x-50x) and a node transform for elements in the world.",
+    crate::world::WorldCreateRequest,
+    crate::world::World
+);
+runtime_op!(
+    generator_create_world3d,
+    "Generator",
+    "Generator.createWorld3d",
+    "/runtime/Generator.createWorld3d",
+    "Create the runtime's single world (fails when a world already exists) with an initial empty 3D scene.",
+    crate::world::WorldCreateRequest,
+    crate::world::World
 );

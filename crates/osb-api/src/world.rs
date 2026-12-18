@@ -334,9 +334,6 @@ pub struct WorldCreateRequest {
     /// The world space configuration.
     #[serde(default)]
     pub space: Option<WorldSpace>,
-    /// Optionally create an initial empty scene of this dimension in the world.
-    #[serde(default)]
-    pub kind: Option<DimensionKind>,
     /// World-root position keyframes applied to elements in the world.
     #[serde(default)]
     pub position: Vec<Keyframe3>,

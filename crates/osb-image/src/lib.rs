@@ -54,6 +54,21 @@ pub fn process(path: &str, output: &str, options: &ImageOptions) -> Result<Image
     Ok(info(&image, output))
 }
 
+/// Applies `options` to an in-memory image (the same pipeline as [`process`]).
+pub fn apply_options(image: DynamicImage, options: &ImageOptions) -> DynamicImage {
+    apply(image, options)
+}
+
+/// Writes an in-memory image to `output`, creating its folder (the extension selects the format).
+pub fn write_image(image: &DynamicImage, output: &str) -> Result<(), String> {
+    if let Some(parent) = std::path::Path::new(output).parent() {
+        if !parent.as_os_str().is_empty() {
+            osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
+        }
+    }
+    save_image(image, output)
+}
+
 fn apply(mut image: DynamicImage, options: &ImageOptions) -> DynamicImage {
     image = resize(image, options.resize_width, options.resize_height);
     if let Some(crop) = options.crop {

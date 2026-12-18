@@ -53,6 +53,10 @@ pub struct OsbTKRuntime {
     /// Values created through the generator's scene factories for lookup.
     generator_nodes2d: Vec<osb_api::Node2d>,
     generator_nodes3d: Vec<osb_api::Node3d>,
+    /// The storyboard layer handle each 2D layer object was created on.
+    layer_nodes2d: Vec<(usize, osb_api::Node2d)>,
+    /// The storyboard layer handle each 3D layer object was created on.
+    layer_nodes3d: Vec<(usize, osb_api::Node3d)>,
     generator_cameras: Vec<SceneCameraValue>,
 }
 
@@ -67,6 +71,8 @@ impl OsbTKRuntime {
             active_timeline: None,
             generator_nodes2d: Vec::new(),
             generator_nodes3d: Vec::new(),
+            layer_nodes2d: Vec::new(),
+            layer_nodes3d: Vec::new(),
             generator_cameras: Vec::new(),
         }
     }
@@ -155,7 +161,46 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
-        "Generator.createWorld" => generator_create_world(runtime, &value),
+        "Generator.createWorld" => generator_create_world(runtime, &value, None),
+        "Generator.createWorld2d" => generator_create_world(
+            runtime,
+            &value,
+            Some(osb_api::scene_ops::DimensionKind::TwoD),
+        ),
+        "Generator.createWorld3d" => generator_create_world(
+            runtime,
+            &value,
+            Some(osb_api::scene_ops::DimensionKind::ThreeD),
+        ),
+        "Generator.getLayer2d"
+        | "StoryboardObjectGenerator.getLayer2d"
+        | "StoryboardObjectScene2d.getLayer2d"
+        | "StoryboardObjectScene3d.getLayer2d" => get_axis_layer(runtime, &value, 2),
+        "Generator.getLayer3d"
+        | "StoryboardObjectGenerator.getLayer3d"
+        | "StoryboardObjectScene2d.getLayer3d"
+        | "StoryboardObjectScene3d.getLayer3d" => get_axis_layer(runtime, &value, 3),
+        "Layer2d.createSprite"
+        | "Layer2d.createAnimation"
+        | "Layer2d.createLine"
+        | "Layer2d.createTriangle"
+        | "Layer2d.createMesh"
+        | "Layer3d.createSprite"
+        | "Layer3d.createAnimation"
+        | "Layer3d.createLine"
+        | "Layer3d.createLineEx"
+        | "Layer3d.createTriangle"
+        | "Layer3d.createMesh" => layer_create_object(runtime, &value),
+        "Layer2d.getSprite"
+        | "Layer2d.getAnimation"
+        | "Layer2d.getLine"
+        | "Layer2d.getTriangle"
+        | "Layer2d.getMesh" => layer2d_get_object(runtime, &value),
+        "Layer3d.getSprite"
+        | "Layer3d.getAnimation"
+        | "Layer3d.getLine"
+        | "Layer3d.getTriangle"
+        | "Layer3d.getMesh" => layer3d_get_object(runtime, &value),
         "Generator.world" => generator_world(runtime),
         "Generator.scenes" => generator_scenes(runtime),
         "Generator.createScene2d" => generator_create_scene2d(runtime, &value),
@@ -176,22 +221,8 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.getNode" => generator_get_node(runtime, &value),
         "Generator.getNode2d" => generator_get_node2d(runtime, &value),
         "Generator.getNode3d" => generator_get_node3d(runtime, &value),
-        "Generator.getObject2d"
-        | "Generator.getSprite2d"
-        | "Generator.getLine2d"
-        | "Generator.getTriangle2d"
-        | "Generator.getMesh2d"
-        | "Generator.getAnimation2d" => {
-            generator_get_leaf2d(runtime, &value, &other_op_name(&value))
-        }
-        "Generator.getObject3d"
-        | "Generator.getSprite3d"
-        | "Generator.getLine3d"
-        | "Generator.getTriangle3d"
-        | "Generator.getMesh3d"
-        | "Generator.getAnimation3d" => {
-            generator_get_leaf3d(runtime, &value, &other_op_name(&value))
-        }
+        "Generator.getObject2d" => generator_get_leaf2d(runtime, &value, &other_op_name(&value)),
+        "Generator.getObject3d" => generator_get_leaf3d(runtime, &value, &other_op_name(&value)),
         "Generator.getScene" => generator_get_scene(runtime, &value),
         "Generator.getCamera" => generator_get_camera(runtime, &value),
         "Generator.getCamera2d" => generator_get_camera2d(runtime, &value),
@@ -199,21 +230,10 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.generateScene" => crate::scene_ops::generator_generate_scene(&value),
         "Generator.createNode2d" => generator_create_node2d(runtime, &value),
         "Generator.createNode3d" => generator_create_node3d(runtime, &value),
-        "Generator.createObject2d"
-        | "Generator.createSprite2d"
-        | "Generator.createLine2d"
-        | "Generator.createTriangle2d"
-        | "Generator.createMesh2d"
-        | "Generator.createAnimation2d" => {
+        "Generator.createObject2d" => {
             generator_create_value(runtime, &other_op_name(&value), &value)
         }
-        "Generator.createObject3d"
-        | "Generator.createSprite3d"
-        | "Generator.createLine3d"
-        | "Generator.createLine3dEx"
-        | "Generator.createTriangle3d"
-        | "Generator.createMesh3d"
-        | "Generator.createAnimation3d" => {
+        "Generator.createObject3d" => {
             generator_create_value(runtime, &other_op_name(&value), &value)
         }
         "Generator.createBeatmap" | "Generator.createControlPoint" => {
@@ -263,6 +283,9 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.controlPointAt" => control_point_at(runtime, &value),
         "Layer.createSprite" => create_sprite(runtime, &value),
         "Layer.sprites" => layer_sprites(runtime, &value),
+        "Layer.getSprite" | "Group.getSprite" => layer_get_sprite(runtime, &value, false),
+        "Layer.getAnimation" | "Group.getAnimation" => layer_get_sprite(runtime, &value, true),
+        "Layer.getSample" | "Group.getSample" => layer_get_sample(runtime, &value),
         "Layer.samples" => layer_samples(runtime, &value),
         "Layer.createAnimation" => create_animation(runtime, &value),
         "Sprite.command" => command(runtime, &value),
@@ -271,6 +294,8 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.startTriggerGroup" => start_trigger_group(runtime, &value),
         "Layer.createSample" => create_sample(runtime, &value),
         "Layer.createGroup" => create_group(runtime, &value),
+        "Layer.createText" | "Group.createText" => create_text(runtime, &value),
+        "Sprite.switchTexture" => switch_texture(runtime, &value),
         "Layer.reverseDepth" => group_reverse_depth(runtime, &value),
         "Layer.addIndex" => group_add_index(runtime, &value),
         "Layer.indexes" => group_indexes(runtime, &value),
@@ -364,7 +389,11 @@ fn error_response(message: impl Into<String>) -> String {
     error_json(&message.into())
 }
 
-fn generator_create_world(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn generator_create_world(
+    runtime: &mut OsbTKRuntime,
+    value: &Value,
+    kind: Option<osb_api::scene_ops::DimensionKind>,
+) -> String {
     if runtime.world.is_some() {
         return error_response("only one world may be created per generator runtime");
     }
@@ -372,7 +401,7 @@ fn generator_create_world(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    let mut world = crate::world_ops::runtime_world_create(request);
+    let mut world = crate::world_ops::runtime_world_create(request, kind);
     world.scenes.splice(0..0, runtime.pending_scenes.drain(..));
     runtime.world = Some(world.clone());
     runtime.active_timeline = None;
@@ -874,10 +903,16 @@ fn parameter_type(value: &Value) -> ParameterType {
 }
 
 fn import_osb(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let Some(text) = value.get("text").and_then(Value::as_str) else {
-        return error_json("Generator.importOsb requires `text`");
+    let Some(path) = value.get("path").and_then(Value::as_str) else {
+        return error_json("Generator.importOsb requires `path`");
     };
-    osb_runtime::storyboarding::import_osb(&mut runtime.storyboard, text);
+    // Shares the `IO.importOsb` file importer, then replays the parsed layers
+    // into the live storyboard.
+    let imported = match osb_runtime::storyboarding::import_osb_file(path) {
+        Ok(storyboard) => storyboard,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    runtime.storyboard.merge_from(imported);
     to_json(&ImportOsbResult {
         sprite_count: runtime.storyboard.sprite_count(),
     })
@@ -1328,6 +1363,175 @@ fn generator_create_value(runtime: &mut OsbTKRuntime, op: &str, value: &Value) -
     response
 }
 
+/// Resolve the storyboard layer a `Layer2d`/`Layer3d` value is bound to.
+fn bound_layer(runtime: &OsbTKRuntime, value: &Value) -> Result<(usize, OsbLayer), String> {
+    let handle = value
+        .get("layer")
+        .and_then(|layer| layer.get("layer"))
+        .and_then(Value::as_u64)
+        .ok_or_else(|| "layer object operations require a bound `layer` value".to_string())?
+        as usize;
+    runtime
+        .storyboard
+        .layer_handles()
+        .into_iter()
+        .find(|(candidate, _)| candidate.0 == handle)
+        .map(|(_, layer)| (handle, layer.osb_layer()))
+        .ok_or_else(|| format!("unknown storyboard layer handle {handle}"))
+}
+
+/// `getLayer2d` / `getLayer3d`: resolve or create a layer and bind it to an axis model.
+fn get_axis_layer(runtime: &mut OsbTKRuntime, value: &Value, dimension: u8) -> String {
+    let request: osb_api::LayerHandleRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let handle = match lookup_layer(runtime, &request) {
+        Ok(handle) => handle,
+        Err(error) => return error_response(format!("getLayer{dimension}d: {error}")),
+    };
+    let Some((name, osb_layer)) = runtime
+        .storyboard
+        .layer_handles()
+        .into_iter()
+        .find(|(candidate, _)| candidate.0 == handle)
+        .map(|(_, layer)| (layer.identifier().to_string(), layer.osb_layer()))
+    else {
+        return error_response(format!(
+            "getLayer{dimension}d: unknown layer handle {handle}"
+        ));
+    };
+    if dimension == 2 {
+        to_json(&osb_api::Layer2d {
+            layer: handle,
+            name,
+            osb_layer,
+        })
+    } else {
+        to_json(&osb_api::Layer3d {
+            layer: handle,
+            name,
+            osb_layer,
+        })
+    }
+}
+
+/// `Layer2d.create*` / `Layer3d.create*`: create an object value whose osu!
+/// layer is assigned from the bound layer, and register it on that layer.
+fn layer_create_object(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let op = other_op_name(value);
+    let (handle, osb_layer) = match bound_layer(runtime, value) {
+        Ok(bound) => bound,
+        Err(error) => return error_response(format!("{op}: {error}")),
+    };
+    let response = crate::scene_ops::layer_object_value(&op, value, osb_layer);
+    if response.contains("\"error\"") {
+        return response;
+    }
+    if op.starts_with("Layer2d.") {
+        match serde_json::from_str::<osb_api::Node2d>(&response) {
+            Ok(mut node) => {
+                node.reindex(runtime.generator_nodes2d.len());
+                runtime.generator_nodes2d.push(node.clone());
+                runtime.layer_nodes2d.push((handle, node.clone()));
+                to_json(&node)
+            }
+            Err(error) => error_response(format!("{op}: {error}")),
+        }
+    } else {
+        match serde_json::from_str::<osb_api::Node3d>(&response) {
+            Ok(mut node) => {
+                node.reindex(runtime.generator_nodes3d.len());
+                runtime.generator_nodes3d.push(node.clone());
+                runtime.layer_nodes3d.push((handle, node.clone()));
+                to_json(&node)
+            }
+            Err(error) => error_response(format!("{op}: {error}")),
+        }
+    }
+}
+
+fn layer_lookup<'a, T>(
+    nodes: impl Iterator<Item = &'a T>,
+    value: &Value,
+    name_of: impl Fn(&T) -> Option<&str>,
+) -> Option<&'a T> {
+    let index = value.get("index").and_then(Value::as_u64);
+    let name = value.get("name").and_then(Value::as_str);
+    let mut nodes = nodes;
+    if let Some(index) = index {
+        nodes.nth(index as usize)
+    } else if let Some(name) = name {
+        nodes.find(|node| name_of(node) == Some(name))
+    } else {
+        None
+    }
+}
+
+/// `Layer2d.get*`: look up a 2D object created on the bound layer.
+fn layer2d_get_object(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let op = other_op_name(value);
+    let (handle, _) = match bound_layer(runtime, value) {
+        Ok(bound) => bound,
+        Err(error) => return error_response(format!("{op}: {error}")),
+    };
+    let wanted = op.rsplit('.').next().unwrap_or("");
+    let nodes = runtime
+        .layer_nodes2d
+        .iter()
+        .filter(|(layer, _)| *layer == handle)
+        .map(|(_, node)| node)
+        .filter(|node| match wanted {
+            "getAnimation" => node
+                .sprite
+                .as_ref()
+                .and_then(|sprite| sprite.frames)
+                .is_some(),
+            "getSprite" => node.sprite.is_some(),
+            "getLine" => node.line.is_some(),
+            "getTriangle" => node.triangle.is_some(),
+            "getMesh" => node.mesh.is_some(),
+            _ => true,
+        });
+    match layer_lookup(nodes, value, |node| node.name.as_deref()) {
+        Some(node) => to_json(node),
+        None => error_response(format!("{op}: no matching 2D object on this layer")),
+    }
+}
+
+/// `Layer3d.get*`: look up a 3D object created on the bound layer.
+fn layer3d_get_object(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let op = other_op_name(value);
+    let (handle, _) = match bound_layer(runtime, value) {
+        Ok(bound) => bound,
+        Err(error) => return error_response(format!("{op}: {error}")),
+    };
+    let wanted = op.rsplit('.').next().unwrap_or("");
+    let kind = |node: &osb_api::Node3d| {
+        node.kind
+            .as_ref()
+            .map(|kind| format!("{kind:?}").to_lowercase())
+            .unwrap_or_default()
+    };
+    let nodes = runtime
+        .layer_nodes3d
+        .iter()
+        .filter(|(layer, _)| *layer == handle)
+        .map(|(_, node)| node)
+        .filter(|node| match wanted {
+            "getAnimation" => !node.frames.is_empty(),
+            "getSprite" => kind(node).contains("sprite"),
+            "getLine" => kind(node).contains("line"),
+            "getTriangle" => kind(node).contains("triangle"),
+            "getMesh" => kind(node).contains("mesh"),
+            _ => true,
+        });
+    match layer_lookup(nodes, value, |node| node.name.as_deref()) {
+        Some(node) => to_json(node),
+        None => error_response(format!("{op}: no matching 3D object on this layer")),
+    }
+}
+
 fn generator_get_leaf2d(runtime: &OsbTKRuntime, value: &Value, op: &str) -> String {
     let request = match object_request(value) {
         Ok(request) => request,
@@ -1683,6 +1887,12 @@ fn apply_sprite_command(sprite: &mut OsbSprite, value: &Value) -> Result<(), Str
             }
         }
     }
+    // An instant command (`startTime` + start value only) ends where it starts.
+    if owned.get("end").is_none_or(Value::is_null) {
+        if let Some(start_value) = owned.get("start").cloned() {
+            owned["end"] = start_value;
+        }
+    }
     let value = &owned;
     let start = scalar(value, "startTime");
     let end = value
@@ -1891,6 +2101,50 @@ fn layer_sprites(runtime: &OsbTKRuntime, value: &Value) -> String {
     to_json(&SpritesResult { sprites })
 }
 
+/// `Layer.getSprite` / `Layer.getAnimation`: the `index`-th sprite (or
+/// animation) on a layer or group.
+fn layer_get_sprite(runtime: &OsbTKRuntime, value: &Value, animation: bool) -> String {
+    let op = other_op_name(value);
+    let Some(handle) = layer_of(value) else {
+        return error_json(&format!("{op} requires `layer`"));
+    };
+    let index = value.get("index").and_then(Value::as_u64).unwrap_or(0) as usize;
+    let found = runtime
+        .storyboard
+        .group(handle)
+        .sprites()
+        .iter()
+        .enumerate()
+        .filter(|(_, sprite)| sprite.animation.is_some() == animation)
+        .nth(index)
+        .map(|(sprite, _)| sprite);
+    match found {
+        Some(sprite) => to_json(&Handle {
+            layer: handle.0,
+            sprite,
+        }),
+        None => error_json(&format!(
+            "{op}: no {} at index {index}",
+            if animation { "animation" } else { "sprite" }
+        )),
+    }
+}
+
+/// `Layer.getSample`: the `index`-th sample on a layer or group.
+fn layer_get_sample(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("getSample requires `layer`");
+    };
+    let index = value.get("index").and_then(Value::as_u64).unwrap_or(0) as usize;
+    if index >= runtime.storyboard.group(handle).samples().len() {
+        return error_json(&format!("getSample: no sample at index {index}"));
+    }
+    to_json(&SampleHandle {
+        layer: handle.0,
+        sample: index,
+    })
+}
+
 fn layer_samples(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.samples requires `layer`");
@@ -1904,10 +2158,12 @@ fn layer_samples(runtime: &OsbTKRuntime, value: &Value) -> String {
         .map(|(index, sample)| SampleInfo {
             layer: handle.0,
             sample: index,
-            path: sample.path.clone(),
-            time: sample.time,
-            volume: sample.volume,
-            exclude: sample.exclude,
+            base: osb_api::StoryboardSample {
+                path: sample.path.clone(),
+                time: sample.time,
+                volume: sample.volume,
+                exclude: sample.exclude,
+            },
         })
         .collect();
     to_json(&SamplesResult { samples })
@@ -1930,10 +2186,12 @@ fn sample_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     to_json(&SampleInfo {
         layer: handle.layer,
         sample: handle.sample,
-        path: sample.path.clone(),
-        time: sample.time,
-        volume: sample.volume,
-        exclude: sample.exclude,
+        base: osb_api::StoryboardSample {
+            path: sample.path.clone(),
+            time: sample.time,
+            volume: sample.volume,
+            exclude: sample.exclude,
+        },
     })
 }
 
@@ -2030,6 +2288,94 @@ fn create_group(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     };
     let handle = runtime.storyboard.create_group(parent);
     to_json(&LayerHandle { layer: handle.0 })
+}
+
+/// `Layer.createText` / `Group.createText`: render the text's units into the
+/// mapset and place one centred sprite per unit inside a new group.
+fn create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::LayerTextCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let directory = request.directory.trim_matches(['/', '\\']).replace('\\', "/");
+    let mapset = runtime.context.mapset_path();
+    let absolute = if mapset.is_empty() {
+        std::path::PathBuf::from(&directory)
+    } else {
+        std::path::Path::new(&mapset).join(&directory)
+    };
+    let units = osb_api::TextUnitsRequest {
+        text: request.text.clone(),
+        directory: absolute.to_string_lossy().to_string(),
+        unit: request.unit,
+        style: request.style.clone(),
+        prefix: "text-".to_string(),
+        cache: true,
+        cleanup: false,
+    };
+    let rendered = match osb_image_gen::text::render_units(&units) {
+        Ok(rendered) => rendered,
+        Err(error) => return error_response(format!("createText: {error}")),
+    };
+    let metrics = rendered.metrics;
+    let (width, height) = (metrics.width, metrics.height);
+    let (ax, ay) = match request.anchor {
+        OsbOrigin::TopLeft => (0.0, 0.0),
+        OsbOrigin::TopCentre => (width / 2.0, 0.0),
+        OsbOrigin::TopRight => (width, 0.0),
+        OsbOrigin::CentreLeft => (0.0, height / 2.0),
+        OsbOrigin::Centre => (width / 2.0, height / 2.0),
+        OsbOrigin::CentreRight => (width, height / 2.0),
+        OsbOrigin::BottomLeft => (0.0, height),
+        OsbOrigin::BottomCentre => (width / 2.0, height),
+        OsbOrigin::BottomRight => (width, height),
+    };
+    let group = runtime.storyboard.create_group(RuntimeLayerHandle(request.layer));
+    if let Some(transform) = runtime.storyboard.group_mut(group).transform_mut() {
+        transform.initial_position = Vec2::new(request.position.x, request.position.y);
+    }
+    let mut sprites = Vec::new();
+    for mut unit in rendered.units {
+        let file = std::path::Path::new(&unit.path)
+            .file_name()
+            .map(|name| name.to_string_lossy().to_string())
+            .unwrap_or_default();
+        unit.path = if directory.is_empty() { file } else { format!("{directory}/{file}") };
+        let offset = Vec2::new(unit.center.x - ax, unit.center.y - ay);
+        let handle = runtime
+            .storyboard
+            .create_sprite_at(group, unit.path.clone(), OsbOrigin::Centre, offset);
+        sprites.push(osb_api::TextSprite {
+            sprite: osb_api::Handle { layer: handle.layer, sprite: handle.sprite },
+            unit,
+        });
+    }
+    // `Generator.getGroup` takes the group's position among the storyboard's groups.
+    let ordinal = runtime
+        .storyboard
+        .layer_handles()
+        .iter()
+        .filter(|(_, layer)| layer.is_group())
+        .position(|(handle, _)| *handle == group)
+        .unwrap_or_default();
+    to_json(&osb_api::TextGroup { group: ordinal, sprites, metrics })
+}
+
+/// `Sprite.switchTexture`: hard-cut the sprite over to a new sprite with another texture.
+fn switch_texture(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::request::SpriteSwitchTextureRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let handle = SpriteHandle { layer: request.layer, sprite: request.sprite };
+    let next = runtime
+        .storyboard
+        .sprite_mut(handle)
+        .switch_texture(request.time, request.overlap, request.texture_path);
+    let layer = runtime.storyboard.group_mut(RuntimeLayerHandle(request.layer));
+    let sprite = layer.sprites().len();
+    layer.add_sprite(next);
+    to_json(&osb_api::Handle { layer: request.layer, sprite })
 }
 
 fn group_reverse_depth(runtime: &mut OsbTKRuntime, value: &Value) -> String {
@@ -3002,6 +3348,101 @@ mod tests {
     }
 
     #[test]
+    fn creates_text_groups_and_switches_textures() {
+        let mapset = std::env::temp_dir().join(format!("osbtk-text-runtime-{}", std::process::id()));
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        runtime.context.set_asset_root(mapset.to_string_lossy().to_string());
+        let layer = run(&mut runtime, serde_json::json!({ "op": "Generator.getLayer", "name": "Foreground" }));
+        let text = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer.createText",
+                "layer": layer["layer"],
+                "text": "hi hi",
+                "position": { "x": 320, "y": 240 },
+                "style": { "size": 16 }
+            }),
+        );
+        let sprites = text["sprites"].as_array().expect("sprites");
+        assert_eq!(sprites.len(), 4, "{text}");
+        assert_eq!(sprites[0]["unit"]["path"], sprites[2]["unit"]["path"]);
+        assert!(sprites[0]["unit"]["path"].as_str().unwrap().starts_with("sb/text/text-"));
+        assert!(mapset.join(sprites[0]["unit"]["path"].as_str().unwrap()).exists());
+        let sprite = &sprites[0]["sprite"];
+        run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.command", "layer": sprite["layer"], "sprite": sprite["sprite"],
+                "kind": "fade", "startTime": 0, "endTime": 1000,
+                "start": { "kind": "scalar", "value": 0 }, "end": { "kind": "scalar", "value": 1 }
+            }),
+        );
+        let switched = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Sprite.switchTexture", "layer": sprite["layer"], "sprite": sprite["sprite"],
+                "time": 500, "texturePath": "sb/other.png"
+            }),
+        );
+        assert_eq!(switched["layer"], sprite["layer"]);
+        let _ = std::fs::remove_dir_all(mapset);
+    }
+
+    #[test]
+    fn creates_axis_objects_on_layers() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let layer = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.getLayer2d",
+                "name": "Lyrics",
+                "osbLayer": "Overlay"
+            }),
+        );
+        assert_eq!(layer["name"], "Lyrics");
+        assert_eq!(layer["osbLayer"], "Overlay");
+        let sprite = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer2d.createSprite",
+                "layer": layer,
+                "name": "dot",
+                "texturePath": "sb/dot.png"
+            }),
+        );
+        assert_eq!(sprite["layer"], "Overlay", "{sprite}");
+        let found = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer2d.getSprite", "layer": layer, "name": "dot" }),
+        );
+        assert_eq!(found["name"], "dot");
+        let other = run(
+            &mut runtime,
+            serde_json::json!({ "op": "StoryboardObjectGenerator.getLayer3d", "name": "Other" }),
+        );
+        let missing = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer3d.getSprite", "layer": other, "index": 0 }),
+        );
+        assert!(missing["error"].is_string());
+        let line = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer3d.createLineEx",
+                "layer": other,
+                "texturePath": "sb/body.png",
+                "edgeSprite": "sb/edge.png"
+            }),
+        );
+        assert_eq!(line["kind"], "lineEx", "{line}");
+        let world = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.createWorld3d" }),
+        );
+        assert!(world["scenes"][0]["scene3d"].is_object(), "{world}");
+    }
+
+    #[test]
     fn resolves_layers_through_get_layer() {
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
         let created = run(
@@ -3301,11 +3742,17 @@ mod tests {
     #[test]
     fn imports_an_osb() {
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let osb_path = std::env::temp_dir().join("osbtk_import_osb_test.osb");
+        std::fs::write(
+            &osb_path,
+            "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n",
+        )
+        .unwrap();
         let value = run(
             &mut runtime,
             serde_json::json!({
                 "op": "Generator.importOsb",
-                "text": "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n"
+                "path": osb_path.to_string_lossy()
             }),
         );
         assert_eq!(value["spriteCount"], 1);

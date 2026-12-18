@@ -129,6 +129,28 @@ impl Storyboard {
         Ok(LayerHandle(index))
     }
 
+    /// Moves every top-level layer's sprites and samples from `other` into the
+    /// matching named layers of this storyboard (created on first use), in
+    /// their original draw order. Used to replay imported `.osb` files.
+    pub fn merge_from(&mut self, mut other: Storyboard) {
+        for id in other.roots.clone() {
+            let source = &mut other.layers[id];
+            let name = source.identifier().to_string();
+            let osb_layer = source.osb_layer();
+            let sprites = source.take_sprites();
+            let samples = source.samples().to_vec();
+            let target = self.ensure_layer_with(name, osb_layer);
+            let layer = &mut self.layers[target];
+            for sprite in sprites {
+                layer.add_sprite(sprite);
+            }
+            for sample in samples {
+                let added = layer.create_sample(sample.path, sample.time, sample.volume);
+                added.exclude = sample.exclude;
+            }
+        }
+    }
+
     /// Resolves a layer to its index, creating a named layer on first use.
     pub fn ensure_layer<L: LayerKey>(&mut self, key: L) -> usize {
         self.ensure_layer_with(key, None)

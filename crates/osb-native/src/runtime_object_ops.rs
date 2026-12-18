@@ -163,7 +163,6 @@ fn node2d_info(node: &Node2d) -> Value {
     object.insert("endTime".into(), json!(0.0));
     object.insert("loopCount".into(), json!(0));
     object.insert("triggerCount".into(), json!(0));
-    object.insert("sprite".into(), json!(0));
     object.insert("texturePath".into(), json!(texture_path));
     object.insert(
         "color".into(),
@@ -454,7 +453,6 @@ fn node3d_info(node: &Node3d) -> Value {
     object.insert("endTime".into(), json!(0.0));
     object.insert("loopCount".into(), json!(0));
     object.insert("triggerCount".into(), json!(0));
-    object.insert("sprite".into(), json!(0));
     object.insert(
         "color".into(),
         json!({ "r": 1.0, "g": 1.0, "b": 1.0, "a": 1.0 }),
@@ -647,43 +645,9 @@ fn configure_2d(value: &Value) -> Result<Value, String> {
         "dofLevel",
         "lodLevel",
         "origin",
-        "additive",
-        "flipH",
-        "flipV",
     ] {
         if let Some(field) = value.get(key) {
             object.insert(key.to_string(), field.clone());
-        }
-    }
-    let transform = object
-        .entry("transform")
-        .or_insert_with(|| json!({}))
-        .as_object_mut()
-        .ok_or("transform must be an object")?;
-    for key in [
-        "position", "scale", "rotation", "opacity", "color", "anchor",
-    ] {
-        if let Some(field) = value.get(key) {
-            let vec = match key {
-                "position" | "scale" | "anchor" => {
-                    let v = field;
-                    vec![
-                        v.get("x").and_then(Value::as_f64).unwrap_or(0.0),
-                        v.get("y").and_then(Value::as_f64).unwrap_or(0.0),
-                    ]
-                }
-                "color" => vec![
-                    field.get("r").and_then(Value::as_f64).unwrap_or(1.0),
-                    field.get("g").and_then(Value::as_f64).unwrap_or(1.0),
-                    field.get("b").and_then(Value::as_f64).unwrap_or(1.0),
-                    field.get("a").and_then(Value::as_f64).unwrap_or(1.0),
-                ],
-                _ => vec![field.as_f64().unwrap_or(0.0)],
-            };
-            transform.insert(
-                key.to_string(),
-                json!({ "keys": [{ "time": 0.0, "value": vec }] }),
-            );
         }
     }
     let leaf_key = ["sprite", "line", "triangle", "mesh"]
@@ -706,7 +670,6 @@ fn configure_2d(value: &Value) -> Result<Value, String> {
             for key in [
                 "texturePath",
                 "origin",
-                "additive",
                 "start",
                 "end",
                 "thickness",
@@ -742,25 +705,12 @@ fn configure_3d(value: &Value) -> Result<Value, String> {
         "sprite",
         "texturePath",
         "origin",
-        "additive",
-        "zDepth",
         "sortIndex",
         "sorter",
         "drawBelowParent",
         "childrenInheritLayer",
         "dofLevel",
         "lodLevel",
-        "position",
-        "scale",
-        "rotation",
-        "rotationX",
-        "rotationY",
-        "rotationZ",
-        "orientation",
-        "pivot",
-        "dimensions",
-        "opacity",
-        "color",
         "start",
         "end",
         "thickness",
@@ -769,6 +719,15 @@ fn configure_3d(value: &Value) -> Result<Value, String> {
         "faces",
         "materials",
         "bitmapSize",
+        "startThickness",
+        "endThickness",
+        "edgeSprite",
+        "capSprite",
+        "orientedCaps",
+        "edgeOverlap",
+        "capOverlap",
+        "enableStartCap",
+        "enableEndCap",
         "frames",
         "frameDelay",
         "loopType",
@@ -778,6 +737,17 @@ fn configure_3d(value: &Value) -> Result<Value, String> {
             let mapped = if key == "texturePath" { "sprite" } else { key };
             object.insert(mapped.to_string(), field.clone());
         }
+    }
+    // Static pivot/depth values become single-key timelines on the node.
+    if let Some(pivot) = value.get("pivot").filter(|pivot| pivot.is_object()) {
+        let axis = |name: &str| pivot.get(name).and_then(Value::as_f64).unwrap_or(0.0);
+        object.insert(
+            "pivot".into(),
+            json!([{ "time": 0.0, "value": [axis("x"), axis("y"), axis("z")] }]),
+        );
+    }
+    if let Some(depth) = value.get("zDepth").and_then(Value::as_f64) {
+        object.insert("zDepth".into(), json!([{ "time": 0.0, "value": depth }]));
     }
     Ok(object_value)
 }
@@ -1911,15 +1881,6 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
         }),
         ("Generator", "createObject2d") => Some(crate::scene_ops::generator_create_node2d(value)),
         ("Generator", "createObject3d") => Some(crate::scene_ops::generator_create_node3d(value)),
-        ("Generator", "createSprite2d") => Some(crate::scene_ops::scene2d_create_sprite(value)),
-        ("Generator", "createSprite3d") => Some(crate::scene_ops::scene3d_create_sprite(value)),
-        ("Generator", "createLine2d") => Some(crate::scene_ops::line2d_create(value)),
-        ("Generator", "createLine3d") => Some(crate::scene_ops::line3d_create(value)),
-        ("Generator", "createLine3dEx") => Some(crate::scene_ops::line3d_ex_create(value)),
-        ("Generator", "createTriangle2d") => Some(crate::scene_ops::triangle2d_create(value)),
-        ("Generator", "createTriangle3d") => Some(crate::scene_ops::triangle3d_create(value)),
-        ("Generator", "createMesh2d") => Some(crate::scene_ops::mesh2d_create(value)),
-        ("Generator", "createMesh3d") => Some(crate::scene_ops::mesh3d_create(value)),
         ("Generator", name) if name.starts_with("get") => {
             let lookup = value
                 .get("index")
@@ -1930,21 +1891,7 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
             Some(error_json("generator value lookup requires a live runtime"))
         }
         ("Scene2d", "createNode") => Some(crate::scene_ops::generator_create_node2d(value)),
-        ("Scene2d", "createSprite") => Some(crate::scene_ops::scene2d_create_sprite(value)),
-        ("Scene2d", "createLine") => Some(crate::scene_ops::line2d_create(value)),
-        ("Scene2d", "createTriangle") => Some(crate::scene_ops::triangle2d_create(value)),
-        ("Scene2d", "createMesh") => Some(crate::scene_ops::mesh2d_create(value)),
-        ("Scene2d", "createAnimation") | ("Generator", "createAnimation2d") => {
-            Some(crate::scene_ops::scene2d_create_sprite(value))
-        }
-        ("Scene3d", "createAnimation") | ("Generator", "createAnimation3d") => {
-            Some(crate::scene_ops::scene3d_create_sprite(value))
-        }
         ("Scene3d", "createNode") => Some(crate::scene_ops::generator_create_node3d(value)),
-        ("Scene3d", "createSprite") => Some(crate::scene_ops::scene3d_create_sprite(value)),
-        ("Scene3d", "createLine") => Some(crate::scene_ops::line3d_create(value)),
-        ("Scene3d", "createTriangle") => Some(crate::scene_ops::triangle3d_create(value)),
-        ("Scene3d", "createMesh") => Some(crate::scene_ops::mesh3d_create(value)),
         ("Scene2d", "createCamera2d") | ("Scene3d", "createCamera2d") => {
             Some(to_json(&osb_api::Camera2d {
                 name: value

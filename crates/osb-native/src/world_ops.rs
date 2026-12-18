@@ -301,7 +301,7 @@ fn default_world_input() -> World {
     }
 }
 
-fn world_from_create(request: WorldCreateRequest) -> World {
+fn world_from_create(request: WorldCreateRequest, kind: Option<DimensionKind>) -> World {
     let mut world = default_world_input();
     world.name = request.name;
     world.space = Some(request.space.unwrap_or_default());
@@ -318,7 +318,7 @@ fn world_from_create(request: WorldCreateRequest) -> World {
     world.opacity = request.opacity;
     world.timeline = request.timeline;
     world.children = request.children;
-    if let Some(kind) = request.kind {
+    if let Some(kind) = kind {
         world.scenes.push(empty_scene(kind));
     }
     world.reindex_nodes();
@@ -652,11 +652,17 @@ fn active_world_timeline(world: &World, time: Option<f64>) -> ActiveItemResult {
 }
 
 pub fn world_create(value: &Value) -> String {
+    world_create_with(value, None)
+}
+
+/// `World2d.create` / `World3d.create`: a world with an initial empty scene of
+/// the class dimension.
+pub fn world_create_with(value: &Value, kind: Option<DimensionKind>) -> String {
     let request: WorldCreateRequest = match parse(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    to_json(&world_from_create(request))
+    to_json(&world_from_create(request, kind))
 }
 
 pub fn world_add_scene(value: &Value) -> String {
@@ -1257,8 +1263,11 @@ pub fn timeline_context_info_op(value: &Value) -> String {
 
 // -- generator runtime helpers (stateless value side) ------------------------
 
-pub(crate) fn runtime_world_create(request: WorldCreateRequest) -> World {
-    world_from_create(request)
+pub(crate) fn runtime_world_create(
+    request: WorldCreateRequest,
+    kind: Option<DimensionKind>,
+) -> World {
+    world_from_create(request, kind)
 }
 
 pub(crate) fn assign_mapset_value(timeline: &mut TimelineContext, mapset: Mapset, select: bool) {
@@ -1390,16 +1399,16 @@ mod tests {
 
     #[test]
     fn world_normalizes_hosted_node_and_camera_child_indexes() {
-        let created = run(
-            world_create,
-            json!({
+        let created: Value = serde_json::from_str(&world_create_with(
+            &json!({
                 "children": [
                     { "index": 9, "name": "a", "children": [{ "index": 9, "name": "nested" }] },
                     { "index": 4, "name": "b" }
-                ],
-                "kind": "2d"
+                ]
             }),
-        );
+            Some(DimensionKind::TwoD),
+        ))
+        .unwrap();
         assert_eq!(created["children"][0]["index"], 0);
         assert_eq!(created["children"][0]["children"][0]["index"], 0);
         assert_eq!(created["children"][1]["index"], 1);
