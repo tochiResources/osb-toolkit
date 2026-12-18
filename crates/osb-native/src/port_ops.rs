@@ -87,8 +87,10 @@ fn parse_aepx(value: &Value) -> String {
 }
 
 fn parse_live(value: &Value) -> String {
-    let snapshot: osb_api::after_effects::AeLiveSnapshot = request!(value);
-    to_json(&osb_api::after_effects::AeProject::from_live(&snapshot))
+    let request: osb_api::after_effects::AeParseLiveRequest = request!(value);
+    to_json(&osb_api::after_effects::AeProject::from_live(
+        &request.snapshot,
+    ))
 }
 
 fn import_plan_create(value: &Value) -> String {
@@ -286,8 +288,8 @@ fn adapter_get(value: &Value) -> String {
 }
 
 fn adapter_register(value: &Value) -> String {
-    let request: osb_api::project::AdapterDescriptor = request!(value);
-    project_json(osb_project::adapter::register(request))
+    let request: osb_api::project::AdapterRegisterRequest = request!(value);
+    project_json(osb_project::adapter::register(request.adapter))
 }
 
 fn adapter_unregister(value: &Value) -> String {
@@ -319,7 +321,7 @@ fn assets_copy_plan(value: &Value) -> String {
 }
 
 fn assets_copy(value: &Value) -> String {
-    let request: osb_api::assets::AssetCopyPlan = request!(value);
+    let request: osb_api::assets::AssetCopyRequest = request!(value);
     match osb_runtime::assets::manifest::copy(&request.entries) {
         Ok(copied) => to_json(&osb_api::IntResult {
             value: copied as i64,

@@ -112,7 +112,7 @@ impl AeLayerType {
 pub struct AeKeyframe {
     /// The composition time in milliseconds.
     pub time: f64,
-    /// The numeric value.
+    /// The keyframe value in storyboard units (pixels, scale factor, radians or opacity).
     #[serde(default)]
     pub value: f64,
     /// The text value (`#rrggbb` for colors), when the channel is not numeric.
@@ -369,7 +369,7 @@ pub struct AeKeyframeRow {
     pub key_index: u32,
     /// The time in milliseconds.
     pub time_ms: f64,
-    /// The numeric value.
+    /// The keyframe value as AE stores it (`null` when the key has no numeric value).
     pub value_num: Option<f64>,
     /// The text value (`#rrggbb` colors).
     pub value_text: Option<String>,

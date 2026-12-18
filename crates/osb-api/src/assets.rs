@@ -38,6 +38,14 @@ pub struct AssetCopyPlanRequest {
     pub mapset_root: String,
 }
 
+/// `Assets.copy`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AssetCopyRequest {
+    /// The copies to run (from `Assets.copyPlan`).
+    pub entries: Vec<AssetCopyEntry>,
+}
+
 /// Absolute file copies.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

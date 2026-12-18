@@ -44,35 +44,62 @@ pub struct ProjectTargets {
 
 /// A project manifest.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "snake_case", default)]
+#[serde(rename_all = "snake_case")]
 pub struct ProjectManifest {
     /// The manifest schema version.
+    #[serde(default = "default_schema_version")]
+    #[schema(default = 1)]
     pub schema_version: u32,
     /// The project name.
+    #[serde(default)]
     pub project_name: String,
     /// The project slug (also the archive's file name).
+    #[serde(default)]
     pub slug: String,
     /// The project database file.
+    #[serde(default = "default_db_file")]
+    #[schema(default = "osbp.db")]
     pub db_file: String,
     /// The asset folder.
+    #[serde(default = "default_asset_root")]
+    #[schema(default = "assets")]
     pub asset_root: String,
     /// When the project was last exported (ISO 8601).
+    #[serde(default)]
     pub exported_at: Option<String>,
     /// The application versions that wrote the project.
+    #[serde(default)]
     pub apps: BTreeMap<String, String>,
     /// The project's compositions.
+    #[serde(default)]
     pub compositions: Vec<ProjectComposition>,
     /// The export settings.
+    #[serde(default)]
     #[schema(value_type = Object)]
     pub export_settings: BTreeMap<String, Value>,
     /// The export targets.
+    #[serde(default)]
     pub targets: ProjectTargets,
     /// Adapter data, keyed by adapter id.
+    #[serde(default)]
     #[schema(value_type = Object)]
     pub extensions: BTreeMap<String, Value>,
     /// Top-level fields this model does not know, kept verbatim.
+    #[serde(default)]
     #[schema(value_type = Object)]
     pub extra: BTreeMap<String, Value>,
+}
+
+fn default_schema_version() -> u32 {
+    SCHEMA_VERSION
+}
+
+fn default_db_file() -> String {
+    DATABASE_FILE.to_string()
+}
+
+fn default_asset_root() -> String {
+    ASSET_ROOT.to_string()
 }
 
 impl Default for ProjectManifest {

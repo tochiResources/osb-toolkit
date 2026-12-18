@@ -417,7 +417,7 @@ pub(crate) fn after_effects_parse_aepx() {}
     tag = "AfterEffects",
     operation_id = "AfterEffects.parseLive",
     description = "Build the project model from the rows of a live After Effects extraction (the compositions, layers and keyframes tables of an AeToOsb project store).",
-    request_body = crate::after_effects::AeLiveSnapshot,
+    request_body = crate::after_effects::AeParseLiveRequest,
     responses((status = 200, description = "The project", body = crate::after_effects::AeProject))
 )]
 #[allow(dead_code)]
@@ -501,7 +501,7 @@ pub(crate) fn assets_copy_plan() {}
     tag = "Assets",
     operation_id = "Assets.copy",
     description = "Run a copy plan, creating target folders. Returns the number of files copied.",
-    request_body = crate::assets::AssetCopyPlan,
+    request_body = crate::assets::AssetCopyRequest,
     responses((status = 200, description = "The number of files copied", body = IntResult))
 )]
 #[allow(dead_code)]
@@ -728,7 +728,7 @@ pub(crate) fn adapter_get() {}
     tag = "Adapter",
     operation_id = "Adapter.register",
     description = "Register a host adapter descriptor for this process, replacing one with the same id. Official adapters cannot be replaced.",
-    request_body = crate::project::AdapterDescriptor,
+    request_body = crate::project::AdapterRegisterRequest,
     responses((status = 200, description = "The registered adapter", body = crate::project::AdapterDescriptor))
 )]
 #[allow(dead_code)]

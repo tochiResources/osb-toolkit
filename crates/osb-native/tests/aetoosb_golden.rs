@@ -125,9 +125,7 @@ fn golden_snapshot() -> Value {
 
 #[test]
 fn reads_the_golden_live_snapshot() {
-    let mut request = golden_snapshot();
-    request["op"] = json!("AfterEffects.parseLive");
-    let project = call(request);
+    let project = golden_project();
     let main = &project["items"][0];
     assert_eq!(main["name"], "Main", "{project}");
     let layers = main["layers"].as_array().unwrap();
@@ -149,9 +147,7 @@ fn reports_unparseable_after_effects_projects() {
 }
 
 fn golden_project() -> Value {
-    let mut request = golden_snapshot();
-    request["op"] = json!("AfterEffects.parseLive");
-    call(request)
+    call(json!({ "op": "AfterEffects.parseLive", "snapshot": golden_snapshot() }))
 }
 
 #[test]
@@ -434,17 +430,17 @@ fn lists_and_registers_adapters() {
         }
     }
     let registered = call(
-        json!({ "op": "Adapter.register", "id": "resolve-test", "name": "DaVinci Resolve", "version": "1.0.0" }),
+        json!({ "op": "Adapter.register", "adapter": { "id": "resolve-test", "name": "DaVinci Resolve", "version": "1.0.0" } }),
     );
     assert_eq!(registered["official"], false, "{registered}");
     assert_eq!(
         call(json!({ "op": "Adapter.get", "id": "resolve-test" }))["name"],
         "DaVinci Resolve"
     );
-    assert!(
-        call(json!({ "op": "Adapter.register", "id": "ae", "name": "x", "version": "1" }))["error"]
-            .is_string()
-    );
+    assert!(call(
+        json!({ "op": "Adapter.register", "adapter": { "id": "ae", "name": "x", "version": "1" } })
+    )["error"]
+        .is_string());
     assert_eq!(
         call(json!({ "op": "Adapter.unregister", "id": "resolve-test" }))["value"],
         true

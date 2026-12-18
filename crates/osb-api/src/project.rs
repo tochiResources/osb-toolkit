@@ -134,6 +134,14 @@ pub struct AdapterIdRequest {
     pub id: String,
 }
 
+/// `Adapter.register`.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AdapterRegisterRequest {
+    /// The adapter to register.
+    pub adapter: AdapterDescriptor,
+}
+
 /// The registered adapters.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

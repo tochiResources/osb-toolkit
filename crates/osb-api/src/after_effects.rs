@@ -20,6 +20,14 @@ pub struct AeParseAepRequest {
     pub bytes: Vec<u8>,
 }
 
+/// `AfterEffects.parseLive`: the live-extraction rows of a project database.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct AeParseLiveRequest {
+    /// The rows (from `Project.snapshot`, or aetoosb's live store).
+    pub snapshot: AeLiveSnapshot,
+}
+
 /// `AfterEffects.parseAepx`: an XML `.aepx` project, from a file or its text.
 #[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
