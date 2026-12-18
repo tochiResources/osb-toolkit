@@ -13,12 +13,12 @@ flowchart TB
     end
 
     subgraph contract["Contract"]
-        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>StoryboardField / OsuPlayfield conventions"]:::core
+        api["osb-api<br/>typed wire models + OpenAPI metadata<br/>command factories · text · image effects · layer factories<br/>StoryboardField / OsuPlayfield conventions"]:::core
     end
 
     subgraph capabilities["Capability libraries"]
-        image["osb-image<br/>decode · encode · filters"]:::lib
-        imagegen["osb-image-gen<br/>shapes · atlases"]:::lib
+        image["osb-image<br/>decode · encode · filters · effects"]:::lib
+        imagegen["osb-image-gen<br/>shapes · atlases · text rendering"]:::lib
         media["osb-media<br/>ffmpeg probe · frames · encode"]:::lib
         parser["osb-parser-ae<br/>standalone .aep parser"]:::lib
     end
@@ -40,8 +40,11 @@ flowchart TB
 
     core --> runtime
     runtime --> api
+    image --> api
+    media --> api
     core --> image
     core --> imagegen
+    image --> imagegen
     api --> imagegen
     core --> media
     runtime --> media

@@ -8,7 +8,7 @@ flowchart LR
     api["crates/osb-api<br/>typed wire models + doc comments<br/>tags = classes · operationIds = methods<br/>x-osbtk-constants / x-osbtk-runtime"]:::src
     spec["packages/openapi/osbtk.openapi.json<br/>OpenAPI 3.1 contract"]:::gen
 
-    gen["scripts/generate-openapi (yarn openapi)<br/>models · API clients · osbClient base + configurable/disposable supersets<br/>stateless WASM noun classes · reference docs"]:::gen
+    gen["scripts/generate-openapi (yarn openapi)<br/>models · API clients · osbClient base + configurable/disposable supersets<br/>OsbSprite-ordered command overloads · stateless WASM noun classes"]:::gen
 
     ts["@tochii/osb-sdk-js<br/>generated/{models,api,client}/&lt;category&gt; · options<br/>+ client / core / libraries / runtime"]:::sdk
     rust["osb-sdk (Rust)<br/>models/&lt;category&gt; + osb_client<br/>+ runtime / generator / helpers / libraries"]:::sdk
@@ -20,18 +20,20 @@ flowchart LR
     bridge["JSON bridge<br/>{op, ...} → response JSON<br/>stateless or live runtime handle"]:::bind
 
     seam["Hand-written TypeScript transport seam<br/>packages/js/src/generated/bridge.ts + interceptor.ts"]:::seam
-    docs["docs/reference/api<br/>client and model reference"]:::gen
+    sdkdocs["packages/openapi/sdk/osbtk.&lt;sdk&gt;.openapi.json<br/>per-SDK OpenAPI documents"]:::gen
+    examples["examples/&lt;sdk&gt;<br/>runnable examples per SDK"]:::src
+    exdocs["scripts/generate-example-docs.ts (yarn docs:examples)<br/>docs/examples VitePress pages + sidebar"]:::gen
 
     api --> spec
     api --> native
     spec --> gen
-    spec --> docs
 
     gen --> ts
     gen --> rust
     gen --> binds
     gen --> npkg
-    gen --> docs
+    gen --> sdkdocs
+    examples --> exdocs
 
     native --> wasm
     native --> rust
@@ -47,4 +49,4 @@ flowchart LR
     binds --> bridge
     ts --> bridge
 
-    note["Only Generator is explicitly constructible among runtime clients; Layer / Group / Sprite / Animation / Sample / Audio are factory-created.<br/>Stateless clients are abstract static clients under libraries/&lt;category&gt;; runtime clients live under runtime/&lt;category&gt; and own or share a live runtime bridge.<br/>TS transport routing lives in generated/bridge.ts + interceptor.ts; Rust helpers/runtime and per-binding runners are hand-written."]
+    note["Only Generator is explicitly constructible among runtime clients; layers, groups, sprites, texts, animations, samples and scene objects are factory-created and disposable.<br/>Stateless clients are abstract static clients under libraries/&lt;category&gt;; runtime clients live under runtime/&lt;category&gt; and own or share a live runtime bridge.<br/>TS transport routing lives in generated/bridge.ts + interceptor.ts; Rust helpers/runtime and per-binding runners are hand-written."]

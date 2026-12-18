@@ -8,9 +8,9 @@ flowchart BT
     core["osb-core<br/>math · host-aware io · io-wasm · curve"]:::base
 
     runtime["osb-runtime<br/>common · animations · storyboarding · storyboarding3d · world<br/>preview · render · mapset · assets · audio · diagnostics · optimize<br/>context · host · instance · params"]:::core
-    api["osb-api<br/>wire models · scene child conversion · OpenAPI metadata · conventions"]:::core
+    api["osb-api<br/>wire models · scene child conversion · OpenAPI metadata<br/>command factories · text · image effects · conventions"]:::core
     image["osb-image"]:::lib
-    imagegen["osb-image-gen"]:::lib
+    imagegen["osb-image-gen<br/>shapes · atlases · text"]:::lib
     media["osb-media"]:::lib
     parser["osb-parser-ae<br/>(standalone)"]:::lib
 
@@ -29,6 +29,7 @@ flowchart BT
     media --> api
 
     core --> imagegen
+    image --> imagegen
     api --> imagegen
 
     core --> parser

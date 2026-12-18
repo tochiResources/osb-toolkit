@@ -1,391 +1,173 @@
 classDiagram
     direction TB
 
-    class Object2d {
-        <<trait>>
-        +name()
-        +layer()
-        +children()
-        +add(child)
-        +add_children(children)
-        +sprite()
-        +line()
-        +triangle()
-        +mesh()
-        +node()
-        +position_at(time)
-        +scale_at(time)
-        +rotation_at(time)
-        +opacity_at(time)
-        +color_at(time)
-        +anchor_at(time)
-        +time_range()
-    }
-    class Node2d {
-        +index : readonly int
-        +name
-        +layer
-        +position
-        +scale
-        +rotation
-        +opacity
-        +color
-        +anchor
-        +timeline
-        +children
-        +inherits_transform
-        +inherits_opacity
-        +inherits_color
-    }
-    class Sprite2d {
-        +node : Node2d
-        +texture_path
-        +origin
-        +additive
-        +commands
-    }
-    class Line2d {
-        +node : Node2d
-        +start
-        +end
-        +thickness
-        +bitmap_size
-    }
-    class Triangle2d {
-        +node : Node2d
-        +points
-        +bitmap_size
-    }
-    class Mesh2d {
-        +node : Node2d
-        +vertices
-        +faces
-        +materials
-        +bitmap_size
-    }
-    class Camera2d {
-        +name
-        +index
-        +position
-        +zoom
-        +rotation
-        +anchor
-        +opacity
-        +color
-        +timeline
-        +children
-        +view_at(time)
-    }
-    class Scene2d {
-        +name
-        +index
-        +root : Node2d
-        +timelines : TimelineContext[]
-        +start_time
-        +end_time
-    }
-
-    class Object3d {
-        <<trait>>
-        +name()
-        +layer()
-        +children()
-        +add(child)
-        +add_children(children)
-        +local_transform_at(time)
-        +color_at(time)
-        +opacity_at(time)
-        +rotation_at(time)
-        +z_depth_at(time)
-        +sample(time)
-        +leaves()
-    }
-    class Node3d {
-        +index : readonly int
-        +name
-        +layer
-        +position
-        +scale
-        +rotation
-        +rotation_x
-        +rotation_y
-        +rotation_z
-        +orientation
-        +pivot
-        +z_depth
-        +color
-        +opacity
-        +sorter
-        +sort_index
-        +children
-        +scene2d
-    }
-    class Sprite3d {
-        +node : Node3d
-        +sprite_path
-        +origin
-        +additive
-        +frames
-        +frame_delay
-    }
-    class Line3d {
-        +node : Node3d
-        +sprite_path
-        +start
-        +end
-        +thickness
-    }
-    class Line3dEx {
-        +node : Node3d
-        +edge_path
-        +cap_path
-        +start_thickness
-        +end_thickness
-        +oriented_caps
-    }
-    class Triangle3d {
-        +node : Node3d
-        +points
-        +bitmap_size
-    }
-    class Mesh3d {
-        +node : Node3d
-        +vertices
-        +faces
-        +materials
-        +bitmap_size
-    }
-    class Camera {
-        <<trait>>
-        +state_at(time)
-    }
-    class PerspectiveCamera {
-        +name
-        +index
-        +position
-        +target
-        +up
-        +fov
-        +near_clip
-        +far_clip
-        +dof
-        +timeline
-        +children
-    }
-    class OrthographicCamera {
-        +name
-        +index
-        +position
-        +target
-        +up
-        +view_height
-        +near_clip
-        +far_clip
-        +roll
-        +dof
-        +timeline
-        +children
-    }
-    class Camera3d {
-        <<enumeration>>
-        Perspective
-        Orthographic
-    }
-    class World3d {
-        +name
-        +root : Node3d
-        +camera : Camera3d
-        +start_time
-        +end_time
-        +bake(options, options2d)
-    }
-
-    class World {
-        +name
-        +space : WorldSpace
-        +scenes : Scene[]
-        +cameras : SceneCameraValue[]
-        +timelines : TimelineContext[]
-        +children : Node3d[]
-        +position
-        +scale
-        +rotation
-        +rotationX
-        +rotationY
-        +rotationZ
-        +orientation
-        +pivot
-        +zDepth
-        +color
-        +opacity
-        +timeline
-        +generate()
-    }
-    class Scene {
-        +scene2d : Scene2d
-        +scene3d : Scene3d
-    }
-    class Scene3d {
-        +name
-        +index
-        +nodes : Node3d[]
-        +timelines : TimelineContext[]
-        +options : BakeOptions
-    }
-    class SceneCameraValue {
-        +camera2d : Camera2d
-        +camera3d : Camera3d
-    }
-    class TimelineContext {
-        +name
-        +index
-        +start_time
-        +end_time
-        +scenes : Scene[]
-        +mapsets : Mapset[]
-        +active_mapset
-        +active_difficulty
-    }
-
     class Generator {
-        +createWorld()
-        +getWorld()
-        +createScene2d()
-        +createScene3d()
-        +createCamera2d()
-        +createCamera3d()
-        +createNode2d()
-        +createNode3d()
-        +createAudio()
-        +getLayer()
-        +createGroup()
-        +generateScene(scene)
-        +beginTransaction()
-        +commitTransaction()
-        +rollbackTransaction()
-        +audioDuration()
+        <<runtime client>>
+        +getLayer(name) Layer
+        +getGroup(index) Group
+        +getLayer2d(name) Layer2d
+        +getLayer3d(name) Layer3d
+        +createWorld2d() World2d
+        +createWorld3d() World3d
+        +createScene2d() Scene2d
+        +createScene3d() Scene3d
+        +createTimeline()
+        +createAudio(path) Audio
+        +storyboard()
+        +dispose()
     }
     class Layer {
-        +handle
-        +createSprite()
-        +createAnimation()
-        +createSample()
-        +createGroup()
-        +sprites()
-        +samples()
-        +addIndex()
-        +indexes()
-        +changePosition()
+        +createSprite(path, origin, position) Sprite
+        +createAnimation(...) Animation
+        +createSample(...) Sample
+        +createGroup() Group
+        +createText(text, position, unit, style) Group
+        +getSprite(index) Sprite
     }
     class Group {
-        +handle
-        +createSprite()
-        +createAnimation()
-        +createSample()
-        +createGroup()
-        +command()
-        +stateAt(time)
+        +createSprite(...) Sprite
+        +createGroup() Group
+        +createText(...) Group
+        +getSprite(index) Sprite
+        +sprites()
+        +command(kind, easing, startTime, endTime, start, end)
+        +fade(easing, startTime, endTime, start, end)
+        +dispose()
     }
     class Sprite {
-        +layer
-        +sprite
-        +command()
+        +fade / move / scale / rotate / color(...)
+        +additive / flipH / flipV(time | startTime, endTime)
+        +startLoopGroup / startTriggerGroup / endGroup
+        +switchTexture(time, path) Sprite
         +stateAt(time)
-        +writeOsb()
+        +dispose()
     }
-    class Animation {
-        +frameAt(time)
-        +endTime()
-        +loopDuration()
-        +texturePathAt(time)
+    class Animation
+    class Sample
+    class Audio
+
+    class Layer2d {
+        +createSprite / createAnimation(...) Sprite2d
+        +createLine / createTriangle / createMesh(...)
+        +createText(text, position, unit, style) Node2d
+        +getSprite(index | name) Sprite2d
     }
-    class Sample {
-        +layer
-        +sample
-        +info()
-        +writeOsb()
+    class Layer3d {
+        +createSprite / createAnimation(...) Sprite3d
+        +createLine / createLineEx / createTriangle / createMesh(...)
+        +createText(text, position, unit, style) Node3d
+        +getSprite(index | name) Sprite3d
     }
-    class Audio {
-        +audioDuration()
-        +getFft()
+
+    class Object2d {
+        +addChild / addChildren / removeChild
+        +getChild(index) Node2d
+        +fade / color / colorHsb(...)
+        +positionAt / scaleAt / opacityAt(time)
     }
-    class Core {
-        <<non-runtime subpath>>
-        +math
-        +curve
-        +easing
-        +parse
-        +io
+    class Node2d {
+        +move / moveX / moveY / scale / rotate / anchor(...)
+        +orientation / parameter(...)
+        +additive / flipH / flipV(time | startTime, endTime)
+        +command(kind, ...)
+    }
+    class Sprite2d
+    class Line2d
+    class Triangle2d
+    class Mesh2d
+    class Animation2d
+    class Camera2d
+
+    class Object3d {
+        +addChild / addChildren / removeChild
+        +getChild(index) Node3d
+        +fade / color / colorHsb(...)
+    }
+    class Node3d {
+        +move / moveZ / scale / rotate / orientation(...)
+        +additive / flipH / flipV(time | startTime, endTime)
+    }
+    class Sprite3d
+    class Line3d
+    class Triangle3d
+    class Mesh3d
+    class Animation3d
+    class Camera3d
+
+    class StoryboardObjectGenerator {
+        +getLayer2d(name) Layer2d
+        +getLayer3d(name) Layer3d
+    }
+    class World {
+        +addScene / addCamera / addTimeline
+    }
+    class World2d
+    class World3d
+    class StoryboardObjectScene2d {
+        +getLayer2d / getLayer3d
+    }
+    class Scene2d {
+        <<composition>>
+        +createNode / getNode
+        +createCamera2d / createCamera3d
+        +addTimeline
+    }
+    class StoryboardObjectScene3d {
+        +getLayer2d / getLayer3d
+    }
+    class Scene3d {
+        <<composition>>
+        +createNode / getNode
+        +createCamera2d / createCamera3d
+        +addTimeline
     }
 
     Object2d <|-- Node2d
-    Object2d <|-- Sprite2d
+    Node2d <|-- Sprite2d
+    Node2d <|-- Camera2d
     Sprite2d <|-- Line2d
     Sprite2d <|-- Triangle2d
     Sprite2d <|-- Mesh2d
-    Sprite2d *-- Node2d : node
-    Line2d *-- Node2d : node
-    Triangle2d *-- Node2d : node
-    Mesh2d *-- Node2d : node
-    Camera2d o-- Node2d : children
-    Scene2d o-- Node2d : root
-    Scene2d o-- TimelineContext : timelines
+    Sprite2d <|-- Animation2d
+    Object2d <|-- StoryboardObjectScene2d
+    StoryboardObjectScene2d <|-- Scene2d
 
     Object3d <|-- Node3d
-    Object3d <|-- Sprite3d
+    Node3d <|-- Sprite3d
+    Node3d <|-- Camera3d
     Sprite3d <|-- Line3d
-    Sprite3d <|-- Line3dEx
     Sprite3d <|-- Triangle3d
     Sprite3d <|-- Mesh3d
-    Sprite3d *-- Node3d : node
-    Line3d *-- Node3d : node
-    Line3dEx *-- Node3d : node
-    Triangle3d *-- Node3d : node
-    Mesh3d *-- Node3d : node
-    Node3d o-- Scene2d : scene2d
-    Camera <|.. PerspectiveCamera
-    Camera <|.. OrthographicCamera
-    Camera3d o-- PerspectiveCamera
-    Camera3d o-- OrthographicCamera
-    World3d o-- Node3d : root
-    World3d o-- Camera3d : camera
+    Sprite3d <|-- Animation3d
+    Object3d <|-- StoryboardObjectScene3d
+    StoryboardObjectScene3d <|-- Scene3d
 
-    World o-- Scene : scenes
-    World o-- SceneCameraValue : cameras
-    World o-- TimelineContext : timelines
-    World o-- Node3d : children
-    Scene o-- Scene2d
-    Scene o-- Scene3d
-    Scene3d o-- Node3d : nodes
-    Scene3d o-- TimelineContext : timelines
-    SceneCameraValue o-- Camera2d
-    SceneCameraValue o-- Camera3d
-    TimelineContext o-- Scene : scenes
+    StoryboardObjectGenerator <|-- World
+    World <|-- World2d
+    World <|-- World3d
 
-    Generator --> World : createWorld / getWorld
-    Generator --> Scene : createScene2d / createScene3d / getScene
-    Generator --> SceneCameraValue : createCamera2d / createCamera3d / getCamera
-    Generator --> Node2d : createNode2d / getNode2d
-    Generator --> Node3d : createNode3d / getNode3d
     Generator --> Layer : getLayer
     Generator --> Group : createGroup / getGroup
+    Generator --> Layer2d : getLayer2d
+    Generator --> Layer3d : getLayer3d
+    Generator --> World2d : createWorld2d
+    Generator --> World3d : createWorld3d
+    Generator --> Scene2d : createScene2d
+    Generator --> Scene3d : createScene3d
     Generator --> Audio : createAudio
-    Layer --> Group : createGroup
-    Group --> Group : createGroup
+    Layer --> Group : createGroup / createText
+    Group --> Group : createGroup / createText
     Layer --> Sprite : createSprite
-    Group --> Sprite : createSprite
+    Group --> Sprite : createSprite / getSprite
     Layer --> Animation : createAnimation
-    Group --> Animation : createAnimation
     Layer --> Sample : createSample
-    Group --> Sample : createSample
-    Sprite <|-- Animation
-    Generator ..> Core : non-runtime clients
-
-    note for Object2d "2D scene graph is its own trait and type family: abstract Object2d base -> Node2d and Sprite2d; Sprite2d -> Line2d/Triangle2d/Mesh2d. Leaf objects embed a Node2d transform, with shared Object2d behavior implemented once through base_node() defaults and Deref forwarding. Generic storyboard sprites and layers are converted to 2D sprite/group nodes by addChild/addChildren."
-    note for Object3d "3D scene graph: abstract Object3d base -> Node3d and Sprite3d; Sprite3d -> Line3d/Line3dEx/Triangle3d/Mesh3d. Shared Object3d behavior is implemented once through base_node() defaults and Deref forwarding. Wire Node3d also carries an optional embedded Scene2d, a kind enum, sortIndex sort key and read-only collection index. Generic sprites/groups convert to 3D sprite/group nodes and inherit parent transform, color, opacity and layer like Add(children) in the reference toolkit."
-    note for Scene "A Scene is a Scene2d or Scene3d value. Cameras are never stored on scenes or timelines: World is the only camera host. Scene2d/Scene3d inherit Object2d/Object3d and expose configure/info/stateAt, createNode/createSprite/createLine/createTriangle/createMesh/createAnimation/createCamera2d/createCamera3d factories plus getters and addTimeline; Object2d/Object3d own addChild/addChildren/removeChild/removeChildren. Child operations accept existing nodes plus generic storyboard sprites and layers, converting them to 2D/3D nodes with reindexed children; 3D rejects camera/scene children. Node index is read-only (sibling/collection position); sortIndex is the sorter key."
-    note for World "One world per generator runtime; scenes are plural. World space defaults to 20x a scene (clamped 10x-50x; explicit size is unbounded) and its near/far clips always cover every hosted camera's clips. The world root node transform applies to hosted scenes, timelines, cameras and children without transforming world space or world bounds. Active cameras/scenes/timelines are active-command entries with the largest index."
-    note for Sprite2d "Generated clean-client inheritance (non-instantiable abstract bases): Object2d -> Node2d; Object2d -> Sprite2d -> Line2d/Triangle2d/Mesh2d. 2D and 3D dimension bases stay independent so 2D-only operations are never inherited by 3D leaves."
-    note for Sprite3d "Generated clean-client inheritance: Object3d -> Node3d; Object3d -> Sprite3d -> Line3d/Triangle3d/Mesh3d. Inherited methods are declared once on the base and reused by every leaf; subclass-specific methods stay on their leaf."
-    note for Generator "Generator is the only explicitly constructible runtime client; Layer, Group, Sprite, Animation, Sample and Audio are factory-created from abstract base clients. Animation inherits Sprite; EffectGenerator subclasses the abstract generator base and adds abstract generate(). Generated clean clients keep a non-exported abstract base per class plus an abstract public superset; TS/C#/Java/Python/C++ scene leaves inherit the abstract Sprite2d/Sprite3d and Object2d/Object3d bases, Go embeds base structs, and Rust uses Ops trait supertraits with shared default methods. Scene/leaf creation lives on Scene2d/Scene3d and Layer/Group; Generator exposes world, scene, camera and node factories, getLayer/createGroup, generateScene, context/beatmap queries and transactions."
-    note for Core "The non-runtime generated client surface ships in the same SDK; @tochii/osb-sdk-js also exposes it on the /core subpath."
+    Layer2d --> Sprite2d : createSprite
+    Layer2d --> Node2d : createText
+    Layer3d --> Sprite3d : createSprite
+    Layer3d --> Node3d : createText
+    StoryboardObjectGenerator --> Layer2d : getLayer2d
+    StoryboardObjectGenerator --> Layer3d : getLayer3d
+    World o-- Scene2d : scenes
+    World o-- Scene3d : scenes
+    Scene2d o-- Node2d : nodes
+    Scene3d o-- Node3d : nodes
