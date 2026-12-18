@@ -628,7 +628,7 @@ fn create_control_point(value: &Value) -> Result<Value, String> {
     serde_json::to_value(point).map_err(|error| error.to_string())
 }
 
-fn configure_2d(value: &Value) -> Result<Value, String> {
+pub(crate) fn configure_2d(value: &Value) -> Result<Value, String> {
     let mut object_value = target(value, "object")
         .cloned()
         .unwrap_or_else(|| json!({}));
@@ -645,6 +645,8 @@ fn configure_2d(value: &Value) -> Result<Value, String> {
         "dofLevel",
         "lodLevel",
         "origin",
+        "inPoint",
+        "outPoint",
     ] {
         if let Some(field) = value.get(key) {
             object.insert(key.to_string(), field.clone());
@@ -688,7 +690,7 @@ fn configure_2d(value: &Value) -> Result<Value, String> {
     Ok(object_value)
 }
 
-fn configure_3d(value: &Value) -> Result<Value, String> {
+pub(crate) fn configure_3d(value: &Value) -> Result<Value, String> {
     let mut object_value = target(value, "object")
         .cloned()
         .unwrap_or_else(|| json!({}));
@@ -709,6 +711,8 @@ fn configure_3d(value: &Value) -> Result<Value, String> {
         "sorter",
         "drawBelowParent",
         "childrenInheritLayer",
+        "inPoint",
+        "outPoint",
         "dofLevel",
         "lodLevel",
         "start",

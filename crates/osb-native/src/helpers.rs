@@ -1179,6 +1179,8 @@ fn parse_node2d_base(value: &Value) -> Result<Node2d, String> {
     node.inherits_opacity = bool_field(value, "inheritsOpacity", true);
     node.inherits_color = bool_field(value, "inheritsColor", true);
     node.inherits_transform = bool_field(value, "inheritsTransform", true);
+    node.in_point = value.get("inPoint").and_then(Value::as_f64);
+    node.out_point = value.get("outPoint").and_then(Value::as_f64);
     if let Some(children) = value.get("children").filter(|value| !value.is_null()) {
         let children = children
             .as_array()
@@ -1434,6 +1436,7 @@ pub(crate) fn scene2d_options_from(options: &Value) -> Scene2dOptions {
         tolerance_2d: number(options, "tolerance2d", 0.1),
         tolerance_1d: number(options, "tolerance1d", 0.001),
         decimals: usize_field(options, "decimals", 3) as u32,
+        sampling: Default::default(),
     }
 }
 
@@ -2256,15 +2259,22 @@ mod tests {
         let sprites = resolved["value"].as_array().unwrap();
         assert_eq!(sprites.len(), 1);
         assert_eq!(sprites[0]["texturePath"], "sb/dot.png");
-        // The resolved command set includes a Move, Scale, Rotate, Fade and Color.
+        // The resolved command set includes a move (or split moveX/moveY), a scale
+        // (uniform `scale` or per-axis `scaleVec`), rotate, fade and color.
         let kinds: Vec<&str> = sprites[0]["commands"]
             .as_array()
             .unwrap()
             .iter()
             .map(|c| c["kind"].as_str().unwrap())
             .collect();
-        assert!(kinds.contains(&"move"));
-        assert!(kinds.contains(&"scaleVec"));
+        assert!(
+            kinds.iter().any(|kind| kind.starts_with("move")),
+            "{kinds:?}"
+        );
+        assert!(
+            kinds.iter().any(|kind| kind.starts_with("scale")),
+            "{kinds:?}"
+        );
 
         // A top-down translate cascades into the nested leaf.
         let moved = run(
@@ -2309,10 +2319,11 @@ mod tests {
             .as_array()
             .unwrap()
             .iter()
-            .find(|command| command["kind"] == "move")
+            .find(|command| command["kind"] == "moveX")
             .unwrap();
-        assert_eq!(move_command["start"]["value"]["x"], 0.0);
-        assert_eq!(move_command["end"]["value"]["x"], 100.0);
+        // Only x changes, so the bake writes a moveX (plus an instant moveY).
+        assert_eq!(move_command["start"]["value"], 0.0);
+        assert_eq!(move_command["end"]["value"], 100.0);
     }
 
     #[test]
@@ -2335,10 +2346,10 @@ mod tests {
             .as_array()
             .unwrap()
             .iter()
-            .find(|command| command["kind"] == "move")
+            .find(|command| command["kind"] == "moveX")
             .unwrap();
-        assert_eq!(move_command["start"]["value"]["x"], 10.0);
-        assert_eq!(move_command["end"]["value"]["x"], 50.0);
+        assert_eq!(move_command["start"]["value"], 10.0);
+        assert_eq!(move_command["end"]["value"], 50.0);
 
         // `scene2d.timeline` reads the root's timeline; `setTimeline` replaces it.
         let read = run("scene2d.timeline", json!({ "scene": scene.clone() }));

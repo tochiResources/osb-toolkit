@@ -11,9 +11,11 @@
 //! and `storyboarding3d` (scene bake); additional operations are added in
 //! [`exec`](exec::exec) alone, so the C surface stays small and versioned.
 
+mod apply;
 mod bake;
 mod exec;
 mod ffi;
+mod generate;
 mod helpers;
 mod json;
 mod math_ops;

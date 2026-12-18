@@ -656,15 +656,25 @@ pub fn generator_generate_scene(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
+    let options = request.resolve();
+    let sampling = crate::generate::bake_sampling(&osb_api::CommandSampling::default(), &options);
     let baked = if let Some(scene) = request.scene.scene2d {
-        bake_scene2d(&scene)
+        bake_scene2d(&scene, &sampling)
     } else if let Some(scene) = request.scene.scene3d {
-        bake_scene3d(&scene)
+        bake_scene3d(&scene, &sampling)
     } else {
         Err("Generator.generateScene requires a 2d or 3d scene".to_string())
     };
     match baked {
-        Ok(storyboard) => to_json(&osb_api::storyboard::Storyboard::from(&storyboard)),
+        Ok(mut storyboard) => {
+            storyboard.apply_in_out_points();
+            crate::generate::apply_to_storyboard(
+                &mut storyboard,
+                &options,
+                &std::collections::HashMap::new(),
+            );
+            to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
+        }
         Err(error) => error_json(&error),
     }
 }
@@ -672,15 +682,25 @@ pub fn generator_generate_scene(value: &Value) -> String {
 /// Bakes a 2D scene value into a fresh runtime storyboard.
 pub(crate) fn bake_scene2d(
     scene: &osb_api::storyboarding2d::Scene2d,
+    sampling: &crate::generate::BakeSampling,
 ) -> Result<osb_runtime::storyboarding::Storyboard, String> {
     let scene_value = serde_json::to_value(scene).map_err(|error| error.to_string())?;
     let scene = crate::helpers::parse_scene2d(&scene_value)?;
-    Ok(scene.bake(&Scene2dOptions::default()))
+    Ok(scene.bake(&scene2d_options(sampling)))
+}
+
+fn scene2d_options(sampling: &crate::generate::BakeSampling) -> Scene2dOptions {
+    Scene2dOptions {
+        time_step: sampling.time_step,
+        sampling: sampling.sampling,
+        ..Scene2dOptions::default()
+    }
 }
 
 /// Bakes a 3D scene value through the fallback camera into a fresh runtime storyboard.
 pub(crate) fn bake_scene3d(
     scene: &osb_api::storyboarding3d::Scene3d,
+    sampling: &crate::generate::BakeSampling,
 ) -> Result<osb_runtime::storyboarding::Storyboard, String> {
     let mut scene_value = serde_json::to_value(scene).map_err(|error| error.to_string())?;
     if let Some(object) = scene_value.as_object_mut() {
@@ -689,14 +709,16 @@ pub(crate) fn bake_scene3d(
         object.insert("camera".to_string(), camera);
     }
     let input: Bake3dInput = parse(&scene_value)?;
-    let (mut root, camera, options) = build_scene_with_camera(&input);
+    let (mut root, camera, mut options) = build_scene_with_camera(&input);
+    options.time_step = sampling.time_step;
+    options.sampling = sampling.sampling;
     crate::scene3d::attach_scene2d(&mut root, &input.nodes)?;
     let world = World3d {
         root,
         camera,
         ..Default::default()
     };
-    Ok(world.bake(&options, &Scene2dOptions::default()))
+    Ok(world.bake(&options, &scene2d_options(sampling)))
 }
 
 pub fn generator_node2d_value(value: &Value) -> Result<osb_api::storyboarding2d::Node2d, String> {
@@ -762,6 +784,8 @@ pub(crate) fn empty_node3d() -> Node3d {
         sorter: None,
         sort_index: None,
         draw_below_parent: None,
+        in_point: None,
+        out_point: None,
         children_inherit_layer: None,
         within_composition: None,
         is_scene: None,

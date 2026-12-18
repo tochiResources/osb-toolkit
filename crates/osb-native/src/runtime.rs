@@ -63,6 +63,8 @@ pub struct OsbTKRuntime {
     layer_nodes3d: Vec<LayerObject>,
     /// The last id given to a stored object.
     next_object_id: u64,
+    /// The command sampling baked layer objects use (`Generator.configureSampling*`).
+    sampling: osb_api::CommandSampling,
     generator_cameras: Vec<SceneCameraValue>,
 }
 
@@ -80,6 +82,7 @@ impl OsbTKRuntime {
             layer_nodes2d: Vec::new(),
             layer_nodes3d: Vec::new(),
             next_object_id: 0,
+            sampling: osb_api::CommandSampling::default(),
             generator_cameras: Vec::new(),
         }
     }
@@ -260,12 +263,40 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Generator.createCamera2d" => generator_create_camera2d(runtime, &value),
         "Generator.createCamera3d" => generator_create_camera3d(runtime, &value),
         "Generator.createGroup" => generator_create_group(runtime, &value),
-        "Generator.generate" | "Generator.storyboard" => {
-            match layer_objects::output_storyboard(runtime) {
+        "Generator.generate" => {
+            let request: osb_api::GeneratorGenerateRequest =
+                match serde_json::from_value(value.clone()) {
+                    Ok(request) => request,
+                    Err(error) => return error_json(&error.to_string()),
+                };
+            match layer_objects::output_storyboard(runtime, &request.resolve()) {
                 Ok(storyboard) => to_json(&ApiStoryboard::from(storyboard.as_ref())),
                 Err(error) => error_json(&error),
             }
         }
+        "Generator.applyGenerate" => {
+            let request: osb_api::GeneratorGenerateRequest =
+                match serde_json::from_value(value.clone()) {
+                    Ok(request) => request,
+                    Err(error) => return error_json(&error.to_string()),
+                };
+            match layer_objects::apply_generate(runtime, &request.resolve()) {
+                Ok(()) => to_json(&OkResult { ok: true }),
+                Err(error) => error_json(&error),
+            }
+        }
+        "Generator.storyboard" => {
+            match layer_objects::output_storyboard(runtime, &Default::default()) {
+                Ok(storyboard) => to_json(&ApiStoryboard::from(storyboard.as_ref())),
+                Err(error) => error_json(&error),
+            }
+        }
+        op if op.starts_with("Generator.configureSampling") || op == "Generator.sampling" => {
+            crate::generate::configure(op, &value, &mut runtime.sampling)
+                .unwrap_or_else(|| error_json("unknown sampling operation"))
+        }
+        op if crate::generate::FACTORIES.contains(&op) => crate::generate::create(op, &value)
+            .unwrap_or_else(|| error_json("unknown generate factory")),
         "Animation.info" => animation_info(runtime, &value),
         "Animation.stateAt" => animation_state_at(runtime, &value),
         "Animation.frameAt" => animation_frame_at(runtime, &value),
@@ -275,6 +306,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sample.create" => create_sample(runtime, &value),
         "Sample.info" => sample_info(runtime, &value),
         "Sample.setExclude" => sample_set_exclude(runtime, &value),
+        "Sample.configure" => sample_configure(runtime, &value),
         "Sample.writeOsb" => sample_write_osb(runtime, &value),
         "Generator.beginTransaction" => {
             runtime.begin_transaction();
@@ -319,6 +351,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Layer.createText" | "Group.createText" => create_text(runtime, &value),
         "Sprite.switchTexture" => switch_texture(runtime, &value),
         "Layer.reverseDepth" => group_reverse_depth(runtime, &value),
+        "Layer.configure" => layer_configure(runtime, &value),
         "Layer.addIndex" => group_add_index(runtime, &value),
         "Layer.indexes" => group_indexes(runtime, &value),
         "Layer.changePosition" => group_change_position(runtime, &value),
@@ -385,11 +418,13 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.setInitialState" => sprite_set_initial_state(runtime, &value),
         "Sprite.setName" => sprite_set_name(runtime, &value),
         "Sprite.setExclude" => sprite_set_exclude(runtime, &value),
+        "Sprite.configure" => sprite_configure(runtime, &value, false),
+        "Animation.configure" => sprite_configure(runtime, &value, true),
         "Sprite.writeOsb" => sprite_write_osb(runtime, &value),
         "Generator.random" => random(runtime, &value),
         "Easing.applyEasing" => apply_easing(&value),
         "Generator.spriteCount" => to_json(&SpriteCountResult {
-            sprite_count: layer_objects::output_storyboard(runtime)
+            sprite_count: layer_objects::output_storyboard(runtime, &Default::default())
                 .map(|storyboard| storyboard.sprite_count())
                 .unwrap_or_else(|_| runtime.storyboard.sprite_count()),
         }),
@@ -2159,6 +2194,8 @@ fn layer_samples(runtime: &OsbTKRuntime, value: &Value) -> String {
         .map(|(index, sample)| SampleInfo {
             layer: handle.0,
             sample: index,
+            in_point: sample.in_point.unwrap_or(sample.time),
+            out_point: sample.out_point.unwrap_or(sample.time),
             base: osb_api::StoryboardSample {
                 path: sample.path.clone(),
                 time: sample.time,
@@ -2187,6 +2224,8 @@ fn sample_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     to_json(&SampleInfo {
         layer: handle.layer,
         sample: handle.sample,
+        in_point: sample.in_point.unwrap_or(sample.time),
+        out_point: sample.out_point.unwrap_or(sample.time),
         base: osb_api::StoryboardSample {
             path: sample.path.clone(),
             time: sample.time,
@@ -2828,6 +2867,8 @@ fn sprite_info_value(
         flip_v: sprite.flip_v,
         exclude: sprite.exclude,
         command_split_threshold: sprite.command_split_threshold,
+        in_point: sprite.in_point.unwrap_or(start_time),
+        out_point: sprite.out_point.unwrap_or(end_time),
         start_time,
         end_time,
         animation: sprite.animation.map(AnimationMeta::from),
@@ -3269,6 +3310,83 @@ fn sprite_set_exclude(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&OkResult { ok: true })
 }
 
+/// An in/out point update: a negative value clears the point.
+fn point_update(current: &mut Option<f64>, update: Option<f64>) {
+    if let Some(value) = update {
+        *current = (value >= 0.0).then_some(value);
+    }
+}
+
+fn sprite_configure(runtime: &mut OsbTKRuntime, value: &Value, animation: bool) -> String {
+    let request: osb_api::SpriteConfigureRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let op = if animation { "Animation" } else { "Sprite" };
+    let Some(handle) = handle(value) else {
+        return error_json(&format!("{op}.configure requires `layer`/`sprite`"));
+    };
+    let Some(sprite) = runtime.storyboard.sprite_mut_opt(handle) else {
+        return error_json(&format!("{op}.configure: unknown sprite handle"));
+    };
+    if animation && sprite.animation.is_none() {
+        return error_json("the sprite is not an animation");
+    }
+    if let Some(name) = request.name {
+        sprite.name = name;
+    }
+    if let Some(exclude) = request.exclude {
+        sprite.exclude = exclude;
+    }
+    if let Some(threshold) = request.command_split_threshold {
+        sprite.command_split_threshold = threshold;
+    }
+    point_update(&mut sprite.in_point, request.in_point);
+    point_update(&mut sprite.out_point, request.out_point);
+    let info = sprite_info_value(handle.layer, handle.sprite, sprite);
+    if animation {
+        to_json(&osb_api::AnimationInfo { sprite: info })
+    } else {
+        to_json(&info)
+    }
+}
+
+fn sample_configure(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::SampleConfigureRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = sample_handle(value) else {
+        return error_json("Sample.configure requires `layer`/`sample`");
+    };
+    let Some(sample) = runtime.storyboard.sample_mut(handle) else {
+        return error_json("Sample.configure: unknown sample handle");
+    };
+    if let Some(exclude) = request.exclude {
+        sample.exclude = exclude;
+    }
+    point_update(&mut sample.in_point, request.in_point);
+    point_update(&mut sample.out_point, request.out_point);
+    sample_info(runtime, value)
+}
+
+fn layer_configure(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::LayerConfigureRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = layer_of(value) else {
+        return error_json("Layer.configure requires `layer`");
+    };
+    let layer = runtime.storyboard.group_mut(handle);
+    if let Some(reverse) = request.reverse_depth {
+        layer.set_reverse_depth(reverse);
+    }
+    point_update(&mut layer.in_point, request.in_point);
+    point_update(&mut layer.out_point, request.out_point);
+    to_json(&OkResult { ok: true })
+}
+
 fn animation_info(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Animation.info requires `layer`/`sprite`");
@@ -3490,6 +3608,193 @@ mod tests {
         );
         assert_eq!(switched["layer"], sprite["layer"]);
         let _ = std::fs::remove_dir_all(mapset);
+    }
+
+    #[test]
+    fn generates_objects_in_layer_sprite_start_time_order_with_options() {
+        let mapset = std::env::temp_dir().join(format!("osbtk-generate-{}", std::process::id()));
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        runtime
+            .context
+            .set_asset_root(mapset.to_string_lossy().to_string());
+        let layer = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+        );
+        let first = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer, "texturePath": "sb/a.png" }),
+        );
+        let text = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer2d.createText", "layer": layer, "text": "ab", "unit": "Letter",
+                "position": { "x": 100, "y": 100 }, "style": { "size": 16 }
+            }),
+        );
+        let last = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer2d.createSprite", "layer": layer, "texturePath": "sb/b.png" }),
+        );
+        for (object, start) in [(&first, 0), (&last, 0)] {
+            let moved = run(
+                &mut runtime,
+                serde_json::json!({ "op": "Node2d.move", "object": object, "startTime": start,
+                    "endTime": 1000, "start": { "x": 0, "y": 0 }, "end": { "x": 100, "y": 0 } }),
+            );
+            assert_eq!(moved["ok"], true, "{moved}");
+        }
+        let moved = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Node2d.move", "object": text, "easing": "OutCubic",
+                "startTime": 0, "endTime": 1000,
+                "start": { "x": 100, "y": 100 }, "end": { "x": 300, "y": 200 } }),
+        );
+        assert_eq!(moved["ok"], true, "{moved}");
+        // The text starts at its in point (an After Effects-style layer cut).
+        let configured = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object2d.configure", "object": text, "inPoint": 250 }),
+        );
+        assert!(configured.get("error").is_none(), "{configured}");
+
+        let textures = |storyboard: &Value| -> Vec<String> {
+            storyboard["layers"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|layer| layer["identifier"] == "Foreground")
+                .unwrap()["sprites"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .filter(|sprite| sprite["exclude"] != true)
+                .map(|sprite| sprite["texturePath"].as_str().unwrap_or("").to_string())
+                .collect()
+        };
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.generate" }),
+        );
+        let order = textures(&storyboard);
+        assert_eq!(order.len(), 4, "{order:?}");
+        assert_eq!(order.first().map(String::as_str), Some("sb/a.png"));
+        assert_eq!(order.last().map(String::as_str), Some("sb/b.png"));
+        let letter = &storyboard["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|layer| layer["identifier"] == "Foreground")
+            .unwrap()["sprites"][1];
+        let start = letter["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .map(|command| command["startTime"].as_f64().unwrap())
+            .fold(f64::INFINITY, f64::min);
+        assert_eq!(start, 250.0, "{letter}");
+
+        // Easing-fit sampling turns the eased move into one eased command.
+        let sampling = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.createSamplingMove", "algorithm": "EasingFit",
+                "tolerance": 0.5 }),
+        );
+        let exclude = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.createGenerateFilter", "texturePaths": ["sb/b.png"] }),
+        );
+        let offset = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.createCommandOffset", "offset": 1000 }),
+        );
+        let wrap = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.createCommandLoop", "count": 2, "kinds": ["fade"] }),
+        );
+        let options = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.createGenerateOptions",
+                "sampling": { "move": sampling }, "exclude": exclude,
+                "offsets": [offset], "loops": [wrap] }),
+        );
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.generate", "options": options }),
+        );
+        let order = textures(&storyboard);
+        assert_eq!(order.len(), 3, "{order:?}");
+        let letter = &storyboard["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|layer| layer["identifier"] == "Foreground")
+            .unwrap()["sprites"][1];
+        let moves: Vec<&Value> = letter["commands"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .filter(|command| command["kind"] == "move")
+            .collect();
+        assert!(moves.len() <= 2, "{moves:?}");
+        assert_eq!(moves[0]["startTime"], 1250.0, "{moves:?}");
+        assert_ne!(moves[0]["easing"], "None", "{moves:?}");
+    }
+
+    #[test]
+    fn apply_generate_processes_the_stored_layer_objects() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let layer = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+        );
+        let text = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer2d.createText", "layer": layer, "text": "ab", "unit": "Letter",
+                "position": { "x": 100, "y": 100 }, "style": { "size": 16 }
+            }),
+        );
+        let moved = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Node2d.move", "object": text, "startTime": 0, "endTime": 1000,
+                "start": { "x": 100, "y": 100 }, "end": { "x": 300, "y": 100 } }),
+        );
+        assert_eq!(moved["ok"], true, "{moved}");
+        let configured = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object2d.configure", "object": text,
+                "inPoint": 250, "outPoint": 750 }),
+        );
+        assert!(configured.get("error").is_none(), "{configured}");
+        let applied = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.applyGenerate", "options": {
+                "offsets": [{ "offset": 1000 }],
+                "loops": [{ "count": 2 }]
+            } }),
+        );
+        assert_eq!(applied["ok"], true, "{applied}");
+        // The stored keyframes are clipped to 250..750, shifted by 1000 and
+        // repeated once more; the points moved with them.
+        let id = text["id"].as_u64().unwrap();
+        let node = runtime
+            .generator_nodes2d
+            .iter()
+            .find(|node| node.id == Some(id))
+            .unwrap();
+        let keys = &node
+            .transform
+            .as_ref()
+            .unwrap()
+            .position
+            .as_ref()
+            .unwrap()
+            .keys;
+        let times: Vec<f64> = keys.iter().map(|key| key.time).collect();
+        assert_eq!(times, vec![1250.0, 1750.0, 2250.0], "{keys:?}");
+        assert_eq!(node.in_point, Some(1250.0));
+        assert!((keys[0].value[0] - 150.0).abs() < 1e-6, "{keys:?}");
     }
 
     #[test]

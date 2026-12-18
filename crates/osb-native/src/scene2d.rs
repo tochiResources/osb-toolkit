@@ -217,14 +217,18 @@ mod tests {
             .iter()
             .find(|sprite| sprite["texturePath"] == "sb/sprite.png")
             .expect("converted sprite baked");
-        let move_command = sprite["commands"]
-            .as_array()
-            .unwrap()
-            .iter()
-            .find(|command| command["kind"] == "move")
-            .expect("move command");
-        assert_eq!(move_command["start"]["value"]["x"], 15.0);
-        assert_eq!(move_command["start"]["value"]["y"], 25.0);
+        // Only x changes, so the bake writes moveX commands and holds y once.
+        let first = |kind: &str| {
+            sprite["commands"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|command| command["kind"] == kind)
+                .unwrap_or_else(|| panic!("{kind} command"))
+                .clone()
+        };
+        assert_eq!(first("moveX")["start"]["value"], 15.0);
+        assert_eq!(first("moveY")["start"]["value"], 25.0);
         let group = sprites
             .iter()
             .find(|sprite| sprite["texturePath"] == "sb/group.png")

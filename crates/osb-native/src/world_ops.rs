@@ -1007,6 +1007,7 @@ fn options2d(options: &BakeOptions) -> Scene2dOptions {
         tolerance_2d: options.tolerance_2d.unwrap_or(0.1),
         tolerance_1d: options.tolerance_1d.unwrap_or(0.001),
         decimals: options.decimals.unwrap_or(3),
+        sampling: Default::default(),
     }
 }
 
