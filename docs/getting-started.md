@@ -39,4 +39,7 @@ The same surface is generated for C#, Python, Go, Java, C++ and Rust.
 ## Next
 
 - [How it works](/how-it-works)
-- [SDK reference](/reference/api/)
+- SDK reference: each SDK's exact API (classes, methods, overloads and member names) is
+  described by its own OpenAPI document in
+  [`packages/openapi/sdk`](https://github.com/tochiResources/osb-toolkit/tree/dev/packages/openapi/sdk),
+  generated from the shared contract with the SDK's version.

@@ -162,8 +162,8 @@ Clean client classes are split by runtime-ness and category:
 
 The shared osu! geometry constants are available in every SDK as
 `StoryboardField` and `OsuPlayfield`, both as static constants and as stateless
-bridge operations (`StoryboardField.getSizeCompact` etc.) documented in the
-[reference](./reference/api/core/StoryboardField.md). The values are defined once
+bridge operations (`StoryboardField.getSizeCompact` etc.) described in each SDK's
+OpenAPI document (`packages/openapi/sdk`). The values are defined once
 in Rust and used by the runtime, preview builder, diagnostics and native bridge:
 
 | Constant                                | Value                   | Meaning                                                                                                            |

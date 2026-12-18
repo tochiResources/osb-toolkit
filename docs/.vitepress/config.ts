@@ -8,7 +8,7 @@ export default defineConfig({
   themeConfig: {
     nav: [
       { text: 'Guide', link: '/getting-started' },
-      { text: 'Reference', link: '/reference/api/' },
+      { text: 'Reference', link: '/reference/errors' },
     ],
     sidebar: [
       {
@@ -22,10 +22,7 @@ export default defineConfig({
       },
       {
         text: 'Reference',
-        items: [
-          { text: 'SDK reference', link: '/reference/api/' },
-          { text: 'Error codes', link: '/reference/errors' },
-        ],
+        items: [{ text: 'Error codes', link: '/reference/errors' }],
       },
     ],
     socialLinks: [{ icon: 'github', link: 'https://github.com/tochiResources/osb-toolkit' }],

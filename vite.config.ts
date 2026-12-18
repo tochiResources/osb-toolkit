@@ -30,7 +30,6 @@ export default defineConfig({
                         ignorePatterns: [
                             ...DEFAULT_FMT_IGNORE_PATTERNS,
                             '**/vite.config.ts',
-                            'docs/reference/api/**',
                             '**/.generated/**',
                             '**/generated/**',
                             'packages/js/src/generated/**',
