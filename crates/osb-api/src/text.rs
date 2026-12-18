@@ -4,8 +4,7 @@
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::math::{Color4, Vector2};
-use crate::model::Handle;
+use crate::math::{Color4, Vector2, Vector3};
 use osb_image::ImageOptions;
 
 /// Where a font comes from. With neither `path` nor `family` the built-in
@@ -345,26 +344,63 @@ fn default_text_directory() -> String {
     "sb/text".to_string()
 }
 
-/// One sprite of a created text.
+/// Create a text on a 2D layer: a parent node at `position` holding one centred
+/// sprite child per letter, word, sentence, line or paragraph, in reading order.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct TextSprite {
-    /// The sprite handle.
-    pub sprite: Handle,
-    /// The unit rendered by the sprite.
-    pub unit: TextUnitImage,
+pub struct Layer2dTextCreateRequest {
+    /// The layer to create the text on.
+    pub layer: crate::layers::Layer2d,
+    /// The text to render.
+    pub text: String,
+    /// Where the text's anchor is placed.
+    #[serde(default)]
+    pub position: Vector2,
+    /// Which units become separate sprites.
+    #[serde(default)]
+    pub unit: TextUnit,
+    /// The text style.
+    #[serde(default)]
+    pub style: TextStyle,
+    /// The mapset-relative directory the unit images are written to.
+    #[serde(default = "default_text_directory")]
+    pub directory: String,
+    /// The point of the text placed at `position`.
+    #[serde(default)]
+    pub anchor: crate::enums::OsbOrigin,
+    /// An optional node name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
-/// A text created on a layer.
+/// Create a text on a 3D layer: a parent node at `position` holding one centred
+/// sprite child per letter, word, sentence, line or paragraph, in reading order,
+/// laid out on the node's XY plane.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct TextGroup {
-    /// The group holding the text's sprites, as accepted by `Generator.getGroup`.
-    pub group: usize,
-    /// The unit sprites in reading order.
-    pub sprites: Vec<TextSprite>,
-    /// The measured layout.
-    pub metrics: TextMetrics,
+pub struct Layer3dTextCreateRequest {
+    /// The layer to create the text on.
+    pub layer: crate::layers::Layer3d,
+    /// The text to render.
+    pub text: String,
+    /// Where the text's anchor is placed.
+    #[serde(default)]
+    pub position: Vector3,
+    /// Which units become separate sprites.
+    #[serde(default)]
+    pub unit: TextUnit,
+    /// The text style.
+    #[serde(default)]
+    pub style: TextStyle,
+    /// The mapset-relative directory the unit images are written to.
+    #[serde(default = "default_text_directory")]
+    pub directory: String,
+    /// The point of the text placed at `position`.
+    #[serde(default)]
+    pub anchor: crate::enums::OsbOrigin,
+    /// An optional node name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 /// A request to create a text style with defaults filled in.

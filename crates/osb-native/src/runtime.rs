@@ -191,6 +191,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         | "Layer3d.createLineEx"
         | "Layer3d.createTriangle"
         | "Layer3d.createMesh" => layer_create_object(runtime, &value),
+        "Layer2d.createText" | "Layer3d.createText" => layer_create_text(runtime, &value),
         "Layer2d.getSprite"
         | "Layer2d.getAnimation"
         | "Layer2d.getLine"
@@ -2290,14 +2291,17 @@ fn create_group(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&LayerHandle { layer: handle.0 })
 }
 
-/// `Layer.createText` / `Group.createText`: render the text's units into the
-/// mapset and place one centred sprite per unit inside a new group.
-fn create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let request: osb_api::LayerTextCreateRequest = match parse_runtime(value) {
-        Ok(request) => request,
-        Err(error) => return error_response(error),
-    };
-    let directory = request.directory.trim_matches(['/', '\\']).replace('\\', "/");
+/// Render a text's units into `<mapset>/<directory>` and place them relative to
+/// `anchor`: each unit's mapset-relative texture and its offset in pixels.
+fn place_text_units(
+    runtime: &OsbTKRuntime,
+    text: &str,
+    unit: osb_api::TextUnit,
+    style: &osb_api::TextStyle,
+    directory: &str,
+    anchor: OsbOrigin,
+) -> Result<Vec<crate::scene_ops::TextUnitPlacement>, String> {
+    let directory = directory.trim_matches(['/', '\\']).replace('\\', "/");
     let mapset = runtime.context.mapset_path();
     let absolute = if mapset.is_empty() {
         std::path::PathBuf::from(&directory)
@@ -2305,21 +2309,17 @@ fn create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         std::path::Path::new(&mapset).join(&directory)
     };
     let units = osb_api::TextUnitsRequest {
-        text: request.text.clone(),
+        text: text.to_string(),
         directory: absolute.to_string_lossy().to_string(),
-        unit: request.unit,
-        style: request.style.clone(),
+        unit,
+        style: style.clone(),
         prefix: "text-".to_string(),
         cache: true,
         cleanup: false,
     };
-    let rendered = match osb_image_gen::text::render_units(&units) {
-        Ok(rendered) => rendered,
-        Err(error) => return error_response(format!("createText: {error}")),
-    };
-    let metrics = rendered.metrics;
-    let (width, height) = (metrics.width, metrics.height);
-    let (ax, ay) = match request.anchor {
+    let rendered = osb_image_gen::text::render_units(&units).map_err(|error| error.to_string())?;
+    let (width, height) = (rendered.metrics.width, rendered.metrics.height);
+    let (ax, ay) = match anchor {
         OsbOrigin::TopLeft => (0.0, 0.0),
         OsbOrigin::TopCentre => (width / 2.0, 0.0),
         OsbOrigin::TopRight => (width, 0.0),
@@ -2330,35 +2330,121 @@ fn create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         OsbOrigin::BottomCentre => (width / 2.0, height),
         OsbOrigin::BottomRight => (width, height),
     };
-    let group = runtime.storyboard.create_group(RuntimeLayerHandle(request.layer));
+    Ok(rendered
+        .units
+        .into_iter()
+        .map(|unit| {
+            let file = std::path::Path::new(&unit.path)
+                .file_name()
+                .map(|name| name.to_string_lossy().to_string())
+                .unwrap_or_default();
+            crate::scene_ops::TextUnitPlacement {
+                path: if directory.is_empty() {
+                    file
+                } else {
+                    format!("{directory}/{file}")
+                },
+                offset: (unit.center.x - ax, unit.center.y - ay),
+            }
+        })
+        .collect())
+}
+
+/// `Layer.createText` / `Group.createText`: render the text's units into the
+/// mapset and place one centred sprite per unit inside a new group.
+fn create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::LayerTextCreateRequest = match parse_runtime(value) {
+        Ok(request) => request,
+        Err(error) => return error_response(error),
+    };
+    let units = match place_text_units(
+        runtime,
+        &request.text,
+        request.unit,
+        &request.style,
+        &request.directory,
+        request.anchor,
+    ) {
+        Ok(units) => units,
+        Err(error) => return error_response(format!("createText: {error}")),
+    };
+    let group = runtime
+        .storyboard
+        .create_group(RuntimeLayerHandle(request.layer));
     if let Some(transform) = runtime.storyboard.group_mut(group).transform_mut() {
         transform.initial_position = Vec2::new(request.position.x, request.position.y);
     }
-    let mut sprites = Vec::new();
-    for mut unit in rendered.units {
-        let file = std::path::Path::new(&unit.path)
-            .file_name()
-            .map(|name| name.to_string_lossy().to_string())
-            .unwrap_or_default();
-        unit.path = if directory.is_empty() { file } else { format!("{directory}/{file}") };
-        let offset = Vec2::new(unit.center.x - ax, unit.center.y - ay);
-        let handle = runtime
+    for unit in units {
+        let offset = Vec2::new(unit.offset.0, unit.offset.1);
+        runtime
             .storyboard
-            .create_sprite_at(group, unit.path.clone(), OsbOrigin::Centre, offset);
-        sprites.push(osb_api::TextSprite {
-            sprite: osb_api::Handle { layer: handle.layer, sprite: handle.sprite },
-            unit,
-        });
+            .create_sprite_at(group, unit.path, OsbOrigin::Centre, offset);
     }
-    // `Generator.getGroup` takes the group's position among the storyboard's groups.
-    let ordinal = runtime
-        .storyboard
-        .layer_handles()
-        .iter()
-        .filter(|(_, layer)| layer.is_group())
-        .position(|(handle, _)| *handle == group)
-        .unwrap_or_default();
-    to_json(&osb_api::TextGroup { group: ordinal, sprites, metrics })
+    // The units are the group's sprites, in reading order (`Group.getSprite(index)`).
+    to_json(&LayerHandle { layer: group.0 })
+}
+
+/// `Layer2d.createText` / `Layer3d.createText`: render the text's units and create a
+/// node on the layer holding one sprite child per unit (`getChild(index)`).
+fn layer_create_text(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let op = other_op_name(value);
+    let (handle, osb_layer) = match bound_layer(runtime, value) {
+        Ok(bound) => bound,
+        Err(error) => return error_response(format!("{op}: {error}")),
+    };
+    if op == "Layer2d.createText" {
+        let request: osb_api::Layer2dTextCreateRequest = match parse_runtime(value) {
+            Ok(request) => request,
+            Err(error) => return error_response(error),
+        };
+        let units = match place_text_units(
+            runtime,
+            &request.text,
+            request.unit,
+            &request.style,
+            &request.directory,
+            request.anchor,
+        ) {
+            Ok(units) => units,
+            Err(error) => return error_response(format!("{op}: {error}")),
+        };
+        let mut node = crate::scene_ops::text_node2d(
+            request.name,
+            (request.position.x, request.position.y),
+            &units,
+        );
+        node.layer = Some(osb_layer);
+        node.reindex(runtime.generator_nodes2d.len());
+        runtime.generator_nodes2d.push(node.clone());
+        runtime.layer_nodes2d.push((handle, node.clone()));
+        to_json(&node)
+    } else {
+        let request: osb_api::Layer3dTextCreateRequest = match parse_runtime(value) {
+            Ok(request) => request,
+            Err(error) => return error_response(error),
+        };
+        let units = match place_text_units(
+            runtime,
+            &request.text,
+            request.unit,
+            &request.style,
+            &request.directory,
+            request.anchor,
+        ) {
+            Ok(units) => units,
+            Err(error) => return error_response(format!("{op}: {error}")),
+        };
+        let mut node = crate::scene_ops::text_node3d(
+            request.name,
+            [request.position.x, request.position.y, request.position.z],
+            &units,
+        );
+        node.layer = Some(osb_layer);
+        node.reindex(runtime.generator_nodes3d.len());
+        runtime.generator_nodes3d.push(node.clone());
+        runtime.layer_nodes3d.push((handle, node.clone()));
+        to_json(&node)
+    }
 }
 
 /// `Sprite.switchTexture`: hard-cut the sprite over to a new sprite with another texture.
@@ -2367,15 +2453,24 @@ fn switch_texture(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    let handle = SpriteHandle { layer: request.layer, sprite: request.sprite };
-    let next = runtime
+    let handle = SpriteHandle {
+        layer: request.layer,
+        sprite: request.sprite,
+    };
+    let next = runtime.storyboard.sprite_mut(handle).switch_texture(
+        request.time,
+        request.overlap,
+        request.texture_path,
+    );
+    let layer = runtime
         .storyboard
-        .sprite_mut(handle)
-        .switch_texture(request.time, request.overlap, request.texture_path);
-    let layer = runtime.storyboard.group_mut(RuntimeLayerHandle(request.layer));
+        .group_mut(RuntimeLayerHandle(request.layer));
     let sprite = layer.sprites().len();
     layer.add_sprite(next);
-    to_json(&osb_api::Handle { layer: request.layer, sprite })
+    to_json(&osb_api::Handle {
+        layer: request.layer,
+        sprite,
+    })
 }
 
 fn group_reverse_depth(runtime: &mut OsbTKRuntime, value: &Value) -> String {
@@ -3349,10 +3444,16 @@ mod tests {
 
     #[test]
     fn creates_text_groups_and_switches_textures() {
-        let mapset = std::env::temp_dir().join(format!("osbtk-text-runtime-{}", std::process::id()));
+        let mapset =
+            std::env::temp_dir().join(format!("osbtk-text-runtime-{}", std::process::id()));
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
-        runtime.context.set_asset_root(mapset.to_string_lossy().to_string());
-        let layer = run(&mut runtime, serde_json::json!({ "op": "Generator.getLayer", "name": "Foreground" }));
+        runtime
+            .context
+            .set_asset_root(mapset.to_string_lossy().to_string());
+        let layer = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer", "name": "Foreground" }),
+        );
         let text = run(
             &mut runtime,
             serde_json::json!({
@@ -3363,12 +3464,21 @@ mod tests {
                 "style": { "size": 16 }
             }),
         );
-        let sprites = text["sprites"].as_array().expect("sprites");
-        assert_eq!(sprites.len(), 4, "{text}");
-        assert_eq!(sprites[0]["unit"]["path"], sprites[2]["unit"]["path"]);
-        assert!(sprites[0]["unit"]["path"].as_str().unwrap().starts_with("sb/text/text-"));
-        assert!(mapset.join(sprites[0]["unit"]["path"].as_str().unwrap()).exists());
-        let sprite = &sprites[0]["sprite"];
+        let listed = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Group.sprites", "layer": text["layer"] }),
+        );
+        let sprites = listed["sprites"].as_array().expect("sprites");
+        assert_eq!(sprites.len(), 4, "{listed}");
+        assert_eq!(sprites[0]["texturePath"], sprites[2]["texturePath"]);
+        let path = sprites[0]["texturePath"].as_str().unwrap();
+        assert!(path.starts_with("sb/text/text-"), "{path}");
+        assert!(mapset.join(path).exists());
+        let sprite = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Group.getSprite", "layer": text["layer"], "index": 0 }),
+        );
+        let sprite = &sprite;
         run(
             &mut runtime,
             serde_json::json!({
@@ -3385,6 +3495,77 @@ mod tests {
             }),
         );
         assert_eq!(switched["layer"], sprite["layer"]);
+        let _ = std::fs::remove_dir_all(mapset);
+    }
+
+    #[test]
+    fn creates_axis_texts_with_unit_children() {
+        let mapset = std::env::temp_dir().join(format!("osbtk-text-axis-{}", std::process::id()));
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        runtime
+            .context
+            .set_asset_root(mapset.to_string_lossy().to_string());
+        let layer = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer2d", "name": "Foreground" }),
+        );
+        let text = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer2d.createText", "layer": layer, "text": "hi hi", "name": "title",
+                "position": { "x": 320, "y": 240 }, "anchor": "Centre", "style": { "size": 16 }
+            }),
+        );
+        let children = text["children"].as_array().expect("children");
+        assert_eq!(children.len(), 4, "{text}");
+        assert_eq!(text["name"], "title");
+        assert_eq!(
+            text["transform"]["position"]["keys"][0]["value"],
+            serde_json::json!([320.0, 240.0])
+        );
+        let first = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object2d.getChild", "object": text, "index": 0 }),
+        );
+        let path = first["sprite"]["texturePath"]
+            .as_str()
+            .expect("texture")
+            .to_string();
+        assert!(path.starts_with("sb/text/text-"), "{first}");
+        assert!(mapset.join(&path).exists());
+        assert_eq!(children[2]["sprite"]["texturePath"], path.as_str());
+        let missing = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object2d.getChild", "object": text, "index": 9 }),
+        );
+        assert!(missing["error"].is_string());
+
+        let layer3d = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.getLayer3d", "name": "Foreground" }),
+        );
+        let text3d = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer3d.createText", "layer": layer3d, "text": "ab", "unit": "Letter",
+                "position": { "x": 0, "y": 0, "z": 10 }, "style": { "size": 16 }
+            }),
+        );
+        assert_eq!(
+            text3d["children"].as_array().map(Vec::len),
+            Some(2),
+            "{text3d}"
+        );
+        let unit = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Object3d.getChild", "object": text3d, "index": 1 }),
+        );
+        assert_eq!(unit["kind"], "sprite", "{unit}");
+        // Y-up: a unit left of centre on one line sits at y = 0, the second to the right.
+        assert!(
+            unit["position"][0]["value"][0].as_f64().unwrap() > 0.0,
+            "{unit}"
+        );
         let _ = std::fs::remove_dir_all(mapset);
     }
 

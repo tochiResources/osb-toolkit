@@ -1161,6 +1161,28 @@ pub struct Object2dAddChildrenRequest {
     pub children: Vec<Node2dChild>,
 }
 
+/// Look up a child of a 2D object by index.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Object2dGetChildRequest {
+    /// The 2D parent object.
+    #[serde(alias = "node")]
+    pub object: Object2d,
+    /// The zero-based child index.
+    pub index: usize,
+}
+
+/// Look up a child of a 3D object by index.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dGetChildRequest {
+    /// The 3D parent object.
+    #[serde(alias = "node")]
+    pub object: Object3d,
+    /// The zero-based child index.
+    pub index: usize,
+}
+
 /// Remove a child from a 2D object by index.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]

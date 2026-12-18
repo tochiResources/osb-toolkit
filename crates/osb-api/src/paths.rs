@@ -8,6 +8,7 @@
 //! generated classes. The stateless surface (version, parsing, easing, curves
 //! and origin math) is the `Core` class.
 
+use crate::command_factory::*;
 use crate::curve::{
     ArcRequest, BooleanRequest, ContourListResult, EllipseRequest, FitRequest, FitResult,
     LineIntersectRequest, OptionalPointResult, StrokeRequest,
@@ -106,7 +107,6 @@ use crate::optimize::{
     OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest,
 };
 use crate::request::{
-    SpriteSwitchTextureRequest,
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
@@ -117,8 +117,8 @@ use crate::request::{
     RandomRequest, RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest,
     SampleWriteOsbRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
     SpriteClearRequest, SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest,
-    SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest,
-    TextRequest, TimeRequest,
+    SpriteSwitchTextureRequest, SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest,
+    StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 use crate::response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, GroupDiscardResult,
@@ -141,11 +141,10 @@ use crate::scene_ops::{
     Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
     TimeRangeResult,
 };
-use crate::command_factory::*;
-use crate::text::*;
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard, StoryboardCommand};
 use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
 use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
+use crate::text::*;
 use crate::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
@@ -2159,9 +2158,9 @@ pub(crate) fn text_render_units() {}
     path = "/runtime/Layer.createText",
     tag = "Layer",
     operation_id = "Layer.createText",
-    description = "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+    description = "Create a text as a sprite group on this layer: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.",
     request_body = LayerTextCreateRequest,
-    responses((status = 200, description = "The text group, its unit sprites and the layout", body = TextGroup))
+    responses((status = 200, description = "The group holding the text's unit sprites, in reading order", body = LayerHandle))
 )]
 #[allow(dead_code)]
 pub(crate) fn layer_create_text() {}
@@ -2171,9 +2170,9 @@ pub(crate) fn layer_create_text() {}
     path = "/runtime/Group.createText",
     tag = "Group",
     operation_id = "Group.createText",
-    description = "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a group placed at `position`, so group commands animate the whole text and sprite commands single units.",
+    description = "Create a text as a sprite group on this group: one sprite per letter, word, sentence, line or paragraph inside a new group placed at `position`. The group's sprites are the units in reading order (`Group.getSprite(index)`), so group commands animate the whole text and sprite commands single units.",
     request_body = LayerTextCreateRequest,
-    responses((status = 200, description = "The text group, its unit sprites and the layout", body = TextGroup))
+    responses((status = 200, description = "The group holding the text's unit sprites, in reading order", body = LayerHandle))
 )]
 #[allow(dead_code)]
 pub(crate) fn group_create_text() {}

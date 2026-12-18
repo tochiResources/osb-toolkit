@@ -781,6 +781,20 @@ fn add_child(value: &Value, dimension: u8, multiple: bool) -> String {
     }
 }
 
+/// `Object2d.getChild` / `Object3d.getChild`: the child node at `index`.
+fn get_child(value: &Value) -> String {
+    let object = target(value, "object").or_else(|| value.get("object"));
+    let index = value.get("index").and_then(Value::as_u64).unwrap_or(0) as usize;
+    match object
+        .and_then(|object| object.get("children"))
+        .and_then(Value::as_array)
+        .and_then(|children| children.get(index))
+    {
+        Some(child) => to_json(child),
+        None => error_json(&format!("getChild: no child at index {index}")),
+    }
+}
+
 fn remove_child(value: &Value, dimension: u8, multiple: bool) -> String {
     let mut object = target(value, "object")
         .or_else(|| value.get("object"))
@@ -1930,6 +1944,7 @@ pub fn dispatch(op: &str, value: &Value) -> Option<String> {
         ("Object2d", "addChildren") => Some(add_child(value, 2, true)),
         ("Object3d", "addChild") => Some(add_child(value, 3, false)),
         ("Object3d", "addChildren") => Some(add_child(value, 3, true)),
+        ("Object2d" | "Object3d", "getChild") => Some(get_child(value)),
         ("Object2d", "removeChild") => Some(remove_child(value, 2, false)),
         ("Object2d", "removeChildren") => Some(remove_child(value, 2, true)),
         ("Object3d", "removeChild") => Some(remove_child(value, 3, false)),

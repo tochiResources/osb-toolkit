@@ -734,7 +734,7 @@ pub fn generator_create_node3d(value: &Value) -> String {
     }
 }
 
-fn empty_node3d() -> Node3d {
+pub(crate) fn empty_node3d() -> Node3d {
     Node3d {
         index: 0,
         name: None,
@@ -847,6 +847,158 @@ pub fn object2d_add_children(value: &Value) -> String {
     node2d_add_children(value)
 }
 
+/// `Layer2d.create*` / `Layer3d.create*`: build the object value and assign
+/// the osu! layer of the layer it is created on.
+pub fn layer_object_value(op: &str, value: &Value, osb_layer: osb_api::OsbLayer) -> String {
+    let response = match op {
+        "Layer2d.createSprite" | "Layer2d.createAnimation" => scene2d_create_sprite(value),
+        "Layer2d.createLine" => line2d_create(value),
+        "Layer2d.createTriangle" => triangle2d_create(value),
+        "Layer2d.createMesh" => mesh2d_create(value),
+        "Layer3d.createSprite" | "Layer3d.createAnimation" => scene3d_create_sprite(value),
+        "Layer3d.createLine" => line3d_create(value),
+        "Layer3d.createLineEx" => line3d_ex_create(value),
+        "Layer3d.createTriangle" => triangle3d_create(value),
+        "Layer3d.createMesh" => mesh3d_create(value),
+        _ => return error_json(&format!("unsupported layer factory: {op}")),
+    };
+    let mut object: Value = match serde_json::from_str(&response) {
+        Ok(object) => object,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    if object.get("error").is_some() {
+        return response;
+    }
+    if let Some(map) = object.as_object_mut() {
+        map.insert(
+            "layer".to_string(),
+            serde_json::to_value(osb_layer).unwrap_or(Value::Null),
+        );
+    }
+    to_json(&object)
+}
+
+/// The osu! layer carried by a bound `Layer2d`/`Layer3d` value.
+pub fn bound_osb_layer(value: &Value) -> osb_api::OsbLayer {
+    value
+        .get("layer")
+        .and_then(|layer| layer.get("osbLayer"))
+        .and_then(|layer| serde_json::from_value(layer.clone()).ok())
+        .unwrap_or_default()
+}
+
+/// Stateless `getLayer2d`/`getLayer3d` (no live runtime): binds a standard
+/// osu! layer, or a custom name on its requested osu! layer (default
+/// `Foreground`), with the standard layer id as its handle.
+pub fn stateless_axis_layer(value: &Value) -> String {
+    let request: osb_api::LayerHandleRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let standard = osb_api::OsbLayer::all();
+    let (name, osb_layer) = match (request.name.as_deref(), request.index) {
+        (Some(name), _) => {
+            let osb_layer = osb_api::OsbLayer::from_name(name)
+                .or(request.osb_layer)
+                .unwrap_or(osb_api::OsbLayer::Foreground);
+            (name.to_string(), osb_layer)
+        }
+        (None, Some(index)) => match standard.get(index) {
+            Some(layer) => (layer.name().to_string(), *layer),
+            None => return error_json("getLayer: no layer matches the requested index"),
+        },
+        (None, None) => return error_json("getLayer requires `name` or `index`"),
+    };
+    to_json(&serde_json::json!({
+        "layer": osb_layer.osb_id(),
+        "name": name,
+        "osbLayer": osb_layer,
+    }))
+}
+
+/// One placed text unit: its mapset-relative texture and its offset from the text anchor
+/// in storyboard pixels (`+y` down).
+pub struct TextUnitPlacement {
+    pub path: String,
+    pub offset: (f64, f64),
+}
+
+fn position_channel(x: f64, y: f64) -> osb_api::storyboarding2d::Transform2d {
+    osb_api::storyboarding2d::Transform2d {
+        position: Some(osb_api::storyboarding2d::Channel2d {
+            keys: vec![osb_api::storyboarding2d::ChannelKeyframe {
+                time: 0.0,
+                value: vec![x, y],
+                easing: None,
+            }],
+        }),
+        ..Default::default()
+    }
+}
+
+/// A 2D text node at `position` holding one centred sprite child per unit.
+pub fn text_node2d(
+    name: Option<String>,
+    position: (f64, f64),
+    units: &[TextUnitPlacement],
+) -> osb_api::storyboarding2d::Node2d {
+    let mut node = osb_api::storyboarding2d::Node2d {
+        name,
+        transform: Some(position_channel(position.0, position.1)),
+        children: units
+            .iter()
+            .map(|unit| osb_api::storyboarding2d::Node2d {
+                transform: Some(position_channel(unit.offset.0, unit.offset.1)),
+                sprite: Some(osb_api::storyboarding2d::Sprite2d {
+                    texture_path: unit.path.clone(),
+                    origin: OsbOrigin::Centre,
+                    additive: None,
+                    commands: Vec::new(),
+                    frames: None,
+                    frame_delay: None,
+                    loop_type: None,
+                }),
+                ..Default::default()
+            })
+            .collect(),
+        ..Default::default()
+    };
+    node.reindex_children();
+    node
+}
+
+/// A 3D text node at `position` holding one centred sprite child per unit on its
+/// XY plane (3D is Y-up, so the storyboard's downward offsets are negated).
+pub fn text_node3d(
+    name: Option<String>,
+    position: [f64; 3],
+    units: &[TextUnitPlacement],
+) -> Node3d {
+    let mut node = empty_node3d();
+    node.name = name;
+    node.kind = Some(osb_api::storyboarding3d::Node3dKind::Group);
+    node.position = vec![osb_api::storyboarding3d::Keyframe3 {
+        time: 0.0,
+        value: position,
+    }];
+    node.children = units
+        .iter()
+        .map(|unit| {
+            let mut child = empty_node3d();
+            child.kind = Some(osb_api::storyboarding3d::Node3dKind::Sprite);
+            child.sprite = unit.path.clone();
+            child.origin = Some(4);
+            child.position = vec![osb_api::storyboarding3d::Keyframe3 {
+                time: 0.0,
+                value: [unit.offset.0, -unit.offset.1, 0.0],
+            }];
+            child
+        })
+        .collect();
+    node.reindex_children();
+    node
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -936,73 +1088,4 @@ mod tests {
         let output: Value = serde_json::from_str(&node3d_add_children(&invalid)).unwrap();
         assert!(output["error"].is_string());
     }
-}
-
-/// `Layer2d.create*` / `Layer3d.create*`: build the object value and assign
-/// the osu! layer of the layer it is created on.
-pub fn layer_object_value(op: &str, value: &Value, osb_layer: osb_api::OsbLayer) -> String {
-    let response = match op {
-        "Layer2d.createSprite" | "Layer2d.createAnimation" => scene2d_create_sprite(value),
-        "Layer2d.createLine" => line2d_create(value),
-        "Layer2d.createTriangle" => triangle2d_create(value),
-        "Layer2d.createMesh" => mesh2d_create(value),
-        "Layer3d.createSprite" | "Layer3d.createAnimation" => scene3d_create_sprite(value),
-        "Layer3d.createLine" => line3d_create(value),
-        "Layer3d.createLineEx" => line3d_ex_create(value),
-        "Layer3d.createTriangle" => triangle3d_create(value),
-        "Layer3d.createMesh" => mesh3d_create(value),
-        _ => return error_json(&format!("unsupported layer factory: {op}")),
-    };
-    let mut object: Value = match serde_json::from_str(&response) {
-        Ok(object) => object,
-        Err(error) => return error_json(&error.to_string()),
-    };
-    if object.get("error").is_some() {
-        return response;
-    }
-    if let Some(map) = object.as_object_mut() {
-        map.insert(
-            "layer".to_string(),
-            serde_json::to_value(osb_layer).unwrap_or(Value::Null),
-        );
-    }
-    to_json(&object)
-}
-
-/// The osu! layer carried by a bound `Layer2d`/`Layer3d` value.
-pub fn bound_osb_layer(value: &Value) -> osb_api::OsbLayer {
-    value
-        .get("layer")
-        .and_then(|layer| layer.get("osbLayer"))
-        .and_then(|layer| serde_json::from_value(layer.clone()).ok())
-        .unwrap_or_default()
-}
-
-/// Stateless `getLayer2d`/`getLayer3d` (no live runtime): binds a standard
-/// osu! layer, or a custom name on its requested osu! layer (default
-/// `Foreground`), with the standard layer id as its handle.
-pub fn stateless_axis_layer(value: &Value) -> String {
-    let request: osb_api::LayerHandleRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let standard = osb_api::OsbLayer::all();
-    let (name, osb_layer) = match (request.name.as_deref(), request.index) {
-        (Some(name), _) => {
-            let osb_layer = osb_api::OsbLayer::from_name(name)
-                .or(request.osb_layer)
-                .unwrap_or(osb_api::OsbLayer::Foreground);
-            (name.to_string(), osb_layer)
-        }
-        (None, Some(index)) => match standard.get(index) {
-            Some(layer) => (layer.name().to_string(), *layer),
-            None => return error_json("getLayer: no layer matches the requested index"),
-        },
-        (None, None) => return error_json("getLayer requires `name` or `index`"),
-    };
-    to_json(&serde_json::json!({
-        "layer": osb_layer.osb_id(),
-        "name": name,
-        "osbLayer": osb_layer,
-    }))
 }

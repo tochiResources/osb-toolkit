@@ -55,6 +55,15 @@ runtime_op!(
     Object2d
 );
 runtime_op!(
+    object2d_get_child,
+    "Object2d",
+    "Object2d.getChild",
+    "/runtime/Object2d.getChild",
+    "Return the child at an index of a 2D parent object, such as one unit of a text.",
+    Object2dGetChildRequest,
+    Node2d
+);
+runtime_op!(
     object2d_remove_child,
     "Object2d",
     "Object2d.removeChild",
@@ -354,7 +363,7 @@ runtime_op!(
     "Object3d",
     "Object3d.addChild",
     "/runtime/Object3d.addChild",
-    "Append a child object to a 2D (3D) parent object and return the updated object.",
+    "Append a child object to a 3D parent object and return the updated object.",
     Object3dAddChildRequest,
     Object3d
 );
@@ -363,16 +372,25 @@ runtime_op!(
     "Object3d",
     "Object3d.addChildren",
     "/runtime/Object3d.addChildren",
-    "Append several children to a 2D (3D) parent object and return the updated object.",
+    "Append several children to a 3D parent object and return the updated object.",
     Object3dAddChildrenRequest,
     Object3d
+);
+runtime_op!(
+    object3d_get_child,
+    "Object3d",
+    "Object3d.getChild",
+    "/runtime/Object3d.getChild",
+    "Return the child at an index of a 3D parent object, such as one unit of a text.",
+    Object3dGetChildRequest,
+    Node3d
 );
 runtime_op!(
     object3d_remove_child,
     "Object3d",
     "Object3d.removeChild",
     "/runtime/Object3d.removeChild",
-    "Remove a child by index from a 2D (3D) parent object and return the updated object.",
+    "Remove a child by index from a 3D parent object and return the updated object.",
     Object3dRemoveChildRequest,
     Object3d
 );
@@ -381,7 +399,7 @@ runtime_op!(
     "Object3d",
     "Object3d.removeChildren",
     "/runtime/Object3d.removeChildren",
-    "Remove several children by index from a 2D (3D) parent object and return the updated object.",
+    "Remove several children by index from a 3D parent object and return the updated object.",
     Object3dRemoveChildrenRequest,
     Object3d
 );
@@ -3573,6 +3591,15 @@ runtime_op!(
     Object2d
 );
 runtime_op!(
+    layer2d_create_text,
+    "Layer2d",
+    "Layer2d.createText",
+    "/runtime/Layer2d.createText",
+    "Create a text on the layer: a 2D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order (`getChild(index)`), so node commands animate the whole text and child commands single units.",
+    crate::text::Layer2dTextCreateRequest,
+    Node2d
+);
+runtime_op!(
     layer2d_get_sprite,
     "Layer2d",
     "Layer2d.getSprite",
@@ -3670,6 +3697,15 @@ runtime_op!(
     "Create a 3D mesh on the layer; the layer is assigned from this layer.",
     Layer3dMeshCreateRequest,
     Object3d
+);
+runtime_op!(
+    layer3d_create_text,
+    "Layer3d",
+    "Layer3d.createText",
+    "/runtime/Layer3d.createText",
+    "Create a text on the layer: a 3D node at `position` holding one sprite child per letter, word, sentence, line or paragraph in reading order on its XY plane (`getChild(index)`), so node commands animate the whole text and child commands single units.",
+    crate::text::Layer3dTextCreateRequest,
+    Node3d
 );
 runtime_op!(
     layer3d_get_sprite,
