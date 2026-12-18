@@ -60,9 +60,21 @@ pub struct SceneCreateRequest {
 
 /// A `Generator.generateScene` request: the scene to bake.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct SceneGenerateRequest {
     /// The 2D or 3D scene.
     pub scene: Scene,
+    /// The generate options (time step, sampling, filters, easing intensities,
+    /// offsets and loops), from `Generator.createGenerateOptions`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub options: Option<crate::sampling::GenerateOptions>,
+}
+
+impl SceneGenerateRequest {
+    /// The generate options this request describes.
+    pub fn resolve(&self) -> crate::sampling::GenerateOptions {
+        self.options.clone().unwrap_or_default()
+    }
 }
 
 /// A 2D-or-3D camera value.

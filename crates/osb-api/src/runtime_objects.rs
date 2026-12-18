@@ -1297,6 +1297,13 @@ pub struct Object2dConfiguration {
     /// The active level-of-detail level.
     #[serde(default)]
     pub lod_level: Option<usize>,
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 /// Set a 2D object's static configuration and return its information.
@@ -1355,6 +1362,13 @@ pub struct Object3dConfiguration {
     /// The active level-of-detail level.
     #[serde(default)]
     pub lod_level: Option<usize>,
+    /// The in point (ms): sprites start exactly there, like an After Effects
+    /// layer. Children inherit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms): sprites end exactly there. Children inherit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 /// Set a 3D object's static configuration and return its information.

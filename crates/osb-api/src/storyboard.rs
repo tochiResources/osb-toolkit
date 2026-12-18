@@ -483,7 +483,8 @@ impl CommandValue {
 }
 
 impl StoryboardCommandKind {
-    fn to_runtime(self) -> RuntimeCommandType {
+    /// The runtime command type of this kind.
+    pub fn to_runtime(self) -> RuntimeCommandType {
         match self {
             StoryboardCommandKind::Move => RuntimeCommandType::Move,
             StoryboardCommandKind::MoveX => RuntimeCommandType::MoveX,

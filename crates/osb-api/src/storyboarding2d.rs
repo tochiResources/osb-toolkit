@@ -217,6 +217,7 @@ pub struct Node2d {
     /// values and their children). Operations on a value with an id update and
     /// read the stored object, so the value never needs refreshing.
     #[serde(default, skip_serializing_if = "Option::is_none")]
+    #[schema(read_only)]
     pub id: Option<u64>,
     /// A label for debugging.
     #[serde(default)]
@@ -255,6 +256,14 @@ pub struct Node2d {
     /// Whether children inherit this node's tint.
     #[serde(default)]
     pub inherits_color: Option<bool>,
+    /// The in point (ms): the object's sprites start exactly there, like an After
+    /// Effects layer (commands are clipped and the state there is held).
+    /// Children inherit it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms): the object's sprites end exactly there.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
 }
 
 impl Node2d {

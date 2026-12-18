@@ -821,3 +821,69 @@ pub struct SpriteSwitchTextureRequest {
     #[serde(default)]
     pub overlap: f64,
 }
+
+/// Set a sprite's (or animation's) static configuration: name, export flags and
+/// After Effects-style in/out points. Output clips the commands to the points:
+/// commands crossing a point are split there and the state at the in point is
+/// held, like a texture switch, so motion stays continuous.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SpriteConfigureRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sprite handle.
+    pub sprite: usize,
+    /// The sprite's name.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// Whether the sprite is excluded from output.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The command split threshold for `.osb` export.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub command_split_threshold: Option<f64>,
+    /// The in point (ms); a negative value clears it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms); a negative value clears it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
+}
+
+/// Set a sample's static configuration: export flag and in/out points (a
+/// sample playing outside them is dropped from output).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct SampleConfigureRequest {
+    /// The layer handle.
+    pub layer: usize,
+    /// The sample handle.
+    pub sample: usize,
+    /// Whether the sample is excluded from output.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub exclude: Option<bool>,
+    /// The in point (ms); a negative value clears it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms); a negative value clears it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
+}
+
+/// Set a layer's or group's static configuration: reverse depth and in/out
+/// points applied to every sprite and sample in it (intersected with their own).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct LayerConfigureRequest {
+    /// The layer or group handle.
+    pub layer: usize,
+    /// Whether children are emitted in reverse order.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub reverse_depth: Option<bool>,
+    /// The in point (ms); a negative value clears it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub in_point: Option<f64>,
+    /// The out point (ms); a negative value clears it.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub out_point: Option<f64>,
+}

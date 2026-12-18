@@ -93,6 +93,12 @@ pub struct SpriteInfo {
     pub exclude: bool,
     /// The command split threshold for `.osb` export (`0` disables splitting).
     pub command_split_threshold: f64,
+    /// The effective in point (ms): the configured one, or the start of the
+    /// sprite's command set when none is set.
+    pub in_point: f64,
+    /// The effective out point (ms): the configured one, or the end of the
+    /// sprite's command set when none is set.
+    pub out_point: f64,
     /// The earliest command/group time, or `0` when the sprite has none.
     pub start_time: f64,
     /// The latest command/group time, or `0` when the sprite has none.
@@ -161,6 +167,12 @@ pub struct SampleInfo {
     pub layer: usize,
     /// The sample index within its layer.
     pub sample: usize,
+    /// The effective in point (ms): the configured one, or the sample's time
+    /// when none is set.
+    pub in_point: f64,
+    /// The effective out point (ms): the configured one, or the sample's time
+    /// when none is set.
+    pub out_point: f64,
     /// The sample's storyboard data.
     #[serde(flatten)]
     pub base: crate::storyboard::StoryboardSample,

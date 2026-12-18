@@ -27,6 +27,7 @@ pub mod response;
 pub mod runtime_classes;
 pub mod runtime_objects;
 pub mod runtime_paths;
+pub mod sampling;
 pub mod scene_convert;
 pub mod scene_ops;
 pub mod storyboard;
@@ -102,12 +103,12 @@ pub use request::{
     GroupAddIndexRequest, GroupBoundsRequest, GroupChangePositionRequest,
     GroupClearCommandsRequest, GroupClearRequest, GroupCommandRequest, GroupInitialStateRequest,
     GroupRequest, GroupReverseDepthRequest, GroupTimeRequest, HandleRequest, InScreenBoundsRequest,
-    LayerHandleRequest, LayerObjectRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
-    SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest,
-    SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest,
-    SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest,
-    SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest,
-    TimeRequest,
+    LayerConfigureRequest, LayerHandleRequest, LayerObjectRequest, RandomIntRequest, RandomRequest,
+    RandomSeedRequest, SampleConfigureRequest, SampleExcludeRequest, SampleHandleRequest,
+    SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest, SpriteBoundsRequest,
+    SpriteClearCommandsRequest, SpriteClearRequest, SpriteConfigureRequest, SpriteExcludeRequest,
+    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
+    StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,
@@ -124,6 +125,7 @@ pub use runtime_classes::{
     OptionalControlPointResult, TimingPointsResult, TimingTick, TimingTickRequest,
     TimingTickSpanRequest, TimingTicksResult,
 };
+pub use sampling::*;
 pub use scene_convert::{
     convert_node2d_child, convert_node3d_child, layer_to_node2d, layer_to_node3d, sprite_to_node2d,
     sprite_to_node3d,
