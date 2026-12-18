@@ -154,6 +154,12 @@ pub struct NodeInput {
     /// Whether this object draws below its parent sprite.
     #[serde(default)]
     pub draw_below_parent: Option<bool>,
+    /// The in point (ms).
+    #[serde(default)]
+    pub in_point: Option<f64>,
+    /// The out point (ms).
+    #[serde(default)]
+    pub out_point: Option<f64>,
     /// Whether this object's children inherit its osu! layer.
     #[serde(default)]
     pub children_inherit_layer: Option<bool>,
@@ -1327,6 +1333,8 @@ pub fn build_node_base(input: &NodeInput) -> Node3d {
     node.sorter_type = input.sorter.unwrap_or_default();
     node.sort_index = input.sort_index.unwrap_or(0.0);
     node.draw_below_parent = input.draw_below_parent.unwrap_or(false);
+    node.in_point = input.in_point;
+    node.out_point = input.out_point;
     node.children_inherit_layer = input.children_inherit_layer.unwrap_or(false);
     node.within_composition = input.within_composition.unwrap_or(false);
     node.is_scene = input.is_scene.unwrap_or(false);

@@ -66,7 +66,7 @@ pub struct SpriteState {
 
 /// A sprite leaf's identity, stable across time (so the bake can group its
 /// per-time samples into one output sprite).
-#[derive(Debug, Clone, PartialEq, Eq)]
+#[derive(Debug, Clone, PartialEq)]
 pub struct LeafMeta {
     pub sprite_path: String,
     pub origin: OsbOrigin,
@@ -74,6 +74,8 @@ pub struct LeafMeta {
     pub additive: bool,
     /// Whether the leaf is drawn mirrored horizontally (mesh faces from behind).
     pub flip_h: bool,
+    /// The leaf's in/out points, intersected along its ancestors.
+    pub range: (Option<f64>, Option<f64>),
 }
 
 /// The base of every 3D scene object.
@@ -331,6 +333,11 @@ pub struct Node3d {
     pub inherits_z_depth: bool,
     /// A 2D subtree drawn in this node's local space (2D content in a 3D scene).
     pub scene2d: Option<Box<Node2d>>,
+    /// The in point (ms): the node's sprites are written from it, so they start
+    /// exactly there (like an After Effects layer). Children inherit it.
+    pub in_point: Option<f64>,
+    /// The out point (ms): the node's sprites are written until it.
+    pub out_point: Option<f64>,
 }
 
 impl Default for Node3d {
@@ -365,6 +372,8 @@ impl Default for Node3d {
             inherits_rotation: true,
             inherits_z_depth: true,
             scene2d: None,
+            in_point: None,
+            out_point: None,
         }
     }
 }
@@ -552,6 +561,7 @@ impl Sprite3d {
             osb_layer: self.node.layer,
             additive: self.additive,
             flip_h: false,
+            range: (None, None),
         }
     }
 
@@ -712,6 +722,7 @@ impl Object3d for Line3d {
             osb_layer: self.node.layer,
             additive: false,
             flip_h: false,
+            range: (None, None),
         });
     }
 
@@ -819,6 +830,7 @@ impl Object3d for Line3dEx {
             osb_layer: self.node.layer,
             additive: false,
             flip_h,
+            range: (None, None),
         };
         out.push(meta(self.body_path.clone(), false));
         if let Some(edge) = &self.edge_path {
@@ -1013,6 +1025,7 @@ impl Object3d for Triangle3d {
                 osb_layer: self.node.layer,
                 additive: false,
                 flip_h,
+                range: (None, None),
             });
         }
     }
@@ -1112,6 +1125,7 @@ impl Object3d for Mesh3d {
                     osb_layer: self.node.layer,
                     additive: false,
                     flip_h: index == 1,
+                    range: (None, None),
                 });
             }
         }

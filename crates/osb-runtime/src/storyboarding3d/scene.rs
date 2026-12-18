@@ -1,4 +1,4 @@
-use crate::animations::KeyframedValue;
+use crate::animations::{ChannelReducers, KeyframedValue, SceneSampling};
 use crate::math::{Color4, Vec2};
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
@@ -7,7 +7,7 @@ use crate::storyboarding3d::node::{
     state_of, LeafMeta, Object3d, Object3dState, SorterType, SpriteState,
 };
 use crate::storyboarding3d::optimize::{
-    spans_1d, spans_2d, spans_color, BakedCommand, CommandKind,
+    position_spans, scale_spans, spans_1d, spans_color, BakedCommand, CommandKind,
 };
 
 /// Options controlling the bake.
@@ -23,6 +23,9 @@ pub struct BakeOptions {
     pub tolerance_1d: f64,
     /// Decimal places to round each simplified value to.
     pub decimals: u32,
+    /// Per-command-kind sampling; unset kinds use the tolerances above with
+    /// Douglas-Peucker.
+    pub sampling: SceneSampling,
     /// Sample times concurrently (default on).
     pub multithreaded: bool,
     /// Subdivide the time domain where projected motion exceeds
@@ -36,6 +39,18 @@ pub struct BakeOptions {
     pub depth_buckets: u8,
 }
 
+impl BakeOptions {
+    /// The channel reducers these options describe.
+    pub fn reducers(&self) -> ChannelReducers {
+        ChannelReducers {
+            tolerance_2d: self.tolerance_2d,
+            tolerance_1d: self.tolerance_1d,
+            decimals: self.decimals,
+            sampling: self.sampling,
+        }
+    }
+}
+
 impl Default for BakeOptions {
     fn default() -> Self {
         BakeOptions {
@@ -45,6 +60,7 @@ impl Default for BakeOptions {
             tolerance_2d: 0.1,
             tolerance_1d: 0.001,
             decimals: 3,
+            sampling: SceneSampling::default(),
             multithreaded: true,
             adaptive_sampling: true,
             adaptive_tolerance_px: 0.5,
@@ -81,8 +97,8 @@ impl BakedSprite {
     /// Flattens the simplified channels into `.osb`-compatible command spans.
     pub fn commands(&self) -> Vec<BakedCommand> {
         let mut commands = Vec::new();
-        commands.extend(spans_2d(CommandKind::Move, &self.position));
-        commands.extend(spans_2d(CommandKind::ScaleVec, &self.scale));
+        commands.extend(position_spans(&self.position));
+        commands.extend(scale_spans(&self.scale));
         commands.extend(spans_1d(CommandKind::Rotate, &self.rotation));
         commands.extend(spans_1d(CommandKind::Fade, &self.opacity));
         commands.extend(spans_color(&self.color));
@@ -94,6 +110,7 @@ impl BakedSprite {
                 end_time: end,
                 start: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
                 end: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
+                easing: crate::animations::OsbEasing::None,
             });
         }
         if self.flip_h {
@@ -103,6 +120,7 @@ impl BakedSprite {
                 end_time: end,
                 start: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
                 end: crate::storyboarding3d::optimize::BakedValue::Scalar(1.0),
+                easing: crate::animations::OsbEasing::None,
             });
         }
         commands
@@ -200,7 +218,22 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
         out
     };
 
-    let times = sample_times(options, &sample_all);
+    let mut times = sample_times(options, &sample_all);
+    // Sample exactly at every in/out point inside the range, so clipped
+    // sprites start and end on them.
+    if let (Some(&first), Some(&last)) = (times.first(), times.last()) {
+        let bounds: Vec<f64> = meta
+            .iter()
+            .flat_map(|leaf| [leaf.range.0, leaf.range.1])
+            .flatten()
+            .filter(|time| *time > first && *time < last)
+            .collect();
+        if !bounds.is_empty() {
+            times.extend(bounds);
+            times.sort_by(f64::total_cmp);
+            times.dedup_by(|a, b| (*a - *b).abs() < 1e-9);
+        }
+    }
 
     let frames: Vec<Vec<SpriteState>> = if options.multithreaded && times.len() > 1 {
         use rayon::prelude::*;
@@ -218,7 +251,16 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
         let mut color = KeyframedValue::new();
         let mut depth_sum = 0.0;
         let mut z_depth_sum = 0.0;
+        let (low, high) = (
+            leaf.range.0.unwrap_or(f64::NEG_INFINITY),
+            leaf.range.1.unwrap_or(f64::INFINITY),
+        );
+        let mut samples = 0usize;
         for (time_index, &time) in times.iter().enumerate() {
+            if time < low - 1e-9 || time > high + 1e-9 {
+                continue;
+            }
+            samples += 1;
             let state = frames[time_index][index];
             position.add(time, state.position);
             scale.add(time, state.scale);
@@ -228,19 +270,24 @@ pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> 
             depth_sum += state.depth;
             z_depth_sum += state.z_depth;
         }
-        position.simplify_2d(options.tolerance_2d, options.decimals);
-        scale.simplify_2d(options.tolerance_2d, options.decimals);
-        rotation.simplify_1d(options.tolerance_1d, options.decimals);
-        opacity.simplify_1d(options.tolerance_1d, options.decimals);
-        color.simplify_color(options.tolerance_1d, options.decimals);
+        if samples == 0 {
+            continue;
+        }
+        options.reducers().reduce(
+            &mut position,
+            &mut scale,
+            &mut rotation,
+            &mut opacity,
+            &mut color,
+        );
         sprites.push(BakedSprite {
             sprite_path: leaf.sprite_path.clone(),
             origin: leaf.origin,
             osb_layer: leaf.osb_layer,
             additive: leaf.additive,
             flip_h: leaf.flip_h,
-            depth: depth_sum / times.len() as f64,
-            z_depth: z_depth_sum / times.len() as f64,
+            depth: depth_sum / samples as f64,
+            z_depth: z_depth_sum / samples as f64,
             layer: 0,
             position,
             scale,
@@ -433,6 +480,31 @@ fn child_inherited_layer(object: &dyn Object3d, inherited: Option<OsbLayer>) -> 
 
 /// Collects every sprite leaf's identity, in traversal order.
 fn collect_leaves(object: &dyn Object3d, inherited: Option<OsbLayer>, out: &mut Vec<LeafMeta>) {
+    let first = out.len();
+    collect_object_leaves(object, inherited, out);
+    let node = object.base_node();
+    if node.in_point.is_some() || node.out_point.is_some() {
+        for leaf in &mut out[first..] {
+            let (start, end) = leaf.range;
+            leaf.range = (
+                match (start, node.in_point) {
+                    (Some(a), Some(b)) => Some(a.max(b)),
+                    (a, b) => a.or(b),
+                },
+                match (end, node.out_point) {
+                    (Some(a), Some(b)) => Some(a.min(b)),
+                    (a, b) => a.or(b),
+                },
+            );
+        }
+    }
+}
+
+fn collect_object_leaves(
+    object: &dyn Object3d,
+    inherited: Option<OsbLayer>,
+    out: &mut Vec<LeafMeta>,
+) {
     let emit_own = |out: &mut Vec<LeafMeta>| {
         let start = out.len();
         object.leaves(out);
@@ -625,7 +697,7 @@ mod tests {
         let moves = baked.sprites[0]
             .commands()
             .iter()
-            .filter(|c| c.kind == CommandKind::Move)
+            .filter(|c| matches!(c.kind, CommandKind::Move | CommandKind::MoveX))
             .count();
         // Perspective motion is non-linear in screenspace, so it may keep more
         // than one span; the direction is what matters here.

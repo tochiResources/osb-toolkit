@@ -147,6 +147,9 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
     }
     let kind = match command.kind {
         CommandKind::Move => CommandType::Move,
+        CommandKind::MoveX => CommandType::MoveX,
+        CommandKind::MoveY => CommandType::MoveY,
+        CommandKind::Scale => CommandType::Scale,
         CommandKind::ScaleVec => CommandType::ScaleVec,
         CommandKind::Rotate => CommandType::Rotate,
         CommandKind::Fade => CommandType::Fade,
@@ -159,7 +162,7 @@ fn to_command(command: &BakedCommand) -> (CommandType, Command) {
         Command::new(
             command.start_time,
             command.end_time,
-            OsbEasing::None,
+            command.easing,
             to_value(command.start, kind),
             to_value(command.end, kind),
         ),

@@ -9,6 +9,10 @@ pub struct OsbSample {
     pub volume: f64,
     /// Whether the sample is excluded from output (`Discard`). */
     pub exclude: bool,
+    /// The in point (ms): the sample is dropped from output when it plays before it.
+    pub in_point: Option<f64>,
+    /// The out point (ms): the sample is dropped from output when it plays after it.
+    pub out_point: Option<f64>,
 }
 
 /// One ordered child of a layer or group: a sprite, a sample or a nested group.
@@ -39,6 +43,11 @@ pub struct Layer {
     lowest_index: f64,
     highest_index: f64,
     reverse_depth: bool,
+    /// The in point (ms) applied to every sprite and sample in the layer and its
+    /// groups (intersected with their own points).
+    pub in_point: Option<f64>,
+    /// The out point (ms) applied to every sprite and sample in the layer.
+    pub out_point: Option<f64>,
     /// A group's own transform timeline (position/scale/rotation/opacity/color/
     /// anchor plus commands). Named top-level layers leave this as `None`.
     transform: Option<OsbSprite>,
@@ -158,6 +167,8 @@ impl Layer {
             time,
             volume,
             exclude: false,
+            in_point: None,
+            out_point: None,
         });
         let index = self.samples.len() - 1;
         self.entries.push(Entry::Sample(index));
@@ -169,6 +180,32 @@ impl Layer {
         let index = self.sprites.len() - 1;
         self.entries.push(Entry::Sprite(index));
         self.sprites.last_mut().unwrap()
+    }
+
+    /// Inserts `sprites` before the sprite at index `at` (appending when `at` is
+    /// past the end), keeping samples and groups where they are in the draw
+    /// order.
+    pub fn insert_sprites(&mut self, at: usize, sprites: Vec<OsbSprite>) {
+        let count = sprites.len();
+        if count == 0 {
+            return;
+        }
+        let at = at.min(self.sprites.len());
+        let position = self
+            .entries
+            .iter()
+            .position(|entry| matches!(entry, Entry::Sprite(index) if *index >= at))
+            .unwrap_or(self.entries.len());
+        for entry in &mut self.entries {
+            if let Entry::Sprite(index) = entry {
+                if *index >= at {
+                    *index += count;
+                }
+            }
+        }
+        self.entries
+            .splice(position..position, (at..at + count).map(Entry::Sprite));
+        self.sprites.splice(at..at, sprites);
     }
 
     pub fn sprites(&self) -> &[OsbSprite] {

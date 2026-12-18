@@ -28,6 +28,26 @@ macro_rules! impl_interpolate_scalar {
 
 impl_interpolate_scalar!(f32, f64);
 
+/// Component-wise interpolation of a dynamic vector (wire keyframe values such as
+/// `[x, y]`, `[x, y, z]` or `[r, g, b, a]`); missing components count as zero.
+impl Interpolate for Vec<f64> {
+    fn lerp(a: &Self, b: &Self, t: f64) -> Self {
+        (0..a.len().max(b.len()))
+            .map(|index| {
+                let x = a.get(index).copied().unwrap_or(0.0);
+                let y = b.get(index).copied().unwrap_or(0.0);
+                x + (y - x) * t
+            })
+            .collect()
+    }
+
+    fn round_to(&mut self, decimals: u32) {
+        for value in self.iter_mut() {
+            value.round_to(decimals);
+        }
+    }
+}
+
 impl Interpolate for Vec2 {
     fn lerp(a: &Self, b: &Self, t: f64) -> Self {
         Vec2::new(a.x + (b.x - a.x) * t, a.y + (b.y - a.y) * t)
@@ -106,6 +126,11 @@ impl<T: Interpolate> KeyframedValue<T> {
 
     pub fn keyframes(&self) -> &[Keyframe<T>] {
         &self.keyframes
+    }
+
+    /// Mutable access to the keyframes (callers keep them time-ordered).
+    pub(crate) fn keyframes_mut(&mut self) -> &mut Vec<Keyframe<T>> {
+        &mut self.keyframes
     }
 
     pub fn len(&self) -> usize {

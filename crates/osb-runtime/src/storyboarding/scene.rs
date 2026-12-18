@@ -11,7 +11,8 @@
 use std::collections::BTreeMap;
 
 use crate::animations::keyframes::{Axis, Channel, FlattenMode};
-use crate::animations::{KeyframedValue, OsbEasing};
+use crate::animations::sampling::{is_uniform, position_axes, PositionAxes};
+use crate::animations::{ChannelReducers, Keyframe, KeyframedValue, OsbEasing, SceneSampling};
 
 #[cfg(test)]
 use crate::animations::timeline::Timeline;
@@ -238,6 +239,11 @@ pub struct Node2d {
     pub inherits_opacity: bool,
     /// Whether children inherit this node's tint.
     pub inherits_color: bool,
+    /// The in point (ms): the node's sprites are sampled from it, so they start
+    /// exactly there (like an After Effects layer). Children inherit it.
+    pub in_point: Option<f64>,
+    /// The out point (ms): the node's sprites are sampled until it.
+    pub out_point: Option<f64>,
 }
 
 impl Default for Node2d {
@@ -256,6 +262,8 @@ impl Default for Node2d {
             inherits_transform: true,
             inherits_opacity: true,
             inherits_color: true,
+            in_point: None,
+            out_point: None,
         }
     }
 }
@@ -930,6 +938,21 @@ pub struct Scene2dOptions {
     pub tolerance_1d: f64,
     /// Decimal places each simplified value is rounded to.
     pub decimals: u32,
+    /// Per-command-kind sampling; unset kinds use the tolerances above with
+    /// Douglas-Peucker.
+    pub sampling: SceneSampling,
+}
+
+impl Scene2dOptions {
+    /// The channel reducers these options describe.
+    pub fn reducers(&self) -> ChannelReducers {
+        ChannelReducers {
+            tolerance_2d: self.tolerance_2d,
+            tolerance_1d: self.tolerance_1d,
+            decimals: self.decimals,
+            sampling: self.sampling,
+        }
+    }
 }
 
 impl Default for Scene2dOptions {
@@ -941,6 +964,7 @@ impl Default for Scene2dOptions {
             tolerance_2d: 0.1,
             tolerance_1d: 0.001,
             decimals: 3,
+            sampling: SceneSampling::default(),
         }
     }
 }
@@ -1103,6 +1127,10 @@ impl Scene2d {
         leaves
             .into_iter()
             .flat_map(|(chain, leaf, layer)| {
+                let times = clip_times(&times, chain_range(&chain));
+                if times.is_empty() {
+                    return Vec::new();
+                }
                 resolve_leaf(camera, &chain, leaf, layer, &times, options)
             })
             .collect()
@@ -1284,6 +1312,52 @@ fn collect_leaves<'a>(
     chain.pop();
 }
 
+/// The intersection of the in/out points along `chain`.
+fn chain_range(chain: &[&dyn Object2d]) -> (Option<f64>, Option<f64>) {
+    chain.iter().fold((None, None), |(start, end), object| {
+        let node = object.base_node();
+        (
+            match (start, node.in_point) {
+                (Some(a), Some(b)) => Some(f64::max(a, b)),
+                (a, b) => a.or(b),
+            },
+            match (end, node.out_point) {
+                (Some(a), Some(b)) => Some(f64::min(a, b)),
+                (a, b) => a.or(b),
+            },
+        )
+    })
+}
+
+/// The sample times inside `[start, end]`, with the in and out points added
+/// when they fall inside the sampled range.
+pub(crate) fn clip_times(times: &[f64], (start, end): (Option<f64>, Option<f64>)) -> Vec<f64> {
+    if start.is_none() && end.is_none() {
+        return times.to_vec();
+    }
+    let (Some(&first), Some(&last)) = (times.first(), times.last()) else {
+        return Vec::new();
+    };
+    let low = start.unwrap_or(f64::NEG_INFINITY);
+    let high = end.unwrap_or(f64::INFINITY);
+    if low > high {
+        return Vec::new();
+    }
+    let mut out = Vec::with_capacity(times.len() + 2);
+    if low > first && low <= last {
+        out.push(low);
+    }
+    for &time in times {
+        if time >= low && time <= high && out.last().is_none_or(|previous| time > *previous) {
+            out.push(time);
+        }
+    }
+    if high >= first && high < last && out.last().is_none_or(|previous| high > *previous) {
+        out.push(high);
+    }
+    out
+}
+
 fn compose_chain(camera: &Camera2d, chain: &[&dyn Object2d], time: f64) -> (Affine2, f64, Color4) {
     // The camera is the root of the scene; then the chain of node transforms
     // (each composed with its timeline), ending at the leaf's own node. A
@@ -1364,11 +1438,13 @@ fn resolve_leaf(
         color.add(time, final_color);
     }
 
-    position.simplify_2d(options.tolerance_2d, options.decimals);
-    scale.simplify_2d(options.tolerance_2d, options.decimals);
-    rotation.simplify_1d(options.tolerance_1d, options.decimals);
-    opacity.simplify_1d(options.tolerance_1d, options.decimals);
-    color.simplify_color(options.tolerance_1d, options.decimals);
+    options.reducers().reduce(
+        &mut position,
+        &mut scale,
+        &mut rotation,
+        &mut opacity,
+        &mut color,
+    );
 
     let mut extra_commands: Vec<KindedCommand> = Vec::new();
     if sprite.additive {
@@ -1436,11 +1512,13 @@ fn resolve_line(
         color.add(time, final_color);
     }
 
-    position.simplify_2d(options.tolerance_2d, options.decimals);
-    scale.simplify_2d(options.tolerance_2d, options.decimals);
-    rotation.simplify_1d(options.tolerance_1d, options.decimals);
-    opacity.simplify_1d(options.tolerance_1d, options.decimals);
-    color.simplify_color(options.tolerance_1d, options.decimals);
+    options.reducers().reduce(
+        &mut position,
+        &mut scale,
+        &mut rotation,
+        &mut opacity,
+        &mut color,
+    );
 
     ResolvedChannels2d {
         texture_path: line.texture_path.clone(),
@@ -1480,11 +1558,13 @@ fn triangle_sprite(
     let mut rotation = rotation;
     let mut opacity = opacity;
     let mut color = color;
-    position.simplify_2d(options.tolerance_2d, options.decimals);
-    scale.simplify_2d(options.tolerance_2d, options.decimals);
-    rotation.simplify_1d(options.tolerance_1d, options.decimals);
-    opacity.simplify_1d(options.tolerance_1d, options.decimals);
-    color.simplify_color(options.tolerance_1d, options.decimals);
+    options.reducers().reduce(
+        &mut position,
+        &mut scale,
+        &mut rotation,
+        &mut opacity,
+        &mut color,
+    );
     ResolvedChannels2d {
         texture_path: texture_path.to_string(),
         origin,
@@ -1749,18 +1829,76 @@ fn local_of(object: &dyn Object2d, time: f64) -> Affine2 {
 }
 
 /// Flattens a resolved channel set into `.osb`-compatible commands.
+/// One axis of a vector channel, keeping each keyframe's easing.
+fn axis_channel(value: &KeyframedValue<Vec2>, pick: fn(Vec2) -> f64) -> Channel {
+    Channel::Scalar(KeyframedValue::from_keyframes(
+        value
+            .keyframes()
+            .iter()
+            .map(|key| Keyframe {
+                time: key.time,
+                value: pick(key.value),
+                easing: key.easing,
+            })
+            .collect(),
+    ))
+}
+
+/// A position channel as `move` commands, or as `moveX`/`moveY` commands plus
+/// one instant command holding the constant axis.
+fn position_commands(position: &KeyframedValue<Vec2>) -> Vec<KindedCommand> {
+    let Some(first) = position.keyframes().first() else {
+        return Vec::new();
+    };
+    let (kind, pick, held_kind, held): (CommandType, fn(Vec2) -> f64, CommandType, f64) =
+        match position_axes(position) {
+            PositionAxes::Both => {
+                return apply_command_channel(
+                    &[],
+                    CommandType::Move,
+                    &Channel::Vector2(position.clone()),
+                );
+            }
+            PositionAxes::X => (
+                CommandType::MoveX,
+                |v| v.x,
+                CommandType::MoveY,
+                first.value.y,
+            ),
+            PositionAxes::Y => (
+                CommandType::MoveY,
+                |v| v.y,
+                CommandType::MoveX,
+                first.value.x,
+            ),
+        };
+    let mut commands = apply_command_channel(&[], kind, &axis_channel(position, pick));
+    commands.push((
+        held_kind,
+        super::Command::new(
+            first.time,
+            first.time,
+            OsbEasing::None,
+            super::CommandValue::Scalar(held),
+            super::CommandValue::Scalar(held),
+        ),
+    ));
+    commands
+}
+
+/// A scale channel as `scale` commands when uniform, else `scaleVec` commands.
+fn scale_commands(scale: &KeyframedValue<Vec2>) -> Vec<KindedCommand> {
+    if is_uniform(scale) {
+        apply_command_channel(&[], CommandType::Scale, &axis_channel(scale, |v| v.x))
+    } else {
+        apply_command_channel(&[], CommandType::ScaleVec, &Channel::Vector2(scale.clone()))
+    }
+}
+
 pub fn channels_to_resolved_sprite(resolved: &ResolvedChannels2d) -> ResolvedSprite2d {
     let mut commands: Vec<KindedCommand> = Vec::new();
-    commands.extend(apply_command_channel(
-        &[],
-        CommandType::Move,
-        &Channel::Vector2(resolved.position.clone()),
-    ));
-    commands.extend(apply_command_channel(
-        &[],
-        CommandType::ScaleVec,
-        &Channel::Vector2(resolved.scale.clone()),
-    ));
+    commands.extend(position_commands(&resolved.position));
+    commands.extend(scale_commands(&resolved.scale));
     commands.extend(apply_command_channel(
         &[],
         CommandType::Rotate,
@@ -1898,13 +2036,28 @@ mod tests {
         Channel::Vector2(kv)
     }
 
+    /// The position at `time` from `move` or split `moveX`/`moveY` commands.
     fn sample_move(commands: &[KindedCommand], time: f64) -> Vec2 {
-        let command = commands
-            .iter()
-            .find(|(kind, _)| *kind == CommandType::Move)
-            .map(|(_, command)| command)
-            .expect("a move command");
-        command.value_at(time).as_vec2()
+        let at = |kind: CommandType| {
+            let matching: Vec<&crate::storyboarding::Command> = commands
+                .iter()
+                .filter(|(command_kind, _)| *command_kind == kind)
+                .map(|(_, command)| command)
+                .collect();
+            matching
+                .iter()
+                .rev()
+                .find(|command| command.start_time <= time)
+                .or(matching.first())
+                .map(|command| command.value_at(time))
+        };
+        if let Some(value) = at(CommandType::Move) {
+            return value.as_vec2();
+        }
+        Vec2::new(
+            at(CommandType::MoveX).expect("a move command").as_scalar(),
+            at(CommandType::MoveY).expect("a move command").as_scalar(),
+        )
     }
 
     fn sprite_with_position(texture: &str, from: Vec2, to: Vec2, end: f64) -> Box<dyn Object2d> {
@@ -1977,10 +2130,10 @@ mod tests {
         let command = resolved[0]
             .commands
             .iter()
-            .find(|(kind, _)| *kind == CommandType::ScaleVec)
+            .find(|(kind, _)| *kind == CommandType::Scale)
             .map(|(_, command)| command)
             .unwrap();
-        assert!((command.value_at(100.0).as_vec2().x - 2.0).abs() < 1e-4);
+        assert!((command.value_at(100.0).as_scalar() - 2.0).abs() < 1e-4);
     }
 
     #[test]
@@ -2044,6 +2197,33 @@ mod tests {
         // The node moves +50 and its timeline adds +30 in the node's local space.
         let end = sample_move(&resolved[0].commands, 100.0);
         assert!((end.x - 80.0).abs() < 1e-4, "end = {end:?}");
+    }
+
+    #[test]
+    fn node_in_and_out_points_clip_the_sampled_range() {
+        let mut root = Node2d {
+            position: ramp_position(Vec2::ZERO, Vec2::new(100.0, 0.0), 100.0),
+            in_point: Some(25.0),
+            ..Node2d::default()
+        };
+        let mut child = Sprite2d::new("sb/dot.png", OsbOrigin::Centre);
+        child.node.out_point = Some(75.0);
+        root.add(Box::new(child));
+        let scene = Scene2d::from_root(root);
+        let resolved = scene.resolve(&Scene2dOptions::default());
+        let start = resolved[0]
+            .commands
+            .iter()
+            .map(|(_, command)| command.start_time)
+            .fold(f64::INFINITY, f64::min);
+        let end = resolved[0]
+            .commands
+            .iter()
+            .map(|(_, command)| command.end_time)
+            .fold(f64::NEG_INFINITY, f64::max);
+        assert_eq!((start, end), (25.0, 75.0));
+        // The cut keeps the motion: the position at the in point is the ramp's.
+        assert!((sample_move(&resolved[0].commands, 25.0).x - 25.0).abs() < 1e-3);
     }
 
     #[test]

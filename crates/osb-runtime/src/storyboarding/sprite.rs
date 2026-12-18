@@ -78,6 +78,12 @@ pub struct OsbSprite {
     pub command_split_threshold: f64,
     /// Animation frame-cycling metadata, or `None` for a plain sprite.
     pub animation: Option<AnimationMeta>,
+    /// The in point (ms): output drops commands before it and holds the state
+    /// there, so the sprite starts exactly at it (like an After Effects layer).
+    pub in_point: Option<f64>,
+    /// The out point (ms): output drops commands after it and keeps the sprite
+    /// active until it.
+    pub out_point: Option<f64>,
     commands: HashMap<CommandType, Vec<Command>>,
     loops: Vec<Loop>,
     triggers: Vec<Trigger>,
@@ -103,6 +109,8 @@ impl OsbSprite {
             exclude: false,
             command_split_threshold: 0.0,
             animation: None,
+            in_point: None,
+            out_point: None,
             commands: HashMap::new(),
             loops: Vec::new(),
             triggers: Vec::new(),
@@ -950,6 +958,79 @@ impl OsbSprite {
         next.clear_commands(None, None, Some(time), true);
         self.clear_commands(None, Some(time + overlap.max(0.0)), None, true);
         next
+    }
+
+    /// Clips the sprite's commands to `[in_point, out_point]` the way
+    /// [`switch_texture`](Self::switch_texture) cuts: commands crossing a point
+    /// are split there, the state at the in point is held by instant commands
+    /// for every animated kind, and the sprite stays active until the out point.
+    /// Returns `false` when nothing is left (the range is empty or after every
+    /// command).
+    pub fn clip_to(&mut self, in_point: Option<f64>, out_point: Option<f64>) -> bool {
+        if in_point
+            .zip(out_point)
+            .is_some_and(|(start, end)| start > end)
+        {
+            return false;
+        }
+        if let Some(start) = in_point {
+            let kinds: Vec<CommandType> = self
+                .commands
+                .iter()
+                .filter(|(_, commands)| !commands.is_empty())
+                .map(|(kind, _)| *kind)
+                .collect();
+            let held: Vec<(CommandType, CommandValue)> = kinds
+                .into_iter()
+                .filter_map(|kind| {
+                    crate::optimize::sprite_kind_value_at(&self.commands, kind, start)
+                        .map(|value| (kind, value))
+                })
+                .collect();
+            self.clear_commands(None, None, Some(start), true);
+            for (kind, value) in held {
+                let starts_there = self
+                    .commands
+                    .get(&kind)
+                    .is_some_and(|commands| commands.iter().any(|c| c.start_time <= start));
+                if !starts_there {
+                    self.commands.entry(kind).or_default().push(Command::new(
+                        start,
+                        start,
+                        OsbEasing::None,
+                        value,
+                        value,
+                    ));
+                }
+            }
+        }
+        if let Some(end) = out_point {
+            self.clear_commands(None, Some(end), None, true);
+            let last = self
+                .commands
+                .values()
+                .flatten()
+                .map(|command| command.end_time)
+                .fold(f64::NEG_INFINITY, f64::max);
+            if last.is_finite() && last < end {
+                // Hold the opacity until the out point so the lifetime reaches it.
+                let opacity = self.opacity_at(end);
+                self.commands
+                    .entry(CommandType::Fade)
+                    .or_default()
+                    .push(Command::new(
+                        end,
+                        end,
+                        OsbEasing::None,
+                        CommandValue::Scalar(opacity),
+                        CommandValue::Scalar(opacity),
+                    ));
+            }
+        }
+        for commands in self.commands.values_mut() {
+            commands.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+        }
+        self.command_count() > 0
     }
 
     /// Clears commands matching the optional kind filter and time range.

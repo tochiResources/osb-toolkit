@@ -859,6 +859,62 @@ impl Storyboard {
         }
     }
 
+    /// Applies every in/out point: each sprite is clipped to its own points
+    /// intersected with its layer's and the layer's ancestors' (see
+    /// [`OsbSprite::clip_to`]), sprites left without commands are excluded, and
+    /// samples playing outside their range are excluded. The points are cleared
+    /// afterwards, so applying twice changes nothing.
+    pub fn apply_in_out_points(&mut self) {
+        fn intersect(
+            (a_in, a_out): (Option<f64>, Option<f64>),
+            (b_in, b_out): (Option<f64>, Option<f64>),
+        ) -> (Option<f64>, Option<f64>) {
+            let max = |a: Option<f64>, b: Option<f64>| match (a, b) {
+                (Some(a), Some(b)) => Some(a.max(b)),
+                (a, b) => a.or(b),
+            };
+            let min = |a: Option<f64>, b: Option<f64>| match (a, b) {
+                (Some(a), Some(b)) => Some(a.min(b)),
+                (a, b) => a.or(b),
+            };
+            (max(a_in, b_in), min(a_out, b_out))
+        }
+        let ranges: Vec<(Option<f64>, Option<f64>)> = (0..self.layers.len())
+            .map(|id| {
+                let mut range = (None, None);
+                let mut current = Some(id);
+                while let Some(index) = current {
+                    let layer = &self.layers[index];
+                    range = intersect(range, (layer.in_point, layer.out_point));
+                    current = layer.parent();
+                }
+                range
+            })
+            .collect();
+        for (layer, layer_range) in self.layers.iter_mut().zip(ranges) {
+            layer.in_point = None;
+            layer.out_point = None;
+            for sprite in layer.sprites_mut() {
+                let (start, end) = intersect(layer_range, (sprite.in_point, sprite.out_point));
+                sprite.in_point = None;
+                sprite.out_point = None;
+                if (start.is_some() || end.is_some()) && !sprite.clip_to(start, end) {
+                    sprite.exclude = true;
+                }
+            }
+            for sample in layer.samples_mut() {
+                let (start, end) = intersect(layer_range, (sample.in_point, sample.out_point));
+                sample.in_point = None;
+                sample.out_point = None;
+                if start.is_some_and(|start| sample.time < start)
+                    || end.is_some_and(|end| sample.time > end)
+                {
+                    sample.exclude = true;
+                }
+            }
+        }
+    }
+
     /// The export units (sprites and samples) in draw order, excluding discarded
     /// sprites.
     pub fn export_items(&self) -> Vec<ExportItem<'_>> {
@@ -1411,5 +1467,47 @@ mod tests {
         };
         assert!((sprite.initial_position.x - 10.0).abs() < 1e-6);
         assert!(!sprite.commands().is_empty());
+    }
+}
+
+#[cfg(test)]
+mod in_out_tests {
+    use super::*;
+    use crate::math::Vec2;
+
+    #[test]
+    fn layer_and_sprite_points_clip_like_a_texture_switch() {
+        let mut storyboard = Storyboard::new();
+        let layer = storyboard.layer("Foreground");
+        layer.in_point = Some(100.0);
+        layer.create_sample("hit.wav", 50.0, 100.0);
+        layer.create_sample("hit.wav", 150.0, 100.0);
+        let sprite = layer.create_sprite("sb/dot.png", OsbOrigin::Centre);
+        sprite.out_point = Some(300.0);
+        sprite.move_(
+            0.0,
+            200.0,
+            Vec2::ZERO,
+            Vec2::new(200.0, 0.0),
+            OsbEasing::None,
+        );
+        sprite.fade(0.0, 50.0, 0.0, 1.0, OsbEasing::None);
+        storyboard.apply_in_out_points();
+        let layer = storyboard.layer("Foreground");
+        let samples: Vec<bool> = layer
+            .samples()
+            .iter()
+            .map(|sample| sample.exclude)
+            .collect();
+        assert_eq!(samples, vec![true, false]);
+        let sprite = &layer.sprites()[0];
+        let moves = &sprite.commands()[&CommandType::Move];
+        assert_eq!(moves[0].start_time, 100.0);
+        assert_eq!(moves[0].start_value.as_vec2(), Vec2::new(100.0, 0.0));
+        // The fade ended before the in point: its state is held there, and the
+        // sprite is kept active until the out point.
+        let fades = &sprite.commands()[&CommandType::Fade];
+        assert_eq!(fades.first().unwrap().start_time, 100.0);
+        assert_eq!(fades.last().unwrap().end_time, 300.0);
     }
 }

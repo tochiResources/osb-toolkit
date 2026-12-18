@@ -10,6 +10,7 @@ pub mod color_ops;
 pub mod easing_ops;
 
 pub use crate::common::animations::keyframes;
+pub use crate::common::animations::sampling;
 pub use crate::common::animations::timeline;
 pub use crate::common::animations::{
     cubic_bezier, intensity_time, Axis, Channel, CubicBezierEasing, FlattenMode, Interpolate,
@@ -17,5 +18,8 @@ pub use crate::common::animations::{
     DEFAULT_NAMED_EASING_INTENSITY,
 };
 pub use crate::common::animations::{flush_timeline, merge_timelines, Timeline, TimelineClip};
+pub use crate::common::animations::{
+    ChannelReducers, ChannelSampling, SamplingAlgorithm, SceneSampling,
+};
 
 pub use color_ops::{ColorSpace, ColorStop};
